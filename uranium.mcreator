@@ -6231,6 +6231,9 @@
       "~Crusher@CUSTOM:Crusher",
       "~Centrifuge@CUSTOM:Centrifuge"
     ],
+    "BLOCKS:minecraft:replaceable": [
+      "~Sulfuricacid@CUSTOM:Sulfuricacid"
+    ],
     "ENTITIES:minecraft:aquatic": [
       "~Poissonchatte@CUSTOM:Poissonchatte"
     ],
@@ -6280,9 +6283,6 @@
     "ITEMS:minecraft:foot_armor": [
       "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.boots",
       "~UraniumArmor@CUSTOM:UraniumArmor.boots"
-    ],
-    "BLOCKS:minecraft:replaceable": [
-      "~Sulfuricacid@CUSTOM:Sulfuricacid"
     ]
   },
   "tab_element_order": {},
@@ -6506,7 +6506,6 @@
       "src/main/java/net/mcreator/uranium/init/UraniumModMenus.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModScreens.java",
       "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
-      "src/main/java/net/mcreator/uranium/init/UraniumModBrewingRecipes.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlocks.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlockEntities.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModItems.java",
@@ -6694,8 +6693,7 @@
     "dependencies": [],
     "dependants": [],
     "mcreatorDependencies": [
-      "geckolib",
-      "jei"
+      "geckolib"
     ],
     "currentGenerator": "neoforge-26.1.2",
     "credits": "Created using mod maker MCreator - https://mcreator.net/about",
