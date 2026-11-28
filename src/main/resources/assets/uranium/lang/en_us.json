@@ -168,7 +168,6 @@
   "item.uranium.plutoniumcore.description_0": "Fissile core.",
   "item_group.uranium.polonium": "Polonium",
   "item.uranium.penchblende": "Pitchblende ore",
-  "item.uranium.penchblendeore": "Pitchblende ore",
   "item.uranium.splitter": "Splitter",
   "item.uranium.pitchblendeconcentrate": "radiferous powder",
   "item.uranium.powderedfertilizedsoil": "Powderedfertilizedsoil",
@@ -207,5 +206,8 @@
   "item.uranium.liquified_radiferouscencentrate": "Liquified Radiferouscencentrate",
   "item.uranium.crystaliserbase": "Crystaliserbase",
   "item.uranium.emptycapsule": "Empty capsule",
-  "item.uranium.rdiderouscapsule": "Rdiderous capsule"
+  "item.uranium.rdiderouscapsule": "Rdiderous capsule",
+  "item.uranium.radiferouscapsuleanalysed": "analysed Radiferous capsule",
+  "item.uranium.validanalysis": "Valid analysis",
+  "item.uranium.noncompliantanalysis": "Non-compliant analysis"
 }

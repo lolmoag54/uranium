@@ -119,7 +119,6 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> REPROCESSINGPLANT;
 	public static final DeferredItem<Item> CALCINATIONFURNACE;
 	public static final DeferredItem<Item> PENCHBLENDE;
-	public static final DeferredItem<Item> PENCHBLENDEORE;
 	public static final DeferredItem<Item> SPLITTER;
 	public static final DeferredItem<Item> PITCHBLENDECONCENTRATE;
 	public static final DeferredItem<Item> POWDEREDFERTILIZEDSOIL;
@@ -138,6 +137,9 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> CRYSTALISERBASE;
 	public static final DeferredItem<Item> EMPTYCAPSULE;
 	public static final DeferredItem<Item> RDIDEROUSCAPSULE;
+	public static final DeferredItem<Item> RADIFEROUSCAPSULEANALYSED;
+	public static final DeferredItem<Item> VALIDANALYSIS;
+	public static final DeferredItem<Item> NONCOMPLIANTANALYSIS;
 	static {
 		STEEL = register("steel", SteelItem::new);
 		CENTRIFUGE = block(UraniumModBlocks.CENTRIFUGE, new Item.Properties().stacksTo(16));
@@ -236,7 +238,6 @@ public class UraniumModItems {
 		REPROCESSINGPLANT = block(UraniumModBlocks.REPROCESSINGPLANT, new Item.Properties().stacksTo(16));
 		CALCINATIONFURNACE = block(UraniumModBlocks.CALCINATIONFURNACE, new Item.Properties().stacksTo(16));
 		PENCHBLENDE = register("penchblende", PenchblendeItem::new);
-		PENCHBLENDEORE = block(UraniumModBlocks.PENCHBLENDEORE);
 		SPLITTER = block(UraniumModBlocks.SPLITTER);
 		PITCHBLENDECONCENTRATE = register("pitchblendeconcentrate", PitchblendeconcentrateItem::new);
 		POWDEREDFERTILIZEDSOIL = register("powderedfertilizedsoil", PowderedfertilizedsoilItem::new);
@@ -255,6 +256,9 @@ public class UraniumModItems {
 		CRYSTALISERBASE = register("crystaliserbase", CrystaliserbaseItem::new);
 		EMPTYCAPSULE = register("emptycapsule", EmptycapsuleItem::new);
 		RDIDEROUSCAPSULE = register("rdiderouscapsule", RdiderouscapsuleItem::new);
+		RADIFEROUSCAPSULEANALYSED = register("radiferouscapsuleanalysed", RadiferouscapsuleanalysedItem::new);
+		VALIDANALYSIS = register("validanalysis", ValidanalysisItem::new);
+		NONCOMPLIANTANALYSIS = register("noncompliantanalysis", NoncompliantanalysisItem::new);
 	}
 
 	// Start of user code block custom items

@@ -71,7 +71,6 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> COOLINGPOOL;
 	public static final DeferredBlock<Block> REPROCESSINGPLANT;
 	public static final DeferredBlock<Block> CALCINATIONFURNACE;
-	public static final DeferredBlock<Block> PENCHBLENDEORE;
 	public static final DeferredBlock<Block> SPLITTER;
 	public static final DeferredBlock<Block> CLOSEDINDUSTRIALPROCESSINGUNIT;
 	public static final DeferredBlock<Block> CRYSTALLIZER;
@@ -131,7 +130,6 @@ public class UraniumModBlocks {
 		COOLINGPOOL = register("coolingpool", CoolingpoolBlock::new);
 		REPROCESSINGPLANT = register("reprocessingplant", ReprocessingplantBlock::new);
 		CALCINATIONFURNACE = register("calcinationfurnace", CalcinationfurnaceBlock::new);
-		PENCHBLENDEORE = register("penchblendeore", PenchblendeoreBlock::new);
 		SPLITTER = register("splitter", SplitterBlock::new);
 		CLOSEDINDUSTRIALPROCESSINGUNIT = register("closedindustrialprocessingunit", ClosedindustrialprocessingunitBlock::new);
 		CRYSTALLIZER = register("crystallizer", CrystallizerBlock::new);
