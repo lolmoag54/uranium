@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "uranium:item/penchblende"
+    "layer0": "uranium:item/gray_dye"
   }
 }

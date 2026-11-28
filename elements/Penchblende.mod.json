@@ -3,13 +3,13 @@
   "_type": "item",
   "definition": {
     "renderType": 0,
-    "texture": "penchblende",
+    "texture": "gray_dye",
     "customModelName": "Normal",
     "guiTexture": "",
     "customProperties": {},
     "states": [],
     "animations": [],
-    "name": "Pitchblende",
+    "name": "Pitchblende ore",
     "rarity": "COMMON",
     "creativeTabs": [
       "CUSTOM:Radiumcreativetab"
