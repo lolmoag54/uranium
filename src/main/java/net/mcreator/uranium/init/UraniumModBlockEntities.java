@@ -68,6 +68,7 @@ public class UraniumModBlockEntities {
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ClosedindustrialprocessingunitBlockEntity>> CLOSEDINDUSTRIALPROCESSINGUNIT = register("closedindustrialprocessingunit", UraniumModBlocks.CLOSEDINDUSTRIALPROCESSINGUNIT,
 			ClosedindustrialprocessingunitBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrystallizerBlockEntity>> CRYSTALLIZER = register("crystallizer", UraniumModBlocks.CRYSTALLIZER, CrystallizerBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EncapsulatingunitBlockEntity>> ENCAPSULATINGUNIT = register("encapsulatingunit", UraniumModBlocks.ENCAPSULATINGUNIT, EncapsulatingunitBlockEntity::new);
 
 	private static <T extends BlockEntity> DeferredHolder<BlockEntityType<?>, BlockEntityType<T>> register(String registryname, DeferredHolder<Block, Block> block, BlockEntityType.BlockEntitySupplier<T> supplier) {
 		return REGISTRY.register(registryname, () -> new BlockEntityType(supplier, block.get()));
@@ -152,5 +153,6 @@ public class UraniumModBlockEntities {
 		event.registerBlockEntity(Capabilities.Energy.BLOCK, CLOSEDINDUSTRIALPROCESSINGUNIT.get(), (blockEntity, side) -> ((ClosedindustrialprocessingunitBlockEntity) blockEntity).getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CRYSTALLIZER.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Energy.BLOCK, CRYSTALLIZER.get(), (blockEntity, side) -> ((CrystallizerBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Item.BLOCK, ENCAPSULATINGUNIT.get(), WorldlyContainerWrapper::new);
 	}
 }

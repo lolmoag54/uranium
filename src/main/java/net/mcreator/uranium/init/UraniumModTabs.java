@@ -107,6 +107,7 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.RADIFEROUSCAPSULEANALYSED.get());
 				tabData.accept(UraniumModItems.VALIDANALYSIS.get());
 				tabData.accept(UraniumModItems.NONCOMPLIANTANALYSIS.get());
+				tabData.accept(UraniumModBlocks.ENCAPSULATINGUNIT.get().asItem());
 			}).withTabsBefore(POLONIUM.getId()).build());
 
 	@SubscribeEvent

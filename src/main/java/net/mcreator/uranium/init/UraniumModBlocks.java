@@ -74,6 +74,7 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> SPLITTER;
 	public static final DeferredBlock<Block> CLOSEDINDUSTRIALPROCESSINGUNIT;
 	public static final DeferredBlock<Block> CRYSTALLIZER;
+	public static final DeferredBlock<Block> ENCAPSULATINGUNIT;
 	static {
 		CENTRIFUGE = register("centrifuge", CentrifugeBlock::new);
 		SULFURICACID = register("sulfuricacid", SulfuricacidBlock::new);
@@ -133,6 +134,7 @@ public class UraniumModBlocks {
 		SPLITTER = register("splitter", SplitterBlock::new);
 		CLOSEDINDUSTRIALPROCESSINGUNIT = register("closedindustrialprocessingunit", ClosedindustrialprocessingunitBlock::new);
 		CRYSTALLIZER = register("crystallizer", CrystallizerBlock::new);
+		ENCAPSULATINGUNIT = register("encapsulatingunit", EncapsulatingunitBlock::new);
 	}
 
 	// Start of user code block custom blocks
