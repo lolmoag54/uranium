@@ -136,6 +136,8 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> RADIFEROUSCONCENTRATE;
 	public static final DeferredItem<Item> LIQUIFIED_RADIFEROUSCENCENTRATE;
 	public static final DeferredItem<Item> CRYSTALISERBASE;
+	public static final DeferredItem<Item> EMPTYCAPSULE;
+	public static final DeferredItem<Item> RDIDEROUSCAPSULE;
 	static {
 		STEEL = register("steel", SteelItem::new);
 		CENTRIFUGE = block(UraniumModBlocks.CENTRIFUGE, new Item.Properties().stacksTo(16));
@@ -251,6 +253,8 @@ public class UraniumModItems {
 		RADIFEROUSCONCENTRATE = register("radiferousconcentrate", RadiferousconcentrateItem::new);
 		LIQUIFIED_RADIFEROUSCENCENTRATE = register("liquified_radiferouscencentrate", LiquifiedRadiferouscencentrateItem::new);
 		CRYSTALISERBASE = register("crystaliserbase", CrystaliserbaseItem::new);
+		EMPTYCAPSULE = register("emptycapsule", EmptycapsuleItem::new);
+		RDIDEROUSCAPSULE = register("rdiderouscapsule", RdiderouscapsuleItem::new);
 	}
 
 	// Start of user code block custom items

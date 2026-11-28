@@ -6121,6 +6121,36 @@
         ]
       },
       "path": "~/minerais/Radium"
+    },
+    {
+      "name": "Emptycapsule",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "emptycapsule",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/EmptycapsuleItem.java",
+          "src/main/resources/assets/uranium/items/emptycapsule.json",
+          "src/main/resources/assets/uranium/models/item/emptycapsule.json"
+        ]
+      },
+      "path": "~/minerais/Radium"
+    },
+    {
+      "name": "Rdiderouscapsule",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "rdiderouscapsule",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/rdiderouscapsule.json",
+          "src/main/resources/assets/uranium/items/rdiderouscapsule.json",
+          "src/main/java/net/mcreator/uranium/item/RdiderouscapsuleItem.java"
+        ]
+      },
+      "path": "~/minerais/Radium"
     }
   ],
   "variable_elements": [
@@ -6494,29 +6524,31 @@
       "item.uranium.silicon": "Silicon",
       "item.uranium.radiferousconcentrate": "Radiferousconcentrate",
       "item.uranium.liquified_radiferouscencentrate": "Liquified Radiferouscencentrate",
-      "item.uranium.crystaliserbase": "Crystaliserbase"
+      "item.uranium.crystaliserbase": "Crystaliserbase",
+      "item.uranium.emptycapsule": "Empty capsule",
+      "item.uranium.rdiderouscapsule": "Rdiderous capsule"
     }
   },
   "metadata": {
     "files": [
       "src/main/java/net/mcreator/uranium/init/EntityAnimationFactory.java",
       "src/main/java/net/mcreator/uranium/client/AnimatedEntityRenderers.java",
-      "src/main/java/net/mcreator/uranium/init/UraniumModFluids.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModFluidTypes.java",
-      "src/main/java/net/mcreator/uranium/init/UraniumModMenus.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModFluids.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModScreens.java",
       "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModMenus.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlocks.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlockEntities.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModItems.java",
-      "src/main/java/net/mcreator/uranium/init/UraniumModEntities.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntityRenderers.java",
-      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModEntities.java",
       "src/main/resources/META-INF/neoforge.mods.toml",
       "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
-      "src/main/java/net/mcreator/uranium/UraniumMod.java",
       "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java",
       "src/main/resources/pack.mcmeta",
+      "src/main/java/net/mcreator/uranium/UraniumMod.java",
       "src/main/resources/META-INF/accesstransformer.cfg"
     ]
   },
