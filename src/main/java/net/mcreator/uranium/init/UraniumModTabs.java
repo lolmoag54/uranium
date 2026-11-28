@@ -104,6 +104,7 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.LIQUIFIED_RADIFEROUSCENCENTRATE.get());
 				tabData.accept(UraniumModItems.CRYSTALISERBASE.get());
 				tabData.accept(UraniumModItems.EMPTYCAPSULE.get());
+				tabData.accept(UraniumModItems.RDIDEROUSCAPSULE.get());
 			}).withTabsBefore(POLONIUM.getId()).build());
 
 	@SubscribeEvent
