@@ -6385,6 +6385,21 @@
         ]
       },
       "path": "~/machines/XRF analyser"
+    },
+    {
+      "name": "Rawradiumore",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "rawradiumore",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/rawradiumore.json",
+          "src/main/java/net/mcreator/uranium/item/RawradiumoreItem.java",
+          "src/main/resources/assets/uranium/items/rawradiumore.json"
+        ]
+      },
+      "path": "~/minerais/Radium"
     }
   ],
   "variable_elements": [
@@ -6775,7 +6790,8 @@
       "gui.uranium.xr_fanalysergui.label_out1": "Rep.",
       "gui.uranium.xr_fanalysergui.label_fe": "FE",
       "gui.uranium.xr_fanalysergui.label_title": "XRF ANALYSER",
-      "item.uranium.invalidradiferouscapsule": "Invalid radiferous capsule"
+      "item.uranium.invalidradiferouscapsule": "Invalid radiferous capsule",
+      "item.uranium.rawradiumore": "Raw radium ore"
     }
   },
   "metadata": {

@@ -221,5 +221,6 @@
   "gui.uranium.xr_fanalysergui.label_out1": "Rep.",
   "gui.uranium.xr_fanalysergui.label_fe": "FE",
   "gui.uranium.xr_fanalysergui.label_title": "XRF ANALYSER",
-  "item.uranium.invalidradiferouscapsule": "Invalid radiferous capsule"
+  "item.uranium.invalidradiferouscapsule": "Invalid radiferous capsule",
+  "item.uranium.rawradiumore": "Raw radium ore"
 }
