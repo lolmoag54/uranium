@@ -207,7 +207,7 @@
   "item.uranium.crystaliserbase": "Crystaliserbase",
   "item.uranium.emptycapsule": "Empty capsule",
   "item.uranium.rdiderouscapsule": "Rdiderous capsule",
-  "item.uranium.radiferouscapsuleanalysed": "analysed Radiferous capsule",
+  "item.uranium.radiferouscapsuleanalysed": "validated Radiferous capsule",
   "item.uranium.validanalysis": "Valid analysis",
   "item.uranium.noncompliantanalysis": "Non-compliant analysis",
   "item.uranium.encapsulatingunit": "Encapsulating unit",
@@ -221,6 +221,5 @@
   "gui.uranium.xr_fanalysergui.label_out1": "Rep.",
   "gui.uranium.xr_fanalysergui.label_fe": "FE",
   "gui.uranium.xr_fanalysergui.label_title": "XRF ANALYSER",
-  "item.uranium.invalidradiferouscapsule": "Invalid radiferous capsule",
-  "item.uranium.invalidanalysis": "Invalid analysis"
+  "item.uranium.invalidradiferouscapsule": "Invalid radiferous capsule"
 }

@@ -23,7 +23,6 @@ public class UraniumModTabs {
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> RADIUMCREATIVETAB = REGISTRY.register("radiumcreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.radiumcreativetab")).icon(() -> new ItemStack(UraniumModItems.PENCHBLENDE.get())).displayItems((parameters, tabData) -> {
 				tabData.accept(UraniumModItems.INVALIDRADIFEROUSCAPSULE.get());
-				tabData.accept(UraniumModItems.INVALIDANALYSIS.get());
 				tabData.accept(UraniumModItems.PENCHBLENDE.get());
 				tabData.accept(UraniumModBlocks.SPLITTER.get().asItem());
 				tabData.accept(UraniumModItems.PITCHBLENDECONCENTRATE.get());

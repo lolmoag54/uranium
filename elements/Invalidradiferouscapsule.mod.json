@@ -3,7 +3,7 @@
   "_type": "item",
   "definition": {
     "renderType": 0,
-    "texture": "texure_a_faire",
+    "texture": "unvalidated_capsul",
     "customModelName": "Normal",
     "guiTexture": "",
     "customProperties": {},

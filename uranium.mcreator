@@ -166,21 +166,8 @@
           "src/main/resources/assets/uranium/items/invalidradiferouscapsule.json",
           "src/main/resources/assets/uranium/models/item/invalidradiferouscapsule.json"
         ]
-      }
-    },
-    {
-      "name": "Invalidanalysis",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "invalidanalysis",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/invalidanalysis.json",
-          "src/main/java/net/mcreator/uranium/item/InvalidanalysisItem.java",
-          "src/main/resources/assets/uranium/models/item/invalidanalysis.json"
-        ]
-      }
+      },
+      "path": "~/minerais/Radium"
     },
     {
       "name": "Steel",
@@ -6774,7 +6761,7 @@
       "item.uranium.crystaliserbase": "Crystaliserbase",
       "item.uranium.emptycapsule": "Empty capsule",
       "item.uranium.rdiderouscapsule": "Rdiderous capsule",
-      "item.uranium.radiferouscapsuleanalysed": "analysed Radiferous capsule",
+      "item.uranium.radiferouscapsuleanalysed": "validated Radiferous capsule",
       "item.uranium.validanalysis": "Valid analysis",
       "item.uranium.noncompliantanalysis": "Non-compliant analysis",
       "item.uranium.encapsulatingunit": "Encapsulating unit",
@@ -6788,8 +6775,7 @@
       "gui.uranium.xr_fanalysergui.label_out1": "Rep.",
       "gui.uranium.xr_fanalysergui.label_fe": "FE",
       "gui.uranium.xr_fanalysergui.label_title": "XRF ANALYSER",
-      "item.uranium.invalidradiferouscapsule": "Invalid radiferous capsule",
-      "item.uranium.invalidanalysis": "Invalid analysis"
+      "item.uranium.invalidradiferouscapsule": "Invalid radiferous capsule"
     }
   },
   "metadata": {
