@@ -22,6 +22,8 @@ import java.util.function.Function;
 @EventBusSubscriber
 public class UraniumModItems {
 	public static final DeferredRegister.Items REGISTRY = DeferredRegister.createItems(UraniumMod.MODID);
+	public static final DeferredItem<Item> INVALIDRADIFEROUSCAPSULE;
+	public static final DeferredItem<Item> INVALIDANALYSIS;
 	public static final DeferredItem<Item> STEEL;
 	public static final DeferredItem<Item> CENTRIFUGE;
 	public static final DeferredItem<Item> DEPLETEDURANIUM;
@@ -143,6 +145,8 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> ENCAPSULATINGUNIT;
 	public static final DeferredItem<Item> XR_FANALYSER;
 	static {
+		INVALIDRADIFEROUSCAPSULE = register("invalidradiferouscapsule", InvalidradiferouscapsuleItem::new);
+		INVALIDANALYSIS = register("invalidanalysis", InvalidanalysisItem::new);
 		STEEL = register("steel", SteelItem::new);
 		CENTRIFUGE = block(UraniumModBlocks.CENTRIFUGE, new Item.Properties().stacksTo(16));
 		DEPLETEDURANIUM = register("depleteduranium", DepleteduraniumItem::new);

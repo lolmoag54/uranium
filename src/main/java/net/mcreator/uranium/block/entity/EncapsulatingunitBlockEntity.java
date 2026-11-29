@@ -1,31 +1,36 @@
 package net.mcreator.uranium.block.entity;
 
+import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
+
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 
+import net.mcreator.uranium.world.inventory.EncapsulatingunitguiMenu;
 import net.mcreator.uranium.init.UraniumModBlockEntities;
 
 import javax.annotation.Nullable;
 
 import java.util.stream.IntStream;
 
+import io.netty.buffer.Unpooled;
+
 public class EncapsulatingunitBlockEntity extends RandomizableContainerBlockEntity implements WorldlyContainer {
-	private NonNullList<ItemStack> stacks = NonNullList.withSize(9, ItemStack.EMPTY);
+	private NonNullList<ItemStack> stacks = NonNullList.withSize(3, ItemStack.EMPTY);
 
 	public EncapsulatingunitBlockEntity(BlockPos position, BlockState state) {
 		super(UraniumModBlockEntities.ENCAPSULATINGUNIT.get(), position, state);
@@ -37,6 +42,7 @@ public class EncapsulatingunitBlockEntity extends RandomizableContainerBlockEnti
 		if (!this.tryLoadLootTable(valueInput))
 			this.stacks = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
 		ContainerHelper.loadAllItems(valueInput, this.stacks);
+		valueInput.child("energyStorage").ifPresent(input -> energyStorage.deserialize(input));
 	}
 
 	@Override
@@ -44,6 +50,7 @@ public class EncapsulatingunitBlockEntity extends RandomizableContainerBlockEnti
 		super.saveAdditional(valueOutput);
 		if (!this.trySaveLootTable(valueOutput))
 			ContainerHelper.saveAllItems(valueOutput, this.stacks);
+		energyStorage.serialize(valueOutput.child("energyStorage"));
 	}
 
 	@Override
@@ -76,7 +83,7 @@ public class EncapsulatingunitBlockEntity extends RandomizableContainerBlockEnti
 
 	@Override
 	public AbstractContainerMenu createMenu(int id, Inventory inventory) {
-		return ChestMenu.threeRows(id, inventory);
+		return new EncapsulatingunitguiMenu(id, inventory, new FriendlyByteBuf(Unpooled.buffer()).writeBlockPos(this.worldPosition));
 	}
 
 	@Override
@@ -96,6 +103,8 @@ public class EncapsulatingunitBlockEntity extends RandomizableContainerBlockEnti
 
 	@Override
 	public boolean canPlaceItem(int index, ItemStack stack) {
+		if (index == 2)
+			return false;
 		return true;
 	}
 
@@ -111,6 +120,22 @@ public class EncapsulatingunitBlockEntity extends RandomizableContainerBlockEnti
 
 	@Override
 	public boolean canTakeItemThroughFace(int index, ItemStack itemstack, Direction direction) {
+		if (index == 0)
+			return false;
+		if (index == 1)
+			return false;
 		return true;
+	}
+
+	private final SimpleEnergyHandler energyStorage = new SimpleEnergyHandler(20000, 200, 200, 0) {
+		@Override
+		protected void onEnergyChanged(int previousAmount) {
+			setChanged();
+			level.sendBlockUpdated(worldPosition, level.getBlockState(worldPosition), level.getBlockState(worldPosition), 2);
+		}
+	};
+
+	public SimpleEnergyHandler getEnergyStorage() {
+		return energyStorage;
 	}
 }

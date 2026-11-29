@@ -1,6 +1,188 @@
 {
   "mod_elements": [
     {
+      "name": "Encapsulatingunitgui",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "encapsulatingunitgui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/client/gui/EncapsulatingunitguiScreen.java",
+          "src/main/java/net/mcreator/uranium/world/inventory/EncapsulatingunitguiMenu.java"
+        ]
+      },
+      "path": "~/machines/encapsulating unit"
+    },
+    {
+      "name": "XRFanalysergui",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "xr_fanalysergui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/world/inventory/XRFanalyserguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/XRFanalyserguiScreen.java"
+        ]
+      },
+      "path": "~/machines/XRF analyser"
+    },
+    {
+      "name": "Rcencapprogress",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "rcencapprogress",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/RcencapprogressProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "number"
+      },
+      "path": "~/machines/encapsulating unit"
+    },
+    {
+      "name": "Rcxrfprogress",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "rcxrfprogress",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/RcxrfprogressProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "number"
+      },
+      "path": "~/machines/XRF analyser"
+    },
+    {
+      "name": "Rcencaptick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "rcencaptick",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/RcencaptickProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ]
+      },
+      "path": "~/machines/encapsulating unit"
+    },
+    {
+      "name": "Rcxrftick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "rcxrftick",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/RcxrftickProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ]
+      },
+      "path": "~/machines/XRF analyser"
+    },
+    {
+      "name": "Invalidradiferouscapsule",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "invalidradiferouscapsule",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/invalidradiferouscapsule.json",
+          "src/main/java/net/mcreator/uranium/item/InvalidradiferouscapsuleItem.java",
+          "src/main/resources/assets/uranium/items/invalidradiferouscapsule.json"
+        ]
+      }
+    },
+    {
+      "name": "Invalidanalysis",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "invalidanalysis",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/invalidanalysis.json",
+          "src/main/resources/assets/uranium/items/invalidanalysis.json",
+          "src/main/java/net/mcreator/uranium/item/InvalidanalysisItem.java"
+        ]
+      }
+    },
+    {
       "name": "Steel",
       "type": "item",
       "compiles": true,
@@ -6210,6 +6392,7 @@
           "src/main/resources/assets/uranium/models/block/xr_fanalyser.json",
           "src/main/resources/assets/uranium/items/xr_fanalyser.json",
           "src/main/resources/data/uranium/loot_table/blocks/xr_fanalyser.json",
+          "src/main/java/net/mcreator/uranium/block/entity/XRFanalyserBlockEntity.java",
           "src/main/resources/assets/uranium/blockstates/xr_fanalyser.json",
           "src/main/java/net/mcreator/uranium/block/XRFanalyserBlock.java"
         ]
@@ -6595,7 +6778,18 @@
       "item.uranium.validanalysis": "Valid analysis",
       "item.uranium.noncompliantanalysis": "Non-compliant analysis",
       "item.uranium.encapsulatingunit": "Encapsulating unit",
-      "item.uranium.xr_fanalyser": "XRF analyser"
+      "item.uranium.xr_fanalyser": "XRF analyser",
+      "gui.uranium.encapsulatingunitgui.label_in0": "Caps.",
+      "gui.uranium.encapsulatingunitgui.label_in1": "Cryst.",
+      "gui.uranium.encapsulatingunitgui.label_title": "ENCAPSULATING UNIT",
+      "gui.uranium.encapsulatingunitgui.label_fe": "FE",
+      "gui.uranium.xr_fanalysergui.label_in": "Capsule",
+      "gui.uranium.xr_fanalysergui.label_out0": "Caps.",
+      "gui.uranium.xr_fanalysergui.label_out1": "Rep.",
+      "gui.uranium.xr_fanalysergui.label_fe": "FE",
+      "gui.uranium.xr_fanalysergui.label_title": "XRF ANALYSER",
+      "item.uranium.invalidradiferouscapsule": "Invalid radiferous capsule",
+      "item.uranium.invalidanalysis": "Invalid analysis"
     }
   },
   "metadata": {

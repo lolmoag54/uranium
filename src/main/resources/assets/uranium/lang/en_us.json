@@ -211,5 +211,16 @@
   "item.uranium.validanalysis": "Valid analysis",
   "item.uranium.noncompliantanalysis": "Non-compliant analysis",
   "item.uranium.encapsulatingunit": "Encapsulating unit",
-  "item.uranium.xr_fanalyser": "XRF analyser"
+  "item.uranium.xr_fanalyser": "XRF analyser",
+  "gui.uranium.encapsulatingunitgui.label_in0": "Caps.",
+  "gui.uranium.encapsulatingunitgui.label_in1": "Cryst.",
+  "gui.uranium.encapsulatingunitgui.label_title": "ENCAPSULATING UNIT",
+  "gui.uranium.encapsulatingunitgui.label_fe": "FE",
+  "gui.uranium.xr_fanalysergui.label_in": "Capsule",
+  "gui.uranium.xr_fanalysergui.label_out0": "Caps.",
+  "gui.uranium.xr_fanalysergui.label_out1": "Rep.",
+  "gui.uranium.xr_fanalysergui.label_fe": "FE",
+  "gui.uranium.xr_fanalysergui.label_title": "XRF ANALYSER",
+  "item.uranium.invalidradiferouscapsule": "Invalid radiferous capsule",
+  "item.uranium.invalidanalysis": "Invalid analysis"
 }
