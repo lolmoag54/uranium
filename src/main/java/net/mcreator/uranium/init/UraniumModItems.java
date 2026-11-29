@@ -141,6 +141,7 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> VALIDANALYSIS;
 	public static final DeferredItem<Item> NONCOMPLIANTANALYSIS;
 	public static final DeferredItem<Item> ENCAPSULATINGUNIT;
+	public static final DeferredItem<Item> XR_FANALYSER;
 	static {
 		STEEL = register("steel", SteelItem::new);
 		CENTRIFUGE = block(UraniumModBlocks.CENTRIFUGE, new Item.Properties().stacksTo(16));
@@ -261,6 +262,7 @@ public class UraniumModItems {
 		VALIDANALYSIS = register("validanalysis", ValidanalysisItem::new);
 		NONCOMPLIANTANALYSIS = register("noncompliantanalysis", NoncompliantanalysisItem::new);
 		ENCAPSULATINGUNIT = block(UraniumModBlocks.ENCAPSULATINGUNIT);
+		XR_FANALYSER = block(UraniumModBlocks.XR_FANALYSER);
 	}
 
 	// Start of user code block custom items

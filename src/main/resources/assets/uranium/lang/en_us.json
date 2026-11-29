@@ -210,5 +210,6 @@
   "item.uranium.radiferouscapsuleanalysed": "analysed Radiferous capsule",
   "item.uranium.validanalysis": "Valid analysis",
   "item.uranium.noncompliantanalysis": "Non-compliant analysis",
-  "item.uranium.encapsulatingunit": "Encapsulating unit"
+  "item.uranium.encapsulatingunit": "Encapsulating unit",
+  "item.uranium.xr_fanalyser": "XRF analyser"
 }

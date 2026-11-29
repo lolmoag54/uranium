@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "uranium:block/xr_fanalyser"
+    },
+    "facing=east": {
+      "model": "uranium:block/xr_fanalyser",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "uranium:block/xr_fanalyser",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "uranium:block/xr_fanalyser",
+      "y": 270
+    }
+  }
+}

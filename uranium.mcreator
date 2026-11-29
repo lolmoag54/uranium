@@ -6197,6 +6197,24 @@
         ]
       },
       "path": "~/machines/encapsulating unit"
+    },
+    {
+      "name": "XRFanalyser",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "xr_fanalyser",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/xr_fanalyser.json",
+          "src/main/resources/assets/uranium/models/block/xr_fanalyser.json",
+          "src/main/resources/assets/uranium/items/xr_fanalyser.json",
+          "src/main/resources/data/uranium/loot_table/blocks/xr_fanalyser.json",
+          "src/main/resources/assets/uranium/blockstates/xr_fanalyser.json",
+          "src/main/java/net/mcreator/uranium/block/XRFanalyserBlock.java"
+        ]
+      },
+      "path": "~/machines/XRF analyser"
     }
   ],
   "variable_elements": [
@@ -6238,6 +6256,7 @@
       "~Enriched_uranium_armorArmor@CUSTOM:Enricheduranium"
     ],
     "BLOCKS:minecraft:mineable/pickaxe": [
+      "~XRFanalyser@CUSTOM:XRFanalyser",
       "~Encapsulatingunit@CUSTOM:Encapsulatingunit",
       "~Closedindustrialprocessingunit@CUSTOM:Closedindustrialprocessingunit",
       "~Splitter@CUSTOM:Splitter",
@@ -6575,7 +6594,8 @@
       "item.uranium.radiferouscapsuleanalysed": "analysed Radiferous capsule",
       "item.uranium.validanalysis": "Valid analysis",
       "item.uranium.noncompliantanalysis": "Non-compliant analysis",
-      "item.uranium.encapsulatingunit": "Encapsulating unit"
+      "item.uranium.encapsulatingunit": "Encapsulating unit",
+      "item.uranium.xr_fanalyser": "XRF analyser"
     }
   },
   "metadata": {
