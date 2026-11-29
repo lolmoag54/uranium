@@ -14,16 +14,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.BlockPos;
 
 import net.mcreator.uranium.init.UraniumModItems;
-import net.mcreator.uranium.init.UraniumModBlocks;
 
 public class RcciputickProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z) {
-		if ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == UraniumModBlocks.CLOSEDINDUSTRIALPROCESSINGUNIT.get()) {
-			if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).copy()).getItem() == UraniumModItems.PITCHBLENDECONCENTRATE.get()) {
-				PoudreradiferecraftProcedure.execute(world, x, y, z);
-			} else if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).copy()).getItem() == Blocks.SAND.asItem()) {
-				SiliciumcraftProcedure.execute(world, x, y, z);
-			}
+		if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).copy()).getItem() == UraniumModItems.PITCHBLENDECONCENTRATE.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).getCount() <= 63) {
+			PoudreradiferecraftProcedure.execute(world, x, y, z);
+		} else if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).copy()).getItem() == Blocks.SAND.asItem() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).getCount() <= 63) {
+			SiliciumcraftProcedure.execute(world, x, y, z);
+		} else {
 			{
 				int _value = 0;
 				BlockPos _pos = BlockPos.containing(x, y, z);

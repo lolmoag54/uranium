@@ -5829,13 +5829,13 @@
       "registry_name": "closedindustrialprocessingunit",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/ClosedindustrialprocessingunitBlock.java",
-          "src/main/resources/assets/uranium/models/block/closedindustrialprocessingunit.json",
+          "src/main/resources/assets/uranium/items/closedindustrialprocessingunit.json",
+          "src/main/resources/assets/uranium/blockstates/closedindustrialprocessingunit.json",
           "src/main/resources/assets/uranium/models/item/closedindustrialprocessingunit.json",
+          "src/main/java/net/mcreator/uranium/block/ClosedindustrialprocessingunitBlock.java",
           "src/main/java/net/mcreator/uranium/block/entity/ClosedindustrialprocessingunitBlockEntity.java",
           "src/main/resources/data/uranium/loot_table/blocks/closedindustrialprocessingunit.json",
-          "src/main/resources/assets/uranium/blockstates/closedindustrialprocessingunit.json",
-          "src/main/resources/assets/uranium/items/closedindustrialprocessingunit.json"
+          "src/main/resources/assets/uranium/models/block/closedindustrialprocessingunit.json"
         ]
       },
       "path": "~/machines/cipu"
@@ -6441,9 +6441,9 @@
       "~Enriched_uranium_armorArmor@CUSTOM:Enricheduranium"
     ],
     "BLOCKS:minecraft:mineable/pickaxe": [
+      "~Closedindustrialprocessingunit@CUSTOM:Closedindustrialprocessingunit",
       "~XRFanalyser@CUSTOM:XRFanalyser",
       "~Encapsulatingunit@CUSTOM:Encapsulatingunit",
-      "~Closedindustrialprocessingunit@CUSTOM:Closedindustrialprocessingunit",
       "~Splitter@CUSTOM:Splitter",
       "~Calcinationfurnace@CUSTOM:Calcinationfurnace",
       "~Reprocessingplant@CUSTOM:Reprocessingplant",
@@ -6498,8 +6498,8 @@
       "~Centrifuge@CUSTOM:Centrifuge"
     ],
     "BLOCKS:minecraft:needs_iron_tool": [
-      "~Encapsulatingunit@CUSTOM:Encapsulatingunit",
       "~Closedindustrialprocessingunit@CUSTOM:Closedindustrialprocessingunit",
+      "~Encapsulatingunit@CUSTOM:Encapsulatingunit",
       "~Splitter@CUSTOM:Splitter",
       "~Calcinationfurnace@CUSTOM:Calcinationfurnace",
       "~Reprocessingplant@CUSTOM:Reprocessingplant",
@@ -6798,22 +6798,22 @@
     "files": [
       "src/main/java/net/mcreator/uranium/init/EntityAnimationFactory.java",
       "src/main/java/net/mcreator/uranium/client/AnimatedEntityRenderers.java",
-      "src/main/java/net/mcreator/uranium/init/UraniumModFluidTypes.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModFluids.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModFluidTypes.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModMenus.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModScreens.java",
       "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
-      "src/main/java/net/mcreator/uranium/init/UraniumModMenus.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlocks.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlockEntities.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModItems.java",
-      "src/main/java/net/mcreator/uranium/init/UraniumModEntityRenderers.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntities.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModEntityRenderers.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java",
       "src/main/resources/META-INF/neoforge.mods.toml",
       "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
-      "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
-      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java",
-      "src/main/resources/pack.mcmeta",
       "src/main/java/net/mcreator/uranium/UraniumMod.java",
+      "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
+      "src/main/resources/pack.mcmeta",
       "src/main/resources/META-INF/accesstransformer.cfg"
     ]
   },
