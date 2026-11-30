@@ -82,6 +82,11 @@ public class XRFanalyserBlockEntity extends RandomizableContainerBlockEntity imp
 	}
 
 	@Override
+	public int getMaxStackSize() {
+		return 64;
+	}
+
+	@Override
 	public AbstractContainerMenu createMenu(int id, Inventory inventory) {
 		return new XRFanalyserguiMenu(id, inventory, new FriendlyByteBuf(Unpooled.buffer()).writeBlockPos(this.worldPosition));
 	}

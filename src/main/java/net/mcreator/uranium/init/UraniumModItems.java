@@ -139,8 +139,6 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> EMPTYCAPSULE;
 	public static final DeferredItem<Item> RDIDEROUSCAPSULE;
 	public static final DeferredItem<Item> RADIFEROUSCAPSULEANALYSED;
-	public static final DeferredItem<Item> VALIDANALYSIS;
-	public static final DeferredItem<Item> NONCOMPLIANTANALYSIS;
 	public static final DeferredItem<Item> ENCAPSULATINGUNIT;
 	public static final DeferredItem<Item> XR_FANALYSER;
 	public static final DeferredItem<Item> RAWRADIUMORE;
@@ -262,8 +260,6 @@ public class UraniumModItems {
 		EMPTYCAPSULE = register("emptycapsule", EmptycapsuleItem::new);
 		RDIDEROUSCAPSULE = register("rdiderouscapsule", RdiderouscapsuleItem::new);
 		RADIFEROUSCAPSULEANALYSED = register("radiferouscapsuleanalysed", RadiferouscapsuleanalysedItem::new);
-		VALIDANALYSIS = register("validanalysis", ValidanalysisItem::new);
-		NONCOMPLIANTANALYSIS = register("noncompliantanalysis", NoncompliantanalysisItem::new);
 		ENCAPSULATINGUNIT = block(UraniumModBlocks.ENCAPSULATINGUNIT);
 		XR_FANALYSER = block(UraniumModBlocks.XR_FANALYSER);
 		RAWRADIUMORE = register("rawradiumore", RawradiumoreItem::new);

@@ -40,8 +40,6 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.EMPTYCAPSULE.get());
 				tabData.accept(UraniumModItems.RDIDEROUSCAPSULE.get());
 				tabData.accept(UraniumModItems.RADIFEROUSCAPSULEANALYSED.get());
-				tabData.accept(UraniumModItems.VALIDANALYSIS.get());
-				tabData.accept(UraniumModItems.NONCOMPLIANTANALYSIS.get());
 				tabData.accept(UraniumModBlocks.ENCAPSULATINGUNIT.get().asItem());
 				tabData.accept(UraniumModBlocks.XR_FANALYSER.get().asItem());
 				tabData.accept(UraniumModItems.RAWRADIUMORE.get());

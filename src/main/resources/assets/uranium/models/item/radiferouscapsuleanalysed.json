@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "uranium:item/diamond_sword_1"
+    "layer0": "uranium:item/validated_capsul"
   }
 }

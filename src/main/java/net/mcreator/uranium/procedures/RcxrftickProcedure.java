@@ -27,72 +27,62 @@ import net.mcreator.uranium.init.UraniumModItems;
 public class RcxrftickProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z) {
 		if (!world.isClientSide()) {
-			if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).copy()).getItem() == UraniumModItems.RDIDEROUSCAPSULE.get() && (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).copy()).getItem() == Blocks.AIR.asItem()
-					&& (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == Blocks.AIR.asItem() && getEnergyStored(world, BlockPos.containing(x, y, z), null) >= 40) {
-				if (world instanceof ILevelExtension _ext) {
-					if (_ext.getCapability(Capabilities.Energy.BLOCK, BlockPos.containing(x, y, z), null) instanceof EnergyHandler _energyHandler) {
-						try (var _tx = Transaction.openRoot()) {
-							_energyHandler.extract(40, _tx);
-							_tx.commit();
+			if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).copy()).getItem() == UraniumModItems.RDIDEROUSCAPSULE.get()
+					&& ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).copy()).getItem() == UraniumModItems.RADIFEROUSCAPSULEANALYSED.get()
+							|| (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).copy()).getItem() == Blocks.AIR.asItem())
+					&& ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == UraniumModItems.INVALIDRADIFEROUSCAPSULE.get()
+							|| (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == Blocks.AIR.asItem())
+					&& getEnergyStored(world, BlockPos.containing(x, y, z), null) >= 40) {
+				if (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).getCount() <= 63 && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() <= 63) {
+					if (world instanceof ILevelExtension _ext) {
+						if (_ext.getCapability(Capabilities.Energy.BLOCK, BlockPos.containing(x, y, z), null) instanceof EnergyHandler _energyHandler) {
+							try (var _tx = Transaction.openRoot()) {
+								_energyHandler.extract(40, _tx);
+								_tx.commit();
+							}
 						}
 					}
-				}
-				if ((getPropertyByName((world.getBlockState(BlockPos.containing(x, y, z))), "analysing") instanceof IntegerProperty _getip10 ? (world.getBlockState(BlockPos.containing(x, y, z))).getValue(_getip10) : -1) >= 100) {
-					if (world instanceof ServerLevel _serverLevel) {
-						BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
-						if (_be instanceof Container _container) {
-							_container.getItem(0).shrink(1);
-						}
-					}
-					if (Mth.nextDouble(RandomSource.create(), 1, 10) <= 7) {
+					if ((getPropertyByName((world.getBlockState(BlockPos.containing(x, y, z))), "analysing") instanceof IntegerProperty _getip16 ? (world.getBlockState(BlockPos.containing(x, y, z))).getValue(_getip16) : -1) >= 100) {
 						if (world instanceof ServerLevel _serverLevel) {
 							BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
 							if (_be instanceof Container _container) {
-								ItemStack _setstack = new ItemStack(UraniumModItems.RADIFEROUSCAPSULEANALYSED.get()).copy();
-								_setstack.setCount(1);
-								_container.setItem(1, _setstack);
+								_container.getItem(0).shrink(1);
 							}
 						}
-						if (world instanceof ServerLevel _serverLevel) {
-							BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
-							if (_be instanceof Container _container) {
-								ItemStack _setstack = new ItemStack(UraniumModItems.VALIDANALYSIS.get()).copy();
-								_setstack.setCount(1);
-								_container.setItem(2, _setstack);
+						if (Mth.nextDouble(RandomSource.create(), 1, 10) <= 6) {
+							if (world instanceof ServerLevel _serverLevel) {
+								BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
+								if (_be instanceof Container _container) {
+									ItemStack _setstack = new ItemStack(UraniumModItems.RADIFEROUSCAPSULEANALYSED.get()).copy();
+									_setstack.setCount(itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).getCount() + 1);
+									_container.setItem(1, _setstack);
+								}
 							}
+						} else {
+							if (world instanceof ServerLevel _serverLevel) {
+								BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
+								if (_be instanceof Container _container) {
+									ItemStack _setstack = new ItemStack(UraniumModItems.INVALIDRADIFEROUSCAPSULE.get()).copy();
+									_setstack.setCount(itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() + 1);
+									_container.setItem(2, _setstack);
+								}
+							}
+						}
+						{
+							int _value = 0;
+							BlockPos _pos = BlockPos.containing(x, y, z);
+							BlockState _bs = world.getBlockState(_pos);
+							if (_bs.getBlock().getStateDefinition().getProperty("analysing") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+								world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
 						}
 					} else {
-						if (world instanceof ServerLevel _serverLevel) {
-							BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
-							if (_be instanceof Container _container) {
-								ItemStack _setstack = new ItemStack(UraniumModItems.INVALIDRADIFEROUSCAPSULE.get()).copy();
-								_setstack.setCount(1);
-								_container.setItem(1, _setstack);
-							}
+						{
+							int _value = (getPropertyByName((world.getBlockState(BlockPos.containing(x, y, z))), "analysing") instanceof IntegerProperty _getip25 ? (world.getBlockState(BlockPos.containing(x, y, z))).getValue(_getip25) : -1) + 1;
+							BlockPos _pos = BlockPos.containing(x, y, z);
+							BlockState _bs = world.getBlockState(_pos);
+							if (_bs.getBlock().getStateDefinition().getProperty("analysing") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+								world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
 						}
-						if (world instanceof ServerLevel _serverLevel) {
-							BlockEntity _be = _serverLevel.getBlockEntity(BlockPos.containing(x, y, z));
-							if (_be instanceof Container _container) {
-								ItemStack _setstack = new ItemStack(UraniumModItems.NONCOMPLIANTANALYSIS.get()).copy();
-								_setstack.setCount(1);
-								_container.setItem(2, _setstack);
-							}
-						}
-					}
-					{
-						int _value = 0;
-						BlockPos _pos = BlockPos.containing(x, y, z);
-						BlockState _bs = world.getBlockState(_pos);
-						if (_bs.getBlock().getStateDefinition().getProperty("analysing") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
-							world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
-					}
-				} else {
-					{
-						int _value = (getPropertyByName((world.getBlockState(BlockPos.containing(x, y, z))), "analysing") instanceof IntegerProperty _getip19 ? (world.getBlockState(BlockPos.containing(x, y, z))).getValue(_getip19) : -1) + 1;
-						BlockPos _pos = BlockPos.containing(x, y, z);
-						BlockState _bs = world.getBlockState(_pos);
-						if (_bs.getBlock().getStateDefinition().getProperty("analysing") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
-							world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
 					}
 				}
 			} else {

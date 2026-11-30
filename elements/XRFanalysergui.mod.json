@@ -139,7 +139,7 @@
         "data": {
           "name": "label_out0",
           "text": {
-            "fixedValue": "Caps."
+            "fixedValue": "Good."
           },
           "color": {
             "value": -3550246,
@@ -169,7 +169,7 @@
         "data": {
           "name": "label_out1",
           "text": {
-            "fixedValue": "Rep."
+            "fixedValue": "Wrong."
           },
           "color": {
             "value": -3550246,

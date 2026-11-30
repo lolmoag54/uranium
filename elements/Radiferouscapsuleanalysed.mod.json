@@ -3,7 +3,7 @@
   "_type": "item",
   "definition": {
     "renderType": 0,
-    "texture": "diamond_sword_1",
+    "texture": "validated_capsul",
     "customModelName": "Normal",
     "guiTexture": "",
     "customProperties": {},
