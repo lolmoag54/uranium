@@ -32,6 +32,10 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.CraftingMenu;
+import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.inventory.Slot;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -41,6 +45,8 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -85,11 +91,14 @@ public final class UraniumTechTree {
     public static final class TechTree {
         public static final String MODID = "uranium";
 
-        // Ordre de progression : Radium (1) -> Uranium (2) -> Plutonium (3)
-        public static final TechSystem SYS_RADIUM    = new TechSystem("radium",    "Radium",    0xFF47E5A6, "radiferouscrystal", 1);
-        public static final TechSystem SYS_URANIUM   = new TechSystem("uranium",   "Uranium",   0xFF7BE83A, "enricheduranium",   2);
-        public static final TechSystem SYS_PLUTONIUM = new TechSystem("plutonium", "Plutonium", 0xFFFF6A4D, "plutoniumdioxide",  3);
-        public static final List<TechSystem> SYSTEMS = List.of(SYS_RADIUM, SYS_URANIUM, SYS_PLUTONIUM);
+        // Ordre de progression : Metals (1) -> Thorium (2) -> Uranium (3) -> Radium (4) -> Plutonium (5)
+        // Les colonnes des noeuds sont locales a chaque systeme ; off() ajoute le decalage pour aligner les systemes de gauche a droite.
+        public static final TechSystem SYS_METALS    = new TechSystem("metals",    "Metals",    0xFF9AA4B0, "steel",                  1);
+        public static final TechSystem SYS_THORIUM   = new TechSystem("thorium",   "Thorium",   0xFF4DA3FF, "minecraft:glowstone_dust", 2);
+        public static final TechSystem SYS_RADIUM    = new TechSystem("radium",    "Radium",    0xFF47E5A6, "radiferouscrystal", 4);
+        public static final TechSystem SYS_URANIUM   = new TechSystem("uranium",   "Uranium",   0xFF7BE83A, "enricheduranium",   3);
+        public static final TechSystem SYS_PLUTONIUM = new TechSystem("plutonium", "Plutonium", 0xFFFF6A4D, "plutoniumdioxide",  5);
+        public static final List<TechSystem> SYSTEMS = List.of(SYS_METALS, SYS_THORIUM, SYS_URANIUM, SYS_RADIUM, SYS_PLUTONIUM);
 
         static final Category MINERAI    = new Category("ores",       "Ores",      0xFF2FC4B2);
         static final Category MATIERE    = new Category("materials",  "Materials", 0xFF6FCF3A);
@@ -109,13 +118,18 @@ public final class UraniumTechTree {
 
         static {
             // =========================================================================
-            // 1. SYSTÈME RADIUM (rangées 0..4, colonnes 0..12)
+            // 4. SYSTÈME RADIUM (rangées 0..4, colonnes 0..12)
             // =========================================================================
-            auto("start", "enricheduranium", "Welcome", "Thanks for using our mod.", 0, 1, NUCLEAIRE, SYS_RADIUM);
+            auto("start", "enricheduranium", "Welcome", "Thanks for using our mod.", 0, 4, NUCLEAIRE, SYS_METALS);
+
+            // =========================================================================
+            // SYSTEME METALS (acier et plomb) : colonnes locales 0..3
+            // SYSTEME THORIUM : aucun noeud pour l'instant (colonnes locales 0..4, a remplir quand les objets existent)
+            // =========================================================================
 
             // Branche Radium : Pechblende -> Poudre -> Séparateur -> Concentré -> Unité -> Cristalliseur
-            add("pitch_ore", "rawradiumore", "Raw radium ore", "Radioactive ore.", 1, 0, MINERAI, SYS_RADIUM, "start");
-            add("pitch", "penchblende", "Pitchblende", "Radioactive mineral. The crusher can grind it.", 2, 0, MATIERE, SYS_RADIUM, "pitch_ore");
+            
+            add("pitch", "penchblende", "Pitchblende", "Radioactive mineral. The crusher can grind it.", 1, 0, MATIERE, SYS_RADIUM, "gate_uranium");
             add("powder", "powderedfertilizedsoil", "Pitchblende powder", "Ground pitchblende.", 3, 0, MATIERE, SYS_RADIUM, "pitch", "crusher");
             add("splitter", "splitter", "Mineral separator", "Splits powder into concentrate and rock. Needs FE, heat and water.", 4, 0, MACHINE, SYS_RADIUM, "powder");
             add("conc", "pitchblendeconcentrate", "Pitchblende concentrate", "Concentrated output of the mineral separator.", 5, 0, NUCLEAIRE, SYS_RADIUM, "splitter");
@@ -127,8 +141,8 @@ public final class UraniumTechTree {
             add("ram", "random_acces_memory", "Random access memory", "Electronic memory component.", 8, 1, MACHINE, SYS_RADIUM, "silicon");
 
             // Fioles & Cristallisation
-            add("empty_vial", "emptyvial", "Empty vial", "Glass sample vial for chemical handling.", 1, 2, MATIERE, SYS_RADIUM, "start");
-            add("sterile_vial", "sterilized_water_vial", "Sterilized water vial", "Sterile water vial.", 2, 2, FLUIDE, SYS_RADIUM, "empty_vial");
+            add("empty_vial", "emptyvial", "Empty vial", "Glass sample vial for chemical handling.", 4, 11, MATIERE, SYS_URANIUM, "hammer");
+            add("sterile_vial", "sterilized_water_vial", "Sterilized water vial", "Sterile water vial.", 5, 11, FLUIDE, SYS_URANIUM, "empty_vial");
             add("liquified_conc", "liquified_radiferouscencentrate", "Liquified radiferous concentrate", "Concentrate dissolved in a water vial (brewing stand).", 7, 2, FLUIDE, SYS_RADIUM, "radiferous_conc", "empty_vial");
             add("crystallizer", "crystallizer", "Crystallizer", "Grows crystalline compounds from processed materials.", 6, 2, MACHINE, SYS_RADIUM, "conc", "closed");
             add("crystal_base", "crystaliserbase", "Crystallizer base", "Seed base consumed by the crystallizer.", 7, 3, MATIERE, SYS_RADIUM, "crystallizer");
@@ -142,26 +156,30 @@ public final class UraniumTechTree {
             add("valid_capsule", "radiferouscapsuleanalysed", "Validated capsule", "Radiferous capsule that passed the XRF analysis.", 12, 1, NUCLEAIRE, SYS_RADIUM, "xrf");
             add("invalid_capsule", "invalidradiferouscapsule", "Invalid capsule", "Radiferous capsule that failed the XRF analysis.", 12, 3, MATIERE, SYS_RADIUM, "xrf");
 
+            // Fin de la branche Radium (pour l'instant) : minerai de radium brut, puis chasse pour passer au Plutonium
+            add("pitch_ore", "rawradiumore", "Raw radium ore", "Radioactive ore.", 13, 2, MINERAI, SYS_RADIUM, "valid_capsule");
+            kill("gate_radium", "crystalstagspawnegg", "Crystal stag hunt", "Defeat a crystal stag to unlock the plutonium tier.", 14, 2, NUCLEAIRE, SYS_RADIUM, "crystalstag", "pitch_ore");
+
             // Portail Wasteland
-            add("portal", "radioactivewasteland", "Wasteland portal igniter", "Opens the portal to the radioactive wasteland.", 1, 4, NUCLEAIRE, SYS_RADIUM, "start");
+            add("portal", "radioactivewasteland", "Wasteland portal igniter", "Opens the portal to the radioactive wasteland.", 1, 4, NUCLEAIRE, SYS_RADIUM, "gate_uranium");
 
             // =========================================================================
-            // 2. SYSTÈME URANIUM (rangées 6..18, colonnes 1..11)
+            // 3. SYSTÈME URANIUM (rangées 6..18, colonnes 1..11)
             // =========================================================================
             // Minerais de base (colonne 1)
-            add("raw", "rawuranium", "Raw uranium ore", "Mine raw uranium ore.", 1, 7, MINERAI, SYS_URANIUM, "start");
-            add("raw_deep", "rawuranium_deepslate", "Deepslate uranium ore", "Raw uranium ore found in deepslate.", 1, 8, MINERAI, SYS_URANIUM, "start");
-            add("fluorite", "fluorite_ore", "Fluorite ore", "Mine fluorite to get fluoride.", 1, 10, MINERAI, SYS_URANIUM, "start");
-            add("fluorite_deep", "deepslate_fluorite_ore", "Deepslate fluorite ore", "Fluorite ore found in deepslate.", 1, 11, MINERAI, SYS_URANIUM, "start");
-            add("leadore", "leadore", "Lead ore", "Needed for pellets and the reactor.", 1, 13, MINERAI, SYS_URANIUM, "start");
-            add("steel", "steel", "Steel", "Strong alloy.", 1, 15, METAL, SYS_URANIUM, "start");
-            add("zicron_ore", "zicron_ore", "Zicron ore", "Source of raw zirconium.", 1, 17, MINERAI, SYS_URANIUM, "start");
-            add("solar", "solarpanel", "Solar panel", "Begin renewable energy.", 1, 18, ENERGIE, SYS_URANIUM, "start");
+            add("raw", "rawuranium", "Raw uranium ore", "Mine raw uranium ore.", 1, 7, MINERAI, SYS_URANIUM, "hammer");
+            add("raw_deep", "rawuranium_deepslate", "Deepslate uranium ore", "Raw uranium ore found in deepslate.", 1, 8, MINERAI, SYS_URANIUM, "hammer");
+            add("fluorite", "fluorite_ore", "Fluorite ore", "Mine fluorite to get fluoride.", 1, 10, MINERAI, SYS_URANIUM, "hammer");
+            add("fluorite_deep", "deepslate_fluorite_ore", "Deepslate fluorite ore", "Fluorite ore found in deepslate.", 1, 11, MINERAI, SYS_URANIUM, "hammer");
+            add("leadore", "leadore", "Lead ore", "Needed for pellets and the reactor.", 1, 0, MINERAI, SYS_METALS, "start");
+            add("steel", "steel", "Steel", "Strong alloy.", 1, 3, METAL, SYS_METALS, "start");
+            add("zicron_ore", "zicron_ore", "Zicron ore", "Source of raw zirconium.", 1, 17, MINERAI, SYS_URANIUM, "hammer");
+            add("solar", "solarpanel", "Solar panel", "Begin renewable energy.", 1, 18, ENERGIE, SYS_URANIUM, "hammer");
 
             // Traitement Uranium -> Yellowcake -> UF6 (rangées 7..8)
             add("crusher", "crusher", "Crusher", "Crushes raw uranium ore.", 2, 7, MACHINE, SYS_URANIUM, "raw", "raw_deep");
             add("crushed", "cruched_rawuranium", "Crushed uranium", "Output of the crusher.", 3, 7, MATIERE, SYS_URANIUM, "crusher");
-            add("sulfuric", "sulfuricacid_bucket", "Sulfuric acid", "Corrosive liquid bucket used to treat crushed uranium.", 3, 8, FLUIDE, SYS_URANIUM, "start");
+            add("sulfuric", "sulfuricacid_bucket", "Sulfuric acid", "Corrosive liquid bucket used to treat crushed uranium.", 3, 8, FLUIDE, SYS_URANIUM, "hammer");
             add("yellowcake", "yellowcake", "Yellowcake", "Crushed uranium treated with sulfuric acid.", 4, 7, MATIERE, SYS_URANIUM, "crushed", "sulfuric");
 
             // Fluor & UF6 (rangées 10..11)
@@ -176,16 +194,16 @@ public final class UraniumTechTree {
             add("processor", "prossesor", "Processor", "Electronic control component.", 3, 17, MACHINE, SYS_URANIUM, "cable", "steel");
 
             // Plomb, Zicronium & Refroidissement (rangées 13..16)
-            add("lead", "lingotdeplomb", "Lead ingot", "Smelted lead.", 2, 13, METAL, SYS_URANIUM, "leadore");
-            add("nugget", "pepitedeplomb", "Lead nugget", "Small piece of lead.", 3, 12, METAL, SYS_URANIUM, "lead");
-            add("lead_block", "blockdeplomb", "Lead block", "Compact block of lead ingots.", 3, 13, METAL, SYS_URANIUM, "lead");
-            add("lead_table", "leadcraftingtable", "Lead crafting table", "Crafting station with its own recipes.", 3, 14, MACHINE, SYS_URANIUM, "lead");
+            add("lead", "lingotdeplomb", "Lead ingot", "Smelted lead.", 2, 0, METAL, SYS_METALS, "leadore");
+            add("nugget", "pepitedeplomb", "Lead nugget", "Small piece of lead.", 3, 0, METAL, SYS_METALS, "lead");
+            add("lead_block", "blockdeplomb", "Lead block", "Compact block of lead ingots.", 3, 1, METAL, SYS_METALS, "lead");
+            add("lead_table", "leadcraftingtable", "Lead crafting table", "Crafting station with its own recipes.", 3, 2, MACHINE, SYS_METALS, "lead");
             add("concrete", "reinforcedconcrete", "Reinforced concrete", "Reactor shielding.", 4, 13, METAL, SYS_URANIUM, "lead");
 
             add("coolantpipe", "coolantpipe", "Coolant pipe", "Carries coolant to the reactor.", 2, 15, MACHINE, SYS_URANIUM, "steel");
             add("waterpump", "waterpump", "Water pump", "Pumps water for cooling.", 2, 16, MACHINE, SYS_URANIUM, "steel");
-            add("water_vial", "watervial", "Water vial", "Vial filled with water.", 3, 2, FLUIDE, SYS_URANIUM, "empty_vial", "waterpump");
-            add("hammer", "steel_hammer", "Steel hammer", "Used to press pellets.", 3, 15, EQUIPEMENT, SYS_URANIUM, "steel", "lead");
+            add("water_vial", "watervial", "Water vial", "Vial filled with water.", 6, 11, FLUIDE, SYS_URANIUM, "empty_vial", "waterpump");
+            add("hammer", "steel_hammer", "Steel hammer", "Used to press pellets.", 3, 3, EQUIPEMENT, SYS_METALS, "steel", "lead");
 
             add("zicron", "zicron", "Zicron", "Raw zirconium.", 2, 17, MATIERE, SYS_URANIUM, "zicron_ore");
             add("zicronium", "zicronium", "Zicronium", "Cladding for fuel rods.", 3, 16, METAL, SYS_URANIUM, "zicron");
@@ -199,6 +217,8 @@ public final class UraniumTechTree {
             add("fuelrod", "fuelrod", "Fuel rod", "Pellets in a zicronium cladding.", 9, 11, NUCLEAIRE, SYS_URANIUM, "pellet", "zicronium");
             add("reactor", "reactor", "Fission reactor", "We need a reactor now?", 10, 12, NUCLEAIRE, SYS_URANIUM, "fuelrod", "concrete");
             add("spent", "spentfuelrod", "Spent fuel rod", "Waste from the reactor.", 11, 11, NUCLEAIRE, SYS_URANIUM, "reactor");
+
+            kill("gate_uranium", "poissonchatte_spawn_egg", "Mutated catfish hunt", "Defeat a mutated catfish to unlock the radium tier.", 12, 11, NUCLEAIRE, SYS_URANIUM, "poissonchatte", "spent");
 
             // Outils & Armures Uranium appauvri (colonne 8, rangées 4..8)
             add("u_pickaxe", "uranium_pickaxe", "Uranium pickaxe", "Uranium pickaxe.", 8, 4, EQUIPEMENT, SYS_URANIUM, "depleted");
@@ -221,14 +241,14 @@ public final class UraniumTechTree {
             add("ia_boots", "enriched_uranium_armor_armor_boots", "Insulated boots", "Insulated uranium armor piece.", 9, 12, EQUIPEMENT, SYS_URANIUM, "insulated");
 
             // =========================================================================
-            // 3. SYSTÈME PLUTONIUM (colonnes 12..18, rangées 8..13)
+            // 5. SYSTÈME PLUTONIUM (colonnes 12..18, rangées 8..13)
             // =========================================================================
-            add("cooling_pool", "coolingpool", "Cooling pool", "Cools spent fuel rods in water.", 12, 8, MACHINE, SYS_PLUTONIUM, "spent");
+            add("cooling_pool", "coolingpool", "Cooling pool", "Cools spent fuel rods in water.", 12, 8, MACHINE, SYS_PLUTONIUM, "spent", "gate_radium");
             add("cooled", "cooledspentfuelrod", "Cooled spent fuel rod", "Left to decay in a cooling pool.", 13, 8, NUCLEAIRE, SYS_PLUTONIUM, "cooling_pool");
 
-            add("nitric", "nitricacid", "Nitric acid", "Dissolves spent fuel (PUREX process).", 12, 10, FLUIDE, SYS_PLUTONIUM, "spent");
-            add("tbp", "tbpsolvent", "TBP solvent", "Tributyl phosphate in kerosene. Separates uranium, plutonium and waste.", 12, 11, FLUIDE, SYS_PLUTONIUM, "spent");
-            add("oxalic", "oxalicacid", "Oxalic acid", "Precipitates plutonium as oxalate.", 12, 12, FLUIDE, SYS_PLUTONIUM, "spent");
+            add("nitric", "nitricacid", "Nitric acid", "Dissolves spent fuel (PUREX process).", 12, 10, FLUIDE, SYS_PLUTONIUM, "spent", "gate_radium");
+            add("tbp", "tbpsolvent", "TBP solvent", "Tributyl phosphate in kerosene. Separates uranium, plutonium and waste.", 12, 11, FLUIDE, SYS_PLUTONIUM, "spent", "gate_radium");
+            add("oxalic", "oxalicacid", "Oxalic acid", "Precipitates plutonium as oxalate.", 12, 12, FLUIDE, SYS_PLUTONIUM, "spent", "gate_radium");
 
             add("reprocessing", "reprocessingplant", "Reprocessing plant", "PUREX: rod + nitric acid + TBP give plutonium, uranium and waste.", 14, 10, MACHINE, SYS_PLUTONIUM, "cooled", "nitric", "tbp");
             add("nitrate", "plutoniumnitrate", "Plutonium nitrate", "Plutonium nitrate solution. Precipitate and calcine it.", 15, 11, NUCLEAIRE, SYS_PLUTONIUM, "reprocessing");
@@ -266,12 +286,25 @@ public final class UraniumTechTree {
             mob("crystalstag", "Crystal stag", "crystalstagspawnegg", "");
         }
 
+        private static int off(TechSystem s) {
+            if (s == SYS_THORIUM) return 5;
+            if (s == SYS_URANIUM) return 9;
+            if (s == SYS_RADIUM) return 21;
+            if (s == SYS_PLUTONIUM) return 24;
+            return 0;
+        }
+
         private static void add(String id, String item, String title, String desc, int col, int row, Category cat, TechSystem sys, String... parents) {
-            BY_ID.put(id, new TechNode(id, item, title, desc, col, row, cat, sys, List.of(parents), false));
+            BY_ID.put(id, new TechNode(id, item, title, desc, col + off(sys), row, cat, sys, List.of(parents), false, null));
         }
 
         private static void auto(String id, String item, String title, String desc, int col, int row, Category cat, TechSystem sys) {
-            BY_ID.put(id, new TechNode(id, item, title, desc, col, row, cat, sys, List.of(), true));
+            BY_ID.put(id, new TechNode(id, item, title, desc, col + off(sys), row, cat, sys, List.of(), true, null));
+        }
+
+        // Noeud de chasse : se debloque quand le joueur tue le mob (id d'entite du mod), une fois ses parents decouverts
+        private static void kill(String id, String icon, String title, String desc, int col, int row, Category cat, TechSystem sys, String mobId, String... parents) {
+            BY_ID.put(id, new TechNode(id, icon, title, desc, col + off(sys), row, cat, sys, List.of(parents), false, mobId));
         }
 
         private static Ing ing(String item, int count) { return new Ing(item, count); }
@@ -389,7 +422,7 @@ public final class UraniumTechTree {
     }
 
     public record TechNode(String id, String itemId, String title, String desc,
-                           int col, int row, Category cat, TechSystem system, List<String> parents, boolean auto) {
+                           int col, int row, Category cat, TechSystem system, List<String> parents, boolean auto, String kill) {
         public int color() { return cat.color(); }
         public Item item() { return TechTree.resolve(itemId); }
     }
@@ -732,6 +765,33 @@ public final class UraniumTechTree {
             @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
         }
 
+        // ---- Verrouillage : un objet n'est utilisable que si sa technologie est decouverte ----
+        static boolean systemDone(Set<String> have, TechSystem sys) {
+            for (TechNode n : TechTree.BY_ID.values()) if (n.system() == sys && !have.contains(n.id())) return false;
+            return true;
+        }
+
+        static boolean systemOpen(Set<String> have, TechSystem sys) {
+            for (TechSystem s : TechTree.SYSTEMS) {
+                if (s == sys) return true;
+                if (!systemDone(have, s)) return false;
+            }
+            return true;
+        }
+
+        // true si le noeud est deja decouvert, ou si son systeme est ouvert et tous ses parents sont decouverts
+        public static boolean canUse(Set<String> have, TechNode n) {
+            if (n == null || n.auto() || have.contains(n.id())) return true;
+            if (!systemOpen(have, n.system())) return false;
+            for (String p : n.parents()) if (!have.contains(p)) return false;
+            return true;
+        }
+
+        static TechNode nodeOfStack(ItemStack st) {
+            if (st.isEmpty()) return null;
+            return TechTree.nodeOfItem(BuiltInRegistries.ITEM.getKey(st.getItem()).toString());
+        }
+
         static void sync(ServerPlayer p) {
             PacketDistributor.sendToPlayer(p, new SyncPayload(new ArrayList<>(p.getData(UNLOCKED))));
         }
@@ -767,6 +827,52 @@ public final class UraniumTechTree {
             }
 
             @SubscribeEvent
+            public static void lockMachines(PlayerInteractEvent.RightClickBlock e) {
+                if (!(e.getEntity() instanceof ServerPlayer sp)) return;
+                Item it = e.getLevel().getBlockState(e.getPos()).getBlock().asItem();
+                TechNode n = nodeOfStack(new ItemStack(it));
+                if (n == null || n.cat() != TechTree.MACHINE) return;
+                if (canUse(sp.getData(UNLOCKED), n)) return;
+                e.setCanceled(true);
+                if (sp.tickCount % 10 == 0) sp.sendOverlayMessage(Component.literal("§cLocked: discover the previous technologies first (" + n.title() + ")"));
+            }
+
+            @SubscribeEvent
+            public static void lockCrafting(PlayerTickEvent.Post e) {
+                if (!(e.getEntity() instanceof ServerPlayer sp)) return;
+                AbstractContainerMenu menu = sp.containerMenu;
+                if (!(menu instanceof CraftingMenu) && !(menu instanceof InventoryMenu)) return;
+                Slot out = menu.getSlot(0);
+                ItemStack res = out.getItem();
+                if (res.isEmpty()) return;
+                TechNode n = nodeOfStack(res);
+                if (canUse(sp.getData(UNLOCKED), n)) return;
+                out.set(ItemStack.EMPTY);
+                menu.broadcastChanges();
+                if (sp.tickCount % 20 == 0) sp.sendOverlayMessage(Component.literal("§cLocked: discover the previous technologies first (" + n.title() + ")"));
+            }
+
+            @SubscribeEvent
+            public static void onKill(LivingDeathEvent e) {
+                if (!(e.getSource().getEntity() instanceof ServerPlayer sp)) return;
+                String type = BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType()).toString();
+                Set<String> have = new LinkedHashSet<>(sp.getData(UNLOCKED));
+                boolean changed = false;
+                for (TechNode n : TechTree.BY_ID.values()) {
+                    if (n.kill() == null || have.contains(n.id())) continue;
+                    if (!TechTree.full(n.kill()).equals(type)) continue;
+                    if (!canUse(have, n)) continue;
+                    have.add(n.id());
+                    changed = true;
+                    sp.sendOverlayMessage(Component.literal("§aTech unlocked: §f" + n.title()));
+                }
+                if (changed) {
+                    sp.setData(UNLOCKED, have);
+                    sync(sp);
+                }
+            }
+
+            @SubscribeEvent
             public static void onRespawn(PlayerEvent.PlayerRespawnEvent e) {
                 if (e.getEntity() instanceof ServerPlayer sp) sync(sp);
             }
@@ -779,7 +885,7 @@ public final class UraniumTechTree {
                 for (TechNode n : TechTree.BY_ID.values()) {
                     if (have.contains(n.id())) continue;
                     Item it = n.item();
-                    if (n.auto() || (it != null && sp.getInventory().contains(st -> st.is(it)))) {
+                    if (n.kill() == null && (n.auto() || (it != null && sp.getInventory().contains(st -> st.is(it))))) {
                         have.add(n.id());
                         changed = true;
                         sp.sendOverlayMessage(Component.literal("§aTech unlocked: §f" + n.title()));
@@ -934,7 +1040,7 @@ public final class UraniumTechTree {
         private StatusFilter statusFilter = StatusFilter.ALL;
         private String searchQuery = "";
         private boolean searchFocused = false;
-        private final float[] tabAnim = new float[4];
+        private final float[] tabAnim = new float[TechTree.SYSTEMS.size() + 1];
         private TechNode selected, shown;
         private float panelAnim, panelScroll, panelContentH;
         private Set<String> path = Set.of();
@@ -1017,7 +1123,7 @@ public final class UraniumTechTree {
 
         private static boolean isSystemCompleted(TechSystem sys) {
             int[] st = systemStat(sys);
-            return st[1] > 0 && st[0] >= st[1];
+            return st[0] >= st[1];
         }
 
         private static TechSystem previousSystem(TechSystem sys) {
@@ -1030,7 +1136,7 @@ public final class UraniumTechTree {
             return null;
         }
 
-        // Chaîne stricte : Radium -> Uranium -> Plutonium
+        // Chaîne stricte : Metals -> Thorium -> Uranium -> Radium -> Plutonium
         private static boolean isSystemUnlocked(TechSystem sys) {
             if (sys == null) return true;
             for (TechSystem s : TechTree.SYSTEMS) {
@@ -1041,7 +1147,7 @@ public final class UraniumTechTree {
         }
 
         private static TechSystem currentHighestSystem() {
-            TechSystem cur = TechTree.SYS_RADIUM;
+            TechSystem cur = TechTree.SYSTEMS.get(0);
             for (TechSystem s : TechTree.SYSTEMS) {
                 if (isSystemUnlocked(s)) cur = s;
             }
@@ -2007,7 +2113,7 @@ public final class UraniumTechTree {
             } else {
                 List<Recipe> rs = TechTree.recipesOf(n.id());
                 if (rs.isEmpty()) {
-                    String msg = n.cat() == TechTree.MINERAI ? "Found in the world. Mine it with a pickaxe." : "No recipe listed for this one.";
+                    String msg = n.kill() != null ? "Defeat this creature to unlock the next tier (see the mob almanac, key M)." : n.cat() == TechTree.MINERAI ? "Found in the world. Mine it with a pickaxe." : "No recipe listed for this one.";
                     for (String ln : wrap(msg, pW)) {
                         pText(g, ln, TXT3);
                         py += 10;
@@ -2024,7 +2130,7 @@ public final class UraniumTechTree {
                     drawRecipe(g, n, r, mx, my);
                 }
                 if (av) {
-                    for (String ln : wrap("Direct next step: obtain " + n.title() + " to unlock it.", pW)) {
+                    for (String ln : wrap(n.kill() != null ? "Direct next step: defeat the target creature to unlock it." : "Direct next step: obtain " + n.title() + " to unlock it.", pW)) {
                         pText(g, ln, GOLD);
                         py += 10;
                     }
