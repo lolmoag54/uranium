@@ -109,12 +109,12 @@ public final class UraniumTechTree {
 
         static {
             // =========================================================================
-            // 1. SYSTÈME RADIUM (rangées 0..4, colonnes 0..8)
+            // 1. SYSTÈME RADIUM (rangées 0..4, colonnes 0..12)
             // =========================================================================
             auto("start", "enricheduranium", "Welcome", "Thanks for using our mod.", 0, 1, NUCLEAIRE, SYS_RADIUM);
 
             // Branche Radium : Pechblende -> Poudre -> Séparateur -> Concentré -> Unité -> Cristalliseur
-            add("pitch_ore", "penchblendeore", "Pitchblende ore", "Radioactive ore.", 1, 0, MINERAI, SYS_RADIUM, "start");
+            add("pitch_ore", "rawradiumore", "Raw radium ore", "Radioactive ore.", 1, 0, MINERAI, SYS_RADIUM, "start");
             add("pitch", "penchblende", "Pitchblende", "Radioactive mineral. The crusher can grind it.", 2, 0, MATIERE, SYS_RADIUM, "pitch_ore");
             add("powder", "powderedfertilizedsoil", "Pitchblende powder", "Ground pitchblende.", 3, 0, MATIERE, SYS_RADIUM, "pitch", "crusher");
             add("splitter", "splitter", "Mineral separator", "Splits powder into concentrate and rock. Needs FE, heat and water.", 4, 0, MACHINE, SYS_RADIUM, "powder");
@@ -133,6 +133,14 @@ public final class UraniumTechTree {
             add("crystallizer", "crystallizer", "Crystallizer", "Grows crystalline compounds from processed materials.", 6, 2, MACHINE, SYS_RADIUM, "conc", "closed");
             add("crystal_base", "crystaliserbase", "Crystallizer base", "Seed base consumed by the crystallizer.", 7, 3, MATIERE, SYS_RADIUM, "crystallizer");
             add("radiferous_crystal", "radiferouscrystal", "Radiferous crystal", "Radioactive crystal grown from liquified concentrate.", 8, 2, NUCLEAIRE, SYS_RADIUM, "crystallizer", "liquified_conc", "crystal_base");
+
+            // Encapsulation et analyse XRF des capsules
+            add("encapsulating", "encapsulatingunit", "Encapsulating unit", "Seals a radiferous crystal inside an empty capsule. Needs FE.", 9, 2, MACHINE, SYS_RADIUM, "radiferous_crystal");
+            add("empty_capsule", "emptycapsule", "Empty capsule", "Hollow capsule that holds a radiferous crystal.", 9, 3, MATIERE, SYS_RADIUM, "encapsulating");
+            add("rdiderous_capsule", "rdiderouscapsule", "Radiferous capsule", "Capsule sealed around a radiferous crystal. Not analysed yet.", 10, 2, NUCLEAIRE, SYS_RADIUM, "encapsulating", "empty_capsule");
+            add("xrf", "xr_fanalyser", "XRF analyser", "Analyses radiferous capsules with X-ray fluorescence. Needs FE.", 11, 2, MACHINE, SYS_RADIUM, "rdiderous_capsule");
+            add("valid_capsule", "radiferouscapsuleanalysed", "Validated capsule", "Radiferous capsule that passed the XRF analysis.", 12, 1, NUCLEAIRE, SYS_RADIUM, "xrf");
+            add("invalid_capsule", "invalidradiferouscapsule", "Invalid capsule", "Radiferous capsule that failed the XRF analysis.", 12, 3, MATIERE, SYS_RADIUM, "xrf");
 
             // Portail Wasteland
             add("portal", "radioactivewasteland", "Wasteland portal igniter", "Opens the portal to the radioactive wasteland.", 1, 4, NUCLEAIRE, SYS_RADIUM, "start");
@@ -246,6 +254,9 @@ public final class UraniumTechTree {
             process("radiferous_conc", "closed", 0, "", ing("pitchblendeconcentrate", 1));
             process("silicon", "closed", 0, "", ing("minecraft:sand", 1));
             process("radiferous_crystal", "crystallizer", 0, "", ing("liquified_radiferouscencentrate", 1), ing("crystaliserbase", 1));
+            process("rdiderous_capsule", "encapsulating", 0, "5 seconds. Uses 30 FE per tick.", ing("emptycapsule", 1), ing("radiferouscrystal", 1));
+            process("valid_capsule", "xrf", 0, "60% chance per capsule (5 seconds, 40 FE per tick).", ing("rdiderouscapsule", 1));
+            process("invalid_capsule", "xrf", 0, "40% chance per capsule (5 seconds, 40 FE per tick).", ing("rdiderouscapsule", 1));
             addManual("liquified_conc", new Recipe("Brewing stand", "minecraft:brewing_stand",
                     List.of(ing("watervial", 1), ing("radiferousconcentrate", 1)), 1, "Brewing recipe."));
             station("hexa", "Brewing stand", "minecraft:brewing_stand", "Brewing recipe.");
