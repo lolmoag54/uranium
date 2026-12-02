@@ -9,11 +9,13 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.api.distmarker.Dist;
 
 import net.mcreator.uranium.client.renderer.PoissonchatteRenderer;
+import net.mcreator.uranium.client.renderer.CrystalstagRenderer;
 
 @EventBusSubscriber(Dist.CLIENT)
 public class UraniumModEntityRenderers {
 	@SubscribeEvent
 	public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
 		event.registerEntityRenderer(UraniumModEntities.POISSONCHATTE.get(), PoissonchatteRenderer::new);
+		event.registerEntityRenderer(UraniumModEntities.CRYSTALSTAG.get(), CrystalstagRenderer::new);
 	}
 }

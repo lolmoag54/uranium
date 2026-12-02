@@ -30,7 +30,7 @@ public class UraniumModEntities {
 	public static final DeferredHolder<EntityType<?>, EntityType<CrystalstagEntity>> CRYSTALSTAG = register("crystalstag",
 			EntityType.Builder.<CrystalstagEntity>of(CrystalstagEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).fireImmune()
 
-					.sized(2f, 2f)
+					.sized(2f, 4f)
 
 	);
 

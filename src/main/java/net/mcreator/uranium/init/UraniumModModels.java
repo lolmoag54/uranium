@@ -10,11 +10,13 @@ import net.neoforged.api.distmarker.Dist;
 
 import net.mcreator.uranium.client.model.Modelpoisson_chat;
 import net.mcreator.uranium.client.model.Modeleolienne;
+import net.mcreator.uranium.client.model.Modelcerf_cristallin;
 
 @EventBusSubscriber(Dist.CLIENT)
 public class UraniumModModels {
 	@SubscribeEvent
 	public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+		event.registerLayerDefinition(Modelcerf_cristallin.LAYER_LOCATION, Modelcerf_cristallin::createBodyLayer);
 		event.registerLayerDefinition(Modelpoisson_chat.LAYER_LOCATION, Modelpoisson_chat::createBodyLayer);
 		event.registerLayerDefinition(Modeleolienne.LAYER_LOCATION, Modeleolienne::createBodyLayer);
 	}

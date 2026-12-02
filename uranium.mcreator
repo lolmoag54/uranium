@@ -2667,23 +2667,6 @@
       "path": "~/minerais/plomb"
     },
     {
-      "name": "Crystalstag",
-      "type": "animatedentity",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "crystalstag",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/client/renderer/CrystalstagRenderer.java",
-          "src/main/java/net/mcreator/uranium/entity/model/CrystalstagModel.java",
-          "src/main/java/net/mcreator/uranium/entity/layer/CrystalstagLayer.java",
-          "src/main/resources/data/uranium/neoforge/biome_modifier/crystalstag_biome_modifier.json",
-          "src/main/java/net/mcreator/uranium/entity/CrystalstagEntity.java"
-        ]
-      },
-      "path": "~/mob/cristal stag"
-    },
-    {
       "name": "UraniumPickaxe",
       "type": "tool",
       "compiles": true,
@@ -6370,6 +6353,42 @@
         ]
       },
       "path": "~/minerais/Radium"
+    },
+    {
+      "name": "CrystalstagConditionDeLecture_run",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "crystalstag_condition_de_lecture_run",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic",
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/CrystalstagConditionDeLecture_runProcedure.java"
+        ]
+      },
+      "path": "~/mob/cristal stag"
+    },
+    {
+      "name": "Crystalstag",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "crystalstag",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/client/renderer/CrystalstagRenderer.java",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/crystalstag_biome_modifier.json",
+          "src/main/java/net/mcreator/uranium/entity/CrystalstagEntity.java",
+          "src/main/resources/assets/uranium/items/crystalstag_spawn_egg.json"
+        ]
+      },
+      "path": "~/mob/cristal stag"
     }
   ],
   "variable_elements": [
@@ -6607,8 +6626,6 @@
       "gui.uranium.leadcraftingtable_gui.label_lead_crafting_table": "lead crafting table",
       "item.uranium.leadcraftingtable": "Lead crafting table",
       "item.uranium.leadore": "Leadore",
-      "entity.uranium.crystalstag": "Crystal stag",
-      "item.uranium.crystalstag_spawn_egg": "Crystal stag Spawn Egg",
       "item.uranium.uranium_pickaxe": "Uranium Pickaxe",
       "item.uranium.uranium_axe": "Uranium Axe",
       "item.uranium.uranium_sword": "Uranium Sword",
@@ -6759,13 +6776,12 @@
       "gui.uranium.xr_fanalysergui.label_fe": "FE",
       "gui.uranium.xr_fanalysergui.label_title": "XRF ANALYSER",
       "item.uranium.invalidradiferouscapsule": "Invalid radiferous capsule",
-      "item.uranium.rawradiumore": "Raw radium ore"
+      "item.uranium.rawradiumore": "Raw radium ore",
+      "entity.uranium.crystalstag": "Crystal stag"
     }
   },
   "metadata": {
     "files": [
-      "src/main/java/net/mcreator/uranium/init/EntityAnimationFactory.java",
-      "src/main/java/net/mcreator/uranium/client/AnimatedEntityRenderers.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModFluids.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModFluidTypes.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModMenus.java",
@@ -6965,9 +6981,7 @@
     "requiredMods": [],
     "dependencies": [],
     "dependants": [],
-    "mcreatorDependencies": [
-      "geckolib"
-    ],
+    "mcreatorDependencies": [],
     "currentGenerator": "neoforge-26.1.2",
     "credits": "Created using mod maker MCreator - https://mcreator.net/about",
     "modElementsPackage": "net.mcreator.uranium"

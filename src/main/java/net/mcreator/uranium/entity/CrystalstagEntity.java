@@ -4,14 +4,12 @@ import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.common.NeoForgeMod;
 
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.storage.ValueOutput;
-import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.AbstractThrownPotion;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -20,45 +18,18 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.Difficulty;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.Identifier;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.particles.SimpleParticleType;
 
+import net.mcreator.uranium.procedures.CrystalstagConditionDeLecture_runProcedure;
+import net.mcreator.uranium.init.UraniumModItems;
 import net.mcreator.uranium.init.UraniumModEntities;
-import net.mcreator.uranium.UraniumMod;
 
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.Set;
-
-import com.geckolib.util.GeckoLibUtil;
-import com.geckolib.cache.animation.keyframeevent.ParticleKeyframeData;
-import com.geckolib.animation.state.KeyFrameEvent;
-import com.geckolib.animation.state.AnimationTest;
-import com.geckolib.animation.state.AnimationPoint;
-import com.geckolib.animation.object.PlayState;
-import com.geckolib.animation.object.LoopType;
-import com.geckolib.animation.RawAnimation;
-import com.geckolib.animation.AnimationController;
-import com.geckolib.animatable.manager.AnimatableManager;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.GeoEntity;
-
-public class CrystalstagEntity extends PathfinderMob implements GeoEntity {
-	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(CrystalstagEntity.class, EntityDataSerializers.BOOLEAN);
-	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(CrystalstagEntity.class, EntityDataSerializers.STRING);
-	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(CrystalstagEntity.class, EntityDataSerializers.STRING);
-	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-	private boolean swinging;
-	private boolean lastloop;
-	private long lastSwing;
-	public String animationprocedure = "empty";
-	private String procedureControllerRequester = "";
+public class CrystalstagEntity extends PathfinderMob {
+	public final AnimationState animationState1 = new AnimationState();
 
 	public CrystalstagEntity(EntityType<CrystalstagEntity> type, Level world) {
 		super(type, world);
@@ -67,61 +38,17 @@ public class CrystalstagEntity extends PathfinderMob implements GeoEntity {
 	}
 
 	@Override
-	protected void defineSynchedData(SynchedEntityData.Builder builder) {
-		super.defineSynchedData(builder);
-		builder.define(SHOOT, false);
-		builder.define(ANIMATION, "undefined");
-		builder.define(TEXTURE, "cerf_cristallin");
-	}
-
-	public void setTexture(String texture) {
-		this.entityData.set(TEXTURE, texture);
-	}
-
-	public String getTexture() {
-		return this.entityData.get(TEXTURE);
-	}
-
-	@Override
 	protected void registerGoals() {
 		super.registerGoals();
-		this.goalSelector.addGoal(0, new PanicGoal(this, 1.5) {
-			@Override
-			protected boolean findRandomPosition() {
-				Vec3 avoid = null;
-				LivingEntity attacker = this.mob.getLastHurtByMob();
-				if (attacker != null) {
-					avoid = attacker.position();
-				} else if (this.mob.getLastDamageSource() != null) {
-					Entity src = this.mob.getLastDamageSource().getEntity();
-					if (src != null) {
-						avoid = src.position();
-					} else if (this.mob.getLastDamageSource().getSourcePosition() != null) {
-						avoid = this.mob.getLastDamageSource().getSourcePosition();
-					}
-				}
-				Vec3 pos = null;
-				if (avoid != null) {
-					pos = net.minecraft.world.entity.ai.util.DefaultRandomPos.getPosAway(this.mob, 10, 4, avoid);
-				}
-				if (pos == null) {
-					pos = net.minecraft.world.entity.ai.util.DefaultRandomPos.getPos(this.mob, 10, 4);
-				}
-				if (pos == null) {
-					return false;
-				}
-				this.posX = pos.x;
-				this.posY = pos.y;
-				this.posZ = pos.z;
-				return true;
-			}
-		});
-		this.goalSelector.addGoal(1, new RandomStrollGoal(this, 1));
-		this.goalSelector.addGoal(2, new PanicGoal(this, 2));
-		this.goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(this, 0.8));
-		this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
-		this.goalSelector.addGoal(5, new FloatGoal(this));
-		this.goalSelector.addGoal(6, new LeapAtTargetGoal(this, (float) 0.5));
+		this.goalSelector.addGoal(1, new PanicGoal(this, 1.2));
+		this.goalSelector.addGoal(2, new RandomStrollGoal(this, 1));
+		this.goalSelector.addGoal(3, new AvoidEntityGoal<>(this, Player.class, (float) 6, 1, 1.2));
+		this.goalSelector.addGoal(4, new TemptGoal(this, 1, (Ingredient.of(UraniumModItems.RAWRADIUMORE.get())), false));
+		this.goalSelector.addGoal(5, new FollowMobGoal(this, 1, (float) 10, (float) 5));
+		this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.8));
+		this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+		this.goalSelector.addGoal(8, new FloatGoal(this));
+		this.goalSelector.addGoal(9, new EatBlockGoal(this));
 	}
 
 	@Override
@@ -140,30 +67,17 @@ public class CrystalstagEntity extends PathfinderMob implements GeoEntity {
 			return false;
 		if (damagesource.getDirectEntity() instanceof AbstractThrownPotion || damagesource.getDirectEntity() instanceof AreaEffectCloud || damagesource.typeHolder().is(NeoForgeMod.POISON_DAMAGE))
 			return false;
+		if (damagesource.is(DamageTypes.CACTUS))
+			return false;
+		if (damagesource.is(DamageTypes.LIGHTNING_BOLT))
+			return false;
 		if (damagesource.is(DamageTypes.FALLING_ANVIL))
 			return false;
 		if (damagesource.is(DamageTypes.DRAGON_BREATH))
 			return false;
+		if (damagesource.is(DamageTypes.WITHER) || damagesource.is(DamageTypes.WITHER_SKULL))
+			return false;
 		return super.hurtServer(level, damagesource, amount);
-	}
-
-	@Override
-	public boolean fireImmune() {
-		return true;
-	}
-
-	@Override
-	public void addAdditionalSaveData(ValueOutput valueOutput) {
-		super.addAdditionalSaveData(valueOutput);
-		valueOutput.putString("Texture", this.getTexture());
-		valueOutput.putString("AnimationProcedure", this.entityData.get(ANIMATION));
-	}
-
-	@Override
-	public void readAdditionalSaveData(ValueInput valueInput) {
-		super.readAdditionalSaveData(valueInput);
-		this.setTexture(valueInput.getStringOr("Texture", "cerf_cristallin"));
-		this.entityData.set(ANIMATION, valueInput.getStringOr("AnimationProcedure", "undefined"));
 	}
 
 	@Override
@@ -176,30 +90,27 @@ public class CrystalstagEntity extends PathfinderMob implements GeoEntity {
 	}
 
 	@Override
-	public void baseTick() {
-		super.baseTick();
-		this.refreshDimensions();
+	public void tick() {
+		super.tick();
+		if (this.level().isClientSide()) {
+			this.animationState1.animateWhen(CrystalstagConditionDeLecture_runProcedure.execute(this), this.tickCount);
+		}
 	}
 
 	@Override
-	public EntityDimensions getDefaultDimensions(Pose pose) {
-		return super.getDefaultDimensions(pose).scale(1f);
-	}
-
-	@Override
-	public void travel(Vec3 travelVector) {
-		Entity rider = this.getPassengers().isEmpty() ? null : this.getPassengers().get(0);
-		if (this.isVehicle() && rider != null) {
-			this.setYRot(rider.getYRot());
+	public void travel(Vec3 dir) {
+		Entity entity = this.getPassengers().isEmpty() ? null : (Entity) this.getPassengers().get(0);
+		if (this.isVehicle()) {
+			this.setYRot(entity.getYRot());
 			this.yRotO = this.getYRot();
-			this.setXRot(rider.getXRot() * 0.5F);
+			this.setXRot(entity.getXRot() * 0.5F);
 			this.setRot(this.getYRot(), this.getXRot());
-			this.yBodyRot = rider.getYRot();
-			this.yHeadRot = rider.getYRot();
-			if (rider instanceof LivingEntity passenger) {
+			this.yBodyRot = entity.getYRot();
+			this.yHeadRot = entity.getYRot();
+			if (entity instanceof ServerPlayer passenger) {
 				this.setSpeed((float) this.getAttributeValue(Attributes.MOVEMENT_SPEED));
-				float forward = passenger.zza;
-				float strafe = passenger.xxa;
+				float forward = passenger.getLastClientInput().forward() == passenger.getLastClientInput().backward() ? 0 : (passenger.getLastClientInput().forward() ? 1 : -1);
+				float strafe = passenger.getLastClientInput().left() == passenger.getLastClientInput().right() ? 0 : (passenger.getLastClientInput().left() ? 1 : -1);
 				super.travel(new Vec3(strafe, 0, forward));
 			}
 			double d1 = this.getX() - this.xo;
@@ -212,156 +123,24 @@ public class CrystalstagEntity extends PathfinderMob implements GeoEntity {
 			this.calculateEntityAnimation(true);
 			return;
 		}
-		super.travel(travelVector);
-	}
-
-	@Override
-	public void aiStep() {
-		super.aiStep();
-		this.updateSwingTime();
+		super.travel(dir);
 	}
 
 	public static void init(RegisterSpawnPlacementsEvent event) {
-		event.register(UraniumModEntities.CRYSTALSTAG.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-				(entityType, world, reason, pos, random) -> (world.getDifficulty() != Difficulty.PEACEFUL && Monster.isDarkEnoughToSpawn(world, pos, random) && Mob.checkMobSpawnRules(entityType, world, reason, pos, random)),
-				RegisterSpawnPlacementsEvent.Operation.REPLACE);
+		event.register(UraniumModEntities.CRYSTALSTAG.get(), SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mob::checkMobSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
 		AttributeSupplier.Builder builder = Mob.createMobAttributes();
-		builder = builder.add(Attributes.MOVEMENT_SPEED, 0.3);
-		builder = builder.add(Attributes.MAX_HEALTH, 10);
-		builder = builder.add(Attributes.ARMOR, 0);
+		builder = builder.add(Attributes.MOVEMENT_SPEED, 0.4);
+		builder = builder.add(Attributes.MAX_HEALTH, 50);
+		builder = builder.add(Attributes.ARMOR, 6);
 		builder = builder.add(Attributes.ATTACK_DAMAGE, 3);
 		builder = builder.add(Attributes.FOLLOW_RANGE, 16);
-		builder = builder.add(Attributes.STEP_HEIGHT, 0.6);
+		builder = builder.add(Attributes.STEP_HEIGHT, 2);
+		builder = builder.add(Attributes.KNOCKBACK_RESISTANCE, 3);
+		builder = builder.add(Attributes.ATTACK_KNOCKBACK, 6);
+		builder = builder.add(Attributes.TEMPT_RANGE, 10);
 		return builder;
-	}
-
-	private PlayState movementPredicate(AnimationTest<CrystalstagEntity> event) {
-		if (this.animationprocedure.equals("empty")) {
-			if (event.isMoving()
-
-			) {
-				return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-			}
-			return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
-		}
-		return PlayState.STOP;
-	}
-
-	String prevAnim = "empty";
-
-	private PlayState procedurePredicate(AnimationTest<CrystalstagEntity> event) {
-		if (!animationprocedure.equals("empty") && hasPlayOnceAnimationFinished(event.controller()) || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
-			if (!this.animationprocedure.equals(prevAnim))
-				event.controller().reset();
-			event.controller().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-			if (hasPlayOnceAnimationFinished(event.controller())) {
-				this.animationprocedure = "empty";
-				event.controller().reset();
-			}
-		} else if (animationprocedure.equals("empty")) {
-			prevAnim = "empty";
-			return PlayState.STOP;
-		}
-		prevAnim = this.animationprocedure;
-		return PlayState.CONTINUE;
-	}
-
-	private static boolean hasPlayOnceAnimationFinished(AnimationController<?> controller) {
-		if (!controller.hasAnimationFinished())
-			return false;
-		AnimationPoint point = controller.getCurrentAnimationPoint();
-		if (point == null)
-			return true;
-		LoopType loopType = point.loopType() == LoopType.DEFAULT ? point.animation().loopType() : point.loopType();
-		return loopType != LoopType.HOLD_ON_LAST_FRAME && loopType != LoopType.LOOP;
-	}
-
-	/**
-	 * Custom death animation length. XP/loot are already dropped by LivingEntity#die
-	 * via dropAllDeathLoot -> dropExperience(ServerLevel, Entity); do not re-drop here.
-	 */
-	@Override
-	protected void tickDeath() {
-		++this.deathTime;
-		if (this.deathTime == 20) {
-			this.remove(CrystalstagEntity.RemovalReason.KILLED);
-		}
-	}
-
-	public String getSyncedAnimation() {
-		return this.entityData.get(ANIMATION);
-	}
-
-	public void setAnimation(String animation) {
-		this.entityData.set(ANIMATION, animation);
-		this.animationprocedure = animation;
-		this.procedureControllerRequester = "";
-	}
-
-	/**
-	 * Moves whatever procedures wrote into the synched controller slots over to the
-	 * fields the AnimationControllers read, the same way EntityAnimationFactory
-	 * handles the built-in "procedure" controller.
-	 */
-	public void applySyncedControllerAnimations() {
-	}
-
-	/**
-	 * Plays an animation on a named controller. A blank or unknown controller name
-	 * falls back to the built-in "procedure" controller, so procedures written
-	 * before custom controllers existed keep behaving exactly as before.
-	 *
-	 * <p>Stopping ("empty") an unknown controller name only stops the "procedure"
-	 * controller if that same name started what it is playing. Otherwise a tick procedure
-	 * that keeps stopping a name nothing else uses would also cancel every other
-	 * procedure animation, such as spawn or right-click ones.
-	 */
-	public void setControllerAnimation(String controller, String animation) {
-		if (controller == null || controller.isBlank()) {
-			this.setAnimation(animation);
-			return;
-		}
-		switch (controller) {
-			default -> {
-				if ("empty".equals(animation) && !controller.equals(this.procedureControllerRequester))
-					return;
-				this.setAnimation(animation);
-				this.procedureControllerRequester = controller;
-			}
-		}
-	}
-
-	/** Currently playing animation on a named controller, or "empty" if idle. */
-	public String getControllerAnimation(String controller) {
-		if (controller == null || controller.isBlank())
-			return this.animationprocedure;
-		return switch (controller) {
-			default -> this.animationprocedure;
-		};
-	}
-
-	@Override
-	public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-		data.add(new AnimationController<>("movement", 4, this::movementPredicate).setParticleKeyframeHandler(this::spawnKeyframeParticle));
-		data.add(new AnimationController<>("procedure", 4, this::procedurePredicate).setParticleKeyframeHandler(this::spawnKeyframeParticle));
-	}
-
-	private static final Set<String> UNKNOWN_PARTICLE_EFFECTS = ConcurrentHashMap.newKeySet();
-
-	private void spawnKeyframeParticle(KeyFrameEvent<CrystalstagEntity, ParticleKeyframeData> event) {
-		String effect = event.keyframeData().getEffect();
-		Identifier id = Identifier.tryParse(effect);
-		if (id != null && BuiltInRegistries.PARTICLE_TYPE.getValue(id) instanceof SimpleParticleType particle)
-			this.level().addParticle(particle, this.getX(), this.getY() + this.getBbHeight() * 0.5, this.getZ(), 0, 0, 0);
-		else if (UNKNOWN_PARTICLE_EFFECTS.add(effect))
-			UraniumMod.LOGGER.warn("Particle keyframe effect \"{}\" in Crystalstag animations is not a registered particle id, so nothing is spawned", effect);
-	}
-
-	@Override
-	public AnimatableInstanceCache getAnimatableInstanceCache() {
-		return this.cache;
 	}
 }

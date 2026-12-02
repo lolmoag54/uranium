@@ -1,23 +1,46 @@
 {
   "_fv": 89,
-  "_type": "animatedentity",
+  "_type": "livingentity",
   "definition": {
     "mobName": "Crystal stag",
     "mobLabel": "",
+    "mobModelName": "Modelcerf_cristallin",
     "mobModelTexture": "cerf_cristallin.png",
-    "mobModelGlowTexture": "cerf_cristallin_glowmask.png",
+    "transparentModelCondition": {
+      "fixedValue": false
+    },
+    "isShakingCondition": {
+      "fixedValue": false
+    },
+    "solidBoundingBox": {
+      "fixedValue": false
+    },
     "visualScale": {
       "fixedValue": 1.0
     },
     "boundingBoxScale": {
       "fixedValue": 1.0
     },
-    "entityDataEntries": [],
+    "modelLayers": [],
+    "animations": [
+      {
+        "animation": "CUSTOM:cerf_cristallinAnimation.walk",
+        "speed": 1.0,
+        "walking": true,
+        "amplitude": 3.0
+      },
+      {
+        "animation": "CUSTOM:cerf_cristallinAnimation.run",
+        "speed": 1.0,
+        "condition": "CrystalstagConditionDeLecture_run",
+        "walking": false,
+        "amplitude": 1.0
+      }
+    ],
     "modelWidth": 2.0,
-    "modelHeight": 2.0,
+    "modelHeight": 4.0,
     "modelShadowSize": 0.5,
     "mountedYOffset": 0.0,
-    "stepHeight": 0.6,
     "hasSpawnEgg": false,
     "spawnEggBaseColor": {
       "value": -1,
@@ -27,9 +50,8 @@
       "value": -1,
       "falpha": 0.0
     },
-    "creativeTabs": [
-      "MISC"
-    ],
+    "spawnEggTexture": "",
+    "creativeTabs": [],
     "isBoss": false,
     "bossBarColor": "PINK",
     "bossBarType": "PROGRESS",
@@ -42,21 +64,25 @@
     "mobBehaviourType": "Creature",
     "mobCreatureType": "UNDEFINED",
     "attackStrength": 3,
-    "attackKnockback": 0.0,
-    "knockbackResistance": 0.0,
-    "movementSpeed": 0.3,
-    "armorBaseValue": 0.0,
+    "attackKnockback": 6.0,
+    "knockbackResistance": 3.0,
+    "movementSpeed": 0.4,
+    "stepHeight": 2.0,
+    "armorBaseValue": 6.0,
     "trackingRange": 64,
     "followRange": 16,
-    "health": 10,
+    "health": 50,
     "xpAmount": 0,
     "waterMob": false,
+    "breatheUnderwater": {
+      "fixedValue": false
+    },
+    "pushedByFluids": {
+      "fixedValue": true
+    },
     "flyingMob": false,
-    "guiBoundTo": "<NONE>",
     "inventorySize": 9,
-    "inventoryStackSize": 64,
-    "deathTime": 20,
-    "lerp": 4,
+    "inventoryStackSize": 99,
     "disableCollisions": false,
     "ridable": true,
     "canControlForward": true,
@@ -64,15 +90,15 @@
     "immuneToFire": true,
     "immuneToArrows": false,
     "immuneToFallDamage": false,
-    "immuneToCactus": false,
+    "immuneToCactus": true,
     "immuneToDrowning": false,
-    "immuneToLightning": false,
+    "immuneToLightning": true,
     "immuneToPotions": true,
     "immuneToPlayer": false,
     "immuneToExplosion": false,
     "immuneToTrident": false,
     "immuneToAnvil": true,
-    "immuneToWither": false,
+    "immuneToWither": true,
     "immuneToDragonBreath": true,
     "mobDrop": "",
     "livingSound": "",
@@ -80,44 +106,28 @@
     "deathSound": "entity.generic.death",
     "stepSound": "",
     "raidCelebrationSound": "",
+    "entityDataEntries": [],
     "hasAI": true,
     "aiBase": "(none)",
-    "aixml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"aitasks_container\" deletable=\"false\" x=\"40\" y=\"40\"><next><block type=\"wander\"><field name=\"speed\">1</field><field name=\"condition\">null,null</field><next><block type=\"panic_when_attacked\"><field name=\"speed\">2</field><field name=\"condition\">null,null</field><next><block type=\"wander_avoid_water\"><field name=\"speed\">0.8</field><field name=\"condition\">null,null</field><next><block type=\"look_around\"><field name=\"condition\">null,null</field><next><block type=\"swim_in_water\"><field name=\"condition\">null,null</field><next><block type=\"leap_at_target\"><field name=\"speed\">0.5</field><field name=\"condition\">null,null</field></block></next></block></next></block></next></block></next></block></next></block></next></block></xml>",
-    "model": "cerf_cristallin.geo.json",
-    "groupName": "",
-    "animation1": "idle",
-    "animation2": "walk",
-    "animation3": "",
-    "animation4": "",
-    "animation5": "",
-    "animation6": "",
-    "animation7": "run",
-    "animation8": "",
-    "animation9": "",
-    "animation10": "",
-    "enable2": true,
-    "enable3": false,
-    "enable4": false,
-    "enable5": false,
-    "enable6": false,
-    "enable7": false,
-    "enable8": false,
-    "enable9": false,
-    "enable10": false,
-    "animationControllers": [],
+    "aixml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"aitasks_container\" deletable=\"false\" x=\"40\" y=\"40\"><next><block type=\"panic_when_attacked\"><field name=\"speed\">1.2</field><field name=\"condition\">null,null</field><next><block type=\"wander\"><field name=\"speed\">1</field><field name=\"condition\">null,null</field><next><block type=\"avoid_entity\"><field name=\"entity\">EntityPlayer</field><field name=\"radius\">6</field><field name=\"farspeed\">1</field><field name=\"nearspeed\">1.2</field><field name=\"condition\">null,null</field><next><block type=\"follow_item_in_hands\"><field name=\"speed\">1</field><field name=\"scared\">FALSE</field><field name=\"condition\">null,null</field><value name=\"item\"><block type=\"mcitem_all\"><field name=\"value\">CUSTOM:Rawradiumore</field></block></value><next><block type=\"follow_entity\"><field name=\"speed\">1</field><field name=\"maxrange\">10</field><field name=\"followarea\">5</field><field name=\"condition\">null,null</field><next><block type=\"wander_avoid_water\"><field name=\"speed\">0.8</field><field name=\"condition\">null,null</field><next><block type=\"look_around\"><field name=\"condition\">null,null</field><next><block type=\"swim_in_water\"><field name=\"condition\">null,null</field><next><block type=\"eat_grass\"><field name=\"condition\">null,null</field></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></xml>",
     "breedable": false,
     "tameable": false,
-    "disableDeathRotation": false,
-    "headMovement": false,
-    "eyeHeight": false,
     "breedTriggerItems": [],
     "ranged": false,
     "rangedAttackItem": "",
     "rangedItemType": "Default item",
     "rangedAttackInterval": 20,
     "rangedAttackRadius": 10.0,
-    "height": 1.0,
-    "attackRate": 7,
+    "spawnThisMob": true,
+    "doesDespawnWhenIdle": true,
+    "spawningProbability": 20,
+    "mobSpawningType": "ambient",
+    "minNumberOfMobsPerGroup": 2,
+    "maxNumberOfMobsPerGroup": 4,
+    "restrictionBiomes": [
+      "CUSTOM:Sulfuricwasteland"
+    ],
+    "spawnInDungeons": false,
     "raidSpawnsCount": [
       4,
       3,
@@ -127,13 +137,10 @@
       4,
       2
     ],
-    "spawnThisMob": true,
-    "doesDespawnWhenIdle": true,
-    "spawningProbability": 20,
-    "mobSpawningType": "monster",
-    "minNumberOfMobsPerGroup": 4,
-    "maxNumberOfMobsPerGroup": 4,
-    "restrictionBiomes": [],
-    "spawnInDungeons": false
+    "sensitiveToVibration": false,
+    "vibrationalEvents": [],
+    "vibrationSensitivityRadius": {
+      "fixedValue": 7.0
+    }
   }
 }

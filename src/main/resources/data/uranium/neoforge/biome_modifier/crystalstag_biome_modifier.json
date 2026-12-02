@@ -1,12 +1,10 @@
 {
   "type": "neoforge:add_spawns",
-  "biomes": {
-    "type": "neoforge:any"
-  },
+  "biomes": "uranium:sulfuricwasteland",
   "spawners": {
     "type": "uranium:crystalstag",
     "weight": 20,
-    "minCount": 4,
+    "minCount": 2,
     "maxCount": 4
   }
 }
