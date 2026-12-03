@@ -87,7 +87,6 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> ENRICHED_URANIUM_ARMOR_ARMOR_CHESTPLATE;
 	public static final DeferredItem<Item> ENRICHED_URANIUM_ARMOR_ARMOR_LEGGINGS;
 	public static final DeferredItem<Item> ENRICHED_URANIUM_ARMOR_ARMOR_BOOTS;
-	public static final DeferredItem<Item> CRYSTALSTAGSPAWNEGG;
 	public static final DeferredItem<Item> WINDTURBINE;
 	public static final DeferredItem<Item> COOLANTPIPE;
 	public static final DeferredItem<Item> COOLANTPIPEE;
@@ -142,6 +141,8 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> ENCAPSULATINGUNIT;
 	public static final DeferredItem<Item> XR_FANALYSER;
 	public static final DeferredItem<Item> RAWRADIUMORE;
+	public static final DeferredItem<Item> CRYSTALSTAG_SPAWN_EGG;
+	public static final DeferredItem<Item> THORIUMBOSS_SPAWN_EGG;
 	static {
 		INVALIDRADIFEROUSCAPSULE = register("invalidradiferouscapsule", InvalidradiferouscapsuleItem::new);
 		STEEL = register("steel", SteelItem::new);
@@ -208,7 +209,6 @@ public class UraniumModItems {
 		ENRICHED_URANIUM_ARMOR_ARMOR_CHESTPLATE = register("enriched_uranium_armor_armor_chestplate", Enriched_uranium_armorArmorItem.Chestplate::new);
 		ENRICHED_URANIUM_ARMOR_ARMOR_LEGGINGS = register("enriched_uranium_armor_armor_leggings", Enriched_uranium_armorArmorItem.Leggings::new);
 		ENRICHED_URANIUM_ARMOR_ARMOR_BOOTS = register("enriched_uranium_armor_armor_boots", Enriched_uranium_armorArmorItem.Boots::new);
-		CRYSTALSTAGSPAWNEGG = register("crystalstagspawnegg", CrystalstagspawneggItem::new);
 		WINDTURBINE = block(UraniumModBlocks.WINDTURBINE);
 		COOLANTPIPE = block(UraniumModBlocks.COOLANTPIPE);
 		COOLANTPIPEE = block(UraniumModBlocks.COOLANTPIPEE);
@@ -263,6 +263,8 @@ public class UraniumModItems {
 		ENCAPSULATINGUNIT = block(UraniumModBlocks.ENCAPSULATINGUNIT);
 		XR_FANALYSER = block(UraniumModBlocks.XR_FANALYSER);
 		RAWRADIUMORE = register("rawradiumore", RawradiumoreItem::new);
+		CRYSTALSTAG_SPAWN_EGG = register("crystalstag_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(UraniumModEntities.CRYSTALSTAG.get())));
+		THORIUMBOSS_SPAWN_EGG = register("thoriumboss_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(UraniumModEntities.THORIUMBOSS.get())));
 	}
 
 	// Start of user code block custom items

@@ -3111,52 +3111,6 @@
       "path": "~/minerais/Uranium/armor"
     },
     {
-      "name": "CrystalstagspawneggLorsqueVousCliquezAvecLeBoutonDroitDeLaSourisSurUnBloc",
-      "type": "procedure",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "crystalstagspawnegg_lorsque_vous_cliquez_avec_le_bouton_droit_de_la_souris_sur_un_bloc",
-      "metadata": {
-        "dependencies": [
-          {
-            "name": "x",
-            "type": "number"
-          },
-          {
-            "name": "y",
-            "type": "number"
-          },
-          {
-            "name": "z",
-            "type": "number"
-          },
-          {
-            "name": "world",
-            "type": "world"
-          }
-        ],
-        "files": [
-          "src/main/java/net/mcreator/uranium/procedures/CrystalstagspawneggLorsqueVousCliquezAvecLeBoutonDroitDeLaSourisSurUnBlocProcedure.java"
-        ]
-      },
-      "path": "~/mob/cristal stag"
-    },
-    {
-      "name": "Crystalstagspawnegg",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "crystalstagspawnegg",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/item/CrystalstagspawneggItem.java",
-          "src/main/resources/assets/uranium/models/item/crystalstagspawnegg.json",
-          "src/main/resources/assets/uranium/items/crystalstagspawnegg.json"
-        ]
-      },
-      "path": "~/mob/cristal stag"
-    },
-    {
       "name": "Insulateduraniumrecipe",
       "type": "recipe",
       "compiles": true,
@@ -6382,6 +6336,7 @@
       "registry_name": "crystalstag",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/models/item/crystalstag_spawn_egg.json",
           "src/main/java/net/mcreator/uranium/client/renderer/CrystalstagRenderer.java",
           "src/main/resources/data/uranium/neoforge/biome_modifier/crystalstag_biome_modifier.json",
           "src/main/java/net/mcreator/uranium/entity/CrystalstagEntity.java",
@@ -6389,6 +6344,151 @@
         ]
       },
       "path": "~/mob/cristal stag"
+    },
+    {
+      "name": "ThoriumbossConditionDeLecture_death",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thoriumboss_condition_de_lecture_death",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic",
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ThoriumbossConditionDeLecture_deathProcedure.java"
+        ]
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "ThoriumbossConditionDeLecture",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thoriumboss_condition_de_lecture",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic",
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ThoriumbossConditionDeLectureProcedure.java"
+        ]
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "Thoriumboss",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thoriumboss",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/entity/ThoriumbossEntity.java",
+          "src/main/java/net/mcreator/uranium/client/renderer/ThoriumbossRenderer.java",
+          "src/main/resources/assets/uranium/items/thoriumboss_spawn_egg.json",
+          "src/main/resources/assets/uranium/models/item/thoriumboss_spawn_egg.json"
+        ]
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "Thoriumbossmort",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thoriumbossmort",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ThoriumbossmortProcedure.java"
+        ]
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "ThoriumbossChaqueMiseAJourDeTickDeLentite",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thoriumboss_chaque_mise_a_jour_de_tick_de_lentite",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ThoriumbossChaqueMiseAJourDeTickDeLentiteProcedure.java"
+        ]
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "ThoriumbossQuandLentiteEstBlessee",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thoriumboss_quand_lentite_est_blessee",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ThoriumbossQuandLentiteEstBlesseeProcedure.java"
+        ]
+      },
+      "path": "~/mob/thorium_boss"
     }
   ],
   "variable_elements": [
@@ -6640,7 +6740,6 @@
       "item.uranium.enriched_uranium_armor_armor_leggings": "insulated Uranium Armor Leggings",
       "item.uranium.enriched_uranium_armor_armor_chestplate": "insulated Uranium Armor Chestplate",
       "item.uranium.enriched_uranium_armor_armor_helmet": "insulated Uranium Armor Helmet",
-      "item.uranium.crystalstagspawnegg": "Crystal stag spawn egg",
       "item.uranium.windturbine": "Wind turbine",
       "item.uranium.coolantpipe": "Coolant pipe",
       "item.uranium.waterpump": "Water pump",
@@ -6777,7 +6876,10 @@
       "gui.uranium.xr_fanalysergui.label_title": "XRF ANALYSER",
       "item.uranium.invalidradiferouscapsule": "Invalid radiferous capsule",
       "item.uranium.rawradiumore": "Raw radium ore",
-      "entity.uranium.crystalstag": "Crystal stag"
+      "entity.uranium.crystalstag": "Crystal stag",
+      "item.uranium.thoriumboss_spawn_egg": "Thoriumboss Spawn Egg",
+      "entity.uranium.thoriumboss": "Thoriumboss",
+      "item.uranium.crystalstag_spawn_egg": "Crystal stag Spawn Egg"
     }
   },
   "metadata": {
@@ -6821,6 +6923,10 @@
           },
           {
             "name": "cristal stag",
+            "children": []
+          },
+          {
+            "name": "thorium_boss",
             "children": []
           }
         ]

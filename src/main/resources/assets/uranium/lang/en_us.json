@@ -82,7 +82,6 @@
   "item.uranium.enriched_uranium_armor_armor_leggings": "insulated Uranium Armor Leggings",
   "item.uranium.enriched_uranium_armor_armor_chestplate": "insulated Uranium Armor Chestplate",
   "item.uranium.enriched_uranium_armor_armor_helmet": "insulated Uranium Armor Helmet",
-  "item.uranium.crystalstagspawnegg": "Crystal stag spawn egg",
   "item.uranium.windturbine": "Wind turbine",
   "item.uranium.coolantpipe": "Coolant pipe",
   "item.uranium.waterpump": "Water pump",
@@ -219,5 +218,8 @@
   "gui.uranium.xr_fanalysergui.label_title": "XRF ANALYSER",
   "item.uranium.invalidradiferouscapsule": "Invalid radiferous capsule",
   "item.uranium.rawradiumore": "Raw radium ore",
-  "entity.uranium.crystalstag": "Crystal stag"
+  "entity.uranium.crystalstag": "Crystal stag",
+  "item.uranium.thoriumboss_spawn_egg": "Thoriumboss Spawn Egg",
+  "entity.uranium.thoriumboss": "Thoriumboss",
+  "item.uranium.crystalstag_spawn_egg": "Crystal stag Spawn Egg"
 }

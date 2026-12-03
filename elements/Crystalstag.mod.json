@@ -41,7 +41,7 @@
     "modelHeight": 4.0,
     "modelShadowSize": 0.5,
     "mountedYOffset": 0.0,
-    "hasSpawnEgg": false,
+    "hasSpawnEgg": true,
     "spawnEggBaseColor": {
       "value": -1,
       "falpha": 0.0
@@ -50,8 +50,10 @@
       "value": -1,
       "falpha": 0.0
     },
-    "spawnEggTexture": "",
-    "creativeTabs": [],
+    "spawnEggTexture": "oeuf_cristallin_aux_bois_emeraude",
+    "creativeTabs": [
+      "CUSTOM:Uraniumcreativetab"
+    ],
     "isBoss": false,
     "bossBarColor": "PINK",
     "bossBarType": "PROGRESS",

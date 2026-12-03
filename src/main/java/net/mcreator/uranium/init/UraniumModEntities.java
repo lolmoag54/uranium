@@ -14,6 +14,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.core.registries.Registries;
 
+import net.mcreator.uranium.entity.ThoriumbossEntity;
 import net.mcreator.uranium.entity.PoissonchatteEntity;
 import net.mcreator.uranium.entity.CrystalstagEntity;
 import net.mcreator.uranium.UraniumMod;
@@ -33,6 +34,12 @@ public class UraniumModEntities {
 					.sized(2f, 4f)
 
 	);
+	public static final DeferredHolder<EntityType<?>, EntityType<ThoriumbossEntity>> THORIUMBOSS = register("thoriumboss",
+			EntityType.Builder.<ThoriumbossEntity>of(ThoriumbossEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(3f, 5f)
+
+	);
 
 	// Start of user code block custom entities
 	// End of user code block custom entities
@@ -44,11 +51,13 @@ public class UraniumModEntities {
 	public static void init(RegisterSpawnPlacementsEvent event) {
 		PoissonchatteEntity.init(event);
 		CrystalstagEntity.init(event);
+		ThoriumbossEntity.init(event);
 	}
 
 	@SubscribeEvent
 	public static void registerAttributes(EntityAttributeCreationEvent event) {
 		event.put(POISSONCHATTE.get(), PoissonchatteEntity.createAttributes().build());
 		event.put(CRYSTALSTAG.get(), CrystalstagEntity.createAttributes().build());
+		event.put(THORIUMBOSS.get(), ThoriumbossEntity.createAttributes().build());
 	}
 }

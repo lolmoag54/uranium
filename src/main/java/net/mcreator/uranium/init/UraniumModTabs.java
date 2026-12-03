@@ -94,6 +94,8 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.PROSSESOR.get());
 				tabData.accept(UraniumModItems.RANDOM_ACCES_MEMORY.get());
 				tabData.accept(UraniumModItems.SILICON.get());
+				tabData.accept(UraniumModItems.CRYSTALSTAG_SPAWN_EGG.get());
+				tabData.accept(UraniumModItems.THORIUMBOSS_SPAWN_EGG.get());
 			}).withTabsBefore(RADIUMCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> POLONIUM = REGISTRY.register("polonium",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.polonium")).icon(() -> new ItemStack(UraniumModItems.PLUTONIUMCORE.get())).displayItems((parameters, tabData) -> {
@@ -115,7 +117,6 @@ public class UraniumModTabs {
 	public static void buildTabContentsVanilla(BuildCreativeModeTabContentsEvent tabData) {
 		if (tabData.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
 			tabData.accept(UraniumModItems.POISSONCHATTE_SPAWN_EGG.get());
-			tabData.accept(UraniumModItems.CRYSTALSTAGSPAWNEGG.get());
 		} else if (tabData.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
 			tabData.accept(UraniumModItems.URANIUM_PICKAXE.get());
 			tabData.accept(UraniumModItems.URANIUM_AXE.get());
