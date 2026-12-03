@@ -40,7 +40,7 @@ public class XRFanalyserBlock extends Block implements EntityBlock {
 	public static final IntegerProperty ANALYSING = IntegerProperty.create("analysing", 0, 100);
 
 	public XRFanalyserBlock(BlockBehaviour.Properties properties) {
-		super(properties.sound(SoundType.ANVIL).strength(1f, 10f).noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
+		super(properties.sound(SoundType.ANVIL).strength(4f, 10f).noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
 		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(ANALYSING, 0));
 	}
 
