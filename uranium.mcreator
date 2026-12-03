@@ -3260,7 +3260,7 @@
           "src/main/java/net/mcreator/uranium/procedures/WindturbineLorsDeLaMiseAJourDuTickProcedure.java"
         ]
       },
-      "path": "~/energy"
+      "path": "~/energy/wind_turbine"
     },
     {
       "name": "WindturbineConditionDeLectureMedium",

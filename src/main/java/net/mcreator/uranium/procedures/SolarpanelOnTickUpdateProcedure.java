@@ -28,7 +28,7 @@ public class SolarpanelOnTickUpdateProcedure {
 		BlockState highLevelBlock = Blocks.AIR.defaultBlockState();
 		if (!world.isClientSide()) {
 			sendPosition = y - 1;
-			maxSend = 64;
+			maxSend = 48;
 			if (canReceiveEnergy(world, BlockPos.containing(x, sendPosition, z), Direction.UP) && getBlockNBTLogic(world, BlockPos.containing(x, sendPosition, z), "cablesFCopperUp")) {
 				if (!world.isClientSide()) {
 					BlockPos _bp = BlockPos.containing(x, sendPosition, z);
