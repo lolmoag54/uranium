@@ -19,6 +19,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.input.CharacterEvent;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -28,6 +29,12 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -94,7 +101,7 @@ public final class UraniumTechTree {
         // Ordre de progression : Metals (1) -> Thorium (2) -> Uranium (3) -> Radium (4) -> Plutonium (5)
         // Les colonnes des noeuds sont locales a chaque systeme ; off() ajoute le decalage pour aligner les systemes de gauche a droite.
         public static final TechSystem SYS_METALS    = new TechSystem("metals",    "Metals",    0xFF9AA4B0, "steel",                  1);
-        public static final TechSystem SYS_THORIUM   = new TechSystem("thorium",   "Thorium",   0xFF4DA3FF, "minecraft:glowstone_dust", 2);
+        public static final TechSystem SYS_THORIUM   = new TechSystem("thorium",   "Thorium",   0xFF4DA3FF, "thoriumboss_spawn_egg", 2);
         public static final TechSystem SYS_RADIUM    = new TechSystem("radium",    "Radium",    0xFF47E5A6, "radiferouscrystal", 4);
         public static final TechSystem SYS_URANIUM   = new TechSystem("uranium",   "Uranium",   0xFF7BE83A, "enricheduranium",   3);
         public static final TechSystem SYS_PLUTONIUM = new TechSystem("plutonium", "Plutonium", 0xFFFF6A4D, "plutoniumdioxide",  5);
@@ -118,14 +125,14 @@ public final class UraniumTechTree {
 
         static {
             // =========================================================================
-            // 4. SYSTÈME RADIUM (rangées 0..4, colonnes 0..12)
+            // SYSTÈME METALS (acier et plomb) : colonnes locales 0..3
+            // SYSTÈME THORIUM : boss optionnel (colonnes locales 0..4) ; il ne bloque pas Uranium
             // =========================================================================
             auto("start", "enricheduranium", "Welcome", "Thanks for using our mod.", 0, 4, NUCLEAIRE, SYS_METALS);
 
-            // =========================================================================
-            // SYSTEME METALS (acier et plomb) : colonnes locales 0..3
-            // SYSTEME THORIUM : aucun noeud pour l'instant (colonnes locales 0..4, a remplir quand les objets existent)
-            // =========================================================================
+            // Boss Thorium-Uranium : nœud bonus, à tuer pour compléter le système Thorium.
+            // Il est volontairement non bloquant tant que le boss n'a pas de spawn naturel en survie.
+            bonusKill("thorium_boss", "thoriumboss_spawn_egg", "Thorium-Uranium link", "Optional boss. Defeat it to complete the Thorium bonus.", 2, 0, NUCLEAIRE, SYS_THORIUM, "thoriumboss");
 
             // Branche Radium : Pechblende -> Poudre -> Séparateur -> Concentré -> Unité -> Cristalliseur
             
@@ -158,7 +165,7 @@ public final class UraniumTechTree {
 
             // Fin de la branche Radium (pour l'instant) : minerai de radium brut, puis chasse pour passer au Plutonium
             add("pitch_ore", "rawradiumore", "Raw radium ore", "Radioactive ore.", 13, 2, MINERAI, SYS_RADIUM, "valid_capsule");
-            kill("gate_radium", "crystalstagspawnegg", "Crystal stag hunt", "Defeat a crystal stag to unlock the plutonium tier.", 14, 2, NUCLEAIRE, SYS_RADIUM, "crystalstag", "pitch_ore");
+            kill("gate_radium", "crystalstag_spawn_egg", "Crystal stag hunt", "Defeat a crystal stag to unlock the plutonium tier.", 14, 2, NUCLEAIRE, SYS_RADIUM, "crystalstag", "pitch_ore");
 
             // Portail Wasteland
             add("portal", "radioactivewasteland", "Wasteland portal igniter", "Opens the portal to the radioactive wasteland.", 1, 4, NUCLEAIRE, SYS_RADIUM, "gate_uranium");
@@ -235,10 +242,10 @@ public final class UraniumTechTree {
 
             // Uranium isolé & Armures isolées (colonnes 8..9, rangées 9..13)
             add("insulated", "insulateduranium", "Insulated uranium", "Shielded uranium for insulated armor.", 8, 9, MATIERE, SYS_URANIUM, "enriched");
-            add("ia_helmet", "enriched_uranium_armor_armor_helmet", "Insulated helmet", "Insulated uranium armor piece.", 9, 9, EQUIPEMENT, SYS_URANIUM, "insulated");
-            add("ia_chestplate", "enriched_uranium_armor_armor_chestplate", "Insulated chestplate", "Insulated uranium armor piece.", 9, 10, EQUIPEMENT, SYS_URANIUM, "insulated");
-            add("ia_leggings", "enriched_uranium_armor_armor_leggings", "Insulated leggings", "Insulated uranium armor piece.", 9, 11, EQUIPEMENT, SYS_URANIUM, "insulated");
-            add("ia_boots", "enriched_uranium_armor_armor_boots", "Insulated boots", "Insulated uranium armor piece.", 9, 12, EQUIPEMENT, SYS_URANIUM, "insulated");
+            add("ia_helmet", "enriched_uranium_armor_armor_helmet", "Insulated helmet", "Insulated uranium armor piece.", 10, 8, EQUIPEMENT, SYS_URANIUM, "insulated");
+            add("ia_chestplate", "enriched_uranium_armor_armor_chestplate", "Insulated chestplate", "Insulated uranium armor piece.", 10, 9, EQUIPEMENT, SYS_URANIUM, "insulated");
+            add("ia_leggings", "enriched_uranium_armor_armor_leggings", "Insulated leggings", "Insulated uranium armor piece.", 10, 10, EQUIPEMENT, SYS_URANIUM, "insulated");
+            add("ia_boots", "enriched_uranium_armor_armor_boots", "Insulated boots", "Insulated uranium armor piece.", 10, 11, EQUIPEMENT, SYS_URANIUM, "insulated");
 
             // =========================================================================
             // 5. SYSTÈME PLUTONIUM (colonnes 12..18, rangées 8..13)
@@ -283,7 +290,8 @@ public final class UraniumTechTree {
 
             // --- Almanach des mobs (touche M) ---
             mob("poissonchatte", "Mutated catfish", "poissonchatte_spawn_egg", "Aquatic mob.");
-            mob("crystalstag", "Crystal stag", "crystalstagspawnegg", "");
+            mob("crystalstag", "Crystal stag", "crystalstag_spawn_egg", "Rideable; tempted by raw radium ore.");
+            mob("thoriumboss", "Thorium-Uranium link", "thoriumboss_spawn_egg", "Boss (WIP). No natural spawn yet.");
         }
 
         private static int off(TechSystem s) {
@@ -295,16 +303,21 @@ public final class UraniumTechTree {
         }
 
         private static void add(String id, String item, String title, String desc, int col, int row, Category cat, TechSystem sys, String... parents) {
-            BY_ID.put(id, new TechNode(id, item, title, desc, col + off(sys), row, cat, sys, List.of(parents), false, null));
+            BY_ID.put(id, new TechNode(id, item, title, desc, col + off(sys), row, cat, sys, List.of(parents), false, null, false));
         }
 
         private static void auto(String id, String item, String title, String desc, int col, int row, Category cat, TechSystem sys) {
-            BY_ID.put(id, new TechNode(id, item, title, desc, col + off(sys), row, cat, sys, List.of(), true, null));
+            BY_ID.put(id, new TechNode(id, item, title, desc, col + off(sys), row, cat, sys, List.of(), true, null, false));
         }
 
         // Noeud de chasse : se debloque quand le joueur tue le mob (id d'entite du mod), une fois ses parents decouverts
         private static void kill(String id, String icon, String title, String desc, int col, int row, Category cat, TechSystem sys, String mobId, String... parents) {
-            BY_ID.put(id, new TechNode(id, icon, title, desc, col + off(sys), row, cat, sys, List.of(parents), false, mobId));
+            BY_ID.put(id, new TechNode(id, icon, title, desc, col + off(sys), row, cat, sys, List.of(parents), false, mobId, false));
+        }
+
+        // Noeud bonus : visible et debloquable, mais il ne compte pas pour terminer son systeme.
+        private static void bonusKill(String id, String icon, String title, String desc, int col, int row, Category cat, TechSystem sys, String mobId, String... parents) {
+            BY_ID.put(id, new TechNode(id, icon, title, desc, col + off(sys), row, cat, sys, List.of(parents), false, mobId, true));
         }
 
         private static Ing ing(String item, int count) { return new Ing(item, count); }
@@ -422,7 +435,8 @@ public final class UraniumTechTree {
     }
 
     public record TechNode(String id, String itemId, String title, String desc,
-                           int col, int row, Category cat, TechSystem system, List<String> parents, boolean auto, String kill) {
+                           int col, int row, Category cat, TechSystem system, List<String> parents, boolean auto, String kill,
+                           boolean bonus) {
         public int color() { return cat.color(); }
         public Item item() { return TechTree.resolve(itemId); }
     }
@@ -767,7 +781,8 @@ public final class UraniumTechTree {
 
         // ---- Verrouillage : un objet n'est utilisable que si sa technologie est decouverte ----
         static boolean systemDone(Set<String> have, TechSystem sys) {
-            for (TechNode n : TechTree.BY_ID.values()) if (n.system() == sys && !have.contains(n.id())) return false;
+            for (TechNode n : TechTree.BY_ID.values())
+                if (n.system() == sys && !n.bonus() && !have.contains(n.id())) return false;
             return true;
         }
 
@@ -854,8 +869,16 @@ public final class UraniumTechTree {
 
             @SubscribeEvent
             public static void onKill(LivingDeathEvent e) {
-                if (!(e.getSource().getEntity() instanceof ServerPlayer sp)) return;
+                ServerPlayer sp = e.getSource().getEntity() instanceof ServerPlayer p ? p : null;
                 String type = BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType()).toString();
+                if (sp == null) {
+                    // Mort scenarisee du boss Thorium : il se tue lui-meme (DamageTypes.GENERIC),
+                    // donc on credite le joueur le plus proche pour que le noeud bonus puisse se debloquer.
+                    if (!TechTree.full("thoriumboss").equals(type)) return;
+                    sp = e.getEntity().level().getEntitiesOfClass(ServerPlayer.class, e.getEntity().getBoundingBox().inflate(40.0)).stream()
+                            .min(Comparator.comparingDouble(pl -> pl.distanceToSqr(e.getEntity()))).orElse(null);
+                    if (sp == null) return;
+                }
                 Set<String> have = new LinkedHashSet<>(sp.getData(UNLOCKED));
                 boolean changed = false;
                 for (TechNode n : TechTree.BY_ID.values()) {
@@ -885,7 +908,7 @@ public final class UraniumTechTree {
                 for (TechNode n : TechTree.BY_ID.values()) {
                     if (have.contains(n.id())) continue;
                     Item it = n.item();
-                    if (n.kill() == null && (n.auto() || (it != null && sp.getInventory().contains(st -> st.is(it))))) {
+                    if (n.kill() == null && canUse(have, n) && (n.auto() || (it != null && sp.getInventory().contains(st -> st.is(it))))) {
                         have.add(n.id());
                         changed = true;
                         sp.sendOverlayMessage(Component.literal("§aTech unlocked: §f" + n.title()));
@@ -986,10 +1009,10 @@ public final class UraniumTechTree {
     public static class TechTreeScreen extends Screen {
         private static final int CW = 94, RH = 72, BOX = 34;
         private static final int HEADER = 52, FOOT = 18;
-        private static final int STARS = 44;
         private static final float MIN_ZOOM = 0.2f;
         private static final float LOD_ZOOM = 0.42f;
         private static final float LABEL_ZOOM = 0.34f;
+        private static final int MAP_W = 118, MAP_H = 68;
 
         private static final int BG_TOP = 0xFF0A0D10, BG_BOT = 0xFF10151A;
         private static final int PANEL = 0xFF14191F, PANEL_LINE = 0xFF2B343E, SLOT = 0xFF0C1014;
@@ -999,25 +1022,50 @@ public final class UraniumTechTree {
 
         private static final class Anim { float hover, sel, dim, unlock = -99f; }
 
-        private static final class Particle { float x, y, vx, vy, life, max; int color; }
+        private static final class Toast {
+            final TechNode node;
+            float life = 3.4f;
+            Toast(TechNode node) { this.node = node; }
+        }
 
         private record Hit(int x0, int y0, int x1, int y1, Runnable run, List<Component> tip) {
             boolean has(int x, int y) { return x >= x0 && x < x1 && y >= y0 && y < y1; }
         }
 
+        // Route orthogonale ou en "Z" a 45 degres : plus lisible et plus industrielle.
         private static final class Route {
-            final int ax, ay, mid, bx, by, l1, l2, l3;
-            final float len;
+            final int ax, ay, bx, by;
+            final boolean diag;
+            final float h1, h2;
+            final int dy;
+            final int mid;
+            final float l1, l2, l3, len;
 
             Route(int ax, int ay, int bx, int by) {
                 this.ax = ax; this.ay = ay; this.bx = bx; this.by = by;
-                this.mid = bx - 12;
-                this.l1 = Math.abs(mid - ax); this.l2 = Math.abs(by - ay); this.l3 = Math.abs(bx - mid);
-                this.len = l1 + l2 + l3;
+                int dx = bx - ax, ady = Math.abs(by - ay);
+                if (dx > ady + 18 && ady > 6) {
+                    diag = true;
+                    dy = by - ay;
+                    h1 = (dx - ady) / 2f;
+                    h2 = dx - h1 - ady;
+                    mid = 0;
+                    l1 = h1; l2 = ady; l3 = h2; len = h1 + ady + h2;
+                } else {
+                    diag = false; dy = 0;
+                    mid = bx - 12;
+                    l1 = Math.abs(mid - ax); l2 = Math.abs(by - ay); l3 = Math.abs(bx - mid);
+                    h1 = 0f; h2 = 0f;
+                    len = l1 + l2 + l3;
+                }
             }
 
             void at(float s, float[] out) {
-                if (s < l1) { out[0] = ax + Math.signum(mid - ax) * s; out[1] = ay; }
+                if (diag) {
+                    if (s < h1) { out[0] = ax + s; out[1] = ay; }
+                    else if (s < h1 + l2) { float u = s - h1; out[0] = ax + h1 + u; out[1] = ay + Math.signum(dy) * u; }
+                    else { out[0] = ax + h1 + l2 + (s - h1 - l2); out[1] = by; }
+                } else if (s < l1) { out[0] = ax + Math.signum(mid - ax) * s; out[1] = ay; }
                 else if (s < l1 + l2) { out[0] = mid; out[1] = ay + Math.signum(by - ay) * (s - l1); }
                 else { out[0] = mid + Math.signum(bx - mid) * (s - l1 - l2); out[1] = by; }
             }
@@ -1047,11 +1095,10 @@ public final class UraniumTechTree {
         private final Map<String, Integer> steps = new HashMap<>();
         private final List<TechNode> stepList = new ArrayList<>();
         private final Map<String, Anim> anims = new HashMap<>();
-        private final List<Particle> parts = new ArrayList<>();
         private final Random rnd = new Random();
         private Set<String> known = new HashSet<>();
         private float shownProgress;
-        private final float[] starX = new float[STARS], starY = new float[STARS], starV = new float[STARS], starP = new float[STARS];
+        private int doneCount;
         private final List<Hit> hits = new ArrayList<>();
         private final Map<String, ItemStack> stacks = new HashMap<>();
         private int py, pTop, pBot, pX, pW;
@@ -1059,15 +1106,36 @@ public final class UraniumTechTree {
         private String statusBanner = "";
         private float statusBannerTimer = 0f;
 
+        // La couleur du systeme actif teinte legerement le fond et le cadre.
+        private float ambR = 0.44f, ambG = 0.81f, ambB = 0.23f;
+        private float flashA;
+        private int flashCol = 0xFFFFFFFF;
+        private float lockedHover;
+        private float beaconT;
+        private TechNode beacon;
+        private float celebrateT;
+        private float celebrateMax = 4.4f;
+        private String celebrateTitle = "", celebrateSub = "";
+        private int celebrateCol = 0xFF6FCF3A;
+        private final List<Toast> toasts = new ArrayList<>();
+        private final Set<TechSystem> completed = new HashSet<>();
+        private boolean allDone;
+        private int mapX0, mapY0, mapX1, mapY1;
+        private int mapAX0, mapAY0;
+        private float mapSX, mapSY;
+        private boolean mapHover;
+        private int minCol, maxCol, minRow, maxRow;
+
         public TechTreeScreen() { this(null); }
 
         public TechTreeScreen(Screen parent) {
             super(Component.literal("Tech tree"));
             this.parent = parent;
-            Random r = new Random(7);
-            for (int i = 0; i < STARS; i++) {
-                starX[i] = r.nextFloat(); starY[i] = r.nextFloat();
-                starV[i] = 0.6f + r.nextFloat() * 1.4f; starP[i] = r.nextFloat() * 6.28f;
+            minCol = Integer.MAX_VALUE; maxCol = Integer.MIN_VALUE;
+            minRow = Integer.MAX_VALUE; maxRow = Integer.MIN_VALUE;
+            for (TechNode n : TechTree.BY_ID.values()) {
+                minCol = Math.min(minCol, n.col()); maxCol = Math.max(maxCol, n.col());
+                minRow = Math.min(minRow, n.row()); maxRow = Math.max(maxRow, n.row());
             }
         }
 
@@ -1085,6 +1153,10 @@ public final class UraniumTechTree {
                 known = new HashSet<>(TechTreeCommon.CLIENT_UNLOCKED);
                 TechTreeCommon.CLIENT_NEW = 0;
                 activeSystem = currentHighestSystem();
+                completed.clear();
+                for (TechSystem s : TechTree.SYSTEMS) if (isSystemCompleted(s)) completed.add(s);
+                allDone = TechTree.BY_ID.values().stream().allMatch(TechTreeScreen::unlocked);
+                snapAmbient();
                 buildStart = time;
                 fit(true);
                 opened = true;
@@ -1098,7 +1170,7 @@ public final class UraniumTechTree {
         private void replayBuild() {
             buildStart = time;
             anims.clear();
-            parts.clear();
+            toasts.clear();
             fit(false);
             notifyBanner("Building tech tree...");
         }
@@ -1110,10 +1182,127 @@ public final class UraniumTechTree {
             fit(false);
         }
 
+        private static void sfx(SoundEvent sound, float pitch, float volume) {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.getSoundManager() != null) mc.getSoundManager().play(SimpleSoundInstance.forUI(sound, pitch, volume));
+        }
+
+        private static int ambientTarget() {
+            return TechTree.SYS_URANIUM.color();
+        }
+
+        private int ambientCol() {
+            int r = Math.round(ambR * 255f), g = Math.round(ambG * 255f), b = Math.round(ambB * 255f);
+            return 0xFF000000 | r << 16 | g << 8 | b;
+        }
+
+        private void snapAmbient() {
+            int c = activeSystem != null ? activeSystem.color() : ambientTarget();
+            ambR = ((c >> 16) & 255) / 255f;
+            ambG = ((c >> 8) & 255) / 255f;
+            ambB = (c & 255) / 255f;
+        }
+
+        private void stepAmbient(float dt) {
+            int c = activeSystem != null ? activeSystem.color() : ambientTarget();
+            float k = 1f - (float) Math.exp(-dt * 3.2f);
+            ambR += (((c >> 16) & 255) / 255f - ambR) * k;
+            ambG += (((c >> 8) & 255) / 255f - ambG) * k;
+            ambB += ((c & 255) / 255f - ambB) * k;
+        }
+
+        private void addToast(TechNode n) {
+            for (Toast t : toasts) if (t.node == n) return;
+            toasts.add(0, new Toast(n));
+            while (toasts.size() > 4) toasts.remove(toasts.size() - 1);
+        }
+
+        private void sectorClear(TechSystem sys) {
+            celebrateT = 4.4f;
+            celebrateMax = 4.4f;
+            celebrateTitle = "SECTOR CLEAR";
+            celebrateSub = sys.label().toUpperCase(Locale.ROOT) + " // ALL NODES ONLINE";
+            celebrateCol = sys.color();
+            sfx(SoundEvents.PLAYER_LEVELUP, 1.0f, 0.28f);
+        }
+
+        private void coreClear() {
+            celebrateT = 5.6f;
+            celebrateMax = 5.6f;
+            celebrateTitle = "CORE ONLINE";
+            celebrateSub = "ALL TECHNOLOGIES DISCOVERED // PROGRAM COMPLETE";
+            celebrateCol = 0xFFB6F25A;
+            sfx(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.0f, 0.45f);
+        }
+
+        private TechNode nextStep() {
+            TechNode active = null, any = null;
+            for (TechNode n : TechTree.BY_ID.values()) {
+                if (!available(n) || n.bonus()) continue;
+                if (activeSystem != null && n.system() == activeSystem && earlier(n, active)) active = n;
+                if (earlier(n, any)) any = n;
+            }
+            if (active != null) return active;
+            if (any != null) return any;
+            for (TechNode n : TechTree.BY_ID.values()) if (available(n)) return n;
+            return null;
+        }
+
+        private static boolean earlier(TechNode n, TechNode best) {
+            return best == null || n.col() < best.col() || (n.col() == best.col() && n.row() < best.row());
+        }
+
+        private void guideNext() {
+            TechNode n = nextStep();
+            if (n == null) {
+                notifyBanner("Nothing reachable left - collect the missing materials!");
+                sfx(SoundEvents.UI_BUTTON_CLICK.value(), 0.7f, 0.35f);
+                return;
+            }
+            if (activeSystem != null && n.system() != activeSystem && isSystemUnlocked(n.system())) {
+                activeSystem = n.system();
+                buildStart = time;
+            }
+            selectNode(n);
+            tZoom = Draw.clamp(Math.max(tZoom, 0.78f), MIN_ZOOM, 2.5f);
+            float freeW = width - panelW();
+            tPanX = freeW / 2f - (nx(n) + BOX / 2f) * tZoom;
+            tPanY = (HEADER + height - FOOT) / 2f - (ny(n) + BOX / 2f) * tZoom;
+            beacon = n;
+            beaconT = 5.2f;
+            notifyBanner("Next step: " + n.title());
+            sfx(SoundEvents.UI_BUTTON_CLICK.value(), 1.35f, 0.4f);
+        }
+
+        private void checkMilestones() {
+            for (TechSystem s : TechTree.SYSTEMS) {
+                if (!completed.contains(s) && isSystemCompleted(s) && time > 1.2f) {
+                    completed.add(s);
+                    sectorClear(s);
+                }
+            }
+            boolean nowAll = TechTree.BY_ID.values().stream().allMatch(TechTreeScreen::unlocked);
+            if (nowAll && !allDone && time > 1.5f) {
+                allDone = true;
+                coreClear();
+            }
+        }
+
         private static int[] systemStat(TechSystem sys) {
             int have = 0, total = 0;
             for (TechNode n : TechTree.BY_ID.values()) {
-                if (n.system() == sys) {
+                if (n.system() == sys && !n.bonus()) {
+                    total++;
+                    if (unlocked(n)) have++;
+                }
+            }
+            return new int[] { have, total };
+        }
+
+        private static int[] systemBonusStat(TechSystem sys) {
+            int have = 0, total = 0;
+            for (TechNode n : TechTree.BY_ID.values()) {
+                if (n.system() == sys && n.bonus()) {
                     total++;
                     if (unlocked(n)) have++;
                 }
@@ -1185,10 +1374,13 @@ public final class UraniumTechTree {
         }
 
         private void fit(boolean instant) {
-            frame(visibleNodes(), 0.22f, 1.6f, instant);
+            List<TechNode> l = revealedNodes();
+            if (l.isEmpty()) l = visibleNodes();
+            frame(l, 0.22f, 1.6f, instant);
         }
 
-        private List<TechNode> visibleNodes() {
+        // Noeuds lisibles : debloques ou accessibles immediatement.
+        private List<TechNode> revealedNodes() {
             List<TechNode> l = new ArrayList<>();
             for (TechNode n : TechTree.BY_ID.values()) {
                 if (!isRevealed(n)) continue;
@@ -1199,6 +1391,17 @@ public final class UraniumTechTree {
             for (TechNode n : TechTree.BY_ID.values()) {
                 if (!isRevealed(n)) continue;
                 if (activeSystem == null || n.system() == activeSystem) l.add(n);
+            }
+            return l;
+        }
+
+        // Tous les noeuds visibles, y compris les silhouettes de brouillard de guerre.
+        private List<TechNode> visibleNodes() {
+            List<TechNode> l = new ArrayList<>();
+            for (TechNode n : TechTree.BY_ID.values()) {
+                if (!isVisible(n)) continue;
+                if (activeSystem != null && n.system() != activeSystem) continue;
+                l.add(n);
             }
             return l;
         }
@@ -1256,6 +1459,22 @@ public final class UraniumTechTree {
             return unlocked(n) || available(n);
         }
 
+        // Brouillard de guerre : uniquement la frontiere directe, pas tout le systeme.
+        private static boolean isFog(TechNode n) {
+            if (isRevealed(n)) return false;
+            if (!isSystemUnlocked(n.system())) return false;
+            if (n.bonus()) return true;
+            for (String pid : n.parents()) {
+                TechNode p = TechTree.BY_ID.get(pid);
+                if (p != null && isRevealed(p)) return true;
+            }
+            return false;
+        }
+
+        private static boolean isVisible(TechNode n) {
+            return isRevealed(n) || isFog(n);
+        }
+
         private static int have(Item it) {
             Minecraft mc = Minecraft.getInstance();
             if (it == null || mc.player == null) return 0;
@@ -1297,7 +1516,7 @@ public final class UraniumTechTree {
         private TechNode nodeAt(double mx, double my) {
             double wx = (mx - panX) / zoom, wy = (my - panY) / zoom;
             for (TechNode n : TechTree.BY_ID.values()) {
-                if (!isRevealed(n) || appear(n) <= 0.1f) continue;
+                if (!isVisible(n) || appear(n) <= 0.1f) continue;
                 if (wx >= nx(n) && wx < nx(n) + BOX && wy >= ny(n) && wy < ny(n) + BOX) return n;
             }
             return null;
@@ -1313,6 +1532,10 @@ public final class UraniumTechTree {
 
         private void step(float dt, int mx, int my) {
             if (statusBannerTimer > 0f) statusBannerTimer = Math.max(0f, statusBannerTimer - dt);
+            if (beaconT > 0f) beaconT = Math.max(0f, beaconT - dt);
+            if (celebrateT > 0f) celebrateT = Math.max(0f, celebrateT - dt);
+            if (flashA > 0f) flashA = Math.max(0f, flashA - dt * 2.1f);
+            stepAmbient(dt);
 
             float k = 1f - (float) Math.exp(-dt * 14f);
             panX += (tPanX - panX) * k;
@@ -1321,6 +1544,8 @@ public final class UraniumTechTree {
 
             hovered = overUi(mx, my) || (dragging && dragDist >= 4f) ? null : nodeAt(mx, my);
             float kh = 1f - (float) Math.exp(-dt * 16f), kd = 1f - (float) Math.exp(-dt * 9f);
+            float lh = hovered != null && !isRevealed(hovered) ? 1f : 0f;
+            lockedHover += (lh - lockedHover) * (1f - (float) Math.exp(-dt * 8f));
             boolean hasActiveFilter = filter != null || statusFilter != StatusFilter.ALL || !searchQuery.isEmpty();
             for (TechNode n : TechTree.BY_ID.values()) {
                 Anim a = anim(n);
@@ -1340,45 +1565,40 @@ public final class UraniumTechTree {
             if (selected == null && panelAnim < 0.01f) shown = null;
 
             Set<String> cur = TechTreeCommon.CLIENT_UNLOCKED;
+            boolean anyUnlock = false;
             if (cur.size() != known.size() || !known.containsAll(cur)) {
                 for (String id : cur) {
                     TechNode n = TechTree.BY_ID.get(id);
-                    if (n != null && !known.contains(id)) burst(n);
+                    if (n != null && !known.contains(id)) { burst(n); anyUnlock = true; }
                 }
                 known = new HashSet<>(cur);
                 if (selected != null) computePath();
             }
+            if (anyUnlock) {
+                sfx(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.18f + rnd.nextFloat() * 0.12f, 0.30f);
+                checkMilestones();
+            }
             TechTreeCommon.CLIENT_NEW = 0;
 
-            long done = TechTree.BY_ID.values().stream().filter(TechTreeScreen::unlocked).count();
+            int done = 0;
+            for (TechNode n : TechTree.BY_ID.values()) if (unlocked(n)) done++;
+            doneCount = done;
             float target = TechTree.BY_ID.isEmpty() ? 0f : done / (float) TechTree.BY_ID.size();
             shownProgress += (target - shownProgress) * (1f - (float) Math.exp(-dt * 5f));
 
-            for (int i = parts.size() - 1; i >= 0; i--) {
-                Particle p = parts.get(i);
-                p.life -= dt;
-                if (p.life <= 0f) { parts.remove(i); continue; }
-                p.x += p.vx * dt;
-                p.y += p.vy * dt;
-                float drag = (float) Math.exp(-dt * 2.2f);
-                p.vx *= drag;
-                p.vy *= drag;
+            for (int i = toasts.size() - 1; i >= 0; i--) {
+                Toast t = toasts.get(i);
+                t.life -= dt;
+                if (t.life <= 0f) toasts.remove(i);
             }
         }
 
         private void burst(TechNode n) {
-            anim(n).unlock = time;
-            float cx = nx(n) + BOX / 2f, cy = ny(n) + BOX / 2f;
-            for (int i = 0; i < 24; i++) {
-                Particle p = new Particle();
-                double a = rnd.nextDouble() * Math.PI * 2.0, v = 30.0 + rnd.nextFloat() * 70.0;
-                p.x = cx; p.y = cy;
-                p.vx = (float) (Math.cos(a) * v);
-                p.vy = (float) (Math.sin(a) * v) - 10f;
-                p.max = p.life = 0.6f + rnd.nextFloat() * 0.5f;
-                p.color = i % 3 == 0 ? 0xFFFFFFFF : n.color();
-                parts.add(p);
-            }
+            Anim a = anim(n);
+            a.unlock = time;
+            addToast(n);
+            flashA = Math.min(1f, flashA + 0.55f);
+            flashCol = n.color();
         }
 
         private void selectNode(TechNode n) {
@@ -1437,6 +1657,16 @@ public final class UraniumTechTree {
             Minecraft.getInstance().setScreen(new AlmanacScreen(this, mobId));
         }
 
+        // Met en avant le chemin de deblocage du noeud selectionne.
+        private void traceSelected() {
+            if (selected == null) return;
+            computePath();
+            beacon = selected;
+            beaconT = 5.2f;
+            notifyBanner("Path: " + path.size() + " step" + (path.size() == 1 ? "" : "s"));
+            sfx(SoundEvents.UI_BUTTON_CLICK.value(), 1.25f, 0.35f);
+        }
+
         private void setFilter(Category c) {
             filter = (c != null && c == filter) ? null : c;
             frameFilter();
@@ -1480,7 +1710,15 @@ public final class UraniumTechTree {
         }
 
         @Override public boolean mouseReleased(MouseButtonEvent e) {
-            if (dragging && dragDist < 4f) selectNode(overUi(lastMx, lastMy) ? null : nodeAt(lastMx, lastMy));
+            if (dragging && dragDist < 4f) {
+                TechNode hit = overUi(lastMx, lastMy) ? null : nodeAt(lastMx, lastMy);
+                if (hit != null && isFog(hit)) {
+                    notifyBanner("Undiscovered technology - follow the gold next steps.");
+                    sfx(SoundEvents.UI_BUTTON_CLICK.value(), 0.65f, 0.30f);
+                    hit = null;
+                }
+                selectNode(hit);
+            }
             dragging = false;
             return super.mouseReleased(e);
         }
@@ -1541,6 +1779,7 @@ public final class UraniumTechTree {
             if (k == InputConstants.KEY_ESCAPE && selected != null) { selectNode(null); return true; }
             if (k == InputConstants.KEY_R) { resetView(); return true; }
             if (k == InputConstants.KEY_B) { replayBuild(); return true; }
+            if (k == InputConstants.KEY_N) { guideNext(); return true; }
             if (k == InputConstants.KEY_M) { openAlmanac(null); return true; }
             if (k == InputConstants.KEY_K || k == InputConstants.KEY_E) { onClose(); return true; }
             if (k == InputConstants.KEY_TAB) { cycleFilter(); return true; }
@@ -1571,11 +1810,16 @@ public final class UraniumTechTree {
             drawNodes(g);
             drawFx(g);
             Draw.pop(g);
+            if (flashA > 0.01f) {
+                Draw.rect(g, 0, HEADER, width, height - FOOT, Draw.alpha(flashCol, flashA * 0.14f));
+            }
             drawHeader(g, open, mx, my);
             drawLegend(g, open, mx, my);
+            drawMinimap(g, open, mx, my);
             drawPageBar(g, open, mx, my);
             drawPanel(g, mx, my);
             drawFooter(g, open);
+            drawToasts(g, open);
 
             if (statusBannerTimer > 0f && !statusBanner.isEmpty()) {
                 int bw = font.width(statusBanner) + 18;
@@ -1586,112 +1830,240 @@ public final class UraniumTechTree {
                 Draw.text(g, font, statusBanner, bx + 9, by + 4, Draw.alpha(GOLD, Math.min(1f, statusBannerTimer)), true);
             }
 
+            drawCelebration(g, open);
+
             List<Component> tip = null;
-            for (Hit h : hits) if (h.tip() != null && h.has(mx, my)) { tip = h.tip(); break; }
+            for (int i = hits.size() - 1; i >= 0; i--) {
+                Hit h = hits.get(i);
+                if (h.tip() != null && h.has(mx, my)) { tip = h.tip(); break; }
+            }
             if (tip != null) Draw.tooltip(g, font, tip, mx, my);
-            else if (hovered != null && hovered != selected) Draw.tooltip(g, font, tip(hovered), mx, my);
+            else if (hovered != null && hovered != selected) {
+                if (isFog(hovered)) {
+                    Draw.tooltip(g, font, List.of(
+                            Component.literal("Undiscovered technology"),
+                            Component.literal("§8" + hovered.system().label() + " sector · " + hovered.cat().label()),
+                            Component.literal("§7Unlock the previous step to reveal it."),
+                            Component.literal("§ePress N for the next step")), mx, my);
+                } else {
+                    Draw.tooltip(g, font, tip(hovered), mx, my);
+                }
+            }
         }
 
         private void drawBackground(GuiGraphicsExtractor g, float open) {
-            Draw.vgrad(g, 0, 0, width, height, Draw.alpha(BG_TOP, 0.96f * open), Draw.alpha(BG_BOT, 0.96f * open), 6);
-            float st = 24f * zoom;
-            int mul = 1;
-            while (st * mul < 16f) mul *= 2;
-            st *= mul;
-            int gx0 = (int) Math.floor(-panX / st), gx1 = (int) Math.ceil((width - panX) / st);
-            int gy0 = (int) Math.floor((HEADER - panY) / st), gy1 = (int) Math.ceil((height - FOOT - panY) / st);
-            for (int gx = gx0; gx <= gx1; gx++) {
-                for (int gy = gy0; gy <= gy1; gy++) {
-                    int qx = (int) (panX + gx * st), qy = (int) (panY + gy * st);
-                    boolean major = gx % 4 == 0 && gy % 4 == 0;
-                    Draw.rect(g, qx, qy, qx + (major ? 2 : 1), qy + (major ? 2 : 1),
-                            Draw.alpha(major ? 0xFF3E4A56 : 0xFF212931, open));
+            int amb = ambientCol();
+            int top = Draw.alpha(Draw.mix(BG_TOP, amb, 0.035f), 0.98f * open);
+            int bottom = Draw.alpha(BG_BOT, 0.98f * open);
+            g.fillGradient(0, 0, width, height, top, bottom);
+
+            // Grille statique tres discrete : structure sans bruit visuel.
+            int step = 64;
+            int offX = Math.floorMod(Math.round(panX * 0.05f), step);
+            int offY = Math.floorMod(Math.round(panY * 0.05f), step);
+            int line = Draw.alpha(0xFF2A333C, 0.22f * open);
+            for (int x = offX; x < width; x += step) Draw.rect(g, x, HEADER, x + 1, height - FOOT, line);
+            for (int y = HEADER + offY; y < height - FOOT; y += step) Draw.rect(g, 0, y, width, y + 1, line);
+            int dot = Draw.alpha(amb, 0.12f * open);
+            for (int x = offX; x < width; x += step * 2)
+                for (int y = HEADER + offY; y < height - FOOT; y += step * 2)
+                    Draw.rect(g, x, y, x + 2, y + 2, dot);
+
+            // Leger lavis de la couleur du secteur + ombres haute/basse.
+            Draw.vgrad(g, 0, HEADER, width, HEADER + 72, Draw.alpha(amb, 0.055f * open), Draw.alpha(amb, 0f), 0);
+            Draw.vgrad(g, 0, HEADER, width, HEADER + 22, Draw.alpha(0xFF000000, 0.24f * open), Draw.alpha(0xFF000000, 0f), 0);
+            Draw.vgrad(g, 0, height - FOOT - 24, width, height - FOOT, Draw.alpha(0xFF000000, 0f), Draw.alpha(0xFF000000, 0.26f * open), 0);
+
+            if (lockedHover > 0.01f) {
+                int warn = Draw.alpha(RED, 0.55f * lockedHover * open);
+                Draw.rect(g, 0, HEADER, 2, height - FOOT, warn);
+                Draw.rect(g, width - 2, HEADER, width, height - FOOT, warn);
+            }
+        }
+
+        private void drawMinimap(GuiGraphicsExtractor g, float open, int mx, int my) {
+            int right = width - (selected != null ? panelW() : 0) - 10;
+            int x1 = right, x0 = x1 - MAP_W, y1 = height - FOOT - 26, y0 = y1 - MAP_H;
+            if (x0 < 8 || y0 < HEADER + 42 || right < 240) return;
+            mapX0 = x0; mapY0 = y0; mapX1 = x1; mapY1 = y1;
+            mapHover = mx >= x0 && mx < x1 && my >= y0 && my < y1;
+            int amb = ambientCol();
+            Draw.round(g, x0 - 1, y0 - 1, x1 + 1, y1 + 1, Draw.alpha(mapHover ? amb : 0xFF2B343E, open));
+            Draw.round(g, x0, y0, x1, y1, Draw.alpha(0xFF0A0E12, 0.96f * open));
+            Draw.rect(g, x0 + 2, y0 + 2, x1 - 2, y0 + 13, Draw.alpha(0xFF111820, open));
+            Draw.text(g, font, "TACTICAL", x0 + 5, y0 + 3, Draw.alpha(TXT3, open), true);
+            hits.add(new Hit(x0, y0, x1, y1, () -> jumpFromMap(lastMx, lastMy),
+                    List.of(Component.literal("Tactical map"), Component.literal("§8Click to jump there. NEXT finds your next step."))));
+
+            String next = "NEXT";
+            int nw = font.width(next) + 10, nx = x1 - nw - 3, ny = y0 + 2;
+            boolean nhv = mx >= nx && mx < nx + nw && my >= ny && my < ny + 12;
+            Draw.round(g, nx, ny, nx + nw, ny + 12, Draw.alpha(nhv ? GOLD : 0xFF4A3D1B, open));
+            Draw.rect(g, nx + 1, ny + 1, nx + nw - 1, ny + 11, Draw.alpha(nhv ? 0xFF2A2412 : 0xFF16130A, open));
+            Draw.text(g, font, next, nx + (nw - font.width(next)) / 2, ny + 2, Draw.alpha(nhv ? 0xFFFFFFFF : GOLD, open), false);
+            hits.add(new Hit(nx, ny, nx + nw, ny + 12, this::guideNext,
+                    List.of(Component.literal("Guide me"), Component.literal("§8Focus the next reachable technology (N)"))));
+
+            int ax0 = x0 + 5, ax1 = x1 - 5, ay0 = y0 + 16, ay1 = y1 - 5;
+            mapAX0 = ax0; mapAY0 = ay0;
+            mapSX = (ax1 - ax0) / (float) Math.max(1, maxCol - minCol);
+            mapSY = (ay1 - ay0) / (float) Math.max(1, maxRow - minRow);
+
+            if (activeSystem != null) {
+                int mC = Integer.MAX_VALUE, MC = Integer.MIN_VALUE, mR = Integer.MAX_VALUE, MR = Integer.MIN_VALUE;
+                for (TechNode n : TechTree.BY_ID.values()) {
+                    if (n.system() != activeSystem) continue;
+                    mC = Math.min(mC, n.col()); MC = Math.max(MC, n.col());
+                    mR = Math.min(mR, n.row()); MR = Math.max(MR, n.row());
+                }
+                if (mC != Integer.MAX_VALUE) {
+                    int rx0 = ax0 + Math.round((mC - minCol) * mapSX) - 2;
+                    int ry0 = ay0 + Math.round((mR - minRow) * mapSY) - 2;
+                    int rx1 = ax0 + Math.round((MC - minCol) * mapSX) + 4;
+                    int ry1 = ay0 + Math.round((MR - minRow) * mapSY) + 4;
+                    Draw.frame1(g, rx0, ry0, rx1, ry1, Draw.alpha(amb, 0.35f * open));
                 }
             }
-            int starTint = activeSystem != null ? activeSystem.color() : 0xFF6FCF3A;
-            for (int i = 0; i < STARS; i++) {
-                float yy = (starY[i] * height - time * starV[i] * 5f) % height;
-                if (yy < 0f) yy += height;
-                float xx = starX[i] * width + (float) Math.sin(time * 0.6f + starP[i]) * 5f + panX * 0.04f * starV[i];
-                xx = ((xx % width) + width) % width;
-                float tw = 0.5f + 0.5f * (float) Math.sin(time * 1.7f + starP[i] * 3f);
-                int sz = starV[i] > 1.5f ? 2 : 1, qx = (int) xx, qy = (int) yy;
-                Draw.rect(g, qx, qy, qx + sz, qy + sz, Draw.alpha(starTint, (0.05f + 0.16f * tw) * open));
+
+            // Points seuls : lisible et tres peu couteux.
+            for (TechNode n : TechTree.BY_ID.values()) {
+                if (!isVisible(n)) continue;
+                int px = ax0 + Math.round((n.col() - minCol) * mapSX);
+                int py = ay0 + Math.round((n.row() - minRow) * mapSY);
+                int c = unlocked(n) ? n.color() : available(n) ? GOLD : 0xFF33404A;
+                int s = n == selected || n == beacon ? 3 : 2;
+                Draw.rect(g, px, py, px + s, py + s, Draw.alpha(c, 0.90f * open));
+                if (n == beacon && beaconT > 0f) {
+                    int r = 3 + Math.round(2f * (0.5f + 0.5f * (float) Math.sin(time * 6f)));
+                    Draw.frame1(g, px - r, py - r, px + s + r, py + s + r, Draw.alpha(GOLD, 0.9f * open));
+                }
             }
-            int c0 = Draw.alpha(0xFF000000, 0f), c1 = Draw.alpha(0xFF000000, 0.42f * open);
-            Draw.hgrad(g, 0, HEADER, 40, height - FOOT, c1, c0, 4);
-            Draw.hgrad(g, width - 40, HEADER, width, height - FOOT, c0, c1, 4);
-            Draw.vgrad(g, 0, height - FOOT - 28, width, height - FOOT, c0, Draw.alpha(0xFF000000, 0.36f * open), 4);
+
+            float wx0 = (-panX) / zoom / CW, wy0 = (-panY) / zoom / RH;
+            float wx1 = (width - (selected != null ? panelW() : 0) - panX) / zoom / CW;
+            float wy1 = (height - FOOT - panY) / zoom / RH;
+            int vx0 = Draw.clampInt(Math.round(ax0 + (wx0 - minCol) * mapSX), ax0, ax1 - 2);
+            int vy0 = Draw.clampInt(Math.round(ay0 + (wy0 - minRow) * mapSY), ay0, ay1 - 2);
+            int vx1 = Draw.clampInt(Math.round(ax0 + (wx1 - minCol) * mapSX), Math.min(ax1, vx0 + 4), ax1);
+            int vy1 = Draw.clampInt(Math.round(ay0 + (wy1 - minRow) * mapSY), Math.min(ay1, vy0 + 4), ay1);
+            Draw.frame(g, vx0, vy0, vx1, vy1, 1, Draw.alpha(0xFFFFFFFF, 0.55f * open));
+        }
+
+        private void jumpFromMap(int mx, int my) {
+            if (mx < mapAX0 || my < mapAY0 || mx > mapX1 - 5 || my > mapY1 - 5) return;
+            float col = minCol + (mx - mapAX0) / Math.max(0.001f, mapSX);
+            float row = minRow + (my - mapAY0) / Math.max(0.001f, mapSY);
+            float wx = (col + 0.5f) * CW, wy = (row + 0.5f) * RH;
+            tZoom = Draw.clamp(Math.max(tZoom, 0.78f), MIN_ZOOM, 2.5f);
+            float freeW = width - (selected != null ? panelW() : 0);
+            tPanX = freeW / 2f - wx * tZoom;
+            tPanY = (HEADER + height - FOOT) / 2f - wy * tZoom;
+            sfx(SoundEvents.UI_BUTTON_CLICK.value(), 1.2f, 0.3f);
+        }
+
+        private void drawToasts(GuiGraphicsExtractor g, float open) {
+            if (toasts.isEmpty()) return;
+            int freeW = width - (selected != null ? panelW() : 0);
+            int n = Math.min(3, toasts.size());
+            for (int i = 0; i < n; i++) {
+                Toast t = toasts.get(i);
+                float in = Draw.clamp((3.4f - t.life) / 0.25f);
+                float out = Draw.clamp(t.life / 0.45f);
+                float a = Math.min(in, out) * open;
+                if (a <= 0.01f) continue;
+                TechNode node = t.node;
+                int bw = Math.min(freeW - 24, Math.max(148, font.width(node.title()) + 62));
+                int bx = (freeW - bw) / 2 + Math.round((1f - in) * 22f);
+                int by = HEADER + 30 + i * 22;
+                Draw.round(g, bx - 1, by - 1, bx + bw + 1, by + 21, Draw.alpha(node.color(), a));
+                Draw.round(g, bx, by, bx + bw, by + 20, Draw.alpha(0xFF0D1216, 0.97f * a));
+                Draw.rect(g, bx + 1, by + 1, bx + 3, by + 19, Draw.alpha(node.color(), a));
+                Draw.round(g, bx + 4, by + 2, bx + 22, by + 20, Draw.alpha(0xFF252E37, a));
+                Draw.rect(g, bx + 5, by + 3, bx + 21, by + 19, Draw.alpha(SLOT, a));
+                Draw.item(g, stack(node), bx + 5, by + 3);
+                Draw.text(g, font, "TECH UNLOCKED", bx + 26, by + 2, Draw.alpha(node.color(), a), true);
+                Draw.text(g, font, font.plainSubstrByWidth(node.title(), bw - 34), bx + 26, by + 11, Draw.alpha(TXT, a), false);
+                Draw.rect(g, bx, by + 19, bx + Math.round(bw * Draw.clamp(t.life / 3.4f)), by + 20, Draw.alpha(node.color(), 0.8f * a));
+            }
+        }
+
+        private void drawCelebration(GuiGraphicsExtractor g, float open) {
+            if (celebrateT <= 0f) return;
+            float elapsed = celebrateMax - celebrateT;
+            float a = Math.min(Draw.clamp(elapsed / 0.25f), Draw.clamp(celebrateT / 0.7f)) * open;
+            int freeW = width - (selected != null ? panelW() : 0);
+            int cx = freeW / 2, cy = (HEADER + height - FOOT) / 2;
+            Draw.rect(g, 0, cy - 26, freeW, cy + 26, Draw.alpha(0xFF070A0C, 0.86f * a));
+            Draw.rect(g, 0, cy - 27, freeW, cy - 25, Draw.alpha(celebrateCol, 0.9f * a));
+            Draw.rect(g, 0, cy + 25, freeW, cy + 27, Draw.alpha(celebrateCol, 0.9f * a));
+            Draw.pushAt(g, cx, cy - 6, 1.5f);
+            Draw.text(g, font, celebrateTitle, cx - font.width(celebrateTitle) / 2, cy - 16,
+                    Draw.alpha(0xFFFFFFFF, a), true);
+            Draw.pop(g);
+            Draw.text(g, font, celebrateSub, cx - font.width(celebrateSub) / 2, cy + 8,
+                    Draw.alpha(celebrateCol, a), false);
         }
 
         private void drawLinks(GuiGraphicsExtractor g) {
             float[] pos = new float[2];
-            boolean lod = zoom < LOD_ZOOM;
             for (TechNode n : TechTree.BY_ID.values()) {
-                if (!isRevealed(n)) continue;
+                if (!isVisible(n)) continue;
                 float ap = appear(n);
                 if (ap <= 0f) continue;
-                boolean nu = unlocked(n);
-                boolean nav = available(n);
+                boolean nav = available(n), fogN = isFog(n);
                 for (String pid : n.parents()) {
                     TechNode p = TechTree.BY_ID.get(pid);
-                    if (p == null || !isRevealed(p)) continue;
-                    boolean pu = unlocked(p);
-                    boolean onPath = selected != null && path.contains(n.id()) && path.contains(pid);
-                    float al = ap * (1f - 0.72f * Math.max(anim(n).dim, anim(p).dim));
-                    int base = n.color();
-                    int col = pu ? (nu ? base : nav ? Draw.mix(base, GOLD, 0.45f) : Draw.dim(base, 0.65f)) : DIM_LINE;
-                    if (onPath) col = Draw.mix(col, 0xFFFFFFFF, 0.30f);
-                    int th = onPath ? 3 : nav ? 3 : 2;
+                    if (p == null || !isVisible(p)) continue;
                     Route r = new Route(nx(p) + BOX, ny(p) + BOX / 2, nx(n), ny(n) + BOX / 2);
-                    if (!onScreen(Math.min(r.ax, r.bx) - 6, Math.min(r.ay, r.by) - 6, Math.abs(r.bx - r.ax) + 12, Math.abs(r.by - r.ay) + 12)) continue;
-                    if (!lod) route(g, r, th + 2, Draw.alpha(0xFF000000, 0.48f * al));
-                    route(g, r, th, Draw.alpha(col, al));
-                    if (!lod) Draw.arrow(g, r.bx, r.by, Draw.alpha(col, al));
-                    if (pu && (!lod || onPath || nav)) flow(g, r, Draw.mix(col, 0xFFFFFFFF, nav ? 0.7f : 0.55f), al, nu, onPath || nav, pos);
+                    if (!onScreen(Math.min(r.ax, r.bx) - 8, Math.min(r.ay, r.by) - 8,
+                            Math.abs(r.bx - r.ax) + 16, Math.abs(r.by - r.ay) + 16)) continue;
+                    boolean onPath = selected != null && path.contains(n.id()) && path.contains(pid);
+                    boolean hot = onPath || nav;
+                    boolean fog = fogN || isFog(p);
+                    float al = ap * (1f - 0.45f * Math.max(anim(n).dim, anim(p).dim));
+                    int col;
+                    if (fog) col = 0xFF303A43;
+                    else if (onPath) col = 0xFFE6EDF2;
+                    else if (hot) col = GOLD;
+                    else col = 0xFF39434D;
+                    int th = onPath ? 2 : hot ? 2 : 1;
+                    route(g, r, th, Draw.alpha(col, al * (fog ? 0.50f : 0.82f)));
+
+                    // Un seul point mobile, uniquement sur les liens utiles.
+                    if ((onPath || hot) && r.len > 2f) {
+                        float s = (time * 42f + Math.abs(n.col() * 11 + n.row() * 7)) % r.len;
+                        r.at(s, pos);
+                        int hx = Math.round(pos[0]), hy = Math.round(pos[1]);
+                        Draw.rect(g, hx - 1, hy - 1, hx + 2, hy + 2,
+                                Draw.alpha(onPath ? 0xFFFFFFFF : GOLD, 0.95f * al));
+                    }
                 }
             }
         }
 
         private static void route(GuiGraphicsExtractor g, Route r, int th, int c) {
-            int h0 = th / 2, h1 = th - h0, xl = r.mid - h0, xr = r.mid + h1;
-            Draw.rect(g, Math.min(r.ax, xl), r.ay - h0, Math.max(r.ax, xl), r.ay + h1, c);
-            Draw.rect(g, xl, Math.min(r.ay, r.by) - h0, xr, Math.max(r.ay, r.by) + h1, c);
-            Draw.rect(g, Math.min(xr, r.bx), r.by - h0, Math.max(xr, r.bx), r.by + h1, c);
-        }
-
-        private void flow(GuiGraphicsExtractor g, Route r, int c, float al, boolean full, boolean strong, float[] pos) {
-            if (r.len < 4f) return;
-            if (full) {
-                int k = Math.max(1, Math.round(r.len / (strong ? 30f : 46f)));
-                float speed = strong ? 64f : 34f;
-                for (int i = 0; i < k; i++) {
-                    float s = (time * speed + i * (r.len / k)) % r.len;
-                    for (int t = 0; t < 3; t++) {
-                        float sp = s - t * 3f;
-                        if (sp < 0f) continue;
-                        r.at(sp, pos);
-                        int sz = t == 0 ? 3 : 2, x = Math.round(pos[0]) - sz / 2, y = Math.round(pos[1]) - sz / 2;
-                        Draw.rect(g, x, y, x + sz, y + sz, Draw.alpha(c, al * (t == 0 ? 0.95f : 0.5f / t)));
-                    }
-                }
-            } else {
-                float off = (time * 16f) % 8f;
-                for (float s = off; s < r.len; s += 8f) {
-                    r.at(s, pos);
-                    int x = Math.round(pos[0]), y = Math.round(pos[1]);
-                    Draw.rect(g, x - 1, y - 1, x + 1, y + 1, Draw.alpha(c, al * 0.85f));
-                }
+            int h0 = th / 2, h1 = th - h0;
+            if (!r.diag) {
+                int xl = r.mid - h0, xr = r.mid + h1;
+                Draw.rect(g, Math.min(r.ax, xl), r.ay - h0, Math.max(r.ax, xl), r.ay + h1, c);
+                Draw.rect(g, xl, Math.min(r.ay, r.by) - h0, xr, Math.max(r.ay, r.by) + h1, c);
+                Draw.rect(g, Math.min(xr, r.bx), r.by - h0, Math.max(xr, r.bx), r.by + h1, c);
+                return;
             }
+            // Route en Z : trois quads, dont un seul incline.
+            float xb = r.ax + r.h1, xc = r.ax + r.h1 + r.l2;
+            Draw.rect(g, r.ax, r.ay - h0, Math.round(xb) + 1, r.ay + h1, c);
+            Draw.thickLine(g, xb, r.ay, xc, r.by, th, c);
+            Draw.rect(g, Math.round(xc) - 1, r.by - h0, r.bx, r.by + h1, c);
         }
 
         private void drawNodes(GuiGraphicsExtractor g) {
             for (TechNode n : TechTree.BY_ID.values()) {
-                if (!isRevealed(n)) continue;
+                if (!isVisible(n)) continue;
                 if (n != hovered && n != selected) drawNode(g, n);
             }
-            if (selected != null && selected != hovered && isRevealed(selected)) drawNode(g, selected);
-            if (hovered != null && isRevealed(hovered)) drawNode(g, hovered);
+            if (selected != null && selected != hovered && isVisible(selected)) drawNode(g, selected);
+            if (hovered != null && isVisible(hovered)) drawNode(g, hovered);
         }
 
         private boolean onScreen(int wx, int wy, int w, int h) {
@@ -1704,77 +2076,65 @@ public final class UraniumTechTree {
             if (ap <= 0f || !onScreen(nx(n) - 8, ny(n) - 8, BOX + 16, BOX + 30)) return;
             Anim an = anim(n);
             int x = nx(n), y = ny(n), base = n.color();
-            boolean un = unlocked(n), av = available(n);
+            boolean un = unlocked(n), av = available(n), fog = !un && !av;
             boolean lod = zoom < LOD_ZOOM && an.hover < 0.05f && an.sel < 0.05f;
-            float al = ap * (1f - 0.72f * an.dim);
-            float pulse = 0.5f + 0.5f * (float) Math.sin(time * (av ? 4.2f : 2.6f) + n.col() * 0.6f);
-            float ut = time - an.unlock;
-            float pop = ut >= 0f && ut < 0.5f ? 1f + 0.22f * (float) Math.sin(ut / 0.5f * Math.PI) : 1f;
-            float sc = (0.55f + 0.45f * Draw.easeBack(ap)) * (1f + (av ? 0.05f * pulse : 0f) + 0.14f * an.hover) * pop;
-
-            Draw.pushAt(g, x + BOX / 2f, y + BOX / 2f, sc);
-
-            if (!lod) {
-                Draw.round(g, x + 1, y + 3, x + BOX + 1, y + BOX + 3, Draw.alpha(0xFF000000, 0.44f * al));
-                if (av) {
-                    int ring = 2 + Math.round(2f * pulse);
-                    Draw.frame(g, x - ring, y - ring, x + BOX + ring, y + BOX + ring, 1, Draw.alpha(GOLD, (0.45f + 0.45f * pulse) * al));
-                    Draw.glow(g, x - 1, y - 1, x + BOX + 1, y + BOX + 1, GOLD, (0.42f + 0.35f * pulse) * al, 4);
-                }
-                float glow = (un ? 0.30f : av ? 0.25f + 0.30f * pulse : 0f) + 0.35f * an.hover + 0.40f * an.sel;
-                if (ut >= 0f && ut < 0.9f) glow += 0.8f * (1f - ut / 0.9f);
-                if (glow > 0.01f) Draw.glow(g, x, y, x + BOX, y + BOX, av ? GOLD : un ? base : 0xFFFFFFFF, Math.min(1f, glow) * al, 3);
-            }
-
-            int border = un ? base : av ? Draw.mix(base, GOLD, 0.45f + 0.45f * pulse) : LOCKED;
-            border = Draw.mix(border, 0xFFFFFFFF, Math.max(an.hover * 0.85f, an.sel * 0.6f));
-            int plate = un ? Draw.mix(0xFF161B20, base, 0.16f) : av ? Draw.mix(0xFF1B1E18, GOLD, 0.14f + 0.08f * pulse) : 0xFF111418;
-            if (lod) Draw.rect(g, x, y, x + BOX, y + BOX, Draw.alpha(border, al));
-            else Draw.rframe(g, x, y, x + BOX, y + BOX, Draw.alpha(border, al));
-            Draw.rect(g, x + 2, y + 2, x + BOX - 2, y + BOX - 2, Draw.alpha(plate, al));
-            if (!lod) {
-                Draw.rect(g, x + 2, y + 2, x + BOX - 2, y + 3, Draw.alpha(av ? GOLD : 0xFFFFFFFF, (av ? 0.35f : 0.14f) * al));
-                Draw.rect(g, x + 2, y + 2, x + 3, y + BOX - 2, Draw.alpha(0xFFFFFFFF, 0.10f * al));
-                Draw.rect(g, x + 2, y + BOX - 4, x + BOX - 2, y + BOX - 2, Draw.alpha(0xFF000000, 0.30f * al));
-            }
-
-            int bob = av && !lod ? Math.round((float) Math.sin(time * 3.6f + n.col()) * 1.4f) : 0;
-            Draw.item(g, stack(n), x + (BOX - 16) / 2, y + (BOX - 16) / 2 + bob);
-            float veil = Math.max(!un && !av ? 0.66f : 0f, Math.max(an.dim * 0.75f, 1f - ap));
-            if (veil > 0.01f) Draw.rect(g, x + 2, y + 2, x + BOX - 2, y + BOX - 2, Draw.alpha(plate, Math.min(1f, veil)));
-
-            int mx0 = x + BOX - 7;
-            if (lod) {
-                if (un || av) Draw.rect(g, x + BOX - 8, y - 4, x + BOX + 2, y + 6, Draw.alpha(un ? base : GOLD, al));
-            } else if (un) {
-                Draw.disc(g, mx0, y - 3, 10, Draw.alpha(0xFF0A0D10, al), Draw.alpha(base, al));
-                Draw.check(g, mx0 + 2, y, Draw.alpha(0xFFFFFFFF, al));
-            } else if (av) {
-                int gold = Draw.mix(0xFF9E7B18, GOLD, 0.45f + 0.55f * pulse);
-                Draw.disc(g, mx0 - 1, y - 4, 12, Draw.alpha(0xFF0A0D10, al), Draw.alpha(gold, al));
-                Draw.rect(g, mx0 + 4, y - 2, mx0 + 6, y + 3, Draw.alpha(0xFF1A1405, al));
-                Draw.rect(g, mx0 + 4, y + 4, mx0 + 6, y + 6, Draw.alpha(0xFF1A1405, al));
-            } else {
-                Draw.disc(g, mx0, y + BOX - 7, 10, Draw.alpha(0xFF0A0D10, al), Draw.alpha(0xFF262C33, al));
-                Draw.lock(g, mx0 + 2, y + BOX - 6, Draw.alpha(0xFF8A939D, al));
-            }
-
+            float al = ap * (1f - 0.55f * an.dim);
+            if (al <= 0.02f) return;
             Integer stp = steps.get(n.id());
-            if (stp != null && !un) Draw.badge(g, font, x - 6, y - 6, String.valueOf(stp), GOLD, al);
 
-            if (zoom >= LABEL_ZOOM) {
-                int tc = un ? TXT : av ? Draw.mix(GOLD, 0xFFFFFFFF, 0.35f + 0.35f * pulse) : 0xFF66707A, ty = y + BOX + 5;
+            if (fog) {
+                Draw.round(g, x, y, x + BOX, y + BOX, Draw.alpha(0xFF1A2229, al));
+                Draw.rect(g, x + 1, y + 1, x + BOX - 1, y + BOX - 1, Draw.alpha(0xFF0D1115, al));
+                if (!lod && zoom >= LABEL_ZOOM) {
+                    String q = "?";
+                    Draw.text(g, font, q, x + BOX / 2 - font.width(q) / 2, y + BOX / 2 - 4,
+                            Draw.alpha(0xFF4E5A65, al * 0.85f), false);
+                }
+                if (stp != null) Draw.text(g, font, String.valueOf(stp), x + 3, y + 3, Draw.alpha(GOLD, al), true);
+                if (an.hover > 0.05f) {
+                    g.outline(x - 1, y - 1, BOX + 2, BOX + 2, Draw.alpha(0xFF6B7580, an.hover * al));
+                }
+                return;
+            }
+
+            int border = un ? Draw.mix(base, 0xFFFFFFFF, 0.10f + 0.22f * an.hover) : GOLD;
+            if (lod) {
+                Draw.rect(g, x, y, x + BOX, y + BOX, Draw.alpha(0xFF11161B, al));
+                Draw.rect(g, x, y, x + BOX, y + 2, Draw.alpha(border, al));
+                return;
+            }
+
+            Draw.rect(g, x + 1, y + 2, x + BOX + 1, y + BOX + 2, Draw.alpha(0xFF000000, 0.28f * al));
+            Draw.round(g, x, y, x + BOX, y + BOX, Draw.alpha(border, al));
+            Draw.rect(g, x + 1, y + 1, x + BOX - 1, y + BOX - 1,
+                    Draw.alpha(un ? 0xFF151B21 : 0xFF1A1B15, al));
+            Draw.rect(g, x + 2, y + 7, x + 4, y + BOX - 7, Draw.alpha(base, (un ? 0.95f : 0.60f) * al));
+            Draw.item(g, stack(n), x + 9, y + 9);
+            Draw.rect(g, x + BOX - 7, y + BOX - 7, x + BOX - 4, y + BOX - 4,
+                    Draw.alpha(n.bonus() ? GOLD : un ? GREEN : GOLD, al));
+
+            if (av) {
+                float pulse = 0.5f + 0.5f * (float) Math.sin(time * 3.2f);
+                g.outline(x - 2, y - 2, BOX + 4, BOX + 4, Draw.alpha(GOLD, (0.55f + 0.35f * pulse) * al));
+            }
+            if (an.hover > 0.05f || an.sel > 0.05f) {
+                g.outline(x - 1, y - 1, BOX + 2, BOX + 2,
+                        Draw.alpha(0xFFFFFFFF, Math.max(an.hover, an.sel) * 0.75f * al));
+            }
+            if (n.bonus()) {
+                String b = "BOSS";
+                Draw.text(g, font, b, x + BOX / 2 - font.width(b) / 2, y - 10, Draw.alpha(GOLD, al), true);
+            }
+            if (stp != null) Draw.text(g, font, String.valueOf(stp), x + 3, y + 3, Draw.alpha(GOLD, al), true);
+
+            if (zoom >= 0.62f || av || n == hovered || n == selected) {
+                int tc = un ? TXT : GOLD;
+                int ty = y + BOX + 5;
                 for (String ln : labelLines(n.title())) {
-                    Draw.text(g, font, ln, x + BOX / 2 - font.width(ln) / 2, ty, Draw.alpha(tc, al), (un || av) && !lod);
+                    Draw.text(g, font, ln, x + BOX / 2 - font.width(ln) / 2, ty, Draw.alpha(tc, al), un);
                     ty += 9;
                 }
             }
-
-            if (an.sel > 0.02f) {
-                int d = 3 + Math.round(1.5f * (float) Math.sin(time * 4f));
-                Draw.brackets(g, x - d, y - d, x + BOX + d, y + BOX + d, 6, Draw.alpha(0xFFFFFFFF, an.sel * al));
-            }
-            Draw.pop(g);
         }
 
         private final Map<String, List<String>> labelCache = new HashMap<>();
@@ -1790,23 +2150,23 @@ public final class UraniumTechTree {
         }
 
         private void drawFx(GuiGraphicsExtractor g) {
+            // Une seule onde courte au deverrouillage, pas de particules permanentes.
             for (TechNode n : TechTree.BY_ID.values()) {
                 Anim a = anims.get(n.id());
                 if (a == null) continue;
                 float t = time - a.unlock;
-                if (t < 0f || t > 1.0f) continue;
+                if (t < 0f || t > 0.8f) continue;
                 int cx = nx(n) + BOX / 2, cy = ny(n) + BOX / 2;
-                for (int k = 0; k < 2; k++) {
-                    float u = (t - k * 0.14f) / 0.7f;
-                    if (u < 0f || u > 1f) continue;
-                    int r = Math.round(BOX / 2f + 6f + 34f * Draw.easeOut(u));
-                    Draw.frame(g, cx - r, cy - r, cx + r, cy + r, 2, Draw.alpha(n.color(), (1f - u) * 0.9f));
-                }
+                float u = t / 0.8f;
+                int r = Math.round(BOX / 2f + 5f + 28f * Draw.easeOut(u));
+                Draw.ring(g, cx, cy, r, Draw.alpha(n.color(), (1f - u) * 0.55f));
             }
-            for (Particle p : parts) {
-                float u = Draw.clamp(p.life / p.max);
-                int s = u > 0.5f ? 2 : 1, qx = Math.round(p.x), qy = Math.round(p.y);
-                Draw.rect(g, qx, qy, qx + s, qy + s, Draw.alpha(p.color, u));
+
+            if (beacon != null && beaconT > 0f) {
+                float ba = Draw.clamp(beaconT / 0.6f);
+                String tag = "NEXT";
+                Draw.text(g, font, tag, nx(beacon) + BOX / 2 - font.width(tag) / 2,
+                        ny(beacon) - 24, Draw.alpha(GOLD, ba), true);
             }
         }
 
@@ -1814,10 +2174,17 @@ public final class UraniumTechTree {
             int off = Math.round((1f - open) * -18f);
             Draw.vgrad(g, 0, off, width, HEADER + off, Draw.alpha(0xFF070A0C, 0.98f * open), Draw.alpha(0xFF0D1216, 0.97f * open), 4);
             Draw.rect(g, 0, HEADER - 1 + off, width, HEADER + off, Draw.alpha(PANEL_LINE, open));
-            Draw.atom(g, 20, 14 + off, time, 0xFF6FCF3A, open);
-            Draw.shimmer(g, font, "URANIUM TECH TREE", 34, 9 + off, TXT, 0xFFB6F25A, time, open);
+            Draw.rect(g, 0, HEADER - 2 + off, width, HEADER - 1 + off, Draw.alpha(ambientCol(), 0.55f * open));
+            Draw.rect(g, 18, 12 + off, 22, 24 + off, Draw.alpha(ambientCol(), open));
+            Draw.rect(g, 20, 16 + off, 22, 20 + off, Draw.alpha(0xFF0B0F12, open));
+            Draw.text(g, font, "URANIUM // TECH TREE", 32, 8 + off, Draw.alpha(TXT, open), true);
+            int sector = activeSystem == null ? 0 : TechTree.SYSTEMS.indexOf(activeSystem) + 1;
+            String sub = "NUCLEAR PROGRAM // " + (activeSystem == null ? "ALL SECTORS" : "SECTOR 0" + sector + " " + activeSystem.label().toUpperCase(Locale.ROOT));
+            Draw.push(g, 32, 20 + off, 0.5f);
+            Draw.text(g, font, sub, 0, 0, Draw.alpha(TXT3, open), false);
+            Draw.pop(g);
 
-            long done = TechTree.BY_ID.values().stream().filter(TechTreeScreen::unlocked).count();
+            int done = doneCount;
             String cnt = done + " / " + TechTree.BY_ID.size();
             int bw = Math.min(92, Math.max(48, width / 6)), bx = width - bw - 14, by = 12 + off;
             int cntX = bx - font.width(cnt) - 8;
@@ -1825,12 +2192,9 @@ public final class UraniumTechTree {
             Draw.round(g, bx - 1, by - 1, bx + bw + 1, by + 8, Draw.alpha(0xFF2B343E, open));
             Draw.rect(g, bx, by, bx + bw, by + 7, Draw.alpha(0xFF0B0E12, open));
             int fw = Math.round(bw * Draw.clamp(shownProgress));
-            if (fw > 0) {
-                Draw.rect(g, bx, by, bx + fw, by + 7, Draw.alpha(0xFF5DB82E, open));
-                Draw.rect(g, bx, by, bx + fw, by + 2, Draw.alpha(0xFFFFFFFF, 0.24f * open));
-            }
+            if (fw > 0) Draw.rect(g, bx, by, bx + fw, by + 7, Draw.alpha(0xFF5DB82E, open));
 
-            int titleEnd = 34 + font.width("URANIUM TECH TREE") + 8;
+            int titleEnd = 32 + font.width("URANIUM // TECH TREE") + 8;
             int rightEdge = cntX - 8;
             int curX = titleEnd;
 
@@ -1874,10 +2238,13 @@ public final class UraniumTechTree {
             for (int i = 0; i < totalTabs; i++) {
                 TechSystem sys = i == 0 ? null : TechTree.SYSTEMS.get(i - 1);
                 boolean sysUnlocked = isSystemUnlocked(sys);
-                boolean sysDone = sys != null && isSystemCompleted(sys);
                 int[] sst = sys != null ? systemStat(sys) : new int[] { (int) done, TechTree.BY_ID.size() };
+                int[] bst = sys != null ? systemBonusStat(sys) : new int[] { 0, 0 };
+                boolean bonusOnly = sys != null && sst[1] == 0 && bst[1] > 0;
+                boolean bonusDone = bst[1] == 0 || bst[0] >= bst[1];
+                boolean sysDone = sys != null && isSystemCompleted(sys) && bonusDone;
                 String lbl = sys == null ? "All" : (i + ". " + sys.label());
-                String statTxt = " " + sst[0] + "/" + sst[1];
+                String statTxt = bonusOnly ? " " + bst[0] + "/" + bst[1] : " " + sst[0] + "/" + sst[1];
                 int tw = font.width(lbl) + font.width(statTxt) + (sys != null ? 24 : 14);
                 if (tx + tw > width - 12) break;
 
@@ -1890,6 +2257,15 @@ public final class UraniumTechTree {
                 Draw.round(g, tx, ty, tx + tw, ty + th, Draw.alpha(border, open));
                 Draw.round(g, tx + 1, ty + 1, tx + tw - 1, ty + th - 1, Draw.alpha(fill, open));
                 if (sysUnlocked) Draw.rect(g, tx + 2, ty + 1, tx + tw - 2, ty + 2, Draw.alpha(0xFFFFFFFF, 0.12f * open));
+                if (sysUnlocked) {
+                    float prog = sys == null
+                            ? done / (float) Math.max(1, TechTree.BY_ID.size())
+                            : bonusOnly ? bst[0] / (float) Math.max(1, bst[1]) : sst[0] / (float) Math.max(1, sst[1]);
+                    int pw = Math.round((tw - 4) * Draw.clamp(prog));
+                    if (pw > 0) Draw.rect(g, tx + 2, ty + th - 2, tx + 2 + pw, ty + th, Draw.alpha(accent, 0.72f * open));
+                    if (on > 0.01f) Draw.rect(g, tx + 2, ty + th - 2, tx + 2 + Math.round((tw - 4) * on), ty + th, Draw.alpha(0xFFFFFFFF, 0.32f * open));
+                    Draw.rect(g, tx + 3, ty + th, tx + tw - 3, ty + th + 1, Draw.alpha(accent, 0.85f * on * open));
+                }
 
                 int cx = tx + 5;
                 if (sys != null) {
@@ -1903,6 +2279,9 @@ public final class UraniumTechTree {
 
                 if (!sysUnlocked) {
                     Draw.lock(g, tx + tw - 10, ty + 4, Draw.alpha(0xFF8A939D, open));
+                } else if (sysDone) {
+                    Draw.rect(g, tx + tw - 5, ty + 2, tx + tw - 2, ty + 5, Draw.alpha(GREEN, open));
+                    Draw.rect(g, tx + tw - 4, ty + 1, tx + tw - 3, ty + 2, Draw.alpha(GREEN, open));
                 }
 
                 List<Component> tabTip = new ArrayList<>();
@@ -1911,13 +2290,17 @@ public final class UraniumTechTree {
                     tabTip.add(Component.literal("§7View revealed nodes across unlocked tiers"));
                 } else {
                     tabTip.add(Component.literal("System " + i + ": " + sys.label()));
-                    tabTip.add(Component.literal("§7Progress: §f" + sst[0] + "/" + sst[1]));
+                    if (sst[1] > 0) tabTip.add(Component.literal("§7Progress: §f" + sst[0] + "/" + sst[1]));
+                    if (bst[1] > 0) tabTip.add(Component.literal("§7Bonus: §f" + bst[0] + "/" + bst[1]));
                     if (!sysUnlocked) {
                         TechSystem prev = previousSystem(sys);
                         int[] pst = prev != null ? systemStat(prev) : new int[] { 0, 0 };
                         tabTip.add(Component.literal("§cLocked §7— finish §f" + (prev != null ? prev.label() : "") + " §7(" + pst[0] + "/" + pst[1] + ") first"));
                     } else if (sysDone) {
                         tabTip.add(Component.literal("§aCompleted!"));
+                    } else if (bonusOnly) {
+                        tabTip.add(Component.literal("§eBonus tier §7— optional boss remaining"));
+                        tabTip.add(Component.literal("§7Next tier already available."));
                     } else {
                         tabTip.add(Component.literal("§eActive tier §7— finish all nodes to unlock next"));
                     }
@@ -1957,6 +2340,35 @@ public final class UraniumTechTree {
             int rightLimit = width - (selected != null ? panelW() : 0) - 10;
             if (rightLimit < 120) return;
 
+            // Pastilles de progression par secteur : une case + une barre, sans anneaux.
+            int ringsEnd = 12;
+            if (width >= 760) {
+                Draw.text(g, font, "SECTORS", 12, barY + 3, Draw.alpha(TXT3, open), false);
+                ringsEnd = 12 + font.width("SECTORS") + 8;
+                for (int i = 0; i < TechTree.SYSTEMS.size(); i++) {
+                    TechSystem s = TechTree.SYSTEMS.get(i);
+                    int[] st = systemStat(s), bs = systemBonusStat(s);
+                    boolean bonusOnly = st[1] == 0 && bs[1] > 0;
+                    int have = bonusOnly ? bs[0] : st[0], tot = bonusOnly ? bs[1] : st[1];
+                    float prog = tot == 0 ? 1f : have / (float) tot;
+                    boolean sysDone = isSystemCompleted(s) && (bs[1] == 0 || bs[0] >= bs[1]);
+                    boolean active = activeSystem == s;
+                    int cx = ringsEnd + 4, cy = barY + 3;
+                    boolean hv = mx >= cx && mx < cx + 9 && my >= cy && my < cy + 9;
+                    Draw.rect(g, cx, cy, cx + 9, cy + 9, Draw.alpha(hv ? 0xFFFFFFFF : active ? s.color() : 0xFF2B343E, open));
+                    Draw.rect(g, cx + 1, cy + 1, cx + 8, cy + 8, Draw.alpha(0xFF0C1014, open));
+                    int fill = Math.round(6f * Draw.clamp(prog));
+                    if (fill > 0) Draw.rect(g, cx + 2, cy + 7 - fill, cx + 7, cy + 7, Draw.alpha(s.color(), open));
+                    if (sysDone) Draw.rect(g, cx + 3, cy + 3, cx + 6, cy + 6, Draw.alpha(GREEN, open));
+                    final TechSystem target = s;
+                    hits.add(new Hit(cx, cy, cx + 9, cy + 9, () -> selectSystem(target),
+                            List.of(Component.literal("Sector " + (i + 1) + " - " + s.label()),
+                                    Component.literal("§7Progress: §f" + have + "/" + tot + (bonusOnly ? " (bonus)" : "")),
+                                    Component.literal(sysDone ? "§aOnline" : active ? "§eActive sector" : "§8Click to focus"))));
+                    ringsEnd += 13;
+                }
+            }
+
             String resetLbl = "Reset view";
             int rw = font.width(resetLbl) + 10;
             int rx = rightLimit - rw;
@@ -1994,8 +2406,11 @@ public final class UraniumTechTree {
 
             TechSystem curSys = activeSystem != null ? activeSystem : currentHighestSystem();
             if (curSys != null && isSystemCompleted(curSys)) {
-                String loopTxt = "Loop closed";
-                Draw.text(g, font, loopTxt, rightLimit - font.width(loopTxt), barY - 11, Draw.alpha(GREEN, open), true);
+                int[] bst = systemBonusStat(curSys);
+                boolean bonusPending = bst[1] > 0 && bst[0] < bst[1];
+                String loopTxt = bonusPending ? "Bonus remaining" : "Loop closed";
+                int loopCol = bonusPending ? GOLD : GREEN;
+                Draw.text(g, font, loopTxt, rightLimit - font.width(loopTxt), barY - 11, Draw.alpha(loopCol, open), true);
             }
         }
 
@@ -2004,7 +2419,7 @@ public final class UraniumTechTree {
             Draw.rect(g, 0, y0, width, height, Draw.alpha(0xFF07090B, 0.97f * open));
             Draw.rect(g, 0, y0, width, y0 + 1, Draw.alpha(PANEL_LINE, open));
             String[][] hints = { {"Drag", "Move"}, {"Wheel", "Zoom"}, {"Click", "Details"}, {"Esc", "Close"},
-                                 {"M", "Mobs"}, {"B", "Build"}, {"R", "Reset"} };
+                                 {"N", "Next"}, {"M", "Mobs"}, {"B", "Build"}, {"R", "Reset"} };
             int x = 12;
             for (String[] h : hints) {
                 int kw = font.width(h[0]) + 8, lw = font.width(h[1]);
@@ -2088,6 +2503,22 @@ public final class UraniumTechTree {
             }
             py += 15;
 
+            // Actions rapides du panneau : tracer le chemin, ouvrir l'archive des creatures.
+            if (vis(py, 14)) {
+                int half = (pW - 5) / 2;
+                boolean thv = mx >= pX && mx < pX + half && my >= py && my < py + 13;
+                Draw.button(g, font, "Trace", pX, py, half, 13, thv, pA);
+                hits.add(new Hit(pX, py, pX + half, py + 13, this::traceSelected,
+                        List.of(Component.literal("Trace the path"),
+                                Component.literal("§8Animate the route from the start to this node"))));
+                int ax = pX + half + 5;
+                boolean ahv = mx >= ax && mx < ax + half && my >= py && my < py + 13;
+                Draw.button(g, font, "Almanac", ax, py, half, 13, ahv, pA);
+                hits.add(new Hit(ax, py, ax + half, py + 13, () -> openAlmanac(null),
+                        List.of(Component.literal("Mob almanac"), Component.literal("§8Open the creature archive (M)"))));
+            }
+            py += 17;
+
             if (vis(py, 1)) Draw.rect(g, pX, py, pX + pW, py + 1, Draw.alpha(PANEL_LINE, pA));
             py += 6;
 
@@ -2167,7 +2598,7 @@ public final class UraniumTechTree {
             }
 
             int[] pStat = systemStat(TechTree.SYS_PLUTONIUM);
-            pSection(g, n, "NEXT TO PLUTONIUM", pStat[0] + "/" + pStat[1]);
+            pSection(g, n, n.system() == TechTree.SYS_PLUTONIUM ? "NEXT IN PLUTONIUM" : "NEXT TO PLUTONIUM", pStat[0] + "/" + pStat[1]);
             if (isSystemUnlocked(TechTree.SYS_PLUTONIUM)) {
                 List<TechNode> pTodo = new ArrayList<>();
                 for (TechNode k : TechTree.BY_ID.values()) {
@@ -2414,17 +2845,28 @@ public final class UraniumTechTree {
         private final float[] rowAnim = new float[64];
         private final List<Zone> zones = new ArrayList<>();
         private final Map<String, ItemStack> stacks = new HashMap<>();
-        private final float[] starX = new float[30], starY = new float[30], starV = new float[30], starP = new float[30];
+        private final Map<String, LivingEntity> holograms = new HashMap<>();
 
         public AlmanacScreen(Screen parent, String mobId) {
             super(Component.literal("Mob almanac"));
             this.parent = parent;
             for (int i = 0; i < TechTree.MOBS.size(); i++) if (TechTree.MOBS.get(i).id().equals(mobId)) sel = i;
-            Random r = new Random(11);
-            for (int i = 0; i < starX.length; i++) {
-                starX[i] = r.nextFloat(); starY[i] = r.nextFloat();
-                starV[i] = 0.6f + r.nextFloat() * 1.4f; starP[i] = r.nextFloat() * 6.28f;
-            }
+        }
+
+        // Hologramme 3D : entite cliente non tickee, creee une seule fois puis animee.
+        private LivingEntity hologram(Mob mob) {
+            LivingEntity cached = holograms.get(mob.id());
+            if (cached != null) return cached;
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.level == null) return null;
+            Identifier rl = Identifier.tryParse(TechTree.full(mob.id()));
+            if (rl == null) return null;
+            EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getOptional(rl).orElse(null);
+            if (type == null) return null;
+            Entity e = type.create(mc.level, EntitySpawnReason.EVENT);
+            if (!(e instanceof LivingEntity le)) return null;
+            holograms.put(mob.id(), le);
+            return le;
         }
 
         @Override public boolean isPauseScreen() { return false; }
@@ -2473,21 +2915,20 @@ public final class UraniumTechTree {
             List<Mob> mobs = TechTree.MOBS;
             if (sel >= mobs.size()) sel = Math.max(0, mobs.size() - 1);
 
-            Draw.vgrad(g, 0, 0, width, height, Draw.alpha(TechTreeScreen.BG_TOP, 0.97f * open), Draw.alpha(TechTreeScreen.BG_BOT, 0.97f * open), 6);
-            for (int i = 0; i < starX.length; i++) {
-                float yy = (starY[i] * height - time * starV[i] * 5f) % height;
-                if (yy < 0f) yy += height;
-                float xx = starX[i] * width + (float) Math.sin(time * 0.6f + starP[i]) * 5f;
-                float tw = 0.5f + 0.5f * (float) Math.sin(time * 1.7f + starP[i] * 3f);
-                int sz = starV[i] > 1.5f ? 2 : 1, qx = (int) xx, qy = (int) yy;
-                Draw.rect(g, qx, qy, qx + sz, qy + sz, Draw.alpha(ACCENT, (0.05f + 0.16f * tw) * open));
-            }
+            g.fillGradient(0, 0, width, height,
+                    Draw.alpha(TechTreeScreen.BG_TOP, 0.98f * open),
+                    Draw.alpha(TechTreeScreen.BG_BOT, 0.98f * open));
+            int grid = Draw.alpha(0xFF2A333C, 0.18f * open);
+            for (int x = 32; x < width; x += 64) Draw.rect(g, x, HEAD, x + 1, height - FOOT, grid);
+            for (int y = HEAD + 32; y < height - FOOT; y += 64) Draw.rect(g, 0, y, width, y + 1, grid);
+            Draw.vgrad(g, 0, HEAD, width, HEAD + 56, Draw.alpha(ACCENT, 0.05f * open), Draw.alpha(ACCENT, 0f), 0);
 
             int off = Math.round((1f - open) * -14f);
-            Draw.vgrad(g, 0, off, width, HEAD + off, Draw.alpha(0xFF06080A, 0.98f * open), Draw.alpha(0xFF0C1013, 0.96f * open), 4);
+            Draw.vgrad(g, 0, off, width, HEAD + off, Draw.alpha(0xFF070A0C, 0.98f * open), Draw.alpha(0xFF0D1216, 0.97f * open), 4);
             Draw.rect(g, 0, HEAD - 1 + off, width, HEAD + off, Draw.alpha(TechTreeScreen.PANEL_LINE, open));
-            Draw.atom(g, 20, 15 + off, time, ACCENT, open);
-            Draw.shimmer(g, font, "MOB ALMANAC", 34, 10 + off, TechTreeScreen.TXT, 0xFF8FF2E4, time, open);
+            Draw.rect(g, 18, 12 + off, 22, 24 + off, Draw.alpha(ACCENT, open));
+            Draw.rect(g, 20, 16 + off, 22, 20 + off, Draw.alpha(0xFF0B0F12, open));
+            Draw.text(g, font, "MOB ALMANAC", 32, 8 + off, Draw.alpha(TechTreeScreen.TXT, open), true);
             String cnt = mobs.size() + (mobs.size() == 1 ? " mob" : " mobs");
             Draw.text(g, font, cnt, width - font.width(cnt) - 14, 10 + off, Draw.alpha(TechTreeScreen.TXT2, open), false);
 
@@ -2533,49 +2974,101 @@ public final class UraniumTechTree {
                 Draw.round(g, dx, top, dx + dw, bottom, Draw.alpha(TechTreeScreen.PANEL_LINE, open));
                 Draw.round(g, dx + 1, top + 1, dx + dw - 1, bottom - 1, Draw.alpha(TechTreeScreen.PANEL, 0.97f * open));
                 int cx = dx + 12 + slide, cy = top + 12;
-                Draw.round(g, cx, cy, cx + 40, cy + 40, Draw.alpha(ACCENT, da));
-                Draw.rect(g, cx + 1, cy + 1, cx + 39, cy + 39, Draw.alpha(0xFF10151A, da));
-                Draw.push(g, cx + 4, cy + 4, 2f);
-                Draw.item(g, stackOf(mob.icon()), 0, 0);
-                Draw.pop(g);
-                if (da < 0.98f) Draw.rect(g, cx + 1, cy + 1, cx + 39, cy + 39, Draw.alpha(0xFF10151A, 1f - da));
-                Draw.push(g, cx + 48, cy + 2, 1.5f);
-                Draw.text(g, font, font.plainSubstrByWidth(mob.name(), (int) ((dw - 72) / 1.5f)), 0, 0, Draw.alpha(TechTreeScreen.TXT, da), true);
-                Draw.pop(g);
-                Draw.text(g, font, TechTree.MODID + ":" + mob.id(), cx + 48, cy + 20, Draw.alpha(TechTreeScreen.TXT3, da), false);
-                if (!mob.info().isEmpty()) Draw.text(g, font, font.plainSubstrByWidth(mob.info(), dw - 72), cx + 48, cy + 31, Draw.alpha(TechTreeScreen.TXT2, da), false);
+                boolean boss = mob.id().equals("thoriumboss");
+                boolean big = dw >= 232 && bottom - cy >= 140;
+                int pw = big ? Math.min(106, Math.max(76, dw / 3)) : 40;
+                int ph = big ? Math.min(112, Math.max(84, bottom - cy - 92)) : 40;
+                int accent = boss ? 0xFFF2C94C : ACCENT;
 
-                int y = cy + 52;
-                Draw.rect(g, cx, y - 4, cx + dw - 24, y - 3, Draw.alpha(TechTreeScreen.PANEL_LINE, da));
-                Draw.rect(g, cx, y + 1, cx + 2, y + 8, Draw.alpha(ACCENT, da));
+                // Vitrine simple : cadre + sol, sans halo ni anneaux.
+                if (big) {
+                    Draw.round(g, cx, cy, cx + pw, cy + ph, Draw.alpha(accent, da));
+                    Draw.rect(g, cx + 1, cy + 1, cx + pw - 1, cy + ph - 1, Draw.alpha(0xFF0B1014, da));
+                    int baseY = cy + ph - 12;
+                    Draw.rect(g, cx + 2, baseY, cx + pw - 2, cy + ph - 2,
+                            Draw.alpha(Draw.mix(0xFF0B1014, accent, 0.16f), da));
+                    Draw.rect(g, cx + 8, baseY, cx + pw - 8, baseY + 1, Draw.alpha(accent, 0.45f * da));
+
+                    LivingEntity holo = hologram(mob);
+                    if (holo != null) {
+                        holo.tickCount = (int) (time * 20f);
+                        float xa = Draw.clamp((mx - (cx + pw / 2f)) / 55f, -1.6f, 1.6f);
+                        int hs = Math.round(ph * 0.60f / Math.max(0.8f, holo.getBbHeight()));
+                        hs = (int) Draw.clamp(hs, 8f, 34f);
+                        InventoryScreen.renderEntityInInventoryFollowsAngle(g, cx + 3, cy + 3, cx + pw - 3, cy + ph - 9,
+                                hs, 0.10f, xa, 0.12f, holo);
+                    } else {
+                        Draw.push(g, cx + pw / 2f - 8, cy + ph / 2f - 10, 2.2f);
+                        Draw.item(g, stackOf(mob.icon()), 0, 0);
+                        Draw.pop(g);
+                    }
+                    if (boss) Draw.badge(g, font, cx + pw / 2 - 15, cy - 9, "BOSS", 0xFFF2C94C, da);
+                    if (da < 0.98f) Draw.rect(g, cx + 1, cy + 1, cx + pw - 1, cy + ph - 1, Draw.alpha(0xFF0B1014, 1f - da));
+                } else {
+                    Draw.round(g, cx, cy, cx + 40, cy + 40, Draw.alpha(ACCENT, da));
+                    Draw.rect(g, cx + 1, cy + 1, cx + 39, cy + 39, Draw.alpha(0xFF10151A, da));
+                    Draw.push(g, cx + 4, cy + 4, 2f);
+                    Draw.item(g, stackOf(mob.icon()), 0, 0);
+                    Draw.pop(g);
+                    if (da < 0.98f) Draw.rect(g, cx + 1, cy + 1, cx + 39, cy + 39, Draw.alpha(0xFF10151A, 1f - da));
+                }
+
+                int tx = big ? cx + pw + 10 : cx + 48;
+                int tw = Math.max(40, dx + dw - 14 - tx);
+                Draw.push(g, tx, cy + 1, 1.5f);
+                Draw.text(g, font, font.plainSubstrByWidth(mob.name(), (int) (tw / 1.5f)), 0, 0,
+                        Draw.alpha(boss ? 0xFFF2C94C : TechTreeScreen.TXT, da), true);
+                Draw.pop(g);
+                Draw.text(g, font, TechTree.MODID + ":" + mob.id(), tx, cy + 20, Draw.alpha(TechTreeScreen.TXT3, da), false);
+                if (!mob.info().isEmpty()) {
+                    Draw.text(g, font, font.plainSubstrByWidth(mob.info(), tw), tx, cy + 31, Draw.alpha(TechTreeScreen.TXT2, da), false);
+                    String rest = mob.info().length() > 0 ? mob.info().substring(Math.min(mob.info().length(), font.plainSubstrByWidth(mob.info(), tw).length())).trim() : "";
+                    if (!rest.isEmpty() && cy + 42 < cy + ph) {
+                        Draw.text(g, font, font.plainSubstrByWidth(rest, tw), tx, cy + 42, Draw.alpha(TechTreeScreen.TXT3, da), false);
+                    }
+                }
+
+                int y = cy + (big ? ph : 40) + 12;
+                Draw.rect(g, cx, y - 4, dx + dw - 12, y - 3, Draw.alpha(TechTreeScreen.PANEL_LINE, da));
+                Draw.rect(g, cx, y + 1, cx + 2, y + 8, Draw.alpha(accent, da));
                 Draw.text(g, font, "DROPS", cx + 6, y, Draw.alpha(TechTreeScreen.TXT2, da), true);
+                String dcount = mob.drops().isEmpty() ? "NONE" : mob.drops().size() + (mob.drops().size() == 1 ? " ENTRY" : " ENTRIES");
+                Draw.text(g, font, dcount, dx + dw - 12 - font.width(dcount), y, Draw.alpha(TechTreeScreen.TXT3, da), false);
                 y += 15;
                 if (mob.drops().isEmpty()) {
                     Draw.text(g, font, "No drops listed yet.", cx, y, Draw.alpha(TechTreeScreen.TXT3, da), false);
                 }
-                int rowW = dw - 24;
+                int rowW = dx + dw - 12 - cx;
                 for (Drop d : mob.drops()) {
                     if (y + 20 > bottom - 4) break;
                     TechNode node = TechTree.nodeOfItem(d.itemId());
+                    boolean canFocus = node != null && isRevealed(node);
                     boolean hv = mx >= cx && mx < cx + rowW && my >= y && my < y + 20;
-                    Draw.round(g, cx, y, cx + rowW, y + 20, Draw.alpha(hv && node != null ? 0xFF1F2931 : 0xFF10151A, da));
-                    Draw.round(g, cx + 1, y + 1, cx + 19, y + 19, Draw.alpha(0xFF252E37, da));
-                    Draw.rect(g, cx + 2, y + 2, cx + 18, y + 18, Draw.alpha(TechTreeScreen.SLOT, da));
-                    Draw.item(g, stackOf(d.itemId()), cx + 2, y + 2);
-                    if (da < 0.98f) Draw.rect(g, cx + 2, y + 2, cx + 18, y + 18, Draw.alpha(TechTreeScreen.SLOT, 1f - da));
+                    int chanceCol = d.chance() >= 100 ? TechTreeScreen.GREEN : d.chance() >= 30 ? TechTreeScreen.GOLD : TechTreeScreen.RED;
+                    Draw.round(g, cx, y, cx + rowW, y + 20, Draw.alpha(hv ? Draw.mix(0xFF2B343E, chanceCol, 0.55f) : 0xFF1A2228, da));
+                    Draw.round(g, cx + 1, y + 1, cx + rowW - 1, y + 19, Draw.alpha(hv ? 0xFF1B262C : 0xFF0E1418, da));
+                    Draw.rect(g, cx + 1, y + 2, cx + 3, y + 18, Draw.alpha(chanceCol, 0.85f * da));
+                    Draw.round(g, cx + 5, y + 2, cx + 23, y + 18, Draw.alpha(0xFF252E37, da));
+                    Draw.rect(g, cx + 6, y + 3, cx + 22, y + 17, Draw.alpha(TechTreeScreen.SLOT, da));
+                    Draw.item(g, stackOf(d.itemId()), cx + 6, y + 3);
+                    if (da < 0.98f) Draw.rect(g, cx + 6, y + 3, cx + 22, y + 17, Draw.alpha(TechTreeScreen.SLOT, 1f - da));
                     String qty = d.max() > d.min() ? d.min() + "-" + d.max() + "x" : d.min() + "x";
                     String pct = d.chance() + "%";
                     int rx = cx + rowW - 6;
-                    Draw.text(g, font, pct, rx - font.width(pct), y + 6, Draw.alpha(d.chance() >= 100 ? TechTreeScreen.GREEN : d.chance() >= 30 ? TechTreeScreen.GOLD : TechTreeScreen.RED, da), false);
-                    Draw.text(g, font, qty, rx - font.width(pct) - 8 - font.width(qty), y + 6, Draw.alpha(TechTreeScreen.TXT2, da), false);
-                    int nameMax = rowW - 28 - font.width(pct) - font.width(qty) - 22;
-                    Draw.text(g, font, font.plainSubstrByWidth(itemName(d.itemId()), Math.max(20, nameMax)), cx + 24, y + 6, Draw.alpha(TechTreeScreen.TXT, da), false);
+                    Draw.text(g, font, pct, rx - font.width(pct), y + 4, Draw.alpha(chanceCol, da), false);
+                    Draw.text(g, font, qty, rx - font.width(pct) - 8 - font.width(qty), y + 4, Draw.alpha(TechTreeScreen.TXT2, da), false);
+                    int nameMax = rowW - 32 - font.width(pct) - font.width(qty) - 18;
+                    Draw.text(g, font, font.plainSubstrByWidth(itemName(d.itemId()), Math.max(20, nameMax)), cx + 27, y + 4, Draw.alpha(TechTreeScreen.TXT, da), false);
+                    if (canFocus) Draw.text(g, font, ">", rx, y + 11, Draw.alpha(ACCENT, 0.7f * da), false);
+                    Draw.rect(g, cx + 27, y + 16, cx + rowW - 6, y + 18, Draw.alpha(0xFF000000, 0.55f * da));
+                    int bw = Math.round((rowW - 33) * Draw.clamp(d.chance() / 100f));
+                    if (bw > 0) Draw.rect(g, cx + 27, y + 16, cx + 27 + bw, y + 18, Draw.alpha(chanceCol, 0.62f * da));
                     List<Component> tip = new ArrayList<>();
                     tip.add(Component.literal(itemName(d.itemId())));
                     tip.add(Component.literal("§7" + qty + " · " + pct + " chance"));
-                    if (node != null && isRevealed(node)) tip.add(Component.literal("§8Click to show it on the tree"));
+                    if (canFocus) tip.add(Component.literal("§8Click to show it on the tree"));
                     final String itemId = d.itemId();
-                    zones.add(new Zone(cx, y, cx + rowW, y + 20, node != null && isRevealed(node) ? () -> showOnTree(itemId) : () -> {}, tip));
+                    zones.add(new Zone(cx, y, cx + rowW, y + 20, canFocus ? () -> showOnTree(itemId) : () -> {}, tip));
                     y += 22;
                 }
             }
@@ -2667,8 +3160,6 @@ public final class UraniumTechTree {
 
         static float easeOut(float t) { float u = 1f - clamp(t); return 1f - u * u * u; }
 
-        static float easeBack(float t) { float u = clamp(t) - 1f; return 1f + 2.70158f * u * u * u + 1.70158f * u * u; }
-
         static int alpha(int argb, float a) {
             int na = Math.round(((argb >>> 24) & 255) * clamp(a));
             return na << 24 | (argb & 0xFFFFFF);
@@ -2683,25 +3174,11 @@ public final class UraniumTechTree {
             return aa << 24 | rr << 16 | gg << 8 | bb;
         }
 
-        static int dim(int argb, float f) {
-            int r = (int) (((argb >> 16) & 255) * f), gg = (int) (((argb >> 8) & 255) * f), b = (int) ((argb & 255) * f);
-            return 0xFF000000 | r << 16 | gg << 8 | b;
-        }
-
         static void round(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int c) {
             if (x1 - x0 < 5 || y1 - y0 < 5) { rect(g, x0, y0, x1, y1, c); return; }
             rect(g, x0 + 2, y0, x1 - 2, y0 + 1, c);
             rect(g, x0 + 1, y0 + 1, x1 - 1, y0 + 2, c);
             rect(g, x0, y0 + 2, x1, y1 - 2, c);
-            rect(g, x0 + 1, y1 - 2, x1 - 1, y1 - 1, c);
-            rect(g, x0 + 2, y1 - 1, x1 - 2, y1, c);
-        }
-
-        static void rframe(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int c) {
-            rect(g, x0 + 2, y0, x1 - 2, y0 + 1, c);
-            rect(g, x0 + 1, y0 + 1, x1 - 1, y0 + 2, c);
-            rect(g, x0, y0 + 2, x0 + 2, y1 - 2, c);
-            rect(g, x1 - 2, y0 + 2, x1, y1 - 2, c);
             rect(g, x0 + 1, y1 - 2, x1 - 1, y1 - 1, c);
             rect(g, x0 + 2, y1 - 1, x1 - 2, y1, c);
         }
@@ -2714,22 +3191,8 @@ public final class UraniumTechTree {
         }
 
         static void frame1(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int c) {
-            rect(g, x0 + 1, y0, x1 - 1, y0 + 1, c);
-            rect(g, x0 + 1, y1 - 1, x1 - 1, y1, c);
-            rect(g, x0, y0 + 1, x0 + 1, y1 - 1, c);
-            rect(g, x1 - 1, y0 + 1, x1, y1 - 1, c);
-        }
-
-        static void glow(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int argb, float strength, int layers) {
-            for (int i = 1; i <= layers; i++) {
-                float f = 1f - (i - 1f) / layers;
-                frame1(g, x0 - i, y0 - i, x1 + i, y1 + i, alpha(argb, strength * 0.40f * f * f));
-            }
-        }
-
-        static void disc(GuiGraphicsExtractor g, int x, int y, int size, int outline, int fill) {
-            round(g, x - 1, y - 1, x + size + 1, y + size + 1, outline);
-            round(g, x, y, x + size, y + size, fill);
+            if (x1 - x0 < 2 || y1 - y0 < 2) return;
+            g.outline(x0, y0, x1 - x0, y1 - y0, c);
         }
 
         static void check(GuiGraphicsExtractor g, int x, int y, int c) {
@@ -2760,17 +3223,6 @@ public final class UraniumTechTree {
             return w;
         }
 
-        static void brackets(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int len, int c) {
-            rect(g, x0, y0, x0 + len, y0 + 1, c);
-            rect(g, x0, y0 + 1, x0 + 1, y0 + len, c);
-            rect(g, x1 - len, y0, x1, y0 + 1, c);
-            rect(g, x1 - 1, y0 + 1, x1, y0 + len, c);
-            rect(g, x0, y1 - 1, x0 + len, y1, c);
-            rect(g, x0, y1 - len, x0 + 1, y1 - 1, c);
-            rect(g, x1 - len, y1 - 1, x1, y1, c);
-            rect(g, x1 - 1, y1 - len, x1, y1 - 1, c);
-        }
-
         static void key(GuiGraphicsExtractor g, Font f, String s, int x, int y, float a) {
             int w = f.width(s) + 8;
             round(g, x, y, x + w, y + 11, alpha(0xFF34404B, a));
@@ -2786,41 +3238,51 @@ public final class UraniumTechTree {
         }
 
         static void vgrad(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int top, int bottom, int strip) {
-            int h = y1 - y0;
-            for (int y = 0; y < h; y += strip)
-                rect(g, x0, y0 + y, x1, Math.min(y1, y0 + y + strip), mix(top, bottom, (y + strip / 2f) / h));
+            if (x1 <= x0 || y1 <= y0) return;
+            g.fillGradient(x0, y0, x1, y1, top, bottom);
         }
 
-        static void hgrad(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int left, int right, int strip) {
-            int w = x1 - x0;
-            for (int x = 0; x < w; x += strip)
-                rect(g, x0 + x, y0, Math.min(x1, x0 + x + strip), y1, mix(left, right, (x + strip / 2f) / w));
-        }
+        static int clampInt(int v, int lo, int hi) { return v < lo ? lo : Math.min(v, hi); }
 
-        static void shimmer(GuiGraphicsExtractor g, Font f, String s, int x, int y, int base, int hi, float t, float a) {
-            int cx = x;
-            for (int i = 0; i < s.length(); i++) {
-                String ch = s.substring(i, i + 1);
-                float w = 0.5f + 0.5f * (float) Math.sin(t * 2.4f - i * 0.45f);
-                w = w * w * w * w;
-                text(g, f, ch, cx, y, alpha(mix(base, hi, w), a), true);
-                cx += f.width(ch) + 1;
+        // Ligne en un seul quad (rotation du pose) : indispensable pour les liens diagonaux.
+        static void thickLine(GuiGraphicsExtractor g, float x0, float y0, float x1, float y1, float th, int c) {
+            if (th < 1f) th = 1f;
+            if (Math.abs(y1 - y0) < 0.01f) {
+                rect(g, Math.round(Math.min(x0, x1)), Math.round(y0 - th / 2f),
+                        Math.round(Math.max(x0, x1)) + 1, Math.round(y0 + th / 2f), c);
+                return;
             }
+            if (Math.abs(x1 - x0) < 0.01f) {
+                rect(g, Math.round(x0 - th / 2f), Math.round(Math.min(y0, y1)),
+                        Math.round(x0 + th / 2f), Math.round(Math.max(y0, y1)) + 1, c);
+                return;
+            }
+            float dx = x1 - x0, dy = y1 - y0;
+            float len = (float) Math.sqrt(dx * dx + dy * dy);
+            g.pose().pushMatrix();
+            g.pose().translate(x0, y0);
+            g.pose().rotate((float) Math.atan2(dy, dx));
+            g.fill(Math.round(-th / 2f), Math.round(-th / 2f), Math.round(len + th / 2f), Math.round(th / 2f), c);
+            g.pose().popMatrix();
         }
 
-        static void atom(GuiGraphicsExtractor g, int cx, int cy, float t, int color, float a) {
-            for (int k = 0; k < 3; k++) {
-                double th = k * Math.PI / 3.0, ct = Math.cos(th), st = Math.sin(th);
-                for (int j = 0; j < 12; j++) {
-                    double an = j * Math.PI / 6.0, ex = Math.cos(an) * 8.0, ey = Math.sin(an) * 3.0;
-                    int px = cx + (int) Math.round(ex * ct - ey * st), py = cy + (int) Math.round(ex * st + ey * ct);
-                    rect(g, px, py, px + 1, py + 1, alpha(color, 0.22f * a));
-                }
-                double an = t * 2.4 + k * 2.1, ex = Math.cos(an) * 8.0, ey = Math.sin(an) * 3.0;
-                int px = cx + (int) Math.round(ex * ct - ey * st), py = cy + (int) Math.round(ex * st + ey * ct);
-                rect(g, px - 1, py - 1, px + 1, py + 1, alpha(mix(color, 0xFFFFFFFF, 0.5f), a));
+        static void ring(GuiGraphicsExtractor g, int cx, int cy, int r, int c) {
+            ringArc(g, cx, cy, r, 1, 0f, 360f, c);
+        }
+
+        static void ringArc(GuiGraphicsExtractor g, int cx, int cy, int r, int th, float a0deg, float a1deg, int c) {
+            if (r < 1) return;
+            float sweep = a1deg - a0deg;
+            if (Math.abs(sweep) < 1f) return;
+            int n = Math.max(8, Math.min(40, Math.round(Math.abs(sweep) / 14f)));
+            for (int i = 0; i < n; i++) {
+                double aa = Math.toRadians(a0deg + sweep * i / n);
+                double ab = Math.toRadians(a0deg + sweep * (i + 1) / n);
+                thickLine(g,
+                        cx + (float) Math.cos(aa) * r, cy + (float) Math.sin(aa) * r,
+                        cx + (float) Math.cos(ab) * r, cy + (float) Math.sin(ab) * r,
+                        th, c);
             }
-            rect(g, cx - 1, cy - 1, cx + 2, cy + 2, alpha(color, a));
         }
 
         private Draw() {}
