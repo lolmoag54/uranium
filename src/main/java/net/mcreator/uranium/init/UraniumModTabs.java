@@ -98,6 +98,8 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.THORIUMBOSS_SPAWN_EGG.get());
 				tabData.accept(UraniumModItems.MOTHERBOARD.get());
 				tabData.accept(UraniumModItems.CENTRALUNIT.get());
+				tabData.accept(UraniumModItems.DRAM.get());
+				tabData.accept(UraniumModItems.ENGRAVINGTOOL.get());
 			}).withTabsBefore(RADIUMCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> POLONIUM = REGISTRY.register("polonium",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.polonium")).icon(() -> new ItemStack(UraniumModItems.PLUTONIUMCORE.get())).displayItems((parameters, tabData) -> {

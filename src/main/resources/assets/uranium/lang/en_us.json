@@ -223,5 +223,8 @@
   "entity.uranium.thoriumboss": "Thoriumboss",
   "item.uranium.crystalstag_spawn_egg": "Crystal stag Spawn Egg",
   "item.uranium.motherboard": "Motherboard",
-  "item.uranium.centralunit": "Central unit"
+  "item.uranium.centralunit": "Central unit",
+  "item.uranium.dram": "dram",
+  "item.uranium.engravingtool": "Engravingtool",
+  "item.uranium.engravedsilicon": "Engravedsilicon"
 }

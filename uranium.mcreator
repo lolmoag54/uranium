@@ -6519,6 +6519,116 @@
         ]
       },
       "path": "~/computing"
+    },
+    {
+      "name": "DRAM",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "dram",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/dram.json",
+          "src/main/java/net/mcreator/uranium/item/DRAMItem.java",
+          "src/main/resources/assets/uranium/items/dram.json"
+        ]
+      },
+      "path": "~/computing"
+    },
+    {
+      "name": "Engravingtool",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "engravingtool",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/engravingtool.json",
+          "src/main/resources/assets/uranium/models/item/engravingtool.json",
+          "src/main/java/net/mcreator/uranium/item/EngravingtoolItem.java"
+        ]
+      },
+      "path": "~/computing"
+    },
+    {
+      "name": "Engravedsilicon",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "engravedsilicon",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/EngravedsiliconItem.java",
+          "src/main/resources/assets/uranium/models/item/engravedsilicon.json",
+          "src/main/resources/assets/uranium/items/engravedsilicon.json"
+        ]
+      },
+      "path": "~/computing"
+    },
+    {
+      "name": "Processorrecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "processorrecipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/processorrecipe.json"
+        ]
+      },
+      "path": "~/computing"
+    },
+    {
+      "name": "Motherboardrecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "motherboardrecipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/motherboardrecipe.json"
+        ]
+      },
+      "path": "~/computing"
+    },
+    {
+      "name": "Dramrecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "dramrecipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/dramrecipe.json"
+        ]
+      },
+      "path": "~/computing"
+    },
+    {
+      "name": "Ramrecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "ramrecipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/ramrecipe.json"
+        ]
+      },
+      "path": "~/computing"
+    },
+    {
+      "name": "Centralunitrecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "centralunitrecipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/centralunitrecipe.json"
+        ]
+      },
+      "path": "~/computing"
     }
   ],
   "variable_elements": [
@@ -6911,7 +7021,10 @@
       "entity.uranium.thoriumboss": "Thoriumboss",
       "item.uranium.crystalstag_spawn_egg": "Crystal stag Spawn Egg",
       "item.uranium.motherboard": "Motherboard",
-      "item.uranium.centralunit": "Central unit"
+      "item.uranium.centralunit": "Central unit",
+      "item.uranium.dram": "dram",
+      "item.uranium.engravingtool": "Engravingtool",
+      "item.uranium.engravedsilicon": "Engravedsilicon"
     }
   },
   "metadata": {

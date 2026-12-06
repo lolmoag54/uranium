@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "aba",
+    "aaa"
+  ],
+  "key": {
+    "a": "uranium:steel",
+    "b": "minecraft:copper_block"
+  },
+  "result": {
+    "id": "uranium:motherboard",
+    "count": 1
+  }
+}

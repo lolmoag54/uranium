@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "uranium:prossesor",
+    "uranium:random_acces_memory",
+    "uranium:motherboard",
+    "uranium:random_acces_memory"
+  ],
+  "result": {
+    "id": "uranium:centralunit",
+    "count": 1
+  }
+}
