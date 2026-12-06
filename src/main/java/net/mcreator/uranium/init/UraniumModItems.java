@@ -143,6 +143,8 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> RAWRADIUMORE;
 	public static final DeferredItem<Item> CRYSTALSTAG_SPAWN_EGG;
 	public static final DeferredItem<Item> THORIUMBOSS_SPAWN_EGG;
+	public static final DeferredItem<Item> MOTHERBOARD;
+	public static final DeferredItem<Item> CENTRALUNIT;
 	static {
 		INVALIDRADIFEROUSCAPSULE = register("invalidradiferouscapsule", InvalidradiferouscapsuleItem::new);
 		STEEL = register("steel", SteelItem::new);
@@ -265,6 +267,8 @@ public class UraniumModItems {
 		RAWRADIUMORE = register("rawradiumore", RawradiumoreItem::new);
 		CRYSTALSTAG_SPAWN_EGG = register("crystalstag_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(UraniumModEntities.CRYSTALSTAG.get())));
 		THORIUMBOSS_SPAWN_EGG = register("thoriumboss_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(UraniumModEntities.THORIUMBOSS.get())));
+		MOTHERBOARD = register("motherboard", MotherboardItem::new);
+		CENTRALUNIT = register("centralunit", CentralunitItem::new);
 	}
 
 	// Start of user code block custom items

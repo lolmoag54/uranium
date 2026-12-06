@@ -221,5 +221,7 @@
   "entity.uranium.crystalstag": "Crystal stag",
   "item.uranium.thoriumboss_spawn_egg": "Thoriumboss Spawn Egg",
   "entity.uranium.thoriumboss": "Thoriumboss",
-  "item.uranium.crystalstag_spawn_egg": "Crystal stag Spawn Egg"
+  "item.uranium.crystalstag_spawn_egg": "Crystal stag Spawn Egg",
+  "item.uranium.motherboard": "Motherboard",
+  "item.uranium.centralunit": "Central unit"
 }

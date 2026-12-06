@@ -6489,6 +6489,36 @@
         ]
       },
       "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "Motherboard",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "motherboard",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/motherboard.json",
+          "src/main/resources/assets/uranium/items/motherboard.json",
+          "src/main/java/net/mcreator/uranium/item/MotherboardItem.java"
+        ]
+      },
+      "path": "~/computing"
+    },
+    {
+      "name": "Centralunit",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "centralunit",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/centralunit.json",
+          "src/main/java/net/mcreator/uranium/item/CentralunitItem.java",
+          "src/main/resources/assets/uranium/models/item/centralunit.json"
+        ]
+      },
+      "path": "~/computing"
     }
   ],
   "variable_elements": [
@@ -6879,7 +6909,9 @@
       "entity.uranium.crystalstag": "Crystal stag",
       "item.uranium.thoriumboss_spawn_egg": "Thoriumboss Spawn Egg",
       "entity.uranium.thoriumboss": "Thoriumboss",
-      "item.uranium.crystalstag_spawn_egg": "Crystal stag Spawn Egg"
+      "item.uranium.crystalstag_spawn_egg": "Crystal stag Spawn Egg",
+      "item.uranium.motherboard": "Motherboard",
+      "item.uranium.centralunit": "Central unit"
     }
   },
   "metadata": {
