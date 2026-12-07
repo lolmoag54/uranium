@@ -6656,6 +6656,19 @@
           "src/main/java/net/mcreator/uranium/procedures/TestSyncAProcedure.java"
         ]
       }
+    },
+    {
+      "name": "TestSyncB",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "test_sync_b",
+      "metadata": {
+        "dependencies": [],
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/TestSyncBProcedure.java"
+        ]
+      }
     }
   ],
   "variable_elements": [
@@ -7080,11 +7093,129 @@
     "name": "~",
     "children": [
       {
-        "name": "Procedures_utiles",
+        "name": "machines",
+        "children": [
+          {
+            "name": "coolant",
+            "children": []
+          },
+          {
+            "name": "crystalizer",
+            "children": []
+          },
+          {
+            "name": "calcination_furnace",
+            "children": []
+          },
+          {
+            "name": "cables",
+            "children": [
+              {
+                "name": "cables",
+                "children": []
+              },
+              {
+                "name": "procedure",
+                "children": [
+                  {
+                    "name": "FE",
+                    "children": []
+                  },
+                  {
+                    "name": "Model_Updater",
+                    "children": [
+                      {
+                        "name": "SubModel",
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "crusher",
+            "children": []
+          },
+          {
+            "name": "XRF analyser",
+            "children": []
+          },
+          {
+            "name": "centrifuge",
+            "children": []
+          },
+          {
+            "name": "reprossesingplant",
+            "children": []
+          },
+          {
+            "name": "coolingpool",
+            "children": []
+          },
+          {
+            "name": "cipu",
+            "children": []
+          },
+          {
+            "name": "encapsulating unit",
+            "children": []
+          },
+          {
+            "name": "splitter",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "dimension_biome",
         "children": []
       },
       {
-        "name": "achievement",
+        "name": "computing",
+        "children": []
+      },
+      {
+        "name": "minerais",
+        "children": [
+          {
+            "name": "Zicronium",
+            "children": []
+          },
+          {
+            "name": "Uranium",
+            "children": [
+              {
+                "name": "armor",
+                "children": []
+              },
+              {
+                "name": "fluorite",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Radium",
+            "children": []
+          },
+          {
+            "name": "plutonium",
+            "children": []
+          },
+          {
+            "name": "Steel",
+            "children": []
+          },
+          {
+            "name": "plomb",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Procedures_utiles",
         "children": []
       },
       {
@@ -7105,14 +7236,10 @@
         ]
       },
       {
-        "name": "dimension_biome",
-        "children": []
-      },
-      {
         "name": "energy",
         "children": [
           {
-            "name": "panneau solaire",
+            "name": "batterie",
             "children": []
           },
           {
@@ -7124,128 +7251,14 @@
             "children": []
           },
           {
-            "name": "batterie",
+            "name": "panneau solaire",
             "children": []
           }
         ]
       },
       {
-        "name": "computing",
+        "name": "achievement",
         "children": []
-      },
-      {
-        "name": "machines",
-        "children": [
-          {
-            "name": "centrifuge",
-            "children": []
-          },
-          {
-            "name": "crusher",
-            "children": []
-          },
-          {
-            "name": "splitter",
-            "children": []
-          },
-          {
-            "name": "crystalizer",
-            "children": []
-          },
-          {
-            "name": "cipu",
-            "children": []
-          },
-          {
-            "name": "coolingpool",
-            "children": []
-          },
-          {
-            "name": "reprossesingplant",
-            "children": []
-          },
-          {
-            "name": "calcination_furnace",
-            "children": []
-          },
-          {
-            "name": "coolant",
-            "children": []
-          },
-          {
-            "name": "cables",
-            "children": [
-              {
-                "name": "cables",
-                "children": []
-              },
-              {
-                "name": "procedure",
-                "children": [
-                  {
-                    "name": "Model_Updater",
-                    "children": [
-                      {
-                        "name": "SubModel",
-                        "children": []
-                      }
-                    ]
-                  },
-                  {
-                    "name": "FE",
-                    "children": []
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "name": "XRF analyser",
-            "children": []
-          },
-          {
-            "name": "encapsulating unit",
-            "children": []
-          }
-        ]
-      },
-      {
-        "name": "minerais",
-        "children": [
-          {
-            "name": "plomb",
-            "children": []
-          },
-          {
-            "name": "Uranium",
-            "children": [
-              {
-                "name": "fluorite",
-                "children": []
-              },
-              {
-                "name": "armor",
-                "children": []
-              }
-            ]
-          },
-          {
-            "name": "Steel",
-            "children": []
-          },
-          {
-            "name": "plutonium",
-            "children": []
-          },
-          {
-            "name": "Radium",
-            "children": []
-          },
-          {
-            "name": "Zicronium",
-            "children": []
-          }
-        ]
       }
     ]
   },
