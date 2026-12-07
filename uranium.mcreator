@@ -6629,6 +6629,20 @@
         ]
       },
       "path": "~/computing"
+    },
+    {
+      "name": "Tset",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "tset",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/tset.json",
+          "src/main/java/net/mcreator/uranium/item/TsetItem.java",
+          "src/main/resources/assets/uranium/models/item/tset.json"
+        ]
+      }
     }
   ],
   "variable_elements": [
@@ -7024,7 +7038,8 @@
       "item.uranium.centralunit": "Central unit",
       "item.uranium.dram": "dram",
       "item.uranium.engravingtool": "Engravingtool",
-      "item.uranium.engravedsilicon": "Engravedsilicon"
+      "item.uranium.engravedsilicon": "Engravedsilicon",
+      "item.uranium.tset": "Tset"
     }
   },
   "metadata": {
@@ -7037,15 +7052,15 @@
       "src/main/java/net/mcreator/uranium/init/UraniumModBlocks.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlockEntities.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModItems.java",
-      "src/main/java/net/mcreator/uranium/init/UraniumModEntities.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntityRenderers.java",
-      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModEntities.java",
       "src/main/resources/META-INF/neoforge.mods.toml",
+      "src/main/resources/pack.mcmeta",
+      "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
       "src/main/java/net/mcreator/uranium/UraniumMod.java",
-      "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
-      "src/main/resources/pack.mcmeta",
-      "src/main/resources/META-INF/accesstransformer.cfg"
+      "src/main/resources/META-INF/accesstransformer.cfg",
+      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java"
     ]
   },
   "foldersRoot": {
