@@ -39,6 +39,9 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.inventory.InventoryMenu;
@@ -59,6 +62,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.RegisterEvent;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
 /**
  * ARBRE TECHNOLOGIQUE URANIUM — UN SEUL FICHIER (MC 26.1 / NeoForge 26.1).
@@ -3436,6 +3441,13 @@ public final class UraniumTechTree {
         private float sc = 2f, ox, oy;
         private int gx0, gx1, gz0, gz1;
         private float pcx, pcz;
+        // --- Rendu 3D (UraniumPonderPip) : camera orbitale, centre monde de la plateforme, echelle en px GUI par bloc.
+        private boolean mode2d;
+        private float yaw = 45f, yawTarget = 45f, pitch = 30f;
+        private float s3 = 20f, rcx, rcy, pcy = 1.3f, wcx, wcz;
+        private final Map<String, BlockState> states = new HashMap<>();
+        private final Quaternionf camRot = new Quaternionf();
+        private final Vector3f tmpV = new Vector3f();
 
         public PonderScreen(Screen parent, TechNode node) {
             super(Component.literal("Ponder"));
@@ -3461,6 +3473,8 @@ public final class UraniumTechTree {
             gz1 = (int) Math.ceil(mxz) + 1;
             pcx = (gx0 + gx1) / 2f;
             pcz = (gz0 + gz1) / 2f;
+            wcx = (gx0 + gx1 + 1) / 2f;
+            wcz = (gz0 + gz1 + 1) / 2f;
         }
 
         @Override public boolean isPauseScreen() { return false; }
@@ -3605,7 +3619,19 @@ public final class UraniumTechTree {
             return out;
         }
 
+        // Mouse drag : orbite libre (yaw) et inclinaison (pitch). Pas de @Override volontairement : si la signature
+        // de Screen#mouseDragged differe, la methode est simplement ignoree (la rotation reste possible avec Q/E).
+        public boolean mouseDragged(MouseButtonEvent e, double dx, double dy) {
+            if (e.button() != 0) return false;
+            yaw += (float) dx * 0.6f;
+            yawTarget = yaw;
+            pitch = Draw.clamp(pitch + (float) dy * 0.35f, 12f, 75f);
+            return true;
+        }
+
         private void rotateView(int d) {
+            float base = Math.round((yawTarget - 45f) / 90f);
+            yawTarget = 45f + (base + d) * 90f;
             if (pendingView == -1) pendingView = ((view + d) % 4 + 4) % 4;
         }
 
@@ -3624,6 +3650,7 @@ public final class UraniumTechTree {
 
         @Override
         public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float pt) {
+            if (mode2d) { extractLegacy2D(g, mx, my, pt); return; }
             long now = System.nanoTime();
             float dt = lastNano == 0L ? 0f : Math.min(0.1f, (now - lastNano) / 1.0e9f);
             lastNano = now;
@@ -3636,45 +3663,57 @@ public final class UraniumTechTree {
             float open = Draw.easeOut(time / 0.30f);
             int last = scene.steps.size() - 1;
             if (auto && stepIdx < last && stepT >= scene.steps.get(stepIdx).dur) { stepIdx++; stepT = 0f; }
+            yaw += (yawTarget - yaw) * Math.min(1f, dt * 10f);
 
             g.fillGradient(0, 0, width, height,
                     Draw.alpha(TechTreeScreen.BG_TOP, 0.96f * open), Draw.alpha(TechTreeScreen.BG_BOT, 0.96f * open));
 
-            // Cadrage : la scene tient dans la zone libre, quelle que soit la taille de l'ecran.
-            float areaH = height - HEAD - FOOT, areaW = width;
-            sc = Draw.clamp(Math.min(areaW * 0.80f / 72.6f, areaH * 0.78f / 66f), 0.8f, 3.5f);
-            ox = width / 2f;
-            oy = HEAD + areaH / 2f - 3.3f * sc;
+            // Zone 3D = tout l'ecran entre l'en-tete et la barre de commandes. Echelle calculee sur la vue iso (45 deg)
+            // pour rester stable pendant les rotations.
+            int ax0 = 0, ay0 = HEAD, ax1 = width, ay1 = height - FOOT;
+            float areaW = ax1 - ax0 - 24, areaH = ay1 - ay0;
+            int cw = gx1 - gx0 + 1, cd = gz1 - gz0 + 1;
+            double pr = Math.toRadians(pitch);
+            float extW = 0.7071f * (cw + cd) + 0.7f;
+            float extH = 0.7071f * (cw + cd) * (float) Math.sin(pr) + 3.0f * (float) Math.cos(pr) + 0.8f;
+            s3 = Draw.clamp(Math.min(areaW * 0.80f / extW, areaH * 0.92f / extH), 8f, 90f) * zoomF;
+            rcx = (ax0 + ax1) / 2f;
+            rcy = (ay0 + ay1) / 2f;
 
-            // Plateforme + objets, tries du fond vers l'avant (peintre).
-            List<Dr> list = new ArrayList<>();
-            for (int x = 0; x < GRID; x++) {
-                for (int z = 0; z < GRID; z++) {
-                    float local = sceneT - (x + z) * 0.06f;
+            // Boites 3D : plateforme (dalles de 0.5 de haut, damier), blocs reels, cables et tuyaux.
+            List<UraniumPonderPip.Box> boxes = new ArrayList<>();
+            BlockState plateA = Blocks.WHITE_CONCRETE.defaultBlockState();
+            BlockState plateB = Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState();
+            for (int i = gx0; i <= gx1; i++) {
+                for (int j = gz0; j <= gz1; j++) {
+                    float local = sceneT - ((i - gx0) + (j - gz0)) * 0.05f;
                     if (local < 0f) continue;
                     float e = Draw.easeOut(local / 0.5f);
-                    list.add(new Dr(x, 0, z, (1f - e) * 4f, ((x + z) & 1) == 0 ? floorA : floorB));
+                    boxes.add(new UraniumPonderPip.Box(((i + j) & 1) == 0 ? plateA : plateB, i, 0.5f + (1f - e) * 4f, j, 1f, 0.5f, 1f));
                 }
             }
+            List<Fl> flat = new ArrayList<>();
             for (Obj o : scene.objs) {
-                if (o.step > stepIdx) continue;
-                float e = 1f;
-                if (o.step == stepIdx) {
-                    float local = stepT - o.delay - 0.15f;
-                    if (local < 0f) continue;
-                    e = Draw.easeOut(local / 0.5f);
-                }
-                list.add(new Dr(o.x, o.y, o.z, (1f - e) * 3f, st(o.key)));
+                float e = appear(o);
+                if (e < 0f) continue;
+                BlockState bs = stateOf(o.key);
+                if (bs != null) boxes.add(new UraniumPonderPip.Box(bs, o.x, o.y + (1f - e) * 3f, o.z, 1f, 1f, 1f));
+                else flat.add(new Fl(st(o.key), o.x + 0.5f, o.y + 0.5f + (1f - e) * 3f, o.z + 0.5f));
             }
-            list.sort((a, b) -> {
-                int c = Float.compare(a.x() + a.z(), b.x() + b.z());
-                return c != 0 ? c : Float.compare(a.y(), b.y());
-            });
-            for (Dr d : list) {
-                drawItem(g, d.st(), projX(d.x(), d.z()), projY(d.x(), d.y(), d.z()) - d.drop() * H * sc, sc);
+            for (Cond c : scene.conds) {
+                if (c.step > stepIdx) continue;
+                float t = c.step < stepIdx ? 1f : Draw.clamp((stepT - c.delay - 0.1f) / 0.6f);
+                if (t > 0f) condBoxes(boxes, c, Draw.easeOut(t));
             }
+            g.submitPictureInPictureRenderState(new UraniumPonderPip.State(boxes, yaw, pitch, wcx, pcy, wcz,
+                    ax0, ay0, ax1, ay1, s3, g.peekScissorStack()));
 
-            // Objets qui circulent (energie, eau, ingredients, resultats).
+            // Overlays 2D projetes avec la meme camera : objets sans bloc, objets qui circulent, bulle.
+            float[] pp = new float[3];
+            for (Fl f : flat) {
+                project(f.x(), f.y(), f.z(), pp);
+                drawItem(g, f.st(), pp[0], pp[1], s3 * 0.9f / 16f);
+            }
             float[] pos = new float[3];
             for (Flow f : scene.flows) {
                 if (f.step > stepIdx) continue;
@@ -3683,11 +3722,262 @@ public final class UraniumTechTree {
                 for (int i = 0; i < f.n; i++) {
                     float ph = (time * 0.42f + i / (float) f.n) % 1f;
                     along(f.pts, ph, pos);
-                    drawItem(g, fs, projX(pos[0], pos[2]), projY(pos[0], pos[1] + 0.45f, pos[2]), sc * 0.5f);
+                    project(pos[0] + 0.5f, pos[1] + 0.5f + 0.45f, pos[2] + 0.5f, pp);
+                    drawItem(g, fs, pp[0], pp[1], s3 * 0.5f / 16f);
+                }
+            }
+            if (last >= 0) drawBubble3D(g, scene.steps.get(stepIdx), Draw.clamp(stepT / 0.35f) * open, extW * s3 * 0.5f);
+            drawUi(g, mx, my, open);
+        }
+
+        private record Fl(ItemStack st, float x, float y, float z) {}
+
+        // Projection ecran d'un point monde avec EXACTEMENT la camera du PiP (UraniumPonderPip.cameraRotation).
+        // out = {x ecran, y ecran, profondeur}.
+        private void project(float x, float y, float z, float[] out) {
+            camRot.set(UraniumPonderPip.cameraRotation(yaw, pitch));
+            tmpV.set(x - wcx, y - pcy, z - wcz);
+            camRot.transform(tmpV);
+            out[0] = rcx + tmpV.x * s3;
+            out[1] = rcy + tmpV.y * s3;
+            out[2] = tmpV.z;
+        }
+
+        // Bloc du mod (ou vanilla) correspondant a un id de noeud / d'objet ; null si ce n'est pas un bloc.
+        private BlockState stateOf(String key) {
+            if (states.containsKey(key)) return states.get(key);
+            TechNode nd = TechTree.BY_ID.get(key);
+            Item it = TechTree.resolve(nd != null ? nd.itemId() : key);
+            BlockState bs = it instanceof BlockItem bi ? bi.getBlock().defaultBlockState() : null;
+            states.put(key, bs);
+            return bs;
+        }
+
+        // Cable (gris) / tuyau (bleu) en barres 3D fines le long du chemin, avec billes qui circulent.
+        private void condBoxes(List<UraniumPonderPip.Box> out, Cond c, float t) {
+            int n = c.pts.length;
+            if (n < 2) return;
+            BlockState base = (c.kind == 0 ? Blocks.GRAY_CONCRETE : Blocks.LIGHT_BLUE_CONCRETE).defaultBlockState();
+            float th = c.kind == 0 ? 0.24f : 0.32f, h = th / 2f;
+            float total = 0f;
+            for (int i = 0; i < n - 1; i++) total += dist(c.pts[i], c.pts[i + 1]);
+            float left = total * t;
+            for (int i = 0; i < n - 1 && left > 0f; i++) {
+                float[] a = c.pts[i], b = c.pts[i + 1];
+                float sl = dist(a, b);
+                float u = sl < 0.0001f ? 1f : Math.min(1f, left / sl);
+                left -= sl;
+                float ex = a[0] + (b[0] - a[0]) * u, ey = a[1] + (b[1] - a[1]) * u, ez = a[2] + (b[2] - a[2]) * u;
+                float x0 = Math.min(a[0], ex) + 0.5f - h, x1 = Math.max(a[0], ex) + 0.5f + h;
+                float y0 = Math.min(a[1], ey) + 0.5f - h, y1 = Math.max(a[1], ey) + 0.5f + h;
+                float z0 = Math.min(a[2], ez) + 0.5f - h, z1 = Math.max(a[2], ez) + 0.5f + h;
+                out.add(new UraniumPonderPip.Box(base, x0, y0, z0, x1 - x0, y1 - y0, z1 - z0));
+            }
+            if (t >= 1f) {
+                BlockState bead = (c.kind == 0 ? Blocks.YELLOW_CONCRETE : Blocks.WHITE_CONCRETE).defaultBlockState();
+                float bs = th + 0.1f, bh = bs / 2f;
+                float[] q = new float[3];
+                for (int k = 0; k < 3; k++) {
+                    along(c.pts, (time * 0.35f + k / 3f) % 1f, q);
+                    out.add(new UraniumPonderPip.Box(bead, q[0] + 0.5f - bh, q[1] + 0.5f - bh, q[2] + 0.5f - bh, bs, bs, bs));
+                }
+            }
+        }
+
+        private void drawBubble3D(GuiGraphicsExtractor g, Step stp, float a, float half) {
+            if (a <= 0.01f) return;
+            int maxW = Math.min(200, Math.max(120, width / 3));
+            List<String> lines = wrap(stp.text, maxW - 14);
+            int bh = lines.size() * 11 + 12, bw = 40;
+            for (String ln : lines) bw = Math.max(bw, font.width(ln) + 16);
+            float[] ap = new float[3];
+            project(stp.ax + 0.5f, stp.ay + 0.5f, stp.az + 0.5f, ap);
+            float axp = ap[0], ayp = ap[1];
+            // Bulle dans la marge a cote de la scene si possible, sinon pres de la cible.
+            int bx;
+            if (width / 2f + half + 10 + bw <= width - 8) bx = Math.round(width / 2f + half + 10);
+            else if (width / 2f - half - 10 - bw >= 8) bx = Math.round(width / 2f - half - 10) - bw;
+            else {
+                float off = 30f;
+                bx = Math.round(axp + off);
+                if (bx + bw > width - 8) bx = Math.round(axp - off) - bw;
+            }
+            bx = Draw.clampInt(bx, 8, Math.max(8, width - bw - 8));
+            int by = Draw.clampInt(Math.round(ayp) - bh / 2 - 10, HEAD + 6, Math.max(HEAD + 6, height - FOOT - bh - 6));
+
+            float tx = Draw.clamp(axp, bx, bx + bw), ty = Draw.clamp(ayp, by, by + bh);
+            Draw.thickLine(g, axp, ayp, tx, ty, 1f, Draw.alpha(0xFFB8C0C8, 0.85f * a));
+            Draw.rect(g, Math.round(axp) - 2, Math.round(ayp) - 2, Math.round(axp) + 3, Math.round(ayp) + 3, Draw.alpha(ACCENT, a));
+
+            Draw.round(g, bx - 1, by - 1, bx + bw + 1, by + bh + 1, Draw.alpha(0xFF566877, a));
+            Draw.round(g, bx, by, bx + bw, by + bh, Draw.alpha(0xFF0E1317, 0.97f * a));
+            Draw.rect(g, bx + 1, by + 3, bx + 3, by + bh - 3, Draw.alpha(ACCENT, a));
+            int ty2 = by + 6;
+            for (String ln : lines) {
+                Draw.text(g, font, ln, bx + 9, ty2, Draw.alpha(TechTreeScreen.TXT, a), false);
+                ty2 += 11;
+            }
+        }
+
+        // En-tete, commandes, barre d'etapes et infobulles (mode 3D).
+        private void drawUi(GuiGraphicsExtractor g, int mx, int my, float open) {
+            Draw.rect(g, 0, 0, width, HEAD - 4, Draw.alpha(0xFF070A0C, 0.55f * open));
+            Draw.round(g, 10, 4, 36, 30, Draw.alpha(node.color(), open));
+            Draw.rect(g, 11, 5, 35, 29, Draw.alpha(0xFF10151A, open));
+            Draw.item(g, st(node.id()), 15, 9);
+            Draw.text(g, font, "Thinking about...", 44, 6, Draw.alpha(TechTreeScreen.TXT3, open), false);
+            Draw.text(g, font, font.plainSubstrByWidth(node.title(), Math.max(40, width - 330)), 44, 17, Draw.alpha(TechTreeScreen.TXT, open), true);
+            String vw = "Drag: orbit   Q/E: rotate   Up/Down: tilt   Wheel: zoom   T: 2D mode";
+            Draw.text(g, font, vw, width - font.width(vw) - 12, 12, Draw.alpha(TechTreeScreen.TXT3, open), false);
+
+            int by = height - FOOT + 4;
+            button(g, "Close", 12, by, mx, my, open, this::onClose, "Back to the tree (Esc)");
+            String autoLbl = auto ? "Pause" : "Play";
+            String[] lbl = {"View <", "<", "Replay", ">", autoLbl, "View >"};
+            int total = 5 * 4;
+            for (String s : lbl) total += font.width(s) + 14;
+            int bx = Math.max(70, (width - total) / 2);
+            bx += button(g, lbl[0], bx, by, mx, my, open, () -> rotateView(-1), "Rotate the view (Q)") + 4;
+            bx += button(g, lbl[1], bx, by, mx, my, open, () -> goTo(stepIdx - 1), "Previous step (Left)") + 4;
+            bx += button(g, lbl[2], bx, by, mx, my, open, this::replay, "Play the scene again (R)") + 4;
+            bx += button(g, lbl[3], bx, by, mx, my, open, () -> goTo(stepIdx + 1), "Next step (Right)") + 4;
+            bx += button(g, lbl[4], bx, by, mx, my, open, () -> auto = !auto, "Pause / resume (Space)") + 4;
+            button(g, lbl[5], bx, by, mx, my, open, () -> rotateView(1), "Rotate the view (E)");
+            String cnt = "Step " + (stepIdx + 1) + "/" + scene.steps.size();
+            Draw.text(g, font, cnt, width - font.width(cnt) - 12, by + 4, Draw.alpha(TechTreeScreen.TXT2, open), false);
+
+            int n = scene.steps.size(), gap = 3, barY = height - 14;
+            int segW = Math.max(8, (width - 24 - gap * (n - 1)) / Math.max(1, n));
+            for (int i = 0; i < n; i++) {
+                int sx = 12 + i * (segW + gap);
+                Draw.rect(g, sx, barY, sx + segW, barY + 5, Draw.alpha(0xFF1A2229, open));
+                float fill = i < stepIdx ? 1f : i == stepIdx ? Draw.clamp(stepT / scene.steps.get(i).dur) : 0f;
+                int fw = Math.round(segW * fill);
+                if (fw > 0) Draw.rect(g, sx, barY, sx + fw, barY + 5, Draw.alpha(i == stepIdx ? ACCENT : 0xFF4E7F2A, open));
+                final int idx = i;
+                zones.add(new Zone(sx, barY - 3, sx + segW, barY + 8, () -> goTo(idx), List.of(Component.literal("Step " + (idx + 1)))));
+            }
+            for (Zone z : zones) {
+                if (z.tip() != null && z.has(mx, my)) { Draw.tooltip(g, font, z.tip(), mx, my); break; }
+            }
+        }
+
+        // Ancien rendu 2D isometrique (icones d'objets) : repli si la 3D pose probleme (touche T).
+        private void extractLegacy2D(GuiGraphicsExtractor g, int mx, int my, float pt) {
+            long now = System.nanoTime();
+            float dt = lastNano == 0L ? 0f : Math.min(0.1f, (now - lastNano) / 1.0e9f);
+            lastNano = now;
+            time += dt;
+            sceneT += dt;
+            stepT += dt;
+            lastMx = mx;
+            lastMy = my;
+            zones.clear();
+            float open = Draw.easeOut(time / 0.30f);
+            int last = scene.steps.size() - 1;
+            if (auto && stepIdx < last && stepT >= scene.steps.get(stepIdx).dur) { stepIdx++; stepT = 0f; }
+            if (pendingView != -1) {
+                fade += dt * 9f;
+                if (fade >= 1f) { fade = 1f; view = pendingView; pendingView = -1; }
+            } else if (fade > 0f) {
+                fade = Math.max(0f, fade - dt * 9f);
+            }
+
+            g.fillGradient(0, 0, width, height,
+                    Draw.alpha(TechTreeScreen.BG_TOP, 0.96f * open), Draw.alpha(TechTreeScreen.BG_BOT, 0.96f * open));
+
+            // Cadrage : la plateforme (et donc la scene) tient dans la zone libre, quelle que soit la taille de l'ecran.
+            int cw = gx1 - gx0 + 1, cd = gz1 - gz0 + 1;
+            float areaH = height - HEAD - FOOT, areaW = width - 24;
+            float fit = Math.min(areaW * 0.74f / ((cw + cd) * U + 14f), areaH * 0.92f / ((cw + cd) * V + 1.75f * H));
+            sc = Draw.clamp(fit, 1f, 7f) * zoomF;
+            ox = width / 2f;
+            oy = HEAD + areaH / 2f + 0.325f * H * sc;
+            float ge = Draw.easeOut(sceneT / 0.5f);
+            float fa = ge * open;
+            rise = (1f - ge) * 6f * sc;
+
+            float[] rp = new float[3], pp = new float[3];
+
+            // Halo doux sous la plateforme.
+            float half = (cw + cd) * 0.5f * U * sc;
+            diamond(g, ox, oy + rise, half * 1.45f, Draw.alpha(0xFFFFFFFF, 0.025f * fa));
+            diamond(g, ox, oy + rise, half * 1.2f, Draw.alpha(0xFFFFFFFF, 0.03f * fa));
+
+            // Tranches de la plateforme (gauche et droite) selon la vue.
+            float[][] cs = new float[4][2];
+            float[][] cc = {{gx0 - 0.5f, gz0 - 0.5f}, {gx1 + 0.5f, gz0 - 0.5f}, {gx1 + 0.5f, gz1 + 0.5f}, {gx0 - 0.5f, gz1 + 0.5f}};
+            int li = 0, bi = 0, ri = 0;
+            for (int i = 0; i < 4; i++) {
+                proj(cc[i][0], 0.5f, cc[i][1], rp);
+                cs[i][0] = rp[0];
+                cs[i][1] = rp[1];
+            }
+            for (int i = 1; i < 4; i++) {
+                if (cs[i][0] < cs[li][0]) li = i;
+                if (cs[i][0] > cs[ri][0]) ri = i;
+                if (cs[i][1] > cs[bi][1]) bi = i;
+            }
+            float thick = 0.6f * H * sc;
+            face(g, cs[li], cs[bi], thick, Draw.alpha(0xFFB7BEC5, fa));
+            face(g, cs[bi], cs[ri], thick, Draw.alpha(0xFF949CA4, fa));
+
+            // Dessus : damier blanc / gris clair, une seule primitive par case.
+            for (int i = gx0; i <= gx1; i++) {
+                for (int j = gz0; j <= gz1; j++) {
+                    proj(i, 0.5f, j, rp);
+                    int col = ((i + j) & 1) == 0 ? 0xFFEEF0F2 : 0xFFD0D5DA;
+                    diamond(g, rp[0], rp[1], U * sc * 1.03f, Draw.alpha(col, fa));
                 }
             }
 
-            if (last >= 0) drawBubble(g, scene.steps.get(stepIdx), Draw.clamp(stepT / 0.35f) * open);
+            // Ombres portees des blocs.
+            for (Obj o : scene.objs) {
+                float e = appear(o);
+                if (e < 0f) continue;
+                proj(o.x, 0.5f, o.z, rp);
+                diamond(g, rp[0], rp[1], U * sc * 0.85f * e, Draw.alpha(0xFF000000, 0.22f * e));
+            }
+
+            // Cables et tuyaux (sous les blocs : les extremites disparaissent dans les machines).
+            for (Cond c : scene.conds) {
+                if (c.step > stepIdx) continue;
+                float t = c.step < stepIdx ? 1f : Draw.clamp((stepT - c.delay - 0.1f) / 0.6f);
+                if (t > 0f) drawCond(g, c, Draw.easeOut(t));
+            }
+
+            // Blocs, tries du fond vers l'avant (algorithme du peintre).
+            List<Dr> list = new ArrayList<>();
+            for (Obj o : scene.objs) {
+                float e = appear(o);
+                if (e < 0f) continue;
+                proj(o.x, o.y, o.z, pp);
+                list.add(new Dr(pp[0], pp[1], pp[2], o.y, (1f - e) * 3f, st(o.key)));
+            }
+            list.sort((a, b) -> {
+                int c = Float.compare(a.depth(), b.depth());
+                return c != 0 ? c : Float.compare(a.y(), b.y());
+            });
+            for (Dr d : list) drawItem(g, d.st(), d.sx(), d.sy() - d.drop() * H * sc, sc);
+
+            // Objets qui circulent (ingredients, resultats).
+            float[] pos = new float[3];
+            for (Flow f : scene.flows) {
+                if (f.step > stepIdx) continue;
+                if (f.step == stepIdx && stepT < 0.4f) continue;
+                ItemStack fs = st(f.key);
+                for (int i = 0; i < f.n; i++) {
+                    float ph = (time * 0.42f + i / (float) f.n) % 1f;
+                    along(f.pts, ph, pos);
+                    proj(pos[0], pos[1] + 0.45f, pos[2], pp);
+                    drawItem(g, fs, pp[0], pp[1], sc * 0.5f);
+                }
+            }
+
+            if (last >= 0) drawBubble(g, scene.steps.get(stepIdx), Draw.clamp(stepT / 0.35f) * open, half);
+
+            // Fondu pendant le changement de point de vue.
+            if (fade > 0.01f) Draw.rect(g, 0, HEAD - 4, width, height - FOOT, Draw.alpha(TechTreeScreen.BG_BOT, fade));
 
             // En-tete façon Create : icone, "Thinking about..." et titre.
             Draw.rect(g, 0, 0, width, HEAD - 4, Draw.alpha(0xFF070A0C, 0.55f * open));
@@ -3695,18 +3985,24 @@ public final class UraniumTechTree {
             Draw.rect(g, 11, 5, 35, 29, Draw.alpha(0xFF10151A, open));
             Draw.item(g, st(node.id()), 15, 9);
             Draw.text(g, font, "Thinking about...", 44, 6, Draw.alpha(TechTreeScreen.TXT3, open), false);
-            Draw.text(g, font, font.plainSubstrByWidth(node.title(), width - 60), 44, 17, Draw.alpha(TechTreeScreen.TXT, open), true);
+            Draw.text(g, font, font.plainSubstrByWidth(node.title(), width - 200), 44, 17, Draw.alpha(TechTreeScreen.TXT, open), true);
+            String vw = "View " + (view + 1) + "/4  (Q / E, wheel = zoom)";
+            Draw.text(g, font, vw, width - font.width(vw) - 12, 12, Draw.alpha(TechTreeScreen.TXT3, open), false);
 
             // Commandes.
             int by = height - FOOT + 4;
             button(g, "Close", 12, by, mx, my, open, this::onClose, "Back to the tree (Esc)");
             String autoLbl = auto ? "Pause" : "Play";
-            int total = (font.width("<") + 14) + (font.width("Replay") + 14) + (font.width(">") + 14) + (font.width(autoLbl) + 14) + 12;
+            String[] lbl = {"View <", "<", "Replay", ">", autoLbl, "View >"};
+            int total = 5 * 4;
+            for (String s : lbl) total += font.width(s) + 14;
             int bx = Math.max(70, (width - total) / 2);
-            bx += button(g, "<", bx, by, mx, my, open, () -> goTo(stepIdx - 1), "Previous step (Left)") + 4;
-            bx += button(g, "Replay", bx, by, mx, my, open, this::replay, "Play the scene again (R)") + 4;
-            bx += button(g, ">", bx, by, mx, my, open, () -> goTo(stepIdx + 1), "Next step (Right)") + 4;
-            button(g, autoLbl, bx, by, mx, my, open, () -> auto = !auto, "Pause / resume (Space)");
+            bx += button(g, lbl[0], bx, by, mx, my, open, () -> rotateView(-1), "Rotate the view (Q)") + 4;
+            bx += button(g, lbl[1], bx, by, mx, my, open, () -> goTo(stepIdx - 1), "Previous step (Left)") + 4;
+            bx += button(g, lbl[2], bx, by, mx, my, open, this::replay, "Play the scene again (R)") + 4;
+            bx += button(g, lbl[3], bx, by, mx, my, open, () -> goTo(stepIdx + 1), "Next step (Right)") + 4;
+            bx += button(g, lbl[4], bx, by, mx, my, open, () -> auto = !auto, "Pause / resume (Space)") + 4;
+            button(g, lbl[5], bx, by, mx, my, open, () -> rotateView(1), "Rotate the view (E)");
             String cnt = "Step " + (stepIdx + 1) + "/" + scene.steps.size();
             Draw.text(g, font, cnt, width - font.width(cnt) - 12, by + 4, Draw.alpha(TechTreeScreen.TXT2, open), false);
 
@@ -3728,18 +4024,26 @@ public final class UraniumTechTree {
             }
         }
 
-        private void drawBubble(GuiGraphicsExtractor g, Step stp, float a) {
+        private void drawBubble(GuiGraphicsExtractor g, Step stp, float a, float half) {
             if (a <= 0.01f) return;
-            int maxW = Math.min(190, Math.max(120, width / 3));
-            List<String> lines = wrap(stp.text, maxW - 12);
-            int bh = lines.size() * 10 + 10, bw = 40;
-            for (String ln : lines) bw = Math.max(bw, font.width(ln) + 14);
-            float axp = projX(stp.ax, stp.az), ayp = projY(stp.ax, stp.ay, stp.az);
-            float off = 30f * Math.max(1f, sc * 0.6f);
-            int bx = Math.round(axp + off);
-            if (bx + bw > width - 8) bx = Math.round(axp - off) - bw;
+            int maxW = Math.min(200, Math.max(120, width / 3));
+            List<String> lines = wrap(stp.text, maxW - 14);
+            int bh = lines.size() * 11 + 12, bw = 40;
+            for (String ln : lines) bw = Math.max(bw, font.width(ln) + 16);
+            float[] ap = new float[3];
+            proj(stp.ax, stp.ay + 0.2f, stp.az, ap);
+            float axp = ap[0], ayp = ap[1];
+            // La bulle se place de preference dans la marge a cote de la plateforme, sinon pres de la cible.
+            int bx;
+            if (ox + half + 10 + bw <= width - 8) bx = Math.round(ox + half + 10);
+            else if (ox - half - 10 - bw >= 8) bx = Math.round(ox - half - 10) - bw;
+            else {
+                float off = 30f * Math.max(1f, sc * 0.6f);
+                bx = Math.round(axp + off);
+                if (bx + bw > width - 8) bx = Math.round(axp - off) - bw;
+            }
             bx = Draw.clampInt(bx, 8, Math.max(8, width - bw - 8));
-            int by = Draw.clampInt(Math.round(ayp) - bh - 24, HEAD + 6, Math.max(HEAD + 6, height - FOOT - bh - 6));
+            int by = Draw.clampInt(Math.round(ayp) - bh / 2 - 10, HEAD + 6, Math.max(HEAD + 6, height - FOOT - bh - 6));
 
             float tx = Draw.clamp(axp, bx, bx + bw), ty = Draw.clamp(ayp, by, by + bh);
             Draw.thickLine(g, axp, ayp, tx, ty, 1f, Draw.alpha(0xFFB8C0C8, 0.85f * a));
@@ -3748,10 +4052,10 @@ public final class UraniumTechTree {
             Draw.round(g, bx - 1, by - 1, bx + bw + 1, by + bh + 1, Draw.alpha(0xFF566877, a));
             Draw.round(g, bx, by, bx + bw, by + bh, Draw.alpha(0xFF0E1317, 0.97f * a));
             Draw.rect(g, bx + 1, by + 3, bx + 3, by + bh - 3, Draw.alpha(ACCENT, a));
-            int ty2 = by + 5;
+            int ty2 = by + 6;
             for (String ln : lines) {
-                Draw.text(g, font, ln, bx + 8, ty2, Draw.alpha(TechTreeScreen.TXT, a), false);
-                ty2 += 10;
+                Draw.text(g, font, ln, bx + 9, ty2, Draw.alpha(TechTreeScreen.TXT, a), false);
+                ty2 += 11;
             }
         }
 
@@ -3770,6 +4074,9 @@ public final class UraniumTechTree {
             int k = e.key();
             if (k == InputConstants.KEY_P || k == InputConstants.KEY_K) { onClose(); return true; }
             if (k == InputConstants.KEY_Q) { rotateView(-1); return true; }
+            if (k == InputConstants.KEY_T) { mode2d = !mode2d; return true; }
+            if (k == InputConstants.KEY_UP) { pitch = Draw.clamp(pitch + 5f, 12f, 75f); return true; }
+            if (k == InputConstants.KEY_DOWN) { pitch = Draw.clamp(pitch - 5f, 12f, 75f); return true; }
             if (k == InputConstants.KEY_E) { rotateView(1); return true; }
             if (k == InputConstants.KEY_RIGHT || k == InputConstants.KEY_D) { goTo(stepIdx + 1); return true; }
             if (k == InputConstants.KEY_LEFT || k == InputConstants.KEY_A) { goTo(stepIdx - 1); return true; }
