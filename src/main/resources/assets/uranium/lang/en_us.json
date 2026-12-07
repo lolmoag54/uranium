@@ -226,5 +226,6 @@
   "item.uranium.centralunit": "Central unit",
   "item.uranium.dram": "dram",
   "item.uranium.engravingtool": "Engravingtool",
-  "item.uranium.engravedsilicon": "Engravedsilicon"
+  "item.uranium.engravedsilicon": "Engravedsilicon",
+  "item.uranium.test": "Test"
 }

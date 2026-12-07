@@ -1,3 +1,6 @@
+/*
+ *    MCreator note: This file will be REGENERATED on each build.
+ */
 package net.mcreator.uranium.init;
 
 import net.neoforged.neoforge.transfer.fluid.BucketResourceHandler;
@@ -148,7 +151,6 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> DRAM;
 	public static final DeferredItem<Item> ENGRAVINGTOOL;
 	public static final DeferredItem<Item> ENGRAVEDSILICON;
-	public static final DeferredItem<Item> TSET;
 	public static final DeferredItem<Item> TEST;
 	static {
 		INVALIDRADIFEROUSCAPSULE = register("invalidradiferouscapsule", InvalidradiferouscapsuleItem::new);
@@ -277,7 +279,6 @@ public class UraniumModItems {
 		DRAM = register("dram", DRAMItem::new);
 		ENGRAVINGTOOL = register("engravingtool", EngravingtoolItem::new);
 		ENGRAVEDSILICON = register("engravedsilicon", EngravedsiliconItem::new);
-		TSET = register("tset", TsetItem::new);
 		TEST = register("test", TestItem::new);
 	}
 
