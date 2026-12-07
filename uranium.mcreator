@@ -6643,6 +6643,19 @@
           "src/main/resources/assets/uranium/items/test.json"
         ]
       }
+    },
+    {
+      "name": "TestSyncB",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "test_sync_b",
+      "metadata": {
+        "dependencies": [],
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/TestSyncBProcedure.java"
+        ]
+      }
     }
   ],
   "variable_elements": [
@@ -7054,13 +7067,13 @@
       "src/main/java/net/mcreator/uranium/init/UraniumModItems.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntityRenderers.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntities.java",
-      "src/main/resources/META-INF/accesstransformer.cfg",
       "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java",
+      "src/main/resources/pack.mcmeta",
+      "src/main/java/net/mcreator/uranium/UraniumMod.java",
       "src/main/resources/META-INF/neoforge.mods.toml",
       "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
-      "src/main/resources/pack.mcmeta",
-      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java",
-      "src/main/java/net/mcreator/uranium/UraniumMod.java"
+      "src/main/resources/META-INF/accesstransformer.cfg"
     ]
   },
   "foldersRoot": {
