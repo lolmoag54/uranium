@@ -6643,6 +6643,20 @@
           "src/main/resources/assets/uranium/models/item/tset.json"
         ]
       }
+    },
+    {
+      "name": "Test",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "test",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/test.json",
+          "src/main/resources/assets/uranium/models/item/test.json",
+          "src/main/java/net/mcreator/uranium/item/TestItem.java"
+        ]
+      }
     }
   ],
   "variable_elements": [
@@ -7038,8 +7052,7 @@
       "item.uranium.centralunit": "Central unit",
       "item.uranium.dram": "dram",
       "item.uranium.engravingtool": "Engravingtool",
-      "item.uranium.engravedsilicon": "Engravedsilicon",
-      "item.uranium.tset": "Tset"
+      "item.uranium.engravedsilicon": "Engravedsilicon"
     }
   },
   "metadata": {
@@ -7052,26 +7065,144 @@
       "src/main/java/net/mcreator/uranium/init/UraniumModBlocks.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlockEntities.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModItems.java",
-      "src/main/java/net/mcreator/uranium/init/UraniumModEntityRenderers.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntities.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModEntityRenderers.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java",
       "src/main/resources/META-INF/neoforge.mods.toml",
-      "src/main/resources/pack.mcmeta",
-      "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
       "src/main/java/net/mcreator/uranium/UraniumMod.java",
-      "src/main/resources/META-INF/accesstransformer.cfg",
-      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java"
+      "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
+      "src/main/resources/pack.mcmeta",
+      "src/main/resources/META-INF/accesstransformer.cfg"
     ]
   },
   "foldersRoot": {
     "name": "~",
     "children": [
       {
-        "name": "Procedures_utiles",
+        "name": "machines",
+        "children": [
+          {
+            "name": "coolant",
+            "children": []
+          },
+          {
+            "name": "crystalizer",
+            "children": []
+          },
+          {
+            "name": "calcination_furnace",
+            "children": []
+          },
+          {
+            "name": "cables",
+            "children": [
+              {
+                "name": "cables",
+                "children": []
+              },
+              {
+                "name": "procedure",
+                "children": [
+                  {
+                    "name": "FE",
+                    "children": []
+                  },
+                  {
+                    "name": "Model_Updater",
+                    "children": [
+                      {
+                        "name": "SubModel",
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "crusher",
+            "children": []
+          },
+          {
+            "name": "XRF analyser",
+            "children": []
+          },
+          {
+            "name": "centrifuge",
+            "children": []
+          },
+          {
+            "name": "reprossesingplant",
+            "children": []
+          },
+          {
+            "name": "coolingpool",
+            "children": []
+          },
+          {
+            "name": "cipu",
+            "children": []
+          },
+          {
+            "name": "encapsulating unit",
+            "children": []
+          },
+          {
+            "name": "splitter",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "dimension_biome",
         "children": []
       },
       {
-        "name": "achievement",
+        "name": "computing",
+        "children": []
+      },
+      {
+        "name": "minerais",
+        "children": [
+          {
+            "name": "Zicronium",
+            "children": []
+          },
+          {
+            "name": "Uranium",
+            "children": [
+              {
+                "name": "armor",
+                "children": []
+              },
+              {
+                "name": "fluorite",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Radium",
+            "children": []
+          },
+          {
+            "name": "plutonium",
+            "children": []
+          },
+          {
+            "name": "Steel",
+            "children": []
+          },
+          {
+            "name": "plomb",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Procedures_utiles",
         "children": []
       },
       {
@@ -7092,14 +7223,10 @@
         ]
       },
       {
-        "name": "dimension_biome",
-        "children": []
-      },
-      {
         "name": "energy",
         "children": [
           {
-            "name": "panneau solaire",
+            "name": "batterie",
             "children": []
           },
           {
@@ -7111,128 +7238,14 @@
             "children": []
           },
           {
-            "name": "batterie",
+            "name": "panneau solaire",
             "children": []
           }
         ]
       },
       {
-        "name": "computing",
+        "name": "achievement",
         "children": []
-      },
-      {
-        "name": "machines",
-        "children": [
-          {
-            "name": "centrifuge",
-            "children": []
-          },
-          {
-            "name": "crusher",
-            "children": []
-          },
-          {
-            "name": "splitter",
-            "children": []
-          },
-          {
-            "name": "crystalizer",
-            "children": []
-          },
-          {
-            "name": "cipu",
-            "children": []
-          },
-          {
-            "name": "coolingpool",
-            "children": []
-          },
-          {
-            "name": "reprossesingplant",
-            "children": []
-          },
-          {
-            "name": "calcination_furnace",
-            "children": []
-          },
-          {
-            "name": "coolant",
-            "children": []
-          },
-          {
-            "name": "cables",
-            "children": [
-              {
-                "name": "cables",
-                "children": []
-              },
-              {
-                "name": "procedure",
-                "children": [
-                  {
-                    "name": "Model_Updater",
-                    "children": [
-                      {
-                        "name": "SubModel",
-                        "children": []
-                      }
-                    ]
-                  },
-                  {
-                    "name": "FE",
-                    "children": []
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "name": "XRF analyser",
-            "children": []
-          },
-          {
-            "name": "encapsulating unit",
-            "children": []
-          }
-        ]
-      },
-      {
-        "name": "minerais",
-        "children": [
-          {
-            "name": "plomb",
-            "children": []
-          },
-          {
-            "name": "Uranium",
-            "children": [
-              {
-                "name": "fluorite",
-                "children": []
-              },
-              {
-                "name": "armor",
-                "children": []
-              }
-            ]
-          },
-          {
-            "name": "Steel",
-            "children": []
-          },
-          {
-            "name": "plutonium",
-            "children": []
-          },
-          {
-            "name": "Radium",
-            "children": []
-          },
-          {
-            "name": "Zicronium",
-            "children": []
-          }
-        ]
       }
     ]
   },
