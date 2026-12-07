@@ -6643,6 +6643,19 @@
           "src/main/resources/assets/uranium/items/test.json"
         ]
       }
+    },
+    {
+      "name": "TestSyncA",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "test_sync_a",
+      "metadata": {
+        "dependencies": [],
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/TestSyncAProcedure.java"
+        ]
+      }
     }
   ],
   "variable_elements": [
