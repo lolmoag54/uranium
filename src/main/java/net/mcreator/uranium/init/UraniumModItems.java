@@ -151,7 +151,6 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> DRAM;
 	public static final DeferredItem<Item> ENGRAVINGTOOL;
 	public static final DeferredItem<Item> ENGRAVEDSILICON;
-	public static final DeferredItem<Item> TEST;
 	static {
 		INVALIDRADIFEROUSCAPSULE = register("invalidradiferouscapsule", InvalidradiferouscapsuleItem::new);
 		STEEL = register("steel", SteelItem::new);
@@ -279,7 +278,6 @@ public class UraniumModItems {
 		DRAM = register("dram", DRAMItem::new);
 		ENGRAVINGTOOL = register("engravingtool", EngravingtoolItem::new);
 		ENGRAVEDSILICON = register("engravedsilicon", EngravedsiliconItem::new);
-		TEST = register("test", TestItem::new);
 	}
 
 	// Start of user code block custom items

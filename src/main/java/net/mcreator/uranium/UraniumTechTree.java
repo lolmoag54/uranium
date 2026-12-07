@@ -294,9 +294,12 @@ public final class UraniumTechTree {
             station("hexa", "Brewing stand", "minecraft:brewing_stand", "Brewing recipe.");
 
             // --- Almanach des mobs (touche M) ---
-            mob("poissonchatte", "Mutated catfish", "poissonchatte_spawn_egg", "Aquatic mob.");
-            mob("crystalstag", "Crystal stag", "crystalstag_spawn_egg", "Rideable; tempted by raw radium ore.");
-            mob("thoriumboss", "Thorium-Uranium link", "thoriumboss_spawn_egg", "Boss (WIP). No natural spawn yet.");
+            mob("poissonchatte", "Mutated catfish", "poissonchatte_spawn_egg", "Aquatic mob.",
+                    drop("minecraft:cod", 1, 2, 100), drop("fissionwaste", 1, 1, 30));
+            mob("crystalstag", "Crystal stag", "crystalstag_spawn_egg", "Rideable; tempted by raw radium ore.",
+                    drop("radiferouscrystal", 1, 2, 50));
+            mob("thoriumboss", "Thorium-Uranium link", "thoriumboss_spawn_egg", "Boss (WIP). No natural spawn yet.",
+                    drop("enricheduranium", 4, 4, 100));
         }
 
         private static int off(TechSystem s) {
@@ -898,6 +901,23 @@ public final class UraniumTechTree {
                     sp.setData(UNLOCKED, have);
                     sync(sp);
                 }
+            }
+
+            // Butin du boss Thorium : sa mort scenarisee (procedure Thoriumbossmort) supprime tous les objets
+            // au sol dans 40 blocs pendant quelques ticks, donc on fait tomber le butin 3 s (60 ticks) plus tard.
+            // Garder en phase avec drop(...) de l'almanach (mob "thoriumboss").
+            @SubscribeEvent
+            public static void bossLoot(LivingDeathEvent e) {
+                if (!(e.getEntity().level() instanceof net.minecraft.server.level.ServerLevel sl)) return;
+                String type = BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType()).toString();
+                if (!TechTree.full("thoriumboss").equals(type)) return;
+                double x = e.getEntity().getX(), y = e.getEntity().getY() + 0.5, z = e.getEntity().getZ();
+                Item loot = BuiltInRegistries.ITEM.getValue(Identifier.parse(TechTree.full("enricheduranium")));
+                net.mcreator.uranium.UraniumMod.queueServerWork(60, () -> {
+                    net.minecraft.world.entity.item.ItemEntity drop = new net.minecraft.world.entity.item.ItemEntity(sl, x, y, z, new ItemStack(loot, 4));
+                    drop.setDefaultPickUpDelay();
+                    sl.addFreshEntity(drop);
+                });
             }
 
             @SubscribeEvent
@@ -4250,4 +4270,4 @@ public final class UraniumTechTree {
 
         private Draw() {}
     }
-}
+}
