@@ -15,13 +15,45 @@ import net.minecraft.core.BlockPos;
 public class WindpowerProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z) {
 		double power = 0;
-		if ((world instanceof Level _lvl0 && _lvl0.isRaining() || world instanceof Level _lvl1 && _lvl1.isThundering()) && world.canSeeSkyFromBelowWater(BlockPos.containing(x, y - 1, z))) {
+		double mult = 0;
+		double outputs = 0;
+		if ((world instanceof Level _lvl0 && _lvl0.isRaining() || world instanceof Level _lvl1 && _lvl1.isThundering()) && world.canSeeSkyFromBelowWater(BlockPos.containing(x, y + 1, z))) {
 			power = 32;
-		} else if (!(world instanceof Level _lvl3 && _lvl3.isRaining() || world instanceof Level _lvl4 && _lvl4.isThundering()) && world.canSeeSkyFromBelowWater(BlockPos.containing(x, y - 1, z))
-				|| (world instanceof Level _lvl6 && _lvl6.isRaining() || world instanceof Level _lvl7 && _lvl7.isThundering()) && !world.canSeeSkyFromBelowWater(BlockPos.containing(x, y - 1, z))) {
+		} else if (!(world instanceof Level _lvl3 && _lvl3.isRaining() || world instanceof Level _lvl4 && _lvl4.isThundering()) && world.canSeeSkyFromBelowWater(BlockPos.containing(x, y + 1, z))
+				|| (world instanceof Level _lvl6 && _lvl6.isRaining() || world instanceof Level _lvl7 && _lvl7.isThundering()) && !world.canSeeSkyFromBelowWater(BlockPos.containing(x, y + 1, z))) {
 			power = 16;
-		} else if (!(world instanceof Level _lvl9 && _lvl9.isRaining() || world instanceof Level _lvl10 && _lvl10.isThundering()) && !world.canSeeSkyFromBelowWater(BlockPos.containing(x, y - 1, z))) {
+		} else if (!(world instanceof Level _lvl9 && _lvl9.isRaining() || world instanceof Level _lvl10 && _lvl10.isThundering()) && !world.canSeeSkyFromBelowWater(BlockPos.containing(x, y + 1, z))) {
 			power = 8;
+		}
+		mult = y / 100;
+		if (mult > 1) {
+			mult = 1;
+		}
+		if (mult < 0.25) {
+			mult = 0.25;
+		}
+		power = power * mult;
+		outputs = 0;
+		if (canReceiveEnergy(world, BlockPos.containing(x, y - 1, z), Direction.UP) && getBlockNBTLogic(world, BlockPos.containing(x, y - 1, z), "cablesFCopperUp")) {
+			outputs = outputs + 1;
+		}
+		if (canReceiveEnergy(world, BlockPos.containing(x, y, z - 1), Direction.SOUTH) && getBlockNBTLogic(world, BlockPos.containing(x, y, z - 1), "cablesFCopperSouth")) {
+			outputs = outputs + 1;
+		}
+		if (canReceiveEnergy(world, BlockPos.containing(x + 1, y, z), Direction.WEST) && getBlockNBTLogic(world, BlockPos.containing(x + 1, y, z), "cablesFCopperWest")) {
+			outputs = outputs + 1;
+		}
+		if (canReceiveEnergy(world, BlockPos.containing(x, y, z + 1), Direction.NORTH) && getBlockNBTLogic(world, BlockPos.containing(x, y, z + 1), "cablesFCopperNorth")) {
+			outputs = outputs + 1;
+		}
+		if (canReceiveEnergy(world, BlockPos.containing(x - 1, y, z), Direction.EAST) && getBlockNBTLogic(world, BlockPos.containing(x - 1, y, z), "cablesFCopperEast")) {
+			outputs = outputs + 1;
+		}
+		if (canReceiveEnergy(world, BlockPos.containing(x, y + 1, z), Direction.DOWN) && getBlockNBTLogic(world, BlockPos.containing(x, y + 1, z), "cablesFCopperDown")) {
+			outputs = outputs + 1;
+		}
+		if (outputs > 0) {
+			power = power / outputs;
 		}
 		if (canReceiveEnergy(world, BlockPos.containing(x, y - 1, z), Direction.UP) && getBlockNBTLogic(world, BlockPos.containing(x, y - 1, z), "cablesFCopperUp")) {
 			if (!world.isClientSide()) {
