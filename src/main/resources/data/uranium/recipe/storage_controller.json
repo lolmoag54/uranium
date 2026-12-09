@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "MCM",
+    "SPS"
+  ],
+  "key": {
+    "S": "uranium:steel",
+    "P": "uranium:prossesor",
+    "M": "uranium:motherboard",
+    "C": "uranium:centralunit"
+  },
+  "result": {
+    "id": "uranium:storage_controller",
+    "count": 1
+  }
+}

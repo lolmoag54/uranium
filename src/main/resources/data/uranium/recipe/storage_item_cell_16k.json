@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GAG",
+    "ACA",
+    "SSS"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "A": "uranium:random_acces_memory",
+    "C": "uranium:centralunit",
+    "S": "uranium:steel"
+  },
+  "result": {
+    "id": "uranium:item_cell_16k",
+    "count": 1
+  }
+}

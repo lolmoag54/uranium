@@ -197,6 +197,19 @@ public final class UraniumTechTree {
             add("pitch_ore", "rawradiumore", "Raw radium ore", "Radioactive ore.", 13, 2, MINERAI, SYS_RADIUM, "valid_capsule");
             kill("gate_radium", "crystalstag_spawn_egg", "Crystal stag hunt", "Defeat a crystal stag to unlock the plutonium tier.", 14, 2, NUCLEAIRE, SYS_RADIUM, "crystalstag", "pitch_ore");
 
+            // Reseau de stockage (ticket UM-5, 2026-12-09) : branche bonus sous la RAM, ne bloque pas le Plutonium.
+            bonus("st_board", "motherboard", "Motherboard", "Main board of computers and of the storage controller.", 8, 5, MACHINE, SYS_RADIUM, "ram");
+            bonus("st_dram", "dram", "DRAM", "Memory chip. The core of the 1k storage cells.", 8, 6, MACHINE, SYS_RADIUM, "ram");
+            bonus("st_cpu", "centralunit", "Central unit", "Computing unit for big cells and the controller.", 9, 5, MACHINE, SYS_RADIUM, "st_board");
+            bonus("st_controller", "storage_controller", "Storage controller", "Heart of the storage network. Feed it FE with cables (2 FE/t + per device).", 10, 5, MACHINE, SYS_RADIUM, "st_cpu", "st_dram");
+            bonus("st_cable", "storage_cable", "Storage cable", "Links storage devices to the controller. Does not carry FE.", 10, 6, MACHINE, SYS_RADIUM, "st_controller");
+            bonus("st_drive", "storage_drive", "Storage drive", "Holds 10 storage cells. Priority with the network tool.", 11, 5, MACHINE, SYS_RADIUM, "st_controller");
+            bonus("st_cell", "item_cell_1k", "Storage cells", "Item cells 1k to 64k (63 types), fluid cells 1k to 16k (5 types).", 11, 6, MATIERE, SYS_RADIUM, "st_drive");
+            bonus("st_terminal", "storage_terminal", "Storage terminal", "Search (@mod, #tag), sort, take and store everything.", 12, 5, MACHINE, SYS_RADIUM, "st_drive");
+            bonus("st_bus", "import_bus", "Buses", "Import, export and storage buses, with filters and priority.", 12, 6, MACHINE, SYS_RADIUM, "st_drive");
+            bonus("st_workbench", "cell_workbench", "Cell workbench", "Partition a cell, add equal distribution or overflow void cards.", 12, 7, MACHINE, SYS_RADIUM, "st_cell");
+            bonus("st_wireless", "wireless_access_point", "Wireless access", "Access point + wireless terminal. Range cards add 16 blocks each.", 13, 5, MACHINE, SYS_RADIUM, "st_terminal");
+
             // Portail Wasteland
             add("portal", "radioactivewasteland", "Wasteland portal igniter", "Opens the portal to the radioactive wasteland.", 1, 4, NUCLEAIRE, SYS_RADIUM, "gate_uranium");
 
@@ -523,7 +536,13 @@ public final class UraniumTechTree {
             // 2026-12-09 : recettes des machines qui n'en avaient pas
             "craft_solarpanel", "craft_cable", "craft_battery", "craft_windturbine", "craft_crusher", "craft_centrifuge",
             "craft_reactor", "craft_splitter", "craft_processingunit", "craft_crystallizer", "craft_encapsulatingunit",
-            "craft_xrfanalyser", "craft_emptycapsule", "craft_emptyvial", "craft_sulfuricacid"
+            "craft_xrfanalyser", "craft_emptycapsule", "craft_emptyvial", "craft_sulfuricacid",
+            // 2026-12-09 : reseau de stockage (UM-5)
+            "storage_cable", "storage_controller", "storage_drive", "storage_terminal", "storage_import_bus", "storage_export_bus",
+            "storage_storage_bus", "storage_cell_workbench", "storage_io_port", "storage_access_point", "storage_item_cell_1k",
+            "storage_item_cell_4k", "storage_item_cell_16k", "storage_item_cell_64k", "storage_fluid_cell_1k", "storage_fluid_cell_4k",
+            "storage_fluid_cell_16k", "storage_equal_card", "storage_overflow_card", "storage_range_card", "storage_wireless_terminal",
+            "storage_network_tool"
         };
 
         private static final Map<String, String> TAG_REP = Map.ofEntries(

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BAB",
+    "ACA",
+    "SSS"
+  ],
+  "key": {
+    "B": "minecraft:bucket",
+    "A": "uranium:random_acces_memory",
+    "C": "uranium:centralunit",
+    "S": "uranium:steel"
+  },
+  "result": {
+    "id": "uranium:fluid_cell_16k",
+    "count": 1
+  }
+}
