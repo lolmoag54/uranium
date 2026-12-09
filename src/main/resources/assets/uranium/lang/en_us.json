@@ -333,5 +333,6 @@
   "item.uranium.range_card": "Range Card",
   "item.uranium.wireless_terminal": "Wireless Terminal",
   "item.uranium.network_tool": "Network Tool",
-  "item_group.uranium.storage_tab": "Uranium Storage"
+  "item_group.uranium.storage_tab": "Uranium Storage",
+  "key.uranium.tech_tree": "Open the Uranium tech tree"
 }

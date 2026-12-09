@@ -14,8 +14,8 @@
     "craftingBookCategory": "EQUIPMENT",
     "recipeShapeless": false,
     "smithingInputStack": "CUSTOM:UraniumArmor.boots",
-    "smithingInputAdditionStack": "CUSTOM:Insulateduranium",
-    "smithingInputTemplateStack": "",
+    "smithingInputAdditionStack": "CUSTOM:Enricheduranium",
+    "smithingInputTemplateStack": "CUSTOM:Insulateduranium",
     "smithingReturnStack": "CUSTOM:Enriched_uranium_armorArmor.boots",
     "name": "enriched_uranium_armor_armor_boots_recipe",
     "namespace": "mod"

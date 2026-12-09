@@ -725,6 +725,14 @@ public final class UraniumStorage {
     static abstract class PartBlock extends Block implements Part {
         PartBlock(Block.Properties p) { super(p); }
 
+        // L'outil reseau doit agir sur le bloc (diagnostic / priorite) au lieu d'ouvrir son interface.
+        @Override
+        protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+            // l'outil reseau et le terminal sans fil (liaison) agissent eux-memes sur le bloc
+            if (stack.getItem() == NETWORK_TOOL || stack.getItem() == WIRELESS_TERMINAL) return InteractionResult.PASS;
+            return super.useItemOn(stack, state, level, pos, player, hand, hit);
+        }
+
         // Pas de tag "mineable" (fichier regenere par MCreator) : une pioche casse quand meme vite ces blocs.
         @Override
         protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
@@ -884,7 +892,7 @@ public final class UraniumStorage {
         @Override
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof DriveBE be)
-                sp.openMenu(new SimpleProvider("ME Drive", (id, inv) -> new DriveMenu(id, inv, be)), pos);
+                sp.openMenu(new SimpleProvider("Storage Drive", (id, inv) -> new DriveMenu(id, inv, be)), pos);
             return InteractionResult.SUCCESS;
         }
     }
@@ -1243,7 +1251,7 @@ public final class UraniumStorage {
                 }
                 return InteractionResult.SUCCESS;
             }
-            return InteractionResult.TRY_WITH_EMPTY_HAND;
+            return super.useItemOn(stack, state, level, pos, player, hand, hit);
         }
 
         @Override
@@ -1911,9 +1919,10 @@ public final class UraniumStorage {
         }
 
         static void smallText(GuiGraphicsExtractor g, net.minecraft.client.gui.Font f, String s, int rightX, int bottomY, int col) {
+            float k = 0.75f;
             g.pose().pushMatrix();
-            g.pose().translate(rightX - f.width(s) * 0.5f, bottomY - 4);
-            g.pose().scale(0.5f, 0.5f);
+            g.pose().translate(rightX - f.width(s) * k, bottomY - 8 * k);
+            g.pose().scale(k, k);
             g.text(f, s, 0, 0, col, true);
             g.pose().popMatrix();
         }
@@ -1924,6 +1933,7 @@ public final class UraniumStorage {
         EditBox search;
         int scroll;
         int sort; // 0 nom, 1 quantite, 2 mod
+        static final String[] SORTS = { "A-Z", "Count", "Mod" };
         record Entry(ItemStack stack, long count, String fluid) {}
         List<Entry> view = new ArrayList<>();
         TerminalSync seen;
@@ -1937,12 +1947,16 @@ public final class UraniumStorage {
         @Override
         protected void init() {
             super.init();
-            search = new EditBox(font, leftPos + 82, topPos + 5, 88, 11, Component.literal("Search"));
+            search = new EditBox(font, leftPos + 100, topPos + 5, 72, 11, Component.literal("Search"));
             search.setMaxLength(64);
             search.setBordered(true);
-            search.setHint(Component.literal("Search (@mod #tag)"));
+            search.setHint(Component.literal("Search...").withStyle(ChatFormatting.DARK_GRAY));
+            search.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Name, @mod or #tag")));
             addRenderableWidget(search);
-            addRenderableWidget(Button.builder(Component.literal("Sort"), b -> { sort = (sort + 1) % 3; }).bounds(leftPos + 196, topPos + 20, 40, 14).build());
+            addRenderableWidget(Button.builder(Component.literal(SORTS[sort]), b -> {
+                sort = (sort + 1) % 3;
+                b.setMessage(Component.literal(SORTS[sort]));
+            }).bounds(leftPos + 196, topPos + 20, 40, 14).tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Sort: name, count or mod"))).build());
             addRenderableWidget(Button.builder(Component.literal("Dump"), b -> send(TerminalAction.DEPOSIT, ItemStack.EMPTY, "", 0, false))
                     .bounds(leftPos + 196, topPos + 38, 40, 14).tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Put your whole inventory (not the hotbar) into the network"))).build());
         }
@@ -2026,7 +2040,7 @@ public final class UraniumStorage {
 
         @Override
         protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
-            g.text(font, title, 8, 6, 0xFF404040, false);
+            g.text(font, font.plainSubstrByWidth(title.getString(), 90), 8, 6, 0xFF404040, false);
             TerminalSync s = ClientData.last;
             String st;
             int col;
@@ -2034,7 +2048,6 @@ public final class UraniumStorage {
             else if (!s.online()) { st = "Offline: the controller needs power"; col = 0xFFB02020; }
             else { st = Ui.fmt(s.used()) + " / " + Ui.fmt(s.total()) + " bytes  -  " + s.types() + " types"; col = 0xFF404040; }
             g.text(font, st, 8, GY + ROWS * 18 + 4, col, false);
-            g.text(font, Component.literal(new String[] { "Name", "Count", "Mod" }[sort]), 198, 60, 0xFF404040, false);
         }
 
         @Override
@@ -2160,7 +2173,7 @@ public final class UraniumStorage {
         protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
             g.text(font, title, 8, 6, 0xFF404040, false);
             boolean white = menu.white.get() == 1;
-            String what = menu.mode.get() == BusBE.EXPORT ? "Items to export (click with an item)" : "Filter (empty = everything)";
+            String what = menu.mode.get() == BusBE.EXPORT ? "Export: click with an item" : "Filter (empty = all items)";
             g.text(font, what, 8, 24, 0xFF606060, false);
             g.text(font, white ? "Whitelist" : "Blacklist", 8, 74, white ? 0xFF207020 : 0xFFA02020, false);
             g.text(font, "P " + menu.prio.get(), 129, 61, 0xFF404040, false);
