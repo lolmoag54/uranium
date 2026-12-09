@@ -202,7 +202,7 @@ public final class UraniumTechTree {
             bonus("st_dram", "dram", "DRAM", "Memory chip. The core of the 1k storage cells.", 8, 6, MACHINE, SYS_RADIUM, "ram");
             bonus("st_cpu", "centralunit", "Central unit", "Computing unit for big cells and the controller.", 9, 5, MACHINE, SYS_RADIUM, "st_board");
             bonus("st_controller", "storage_controller", "Storage controller", "Heart of the storage network. Feed it FE with cables (2 FE/t + per device).", 10, 5, MACHINE, SYS_RADIUM, "st_cpu", "st_dram");
-            bonus("st_cable", "storage_cable", "Storage cable", "Links storage devices to the controller. Does not carry FE.", 10, 6, MACHINE, SYS_RADIUM, "st_controller");
+            bonus("st_cable", "storage_cable", "Storage cable", "Links storage devices to the controller. Does not carry FE.", 10, 6, MATIERE, SYS_RADIUM, "st_controller");
             bonus("st_drive", "storage_drive", "Storage drive", "Holds 10 storage cells. Priority with the network tool.", 11, 5, MACHINE, SYS_RADIUM, "st_controller");
             bonus("st_cell", "item_cell_1k", "Storage cells", "Item cells 1k to 64k (63 types), fluid cells 1k to 16k (5 types).", 11, 6, MATIERE, SYS_RADIUM, "st_drive");
             bonus("st_terminal", "storage_terminal", "Storage terminal", "Search (@mod, #tag), sort, take and store everything.", 12, 5, MACHINE, SYS_RADIUM, "st_drive");

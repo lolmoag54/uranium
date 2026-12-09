@@ -1,7 +1,7 @@
 {
   "textures": {
-    "particle": "uranium:block/reactor_on",
-    "portal": "uranium:block/reactor_on"
+    "particle": "uranium:block/radioactive_portal",
+    "portal": "uranium:block/radioactive_portal"
   },
   "elements": [
     {
