@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:Thoriumsolution"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "Items.IRON_INGOT",
+      "Blocks.GLASS",
+      "Items.IRON_INGOT",
+      "Blocks.GLASS",
+      "Blocks.FURNACE",
+      "Blocks.GLASS",
+      "Blocks.BRICK_BLOCK",
+      "Blocks.BRICK_BLOCK",
+      "Blocks.BRICK_BLOCK"
+    ],
+    "recipeReturnStack": "CUSTOM:Precipitationdryer",
+    "name": "precipitationdryer_recipe",
+    "namespace": "mod"
+  }
+}

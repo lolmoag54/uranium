@@ -76,6 +76,14 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> CRYSTALLIZER;
 	public static final DeferredBlock<Block> ENCAPSULATINGUNIT;
 	public static final DeferredBlock<Block> XR_FANALYSER;
+	public static final DeferredBlock<Block> THORIUMORE;
+	public static final DeferredBlock<Block> THORIUMORE_DEEPSLATE;
+	public static final DeferredBlock<Block> MONAZITESAND;
+	public static final DeferredBlock<Block> THORIUMBLOCK;
+	public static final DeferredBlock<Block> THORIUMGRINDER;
+	public static final DeferredBlock<Block> LEACHINGVAT;
+	public static final DeferredBlock<Block> PRECIPITATIONDRYER;
+	public static final DeferredBlock<Block> METALLURGICALFURNACE;
 	static {
 		CENTRIFUGE = register("centrifuge", CentrifugeBlock::new);
 		SULFURICACID = register("sulfuricacid", SulfuricacidBlock::new);
@@ -137,6 +145,14 @@ public class UraniumModBlocks {
 		CRYSTALLIZER = register("crystallizer", CrystallizerBlock::new);
 		ENCAPSULATINGUNIT = register("encapsulatingunit", EncapsulatingunitBlock::new);
 		XR_FANALYSER = register("xr_fanalyser", XRFanalyserBlock::new);
+		THORIUMORE = register("thoriumore", ThoriumoreBlock::new);
+		THORIUMORE_DEEPSLATE = register("thoriumore_deepslate", ThoriumoreDeepslateBlock::new);
+		MONAZITESAND = register("monazitesand", MonazitesandBlock::new);
+		THORIUMBLOCK = register("thoriumblock", ThoriumblockBlock::new);
+		THORIUMGRINDER = register("thoriumgrinder", ThoriumgrinderBlock::new);
+		LEACHINGVAT = register("leachingvat", LeachingvatBlock::new);
+		PRECIPITATIONDRYER = register("precipitationdryer", PrecipitationdryerBlock::new);
+		METALLURGICALFURNACE = register("metallurgicalfurnace", MetallurgicalfurnaceBlock::new);
 	}
 
 	// Start of user code block custom blocks

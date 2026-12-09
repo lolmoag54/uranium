@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "uranium:thorium_armor_boots",
     "uranium:enriched_uranium_armor_armor_boots",
     "uranium:uranium_armor_boots"
   ]

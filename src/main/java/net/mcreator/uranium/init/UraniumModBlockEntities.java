@@ -73,6 +73,10 @@ public class UraniumModBlockEntities {
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrystallizerBlockEntity>> CRYSTALLIZER = register("crystallizer", UraniumModBlocks.CRYSTALLIZER, CrystallizerBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EncapsulatingunitBlockEntity>> ENCAPSULATINGUNIT = register("encapsulatingunit", UraniumModBlocks.ENCAPSULATINGUNIT, EncapsulatingunitBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<XRFanalyserBlockEntity>> XR_FANALYSER = register("xr_fanalyser", UraniumModBlocks.XR_FANALYSER, XRFanalyserBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ThoriumgrinderBlockEntity>> THORIUMGRINDER = register("thoriumgrinder", UraniumModBlocks.THORIUMGRINDER, ThoriumgrinderBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LeachingvatBlockEntity>> LEACHINGVAT = register("leachingvat", UraniumModBlocks.LEACHINGVAT, LeachingvatBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PrecipitationdryerBlockEntity>> PRECIPITATIONDRYER = register("precipitationdryer", UraniumModBlocks.PRECIPITATIONDRYER, PrecipitationdryerBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MetallurgicalfurnaceBlockEntity>> METALLURGICALFURNACE = register("metallurgicalfurnace", UraniumModBlocks.METALLURGICALFURNACE, MetallurgicalfurnaceBlockEntity::new);
 
 	// Start of user code block custom block entities
 	// End of user code block custom block entities
@@ -163,5 +167,9 @@ public class UraniumModBlockEntities {
 		event.registerBlockEntity(Capabilities.Energy.BLOCK, ENCAPSULATINGUNIT.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, XR_FANALYSER.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Energy.BLOCK, XR_FANALYSER.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Item.BLOCK, THORIUMGRINDER.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, LEACHINGVAT.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, PRECIPITATIONDRYER.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, METALLURGICALFURNACE.get(), WorldlyContainerWrapper::new);
 	}
 }

@@ -151,6 +151,24 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> DRAM;
 	public static final DeferredItem<Item> ENGRAVINGTOOL;
 	public static final DeferredItem<Item> ENGRAVEDSILICON;
+	public static final DeferredItem<Item> RAWTHORIUM;
+	public static final DeferredItem<Item> THORIUMCONCENTRATE;
+	public static final DeferredItem<Item> LEACHINGREAGENT;
+	public static final DeferredItem<Item> THORIUMSOLUTION;
+	public static final DeferredItem<Item> THORIUMOXIDE;
+	public static final DeferredItem<Item> THORIUMINGOT;
+	public static final DeferredItem<Item> THORIUMORE;
+	public static final DeferredItem<Item> THORIUMORE_DEEPSLATE;
+	public static final DeferredItem<Item> MONAZITESAND;
+	public static final DeferredItem<Item> THORIUMBLOCK;
+	public static final DeferredItem<Item> THORIUM_ARMOR_HELMET;
+	public static final DeferredItem<Item> THORIUM_ARMOR_CHESTPLATE;
+	public static final DeferredItem<Item> THORIUM_ARMOR_LEGGINGS;
+	public static final DeferredItem<Item> THORIUM_ARMOR_BOOTS;
+	public static final DeferredItem<Item> THORIUMGRINDER;
+	public static final DeferredItem<Item> LEACHINGVAT;
+	public static final DeferredItem<Item> PRECIPITATIONDRYER;
+	public static final DeferredItem<Item> METALLURGICALFURNACE;
 	static {
 		INVALIDRADIFEROUSCAPSULE = register("invalidradiferouscapsule", InvalidradiferouscapsuleItem::new);
 		STEEL = register("steel", SteelItem::new);
@@ -278,6 +296,24 @@ public class UraniumModItems {
 		DRAM = register("dram", DRAMItem::new);
 		ENGRAVINGTOOL = register("engravingtool", EngravingtoolItem::new);
 		ENGRAVEDSILICON = register("engravedsilicon", EngravedsiliconItem::new);
+		RAWTHORIUM = register("rawthorium", RawthoriumItem::new);
+		THORIUMCONCENTRATE = register("thoriumconcentrate", ThoriumconcentrateItem::new);
+		LEACHINGREAGENT = register("leachingreagent", LeachingreagentItem::new);
+		THORIUMSOLUTION = register("thoriumsolution", ThoriumsolutionItem::new);
+		THORIUMOXIDE = register("thoriumoxide", ThoriumoxideItem::new);
+		THORIUMINGOT = register("thoriumingot", ThoriumingotItem::new);
+		THORIUMORE = block(UraniumModBlocks.THORIUMORE);
+		THORIUMORE_DEEPSLATE = block(UraniumModBlocks.THORIUMORE_DEEPSLATE);
+		MONAZITESAND = block(UraniumModBlocks.MONAZITESAND);
+		THORIUMBLOCK = block(UraniumModBlocks.THORIUMBLOCK);
+		THORIUM_ARMOR_HELMET = register("thorium_armor_helmet", ThoriumArmorItem.Helmet::new);
+		THORIUM_ARMOR_CHESTPLATE = register("thorium_armor_chestplate", ThoriumArmorItem.Chestplate::new);
+		THORIUM_ARMOR_LEGGINGS = register("thorium_armor_leggings", ThoriumArmorItem.Leggings::new);
+		THORIUM_ARMOR_BOOTS = register("thorium_armor_boots", ThoriumArmorItem.Boots::new);
+		THORIUMGRINDER = block(UraniumModBlocks.THORIUMGRINDER);
+		LEACHINGVAT = block(UraniumModBlocks.LEACHINGVAT);
+		PRECIPITATIONDRYER = block(UraniumModBlocks.PRECIPITATIONDRYER);
+		METALLURGICALFURNACE = block(UraniumModBlocks.METALLURGICALFURNACE);
 	}
 
 	// Start of user code block custom items

@@ -132,13 +132,33 @@ public final class UraniumTechTree {
         static {
             // =========================================================================
             // SYSTÈME METALS (acier et plomb) : colonnes locales 0..3
-            // SYSTÈME THORIUM : boss optionnel (colonnes locales 0..4) ; il ne bloque pas Uranium
+            // SYSTÈME THORIUM (2026-12-08, ticket UM-2) : colonnes locales 0..9. Tous les noeuds non bonus sont obligatoires pour ouvrir Uranium.
             // =========================================================================
             auto("start", "enricheduranium", "Welcome", "Thanks for using our mod.", 0, 4, NUCLEAIRE, SYS_METALS);
 
-            // Boss Thorium-Uranium : nœud bonus, à tuer pour compléter le système Thorium.
-            // Il est volontairement non bloquant tant que le boss n'a pas de spawn naturel en survie.
-            bonusKill("thorium_boss", "thoriumboss_spawn_egg", "Thorium-Uranium link", "Optional boss. Defeat it to complete the Thorium bonus.", 2, 0, NUCLEAIRE, SYS_THORIUM, "thoriumboss");
+            // Chaine du thorium (sans energie FE, c'est le palier d'avant l'uranium) :
+            // minerai (Overworld) / sable de monazite -> broyeur -> concentre -> cuve de lixiviation (+ reactif)
+            // -> solution purifiee -> sechoir de precipitation -> oxyde ThO2 -> four metallurgique (+ charbon) -> lingot.
+            // Pas d'U-233 (demande de lolmoag : inutile).
+            add("th_raw", "rawthorium", "Thorium ore", "Overworld ore: stone from Y -16 to 80, deepslate below Y 0. Drops raw thorium.", 0, 2, MINERAI, SYS_THORIUM);
+            bonus("th_monazite", "monazitesand", "Monazite sand", "Optional source: patches inside sand (beaches, deserts). Grind it like raw thorium.", 0, 4, MINERAI, SYS_THORIUM);
+            add("th_grinder", "thoriumgrinder", "Thorium grinder", "Grinds raw thorium or monazite sand into concentrate. No energy needed.", 1, 3, MACHINE, SYS_THORIUM, "th_raw");
+            add("th_conc", "thoriumconcentrate", "Thorium concentrate", "Ground thorium mineral, ready to be leached.", 2, 3, MATIERE, SYS_THORIUM, "th_grinder");
+            add("th_reagent", "leachingreagent", "Leaching reagent", "Glass bottle + gunpowder + bone meal + coal. Dissolves the concentrate.", 2, 5, FLUIDE, SYS_THORIUM, "th_conc");
+            add("th_vat", "leachingvat", "Leaching vat", "Concentrate + reagent give a purified thorium solution.", 3, 4, MACHINE, SYS_THORIUM, "th_conc", "th_reagent");
+            add("th_solution", "thoriumsolution", "Purified thorium solution", "Thorium dissolved and purified in the leaching vat.", 4, 4, FLUIDE, SYS_THORIUM, "th_vat");
+            add("th_dryer", "precipitationdryer", "Precipitation dryer", "Precipitates and dries the solution into thorium oxide.", 5, 4, MACHINE, SYS_THORIUM, "th_solution");
+            add("th_oxide", "thoriumoxide", "Thorium oxide", "ThO2 powder. Smelt it in the metallurgical furnace.", 6, 4, MATIERE, SYS_THORIUM, "th_dryer");
+            add("th_furnace", "metallurgicalfurnace", "Metallurgical furnace", "Refines thorium oxide into ingots, burning coal or charcoal.", 7, 4, MACHINE, SYS_THORIUM, "th_oxide");
+            add("th_ingot", "thoriumingot", "Thorium ingot", "Stable intermediate metal. Opens the uranium tier.", 8, 4, METAL, SYS_THORIUM, "th_furnace");
+            add("th_block", "thoriumblock", "Block of thorium", "Storage block: 9 thorium ingots.", 9, 3, METAL, SYS_THORIUM, "th_ingot");
+            add("ta_helmet", "thorium_armor_helmet", "Thorium helmet", "Thorium armor: between iron and diamond.", 9, 5, EQUIPEMENT, SYS_THORIUM, "th_ingot");
+            add("ta_chestplate", "thorium_armor_chestplate", "Thorium chestplate", "Thorium armor: between iron and diamond.", 9, 6, EQUIPEMENT, SYS_THORIUM, "th_ingot");
+            add("ta_leggings", "thorium_armor_leggings", "Thorium leggings", "Thorium armor: between iron and diamond.", 9, 7, EQUIPEMENT, SYS_THORIUM, "th_ingot");
+            add("ta_boots", "thorium_armor_boots", "Thorium boots", "Thorium armor: between iron and diamond.", 9, 8, EQUIPEMENT, SYS_THORIUM, "th_ingot");
+
+            // Boss Thorium-Uranium : noeud bonus (non bloquant tant que le boss n'a pas de spawn naturel en survie).
+            bonusKill("thorium_boss", "thoriumboss_spawn_egg", "Thorium-Uranium link", "Optional boss. Defeat it to complete the Thorium bonus.", 8, 1, NUCLEAIRE, SYS_THORIUM, "thoriumboss", "th_ingot");
 
             // Branche Radium : Pechblende -> Poudre -> Séparateur -> Concentré -> Unité -> Cristalliseur
             
@@ -273,6 +293,15 @@ public final class UraniumTechTree {
             add("core", "plutoniumcore", "Plutonium core", "Fissile core.", 18, 10, NUCLEAIRE, SYS_PLUTONIUM, "dioxide");
 
             // --- Procédés des machines ---
+            addManual("th_raw", new Recipe("Mining", "minecraft:stone_pickaxe", List.of(ing("thoriumore", 1)), 1, 0,
+                    "Thorium ore: stone, Y -16 to 80. Stone pickaxe or better.", 0, 0, List.of()));
+            addManual("th_raw", new Recipe("Mining", "minecraft:stone_pickaxe", List.of(ing("thoriumore_deepslate", 1)), 1, 0,
+                    "Deepslate thorium ore: below Y 0.", 0, 0, List.of()));
+            process("th_conc", "th_grinder", 1, "5 seconds per item. No energy needed.", ing("rawthorium", 1));
+            process("th_conc", "th_grinder", 1, "Monazite sand works too (5 seconds).", ing("monazitesand", 1));
+            process("th_solution", "th_vat", 1, "8 seconds. No energy needed.", ing("thoriumconcentrate", 1), ing("leachingreagent", 1));
+            process("th_oxide", "th_dryer", 1, "6 seconds. No energy needed.", ing("thoriumsolution", 1));
+            process("th_ingot", "th_furnace", 1, "10 seconds. Coal or charcoal as fuel.", ing("thoriumoxide", 1), ing("minecraft:coal", 1));
             process("crushed", "crusher", 2, "1 second per item. Uses energy.", ing("rawuranium", 1));
             process("crushed", "crusher", 2, "1 second per item. Uses energy.", ing("rawuranium_deepslate", 1));
             process("powder", "crusher", 0, "", ing("penchblende", 1));
@@ -305,9 +334,9 @@ public final class UraniumTechTree {
 
         private static int off(TechSystem s) {
             if (s == SYS_THORIUM) return 5;
-            if (s == SYS_URANIUM) return 9;
-            if (s == SYS_RADIUM) return 21;
-            if (s == SYS_PLUTONIUM) return 24;
+            if (s == SYS_URANIUM) return 15;
+            if (s == SYS_RADIUM) return 27;
+            if (s == SYS_PLUTONIUM) return 30;
             return 0;
         }
 
@@ -327,6 +356,11 @@ public final class UraniumTechTree {
         // Noeud bonus : visible et debloquable, mais il ne compte pas pour terminer son systeme.
         private static void bonusKill(String id, String icon, String title, String desc, int col, int row, Category cat, TechSystem sys, String mobId, String... parents) {
             BY_ID.put(id, new TechNode(id, icon, title, desc, col + off(sys), row, cat, sys, List.of(parents), false, mobId, true));
+        }
+
+        // Noeud bonus sans combat : se debloque comme un noeud normal, mais n'est pas requis pour finir son systeme.
+        private static void bonus(String id, String item, String title, String desc, int col, int row, Category cat, TechSystem sys, String... parents) {
+            BY_ID.put(id, new TechNode(id, item, title, desc, col + off(sys), row, cat, sys, List.of(parents), false, null, true));
         }
 
         private static Ing ing(String item, int count) { return new Ing(item, count); }
@@ -360,10 +394,17 @@ public final class UraniumTechTree {
             return rl == null ? null : BuiltInRegistries.ITEM.getOptional(rl).orElse(null);
         }
 
+        private static Map<String, TechNode> byItem;
+
+        // Index objet -> noeud construit une fois (appele a chaque tick par les verrous d'atelier et de machine).
         public static TechNode nodeOfItem(String itemId) {
-            String f = full(itemId);
-            for (TechNode n : BY_ID.values()) if (!n.auto() && full(n.itemId()).equals(f)) return n;
-            return null;
+            Map<String, TechNode> m = byItem;
+            if (m == null) {
+                m = new HashMap<>();
+                for (TechNode n : BY_ID.values()) if (!n.auto()) m.putIfAbsent(full(n.itemId()), n);
+                byItem = m;
+            }
+            return m.get(full(itemId));
         }
 
         public static List<Recipe> recipesOf(String nodeId) {
@@ -467,7 +508,14 @@ public final class UraniumTechTree {
             "insulateduraniumrecipe", "coolantpiperecipe", "waterpumprecipe",
             "nitricacidrecipe", "tbpsolventrecipe", "oxalicacidrecipe",
             "moxfuelrodrecipe", "plutoniumcorerecipe", "coolingpoolrecipe",
-            "reprocessingplantrecipe", "calcinationfurnacerecipe"
+            "reprocessingplantrecipe", "calcinationfurnacerecipe",
+            // Ajouts 2026-12-08 : recettes qui manquaient a l'index (l'arbre affichait "pas de recette") + thorium + acier.
+            "centralunitrecipe", "dramrecipe", "motherboardrecipe", "processorrecipe", "ramrecipe",
+            "uraniumhexafluoride_recipe", "liquifiedradiferousrecipe",
+            "steelrecipe", "steel_hammer_recipe",
+            "thoriumgrinder_recipe", "leachingvat_recipe", "precipitationdryer_recipe", "metallurgicalfurnace_recipe",
+            "leachingreagent_recipe", "thoriumingottoblock_recipe", "thoriumblocktoingot_recipe",
+            "thorium_armor_helmet_recipe", "thorium_armor_body_recipe", "thorium_armor_leggings_recipe", "thorium_armor_boots_recipe"
         };
 
         private static final Map<String, String> TAG_REP = Map.ofEntries(
@@ -1543,9 +1591,14 @@ public final class UraniumTechTree {
 
         private Anim anim(TechNode n) { return anims.computeIfAbsent(n.id(), k -> new Anim()); }
 
+        // Ouverture v3 (2026-12-08) : vague radiale depuis le centre de la vue (et non plus colonne par colonne,
+        // qui faisait attendre ~2 s les noeuds de droite depuis que l'arbre est plus large). Tout est la en < 0.8 s.
         private float appear(TechNode n) {
             float elapsed = time - buildStart;
-            return Draw.clamp((elapsed - 0.06f - n.col() * 0.055f - n.row() * 0.015f) / 0.34f);
+            float sx = panX + (nx(n) + BOX / 2f) * zoom, sy = panY + (ny(n) + BOX / 2f) * zoom;
+            float cxs = width / 2f, cys = (HEADER + height - FOOT) / 2f;
+            float d = (float) (Math.hypot(sx - cxs, sy - cys) / Math.max(1.0, Math.hypot(width / 2.0, height / 2.0)));
+            return Draw.clamp((elapsed - 0.08f - 0.40f * Draw.clamp(d)) / 0.30f);
         }
 
         private ItemStack stackOf(String itemId) {
@@ -1884,6 +1937,20 @@ public final class UraniumTechTree {
             drawFx(g);
             Draw.pop(g);
             g.pose().popMatrix();
+            if (!closing && time < 0.9f) {
+                // Onde d'ouverture : deux anneaux qui partent du centre de la vue, synchronises avec l'apparition des noeuds.
+                int amb = ambientCol();
+                int cxr = Math.round(width / 2f), cyr = Math.round((HEADER + height - FOOT) / 2f);
+                float maxR = (float) Math.hypot(width / 2.0, height / 2.0);
+                for (int k = 0; k < 2; k++) {
+                    float u = Draw.clamp((time - k * 0.12f) / 0.75f);
+                    if (u <= 0f || u >= 1f) continue;
+                    int r = Math.round(Draw.easeOut(u) * maxR * 0.95f);
+                    Draw.ringArc(g, cxr, cyr, r, k == 0 ? 2 : 1, 0f, 360f, Draw.alpha(amb, (1f - u) * (k == 0 ? 0.45f : 0.25f)));
+                }
+                float cu = Draw.clamp(time / 0.35f);
+                if (cu < 1f) Draw.rect(g, 0, HEADER, width, height - FOOT, Draw.alpha(amb, 0.10f * (1f - cu)));
+            }
             if (!closing && time < OPEN_DUR + 0.2f) {
                 // Balayage lumineux de haut en bas a l'ouverture.
                 float u = Draw.clamp(time / (OPEN_DUR + 0.2f));
@@ -2159,7 +2226,14 @@ public final class UraniumTechTree {
         private void drawNodes(GuiGraphicsExtractor g) {
             for (TechNode n : TechTree.BY_ID.values()) {
                 if (!isVisible(n)) continue;
-                if (n != hovered && n != selected) drawNode(g, n);
+                if (n == hovered || n == selected) continue;
+                float ap = appear(n);
+                if (ap > 0f && ap < 1f) {
+                    // "Pop" a l'apparition : le noeud grossit avec un leger depassement puis se pose.
+                    Draw.pushAt(g, nx(n) + BOX / 2f, ny(n) + BOX / 2f, 0.55f + 0.45f * Draw.easeOutBack(ap));
+                    drawNode(g, n);
+                    Draw.pop(g);
+                } else drawNode(g, n);
             }
             if (selected != null && selected != hovered && isVisible(selected)) drawNode(g, selected);
             if (hovered != null && isVisible(hovered)) drawNode(g, hovered);
@@ -2229,7 +2303,7 @@ public final class UraniumTechTree {
                         Draw.alpha(0xFFFFFFFF, Math.max(an.hover, an.sel) * 0.75f * al));
             }
             if (n.bonus()) {
-                String b = "BOSS";
+                String b = n.kill() != null ? "BOSS" : "BONUS";
                 Draw.text(g, font, b, x + BOX / 2 - font.width(b) / 2, y - 10, Draw.alpha(GOLD, al), true);
             }
             if (stp != null) Draw.text(g, font, String.valueOf(stp), x + 3, y + 3, Draw.alpha(GOLD, al), true);
@@ -2644,7 +2718,7 @@ public final class UraniumTechTree {
             } else {
                 List<Recipe> rs = TechTree.recipesOf(n.id());
                 if (rs.isEmpty()) {
-                    String msg = n.kill() != null ? "Defeat this creature to unlock the next tier (see the mob almanac, key M)." : n.cat() == TechTree.MINERAI ? "Found in the world. Mine it with a pickaxe." : "No recipe listed for this one.";
+                    String msg = n.kill() != null ? "Defeat this creature to unlock the next tier (see the mob almanac, key M)." : n.cat() == TechTree.MINERAI ? (n.itemId().contains("sand") ? "Found in the world. Dig it with a shovel." : "Found in the world. Mine it with a pickaxe.") : "No crafting recipe yet: this item is still work in progress in the mod.";
                     for (String ln : wrap(msg, pW)) {
                         pText(g, ln, TXT3);
                         py += 10;
@@ -3375,7 +3449,8 @@ public final class UraniumTechTree {
         // puis le cycle (duree, FE, chances) et ce qu'on fait des sorties. Les autres noeuds montrent juste leurs crafts.
         // =====================================================================================
         private static final Set<String> MACHINES = Set.of("crusher", "centrifuge", "splitter", "closed", "crystallizer",
-                "encapsulating", "xrf", "cooling_pool", "reprocessing", "calcination", "lead_table", "reactor");
+                "encapsulating", "xrf", "cooling_pool", "reprocessing", "calcination", "lead_table", "reactor",
+                "th_grinder", "th_vat", "th_dryer", "th_furnace");
 
         static boolean hasPonder(TechNode n) { return n != null && MACHINES.contains(n.id()); }
 
@@ -3439,6 +3514,10 @@ public final class UraniumTechTree {
                 case "calcination": return calcinationScene();
                 case "lead_table": return leadTableScene(n);
                 case "reactor": return reactorScene();
+                case "th_grinder": return thGrinderScene();
+                case "th_vat": return thVatScene();
+                case "th_dryer": return thDryerScene();
+                case "th_furnace": return thFurnaceScene();
                 default: return new Scene().step(n.desc()).put(n.id(), 2, 1, 1);
             }
         }
@@ -3452,6 +3531,84 @@ public final class UraniumTechTree {
 
         private static Scene cooled(Scene s, String text) {
             return s.step(text).at(4, 1, 1).put("waterpump", 4, 1, 0, 0.1f).pipe(4, 1, 0, 4, 1, 1, 3, 1, 1, 2, 1, 1);
+        }
+
+        // GUI des machines thorium : meme cadre que les autres, mais pas de barre FE (embleme "Th" a la place).
+        private static GuiSpec thStd(String tex, String over, boolean twoInputs) {
+            return new GuiSpec(tex, 176, 166, 82).over(over, twoInputs ? 0 : -1, twoInputs ? 1 : 0, 176, 176).arrow(85, 37);
+        }
+
+        private static Scene thGrinderScene() {
+            Scene s = new Scene()
+                    .step("Thorium is the first nuclear tier. Its four machines need no energy: just place them and fill them.")
+                    .at(2, 1, 1).put("th_grinder", 2, 1, 1);
+            s.step("Mine thorium ore in the Overworld (stone from Y -16 to 80, deepslate below Y 0). Monazite sand, hidden in sand on beaches and deserts, works too.")
+                    .at(2, 1, 1).flow("th_raw", 2, 0.2f, 1.4f, 1f, 1.2f, 1.9f, 1f, 2f, 1.4f, 1f);
+            s.step("Open the grinder and put raw thorium in the input slot. The arrow fills in 5 seconds and the concentrate appears on the right.")
+                    .gui(thStd("thoriumgrindergui", "rc_m_thgrind", false)
+                            .in(66, 37, "th_raw", "Input: raw thorium")
+                            .out(126, 37, "th_conc", 1, "Output: thorium concentrate")
+                            .note("No energy: the machine works as long as it has input.")
+                            .note("Cycle: 5 seconds per item.")
+                            .cycle(2.6f));
+            s.step("Monazite sand goes in the same slot and gives the same concentrate.")
+                    .gui(thStd("thoriumgrindergui", "rc_m_thgrind", false)
+                            .in(66, 37, "th_monazite", "Input: monazite sand")
+                            .out(126, 37, "th_conc", 1, "Output: thorium concentrate")
+                            .note("Cycle: 5 seconds per item.")
+                            .cycle(2.6f));
+            s.step("Next step: dissolve the concentrate in the leaching vat.")
+                    .at(2, 1, 1).flow("th_conc", 1, 2f, 1.4f, 1f, 2.8f, 2.2f, 1.6f, 3.6f, 1.3f, 1.8f);
+            return s;
+        }
+
+        private static Scene thVatScene() {
+            Scene s = new Scene()
+                    .step("The leaching vat dissolves thorium concentrate in a reagent and keeps only the thorium.")
+                    .at(2, 1, 1).put("th_vat", 2, 1, 1);
+            s.step("Craft the leaching reagent: glass bottle + gunpowder + bone meal + coal (shapeless).")
+                    .at(2, 1, 1).flow("th_reagent", 1, 0.2f, 1.4f, 1f, 1.2f, 2.1f, 1f, 2f, 1.6f, 1f);
+            s.step("Concentrate in the top slot, reagent in the bottom slot. One cycle takes 8 seconds and uses one of each.")
+                    .gui(thStd("leachingvatgui", "rc_m_thleach", true)
+                            .in(60, 27, "th_conc", "Input 1: thorium concentrate")
+                            .in(60, 49, "th_reagent", "Input 2: leaching reagent")
+                            .out(126, 37, "th_solution", 1, "Output: purified thorium solution")
+                            .note("No energy needed. Cycle: 8 seconds.")
+                            .cycle(3.2f));
+            s.step("The purified solution goes to the precipitation dryer.")
+                    .at(2, 1, 1).flow("th_solution", 1, 2f, 1.4f, 1f, 2.8f, 2.2f, 1.6f, 3.6f, 1.3f, 1.8f);
+            return s;
+        }
+
+        private static Scene thDryerScene() {
+            Scene s = new Scene()
+                    .step("The precipitation dryer turns the purified solution into a solid: thorium oxide (ThO2).")
+                    .at(2, 1, 1).put("th_dryer", 2, 1, 1);
+            s.step("Put the solution in the input slot. It precipitates, dries on the trays and comes out as powder after 6 seconds.")
+                    .gui(thStd("precipitationdryergui", "rc_m_thdry", false)
+                            .in(66, 37, "th_solution", "Input: purified thorium solution")
+                            .out(126, 37, "th_oxide", 1, "Output: thorium oxide (ThO2)")
+                            .note("No energy needed. Cycle: 6 seconds.")
+                            .cycle(2.8f));
+            s.step("The oxide is smelted in the metallurgical furnace.")
+                    .at(2, 1, 1).flow("th_oxide", 1, 2f, 1.4f, 1f, 2.8f, 2.2f, 1.6f, 3.6f, 1.3f, 1.8f);
+            return s;
+        }
+
+        private static Scene thFurnaceScene() {
+            Scene s = new Scene()
+                    .step("The metallurgical furnace reduces thorium oxide into metal. It burns ordinary fuel, not energy.")
+                    .at(2, 1, 1).put("th_furnace", 2, 1, 1);
+            s.step("Oxide in the top slot, coal or charcoal in the bottom slot. One cycle takes 10 seconds and gives one ingot.")
+                    .gui(thStd("metallurgicalfurnacegui", "rc_m_thsmelt", true)
+                            .in(60, 27, "th_oxide", "Input 1: thorium oxide")
+                            .in(60, 49, "minecraft:coal", "Input 2: fuel (coal or charcoal)")
+                            .out(126, 37, "th_ingot", 1, "Output: thorium ingot")
+                            .note("One fuel item per ingot. Cycle: 10 seconds.")
+                            .cycle(3.4f));
+            s.step("Thorium ingots make the thorium armor and the storage block. Discover every thorium technology to open the uranium tier.")
+                    .at(2, 1, 1).flow("th_ingot", 1, 2f, 1.4f, 1f, 2.8f, 2.2f, 1.6f, 3.6f, 1.3f, 1.8f);
+            return s;
         }
 
         private static Scene crusherScene() {
@@ -3759,6 +3916,11 @@ public final class UraniumTechTree {
         // --- Rendu 3D (UraniumPonderPip) : camera orbitale, centre monde de la plateforme, echelle en px GUI par bloc.
         private boolean mode2d;
         private float yaw = 45f, yawTarget = 45f, pitch = 30f;
+        // Camera effectivement rendue (v5) : yaw/pitch + balayage d'introduction ; zoom lisse.
+        private float camYaw = 45f, camPitch = 30f, zoomS = 1f;
+        // Mise en page v5 : colonne de texte a droite (ecran large) ou bandeau en bas (ecran etroit).
+        private boolean sideText;
+        private int txtW, capH, areaX0, areaY0, areaX1, areaY1;
         private float s3 = 20f, rcx, rcy, pcy = 1.3f, wcx, wcz;
         private final Map<String, BlockState> states = new HashMap<>();
         private final Quaternionf camRot = new Quaternionf();
@@ -4172,15 +4334,37 @@ public final class UraniumTechTree {
             g.fillGradient(0, 0, width, height,
                     Draw.alpha(TechTreeScreen.BG_TOP, 0.96f * open), Draw.alpha(TechTreeScreen.BG_BOT, 0.96f * open));
 
-            // Zone 3D = tout l'ecran entre l'en-tete et la barre de commandes. Echelle calculee sur la vue iso (45 deg)
-            // pour rester stable pendant les rotations.
-            int ax0 = 0, ay0 = HEAD, ax1 = width, ay1 = height - FOOT;
-            float areaW = ax1 - ax0 - 24, areaH = ay1 - ay0;
+            // ---- Mise en page adaptative (v5, 2026-12-08) ----
+            // La scene 3D ne partage plus l'ecran avec la bulle : sur un ecran large le texte a sa colonne a droite,
+            // sur un ecran etroit il a un bandeau en bas. La scene est cadree dans la zone restante avec une marge fixe,
+            // donc les dimensions "de base" sont bonnes quelle que soit la fenetre ou l'echelle GUI.
+            Step curStep = last >= 0 ? scene.steps.get(stepIdx) : null;
+            // Colonne de texte des que l'ecran est assez large OU nettement en paysage (GUI scale eleve sur 16:9).
+            sideText = width >= 520 || (width >= 330 && width > height * 1.3f);
+            txtW = sideText ? Math.round(Draw.clamp(width * 0.30f, 150f, 230f)) : 0;
+            if (sideText) capH = 0;
+            else {
+                int cw0 = Math.min(width - 32, 420);
+                capH = curStep == null ? 0 : wrap(curStep.text, cw0 - 18).size() * 11 + 22;
+            }
+            int ax0 = 10, ay0 = HEAD + 4, ax1 = width - 10 - (sideText ? txtW + 16 : 0), ay1 = height - FOOT - 6 - capH;
+            areaX0 = ax0; areaY0 = ay0; areaX1 = ax1; areaY1 = ay1;
+            float areaW = Math.max(40, ax1 - ax0), areaH = Math.max(40, ay1 - ay0);
             int cw = gx1 - gx0 + 1, cd = gz1 - gz0 + 1;
-            double pr = Math.toRadians(pitch);
+            // Balayage de camera a l'ouverture / Replay : la scene tourne et se pose en ~1.2 s.
+            float intro = sceneT < 1.3f ? smooth(sceneT / 1.3f) : 1f;
+            camYaw = yaw - 38f * (1f - intro);
+            camPitch = Draw.clamp(pitch + 16f * (1f - intro), 12f, 80f);
+            zoomS += (zoomF - zoomS) * Math.min(1f, dt * 12f);
+            double pr = Math.toRadians(camPitch);
             float extW = 0.7071f * (cw + cd) + 0.7f;
-            float extH = 0.7071f * (cw + cd) * (float) Math.sin(pr) + 3.0f * (float) Math.cos(pr) + 0.8f;
-            s3 = Draw.clamp(Math.min(areaW * 0.80f / extW, areaH * 0.92f / extH), 8f, 90f) * zoomF * (0.6f + 0.4f * open);
+            // Hauteur reelle de la scene (bloc le plus haut) au lieu d'une marge fixe de 3 blocs : la scene remplit la zone.
+            float hMax = 1.5f;
+            for (Obj o : scene.objs) hMax = Math.max(hMax, o.y + 1.2f);
+            for (Flow f : scene.flows) for (float[] q : f.pts) hMax = Math.max(hMax, q[1] + 1.4f);
+            float extH = 0.7071f * (cw + cd) * (float) Math.sin(pr) + hMax * (float) Math.cos(pr) + 0.5f;
+            pcy = Math.max(1.0f, hMax * 0.5f);
+            s3 = Draw.clamp(Math.min(areaW * 0.9f / extW, areaH * 0.9f / extH), 8f, 90f) * zoomS * (0.72f + 0.28f * open) * (0.9f + 0.1f * intro);
             rcx = (ax0 + ax1) / 2f;
             rcy = (ay0 + ay1) / 2f;
 
@@ -4197,23 +4381,41 @@ public final class UraniumTechTree {
                 }
             }
             List<Fl> flat = new ArrayList<>();
+            List<float[]> dust = new ArrayList<>();
             for (Obj o : scene.objs) {
-                float e = appear(o);
-                if (e < 0f) continue;
+                float lt = appearT(o);
+                if (lt < 0f) continue;
+                // Chute acceleree (0.32 s) puis petit ecrasement a l'atterrissage (0.3 s) et poussiere.
+                float fall = Draw.clamp(lt / 0.32f);
+                float yOff = (1f - fall * fall) * 2.6f;
+                float sq = lt > 0.32f && lt < 0.62f ? (float) Math.sin((lt - 0.32f) / 0.30f * Math.PI) * 0.14f : 0f;
+                float hh = 1f - sq, ww = 1f + sq * 0.5f;
+                if (lt > 0.32f && lt < 0.9f) dust.add(new float[] { o.x + 0.5f, o.y, o.z + 0.5f, (lt - 0.32f) / 0.58f });
                 BlockState bs = stateOf(o.key);
-                if (bs != null) boxes.add(new UraniumPonderPip.Box(bs, o.x, o.y + (1f - e) * 3f, o.z, 1f, 1f, 1f));
-                else flat.add(new Fl(st(o.key), o.x + 0.5f, o.y + 0.5f + (1f - e) * 3f, o.z + 0.5f));
+                if (bs != null) boxes.add(new UraniumPonderPip.Box(bs, o.x + (1f - ww) / 2f, o.y + yOff, o.z + (1f - ww) / 2f, ww, hh, ww));
+                else flat.add(new Fl(st(o.key), o.x + 0.5f, o.y + 0.5f + yOff, o.z + 0.5f));
             }
             for (Cond c : scene.conds) {
                 if (c.step > stepIdx) continue;
                 float t = c.step < stepIdx ? 1f : Draw.clamp((stepT - c.delay - 0.1f) / 0.6f);
                 if (t > 0f) condBoxes(boxes, c, Draw.easeOut(t));
             }
-            g.submitPictureInPictureRenderState(new UraniumPonderPip.State(boxes, yaw, pitch, wcx, pcy, wcz,
+            g.submitPictureInPictureRenderState(new UraniumPonderPip.State(boxes, camYaw, camPitch, wcx, pcy, wcz,
                     ax0, ay0, ax1, ay1, s3, g.peekScissorStack()));
 
-            // Overlays 2D projetes avec la meme camera : objets sans bloc, objets qui circulent, bulle.
+            // Overlays 2D projetes avec la meme camera : poussiere, objets sans bloc, objets qui circulent, bulle.
             float[] pp = new float[3];
+            for (float[] d : dust) {
+                float u = Draw.clamp(d[3]);
+                for (int k = 0; k < 8; k++) {
+                    double an = k * Math.PI / 4 + 0.3;
+                    float r = 0.45f + 0.55f * u;
+                    project(d[0] + (float) Math.cos(an) * r, d[1] + 0.08f + 0.25f * u * (1f - u), d[2] + (float) Math.sin(an) * r, pp);
+                    int sz = Math.max(1, Math.round(s3 / 14f * (1f - u * 0.5f)));
+                    Draw.rect(g, Math.round(pp[0]) - sz, Math.round(pp[1]) - sz, Math.round(pp[0]) + sz, Math.round(pp[1]) + sz,
+                            Draw.alpha(0xFFE6E9EC, 0.55f * (1f - u) * open));
+                }
+            }
             for (Fl f : flat) {
                 project(f.x(), f.y(), f.z(), pp);
                 drawItem(g, f.st(), pp[0], pp[1], s3 * 0.9f / 16f);
@@ -4223,16 +4425,21 @@ public final class UraniumTechTree {
                 if (f.step > stepIdx) continue;
                 if (f.step == stepIdx && stepT < 0.4f) continue;
                 ItemStack fs = st(f.key);
+                float fin = f.step == stepIdx ? Draw.clamp((stepT - 0.4f) / 0.4f) : 1f;
                 for (int i = 0; i < f.n; i++) {
                     float ph = (time * 0.42f + i / (float) f.n) % 1f;
-                    along(f.pts, ph, pos);
-                    project(pos[0] + 0.5f, pos[1] + 0.5f + 0.45f, pos[2] + 0.5f, pp);
-                    drawItem(g, fs, pp[0], pp[1], s3 * 0.5f / 16f);
+                    along(f.pts, smooth(ph), pos);
+                    // Les objets grossissent au depart et retrecissent a l'arrivee (plus de "pop") et flottent un peu.
+                    float grow = Math.min(1f, Math.min(ph, 1f - ph) * 7f) * fin;
+                    if (grow < 0.05f) continue;
+                    float bob = 0.06f * (float) Math.sin(time * 5f + i * 2.1f);
+                    project(pos[0] + 0.5f, pos[1] + 0.5f + 0.45f + bob, pos[2] + 0.5f, pp);
+                    drawItem(g, fs, pp[0], pp[1], s3 * 0.5f / 16f * grow);
                 }
             }
-            Step cur = last >= 0 ? scene.steps.get(stepIdx) : null;
+            Step cur = curStep;
             if (cur != null && cur.gui != null) drawGuiStep(g, cur, Draw.clamp(stepT / 0.35f) * open, mx, my);
-            else if (cur != null) drawBubble3D(g, cur, Draw.clamp(stepT / 0.35f) * open, extW * s3 * 0.5f);
+            else if (cur != null) drawCaption(g, cur, Draw.easeOut(stepT / 0.4f) * open);
             drawUi(g, mx, my, open);
         }
 
@@ -4241,7 +4448,7 @@ public final class UraniumTechTree {
         // Projection ecran d'un point monde avec EXACTEMENT la camera du PiP (UraniumPonderPip.cameraRotation).
         // out = {x ecran, y ecran, profondeur}.
         private void project(float x, float y, float z, float[] out) {
-            camRot.set(UraniumPonderPip.cameraRotation(yaw, pitch));
+            camRot.set(UraniumPonderPip.cameraRotation(camYaw, camPitch));
             tmpV.set(x - wcx, y - pcy, z - wcz);
             camRot.transform(tmpV);
             out[0] = rcx + tmpV.x * s3;
@@ -4287,6 +4494,61 @@ public final class UraniumTechTree {
                     along(c.pts, (time * 0.35f + k / 3f) % 1f, q);
                     out.add(new UraniumPonderPip.Box(bead, q[0] + 0.5f - bh, q[1] + 0.5f - bh, q[2] + 0.5f - bh, bs, bs, bs));
                 }
+            }
+        }
+
+        static float smooth(float t) { t = Draw.clamp(t); return t * t * (3f - 2f * t); }
+
+        // Temps (s) depuis l'apparition de l'objet dans l'etape courante ; 99 s'il vient d'une etape passee, -1 s'il n'est pas encore la.
+        private float appearT(Obj o) {
+            if (o.step > stepIdx) return -1f;
+            if (o.step < stepIdx) return 99f;
+            float local = stepT - o.delay - 0.15f;
+            return local < 0f ? -1f : local;
+        }
+
+        // Texte de l'etape (v5) : colonne a droite sur ecran large (glisse depuis la droite, relie a la cible),
+        // bandeau en bas sur ecran etroit (glisse vers le haut). Ne recouvre jamais la zone 3D.
+        private void drawCaption(GuiGraphicsExtractor g, Step stp, float a) {
+            if (a <= 0.01f) return;
+            float[] ap = new float[3];
+            project(stp.ax + 0.5f, stp.ay + 0.5f, stp.az + 0.5f, ap);
+            float axp = Draw.clamp(ap[0], areaX0, areaX1), ayp = Draw.clamp(ap[1], areaY0, areaY1);
+            int bw, bh, bx, by;
+            List<String> lines;
+            if (sideText) {
+                bw = txtW;
+                lines = wrap(stp.text, bw - 18);
+                bh = lines.size() * 11 + 22;
+                bx = width - 10 - bw + Math.round((1f - a) * 14f);
+                by = Draw.clampInt(Math.round(ayp) - bh / 2, HEAD + 6, Math.max(HEAD + 6, height - FOOT - bh - 8));
+            } else {
+                bw = Math.min(width - 32, 420);
+                lines = wrap(stp.text, bw - 18);
+                bh = lines.size() * 11 + 22;
+                bx = (width - bw) / 2;
+                by = height - FOOT - 4 - bh + Math.round((1f - a) * 10f);
+            }
+            // Liaison cible -> bulle + repere pulsant sur la cible.
+            float tx = Draw.clamp(axp, bx, bx + bw), ty = Draw.clamp(ayp, by, by + bh);
+            Draw.thickLine(g, axp, ayp, tx, ty, 1f, Draw.alpha(0xFFB8C0C8, 0.7f * a));
+            float ph = (time * 1.2f) % 1f;
+            int pr = Math.round(3 + 6 * ph);
+            Draw.frame(g, Math.round(axp) - pr, Math.round(ayp) - pr, Math.round(axp) + pr + 1, Math.round(ayp) + pr + 1, 1,
+                    Draw.alpha(ACCENT, (1f - ph) * 0.8f * a));
+            Draw.rect(g, Math.round(axp) - 2, Math.round(ayp) - 2, Math.round(axp) + 3, Math.round(ayp) + 3, Draw.alpha(ACCENT, a));
+
+            Draw.round(g, bx - 1, by - 1, bx + bw + 1, by + bh + 1, Draw.alpha(0xFF566877, a));
+            Draw.round(g, bx, by, bx + bw, by + bh, Draw.alpha(0xFF0E1317, 0.97f * a));
+            Draw.rect(g, bx + 1, by + 3, bx + 3, by + bh - 3, Draw.alpha(ACCENT, a));
+            String hdr = "Step " + (stepIdx + 1) + "/" + scene.steps.size();
+            Draw.text(g, font, hdr, bx + 9, by + 5, Draw.alpha(ACCENT, a), false);
+            int ty2 = by + 16;
+            for (int i = 0; i < lines.size(); i++) {
+                // Les lignes arrivent l'une apres l'autre (effet machine a ecrire leger).
+                float la = Draw.clamp(a * 1.6f - i * 0.12f);
+                Draw.text(g, font, lines.get(i), bx + 9 + Math.round((1f - la) * 6f), ty2, Draw.alpha(TechTreeScreen.TXT, la), false);
+                ty2 += 11;
             }
         }
 
@@ -4629,6 +4891,12 @@ public final class UraniumTechTree {
 
         static float easeOut(float t) { float u = 1f - clamp(t); return 1f - u * u * u; }
 
+        static float easeOutBack(float t) {
+            t = clamp(t);
+            float c1 = 1.70158f, c3 = c1 + 1f, u = t - 1f;
+            return 1f + c3 * u * u * u + c1 * u * u;
+        }
+
         static int alpha(int argb, float a) {
             int na = Math.round(((argb >>> 24) & 255) * clamp(a));
             return na << 24 | (argb & 0xFFFFFF);
@@ -4756,4 +5024,4 @@ public final class UraniumTechTree {
 
         private Draw() {}
     }
-}
+}

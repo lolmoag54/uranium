@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "uranium:block/monazite_sand",
+    "up": "uranium:block/monazite_sand",
+    "north": "uranium:block/monazite_sand",
+    "east": "uranium:block/monazite_sand",
+    "south": "uranium:block/monazite_sand",
+    "west": "uranium:block/monazite_sand",
+    "particle": "uranium:block/monazite_sand"
+  }
+}

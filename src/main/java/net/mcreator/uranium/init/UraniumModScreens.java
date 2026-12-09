@@ -26,6 +26,10 @@ public class UraniumModScreens {
 		event.register(UraniumModMenus.SPLITTERGUI.get(), SplitterguiScreen::new);
 		event.register(UraniumModMenus.CRYSTALLIZERGUI.get(), CrystallizerguiScreen::new);
 		event.register(UraniumModMenus.CIPUGUI.get(), CipuguiScreen::new);
+		event.register(UraniumModMenus.THORIUMGRINDERGUI.get(), ThoriumgrinderguiScreen::new);
+		event.register(UraniumModMenus.LEACHINGVATGUI.get(), LeachingvatguiScreen::new);
+		event.register(UraniumModMenus.PRECIPITATIONDRYERGUI.get(), PrecipitationdryerguiScreen::new);
+		event.register(UraniumModMenus.METALLURGICALFURNACEGUI.get(), MetallurgicalfurnaceguiScreen::new);
 	}
 
 	public interface ScreenAccessor {
