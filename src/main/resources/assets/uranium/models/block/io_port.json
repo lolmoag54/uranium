@@ -1,7 +1,8 @@
 {
-  "parent": "minecraft:block/cube_column",
+  "parent": "uranium:custom/io_port",
   "textures": {
-    "end": "uranium:block/io_port_top",
-    "side": "uranium:block/io_port_side"
+    "0": "uranium:block/io_port_side",
+    "1": "uranium:block/io_port_top",
+    "particle": "uranium:block/io_port_side"
   }
 }

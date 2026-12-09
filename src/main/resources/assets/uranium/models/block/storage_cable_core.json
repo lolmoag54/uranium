@@ -1,76 +1,7 @@
 {
+  "parent": "uranium:custom/storage_cable_core",
   "textures": {
-    "c": "uranium:block/storage_cable",
+    "0": "uranium:block/storage_cable",
     "particle": "uranium:block/storage_cable"
-  },
-  "elements": [
-    {
-      "from": [
-        5,
-        5,
-        5
-      ],
-      "to": [
-        11,
-        11,
-        11
-      ],
-      "faces": {
-        "north": {
-          "texture": "#c",
-          "uv": [
-            5,
-            5,
-            11,
-            11
-          ]
-        },
-        "south": {
-          "texture": "#c",
-          "uv": [
-            5,
-            5,
-            11,
-            11
-          ]
-        },
-        "east": {
-          "texture": "#c",
-          "uv": [
-            5,
-            5,
-            11,
-            11
-          ]
-        },
-        "west": {
-          "texture": "#c",
-          "uv": [
-            5,
-            5,
-            11,
-            11
-          ]
-        },
-        "up": {
-          "texture": "#c",
-          "uv": [
-            5,
-            5,
-            11,
-            11
-          ]
-        },
-        "down": {
-          "texture": "#c",
-          "uv": [
-            5,
-            5,
-            11,
-            11
-          ]
-        }
-      }
-    }
-  ]
+  }
 }

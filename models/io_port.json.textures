@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "io_port_side",
+        "1": "io_port_top"
+      }
+    }
+  }
+}

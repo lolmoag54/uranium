@@ -1,8 +1,9 @@
 {
-  "parent": "minecraft:block/cube_bottom_top",
+  "parent": "uranium:custom/cell_workbench",
   "textures": {
-    "top": "uranium:block/cell_workbench_top",
-    "side": "uranium:block/cell_workbench_side",
-    "bottom": "uranium:block/storage_casing"
+    "0": "uranium:block/cell_workbench_side",
+    "1": "uranium:block/cell_workbench_top",
+    "2": "uranium:block/storage_casing",
+    "particle": "uranium:block/cell_workbench_side"
   }
 }

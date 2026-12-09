@@ -1,0 +1,12 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "bus_export",
+        "1": "storage_casing",
+        "2": "storage_cable"
+      }
+    }
+  }
+}

@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "uranium:custom/storage_controller",
   "textures": {
-    "all": "uranium:block/storage_controller_on"
+    "0": "uranium:block/storage_controller_on",
+    "particle": "uranium:block/storage_controller_on"
   }
 }

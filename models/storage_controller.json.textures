@@ -1,0 +1,16 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "storage_controller"
+      }
+    },
+    "on": {
+      "name": "on",
+      "map": {
+        "0": "storage_controller_on"
+      }
+    }
+  }
+}
