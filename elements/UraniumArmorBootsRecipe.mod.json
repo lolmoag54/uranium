@@ -17,12 +17,12 @@
       "",
       "",
       "",
-      "CUSTOM:UraniumIngot",
+      "CUSTOM:Insulateduranium",
       "",
-      "CUSTOM:UraniumIngot",
-      "CUSTOM:UraniumIngot",
+      "CUSTOM:Insulateduranium",
+      "CUSTOM:Insulateduranium",
       "",
-      "CUSTOM:UraniumIngot"
+      "CUSTOM:Insulateduranium"
     ],
     "recipeReturnStack": "CUSTOM:UraniumArmor.boots",
     "name": "uranium_armor_boots_recipe",

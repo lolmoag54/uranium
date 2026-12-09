@@ -4,7 +4,7 @@
       "name": "default",
       "map": {
         "0": "thorium_machines",
-        "1": "thorium_rollers"
+        "1": "thorium_drum"
       }
     }
   }

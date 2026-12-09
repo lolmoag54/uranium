@@ -4,6 +4,6 @@
     "all": "uranium:block/thorium_machines",
     "particle": "uranium:block/thorium_machines",
     "0": "uranium:block/thorium_machines",
-    "1": "uranium:block/thorium_rollers"
+    "1": "uranium:block/thorium_drum"
   }
 }

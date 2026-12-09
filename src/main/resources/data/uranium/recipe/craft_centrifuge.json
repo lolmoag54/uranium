@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "uranium:steel",
+    "b": "minecraft:glass",
+    "c": "uranium:thoriumingot",
+    "d": "minecraft:redstone",
+    "e": "uranium:reinforcedconcrete"
+  },
+  "result": {
+    "id": "uranium:centrifuge",
+    "count": 1
+  }
+}

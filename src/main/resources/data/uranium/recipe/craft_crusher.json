@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aaa"
+  ],
+  "key": {
+    "a": "uranium:steel",
+    "b": "minecraft:piston",
+    "c": "uranium:thoriumingot",
+    "d": "minecraft:stonecutter"
+  },
+  "result": {
+    "id": "uranium:crusher",
+    "count": 1
+  }
+}

@@ -7380,6 +7380,461 @@
         ]
       },
       "path": "~/minerais/Steel"
+    },
+    {
+      "name": "AdvSteel",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_steel",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_steel.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvLead",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_lead",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_lead.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvHammer",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_hammer",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_hammer.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvThorium",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_thorium",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_thorium.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvGrinder",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_grinder",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_grinder.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvLeach",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_leach",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_leach.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvThoriumingot",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_thoriumingot",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_thoriumingot.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvThoriumarmor",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_thoriumarmor",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_thoriumarmor.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvUranium",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_uranium",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_uranium.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvYellowcake",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_yellowcake",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_yellowcake.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvHexafluoride",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_hexafluoride",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_hexafluoride.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvEnriched",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_enriched",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_enriched.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvFuelrod",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_fuelrod",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_fuelrod.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvSpentrod",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_spentrod",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_spentrod.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvPitchblende",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_pitchblende",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_pitchblende.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvCrystal",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_crystal",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_crystal.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvCapsule",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_capsule",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_capsule.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvPlutonium",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_plutonium",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_plutonium.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvMox",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_mox",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_mox.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvCore",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_core",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_core.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "CraftSolarpanel",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_solarpanel",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_solarpanel.json"
+        ]
+      },
+      "path": "~/energy"
+    },
+    {
+      "name": "CraftCable",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_cable",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_cable.json"
+        ]
+      },
+      "path": "~/energy"
+    },
+    {
+      "name": "CraftBattery",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_battery",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_battery.json"
+        ]
+      },
+      "path": "~/energy"
+    },
+    {
+      "name": "CraftWindturbine",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_windturbine",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_windturbine.json"
+        ]
+      },
+      "path": "~/energy"
+    },
+    {
+      "name": "CraftCrusher",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_crusher",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_crusher.json"
+        ]
+      },
+      "path": "~/machines"
+    },
+    {
+      "name": "CraftCentrifuge",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_centrifuge",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_centrifuge.json"
+        ]
+      },
+      "path": "~/machines"
+    },
+    {
+      "name": "CraftReactor",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_reactor",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_reactor.json"
+        ]
+      },
+      "path": "~/machines"
+    },
+    {
+      "name": "CraftSplitter",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_splitter",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_splitter.json"
+        ]
+      },
+      "path": "~/machines"
+    },
+    {
+      "name": "CraftProcessingunit",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_processingunit",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_processingunit.json"
+        ]
+      },
+      "path": "~/machines"
+    },
+    {
+      "name": "CraftCrystallizer",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_crystallizer",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_crystallizer.json"
+        ]
+      },
+      "path": "~/machines"
+    },
+    {
+      "name": "CraftEncapsulatingunit",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_encapsulatingunit",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_encapsulatingunit.json"
+        ]
+      },
+      "path": "~/machines"
+    },
+    {
+      "name": "CraftXrfanalyser",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_xrfanalyser",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_xrfanalyser.json"
+        ]
+      },
+      "path": "~/machines"
+    },
+    {
+      "name": "CraftEmptycapsule",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_emptycapsule",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_emptycapsule.json"
+        ]
+      },
+      "path": "~/minerais"
+    },
+    {
+      "name": "CraftEmptyvial",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_emptyvial",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_emptyvial.json"
+        ]
+      },
+      "path": "~/minerais"
+    },
+    {
+      "name": "CraftSulfuricacid",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_sulfuricacid",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_sulfuricacid.json"
+        ]
+      },
+      "path": "~/minerais"
     }
   ],
   "variable_elements": [
@@ -7835,7 +8290,47 @@
       "item.uranium.thorium_armor_helmet": "Thorium Helmet",
       "item.uranium.thorium_armor_chestplate": "Thorium Chestplate",
       "item.uranium.thorium_armor_leggings": "Thorium Leggings",
-      "item.uranium.thorium_armor_boots": "Thorium Boots"
+      "item.uranium.thorium_armor_boots": "Thorium Boots",
+      "advancements.adv_steel.title": "Forged Together",
+      "advancements.adv_steel.descr": "Craft steel from iron and coal",
+      "advancements.adv_lead.title": "Heavy Metal",
+      "advancements.adv_lead.descr": "Get your first lead ingot",
+      "advancements.adv_hammer.title": "Hammer Time",
+      "advancements.adv_hammer.descr": "Craft a steel hammer",
+      "advancements.adv_thorium.title": "Not Uranium Yet",
+      "advancements.adv_thorium.descr": "Mine thorium ore in the Overworld",
+      "advancements.adv_grinder.title": "Grind It Down",
+      "advancements.adv_grinder.descr": "Build a thorium grinder",
+      "advancements.adv_leach.title": "Chemistry Class",
+      "advancements.adv_leach.descr": "Leach thorium concentrate into a solution",
+      "advancements.adv_thoriumingot.title": "Shiny and Stable",
+      "advancements.adv_thoriumingot.descr": "Refine a thorium ingot in the metallurgical furnace",
+      "advancements.adv_thoriumarmor.title": "Suit Up",
+      "advancements.adv_thoriumarmor.descr": "Craft a thorium chestplate",
+      "advancements.adv_uranium.title": "It Glows a Little",
+      "advancements.adv_uranium.descr": "Find uranium ore",
+      "advancements.adv_yellowcake.title": "Not a Dessert",
+      "advancements.adv_yellowcake.descr": "Make yellowcake",
+      "advancements.adv_hexafluoride.title": "Smells Like Fluorine",
+      "advancements.adv_hexafluoride.descr": "Brew uranium hexafluoride",
+      "advancements.adv_enriched.title": "Enriched!",
+      "advancements.adv_enriched.descr": "Separate enriched uranium in a centrifuge",
+      "advancements.adv_fuelrod.title": "Rod Ready",
+      "advancements.adv_fuelrod.descr": "Assemble a fuel rod",
+      "advancements.adv_spentrod.title": "Hot Leftovers",
+      "advancements.adv_spentrod.descr": "Burn a fuel rod in the reactor",
+      "advancements.adv_pitchblende.title": "Pitch Black",
+      "advancements.adv_pitchblende.descr": "Find pitchblende",
+      "advancements.adv_crystal.title": "Crystal Clear",
+      "advancements.adv_crystal.descr": "Grow a radiferous crystal",
+      "advancements.adv_capsule.title": "Quality Control",
+      "advancements.adv_capsule.descr": "Get a capsule validated by the XRF analyser",
+      "advancements.adv_plutonium.title": "Plutonium!",
+      "advancements.adv_plutonium.descr": "Calcine plutonium dioxide",
+      "advancements.adv_mox.title": "Recycled Power",
+      "advancements.adv_mox.descr": "Make a MOX fuel rod",
+      "advancements.adv_core.title": "Core Business",
+      "advancements.adv_core.descr": "Build a plutonium core"
     }
   },
   "metadata": {

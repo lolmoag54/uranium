@@ -14,15 +14,15 @@
     "craftingBookCategory": "EQUIPMENT",
     "recipeShapeless": false,
     "recipeSlots": [
-      "CUSTOM:UraniumIngot",
-      "CUSTOM:UraniumIngot",
-      "CUSTOM:UraniumIngot",
-      "CUSTOM:UraniumIngot",
+      "CUSTOM:Insulateduranium",
+      "CUSTOM:Insulateduranium",
+      "CUSTOM:Insulateduranium",
+      "CUSTOM:Insulateduranium",
       "",
-      "CUSTOM:UraniumIngot",
-      "CUSTOM:UraniumIngot",
+      "CUSTOM:Insulateduranium",
+      "CUSTOM:Insulateduranium",
       "",
-      "CUSTOM:UraniumIngot"
+      "CUSTOM:Insulateduranium"
     ],
     "recipeReturnStack": "CUSTOM:UraniumArmor.legs",
     "name": "uranium_armor_leggings_recipe",

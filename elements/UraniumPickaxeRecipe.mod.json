@@ -14,9 +14,9 @@
     "craftingBookCategory": "EQUIPMENT",
     "recipeShapeless": false,
     "recipeSlots": [
-      "CUSTOM:UraniumIngot",
-      "CUSTOM:UraniumIngot",
-      "CUSTOM:UraniumIngot",
+      "CUSTOM:Insulateduranium",
+      "CUSTOM:Insulateduranium",
+      "CUSTOM:Insulateduranium",
       "",
       "Items.STICK",
       "",

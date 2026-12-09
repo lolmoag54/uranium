@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "uranium:steel",
+    "b": "minecraft:glass",
+    "c": "uranium:lingotdeplomb",
+    "d": "uranium:prossesor",
+    "e": "minecraft:redstone"
+  },
+  "result": {
+    "id": "uranium:xr_fanalyser",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "ada"
+  ],
+  "key": {
+    "a": "uranium:reinforcedconcrete",
+    "b": "uranium:lingotdeplomb",
+    "c": "uranium:zicronium",
+    "d": "uranium:coolantpipe"
+  },
+  "result": {
+    "id": "uranium:reactor",
+    "count": 1
+  }
+}
