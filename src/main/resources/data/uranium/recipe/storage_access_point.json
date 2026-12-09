@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " E ",
+    "SPS",
+    "SKS"
+  ],
+  "key": {
+    "E": "minecraft:ender_pearl",
+    "S": "uranium:steel",
+    "P": "uranium:prossesor",
+    "K": "uranium:storage_cable"
+  },
+  "result": {
+    "id": "uranium:wireless_access_point",
+    "count": 1
+  }
+}

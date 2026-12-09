@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SDS",
+    "KMK",
+    "SDS"
+  ],
+  "key": {
+    "S": "uranium:steel",
+    "D": "uranium:dram",
+    "K": "uranium:storage_cable",
+    "M": "uranium:motherboard"
+  },
+  "result": {
+    "id": "uranium:storage_drive",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "uranium:thoriumblock"
+  ],
+  "result": {
+    "id": "uranium:thoriumingot",
+    "count": 9
+  }
+}

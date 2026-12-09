@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "uranium:block/thorium_ore",
+    "up": "uranium:block/thorium_ore",
+    "north": "uranium:block/thorium_ore",
+    "east": "uranium:block/thorium_ore",
+    "south": "uranium:block/thorium_ore",
+    "west": "uranium:block/thorium_ore",
+    "particle": "uranium:block/thorium_ore"
+  }
+}

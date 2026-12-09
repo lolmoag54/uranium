@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "uranium:block/import_bus"
+    },
+    "facing=south": {
+      "model": "uranium:block/import_bus",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "uranium:block/import_bus",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "uranium:block/import_bus",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "uranium:block/import_bus",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "uranium:block/import_bus",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "uranium:block/io_port_top",
+    "side": "uranium:block/io_port_side"
+  }
+}

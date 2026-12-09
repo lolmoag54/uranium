@@ -14,15 +14,15 @@
     "craftingBookCategory": "EQUIPMENT",
     "recipeShapeless": false,
     "recipeSlots": [
-      "CUSTOM:UraniumIngot",
+      "CUSTOM:Insulateduranium",
       "",
-      "CUSTOM:UraniumIngot",
-      "CUSTOM:UraniumIngot",
-      "CUSTOM:UraniumIngot",
-      "CUSTOM:UraniumIngot",
-      "CUSTOM:UraniumIngot",
-      "CUSTOM:UraniumIngot",
-      "CUSTOM:UraniumIngot"
+      "CUSTOM:Insulateduranium",
+      "CUSTOM:Insulateduranium",
+      "CUSTOM:Insulateduranium",
+      "CUSTOM:Insulateduranium",
+      "CUSTOM:Insulateduranium",
+      "CUSTOM:Insulateduranium",
+      "CUSTOM:Insulateduranium"
     ],
     "recipeReturnStack": "CUSTOM:UraniumArmor.body",
     "name": "uranium_armor_chestplate_recipe",

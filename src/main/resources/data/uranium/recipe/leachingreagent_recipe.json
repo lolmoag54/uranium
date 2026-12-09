@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:gunpowder",
+    "minecraft:bone_meal",
+    "minecraft:coal"
+  ],
+  "result": {
+    "id": "uranium:leachingreagent",
+    "count": 1
+  }
+}

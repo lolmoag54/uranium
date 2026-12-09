@@ -6629,6 +6629,1212 @@
         ]
       },
       "path": "~/computing"
+    },
+    {
+      "name": "Rawthorium",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "rawthorium",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/rawthorium.json",
+          "src/main/java/net/mcreator/uranium/item/RawthoriumItem.java",
+          "src/main/resources/assets/uranium/models/item/rawthorium.json"
+        ]
+      },
+      "path": "~/minerais/Thorium"
+    },
+    {
+      "name": "Thoriumconcentrate",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thoriumconcentrate",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/thoriumconcentrate.json",
+          "src/main/resources/assets/uranium/items/thoriumconcentrate.json",
+          "src/main/java/net/mcreator/uranium/item/ThoriumconcentrateItem.java"
+        ]
+      },
+      "path": "~/minerais/Thorium"
+    },
+    {
+      "name": "Leachingreagent",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "leachingreagent",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/LeachingreagentItem.java",
+          "src/main/resources/assets/uranium/models/item/leachingreagent.json",
+          "src/main/resources/assets/uranium/items/leachingreagent.json"
+        ]
+      },
+      "path": "~/minerais/Thorium"
+    },
+    {
+      "name": "Thoriumsolution",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thoriumsolution",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/ThoriumsolutionItem.java",
+          "src/main/resources/assets/uranium/models/item/thoriumsolution.json",
+          "src/main/resources/assets/uranium/items/thoriumsolution.json"
+        ]
+      },
+      "path": "~/minerais/Thorium"
+    },
+    {
+      "name": "Thoriumoxide",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thoriumoxide",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/ThoriumoxideItem.java",
+          "src/main/resources/assets/uranium/items/thoriumoxide.json",
+          "src/main/resources/assets/uranium/models/item/thoriumoxide.json"
+        ]
+      },
+      "path": "~/minerais/Thorium"
+    },
+    {
+      "name": "Thoriumingot",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thoriumingot",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/ThoriumingotItem.java",
+          "src/main/resources/assets/uranium/models/item/thoriumingot.json",
+          "src/main/resources/assets/uranium/items/thoriumingot.json"
+        ]
+      },
+      "path": "~/minerais/Thorium"
+    },
+    {
+      "name": "Thoriumore",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thoriumore",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/ThoriumoreBlock.java",
+          "src/main/resources/assets/uranium/models/item/thoriumore.json",
+          "src/main/resources/assets/uranium/models/block/thoriumore.json",
+          "src/main/resources/data/uranium/worldgen/configured_feature/thoriumore.json",
+          "src/main/resources/assets/uranium/items/thoriumore.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/thoriumore_biome_modifier.json",
+          "src/main/resources/data/uranium/loot_table/blocks/thoriumore.json",
+          "src/main/resources/assets/uranium/blockstates/thoriumore.json",
+          "src/main/resources/data/uranium/worldgen/placed_feature/thoriumore.json"
+        ]
+      },
+      "path": "~/minerais/Thorium"
+    },
+    {
+      "name": "ThoriumoreDeepslate",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thoriumore_deepslate",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/ThoriumoreDeepslateBlock.java",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/thoriumore_deepslate_biome_modifier.json",
+          "src/main/resources/data/uranium/worldgen/placed_feature/thoriumore_deepslate.json",
+          "src/main/resources/assets/uranium/items/thoriumore_deepslate.json",
+          "src/main/resources/assets/uranium/blockstates/thoriumore_deepslate.json",
+          "src/main/resources/assets/uranium/models/item/thoriumore_deepslate.json",
+          "src/main/resources/data/uranium/worldgen/configured_feature/thoriumore_deepslate.json",
+          "src/main/resources/data/uranium/loot_table/blocks/thoriumore_deepslate.json",
+          "src/main/resources/assets/uranium/models/block/thoriumore_deepslate.json"
+        ]
+      },
+      "path": "~/minerais/Thorium"
+    },
+    {
+      "name": "Monazitesand",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "monazitesand",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/placed_feature/monazitesand.json",
+          "src/main/resources/data/uranium/worldgen/configured_feature/monazitesand.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/monazitesand_biome_modifier.json",
+          "src/main/resources/assets/uranium/items/monazitesand.json",
+          "src/main/resources/assets/uranium/blockstates/monazitesand.json",
+          "src/main/java/net/mcreator/uranium/block/MonazitesandBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/monazitesand.json",
+          "src/main/resources/assets/uranium/models/block/monazitesand.json",
+          "src/main/resources/assets/uranium/models/item/monazitesand.json"
+        ]
+      },
+      "path": "~/minerais/Thorium"
+    },
+    {
+      "name": "Thoriumblock",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thoriumblock",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/blockstates/thoriumblock.json",
+          "src/main/resources/assets/uranium/models/item/thoriumblock.json",
+          "src/main/resources/assets/uranium/models/block/thoriumblock.json",
+          "src/main/resources/data/uranium/loot_table/blocks/thoriumblock.json",
+          "src/main/java/net/mcreator/uranium/block/ThoriumblockBlock.java",
+          "src/main/resources/assets/uranium/items/thoriumblock.json"
+        ]
+      },
+      "path": "~/minerais/Thorium"
+    },
+    {
+      "name": "ThoriumArmor",
+      "type": "armor",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_armor",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/thorium_armor_leggings.json",
+          "src/main/resources/assets/uranium/models/item/thorium_armor_chestplate.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/item/ThoriumArmorArmor.java",
+          "src/main/resources/assets/uranium/items/thorium_armor_chestplate.json",
+          "src/main/java/net/mcreator/uranium/item/ThoriumArmorItem.java",
+          "src/main/resources/assets/uranium/items/thorium_armor_leggings.json",
+          "src/main/resources/assets/uranium/models/item/thorium_armor_helmet.json",
+          "src/main/resources/assets/uranium/items/thorium_armor_helmet.json",
+          "src/main/resources/assets/uranium/models/item/thorium_armor_boots.json",
+          "src/main/resources/assets/uranium/equipment/thorium_armor.json",
+          "src/main/resources/assets/uranium/items/thorium_armor_boots.json"
+        ]
+      },
+      "path": "~/minerais/Thorium/armor"
+    },
+    {
+      "name": "Thgrindtick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thgrindtick",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ThgrindtickProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ]
+      },
+      "path": "~/machines/thorium"
+    },
+    {
+      "name": "Thgrindprogress",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thgrindprogress",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ThgrindprogressProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "number"
+      },
+      "path": "~/machines/thorium"
+    },
+    {
+      "name": "Thoriumgrindergui",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thoriumgrindergui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/world/inventory/ThoriumgrinderguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/ThoriumgrinderguiScreen.java"
+        ]
+      },
+      "path": "~/machines/thorium"
+    },
+    {
+      "name": "Thoriumgrinder",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thoriumgrinder",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/thoriumgrinder.json",
+          "src/main/resources/assets/uranium/models/item/thoriumgrinder.json",
+          "src/main/resources/assets/uranium/models/block/thoriumgrinder.json",
+          "src/main/resources/assets/uranium/items/thoriumgrinder.json",
+          "src/main/resources/assets/uranium/blockstates/thoriumgrinder.json",
+          "src/main/java/net/mcreator/uranium/block/ThoriumgrinderBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/ThoriumgrinderBlockEntity.java"
+        ]
+      },
+      "path": "~/machines/thorium"
+    },
+    {
+      "name": "Thleachtick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thleachtick",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ThleachtickProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ]
+      },
+      "path": "~/machines/thorium"
+    },
+    {
+      "name": "Thleachprogress",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thleachprogress",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ThleachprogressProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "number"
+      },
+      "path": "~/machines/thorium"
+    },
+    {
+      "name": "Leachingvatgui",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "leachingvatgui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/client/gui/LeachingvatguiScreen.java",
+          "src/main/java/net/mcreator/uranium/world/inventory/LeachingvatguiMenu.java"
+        ]
+      },
+      "path": "~/machines/thorium"
+    },
+    {
+      "name": "Leachingvat",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "leachingvat",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/LeachingvatBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/leachingvat.json",
+          "src/main/resources/assets/uranium/items/leachingvat.json",
+          "src/main/resources/assets/uranium/models/block/leachingvat.json",
+          "src/main/resources/assets/uranium/blockstates/leachingvat.json",
+          "src/main/java/net/mcreator/uranium/block/entity/LeachingvatBlockEntity.java",
+          "src/main/resources/assets/uranium/models/item/leachingvat.json"
+        ]
+      },
+      "path": "~/machines/thorium"
+    },
+    {
+      "name": "Thdrytick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thdrytick",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ThdrytickProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ]
+      },
+      "path": "~/machines/thorium"
+    },
+    {
+      "name": "Thdryprogress",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thdryprogress",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ThdryprogressProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "number"
+      },
+      "path": "~/machines/thorium"
+    },
+    {
+      "name": "Precipitationdryergui",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "precipitationdryergui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/world/inventory/PrecipitationdryerguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/PrecipitationdryerguiScreen.java"
+        ]
+      },
+      "path": "~/machines/thorium"
+    },
+    {
+      "name": "Precipitationdryer",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "precipitationdryer",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/precipitationdryer.json",
+          "src/main/java/net/mcreator/uranium/block/entity/PrecipitationdryerBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/precipitationdryer.json",
+          "src/main/resources/assets/uranium/models/block/precipitationdryer.json",
+          "src/main/java/net/mcreator/uranium/block/PrecipitationdryerBlock.java",
+          "src/main/resources/assets/uranium/models/item/precipitationdryer.json",
+          "src/main/resources/data/uranium/loot_table/blocks/precipitationdryer.json"
+        ]
+      },
+      "path": "~/machines/thorium"
+    },
+    {
+      "name": "Thsmelttick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thsmelttick",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ThsmelttickProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ]
+      },
+      "path": "~/machines/thorium"
+    },
+    {
+      "name": "Thsmeltprogress",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thsmeltprogress",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ThsmeltprogressProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "number"
+      },
+      "path": "~/machines/thorium"
+    },
+    {
+      "name": "Metallurgicalfurnacegui",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "metallurgicalfurnacegui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/world/inventory/MetallurgicalfurnaceguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/MetallurgicalfurnaceguiScreen.java"
+        ]
+      },
+      "path": "~/machines/thorium"
+    },
+    {
+      "name": "Metallurgicalfurnace",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "metallurgicalfurnace",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/metallurgicalfurnace.json",
+          "src/main/java/net/mcreator/uranium/block/MetallurgicalfurnaceBlock.java",
+          "src/main/resources/assets/uranium/models/item/metallurgicalfurnace.json",
+          "src/main/resources/assets/uranium/blockstates/metallurgicalfurnace.json",
+          "src/main/java/net/mcreator/uranium/block/entity/MetallurgicalfurnaceBlockEntity.java",
+          "src/main/resources/assets/uranium/models/block/metallurgicalfurnace.json",
+          "src/main/resources/data/uranium/loot_table/blocks/metallurgicalfurnace.json"
+        ]
+      },
+      "path": "~/machines/thorium"
+    },
+    {
+      "name": "ThoriumgrinderRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thoriumgrinder_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/thoriumgrinder_recipe.json",
+          "src/main/resources/data/uranium/recipe/thoriumgrinder_recipe.json"
+        ]
+      },
+      "path": "~/machines/thorium"
+    },
+    {
+      "name": "LeachingvatRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "leachingvat_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/leachingvat_recipe.json",
+          "src/main/resources/data/uranium/recipe/leachingvat_recipe.json"
+        ]
+      },
+      "path": "~/machines/thorium"
+    },
+    {
+      "name": "PrecipitationdryerRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "precipitationdryer_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/precipitationdryer_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/precipitationdryer_recipe.json"
+        ]
+      },
+      "path": "~/machines/thorium"
+    },
+    {
+      "name": "MetallurgicalfurnaceRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "metallurgicalfurnace_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/metallurgicalfurnace_recipe.json",
+          "src/main/resources/data/uranium/recipe/metallurgicalfurnace_recipe.json"
+        ]
+      },
+      "path": "~/machines/thorium"
+    },
+    {
+      "name": "LeachingreagentRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "leachingreagent_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/leachingreagent_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Thorium"
+    },
+    {
+      "name": "ThoriumingottoblockRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thoriumingottoblock_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/thoriumingottoblock_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Thorium"
+    },
+    {
+      "name": "ThoriumblocktoingotRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thoriumblocktoingot_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/thoriumblocktoingot_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Thorium"
+    },
+    {
+      "name": "ThoriumArmorHelmetRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_armor_helmet_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/thorium_armor_helmet_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Thorium/armor"
+    },
+    {
+      "name": "ThoriumArmorBodyRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_armor_body_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/thorium_armor_body_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Thorium/armor"
+    },
+    {
+      "name": "ThoriumArmorLeggingsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_armor_leggings_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/thorium_armor_leggings_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Thorium/armor"
+    },
+    {
+      "name": "ThoriumArmorBootsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_armor_boots_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/thorium_armor_boots_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Thorium/armor"
+    },
+    {
+      "name": "Steelrecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "steelrecipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/steelrecipe.json"
+        ]
+      },
+      "path": "~/minerais/Steel"
+    },
+    {
+      "name": "SteelHammerRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "steel_hammer_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/steel_hammer_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Steel"
+    },
+    {
+      "name": "AdvSteel",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_steel",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_steel.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvLead",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_lead",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_lead.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvHammer",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_hammer",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_hammer.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvThorium",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_thorium",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_thorium.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvGrinder",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_grinder",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_grinder.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvLeach",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_leach",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_leach.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvThoriumingot",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_thoriumingot",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_thoriumingot.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvThoriumarmor",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_thoriumarmor",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_thoriumarmor.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvUranium",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_uranium",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_uranium.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvYellowcake",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_yellowcake",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_yellowcake.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvHexafluoride",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_hexafluoride",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_hexafluoride.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvEnriched",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_enriched",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_enriched.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvFuelrod",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_fuelrod",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_fuelrod.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvSpentrod",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_spentrod",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_spentrod.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvPitchblende",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_pitchblende",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_pitchblende.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvCrystal",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_crystal",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_crystal.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvCapsule",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_capsule",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_capsule.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvPlutonium",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_plutonium",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_plutonium.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvMox",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_mox",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_mox.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvCore",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_core",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_core.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "CraftSolarpanel",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_solarpanel",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_solarpanel.json"
+        ]
+      },
+      "path": "~/energy"
+    },
+    {
+      "name": "CraftCable",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_cable",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_cable.json"
+        ]
+      },
+      "path": "~/energy"
+    },
+    {
+      "name": "CraftBattery",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_battery",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_battery.json"
+        ]
+      },
+      "path": "~/energy"
+    },
+    {
+      "name": "CraftWindturbine",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_windturbine",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_windturbine.json"
+        ]
+      },
+      "path": "~/energy"
+    },
+    {
+      "name": "CraftCrusher",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_crusher",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_crusher.json"
+        ]
+      },
+      "path": "~/machines"
+    },
+    {
+      "name": "CraftCentrifuge",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_centrifuge",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_centrifuge.json"
+        ]
+      },
+      "path": "~/machines"
+    },
+    {
+      "name": "CraftReactor",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_reactor",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_reactor.json"
+        ]
+      },
+      "path": "~/machines"
+    },
+    {
+      "name": "CraftSplitter",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_splitter",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_splitter.json"
+        ]
+      },
+      "path": "~/machines"
+    },
+    {
+      "name": "CraftProcessingunit",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_processingunit",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_processingunit.json"
+        ]
+      },
+      "path": "~/machines"
+    },
+    {
+      "name": "CraftCrystallizer",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_crystallizer",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_crystallizer.json"
+        ]
+      },
+      "path": "~/machines"
+    },
+    {
+      "name": "CraftEncapsulatingunit",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_encapsulatingunit",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_encapsulatingunit.json"
+        ]
+      },
+      "path": "~/machines"
+    },
+    {
+      "name": "CraftXrfanalyser",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_xrfanalyser",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_xrfanalyser.json"
+        ]
+      },
+      "path": "~/machines"
+    },
+    {
+      "name": "CraftEmptycapsule",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_emptycapsule",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_emptycapsule.json"
+        ]
+      },
+      "path": "~/minerais"
+    },
+    {
+      "name": "CraftEmptyvial",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_emptyvial",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_emptyvial.json"
+        ]
+      },
+      "path": "~/minerais"
+    },
+    {
+      "name": "CraftSulfuricacid",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "craft_sulfuricacid",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/craft_sulfuricacid.json"
+        ]
+      },
+      "path": "~/minerais"
     }
   ],
   "variable_elements": [
@@ -6669,7 +7875,17 @@
     "ITEMS:uranium:enriched_uranium_armor_armor_repair_items": [
       "~Enriched_uranium_armorArmor@CUSTOM:Enricheduranium"
     ],
+    "ITEMS:uranium:thorium_armor_repair_items": [
+      "~ThoriumArmor@CUSTOM:Thoriumingot"
+    ],
     "BLOCKS:minecraft:mineable/pickaxe": [
+      "~Metallurgicalfurnace@CUSTOM:Metallurgicalfurnace",
+      "~Precipitationdryer@CUSTOM:Precipitationdryer",
+      "~Leachingvat@CUSTOM:Leachingvat",
+      "~Thoriumgrinder@CUSTOM:Thoriumgrinder",
+      "~Thoriumblock@CUSTOM:Thoriumblock",
+      "~ThoriumoreDeepslate@CUSTOM:ThoriumoreDeepslate",
+      "~Thoriumore@CUSTOM:Thoriumore",
       "~XRFanalyser@CUSTOM:XRFanalyser",
       "~Encapsulatingunit@CUSTOM:Encapsulatingunit",
       "~Closedindustrialprocessingunit@CUSTOM:Closedindustrialprocessingunit",
@@ -6778,20 +7994,36 @@
       "~UraniumHoe@CUSTOM:UraniumHoe"
     ],
     "ITEMS:minecraft:head_armor": [
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.helmet",
       "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.helmet",
       "~UraniumArmor@CUSTOM:UraniumArmor.helmet"
     ],
     "ITEMS:minecraft:chest_armor": [
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.body",
       "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.body",
       "~UraniumArmor@CUSTOM:UraniumArmor.body"
     ],
     "ITEMS:minecraft:leg_armor": [
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.legs",
       "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.legs",
       "~UraniumArmor@CUSTOM:UraniumArmor.legs"
     ],
     "ITEMS:minecraft:foot_armor": [
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.boots",
       "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.boots",
       "~UraniumArmor@CUSTOM:UraniumArmor.boots"
+    ],
+    "BLOCKS:minecraft:needs_stone_tool": [
+      "~Metallurgicalfurnace@CUSTOM:Metallurgicalfurnace",
+      "~Precipitationdryer@CUSTOM:Precipitationdryer",
+      "~Leachingvat@CUSTOM:Leachingvat",
+      "~Thoriumgrinder@CUSTOM:Thoriumgrinder",
+      "~Thoriumblock@CUSTOM:Thoriumblock",
+      "~ThoriumoreDeepslate@CUSTOM:ThoriumoreDeepslate",
+      "~Thoriumore@CUSTOM:Thoriumore"
+    ],
+    "BLOCKS:minecraft:mineable/shovel": [
+      "~Monazitesand@CUSTOM:Monazitesand"
     ]
   },
   "tab_element_order": {},
@@ -7024,7 +8256,114 @@
       "item.uranium.centralunit": "Central unit",
       "item.uranium.dram": "dram",
       "item.uranium.engravingtool": "Engravingtool",
-      "item.uranium.engravedsilicon": "Engravedsilicon"
+      "item.uranium.engravedsilicon": "Engravedsilicon",
+      "gui.uranium.thoriumgrindergui.label_title": "THORIUM GRINDER",
+      "gui.uranium.leachingvatgui.label_in0": "Conc.",
+      "gui.uranium.leachingvatgui.label_in1": "Reag.",
+      "gui.uranium.leachingvatgui.label_title": "LEACHING VAT",
+      "gui.uranium.precipitationdryergui.label_title": "PRECIPITATION DRYER",
+      "gui.uranium.metallurgicalfurnacegui.label_in0": "ThO2",
+      "gui.uranium.metallurgicalfurnacegui.label_in1": "Fuel",
+      "gui.uranium.metallurgicalfurnacegui.label_title": "METALLURGICAL FURNACE",
+      "item.uranium.rawthorium": "Raw Thorium",
+      "item.uranium.thoriumconcentrate": "Thorium Concentrate",
+      "item.uranium.leachingreagent": "Leaching Reagent",
+      "item.uranium.thoriumsolution": "Purified Thorium Solution",
+      "item.uranium.thoriumoxide": "Thorium Oxide (ThO2)",
+      "item.uranium.thoriumingot": "Thorium Ingot",
+      "item.uranium.thoriumore": "Thorium Ore",
+      "block.uranium.thoriumore": "Thorium Ore",
+      "item.uranium.thoriumore_deepslate": "Deepslate Thorium Ore",
+      "block.uranium.thoriumore_deepslate": "Deepslate Thorium Ore",
+      "item.uranium.monazitesand": "Monazite Sand",
+      "block.uranium.monazitesand": "Monazite Sand",
+      "item.uranium.thoriumblock": "Block of Thorium",
+      "block.uranium.thoriumblock": "Block of Thorium",
+      "item.uranium.thoriumgrinder": "Thorium Grinder",
+      "block.uranium.thoriumgrinder": "Thorium Grinder",
+      "item.uranium.leachingvat": "Leaching Vat",
+      "block.uranium.leachingvat": "Leaching Vat",
+      "item.uranium.precipitationdryer": "Precipitation Dryer",
+      "block.uranium.precipitationdryer": "Precipitation Dryer",
+      "item.uranium.metallurgicalfurnace": "Metallurgical Furnace",
+      "block.uranium.metallurgicalfurnace": "Metallurgical Furnace",
+      "item.uranium.thorium_armor_helmet": "Thorium Helmet",
+      "item.uranium.thorium_armor_chestplate": "Thorium Chestplate",
+      "item.uranium.thorium_armor_leggings": "Thorium Leggings",
+      "item.uranium.thorium_armor_boots": "Thorium Boots",
+      "advancements.adv_steel.title": "Forged Together",
+      "advancements.adv_steel.descr": "Craft steel from iron and coal",
+      "advancements.adv_lead.title": "Heavy Metal",
+      "advancements.adv_lead.descr": "Get your first lead ingot",
+      "advancements.adv_hammer.title": "Hammer Time",
+      "advancements.adv_hammer.descr": "Craft a steel hammer",
+      "advancements.adv_thorium.title": "Not Uranium Yet",
+      "advancements.adv_thorium.descr": "Mine thorium ore in the Overworld",
+      "advancements.adv_grinder.title": "Grind It Down",
+      "advancements.adv_grinder.descr": "Build a thorium grinder",
+      "advancements.adv_leach.title": "Chemistry Class",
+      "advancements.adv_leach.descr": "Leach thorium concentrate into a solution",
+      "advancements.adv_thoriumingot.title": "Shiny and Stable",
+      "advancements.adv_thoriumingot.descr": "Refine a thorium ingot in the metallurgical furnace",
+      "advancements.adv_thoriumarmor.title": "Suit Up",
+      "advancements.adv_thoriumarmor.descr": "Craft a thorium chestplate",
+      "advancements.adv_uranium.title": "It Glows a Little",
+      "advancements.adv_uranium.descr": "Find uranium ore",
+      "advancements.adv_yellowcake.title": "Not a Dessert",
+      "advancements.adv_yellowcake.descr": "Make yellowcake",
+      "advancements.adv_hexafluoride.title": "Smells Like Fluorine",
+      "advancements.adv_hexafluoride.descr": "Brew uranium hexafluoride",
+      "advancements.adv_enriched.title": "Enriched!",
+      "advancements.adv_enriched.descr": "Separate enriched uranium in a centrifuge",
+      "advancements.adv_fuelrod.title": "Rod Ready",
+      "advancements.adv_fuelrod.descr": "Assemble a fuel rod",
+      "advancements.adv_spentrod.title": "Hot Leftovers",
+      "advancements.adv_spentrod.descr": "Burn a fuel rod in the reactor",
+      "advancements.adv_pitchblende.title": "Pitch Black",
+      "advancements.adv_pitchblende.descr": "Find pitchblende",
+      "advancements.adv_crystal.title": "Crystal Clear",
+      "advancements.adv_crystal.descr": "Grow a radiferous crystal",
+      "advancements.adv_capsule.title": "Quality Control",
+      "advancements.adv_capsule.descr": "Get a capsule validated by the XRF analyser",
+      "advancements.adv_plutonium.title": "Plutonium!",
+      "advancements.adv_plutonium.descr": "Calcine plutonium dioxide",
+      "advancements.adv_mox.title": "Recycled Power",
+      "advancements.adv_mox.descr": "Make a MOX fuel rod",
+      "advancements.adv_core.title": "Core Business",
+      "advancements.adv_core.descr": "Build a plutonium core",
+      "block.uranium.storage_controller": "Storage Controller",
+      "item.uranium.storage_controller": "Storage Controller",
+      "block.uranium.storage_cable": "Storage Cable",
+      "item.uranium.storage_cable": "Storage Cable",
+      "block.uranium.storage_drive": "Storage Drive",
+      "item.uranium.storage_drive": "Storage Drive",
+      "block.uranium.storage_terminal": "Storage Terminal",
+      "item.uranium.storage_terminal": "Storage Terminal",
+      "block.uranium.import_bus": "Import Bus",
+      "item.uranium.import_bus": "Import Bus",
+      "block.uranium.export_bus": "Export Bus",
+      "item.uranium.export_bus": "Export Bus",
+      "block.uranium.storage_bus": "Storage Bus",
+      "item.uranium.storage_bus": "Storage Bus",
+      "block.uranium.cell_workbench": "Cell Workbench",
+      "item.uranium.cell_workbench": "Cell Workbench",
+      "block.uranium.io_port": "IO Port",
+      "item.uranium.io_port": "IO Port",
+      "block.uranium.wireless_access_point": "Wireless Access Point",
+      "item.uranium.wireless_access_point": "Wireless Access Point",
+      "item.uranium.item_cell_1k": "1k Item Storage Cell",
+      "item.uranium.item_cell_4k": "4k Item Storage Cell",
+      "item.uranium.item_cell_16k": "16k Item Storage Cell",
+      "item.uranium.item_cell_64k": "64k Item Storage Cell",
+      "item.uranium.fluid_cell_1k": "1k Fluid Storage Cell",
+      "item.uranium.fluid_cell_4k": "4k Fluid Storage Cell",
+      "item.uranium.fluid_cell_16k": "16k Fluid Storage Cell",
+      "item.uranium.equal_distribution_card": "Equal Distribution Card",
+      "item.uranium.overflow_card": "Overflow Void Card",
+      "item.uranium.range_card": "Range Card",
+      "item.uranium.wireless_terminal": "Wireless Terminal",
+      "item.uranium.network_tool": "Network Tool",
+      "item_group.uranium.storage_tab": "Uranium Storage"
     }
   },
   "metadata": {
@@ -7124,6 +8463,10 @@
           {
             "name": "splitter",
             "children": []
+          },
+          {
+            "name": "thorium",
+            "children": []
           }
         ]
       },
@@ -7170,6 +8513,15 @@
           {
             "name": "plomb",
             "children": []
+          },
+          {
+            "name": "Thorium",
+            "children": [
+              {
+                "name": "armor",
+                "children": []
+              }
+            ]
           }
         ]
       },

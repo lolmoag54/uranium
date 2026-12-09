@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GRG",
+    "RAR",
+    "SSS"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "R": "minecraft:redstone",
+    "A": "uranium:random_acces_memory",
+    "S": "uranium:steel"
+  },
+  "result": {
+    "id": "uranium:item_cell_4k",
+    "count": 1
+  }
+}

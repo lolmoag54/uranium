@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "uranium:thorium_armor"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "uranium:thorium_armor"
+      }
+    ]
+  }
+}
