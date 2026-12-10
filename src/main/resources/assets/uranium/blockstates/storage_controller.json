@@ -1,10 +1,10 @@
 {
   "variants": {
+    "active=true": {
+      "model": "uranium:block/storage_controller_0"
+    },
     "active=false": {
       "model": "uranium:block/storage_controller"
-    },
-    "active=true": {
-      "model": "uranium:block/storage_controller_on"
     }
   }
 }

@@ -1,9 +1,10 @@
 {
   "parent": "uranium:custom/export_bus",
   "textures": {
+    "all": "uranium:block/storage_casing",
+    "particle": "uranium:block/storage_casing",
     "0": "uranium:block/bus_export",
     "1": "uranium:block/storage_casing",
-    "2": "uranium:block/storage_cable",
-    "particle": "uranium:block/storage_casing"
+    "2": "uranium:block/storage_cable"
   }
 }

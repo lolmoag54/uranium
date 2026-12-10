@@ -1,6 +1,607 @@
 {
   "mod_elements": [
     {
+      "name": "StorageController",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "storage_controller",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/entity/StorageControllerBlockEntity.java",
+          "src/main/resources/assets/uranium/models/block/storage_controller_0.json",
+          "src/main/java/net/mcreator/uranium/block/StorageControllerBlock.java",
+          "src/main/resources/assets/uranium/models/block/storage_controller.json",
+          "src/main/resources/assets/uranium/blockstates/storage_controller.json",
+          "src/main/resources/assets/uranium/items/storage_controller.json",
+          "src/main/resources/assets/uranium/models/item/storage_controller.json",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_controller.json"
+        ]
+      },
+      "path": "~/computing/stockage/blocs"
+    },
+    {
+      "name": "StorageDrive",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "storage_drive",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/blockstates/storage_drive.json",
+          "src/main/java/net/mcreator/uranium/block/entity/StorageDriveBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_drive.json",
+          "src/main/resources/assets/uranium/models/block/storage_drive.json",
+          "src/main/java/net/mcreator/uranium/block/StorageDriveBlock.java",
+          "src/main/resources/assets/uranium/items/storage_drive.json",
+          "src/main/resources/assets/uranium/models/item/storage_drive.json"
+        ]
+      },
+      "path": "~/computing/stockage/blocs"
+    },
+    {
+      "name": "StorageTerminal",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "storage_terminal",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/storage_terminal.json",
+          "src/main/resources/assets/uranium/models/block/storage_terminal.json",
+          "src/main/resources/assets/uranium/items/storage_terminal.json",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_terminal.json",
+          "src/main/java/net/mcreator/uranium/block/StorageTerminalBlock.java",
+          "src/main/resources/assets/uranium/blockstates/storage_terminal.json"
+        ]
+      },
+      "path": "~/computing/stockage/blocs"
+    },
+    {
+      "name": "ImportBus",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "import_bus",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/import_bus.json",
+          "src/main/resources/assets/uranium/models/block/import_bus.json",
+          "src/main/resources/data/uranium/loot_table/blocks/import_bus.json",
+          "src/main/java/net/mcreator/uranium/block/ImportBusBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/ImportBusBlockEntity.java",
+          "src/main/resources/assets/uranium/items/import_bus.json",
+          "src/main/resources/assets/uranium/blockstates/import_bus.json"
+        ]
+      },
+      "path": "~/computing/stockage/blocs"
+    },
+    {
+      "name": "ExportBus",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "export_bus",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/export_bus.json",
+          "src/main/resources/data/uranium/loot_table/blocks/export_bus.json",
+          "src/main/resources/assets/uranium/models/item/export_bus.json",
+          "src/main/resources/assets/uranium/blockstates/export_bus.json",
+          "src/main/resources/assets/uranium/models/block/export_bus.json",
+          "src/main/java/net/mcreator/uranium/block/ExportBusBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/ExportBusBlockEntity.java"
+        ]
+      },
+      "path": "~/computing/stockage/blocs"
+    },
+    {
+      "name": "StorageBus",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "storage_bus",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/storage_bus.json",
+          "src/main/java/net/mcreator/uranium/block/StorageBusBlock.java",
+          "src/main/resources/assets/uranium/items/storage_bus.json",
+          "src/main/resources/assets/uranium/blockstates/storage_bus.json",
+          "src/main/resources/assets/uranium/models/block/storage_bus.json",
+          "src/main/java/net/mcreator/uranium/block/entity/StorageBusBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_bus.json"
+        ]
+      },
+      "path": "~/computing/stockage/blocs"
+    },
+    {
+      "name": "CellWorkbench",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "cell_workbench",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/cell_workbench.json",
+          "src/main/resources/assets/uranium/models/item/cell_workbench.json",
+          "src/main/resources/assets/uranium/models/block/cell_workbench.json",
+          "src/main/resources/assets/uranium/blockstates/cell_workbench.json",
+          "src/main/java/net/mcreator/uranium/block/CellWorkbenchBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/CellWorkbenchBlockEntity.java",
+          "src/main/resources/assets/uranium/items/cell_workbench.json"
+        ]
+      },
+      "path": "~/computing/stockage/blocs"
+    },
+    {
+      "name": "IoPort",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "io_port",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/io_port.json",
+          "src/main/resources/assets/uranium/blockstates/io_port.json",
+          "src/main/resources/assets/uranium/models/block/io_port.json",
+          "src/main/resources/data/uranium/loot_table/blocks/io_port.json",
+          "src/main/java/net/mcreator/uranium/block/IoPortBlock.java",
+          "src/main/resources/assets/uranium/models/item/io_port.json",
+          "src/main/java/net/mcreator/uranium/block/entity/IoPortBlockEntity.java"
+        ]
+      },
+      "path": "~/computing/stockage/blocs"
+    },
+    {
+      "name": "WirelessAccessPoint",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "wireless_access_point",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/wireless_access_point.json",
+          "src/main/java/net/mcreator/uranium/block/entity/WirelessAccessPointBlockEntity.java",
+          "src/main/resources/assets/uranium/items/wireless_access_point.json",
+          "src/main/java/net/mcreator/uranium/block/WirelessAccessPointBlock.java",
+          "src/main/resources/assets/uranium/models/block/wireless_access_point.json",
+          "src/main/resources/data/uranium/loot_table/blocks/wireless_access_point.json",
+          "src/main/resources/assets/uranium/blockstates/wireless_access_point.json"
+        ]
+      },
+      "path": "~/computing/stockage/blocs"
+    },
+    {
+      "name": "StorageCable",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "storage_cable",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/block/storage_cable.json",
+          "src/main/resources/assets/uranium/items/storage_cable.json",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable.json",
+          "src/main/resources/assets/uranium/blockstates/storage_cable.json",
+          "src/main/resources/assets/uranium/models/item/storage_cable.json",
+          "src/main/java/net/mcreator/uranium/block/StorageCableBlock.java"
+        ]
+      },
+      "path": "~/computing/stockage/cable"
+    },
+    {
+      "name": "StorageCableS",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "storage_cable_s",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_s.json",
+          "src/main/resources/assets/uranium/blockstates/storage_cable_s.json",
+          "src/main/resources/assets/uranium/models/block/storage_cable_s.json",
+          "src/main/java/net/mcreator/uranium/block/StorageCableSBlock.java"
+        ]
+      },
+      "path": "~/computing/stockage/cable"
+    },
+    {
+      "name": "StorageCableNS",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "storage_cable_ns",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_ns.json",
+          "src/main/java/net/mcreator/uranium/block/StorageCableNSBlock.java",
+          "src/main/resources/assets/uranium/blockstates/storage_cable_ns.json",
+          "src/main/resources/assets/uranium/models/block/storage_cable_ns.json"
+        ]
+      },
+      "path": "~/computing/stockage/cable"
+    },
+    {
+      "name": "StorageCableED",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "storage_cable_ed",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/block/storage_cable_ed.json",
+          "src/main/java/net/mcreator/uranium/block/StorageCableEDBlock.java",
+          "src/main/resources/assets/uranium/blockstates/storage_cable_ed.json",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_ed.json"
+        ]
+      },
+      "path": "~/computing/stockage/cable"
+    },
+    {
+      "name": "StorageCableWU",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "storage_cable_wu",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/StorageCableWUBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_wu.json",
+          "src/main/resources/assets/uranium/models/block/storage_cable_wu.json",
+          "src/main/resources/assets/uranium/blockstates/storage_cable_wu.json"
+        ]
+      },
+      "path": "~/computing/stockage/cable"
+    },
+    {
+      "name": "StorageCableNED",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "storage_cable_ned",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/blockstates/storage_cable_ned.json",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_ned.json",
+          "src/main/java/net/mcreator/uranium/block/StorageCableNEDBlock.java",
+          "src/main/resources/assets/uranium/models/block/storage_cable_ned.json"
+        ]
+      },
+      "path": "~/computing/stockage/cable"
+    },
+    {
+      "name": "StorageCableSEW",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "storage_cable_sew",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/block/storage_cable_sew.json",
+          "src/main/resources/assets/uranium/blockstates/storage_cable_sew.json",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_sew.json",
+          "src/main/java/net/mcreator/uranium/block/StorageCableSEWBlock.java"
+        ]
+      },
+      "path": "~/computing/stockage/cable"
+    },
+    {
+      "name": "StorageCableSWU",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "storage_cable_swu",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/block/storage_cable_swu.json",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_swu.json",
+          "src/main/resources/assets/uranium/blockstates/storage_cable_swu.json",
+          "src/main/java/net/mcreator/uranium/block/StorageCableSWUBlock.java"
+        ]
+      },
+      "path": "~/computing/stockage/cable"
+    },
+    {
+      "name": "StorageCableSUD",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "storage_cable_sud",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_sud.json",
+          "src/main/java/net/mcreator/uranium/block/StorageCableSUDBlock.java",
+          "src/main/resources/assets/uranium/blockstates/storage_cable_sud.json",
+          "src/main/resources/assets/uranium/models/block/storage_cable_sud.json"
+        ]
+      },
+      "path": "~/computing/stockage/cable"
+    },
+    {
+      "name": "StorageCableNSEU",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "storage_cable_nseu",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/blockstates/storage_cable_nseu.json",
+          "src/main/resources/assets/uranium/models/block/storage_cable_nseu.json",
+          "src/main/java/net/mcreator/uranium/block/StorageCableNSEUBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_nseu.json"
+        ]
+      },
+      "path": "~/computing/stockage/cable"
+    },
+    {
+      "name": "StorageCableNSWD",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "storage_cable_nswd",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/block/storage_cable_nswd.json",
+          "src/main/resources/assets/uranium/blockstates/storage_cable_nswd.json",
+          "src/main/java/net/mcreator/uranium/block/StorageCableNSWDBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_nswd.json"
+        ]
+      },
+      "path": "~/computing/stockage/cable"
+    },
+    {
+      "name": "StorageCableEWUD",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "storage_cable_ewud",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/block/storage_cable_ewud.json",
+          "src/main/resources/assets/uranium/blockstates/storage_cable_ewud.json",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_ewud.json",
+          "src/main/java/net/mcreator/uranium/block/StorageCableEWUDBlock.java"
+        ]
+      },
+      "path": "~/computing/stockage/cable"
+    },
+    {
+      "name": "StorageCableSEWUD",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "storage_cable_sewud",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_sewud.json",
+          "src/main/java/net/mcreator/uranium/block/StorageCableSEWUDBlock.java",
+          "src/main/resources/assets/uranium/models/block/storage_cable_sewud.json",
+          "src/main/resources/assets/uranium/blockstates/storage_cable_sewud.json"
+        ]
+      },
+      "path": "~/computing/stockage/cable"
+    },
+    {
+      "name": "StorageCableNSEWUD",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "storage_cable_nsewud",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/StorageCableNSEWUDBlock.java",
+          "src/main/resources/assets/uranium/models/block/storage_cable_nsewud.json",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_nsewud.json",
+          "src/main/resources/assets/uranium/blockstates/storage_cable_nsewud.json"
+        ]
+      },
+      "path": "~/computing/stockage/cable"
+    },
+    {
+      "name": "ItemCell1k",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "item_cell_1k",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/item_cell_1k.json",
+          "src/main/java/net/mcreator/uranium/item/ItemCell1kItem.java",
+          "src/main/resources/assets/uranium/models/item/item_cell_1k.json"
+        ]
+      },
+      "path": "~/computing/stockage/objets"
+    },
+    {
+      "name": "ItemCell4k",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "item_cell_4k",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/item_cell_4k.json",
+          "src/main/resources/assets/uranium/models/item/item_cell_4k.json",
+          "src/main/java/net/mcreator/uranium/item/ItemCell4kItem.java"
+        ]
+      },
+      "path": "~/computing/stockage/objets"
+    },
+    {
+      "name": "ItemCell16k",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "item_cell_16k",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/item_cell_16k.json",
+          "src/main/java/net/mcreator/uranium/item/ItemCell16kItem.java",
+          "src/main/resources/assets/uranium/items/item_cell_16k.json"
+        ]
+      },
+      "path": "~/computing/stockage/objets"
+    },
+    {
+      "name": "ItemCell64k",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "item_cell_64k",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/ItemCell64kItem.java",
+          "src/main/resources/assets/uranium/models/item/item_cell_64k.json",
+          "src/main/resources/assets/uranium/items/item_cell_64k.json"
+        ]
+      },
+      "path": "~/computing/stockage/objets"
+    },
+    {
+      "name": "FluidCell1k",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "fluid_cell_1k",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/fluid_cell_1k.json",
+          "src/main/java/net/mcreator/uranium/item/FluidCell1kItem.java",
+          "src/main/resources/assets/uranium/models/item/fluid_cell_1k.json"
+        ]
+      },
+      "path": "~/computing/stockage/objets"
+    },
+    {
+      "name": "FluidCell4k",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "fluid_cell_4k",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/fluid_cell_4k.json",
+          "src/main/resources/assets/uranium/models/item/fluid_cell_4k.json",
+          "src/main/java/net/mcreator/uranium/item/FluidCell4kItem.java"
+        ]
+      },
+      "path": "~/computing/stockage/objets"
+    },
+    {
+      "name": "FluidCell16k",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "fluid_cell_16k",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/FluidCell16kItem.java",
+          "src/main/resources/assets/uranium/models/item/fluid_cell_16k.json",
+          "src/main/resources/assets/uranium/items/fluid_cell_16k.json"
+        ]
+      },
+      "path": "~/computing/stockage/objets"
+    },
+    {
+      "name": "EqualDistributionCard",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "equal_distribution_card",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/equal_distribution_card.json",
+          "src/main/resources/assets/uranium/items/equal_distribution_card.json",
+          "src/main/java/net/mcreator/uranium/item/EqualDistributionCardItem.java"
+        ]
+      },
+      "path": "~/computing/stockage/objets"
+    },
+    {
+      "name": "OverflowCard",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "overflow_card",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/OverflowCardItem.java",
+          "src/main/resources/assets/uranium/models/item/overflow_card.json",
+          "src/main/resources/assets/uranium/items/overflow_card.json"
+        ]
+      },
+      "path": "~/computing/stockage/objets"
+    },
+    {
+      "name": "RangeCard",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "range_card",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/RangeCardItem.java",
+          "src/main/resources/assets/uranium/items/range_card.json",
+          "src/main/resources/assets/uranium/models/item/range_card.json"
+        ]
+      },
+      "path": "~/computing/stockage/objets"
+    },
+    {
+      "name": "WirelessTerminal",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "wireless_terminal",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/wireless_terminal.json",
+          "src/main/resources/assets/uranium/items/wireless_terminal.json",
+          "src/main/java/net/mcreator/uranium/item/WirelessTerminalItem.java"
+        ]
+      },
+      "path": "~/computing/stockage/objets"
+    },
+    {
+      "name": "NetworkTool",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "network_tool",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/network_tool.json",
+          "src/main/java/net/mcreator/uranium/item/NetworkToolItem.java",
+          "src/main/resources/assets/uranium/models/item/network_tool.json"
+        ]
+      },
+      "path": "~/computing/stockage/objets"
+    },
+    {
+      "name": "Uraniumstorage",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uraniumstorage",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/computing/stockage"
+    },
+    {
+      "name": "UraniumStorage",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_storage",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumStorage.java"
+        ]
+      },
+      "path": "~/computing/stockage"
+    },
+    {
       "name": "Encapsulatingunitgui",
       "type": "gui",
       "compiles": true,
@@ -7940,7 +8541,30 @@
       "~Grossebatterie@CUSTOM:Grossebatterie",
       "~Blockdeplomb@CUSTOM:Blockdeplomb",
       "~Rawuranium@CUSTOM:Rawuranium",
-      "~Centrifuge@CUSTOM:Centrifuge"
+      "~Centrifuge@CUSTOM:Centrifuge",
+      "~StorageCableNSEWUD@CUSTOM:StorageCableNSEWUD",
+      "~StorageCableSEWUD@CUSTOM:StorageCableSEWUD",
+      "~StorageCableEWUD@CUSTOM:StorageCableEWUD",
+      "~StorageCableNSWD@CUSTOM:StorageCableNSWD",
+      "~StorageCableNSEU@CUSTOM:StorageCableNSEU",
+      "~StorageCableSUD@CUSTOM:StorageCableSUD",
+      "~StorageCableSWU@CUSTOM:StorageCableSWU",
+      "~StorageCableSEW@CUSTOM:StorageCableSEW",
+      "~StorageCableNED@CUSTOM:StorageCableNED",
+      "~StorageCableWU@CUSTOM:StorageCableWU",
+      "~StorageCableED@CUSTOM:StorageCableED",
+      "~StorageCableNS@CUSTOM:StorageCableNS",
+      "~StorageCableS@CUSTOM:StorageCableS",
+      "~StorageCable@CUSTOM:StorageCable",
+      "~WirelessAccessPoint@CUSTOM:WirelessAccessPoint",
+      "~IoPort@CUSTOM:IoPort",
+      "~CellWorkbench@CUSTOM:CellWorkbench",
+      "~StorageBus@CUSTOM:StorageBus",
+      "~ExportBus@CUSTOM:ExportBus",
+      "~ImportBus@CUSTOM:ImportBus",
+      "~StorageTerminal@CUSTOM:StorageTerminal",
+      "~StorageDrive@CUSTOM:StorageDrive",
+      "~StorageController@CUSTOM:StorageController"
     ],
     "BLOCKS:minecraft:needs_iron_tool": [
       "~Encapsulatingunit@CUSTOM:Encapsulatingunit",
@@ -8363,29 +8987,55 @@
       "item.uranium.range_card": "Range Card",
       "item.uranium.wireless_terminal": "Wireless Terminal",
       "item.uranium.network_tool": "Network Tool",
-      "item_group.uranium.storage_tab": "Uranium Storage",
-      "key.uranium.tech_tree": "Open the Uranium tech tree"
+      "key.uranium.tech_tree": "Open the Uranium tech tree",
+      "item_group.uranium.uraniumstorage": "Uranium Storage",
+      "block.uranium.storage_cable_s": "Storage Cable",
+      "block.uranium.storage_cable_ns": "Storage Cable",
+      "block.uranium.storage_cable_ed": "Storage Cable",
+      "block.uranium.storage_cable_wu": "Storage Cable",
+      "block.uranium.storage_cable_ned": "Storage Cable",
+      "block.uranium.storage_cable_sew": "Storage Cable",
+      "block.uranium.storage_cable_swu": "Storage Cable",
+      "block.uranium.storage_cable_sud": "Storage Cable",
+      "block.uranium.storage_cable_nseu": "Storage Cable",
+      "block.uranium.storage_cable_nswd": "Storage Cable",
+      "block.uranium.storage_cable_ewud": "Storage Cable",
+      "block.uranium.storage_cable_sewud": "Storage Cable",
+      "block.uranium.storage_cable_nsewud": "Storage Cable",
+      "item.uranium.storage_cable_s": "Storage Cable",
+      "item.uranium.storage_cable_ns": "Storage Cable",
+      "item.uranium.storage_cable_ed": "Storage Cable",
+      "item.uranium.storage_cable_wu": "Storage Cable",
+      "item.uranium.storage_cable_ned": "Storage Cable",
+      "item.uranium.storage_cable_sew": "Storage Cable",
+      "item.uranium.storage_cable_swu": "Storage Cable",
+      "item.uranium.storage_cable_sud": "Storage Cable",
+      "item.uranium.storage_cable_nseu": "Storage Cable",
+      "item.uranium.storage_cable_nswd": "Storage Cable",
+      "item.uranium.storage_cable_ewud": "Storage Cable",
+      "item.uranium.storage_cable_sewud": "Storage Cable",
+      "item.uranium.storage_cable_nsewud": "Storage Cable"
     }
   },
   "metadata": {
     "files": [
-      "src/main/java/net/mcreator/uranium/init/UraniumModFluids.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModFluidTypes.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModFluids.java",
+      "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModMenus.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModScreens.java",
-      "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlocks.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlockEntities.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModItems.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntityRenderers.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntities.java",
-      "src/main/resources/META-INF/neoforge.mods.toml",
-      "src/main/resources/pack.mcmeta",
-      "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
-      "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
-      "src/main/java/net/mcreator/uranium/UraniumMod.java",
       "src/main/resources/META-INF/accesstransformer.cfg",
-      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java"
+      "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
+      "src/main/resources/META-INF/neoforge.mods.toml",
+      "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
+      "src/main/resources/pack.mcmeta",
+      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java",
+      "src/main/java/net/mcreator/uranium/UraniumMod.java"
     ]
   },
   "foldersRoot": {
@@ -8477,7 +9127,25 @@
       },
       {
         "name": "computing",
-        "children": []
+        "children": [
+          {
+            "name": "stockage",
+            "children": [
+              {
+                "name": "blocs",
+                "children": []
+              },
+              {
+                "name": "cable",
+                "children": []
+              },
+              {
+                "name": "objets",
+                "children": []
+              }
+            ]
+          }
+        ]
       },
       {
         "name": "minerais",
