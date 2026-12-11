@@ -1,7 +1,8 @@
 {
   "parent": "uranium:custom/storage_controller",
   "textures": {
-    "0": "uranium:block/storage_controller",
-    "particle": "uranium:block/storage_controller"
+    "all": "uranium:block/storage_controller",
+    "particle": "uranium:block/storage_controller",
+    "0": "uranium:block/storage_controller"
   }
 }

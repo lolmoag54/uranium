@@ -1,8 +1,9 @@
 {
   "parent": "uranium:custom/io_port",
   "textures": {
+    "all": "uranium:block/io_port_side",
+    "particle": "uranium:block/io_port_side",
     "0": "uranium:block/io_port_side",
-    "1": "uranium:block/io_port_top",
-    "particle": "uranium:block/io_port_side"
+    "1": "uranium:block/io_port_top"
   }
 }

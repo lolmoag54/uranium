@@ -3,13 +3,13 @@
     "facing=north": {
       "model": "uranium:block/export_bus"
     },
-    "facing=south": {
-      "model": "uranium:block/export_bus",
-      "y": 180
-    },
     "facing=east": {
       "model": "uranium:block/export_bus",
       "y": 90
+    },
+    "facing=south": {
+      "model": "uranium:block/export_bus",
+      "y": 180
     },
     "facing=west": {
       "model": "uranium:block/export_bus",

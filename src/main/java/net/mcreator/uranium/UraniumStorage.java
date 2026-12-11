@@ -1,21 +1,27 @@
 package net.mcreator.uranium;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.ChunkEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.RegisterEvent;
-import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import net.minecraft.ChatFormatting;
@@ -34,19 +40,16 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.Container;
-import net.minecraft.world.ContainerHelper;
-import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
@@ -58,59 +61,47 @@ import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
-import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.BundleContents;
 import net.minecraft.world.item.component.ItemContainerContents;
-import net.minecraft.world.item.component.TooltipDisplay;
-import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
-import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
-import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.*;
-import java.util.function.Consumer;
+import java.util.concurrent.ConcurrentLinkedQueue;
 
 /*
  * Systeme de stockage du mod Uranium (ticket UM-5), inspire d'Applied Energistics 2.
- * Code ajoute a la main (pas un element MCreator) : MCreator ne le regenere pas.
+ * Element MCreator "Code personnalise" (UraniumStorage, verrouille) : MCreator ne le regenere pas.
+ *
+ * Depuis le 2026-12-10, les BLOCS et les OBJETS sont des elements MCreator (dossier computing/stockage) :
+ * nom, durete, son, lumiere, modele, texture, onglet, taille de pile... se changent dans MCreator.
+ * Ce fichier ne declare plus aucun bloc ni objet : il retrouve les elements par leur NOM DE REGISTRE
+ * (constantes ci-dessous, a ne pas changer) et y branche la logique par des evenements :
+ *  - clic droit (interfaces, outil reseau, terminal sans fil, cartes de portee) ;
+ *  - mise a jour des voisins (forme du cable, reseau a recalculer, blocs qui tournent) ;
+ *  - tick du niveau (controleur, bus d'import/export, IO port).
+ * Les donnees en plus de l'inventaire MCreator (priorite, filtres, mode) sont un "attachment" du bloc-entite.
  *
  * Garde : stockage / consultation / transfert d'objets, de blocs et de fluides (seaux), priorites,
  * partitionnement des cellules, cartes "equal distribution" et "overflow void", reseau sans fil,
  * IO port, outil de diagnostic. Retire : autocraft, spatial, meteorites et recettes d'AE2.
- *
- * Reseau : graphe des blocs de stockage adjacents (BFS), mis en cache par niveau et invalide uniquement
- * quand un bloc du systeme est pose/casse ou qu'un chunk change ; aucun scan de monde dans les ticks.
- * Energie : le controleur consomme des FE (2 + 1 par lecteur/bus/terminal...) recus des cables du mod.
  */
 @EventBusSubscriber(modid = UraniumStorage.MODID)
 public final class UraniumStorage {
@@ -118,19 +109,98 @@ public final class UraniumStorage {
 
     static Identifier id(String p) { return Identifier.fromNamespaceAndPath(MODID, p); }
 
-    // ===================================================================== registres
-    public static Block CONTROLLER, CABLE, DRIVE, TERMINAL, IMPORT_BUS, EXPORT_BUS, STORAGE_BUS, WORKBENCH, IO_PORT, ACCESS_POINT;
-    public static final Map<String, Block> BLOCKS = new LinkedHashMap<>();
-    public static final Map<String, Item> ITEMS = new LinkedHashMap<>();
-    public static Item CARD_EQUAL, CARD_OVERFLOW, CARD_RANGE, WIRELESS_TERMINAL, NETWORK_TOOL;
+    // ===================================================================== noms de registre des elements MCreator
+    public static final String CONTROLLER = "storage_controller", CABLE = "storage_cable", DRIVE = "storage_drive",
+            TERMINAL = "storage_terminal", IMPORT_BUS = "import_bus", EXPORT_BUS = "export_bus", STORAGE_BUS = "storage_bus",
+            WORKBENCH = "cell_workbench", IO_PORT = "io_port", ACCESS_POINT = "wireless_access_point";
+    public static final String CARD_EQUAL = "equal_distribution_card", CARD_OVERFLOW = "overflow_card", CARD_RANGE = "range_card",
+            WIRELESS_TERMINAL = "wireless_terminal", NETWORK_TOOL = "network_tool";
 
-    public static BlockEntityType<ControllerBE> CONTROLLER_BE;
-    public static BlockEntityType<DriveBE> DRIVE_BE;
-    public static BlockEntityType<BusBE> BUS_BE;
-    public static BlockEntityType<WorkbenchBE> WORKBENCH_BE;
-    public static BlockEntityType<IoPortBE> IO_PORT_BE;
-    public static BlockEntityType<AccessPointBE> ACCESS_POINT_BE;
+    // Formes du cable (blocs storage_cable_<forme>) : lettres = bras du modele vu avec facing=north
+    // (n nord, s sud, e est, w ouest, u haut, d bas). Ces 13 formes + le cable seul couvrent les 64 cas
+    // de voisins grace aux 6 orientations de MCreator.
+    static final String[] CABLE_SHAPES = { "s", "ns", "ed", "wu", "ned", "sew", "swu", "sud", "nseu", "nswd", "ewud", "sewud", "nsewud" };
 
+    // Cellules : capacite en octets et type (objets / fluides).
+    static final Map<String, CellSpec> CELLS = Map.of(
+            "item_cell_1k", new CellSpec(1024, false), "item_cell_4k", new CellSpec(4096, false),
+            "item_cell_16k", new CellSpec(16384, false), "item_cell_64k", new CellSpec(65536, false),
+            "fluid_cell_1k", new CellSpec(1024, true), "fluid_cell_4k", new CellSpec(4096, true),
+            "fluid_cell_16k", new CellSpec(16384, true));
+
+    static final int IMPORT = 0, EXPORT = 1, STORAGE = 2;
+
+    enum Role { CONTROLLER, CABLE, DRIVE, TERMINAL, BUS, WORKBENCH, IO_PORT, ACCESS_POINT }
+
+    static Block block(String n) {
+        Block b = BuiltInRegistries.BLOCK.getValue(id(n));
+        return b == Blocks.AIR ? null : b;
+    }
+
+    static Item item(String n) { return BuiltInRegistries.ITEM.getValue(id(n)); }
+
+    static String itemId(ItemStack s) {
+        if (s.isEmpty()) return "";
+        Identifier k = BuiltInRegistries.ITEM.getKey(s.getItem());
+        return MODID.equals(k.getNamespace()) ? k.getPath() : "";
+    }
+
+    static boolean is(ItemStack s, String id) { return !s.isEmpty() && id.equals(itemId(s)); }
+
+    private static volatile Map<Block, Role> ROLES;
+    private static volatile Map<Block, Integer> BUS_MODES;
+
+    private static synchronized void buildRoles() {
+        if (ROLES != null) return;
+        Map<Block, Role> m = new IdentityHashMap<>();
+        Map<Block, Integer> bm = new IdentityHashMap<>();
+        put(m, CONTROLLER, Role.CONTROLLER);
+        put(m, DRIVE, Role.DRIVE);
+        put(m, TERMINAL, Role.TERMINAL);
+        put(m, WORKBENCH, Role.WORKBENCH);
+        put(m, IO_PORT, Role.IO_PORT);
+        put(m, ACCESS_POINT, Role.ACCESS_POINT);
+        put(m, CABLE, Role.CABLE);
+        for (String s : CABLE_SHAPES) put(m, CABLE + "_" + s, Role.CABLE);
+        String[] buses = { IMPORT_BUS, EXPORT_BUS, STORAGE_BUS };
+        for (int i = 0; i < 3; i++) {
+            Block b = block(buses[i]);
+            if (b == null) continue;
+            m.put(b, Role.BUS);
+            bm.put(b, i);
+        }
+        BUS_MODES = bm;
+        ROLES = m;
+    }
+
+    private static void put(Map<Block, Role> m, String id, Role r) {
+        Block b = block(id);
+        if (b != null) m.put(b, r);
+    }
+
+    static Role role(Block b) {
+        if (ROLES == null) buildRoles();
+        return ROLES.get(b);
+    }
+
+    static Role role(BlockState s) { return role(s.getBlock()); }
+
+    static int busMode(BlockState s) {
+        if (BUS_MODES == null) buildRoles();
+        return BUS_MODES.getOrDefault(s.getBlock(), IMPORT);
+    }
+
+    static Direction facing(BlockState s) {
+        if (s.hasProperty(BlockStateProperties.FACING)) return s.getValue(BlockStateProperties.FACING);
+        if (s.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) return s.getValue(BlockStateProperties.HORIZONTAL_FACING);
+        return Direction.NORTH;
+    }
+
+    // Bus : MCreator l'oriente vers la face cliquee (rotation "depuis la face du bloc") ;
+    // l'inventaire cible est donc du cote oppose (la plaque du modele est au sud quand facing=north).
+    static Direction busTarget(BlockState s) { return facing(s).getOpposite(); }
+
+    // ===================================================================== registres (seulement ce qui n'est pas un element MCreator)
     public static MenuType<TerminalMenu> TERMINAL_MENU;
     public static MenuType<DriveMenu> DRIVE_MENU;
     public static MenuType<BusMenu> BUS_MENU;
@@ -140,14 +210,9 @@ public final class UraniumStorage {
     public static DataComponentType<CellData> CELL;
     public static DataComponentType<Binding> BINDING;
 
-    static Block.Properties bprops(String name) {
-        return BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, id(name)))
-                .strength(1.5f, 6f).sound(SoundType.METAL);
-    }
-
-    static Item.Properties iprops(String name) {
-        return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id(name)));
-    }
+    // Donnees de bloc en plus de l'inventaire MCreator : priorite, liste blanche/noire, mode, filtre.
+    public static final AttachmentType<PartData> PART =
+            AttachmentType.<PartData>builder(() -> PartData.EMPTY).serialize(PartData.CODEC).build();
 
     @SubscribeEvent
     public static void register(RegisterEvent e) {
@@ -157,64 +222,7 @@ public final class UraniumStorage {
             h.register(id("storage_cell_data"), CELL);
             h.register(id("wireless_binding"), BINDING);
         });
-        e.register(Registries.BLOCK, h -> {
-            CONTROLLER = new ControllerBlock(bprops("storage_controller"));
-            CABLE = new CableBlock(bprops("storage_cable").strength(0.6f, 3f).noOcclusion());
-            DRIVE = new DriveBlock(bprops("storage_drive"));
-            TERMINAL = new TerminalBlock(bprops("storage_terminal").lightLevel(s -> 7));
-            IMPORT_BUS = new BusBlock(bprops("import_bus").noOcclusion(), BusBE.IMPORT);
-            EXPORT_BUS = new BusBlock(bprops("export_bus").noOcclusion(), BusBE.EXPORT);
-            STORAGE_BUS = new BusBlock(bprops("storage_bus").noOcclusion(), BusBE.STORAGE);
-            WORKBENCH = new WorkbenchBlock(bprops("cell_workbench"));
-            IO_PORT = new IoPortBlock(bprops("io_port"));
-            ACCESS_POINT = new AccessPointBlock(bprops("wireless_access_point").noOcclusion().lightLevel(s -> 5));
-            BLOCKS.put("storage_controller", CONTROLLER);
-            BLOCKS.put("storage_cable", CABLE);
-            BLOCKS.put("storage_drive", DRIVE);
-            BLOCKS.put("storage_terminal", TERMINAL);
-            BLOCKS.put("import_bus", IMPORT_BUS);
-            BLOCKS.put("export_bus", EXPORT_BUS);
-            BLOCKS.put("storage_bus", STORAGE_BUS);
-            BLOCKS.put("cell_workbench", WORKBENCH);
-            BLOCKS.put("io_port", IO_PORT);
-            BLOCKS.put("wireless_access_point", ACCESS_POINT);
-            BLOCKS.forEach((n, b) -> h.register(id(n), b));
-        });
-        e.register(Registries.ITEM, h -> {
-            BLOCKS.forEach((n, b) -> ITEMS.put(n, new BlockItem(b, iprops(n).useBlockDescriptionPrefix())));
-            cell(h, "item_cell_1k", 1024, false);
-            cell(h, "item_cell_4k", 4096, false);
-            cell(h, "item_cell_16k", 16384, false);
-            cell(h, "item_cell_64k", 65536, false);
-            cell(h, "fluid_cell_1k", 1024, true);
-            cell(h, "fluid_cell_4k", 4096, true);
-            cell(h, "fluid_cell_16k", 16384, true);
-            CARD_EQUAL = new Item(iprops("equal_distribution_card").stacksTo(16));
-            CARD_OVERFLOW = new Item(iprops("overflow_card").stacksTo(16));
-            CARD_RANGE = new Item(iprops("range_card").stacksTo(16));
-            WIRELESS_TERMINAL = new WirelessTerminalItem(iprops("wireless_terminal").stacksTo(1));
-            NETWORK_TOOL = new NetworkToolItem(iprops("network_tool").stacksTo(1));
-            ITEMS.put("equal_distribution_card", CARD_EQUAL);
-            ITEMS.put("overflow_card", CARD_OVERFLOW);
-            ITEMS.put("range_card", CARD_RANGE);
-            ITEMS.put("wireless_terminal", WIRELESS_TERMINAL);
-            ITEMS.put("network_tool", NETWORK_TOOL);
-            ITEMS.forEach((n, it) -> h.register(id(n), it));
-        });
-        e.register(Registries.BLOCK_ENTITY_TYPE, h -> {
-            CONTROLLER_BE = new BlockEntityType<>(ControllerBE::new, Set.of(CONTROLLER));
-            DRIVE_BE = new BlockEntityType<>(DriveBE::new, Set.of(DRIVE));
-            BUS_BE = new BlockEntityType<>(BusBE::new, Set.of(IMPORT_BUS, EXPORT_BUS, STORAGE_BUS));
-            WORKBENCH_BE = new BlockEntityType<>(WorkbenchBE::new, Set.of(WORKBENCH));
-            IO_PORT_BE = new BlockEntityType<>(IoPortBE::new, Set.of(IO_PORT));
-            ACCESS_POINT_BE = new BlockEntityType<>(AccessPointBE::new, Set.of(ACCESS_POINT));
-            h.register(id("storage_controller"), CONTROLLER_BE);
-            h.register(id("storage_drive"), DRIVE_BE);
-            h.register(id("storage_bus"), BUS_BE);
-            h.register(id("cell_workbench"), WORKBENCH_BE);
-            h.register(id("io_port"), IO_PORT_BE);
-            h.register(id("wireless_access_point"), ACCESS_POINT_BE);
-        });
+        e.register(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, h -> h.register(id("storage_part"), PART));
         e.register(Registries.MENU, h -> {
             TERMINAL_MENU = IMenuTypeExtension.create(TerminalMenu::new);
             DRIVE_MENU = IMenuTypeExtension.create(DriveMenu::new);
@@ -227,20 +235,6 @@ public final class UraniumStorage {
             h.register(id("cell_workbench"), WORKBENCH_MENU);
             h.register(id("io_port"), IO_PORT_MENU);
         });
-        e.register(Registries.CREATIVE_MODE_TAB, h -> h.register(id("storage_tab"), CreativeModeTab.builder()
-                .title(Component.translatable("item_group.uranium.storage_tab"))
-                .icon(() -> new ItemStack(TERMINAL))
-                .displayItems((params, out) -> ITEMS.values().forEach(out::accept))
-                .build()));
-    }
-
-    private static void cell(net.neoforged.neoforge.registries.RegisterEvent.RegisterHelper<Item> h, String name, long bytes, boolean fluid) {
-        ITEMS.put(name, new CellItem(iprops(name).stacksTo(1), bytes, fluid));
-    }
-
-    @SubscribeEvent
-    public static void capabilities(RegisterCapabilitiesEvent e) {
-        e.registerBlockEntity(Capabilities.Energy.BLOCK, CONTROLLER_BE, (be, side) -> be.energy);
     }
 
     @SubscribeEvent
@@ -252,14 +246,162 @@ public final class UraniumStorage {
         }));
     }
 
+    // ===================================================================== evenements du monde
+    record PendingChunk(Level level, ChunkPos pos) {}
+
+    static final Map<Level, Set<BlockPos>> TICKING = new WeakHashMap<>();
+    // Les evenements de chunk peuvent venir d'un autre thread : les chunks sont scannes au tick suivant.
+    static final Queue<PendingChunk> PENDING = new ConcurrentLinkedQueue<>();
+
+    static boolean ticks(Role r, BlockState s) {
+        return r == Role.CONTROLLER || r == Role.IO_PORT || (r == Role.BUS && busMode(s) != STORAGE);
+    }
+
+    static void track(Level l, BlockPos p) { TICKING.computeIfAbsent(l, k -> new HashSet<>()).add(p.immutable()); }
+
     @SubscribeEvent
     public static void chunkLoad(ChunkEvent.Load e) {
-        if (e.getLevel() instanceof Level l && !l.isClientSide()) Networks.invalidate(l);
+        if (e.getLevel() instanceof Level l && !l.isClientSide()) {
+            Networks.invalidate(l);
+            PENDING.add(new PendingChunk(l, e.getChunk().getPos()));
+        }
     }
 
     @SubscribeEvent
     public static void chunkUnload(ChunkEvent.Unload e) {
         if (e.getLevel() instanceof Level l && !l.isClientSide()) Networks.invalidate(l);
+    }
+
+    // Un bloc a change en 'pos' (pose, casse, /setblock, explosion...) : forme des cables, reseau, blocs qui tournent.
+    @SubscribeEvent
+    public static void neighborNotify(BlockEvent.NeighborNotifyEvent e) {
+        if (!(e.getLevel() instanceof ServerLevel level)) return;
+        BlockPos pos = e.getPos();
+        Role r = role(e.getState());
+        boolean touches = r != null;
+        if (!touches) {
+            for (Direction d : Direction.values()) {
+                BlockPos o = pos.relative(d);
+                if (level.isLoaded(o) && role(level.getBlockState(o)) != null) { touches = true; break; }
+            }
+        }
+        if (!touches) return;
+        Networks.invalidate(level);
+        if (r != null && ticks(r, e.getState())) track(level, pos);
+        updateCable(level, pos);
+        for (Direction d : Direction.values()) updateCable(level, pos.relative(d));
+    }
+
+    @SubscribeEvent
+    public static void levelTick(LevelTickEvent.Post e) {
+        if (!(e.getLevel() instanceof ServerLevel level)) return;
+        for (Iterator<PendingChunk> it = PENDING.iterator(); it.hasNext(); ) {
+            PendingChunk pc = it.next();
+            if (pc.level() != level) continue;
+            it.remove();
+            LevelChunk c = level.getChunkSource().getChunkNow(pc.pos().x(), pc.pos().z());
+            if (c == null) continue;
+            for (BlockEntity be : c.getBlockEntities().values()) {
+                BlockState s = be.getBlockState();
+                Role r = role(s);
+                if (r != null && ticks(r, s)) track(level, be.getBlockPos());
+            }
+        }
+        Set<BlockPos> set = TICKING.get(level);
+        if (set == null || set.isEmpty()) return;
+        for (BlockPos p : new ArrayList<>(set)) {
+            if (!level.isLoaded(p)) { set.remove(p); continue; } // re-ajoute au rechargement du chunk
+            BlockState s = level.getBlockState(p);
+            Role r = role(s);
+            if (r == null || !ticks(r, s)) { set.remove(p); continue; }
+            BlockEntity be = level.getBlockEntity(p);
+            if (be == null) continue;
+            switch (r) {
+                case CONTROLLER -> tickController(level, p, s, be);
+                case BUS -> tickBus(level, p, s, be);
+                case IO_PORT -> tickIoPort(level, p, be);
+                default -> {}
+            }
+        }
+    }
+
+    // ===================================================================== cable : choix de la forme
+    record CableForm(Block block, Direction facing) {}
+
+    private static volatile CableForm[] CABLE_TABLE;
+
+    static Direction letter(char c) {
+        return switch (c) {
+            case 'n' -> Direction.NORTH;
+            case 's' -> Direction.SOUTH;
+            case 'e' -> Direction.EAST;
+            case 'w' -> Direction.WEST;
+            case 'u' -> Direction.UP;
+            default -> Direction.DOWN;
+        };
+    }
+
+    // Rotations des blockstates MCreator (rotation a 6 directions) : north (0,0), east y90, south y180, west y270, up x270, down x90.
+    static Direction rotX(Direction d, int deg) {
+        Direction[] c = { Direction.NORTH, Direction.DOWN, Direction.SOUTH, Direction.UP };
+        for (int i = 0; i < 4; i++) if (c[i] == d) return c[(i + deg / 90) % 4];
+        return d;
+    }
+
+    static Direction rotY(Direction d, int deg) {
+        Direction[] c = { Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST };
+        for (int i = 0; i < 4; i++) if (c[i] == d) return c[(i + deg / 90) % 4];
+        return d;
+    }
+
+    static int[] rotationOf(Direction f) {
+        return switch (f) {
+            case NORTH -> new int[] { 0, 0 };
+            case EAST -> new int[] { 0, 90 };
+            case SOUTH -> new int[] { 0, 180 };
+            case WEST -> new int[] { 0, 270 };
+            case UP -> new int[] { 270, 0 };
+            case DOWN -> new int[] { 90, 0 };
+        };
+    }
+
+    private static synchronized void buildCableTable() {
+        if (CABLE_TABLE != null) return;
+        CableForm[] t = new CableForm[64];
+        t[0] = new CableForm(block(CABLE), null);
+        for (String sh : CABLE_SHAPES) {
+            Block b = block(CABLE + "_" + sh);
+            if (b == null) continue;
+            for (Direction f : Direction.values()) {
+                int[] r = rotationOf(f);
+                int mask = 0;
+                for (char c : sh.toCharArray()) mask |= 1 << rotY(rotX(letter(c), r[0]), r[1]).ordinal();
+                if (t[mask] == null) t[mask] = new CableForm(b, f);
+            }
+        }
+        CABLE_TABLE = t;
+    }
+
+    static boolean connects(BlockGetter level, BlockPos pos, Direction d) {
+        BlockState o = level.getBlockState(pos.relative(d));
+        Role r = role(o);
+        if (r == null) return false;
+        // un bus ne se branche que par son dos (pas par la face tournee vers l'inventaire cible)
+        return r != Role.BUS || busTarget(o) != d.getOpposite();
+    }
+
+    static void updateCable(Level level, BlockPos pos) {
+        if (!level.isLoaded(pos)) return;
+        BlockState s = level.getBlockState(pos);
+        if (role(s) != Role.CABLE) return;
+        if (CABLE_TABLE == null) buildCableTable();
+        int mask = 0;
+        for (Direction d : Direction.values()) if (level.isLoaded(pos.relative(d)) && connects(level, pos, d)) mask |= 1 << d.ordinal();
+        CableForm f = CABLE_TABLE[mask];
+        if (f == null || f.block() == null) return;
+        BlockState ns = f.block().defaultBlockState();
+        if (f.facing() != null && ns.hasProperty(BlockStateProperties.FACING)) ns = ns.setValue(BlockStateProperties.FACING, f.facing());
+        if (ns != s) level.setBlock(pos, ns, Block.UPDATE_CLIENTS); // pas de mise a jour des voisins : pas de boucle
     }
 
     // ===================================================================== donnees des cellules
@@ -302,6 +444,39 @@ public final class UraniumStorage {
         static final StreamCodec<RegistryFriendlyByteBuf, Binding> STREAM_CODEC = ByteBufCodecs.fromCodecWithRegistries(CODEC);
     }
 
+    // ---- donnees de bloc (attachment)
+    public record FilterEntry(int slot, ItemStackTemplate item) {
+        static final Codec<FilterEntry> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.INT.fieldOf("slot").forGetter(FilterEntry::slot),
+                ItemStackTemplate.CODEC.fieldOf("item").forGetter(FilterEntry::item)).apply(i, FilterEntry::new));
+    }
+
+    public record PartData(int priority, boolean whitelist, int mode, List<FilterEntry> filter) {
+        public static final PartData EMPTY = new PartData(0, true, 0, List.of());
+        static final MapCodec<PartData> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+                Codec.INT.optionalFieldOf("priority", 0).forGetter(PartData::priority),
+                Codec.BOOL.optionalFieldOf("whitelist", true).forGetter(PartData::whitelist),
+                Codec.INT.optionalFieldOf("mode", 0).forGetter(PartData::mode),
+                FilterEntry.CODEC.listOf().optionalFieldOf("filter", List.of()).forGetter(PartData::filter)).apply(i, PartData::new));
+
+        PartData withPriority(int p) { return new PartData(p, whitelist, mode, filter); }
+        PartData withWhitelist(boolean w) { return new PartData(priority, w, mode, filter); }
+        PartData withMode(int m) { return new PartData(priority, whitelist, m, filter); }
+        PartData withFilter(List<FilterEntry> f) { return new PartData(priority, whitelist, mode, List.copyOf(f)); }
+
+        ItemStack filterAt(int slot) {
+            for (FilterEntry f : filter) if (f.slot() == slot) return f.item().create();
+            return ItemStack.EMPTY;
+        }
+    }
+
+    static PartData partOf(BlockEntity be) { return be.getData(PART); }
+
+    static void savePart(BlockEntity be, PartData d) {
+        be.setData(PART, d);
+        be.setChanged();
+    }
+
     // Cle d'objet : objet + composants (les piles identiques sont regroupees).
     public static final class Key {
         final ItemStack proto;
@@ -332,6 +507,10 @@ public final class UraniumStorage {
         return i == null ? Fluids.EMPTY : BuiltInRegistries.FLUID.getValue(i);
     }
 
+    static CellSpec cellSpec(ItemStack s) { return s.isEmpty() ? null : CELLS.get(itemId(s)); }
+
+    static boolean isCell(ItemStack s) { return cellSpec(s) != null; }
+
     // Protection contre la surcharge NBT : pas de conteneurs pleins (shulkers, bundles) ni de cellules non vides.
     static boolean storable(ItemStack s) {
         if (s.isEmpty()) return false;
@@ -339,7 +518,7 @@ public final class UraniumStorage {
         if (cc != null && !cc.equals(ItemContainerContents.EMPTY)) return false;
         BundleContents bc = s.get(DataComponents.BUNDLE_CONTENTS);
         if (bc != null && !bc.isEmpty()) return false;
-        if (s.getItem() instanceof CellItem) {
+        if (isCell(s)) {
             CellData d = s.get(CELL);
             if (d != null && (!d.items().isEmpty() || !d.fluids().isEmpty())) return false;
         }
@@ -347,16 +526,7 @@ public final class UraniumStorage {
     }
 
     // ===================================================================== cellules
-    public static final class CellItem extends Item {
-        final long bytes;
-        final boolean fluid;
-
-        CellItem(Item.Properties p, long bytes, boolean fluid) {
-            super(p);
-            this.bytes = bytes;
-            this.fluid = fluid;
-        }
-
+    public record CellSpec(long bytes, boolean fluid) {
         int maxTypes() { return fluid ? 5 : 63; }
         long bytesPerType() { return Math.max(1, bytes / 128); }
 
@@ -374,16 +544,6 @@ public final class UraniumStorage {
         }
 
         int types(CellData d) { return fluid ? d.fluids().size() : d.items().size(); }
-
-        @Override
-        public void appendHoverText(ItemStack stack, Item.TooltipContext ctx, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
-            CellData d = data(stack);
-            out.accept(Component.literal(usedBytes(d) + " / " + bytes + " bytes used").withStyle(ChatFormatting.GRAY));
-            out.accept(Component.literal(types(d) + " / " + maxTypes() + " types").withStyle(ChatFormatting.GRAY));
-            if (!d.partition().isEmpty()) out.accept(Component.literal("Partitioned: " + d.partition().size() + " filter(s)").withStyle(ChatFormatting.AQUA));
-            if (d.equal()) out.accept(Component.literal("Equal distribution card").withStyle(ChatFormatting.YELLOW));
-            if (d.overflow()) out.accept(Component.literal("Overflow void card").withStyle(ChatFormatting.RED));
-        }
 
         // Insere (ou simule) jusqu'a 'amount' objets ; renvoie la quantite prise en charge (detruite comprise avec la carte overflow).
         long insert(ItemStack cell, Key k, long amount, boolean sim) {
@@ -485,39 +645,72 @@ public final class UraniumStorage {
         default long[] bytes() { return new long[] { 0, 0, 0 }; }
     }
 
-    record CellStore(DriveBE drive, int slot) implements Store {
-        ItemStack cell() { return drive.getItem(slot); }
-        CellItem ci() { return (CellItem) cell().getItem(); }
-        public int priority() { return drive.priority; }
+    // Une cellule dans un lecteur (le lecteur est l'inventaire MCreator du bloc storage_drive).
+    record CellStore(BlockEntity drive, int slot) implements Store {
+        ItemStack cell() { return ((Container) drive).getItem(slot); }
+        CellSpec spec() { return cellSpec(cell()); }
+        public int priority() { return partOf(drive).priority(); }
 
         public boolean has(Key k) {
-            for (StoredItem it : CellItem.data(cell()).items()) if (k.matches(it.item())) return true;
+            for (StoredItem it : CellSpec.data(cell()).items()) if (k.matches(it.item())) return true;
             return false;
         }
 
-        public long insert(Key k, long a, boolean sim) { long r = ci().insert(cell(), k, a, sim); if (!sim && r > 0) drive.setChanged(); return r; }
-        public long extract(Key k, long a, boolean sim) { long r = ci().extract(cell(), k, a, sim); if (!sim && r > 0) drive.setChanged(); return r; }
-        public long insertFluid(String f, long a, boolean sim) { long r = ci().insertFluid(cell(), f, a, sim); if (!sim && r > 0) drive.setChanged(); return r; }
-        public long extractFluid(String f, long a, boolean sim) { long r = ci().extractFluid(cell(), f, a, sim); if (!sim && r > 0) drive.setChanged(); return r; }
+        public long insert(Key k, long a, boolean sim) { long r = spec().insert(cell(), k, a, sim); if (!sim && r > 0) drive.setChanged(); return r; }
+        public long extract(Key k, long a, boolean sim) { long r = spec().extract(cell(), k, a, sim); if (!sim && r > 0) drive.setChanged(); return r; }
+        public long insertFluid(String f, long a, boolean sim) { long r = spec().insertFluid(cell(), f, a, sim); if (!sim && r > 0) drive.setChanged(); return r; }
+        public long extractFluid(String f, long a, boolean sim) { long r = spec().extractFluid(cell(), f, a, sim); if (!sim && r > 0) drive.setChanged(); return r; }
 
         public void collect(Map<Key, Long> out) {
-            for (StoredItem it : CellItem.data(cell()).items()) out.merge(new Key(it.stack()), it.count(), Long::sum);
+            for (StoredItem it : CellSpec.data(cell()).items()) out.merge(new Key(it.stack()), it.count(), Long::sum);
         }
 
         public void collectFluids(Map<String, Long> out) {
-            for (StoredFluid f : CellItem.data(cell()).fluids()) out.merge(f.fluid(), f.amount(), Long::sum);
+            for (StoredFluid f : CellSpec.data(cell()).fluids()) out.merge(f.fluid(), f.amount(), Long::sum);
         }
 
         public long[] bytes() {
-            CellData d = CellItem.data(cell());
-            return new long[] { ci().usedBytes(d), ci().bytes, ci().types(d) };
+            CellData d = CellSpec.data(cell());
+            return new long[] { spec().usedBytes(d), spec().bytes(), spec().types(d) };
         }
     }
 
-    // Inventaire vanilla (coffre, tonneau, four, machine...) vu a travers un storage bus.
+    // Vue d'un bus (bloc-entite MCreator + donnees attachees).
+    static final class Bus {
+        final BlockEntity be;
+        final int mode;
+
+        Bus(BlockEntity be) {
+            this.be = be;
+            this.mode = busMode(be.getBlockState());
+        }
+
+        Direction target() { return busTarget(be.getBlockState()); }
+        PartData d() { return partOf(be); }
+
+        Container targetContainer() {
+            Level level = be.getLevel();
+            BlockPos t = be.getBlockPos().relative(target());
+            if (level == null || !level.isLoaded(t)) return null;
+            BlockState ts = level.getBlockState(t);
+            if (role(ts) != null) return null;
+            if (ts.getBlock() instanceof ChestBlock cb) return ChestBlock.getContainer(cb, ts, level, t, true);
+            return level.getBlockEntity(t) instanceof Container c ? c : null;
+        }
+
+        boolean accepts(ItemStack s) {
+            PartData d = d();
+            if (d.filter().isEmpty()) return true;
+            boolean in = false;
+            for (FilterEntry f : d.filter()) if (ItemStack.isSameItemSameComponents(s, f.item())) { in = true; break; }
+            return d.whitelist() == in;
+        }
+    }
+
+    // Inventaire vanilla (coffre, tonneau, four, machine...) vu a travers un bus.
     // 'face' = face de l'inventaire cible tournee vers le bus (respecte les cotes des machines : WorldlyContainer).
-    record ContainerStore(Container c, BusBE bus, Direction face) implements Store {
-        public int priority() { return bus.priority; }
+    record ContainerStore(Container c, Bus bus, Direction face) implements Store {
+        public int priority() { return bus.d().priority(); }
 
         int[] slots() {
             if (c instanceof net.minecraft.world.WorldlyContainer wc) return wc.getSlotsForFace(face);
@@ -588,7 +781,8 @@ public final class UraniumStorage {
     }
 
     // ===================================================================== reseau
-    public interface Part {}
+    // Dernier tick ou chaque controleur a pu payer son energie (memoire seulement).
+    static final Map<BlockEntity, Long> LAST_POWERED = new WeakHashMap<>();
 
     public static final class Network {
         final Level level;
@@ -603,19 +797,27 @@ public final class UraniumStorage {
         boolean online() {
             if (controllers.isEmpty()) return false;
             BlockPos c = controllers.get(0);
-            return level.isLoaded(c) && level.getBlockEntity(c) instanceof ControllerBE be && level.getGameTime() - be.lastPowered <= 2;
+            if (!level.isLoaded(c)) return false;
+            BlockEntity be = level.getBlockEntity(c);
+            Long t = be == null ? null : LAST_POWERED.get(be);
+            return t != null && level.getGameTime() - t <= 2;
         }
 
         List<Store> stores() {
             List<Store> out = new ArrayList<>();
             for (BlockPos p : drives) {
-                if (!level.isLoaded(p) || !(level.getBlockEntity(p) instanceof DriveBE d)) continue;
-                for (int i = 0; i < d.getContainerSize(); i++) if (d.getItem(i).getItem() instanceof CellItem) out.add(new CellStore(d, i));
+                if (!level.isLoaded(p) || !(level.getBlockEntity(p) instanceof Container d)) continue;
+                BlockEntity be = (BlockEntity) d;
+                for (int i = 0; i < d.getContainerSize(); i++) if (isCell(d.getItem(i))) out.add(new CellStore(be, i));
             }
             for (BlockPos p : buses) {
-                if (!level.isLoaded(p) || !(level.getBlockEntity(p) instanceof BusBE b) || b.mode != BusBE.STORAGE) continue;
-                Container c = b.target();
-                if (c != null) out.add(new ContainerStore(c, b, b.facing().getOpposite()));
+                if (!level.isLoaded(p)) continue;
+                BlockEntity be = level.getBlockEntity(p);
+                if (be == null) continue;
+                Bus b = new Bus(be);
+                if (b.mode != STORAGE) continue;
+                Container c = b.targetContainer();
+                if (c != null) out.add(new ContainerStore(c, b, b.target().getOpposite()));
             }
             out.sort((a, b) -> Integer.compare(b.priority(), a.priority()));
             return out;
@@ -675,17 +877,14 @@ public final class UraniumStorage {
 
     public static final class Networks {
         private static final Map<Level, Map<BlockPos, Network>> CACHE = new WeakHashMap<>();
-        // Les evenements de chunk peuvent venir d'un autre thread : on marque seulement le niveau "sale".
         private static final Set<Level> DIRTY = java.util.concurrent.ConcurrentHashMap.newKeySet();
         static final int MAX_SIZE = 4096;
 
         static void invalidate(Level level) { DIRTY.add(level); }
 
-        static boolean isPart(BlockState s) { return s.getBlock() instanceof Part; }
-
         public static Network get(Level level, BlockPos start) {
             Map<BlockPos, Network> m = CACHE.computeIfAbsent(level, k -> new HashMap<>());
-            if (DIRTY.remove(level)) m.clear(); // l'etat "alimente" vit dans le controleur, il survit a la reconstruction
+            if (DIRTY.remove(level)) m.clear(); // l'etat "alimente" vit a part (LAST_POWERED), il survit a la reconstruction
             Network n = m.get(start);
             if (n != null) return n;
             n = new Network(level);
@@ -696,21 +895,25 @@ public final class UraniumStorage {
                 BlockPos p = q.poll();
                 if (!level.isLoaded(p)) continue;
                 BlockState s = level.getBlockState(p);
-                Block b = s.getBlock();
-                if (!(b instanceof Part)) continue;
-                if (b == CONTROLLER) n.controllers.add(p);
-                else if (b == DRIVE) n.drives.add(p);
-                else if (b instanceof BusBlock) n.buses.add(p);
-                else if (b == TERMINAL) n.terminals.add(p);
-                else if (b != CABLE) n.others.add(p);
+                Role r = role(s);
+                if (r == null) continue;
+                switch (r) {
+                    case CONTROLLER -> n.controllers.add(p);
+                    case DRIVE -> n.drives.add(p);
+                    case BUS -> n.buses.add(p);
+                    case TERMINAL -> n.terminals.add(p);
+                    case CABLE -> {}
+                    default -> n.others.add(p);
+                }
                 for (Direction d : Direction.values()) {
                     BlockPos o = p.relative(d);
                     if (n.members.contains(o) || !level.isLoaded(o)) continue;
                     // Un bus ne relie le reseau que par son dos (pas par la face tournee vers l'inventaire cible).
-                    if (b instanceof BusBlock && d == s.getValue(BusBlock.FACING)) continue;
+                    if (r == Role.BUS && d == busTarget(s)) continue;
                     BlockState os = level.getBlockState(o);
-                    if (!isPart(os)) continue;
-                    if (os.getBlock() instanceof BusBlock && os.getValue(BusBlock.FACING) == d.getOpposite()) continue;
+                    Role or = role(os);
+                    if (or == null) continue;
+                    if (or == Role.BUS && busTarget(os) == d.getOpposite()) continue;
                     n.members.add(o);
                     q.add(o);
                 }
@@ -721,657 +924,319 @@ public final class UraniumStorage {
         }
     }
 
-    // ===================================================================== blocs
-    static abstract class PartBlock extends Block implements Part {
-        PartBlock(Block.Properties p) { super(p); }
+    // ===================================================================== ticks
+    static final String[] SIDES = { "Up", "Down", "North", "South", "East", "West" };
 
-        // L'outil reseau doit agir sur le bloc (diagnostic / priorite) au lieu d'ouvrir son interface.
-        @Override
-        protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-            // l'outil reseau et le terminal sans fil (liaison) agissent eux-memes sur le bloc
-            if (stack.getItem() == NETWORK_TOOL || stack.getItem() == WIRELESS_TERMINAL) return InteractionResult.PASS;
-            return super.useItemOn(stack, state, level, pos, player, hand, hit);
-        }
-
-        // Pas de tag "mineable" (fichier regenere par MCreator) : une pioche casse quand meme vite ces blocs.
-        @Override
-        protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
-            float base = super.getDestroyProgress(state, player, level, pos);
-            float tool = player.getMainHandItem().getDestroySpeed(net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
-            return tool > 1f ? base * tool : base;
-        }
-
-        @Override
-        protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moved) {
-            super.onPlace(state, level, pos, old, moved);
-            if (!level.isClientSide() && old.getBlock() != state.getBlock()) Networks.invalidate(level);
-        }
-
-        @Override
-        protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean moved) {
-            super.affectNeighborsAfterRemoval(state, level, pos, moved);
-            Networks.invalidate(level);
-        }
-    }
-
-    static <T extends BlockEntity> BlockEntityTicker<T> ticker(BlockEntityType<T> have, BlockEntityType<?> want, BlockEntityTicker<?> t) {
-        @SuppressWarnings("unchecked")
-        BlockEntityTicker<T> r = have == want ? (BlockEntityTicker<T>) t : null;
-        return r;
-    }
-
-    // ---- Controleur
-    public static final class ControllerBlock extends PartBlock implements EntityBlock {
-        public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
-
-        ControllerBlock(Block.Properties p) {
-            super(p);
-            registerDefaultState(stateDefinition.any().setValue(ACTIVE, false));
-        }
-
-        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(ACTIVE); }
-        @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new ControllerBE(pos, state); }
-
-        @Override
-        public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-            return level.isClientSide() ? null : ticker(type, CONTROLLER_BE, (BlockEntityTicker<ControllerBE>) (l, p, s, be) -> be.tick());
-        }
-    }
-
-    public static final class ControllerBE extends BlockEntity {
-        final SimpleEnergyHandler energy = new SimpleEnergyHandler(200000, 4096, 4096, 0) {
-            @Override
-            protected void onEnergyChanged(int previousAmount) { setChanged(); }
-        };
-        int lastCost;
-        long lastPowered = -100;
-
-        public ControllerBE(BlockPos pos, BlockState state) { super(CONTROLLER_BE, pos, state); }
-
-        @Override
-        public void onLoad() {
-            super.onLoad();
-            // Les cables du mod ne poussent l'energie que vers les blocs qui declarent une connexion sur la face.
-            for (String s : new String[] { "Up", "Down", "North", "South", "East", "West" }) getPersistentData().putBoolean("cablesFCopper" + s, true);
-        }
-
-        void tick() {
-            Network n = Networks.get(level, worldPosition);
-            boolean primary = !n.controllers.isEmpty() && n.controllers.get(0).equals(worldPosition);
-            boolean on;
-            if (primary) {
-                int cost = n.energyCost();
-                lastCost = cost;
-                int got;
+    static void tickController(ServerLevel level, BlockPos pos, BlockState s, BlockEntity be) {
+        // Les cables FE du mod ne poussent l'energie que vers les blocs qui declarent une connexion sur la face.
+        CompoundTag pd = be.getPersistentData();
+        if (!pd.getBooleanOr("cablesFCopperUp", false)) for (String side : SIDES) pd.putBoolean("cablesFCopper" + side, true);
+        Network n = Networks.get(level, pos);
+        boolean primary = !n.controllers.isEmpty() && n.controllers.get(0).equals(pos);
+        boolean on;
+        if (primary) {
+            int cost = n.energyCost();
+            var energy = level.getCapability(Capabilities.Energy.BLOCK, pos, null);
+            int got = 0;
+            if (energy != null) {
                 try (var tx = Transaction.openRoot()) {
                     got = energy.extract(cost, tx);
                     if (got >= cost) tx.commit();
                 }
-                on = got >= cost;
-                if (on) lastPowered = level.getGameTime();
-            } else on = n.online();
-            BlockState s = getBlockState();
-            if (s.getValue(ControllerBlock.ACTIVE) != on) level.setBlock(worldPosition, s.setValue(ControllerBlock.ACTIVE, on), 3);
-        }
-
-        long stored() { return energy.getAmountAsLong(); }
-
-        @Override
-        protected void saveAdditional(ValueOutput out) {
-            super.saveAdditional(out);
-            energy.serialize(out.child("energy"));
-        }
-
-        @Override
-        protected void loadAdditional(ValueInput in) {
-            super.loadAdditional(in);
-            in.child("energy").ifPresent(energy::deserialize);
-        }
+            }
+            on = got >= cost;
+            if (on) LAST_POWERED.put(be, level.getGameTime());
+        } else on = n.online();
+        Property<?> p = s.getBlock().getStateDefinition().getProperty("active");
+        if (p instanceof BooleanProperty bp && s.getValue(bp) != on) level.setBlock(pos, s.setValue(bp, on), Block.UPDATE_CLIENTS);
     }
 
-    // ---- Cable
-    public static final class CableBlock extends PartBlock {
-        static final BooleanProperty[] SIDES = { BlockStateProperties.DOWN, BlockStateProperties.UP, BlockStateProperties.NORTH,
-                BlockStateProperties.SOUTH, BlockStateProperties.WEST, BlockStateProperties.EAST };
-        static final VoxelShape CORE = Block.box(5, 5, 5, 11, 11, 11);
-        static final VoxelShape[] ARMS = { Block.box(5, 0, 5, 11, 5, 11), Block.box(5, 11, 5, 11, 16, 11), Block.box(5, 5, 0, 11, 11, 5),
-                Block.box(5, 5, 11, 11, 11, 16), Block.box(0, 5, 5, 5, 11, 11), Block.box(11, 5, 5, 16, 11, 11) };
-        private final Map<BlockState, VoxelShape> shapes = new HashMap<>();
-
-        CableBlock(Block.Properties p) {
-            super(p);
-            BlockState s = stateDefinition.any();
-            for (BooleanProperty b : SIDES) s = s.setValue(b, false);
-            registerDefaultState(s);
-        }
-
-        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(SIDES); }
-
-        static boolean connects(BlockGetter level, BlockPos pos, Direction d) {
-            BlockState o = level.getBlockState(pos.relative(d));
-            if (!(o.getBlock() instanceof Part)) return false;
-            return !(o.getBlock() instanceof BusBlock) || o.getValue(BusBlock.FACING) != d.getOpposite();
-        }
-
-        BlockState withConnections(BlockGetter level, BlockPos pos, BlockState s) {
-            for (Direction d : Direction.values()) s = s.setValue(SIDES[d.ordinal()], connects(level, pos, d));
-            return s;
-        }
-
-        @Override
-        public BlockState getStateForPlacement(BlockPlaceContext ctx) { return withConnections(ctx.getLevel(), ctx.getClickedPos(), defaultBlockState()); }
-
-        @Override
-        protected BlockState updateShape(BlockState s, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction dir, BlockPos npos, BlockState ns, RandomSource r) {
-            return s.setValue(SIDES[dir.ordinal()], connects(level, pos, dir));
-        }
-
-        @Override
-        protected VoxelShape getShape(BlockState s, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-            return shapes.computeIfAbsent(s, st -> {
-                VoxelShape v = CORE;
-                for (int i = 0; i < 6; i++) if (st.getValue(SIDES[i])) v = Shapes.or(v, ARMS[i]);
-                return v;
-            });
-        }
+    static long storedEnergy(Level level, BlockPos pos) {
+        var energy = level.getCapability(Capabilities.Energy.BLOCK, pos, null);
+        return energy == null ? 0 : energy.getAmountAsLong();
     }
 
-    // ---- Lecteur de cellules (10 emplacements)
-    public static final class DriveBlock extends PartBlock implements EntityBlock {
-        public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
-
-        DriveBlock(Block.Properties p) {
-            super(p);
-            registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
-        }
-
-        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING); }
-        @Override public BlockState getStateForPlacement(BlockPlaceContext c) { return defaultBlockState().setValue(FACING, c.getHorizontalDirection().getOpposite()); }
-        @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new DriveBE(pos, state); }
-
-        @Override
-        protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-            if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof DriveBE be)
-                sp.openMenu(new SimpleProvider("Storage Drive", (id, inv) -> new DriveMenu(id, inv, be)), pos);
-            return InteractionResult.SUCCESS;
-        }
-    }
-
-    public static final class DriveBE extends BlockEntity implements Container {
-        final NonNullList<ItemStack> items = NonNullList.withSize(10, ItemStack.EMPTY);
-        int priority;
-
-        public DriveBE(BlockPos pos, BlockState state) { super(DRIVE_BE, pos, state); }
-
-        @Override public int getContainerSize() { return items.size(); }
-        @Override public boolean isEmpty() { return items.stream().allMatch(ItemStack::isEmpty); }
-        @Override public ItemStack getItem(int i) { return items.get(i); }
-        @Override public ItemStack removeItem(int i, int n) { ItemStack r = ContainerHelper.removeItem(items, i, n); setChanged(); return r; }
-        @Override public ItemStack removeItemNoUpdate(int i) { return ContainerHelper.takeItem(items, i); }
-        @Override public void setItem(int i, ItemStack s) { items.set(i, s); setChanged(); }
-        @Override public boolean stillValid(Player p) { return Container.stillValidBlockEntity(this, p); }
-        @Override public void clearContent() { items.clear(); }
-        @Override public int getMaxStackSize() { return 1; }
-        @Override public boolean canPlaceItem(int i, ItemStack s) { return s.getItem() instanceof CellItem; }
-
-        @Override
-        protected void saveAdditional(ValueOutput out) {
-            super.saveAdditional(out);
-            ContainerHelper.saveAllItems(out, items);
-            out.putInt("priority", priority);
-        }
-
-        @Override
-        protected void loadAdditional(ValueInput in) {
-            super.loadAdditional(in);
-            items.clear();
-            ContainerHelper.loadAllItems(in, items);
-            priority = in.getIntOr("priority", 0);
-        }
-    }
-
-    // ---- Terminal
-    public static final class TerminalBlock extends PartBlock {
-        public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
-
-        TerminalBlock(Block.Properties p) {
-            super(p);
-            registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
-        }
-
-        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING); }
-        @Override public BlockState getStateForPlacement(BlockPlaceContext c) { return defaultBlockState().setValue(FACING, c.getHorizontalDirection().getOpposite()); }
-
-        @Override
-        protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-            if (player instanceof ServerPlayer sp) TerminalMenu.open(sp, pos, false);
-            return InteractionResult.SUCCESS;
-        }
-    }
-
-    // ---- Bus (import / export / stockage), orientes vers l'inventaire cible
-    public static final class BusBlock extends PartBlock implements EntityBlock {
-        public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
-        final int mode;
-        private static final VoxelShape[] SHAPES = new VoxelShape[6];
-
-        static {
-            for (Direction d : Direction.values()) {
-                VoxelShape plate = switch (d) {
-                    case DOWN -> Block.box(2, 0, 2, 14, 4, 14);
-                    case UP -> Block.box(2, 12, 2, 14, 16, 14);
-                    case NORTH -> Block.box(2, 2, 0, 14, 14, 4);
-                    case SOUTH -> Block.box(2, 2, 12, 14, 14, 16);
-                    case WEST -> Block.box(0, 2, 2, 4, 14, 14);
-                    case EAST -> Block.box(12, 2, 2, 16, 14, 14);
-                };
-                SHAPES[d.ordinal()] = Shapes.or(plate, Block.box(5, 5, 5, 11, 11, 11));
+    static void tickBus(ServerLevel level, BlockPos pos, BlockState s, BlockEntity be) {
+        if (Math.floorMod(level.getGameTime() + pos.asLong(), 10L) != 0) return;
+        Network n = Networks.get(level, pos);
+        if (!n.online()) return;
+        Bus bus = new Bus(be);
+        Container c = bus.targetContainer();
+        if (c == null) return;
+        int budget = 16;
+        ContainerStore cs = new ContainerStore(c, bus, bus.target().getOpposite());
+        if (bus.mode == IMPORT) {
+            for (int i : cs.slots()) {
+                if (budget <= 0) break;
+                ItemStack st = c.getItem(i);
+                if (st.isEmpty() || !bus.accepts(st) || !cs.canTake(i, st)) continue;
+                // insertion reelle d'abord (la cle est une copie), puis on retire exactement ce qui a ete accepte
+                long done = n.insert(new Key(st), Math.min(budget, st.getCount()), false);
+                if (done <= 0) continue;
+                st.shrink((int) done);
+                budget -= (int) done;
+                c.setChanged();
+            }
+        } else if (bus.mode == EXPORT) {
+            for (FilterEntry f : bus.d().filter()) {
+                if (budget <= 0) break;
+                Key k = new Key(f.item().create());
+                long avail = n.extract(k, budget, true);
+                if (avail <= 0) continue;
+                long fit = cs.insert(k, avail, true);
+                if (fit <= 0) continue;
+                long got = n.extract(k, fit, false);
+                long put = cs.insert(k, got, false);
+                if (put < got) n.insert(k, got - put, false); // jamais d'objet perdu
+                budget -= (int) got;
             }
         }
-
-        BusBlock(Block.Properties p, int mode) {
-            super(p);
-            this.mode = mode;
-            registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
-        }
-
-        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING); }
-        @Override public BlockState getStateForPlacement(BlockPlaceContext c) { return defaultBlockState().setValue(FACING, c.getClickedFace().getOpposite()); }
-        @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return SHAPES[s.getValue(FACING).ordinal()]; }
-        @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new BusBE(pos, state); }
-
-        @Override
-        public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-            return level.isClientSide() || mode == BusBE.STORAGE ? null : ticker(type, BUS_BE, (BlockEntityTicker<BusBE>) (l, p, s, be) -> be.tick());
-        }
-
-        @Override
-        protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-            if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof BusBE be)
-                sp.openMenu(new SimpleProvider(mode == BusBE.IMPORT ? "Import Bus" : mode == BusBE.EXPORT ? "Export Bus" : "Storage Bus",
-                        (id, inv) -> new BusMenu(id, inv, be)), pos);
-            return InteractionResult.SUCCESS;
-        }
     }
 
-    public static final class BusBE extends BlockEntity {
-        static final int IMPORT = 0, EXPORT = 1, STORAGE = 2;
-        final SimpleContainer filter = new SimpleContainer(9) {
-            @Override public void setChanged() { super.setChanged(); BusBE.this.setChanged(); }
-            @Override public int getMaxStackSize() { return 1; }
-        };
-        boolean whitelist = true;
-        int priority;
-        int mode;
-        int cooldown;
-
-        public BusBE(BlockPos pos, BlockState state) {
-            super(BUS_BE, pos, state);
-            this.mode = state.getBlock() instanceof BusBlock b ? b.mode : IMPORT;
-        }
-
-        Direction facing() { return getBlockState().getValue(BusBlock.FACING); }
-
-        Container target() {
-            BlockPos t = worldPosition.relative(facing());
-            if (!level.isLoaded(t)) return null;
-            BlockState ts = level.getBlockState(t);
-            if (ts.getBlock() instanceof Part) return null;
-            if (ts.getBlock() instanceof ChestBlock cb) return ChestBlock.getContainer(cb, ts, level, t, true);
-            return level.getBlockEntity(t) instanceof Container c ? c : null;
-        }
-
-        boolean filterEmpty() {
-            for (int i = 0; i < 9; i++) if (!filter.getItem(i).isEmpty()) return false;
-            return true;
-        }
-
-        boolean accepts(ItemStack s) {
-            if (filterEmpty()) return true;
-            boolean in = false;
-            for (int i = 0; i < 9; i++) if (ItemStack.isSameItemSameComponents(filter.getItem(i), s)) { in = true; break; }
-            return whitelist == in;
-        }
-
-        void tick() {
-            if (++cooldown < 10) return;
-            cooldown = 0;
-            Network n = Networks.get(level, worldPosition);
-            if (!n.online()) return;
-            Container c = target();
-            if (c == null) return;
-            int budget = 16;
-            ContainerStore cs = new ContainerStore(c, this, facing().getOpposite());
-            if (mode == IMPORT) {
-                for (int i : cs.slots()) {
-                    if (budget <= 0) break;
-                    ItemStack s = c.getItem(i);
-                    if (s.isEmpty() || !accepts(s) || !cs.canTake(i, s)) continue;
-                    // insertion reelle d'abord (la cle est une copie), puis on retire exactement ce qui a ete accepte
-                    long done = n.insert(new Key(s), Math.min(budget, s.getCount()), false);
-                    if (done <= 0) continue;
-                    s.shrink((int) done);
-                    budget -= (int) done;
-                    c.setChanged();
-                }
-            } else if (mode == EXPORT) {
-                for (int f = 0; f < 9 && budget > 0; f++) {
-                    ItemStack proto = filter.getItem(f);
-                    if (proto.isEmpty()) continue;
-                    Key k = new Key(proto);
-                    long avail = n.extract(k, budget, true);
-                    if (avail <= 0) continue;
-                    long fit = cs.insert(k, avail, true);
-                    if (fit <= 0) continue;
-                    long got = n.extract(k, fit, false);
-                    long put = cs.insert(k, got, false);
-                    if (put < got) n.insert(k, got - put, false); // jamais d'objet perdu
-                    budget -= (int) got;
-                }
+    // IO port : inventaire MCreator a 2 cases (0 = entree, 1 = sortie). Mode 0 vide la cellule, 1 la remplit.
+    static void tickIoPort(ServerLevel level, BlockPos pos, BlockEntity be) {
+        if (Math.floorMod(level.getGameTime() + pos.asLong(), 5L) != 0) return;
+        if (!(be instanceof Container io) || io.getContainerSize() < 2) return;
+        ItemStack cell = io.getItem(0);
+        CellSpec ci = cellSpec(cell);
+        if (ci == null) {
+            // un objet qui n'est pas une cellule (depose par un entonnoir) part directement en sortie
+            if (!cell.isEmpty() && io.getItem(1).isEmpty()) {
+                io.setItem(1, cell);
+                io.setItem(0, ItemStack.EMPTY);
             }
+            return;
         }
-
-        @Override
-        protected void saveAdditional(ValueOutput out) {
-            super.saveAdditional(out);
-            NonNullList<ItemStack> l = NonNullList.withSize(9, ItemStack.EMPTY);
-            for (int i = 0; i < 9; i++) l.set(i, filter.getItem(i));
-            ContainerHelper.saveAllItems(out.child("filter"), l);
-            out.putBoolean("whitelist", whitelist);
-            out.putInt("priority", priority);
-        }
-
-        @Override
-        protected void loadAdditional(ValueInput in) {
-            super.loadAdditional(in);
-            NonNullList<ItemStack> l = NonNullList.withSize(9, ItemStack.EMPTY);
-            in.child("filter").ifPresent(c -> ContainerHelper.loadAllItems(c, l));
-            for (int i = 0; i < 9; i++) filter.setItem(i, l.get(i));
-            whitelist = in.getBooleanOr("whitelist", true);
-            priority = in.getIntOr("priority", 0);
-        }
-    }
-
-    // ---- Etabli de partitionnement
-    public static final class WorkbenchBlock extends PartBlock implements EntityBlock {
-        WorkbenchBlock(Block.Properties p) { super(p); }
-        @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new WorkbenchBE(pos, state); }
-
-        @Override
-        protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-            if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof WorkbenchBE be)
-                sp.openMenu(new SimpleProvider("Cell Workbench", (id, inv) -> new WorkbenchMenu(id, inv, be)), pos);
-            return InteractionResult.SUCCESS;
-        }
-    }
-
-    public static final class WorkbenchBE extends BlockEntity implements Container {
-        final NonNullList<ItemStack> items = NonNullList.withSize(1, ItemStack.EMPTY);
-
-        public WorkbenchBE(BlockPos pos, BlockState state) { super(WORKBENCH_BE, pos, state); }
-
-        @Override public int getContainerSize() { return 1; }
-        @Override public boolean isEmpty() { return items.get(0).isEmpty(); }
-        @Override public ItemStack getItem(int i) { return items.get(i); }
-        @Override public ItemStack removeItem(int i, int n) { ItemStack r = ContainerHelper.removeItem(items, i, n); setChanged(); return r; }
-        @Override public ItemStack removeItemNoUpdate(int i) { return ContainerHelper.takeItem(items, i); }
-        @Override public void setItem(int i, ItemStack s) { items.set(i, s); setChanged(); }
-        @Override public boolean stillValid(Player p) { return Container.stillValidBlockEntity(this, p); }
-        @Override public void clearContent() { items.clear(); }
-        @Override public int getMaxStackSize() { return 1; }
-        @Override public boolean canPlaceItem(int i, ItemStack s) { return s.getItem() instanceof CellItem; }
-
-        @Override protected void saveAdditional(ValueOutput out) { super.saveAdditional(out); ContainerHelper.saveAllItems(out, items); }
-        @Override protected void loadAdditional(ValueInput in) { super.loadAdditional(in); items.clear(); ContainerHelper.loadAllItems(in, items); }
-    }
-
-    // ---- IO port : vide une cellule dans le reseau (ou la remplit depuis le reseau)
-    public static final class IoPortBlock extends PartBlock implements EntityBlock {
-        IoPortBlock(Block.Properties p) { super(p); }
-        @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new IoPortBE(pos, state); }
-
-        @Override
-        public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-            return level.isClientSide() ? null : ticker(type, IO_PORT_BE, (BlockEntityTicker<IoPortBE>) (l, p, s, be) -> be.tick());
-        }
-
-        @Override
-        protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-            if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof IoPortBE be)
-                sp.openMenu(new SimpleProvider("IO Port", (id, inv) -> new IoPortMenu(id, inv, be)), pos);
-            return InteractionResult.SUCCESS;
-        }
-    }
-
-    public static final class IoPortBE extends BlockEntity implements Container {
-        final NonNullList<ItemStack> items = NonNullList.withSize(2, ItemStack.EMPTY);
-        int mode; // 0 = vider la cellule dans le reseau, 1 = remplir la cellule depuis le reseau
-        int cooldown;
-
-        public IoPortBE(BlockPos pos, BlockState state) { super(IO_PORT_BE, pos, state); }
-
-        void tick() {
-            if (++cooldown < 5) return;
-            cooldown = 0;
-            ItemStack cell = items.get(0);
-            if (!(cell.getItem() instanceof CellItem ci)) return;
-            Network n = Networks.get(level, worldPosition);
-            if (!n.online()) return;
-            CellData d = CellItem.data(cell);
-            long budget = 512;
-            boolean done;
-            if (mode == 0) {
-                if (ci.fluid) {
-                    for (StoredFluid f : d.fluids()) {
-                        long moved = n.insertFluid(f.fluid(), Math.min(f.amount(), budget * 1000), false);
-                        ci.extractFluid(cell, f.fluid(), moved, false);
-                        if (moved > 0) break;
-                    }
-                } else {
-                    for (StoredItem it : d.items()) {
-                        if (budget <= 0) break;
-                        Key k = new Key(it.stack());
-                        long moved = n.insert(k, Math.min(it.count(), budget), false);
-                        ci.extract(cell, k, moved, false);
-                        budget -= moved;
-                    }
+        Network n = Networks.get(level, pos);
+        if (!n.online()) return;
+        CellData d = CellSpec.data(cell);
+        long budget = 512;
+        boolean done;
+        if (partOf(be).mode() == 0) {
+            if (ci.fluid()) {
+                for (StoredFluid f : d.fluids()) {
+                    long moved = n.insertFluid(f.fluid(), Math.min(f.amount(), budget * 1000), false);
+                    ci.extractFluid(cell, f.fluid(), moved, false);
+                    if (moved > 0) break;
                 }
-                CellData nd = CellItem.data(cell);
-                done = nd.items().isEmpty() && nd.fluids().isEmpty();
             } else {
-                long movedTotal = 0;
-                Map<Key, Long> all = new HashMap<>();
-                if (!ci.fluid) {
-                    for (Store s : n.stores()) if (!(s instanceof CellStore cs && cs.cell() == cell)) s.collect(all);
-                    for (Map.Entry<Key, Long> en : all.entrySet()) {
-                        if (budget <= 0) break;
-                        long fit = ci.insert(cell, en.getKey(), Math.min(en.getValue(), budget), true);
-                        if (fit <= 0) continue;
-                        long got = n.extract(en.getKey(), fit, false);
-                        ci.insert(cell, en.getKey(), got, false);
-                        budget -= got;
-                        movedTotal += got;
-                    }
+                for (StoredItem it : d.items()) {
+                    if (budget <= 0) break;
+                    Key k = new Key(it.stack());
+                    long moved = n.insert(k, Math.min(it.count(), budget), false);
+                    ci.extract(cell, k, moved, false);
+                    budget -= moved;
                 }
-                done = movedTotal == 0;
             }
-            setChanged();
-            if (done && items.get(1).isEmpty()) {
-                items.set(1, cell);
-                items.set(0, ItemStack.EMPTY);
+            CellData nd = CellSpec.data(cell);
+            done = nd.items().isEmpty() && nd.fluids().isEmpty();
+        } else {
+            long movedTotal = 0;
+            Map<Key, Long> all = new HashMap<>();
+            if (!ci.fluid()) {
+                for (Store s : n.stores()) if (!(s instanceof CellStore cs && cs.cell() == cell)) s.collect(all);
+                for (Map.Entry<Key, Long> en : all.entrySet()) {
+                    if (budget <= 0) break;
+                    long fit = ci.insert(cell, en.getKey(), Math.min(en.getValue(), budget), true);
+                    if (fit <= 0) continue;
+                    long got = n.extract(en.getKey(), fit, false);
+                    ci.insert(cell, en.getKey(), got, false);
+                    budget -= got;
+                    movedTotal += got;
+                }
             }
+            done = movedTotal == 0;
         }
-
-        @Override public int getContainerSize() { return 2; }
-        @Override public boolean isEmpty() { return items.get(0).isEmpty() && items.get(1).isEmpty(); }
-        @Override public ItemStack getItem(int i) { return items.get(i); }
-        @Override public ItemStack removeItem(int i, int n) { ItemStack r = ContainerHelper.removeItem(items, i, n); setChanged(); return r; }
-        @Override public ItemStack removeItemNoUpdate(int i) { return ContainerHelper.takeItem(items, i); }
-        @Override public void setItem(int i, ItemStack s) { items.set(i, s); setChanged(); }
-        @Override public boolean stillValid(Player p) { return Container.stillValidBlockEntity(this, p); }
-        @Override public void clearContent() { items.clear(); }
-        @Override public int getMaxStackSize() { return 1; }
-        @Override public boolean canPlaceItem(int i, ItemStack s) { return i == 0 && s.getItem() instanceof CellItem; }
-
-        @Override
-        protected void saveAdditional(ValueOutput out) {
-            super.saveAdditional(out);
-            ContainerHelper.saveAllItems(out, items);
-            out.putInt("mode", mode);
-        }
-
-        @Override
-        protected void loadAdditional(ValueInput in) {
-            super.loadAdditional(in);
-            items.clear();
-            ContainerHelper.loadAllItems(in, items);
-            mode = in.getIntOr("mode", 0);
+        be.setChanged();
+        if (done && io.getItem(1).isEmpty()) {
+            io.setItem(1, cell);
+            io.setItem(0, ItemStack.EMPTY);
         }
     }
 
-    // ---- Point d'acces sans fil
-    public static final class AccessPointBlock extends PartBlock implements EntityBlock {
-        static final VoxelShape SHAPE = Shapes.or(Block.box(3, 0, 3, 13, 6, 13), Block.box(6.5, 6, 6.5, 9.5, 15, 9.5));
+    // ===================================================================== point d'acces : cartes de portee dans son inventaire MCreator
+    static int rangeCards(Container ap) {
+        int n = 0;
+        for (int i = 0; i < ap.getContainerSize(); i++) if (!ap.getItem(i).isEmpty()) n++;
+        return n;
+    }
 
-        AccessPointBlock(Block.Properties p) { super(p); }
+    static int range(Container ap) { return 32 + 16 * rangeCards(ap); }
 
-        @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new AccessPointBE(pos, state); }
-        @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return SHAPE; }
+    // ===================================================================== clics droits
+    static void consume(PlayerInteractEvent e) {
+        if (e instanceof PlayerInteractEvent.RightClickBlock rb) {
+            rb.setCanceled(true);
+            rb.setCancellationResult(InteractionResult.SUCCESS);
+        } else if (e instanceof PlayerInteractEvent.RightClickItem ri) {
+            ri.setCanceled(true);
+            ri.setCancellationResult(InteractionResult.SUCCESS);
+        }
+    }
 
-        @Override
-        protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-            if (stack.getItem() == CARD_RANGE && level.getBlockEntity(pos) instanceof AccessPointBE be) {
-                if (!level.isClientSide()) {
-                    if (be.cards < 4) {
-                        be.cards++;
-                        stack.consume(1, player);
+    static void openMenu(ServerPlayer sp, BlockPos pos, Component title, java.util.function.BiFunction<Integer, Inventory, AbstractContainerMenu> f) {
+        sp.openMenu(new SimpleProvider(title, f), pos);
+    }
+
+    // Priorite basse : le verrou de l'arbre technologique (UraniumTechTree.lockMachines) passe avant et annule l'evenement.
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void rightClickBlock(PlayerInteractEvent.RightClickBlock e) {
+        if (e.getHand() != InteractionHand.MAIN_HAND) return;
+        Level level = e.getLevel();
+        BlockPos pos = e.getPos();
+        BlockState st = level.getBlockState(pos);
+        Role r = role(st);
+        if (r == null) return;
+        Player p = e.getEntity();
+        ItemStack held = e.getItemStack();
+        ServerPlayer sp = p instanceof ServerPlayer s ? s : null;
+        BlockEntity be = level.getBlockEntity(pos);
+
+        // objets qui agissent sur le bloc
+        if (is(held, NETWORK_TOOL)) {
+            consume(e);
+            if (sp != null) networkTool(sp, level, pos, be);
+            return;
+        }
+        if (r == Role.ACCESS_POINT && is(held, WIRELESS_TERMINAL)) {
+            consume(e);
+            if (sp != null) {
+                held.set(BINDING, new Binding(level.dimension().identifier().toString(), pos.asLong()));
+                sp.sendSystemMessage(Component.literal("Wireless terminal linked to this access point."));
+            }
+            return;
+        }
+        if (r == Role.ACCESS_POINT && is(held, CARD_RANGE)) {
+            consume(e);
+            if (sp != null && be instanceof Container ap) {
+                for (int i = 0; i < ap.getContainerSize(); i++) {
+                    if (ap.getItem(i).isEmpty()) {
+                        ap.setItem(i, held.copyWithCount(1));
+                        held.consume(1, p);
+                        be.setChanged();
+                        break;
+                    }
+                }
+                sp.sendSystemMessage(Component.literal("Wireless range: " + range(ap) + " blocks (" + rangeCards(ap) + "/" + ap.getContainerSize() + " range cards)"));
+            }
+            return;
+        }
+        // accroupi avec un objet en main : on laisse poser le bloc (comme pour un coffre)
+        if (p.isSecondaryUseActive() && !held.isEmpty()) return;
+
+        switch (r) {
+            case DRIVE -> {
+                consume(e);
+                if (sp != null && be instanceof Container c) openMenu(sp, pos, st.getBlock().getName(), (id, inv) -> new DriveMenu(id, inv, c, pos));
+            }
+            case TERMINAL -> {
+                consume(e);
+                if (sp != null) TerminalMenu.open(sp, pos, false, st.getBlock().getName());
+            }
+            case BUS -> {
+                consume(e);
+                if (sp != null && be != null) openMenu(sp, pos, st.getBlock().getName(), (id, inv) -> new BusMenu(id, inv, be));
+            }
+            case WORKBENCH -> {
+                consume(e);
+                if (sp != null && be instanceof Container c) openMenu(sp, pos, st.getBlock().getName(), (id, inv) -> new WorkbenchMenu(id, inv, c, be));
+            }
+            case IO_PORT -> {
+                consume(e);
+                if (sp != null && be instanceof Container c) openMenu(sp, pos, st.getBlock().getName(), (id, inv) -> new IoPortMenu(id, inv, c, be));
+            }
+            case ACCESS_POINT -> {
+                consume(e);
+                if (sp != null && be instanceof Container ap) {
+                    if (p.isShiftKeyDown() && rangeCards(ap) > 0) {
+                        for (int i = 0; i < ap.getContainerSize(); i++) {
+                            ItemStack c = ap.removeItemNoUpdate(i);
+                            if (!c.isEmpty()) p.getInventory().placeItemBackInInventory(c);
+                        }
                         be.setChanged();
                     }
-                    player.sendSystemMessage(Component.literal("Wireless range: " + be.range() + " blocks (" + be.cards + "/4 range cards)"));
+                    sp.sendSystemMessage(Component.literal("Wireless range: " + range(ap) + " blocks. Right-click with a range card to extend it, sneak to take them back."));
                 }
-                return InteractionResult.SUCCESS;
             }
-            return super.useItemOn(stack, state, level, pos, player, hand, hit);
-        }
-
-        @Override
-        protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-            if (!level.isClientSide() && level.getBlockEntity(pos) instanceof AccessPointBE be) {
-                if (player.isShiftKeyDown() && be.cards > 0) {
-                    player.getInventory().placeItemBackInInventory(new ItemStack(CARD_RANGE, be.cards));
-                    be.cards = 0;
-                    be.setChanged();
-                }
-                player.sendSystemMessage(Component.literal("Wireless range: " + be.range() + " blocks. Right-click with a range card to extend it, sneak to take them back."));
-            }
-            return InteractionResult.SUCCESS;
+            default -> {}
         }
     }
 
-    public static final class AccessPointBE extends BlockEntity {
-        int cards;
-
-        public AccessPointBE(BlockPos pos, BlockState state) { super(ACCESS_POINT_BE, pos, state); }
-
-        int range() { return 32 + 16 * cards; }
-
-        @Override
-        public void preRemoveSideEffects(BlockPos pos, BlockState state) {
-            if (cards > 0 && level != null) Containers.dropContents(level, pos, NonNullList.of(ItemStack.EMPTY, new ItemStack(CARD_RANGE, cards)));
+    // Terminal sans fil utilise dans les airs.
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void rightClickItem(PlayerInteractEvent.RightClickItem e) {
+        ItemStack s = e.getItemStack();
+        if (!is(s, WIRELESS_TERMINAL)) return;
+        consume(e);
+        if (!(e.getEntity() instanceof ServerPlayer sp)) return;
+        Binding b = s.get(BINDING);
+        if (b == null) {
+            sp.sendSystemMessage(Component.literal("Link it first: right-click a wireless access point."));
+            return;
         }
-
-        @Override protected void saveAdditional(ValueOutput out) { super.saveAdditional(out); out.putInt("cards", cards); }
-        @Override protected void loadAdditional(ValueInput in) { super.loadAdditional(in); cards = in.getIntOr("cards", 0); }
+        BlockPos ap = BlockPos.of(b.pos());
+        String why = TerminalMenu.wirelessProblem(sp, ap, b.dim());
+        if (why != null) {
+            sp.sendSystemMessage(Component.literal(why).withStyle(ChatFormatting.RED));
+            return;
+        }
+        TerminalMenu.open(sp, ap, true, s.getHoverName());
     }
 
-    // ===================================================================== objets
-    public static final class WirelessTerminalItem extends Item {
-        WirelessTerminalItem(Item.Properties p) { super(p); }
-
-        @Override
-        public InteractionResult useOn(UseOnContext ctx) {
-            Level level = ctx.getLevel();
-            if (level.getBlockState(ctx.getClickedPos()).getBlock() == ACCESS_POINT) {
-                if (!level.isClientSide()) {
-                    ctx.getItemInHand().set(BINDING, new Binding(level.dimension().identifier().toString(), ctx.getClickedPos().asLong()));
-                    if (ctx.getPlayer() != null) ctx.getPlayer().sendSystemMessage(Component.literal("Wireless terminal linked to this access point."));
-                }
-                return InteractionResult.SUCCESS;
-            }
-            return InteractionResult.PASS;
+    static void networkTool(ServerPlayer pl, Level level, BlockPos pos, BlockEntity be) {
+        Role r = role(level.getBlockState(pos));
+        if (pl.isShiftKeyDown() && be != null && (r == Role.DRIVE || r == Role.BUS)) {
+            int p = (partOf(be).priority() + 1) % 10;
+            savePart(be, partOf(be).withPriority(p));
+            pl.sendSystemMessage(Component.literal("Priority set to " + p + " (higher is filled first)"));
+            return;
         }
-
-        @Override
-        public InteractionResult use(Level level, Player player, InteractionHand hand) {
-            if (player instanceof ServerPlayer sp) {
-                Binding b = player.getItemInHand(hand).get(BINDING);
-                if (b == null) {
-                    sp.sendSystemMessage(Component.literal("Link it first: right-click a wireless access point."));
-                    return InteractionResult.FAIL;
-                }
-                BlockPos ap = BlockPos.of(b.pos());
-                String why = TerminalMenu.wirelessProblem(sp, ap, b.dim());
-                if (why != null) {
-                    sp.sendSystemMessage(Component.literal(why).withStyle(ChatFormatting.RED));
-                    return InteractionResult.FAIL;
-                }
-                TerminalMenu.open(sp, ap, true);
-            }
-            return InteractionResult.SUCCESS;
-        }
-
-        @Override
-        public void appendHoverText(ItemStack stack, Item.TooltipContext ctx, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
-            Binding b = stack.get(BINDING);
-            if (b == null) out.accept(Component.literal("Not linked: right-click a wireless access point").withStyle(ChatFormatting.GRAY));
-            else {
-                BlockPos p = BlockPos.of(b.pos());
-                out.accept(Component.literal("Linked to " + p.getX() + ", " + p.getY() + ", " + p.getZ()).withStyle(ChatFormatting.GRAY));
-            }
-        }
+        Network n = Networks.get(level, pos);
+        long[] t = n.totals();
+        long energy = 0;
+        for (BlockPos c : n.controllers) energy += storedEnergy(level, c);
+        pl.sendSystemMessage(Component.literal("Storage network").withStyle(ChatFormatting.GOLD));
+        pl.sendSystemMessage(Component.literal(" Status: " + (n.controllers.isEmpty() ? "no controller" : n.online() ? "online" : "no power"))
+                .withStyle(n.online() ? ChatFormatting.GREEN : ChatFormatting.RED));
+        pl.sendSystemMessage(Component.literal(" Blocks: " + n.members.size() + " | drives: " + n.drives.size() + " | buses: " + n.buses.size() + " | terminals: " + n.terminals.size()));
+        pl.sendSystemMessage(Component.literal(" Usage: " + n.energyCost() + " FE/t | stored: " + energy + " FE"));
+        pl.sendSystemMessage(Component.literal(" Space: " + t[0] + " / " + t[1] + " bytes | types: " + t[2]));
+        if (be != null && r == Role.DRIVE) pl.sendSystemMessage(Component.literal(" This drive: priority " + partOf(be).priority() + " (sneak-click to change)"));
+        if (be != null && r == Role.BUS) pl.sendSystemMessage(Component.literal(" This bus: priority " + partOf(be).priority() + " (sneak-click to change)"));
     }
 
-    public static final class NetworkToolItem extends Item {
-        NetworkToolItem(Item.Properties p) { super(p); }
-
-        @Override
-        public InteractionResult useOn(UseOnContext ctx) {
-            Level level = ctx.getLevel();
-            BlockPos pos = ctx.getClickedPos();
-            Player pl = ctx.getPlayer();
-            if (!(level.getBlockState(pos).getBlock() instanceof Part)) return InteractionResult.PASS;
-            if (level.isClientSide() || pl == null) return InteractionResult.SUCCESS;
-            BlockEntity be = level.getBlockEntity(pos);
-            if (pl.isShiftKeyDown() && (be instanceof DriveBE || be instanceof BusBE)) {
-                int p = be instanceof DriveBE d ? d.priority : ((BusBE) be).priority;
-                p = (p + 1) % 10;
-                if (be instanceof DriveBE d) d.priority = p;
-                else ((BusBE) be).priority = p;
-                be.setChanged();
-                pl.sendSystemMessage(Component.literal("Priority set to " + p + " (higher is filled first)"));
-                return InteractionResult.SUCCESS;
+    // ===================================================================== infobulles (client)
+    @EventBusSubscriber(modid = MODID, value = Dist.CLIENT)
+    public static final class Tooltips {
+        @SubscribeEvent
+        public static void tooltip(ItemTooltipEvent e) {
+            ItemStack s = e.getItemStack();
+            List<Component> out = e.getToolTip();
+            CellSpec c = cellSpec(s);
+            if (c != null) {
+                CellData d = CellSpec.data(s);
+                out.add(Component.literal(c.usedBytes(d) + " / " + c.bytes() + " bytes used").withStyle(ChatFormatting.GRAY));
+                out.add(Component.literal(c.types(d) + " / " + c.maxTypes() + " types").withStyle(ChatFormatting.GRAY));
+                if (!d.partition().isEmpty()) out.add(Component.literal("Partitioned: " + d.partition().size() + " filter(s)").withStyle(ChatFormatting.AQUA));
+                if (d.equal()) out.add(Component.literal("Equal distribution card").withStyle(ChatFormatting.YELLOW));
+                if (d.overflow()) out.add(Component.literal("Overflow void card").withStyle(ChatFormatting.RED));
+            } else if (is(s, WIRELESS_TERMINAL)) {
+                Binding b = s.get(BINDING);
+                if (b == null) out.add(Component.literal("Not linked: right-click a wireless access point").withStyle(ChatFormatting.GRAY));
+                else {
+                    BlockPos p = BlockPos.of(b.pos());
+                    out.add(Component.literal("Linked to " + p.getX() + ", " + p.getY() + ", " + p.getZ()).withStyle(ChatFormatting.GRAY));
+                }
             }
-            Network n = Networks.get(level, pos);
-            long[] t = n.totals();
-            long energy = 0;
-            for (BlockPos c : n.controllers) if (level.getBlockEntity(c) instanceof ControllerBE cb) energy += cb.stored();
-            pl.sendSystemMessage(Component.literal("Storage network").withStyle(ChatFormatting.GOLD));
-            pl.sendSystemMessage(Component.literal(" Status: " + (n.controllers.isEmpty() ? "no controller" : n.online() ? "online" : "no power"))
-                    .withStyle(n.online() ? ChatFormatting.GREEN : ChatFormatting.RED));
-            pl.sendSystemMessage(Component.literal(" Blocks: " + n.members.size() + " | drives: " + n.drives.size() + " | buses: " + n.buses.size() + " | terminals: " + n.terminals.size()));
-            pl.sendSystemMessage(Component.literal(" Usage: " + n.energyCost() + " FE/t | stored: " + energy + " FE"));
-            pl.sendSystemMessage(Component.literal(" Space: " + t[0] + " / " + t[1] + " bytes | types: " + t[2]));
-            if (be instanceof DriveBE d) pl.sendSystemMessage(Component.literal(" This drive: priority " + d.priority + " (sneak-click to change)"));
-            if (be instanceof BusBE b) pl.sendSystemMessage(Component.literal(" This bus: priority " + b.priority + " (sneak-click to change)"));
-            return InteractionResult.SUCCESS;
         }
     }
 
     // ===================================================================== menus
-    record SimpleProvider(String title, java.util.function.BiFunction<Integer, Inventory, AbstractContainerMenu> f) implements MenuProvider {
-        @Override public Component getDisplayName() { return Component.literal(title); }
+    record SimpleProvider(Component title, java.util.function.BiFunction<Integer, Inventory, AbstractContainerMenu> f) implements MenuProvider {
+        @Override public Component getDisplayName() { return title; }
         @Override public AbstractContainerMenu createMenu(int id, Inventory inv, Player p) { return f.apply(id, inv); }
     }
+
 
     static void addPlayerSlots(AbstractContainerMenu m, Inventory inv, int x, int y, java.util.function.Function<Slot, Slot> add) {
         for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) add.apply(new Slot(inv, c + r * 9 + 9, x + c * 18, y + r * 18));
@@ -1413,13 +1278,11 @@ public final class UraniumStorage {
         final BlockPos pos;
 
         public DriveMenu(int id, Inventory inv, net.minecraft.network.FriendlyByteBuf buf) { this(id, inv, new SimpleContainer(10), buf.readBlockPos()); }
-        DriveMenu(int id, Inventory inv, DriveBE be) { this(id, inv, be, be.getBlockPos()); }
-
-        private DriveMenu(int id, Inventory inv, Container c, BlockPos pos) {
+        DriveMenu(int id, Inventory inv, Container c, BlockPos pos) {
             super(DRIVE_MENU, id);
             this.drive = c;
             this.pos = pos;
-            for (int i = 0; i < 10; i++) addSlot(new FilterSlot(c, i, 44 + (i % 5) * 18, 20 + (i / 5) * 18, s -> s.getItem() instanceof CellItem) {
+            for (int i = 0; i < 10; i++) addSlot(new FilterSlot(c, i, 44 + (i % 5) * 18, 20 + (i / 5) * 18, UraniumStorage::isCell) {
                 @Override public int getMaxStackSize() { return 1; }
             });
             addPlayerSlots(this, inv, 8, 84, this::addSlot);
@@ -1433,15 +1296,40 @@ public final class UraniumStorage {
         }
     }
 
+    // Filtre d'un bus : 9 cases fantomes, enregistrees dans les donnees attachees du bloc a chaque changement.
+    static final class BusFilter extends SimpleContainer {
+        final BlockEntity be;
+        boolean loading = true;
+
+        BusFilter(BlockEntity be) {
+            super(9);
+            this.be = be;
+            PartData d = partOf(be);
+            for (int i = 0; i < 9; i++) setItem(i, d.filterAt(i));
+            loading = false;
+        }
+
+        @Override public int getMaxStackSize() { return 1; }
+
+        @Override
+        public void setChanged() {
+            super.setChanged();
+            if (loading) return;
+            List<FilterEntry> l = new ArrayList<>();
+            for (int i = 0; i < 9; i++) if (!getItem(i).isEmpty()) l.add(new FilterEntry(i, ItemStackTemplate.fromNonEmptyStack(getItem(i).copyWithCount(1))));
+            savePart(be, partOf(be).withFilter(l));
+        }
+    }
+
     public static final class BusMenu extends AbstractContainerMenu {
         final Container filter;
-        final BusBE be;
+        final BlockEntity be;
         final DataSlot white = DataSlot.standalone(), prio = DataSlot.standalone(), mode = DataSlot.standalone();
 
         public BusMenu(int id, Inventory inv, net.minecraft.network.FriendlyByteBuf buf) { this(id, inv, new SimpleContainer(9), null); buf.readBlockPos(); }
-        BusMenu(int id, Inventory inv, BusBE be) { this(id, inv, be.filter, be); }
+        BusMenu(int id, Inventory inv, BlockEntity be) { this(id, inv, new BusFilter(be), be); }
 
-        private BusMenu(int id, Inventory inv, Container f, BusBE be) {
+        private BusMenu(int id, Inventory inv, Container f, BlockEntity be) {
             super(BUS_MENU, id);
             this.filter = f;
             this.be = be;
@@ -1454,9 +1342,10 @@ public final class UraniumStorage {
         }
 
         void sync() {
-            white.set(be.whitelist ? 1 : 0);
-            prio.set(be.priority);
-            mode.set(be.mode);
+            PartData d = partOf(be);
+            white.set(d.whitelist() ? 1 : 0);
+            prio.set(d.priority());
+            mode.set(busMode(be.getBlockState()));
         }
 
         @Override
@@ -1465,6 +1354,7 @@ public final class UraniumStorage {
                 if (input != ContainerInput.PICKUP) return;
                 ItemStack c = getCarried();
                 filter.setItem(slot, c.isEmpty() ? ItemStack.EMPTY : c.copyWithCount(1));
+                filter.setChanged();
                 return;
             }
             super.clicked(slot, button, input, p);
@@ -1473,22 +1363,28 @@ public final class UraniumStorage {
         @Override
         public boolean clickMenuButton(Player p, int id) {
             if (be == null) return false;
-            if (id == 0) be.whitelist = !be.whitelist;
-            else if (id == 1) be.priority = Math.max(-9, be.priority - 1);
-            else if (id == 2) be.priority = Math.min(9, be.priority + 1);
-            else if (id == 3) for (int i = 0; i < 9; i++) filter.setItem(i, ItemStack.EMPTY);
-            be.setChanged();
+            PartData d = partOf(be);
+            if (id == 0) savePart(be, d.withWhitelist(!d.whitelist()));
+            else if (id == 1) savePart(be, d.withPriority(Math.max(-9, d.priority() - 1)));
+            else if (id == 2) savePart(be, d.withPriority(Math.min(9, d.priority() + 1)));
+            else if (id == 3) {
+                for (int i = 0; i < 9; i++) filter.setItem(i, ItemStack.EMPTY);
+                filter.setChanged();
+            }
             sync();
             return true;
         }
 
-        @Override public boolean stillValid(Player p) { return be == null || Container.stillValidBlockEntity(be, p); }
+        @Override
+        public boolean stillValid(Player p) {
+            return be == null || (!be.isRemoved() && p.distanceToSqr(be.getBlockPos().getX() + 0.5, be.getBlockPos().getY() + 0.5, be.getBlockPos().getZ() + 0.5) <= 64);
+        }
 
         @Override
         public ItemStack quickMoveStack(Player p, int index) {
             if (index >= 9 && be != null) {
                 ItemStack s = slots.get(index).getItem();
-                if (!s.isEmpty()) for (int i = 0; i < 9; i++) if (filter.getItem(i).isEmpty()) { filter.setItem(i, s.copyWithCount(1)); break; }
+                if (!s.isEmpty()) for (int i = 0; i < 9; i++) if (filter.getItem(i).isEmpty()) { filter.setItem(i, s.copyWithCount(1)); filter.setChanged(); break; }
             }
             return ItemStack.EMPTY;
         }
@@ -1497,18 +1393,16 @@ public final class UraniumStorage {
     public static final class WorkbenchMenu extends AbstractContainerMenu {
         final Container cellSlot;
         final SimpleContainer ghosts = new SimpleContainer(18);
-        final WorkbenchBE be;
+        final BlockEntity be;
         final DataSlot flags = DataSlot.standalone();
         ItemStack lastCell = ItemStack.EMPTY;
 
         public WorkbenchMenu(int id, Inventory inv, net.minecraft.network.FriendlyByteBuf buf) { this(id, inv, new SimpleContainer(1), null); buf.readBlockPos(); }
-        WorkbenchMenu(int id, Inventory inv, WorkbenchBE be) { this(id, inv, be, be); }
-
-        private WorkbenchMenu(int id, Inventory inv, Container c, WorkbenchBE be) {
+        WorkbenchMenu(int id, Inventory inv, Container c, BlockEntity be) {
             super(WORKBENCH_MENU, id);
             this.cellSlot = c;
             this.be = be;
-            addSlot(new FilterSlot(c, 0, 8, 20, s -> s.getItem() instanceof CellItem) {
+            addSlot(new FilterSlot(c, 0, 8, 20, UraniumStorage::isCell) {
                 @Override public int getMaxStackSize() { return 1; }
             });
             for (int i = 0; i < 18; i++) addSlot(new GhostSlot(ghosts, i, 44 + (i % 9) * 14, 20 + (i / 9) * 18));
@@ -1525,10 +1419,10 @@ public final class UraniumStorage {
                 ItemStack c = cell();
                 if (c != lastCell) {
                     lastCell = c;
-                    List<ItemStackTemplate> part = c.getItem() instanceof CellItem ? CellItem.data(c).partition() : List.of();
+                    List<ItemStackTemplate> part = isCell(c) ? CellSpec.data(c).partition() : List.of();
                     for (int i = 0; i < 18; i++) ghosts.setItem(i, i < part.size() ? part.get(i).withCount(1).create() : ItemStack.EMPTY);
                 }
-                CellData d = c.getItem() instanceof CellItem ? CellItem.data(c) : CellData.EMPTY;
+                CellData d = isCell(c) ? CellSpec.data(c) : CellData.EMPTY;
                 flags.set((d.equal() ? 1 : 0) | (d.overflow() ? 2 : 0) | (c.isEmpty() ? 0 : 4));
             }
             super.broadcastChanges();
@@ -1536,17 +1430,17 @@ public final class UraniumStorage {
 
         void writePartition() {
             ItemStack c = cell();
-            if (!(c.getItem() instanceof CellItem)) return;
+            if (!isCell(c)) return;
             List<ItemStackTemplate> l = new ArrayList<>();
             for (int i = 0; i < 18; i++) if (!ghosts.getItem(i).isEmpty()) l.add(ItemStackTemplate.fromNonEmptyStack(ghosts.getItem(i).copyWithCount(1)));
-            c.set(CELL, CellItem.data(c).withPartition(l));
+            c.set(CELL, CellSpec.data(c).withPartition(l));
             cellSlot.setChanged();
         }
 
         @Override
         public void clicked(int slot, int button, ContainerInput input, Player p) {
             if (slot >= 1 && slot <= 18) {
-                if (input != ContainerInput.PICKUP || !(cell().getItem() instanceof CellItem)) return;
+                if (input != ContainerInput.PICKUP || !isCell(cell())) return;
                 ItemStack carried = getCarried();
                 ghosts.setItem(slot - 1, carried.isEmpty() ? ItemStack.EMPTY : carried.copyWithCount(1));
                 writePartition();
@@ -1558,18 +1452,19 @@ public final class UraniumStorage {
         @Override
         public boolean clickMenuButton(Player p, int id) {
             ItemStack c = cell();
-            if (!(c.getItem() instanceof CellItem ci)) return false;
-            CellData d = CellItem.data(c);
+            CellSpec ci = cellSpec(c);
+            if (ci == null) return false;
+            CellData d = CellSpec.data(c);
             switch (id) {
                 case 0 -> { for (int i = 0; i < 18; i++) ghosts.setItem(i, ItemStack.EMPTY); writePartition(); }
                 case 1 -> {
                     int i = 0;
                     for (int k = 0; k < 18; k++) ghosts.setItem(k, ItemStack.EMPTY);
-                    if (!ci.fluid) for (StoredItem it : d.items()) if (i < 18) ghosts.setItem(i++, it.stack().copyWithCount(1));
+                    if (!ci.fluid()) for (StoredItem it : d.items()) if (i < 18) ghosts.setItem(i++, it.stack().copyWithCount(1));
                     writePartition();
                 }
-                case 2 -> toggleCard(p, c, CARD_EQUAL, d.equal(), d.withEqual(!d.equal()));
-                case 3 -> toggleCard(p, c, CARD_OVERFLOW, d.overflow(), d.withOverflow(!d.overflow()));
+                case 2 -> toggleCard(p, c, item(CARD_EQUAL), d.equal(), d.withEqual(!d.equal()));
+                case 3 -> toggleCard(p, c, item(CARD_OVERFLOW), d.overflow(), d.withOverflow(!d.overflow()));
                 default -> { return false; }
             }
             cellSlot.setChanged();
@@ -1605,17 +1500,15 @@ public final class UraniumStorage {
 
     public static final class IoPortMenu extends AbstractContainerMenu {
         final Container c;
-        final IoPortBE be;
+        final BlockEntity be;
         final DataSlot mode = DataSlot.standalone();
 
         public IoPortMenu(int id, Inventory inv, net.minecraft.network.FriendlyByteBuf buf) { this(id, inv, new SimpleContainer(2), null); buf.readBlockPos(); }
-        IoPortMenu(int id, Inventory inv, IoPortBE be) { this(id, inv, be, be); }
-
-        private IoPortMenu(int id, Inventory inv, Container c, IoPortBE be) {
+        IoPortMenu(int id, Inventory inv, Container c, BlockEntity be) {
             super(IO_PORT_MENU, id);
             this.c = c;
             this.be = be;
-            addSlot(new FilterSlot(c, 0, 52, 35, s -> s.getItem() instanceof CellItem) {
+            addSlot(new FilterSlot(c, 0, 52, 35, UraniumStorage::isCell) {
                 @Override public int getMaxStackSize() { return 1; }
             });
             addSlot(new FilterSlot(c, 1, 108, 35, s -> false));
@@ -1625,15 +1518,14 @@ public final class UraniumStorage {
 
         @Override
         public void broadcastChanges() {
-            if (be != null) mode.set(be.mode);
+            if (be != null) mode.set(partOf(be).mode());
             super.broadcastChanges();
         }
 
         @Override
         public boolean clickMenuButton(Player p, int id) {
             if (be == null || id != 0) return false;
-            be.mode = 1 - be.mode;
-            be.setChanged();
+            savePart(be, partOf(be).withMode(1 - partOf(be).mode()));
             return true;
         }
 
@@ -1664,8 +1556,8 @@ public final class UraniumStorage {
             addPlayerSlots(this, inv, 8, 20 + ROWS * 18 + 16, this::addSlot);
         }
 
-        static void open(ServerPlayer sp, BlockPos pos, boolean wireless) {
-            sp.openMenu(new SimpleProvider(wireless ? "Wireless Terminal" : "Storage Terminal", (id, inv) -> new TerminalMenu(id, inv, pos, wireless)), buf -> {
+        static void open(ServerPlayer sp, BlockPos pos, boolean wireless, Component title) {
+            sp.openMenu(new SimpleProvider(title, (id, inv) -> new TerminalMenu(id, inv, pos, wireless)), buf -> {
                 buf.writeBlockPos(pos);
                 buf.writeBoolean(wireless);
             });
@@ -1674,8 +1566,10 @@ public final class UraniumStorage {
         static String wirelessProblem(Player p, BlockPos ap, String dim) {
             Level l = p.level();
             if (!l.dimension().identifier().toString().equals(dim)) return "The access point is in another dimension.";
-            if (!l.isLoaded(ap) || !(l.getBlockEntity(ap) instanceof AccessPointBE be)) return "The linked access point is gone or not loaded.";
-            if (p.blockPosition().distSqr(ap) > (double) be.range() * be.range()) return "Out of range (" + be.range() + " blocks).";
+            if (!l.isLoaded(ap) || role(l.getBlockState(ap)) != Role.ACCESS_POINT || !(l.getBlockEntity(ap) instanceof Container be))
+                return "The linked access point is gone or not loaded.";
+            int range = range(be);
+            if (p.blockPosition().distSqr(ap) > (double) range * range) return "Out of range (" + range + " blocks).";
             if (!Networks.get(l, ap).online()) return "The network has no power.";
             return null;
         }
@@ -1686,8 +1580,9 @@ public final class UraniumStorage {
         public boolean stillValid(Player p) {
             Level l = p.level();
             if (!l.isLoaded(pos)) return false;
-            if (wireless) return l.getBlockEntity(pos) instanceof AccessPointBE be && p.blockPosition().distSqr(pos) <= (double) be.range() * be.range();
-            return l.getBlockState(pos).getBlock() == TERMINAL && p.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64;
+            if (wireless) return role(l.getBlockState(pos)) == Role.ACCESS_POINT && l.getBlockEntity(pos) instanceof Container be
+                    && p.blockPosition().distSqr(pos) <= (double) range(be) * range(be);
+            return role(l.getBlockState(pos)) == Role.TERMINAL && p.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64;
         }
 
         // Synchronisation : toutes les 10 ticks, seulement si le contenu a change (hash).
@@ -2129,9 +2024,10 @@ public final class UraniumStorage {
                 int x = leftPos + 44 + (i % 5) * 18, y = topPos + 20 + (i / 5) * 18;
                 Ui.slot(g, x, y);
                 ItemStack s = menu.slots.get(i).getItem();
-                if (s.getItem() instanceof CellItem ci) {
-                    CellData d = CellItem.data(s);
-                    float f = ci.usedBytes(d) / (float) ci.bytes;
+                CellSpec ci = cellSpec(s);
+                if (ci != null) {
+                    CellData d = CellSpec.data(s);
+                    float f = ci.usedBytes(d) / (float) ci.bytes();
                     int col = f > 0.95f ? 0xFFE04040 : f > 0.75f ? 0xFFE0C040 : 0xFF40D060;
                     g.fill(x + 14, y + 1, x + 16, y + 3, col);
                 }
@@ -2173,7 +2069,7 @@ public final class UraniumStorage {
         protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
             g.text(font, title, 8, 6, 0xFF404040, false);
             boolean white = menu.white.get() == 1;
-            String what = menu.mode.get() == BusBE.EXPORT ? "Export: click with an item" : "Filter (empty = all items)";
+            String what = menu.mode.get() == EXPORT ? "Export: click with an item" : "Filter (empty = all items)";
             g.text(font, what, 8, 24, 0xFF606060, false);
             g.text(font, white ? "Whitelist" : "Blacklist", 8, 74, white ? 0xFF207020 : 0xFFA02020, false);
             g.text(font, "P " + menu.prio.get(), 129, 61, 0xFF404040, false);

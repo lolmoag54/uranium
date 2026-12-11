@@ -1,9 +1,10 @@
 {
   "parent": "uranium:custom/cell_workbench",
   "textures": {
+    "all": "uranium:block/cell_workbench_side",
+    "particle": "uranium:block/cell_workbench_side",
     "0": "uranium:block/cell_workbench_side",
     "1": "uranium:block/cell_workbench_top",
-    "2": "uranium:block/storage_casing",
-    "particle": "uranium:block/cell_workbench_side"
+    "2": "uranium:block/storage_casing"
   }
 }

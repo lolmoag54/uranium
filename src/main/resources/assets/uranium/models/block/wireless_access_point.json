@@ -1,8 +1,9 @@
 {
   "parent": "uranium:custom/wireless_access_point",
   "textures": {
+    "all": "uranium:block/access_point",
+    "particle": "uranium:block/access_point",
     "0": "uranium:block/access_point",
-    "1": "uranium:block/access_point_antenna",
-    "particle": "uranium:block/access_point"
+    "1": "uranium:block/access_point_antenna"
   }
 }
