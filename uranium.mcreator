@@ -8,14 +8,14 @@
       "registry_name": "storage_controller",
       "metadata": {
         "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/storage_controller.json",
           "src/main/java/net/mcreator/uranium/block/entity/StorageControllerBlockEntity.java",
+          "src/main/resources/assets/uranium/models/block/storage_controller.json",
           "src/main/resources/assets/uranium/models/block/storage_controller_0.json",
           "src/main/java/net/mcreator/uranium/block/StorageControllerBlock.java",
-          "src/main/resources/assets/uranium/models/block/storage_controller.json",
-          "src/main/resources/assets/uranium/blockstates/storage_controller.json",
-          "src/main/resources/assets/uranium/items/storage_controller.json",
           "src/main/resources/assets/uranium/models/item/storage_controller.json",
-          "src/main/resources/data/uranium/loot_table/blocks/storage_controller.json"
+          "src/main/resources/assets/uranium/items/storage_controller.json",
+          "src/main/resources/assets/uranium/blockstates/storage_controller.json"
         ]
       },
       "path": "~/computing/stockage/blocs"
@@ -28,13 +28,13 @@
       "registry_name": "storage_drive",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/items/storage_drive.json",
           "src/main/resources/assets/uranium/blockstates/storage_drive.json",
-          "src/main/java/net/mcreator/uranium/block/entity/StorageDriveBlockEntity.java",
-          "src/main/resources/data/uranium/loot_table/blocks/storage_drive.json",
+          "src/main/resources/assets/uranium/models/item/storage_drive.json",
           "src/main/resources/assets/uranium/models/block/storage_drive.json",
           "src/main/java/net/mcreator/uranium/block/StorageDriveBlock.java",
-          "src/main/resources/assets/uranium/items/storage_drive.json",
-          "src/main/resources/assets/uranium/models/item/storage_drive.json"
+          "src/main/java/net/mcreator/uranium/block/entity/StorageDriveBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_drive.json"
         ]
       },
       "path": "~/computing/stockage/blocs"
@@ -47,12 +47,12 @@
       "registry_name": "storage_terminal",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/storage_terminal.json",
-          "src/main/resources/assets/uranium/models/block/storage_terminal.json",
           "src/main/resources/assets/uranium/items/storage_terminal.json",
-          "src/main/resources/data/uranium/loot_table/blocks/storage_terminal.json",
           "src/main/java/net/mcreator/uranium/block/StorageTerminalBlock.java",
-          "src/main/resources/assets/uranium/blockstates/storage_terminal.json"
+          "src/main/resources/data/uranium/loot_table/blocks/storage_terminal.json",
+          "src/main/resources/assets/uranium/models/item/storage_terminal.json",
+          "src/main/resources/assets/uranium/blockstates/storage_terminal.json",
+          "src/main/resources/assets/uranium/models/block/storage_terminal.json"
         ]
       },
       "path": "~/computing/stockage/blocs"
@@ -122,13 +122,13 @@
       "registry_name": "cell_workbench",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/loot_table/blocks/cell_workbench.json",
-          "src/main/resources/assets/uranium/models/item/cell_workbench.json",
-          "src/main/resources/assets/uranium/models/block/cell_workbench.json",
-          "src/main/resources/assets/uranium/blockstates/cell_workbench.json",
           "src/main/java/net/mcreator/uranium/block/CellWorkbenchBlock.java",
+          "src/main/resources/assets/uranium/blockstates/cell_workbench.json",
           "src/main/java/net/mcreator/uranium/block/entity/CellWorkbenchBlockEntity.java",
-          "src/main/resources/assets/uranium/items/cell_workbench.json"
+          "src/main/resources/data/uranium/loot_table/blocks/cell_workbench.json",
+          "src/main/resources/assets/uranium/items/cell_workbench.json",
+          "src/main/resources/assets/uranium/models/item/cell_workbench.json",
+          "src/main/resources/assets/uranium/models/block/cell_workbench.json"
         ]
       },
       "path": "~/computing/stockage/blocs"
@@ -141,13 +141,13 @@
       "registry_name": "io_port",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/io_port.json",
-          "src/main/resources/assets/uranium/blockstates/io_port.json",
-          "src/main/resources/assets/uranium/models/block/io_port.json",
           "src/main/resources/data/uranium/loot_table/blocks/io_port.json",
           "src/main/java/net/mcreator/uranium/block/IoPortBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/IoPortBlockEntity.java",
           "src/main/resources/assets/uranium/models/item/io_port.json",
-          "src/main/java/net/mcreator/uranium/block/entity/IoPortBlockEntity.java"
+          "src/main/resources/assets/uranium/blockstates/io_port.json",
+          "src/main/resources/assets/uranium/models/block/io_port.json",
+          "src/main/resources/assets/uranium/items/io_port.json"
         ]
       },
       "path": "~/computing/stockage/blocs"
@@ -160,13 +160,13 @@
       "registry_name": "wireless_access_point",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/wireless_access_point.json",
-          "src/main/java/net/mcreator/uranium/block/entity/WirelessAccessPointBlockEntity.java",
-          "src/main/resources/assets/uranium/items/wireless_access_point.json",
-          "src/main/java/net/mcreator/uranium/block/WirelessAccessPointBlock.java",
-          "src/main/resources/assets/uranium/models/block/wireless_access_point.json",
           "src/main/resources/data/uranium/loot_table/blocks/wireless_access_point.json",
-          "src/main/resources/assets/uranium/blockstates/wireless_access_point.json"
+          "src/main/java/net/mcreator/uranium/block/entity/WirelessAccessPointBlockEntity.java",
+          "src/main/resources/assets/uranium/models/item/wireless_access_point.json",
+          "src/main/java/net/mcreator/uranium/block/WirelessAccessPointBlock.java",
+          "src/main/resources/assets/uranium/blockstates/wireless_access_point.json",
+          "src/main/resources/assets/uranium/models/block/wireless_access_point.json",
+          "src/main/resources/assets/uranium/items/wireless_access_point.json"
         ]
       },
       "path": "~/computing/stockage/blocs"
@@ -8480,6 +8480,12 @@
       "~ThoriumArmor@CUSTOM:Thoriumingot"
     ],
     "BLOCKS:minecraft:mineable/pickaxe": [
+      "~CellWorkbench@CUSTOM:CellWorkbench",
+      "~IoPort@CUSTOM:IoPort",
+      "~WirelessAccessPoint@CUSTOM:WirelessAccessPoint",
+      "~StorageTerminal@CUSTOM:StorageTerminal",
+      "~StorageDrive@CUSTOM:StorageDrive",
+      "~StorageController@CUSTOM:StorageController",
       "~Metallurgicalfurnace@CUSTOM:Metallurgicalfurnace",
       "~Precipitationdryer@CUSTOM:Precipitationdryer",
       "~Leachingvat@CUSTOM:Leachingvat",
@@ -8556,15 +8562,9 @@
       "~StorageCableNS@CUSTOM:StorageCableNS",
       "~StorageCableS@CUSTOM:StorageCableS",
       "~StorageCable@CUSTOM:StorageCable",
-      "~WirelessAccessPoint@CUSTOM:WirelessAccessPoint",
-      "~IoPort@CUSTOM:IoPort",
-      "~CellWorkbench@CUSTOM:CellWorkbench",
       "~StorageBus@CUSTOM:StorageBus",
       "~ExportBus@CUSTOM:ExportBus",
-      "~ImportBus@CUSTOM:ImportBus",
-      "~StorageTerminal@CUSTOM:StorageTerminal",
-      "~StorageDrive@CUSTOM:StorageDrive",
-      "~StorageController@CUSTOM:StorageController"
+      "~ImportBus@CUSTOM:ImportBus"
     ],
     "BLOCKS:minecraft:needs_iron_tool": [
       "~Encapsulatingunit@CUSTOM:Encapsulatingunit",
@@ -9019,23 +9019,23 @@
   },
   "metadata": {
     "files": [
-      "src/main/java/net/mcreator/uranium/init/UraniumModFluidTypes.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModFluids.java",
-      "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModFluidTypes.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModMenus.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModScreens.java",
+      "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlocks.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlockEntities.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModItems.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntityRenderers.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntities.java",
-      "src/main/resources/META-INF/accesstransformer.cfg",
-      "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
       "src/main/resources/META-INF/neoforge.mods.toml",
-      "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
       "src/main/resources/pack.mcmeta",
-      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java",
-      "src/main/java/net/mcreator/uranium/UraniumMod.java"
+      "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
+      "src/main/java/net/mcreator/uranium/UraniumMod.java",
+      "src/main/resources/META-INF/accesstransformer.cfg",
+      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java"
     ]
   },
   "foldersRoot": {

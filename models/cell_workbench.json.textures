@@ -3,9 +3,7 @@
     "default": {
       "name": "default",
       "map": {
-        "0": "cell_workbench_side",
-        "1": "cell_workbench_top",
-        "2": "storage_casing"
+        "0": "cell_workbench"
       }
     }
   }

@@ -1,5 +1,8 @@
 package net.mcreator.uranium.block;
 
+import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -7,6 +10,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.Containers;
 import net.minecraft.server.level.ServerLevel;
@@ -16,7 +20,12 @@ import net.mcreator.uranium.block.entity.CellWorkbenchBlockEntity;
 
 public class CellWorkbenchBlock extends Block implements EntityBlock {
 	public CellWorkbenchBlock(BlockBehaviour.Properties properties) {
-		super(properties.sound(SoundType.METAL).strength(1.5f, 6f));
+		super(properties.sound(SoundType.METAL).strength(1.5f, 6f).noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
+	}
+
+	@Override
+	public VoxelShape getVisualShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+		return Shapes.empty();
 	}
 
 	@Override

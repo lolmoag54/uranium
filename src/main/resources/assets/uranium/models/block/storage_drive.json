@@ -1,9 +1,8 @@
 {
   "parent": "uranium:custom/storage_drive",
   "textures": {
-    "all": "uranium:block/storage_casing",
-    "particle": "uranium:block/storage_casing",
-    "0": "uranium:block/storage_casing",
-    "1": "uranium:block/storage_drive_front"
+    "all": "uranium:block/storage_drive",
+    "particle": "uranium:block/storage_drive",
+    "1": "uranium:block/storage_drive"
   }
 }

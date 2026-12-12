@@ -1,9 +1,8 @@
 {
-  "parent": "uranium:custom/storage_terminal",
+  "parent": "uranium:custom/terminal",
   "textures": {
-    "all": "uranium:block/storage_casing",
-    "particle": "uranium:block/storage_casing",
-    "0": "uranium:block/storage_casing",
-    "1": "uranium:block/storage_terminal_front"
+    "all": "uranium:block/terminal",
+    "particle": "uranium:block/terminal",
+    "1": "uranium:block/terminal"
   }
 }

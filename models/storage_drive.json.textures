@@ -3,8 +3,7 @@
     "default": {
       "name": "default",
       "map": {
-        "0": "storage_casing",
-        "1": "storage_drive_front"
+        "1": "storage_drive"
       }
     }
   }
