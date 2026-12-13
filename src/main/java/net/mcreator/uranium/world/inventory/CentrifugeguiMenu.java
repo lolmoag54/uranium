@@ -26,6 +26,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.core.BlockPos;
 
 import net.mcreator.uranium.init.UraniumModMenus;
+import net.mcreator.uranium.init.UraniumModItems;
 
 import java.util.function.Supplier;
 import java.util.Map;
@@ -97,6 +98,11 @@ public class CentrifugeguiMenu extends AbstractContainerMenu implements UraniumM
 			private final int slot = 0;
 			private int x = CentrifugeguiMenu.this.x;
 			private int y = CentrifugeguiMenu.this.y;
+
+			@Override
+			public boolean mayPlace(ItemStack stack) {
+				return UraniumModItems.URANIUMHEXAFLUORIDE.get() == stack.getItem();
+			}
 		}));
 		this.customSlots.put(1, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 1, 126, 27) {
 			private final int slot = 1;

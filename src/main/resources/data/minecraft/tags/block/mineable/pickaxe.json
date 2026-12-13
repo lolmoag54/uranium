@@ -51,9 +51,9 @@
     "uranium:storage_cable_sew",
     "uranium:leachingvat",
     "uranium:encapsulatingunit",
+    "uranium:coolantpipex",
     "uranium:io_port",
     "uranium:precipitationdryer",
-    "uranium:coolantpipex",
     "uranium:coolantpipetxcc",
     "uranium:coolantpipes",
     "uranium:coolantpipet",
@@ -82,8 +82,8 @@
     "uranium:storage_cable_sewud",
     "uranium:coolantpipelc",
     "uranium:storage_cable_nsewud",
-    "uranium:waterpump",
     "uranium:coolantpipetc",
+    "uranium:waterpump",
     "uranium:reprocessingplant",
     "uranium:rawuranium"
   ]

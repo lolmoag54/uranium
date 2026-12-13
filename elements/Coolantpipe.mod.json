@@ -87,7 +87,7 @@
     "jumpFactor": 1.0,
     "reactionToPushing": "NORMAL",
     "isNotColidable": false,
-    "soundOnStep": "METAL",
+    "soundOnStep": "COPPER",
     "isCustomSoundType": false,
     "breakSound": "",
     "fallSound": "",
