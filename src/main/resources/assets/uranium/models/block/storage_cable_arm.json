@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/storage_cable_arm",
+  "textures": {
+    "0": "uranium:block/storage_cable",
+    "particle": "uranium:block/storage_cable"
+  }
+}

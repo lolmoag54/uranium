@@ -1,0 +1,29 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:Reinforcedconcrete",
+      "CUSTOM:Lingotdeplomb",
+      "CUSTOM:Reinforcedconcrete",
+      "CUSTOM:Lingotdeplomb",
+      "CUSTOM:Zicronium",
+      "CUSTOM:Lingotdeplomb",
+      "CUSTOM:Reinforcedconcrete",
+      "CUSTOM:Coolantpipe",
+      "CUSTOM:Reinforcedconcrete"
+    ],
+    "recipeReturnStack": "CUSTOM:Reactor",
+    "name": "craft_reactor",
+    "namespace": "mod"
+  }
+}

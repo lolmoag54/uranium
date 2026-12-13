@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "uranium:leachingvat",
+    "uranium:metallurgicalfurnace",
+    "uranium:precipitationdryer",
+    "uranium:thoriumgrinder",
+    "uranium:thoriumblock"
+  ]
+}

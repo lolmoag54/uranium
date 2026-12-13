@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:Thoriumoxide"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "Blocks.BRICK_BLOCK",
+      "Items.IRON_INGOT",
+      "Blocks.BRICK_BLOCK",
+      "Blocks.BRICK_BLOCK",
+      "Blocks.BLAST_FURNACE",
+      "Blocks.BRICK_BLOCK",
+      "Blocks.BRICK_BLOCK",
+      "Items.LAVA_BUCKET",
+      "Blocks.BRICK_BLOCK"
+    ],
+    "recipeReturnStack": "CUSTOM:Metallurgicalfurnace",
+    "name": "metallurgicalfurnace_recipe",
+    "namespace": "mod"
+  }
+}

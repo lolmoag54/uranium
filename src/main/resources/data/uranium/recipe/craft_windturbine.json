@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "aba",
+    " c "
+  ],
+  "key": {
+    "a": "uranium:steel",
+    "b": "minecraft:copper_ingot",
+    "c": "uranium:thoriumingot"
+  },
+  "result": {
+    "id": "uranium:windturbine",
+    "count": 1
+  }
+}

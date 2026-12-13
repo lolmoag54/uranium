@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "PAP",
+    "SKS"
+  ],
+  "key": {
+    "S": "uranium:steel",
+    "G": "minecraft:glass_pane",
+    "P": "uranium:prossesor",
+    "A": "uranium:random_acces_memory",
+    "K": "uranium:storage_cable"
+  },
+  "result": {
+    "id": "uranium:storage_terminal",
+    "count": 1
+  }
+}

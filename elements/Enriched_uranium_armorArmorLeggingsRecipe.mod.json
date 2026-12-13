@@ -14,8 +14,8 @@
     "craftingBookCategory": "EQUIPMENT",
     "recipeShapeless": false,
     "smithingInputStack": "CUSTOM:UraniumArmor.legs",
-    "smithingInputAdditionStack": "CUSTOM:Insulateduranium",
-    "smithingInputTemplateStack": "",
+    "smithingInputAdditionStack": "CUSTOM:Enricheduranium",
+    "smithingInputTemplateStack": "CUSTOM:Insulateduranium",
     "smithingReturnStack": "CUSTOM:Enriched_uranium_armorArmor.legs",
     "name": "enriched_uranium_armor_armor_leggings_recipe",
     "namespace": "mod"

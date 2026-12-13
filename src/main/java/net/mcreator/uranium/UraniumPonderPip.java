@@ -54,8 +54,10 @@ public final class UraniumPonderPip {
      * Z(180 deg) pour remettre le Y vers le haut dans le repere GUI (comme InventoryScreen), puis pitch (X), puis yaw (Y).
      */
     public static Quaternionf cameraRotation(float yawDeg, float pitchDeg) {
+        // Pitch NEGATIF : apres rotateZ(PI) et le scale(s, s, -s) du PiP, l'observateur est du cote -Z ; un pitch positif
+        // faisait regarder la scene PAR EN DESSOUS (bug 2026-12-08 : blocs caches sous la plateforme).
         return new Quaternionf().rotateZ((float) Math.PI)
-                .rotateX((float) Math.toRadians(pitchDeg))
+                .rotateX((float) Math.toRadians(-pitchDeg))
                 .rotateY((float) Math.toRadians(yawDeg));
     }
 

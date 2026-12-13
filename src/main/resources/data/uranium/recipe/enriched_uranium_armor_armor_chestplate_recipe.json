@@ -1,8 +1,8 @@
 {
   "type": "minecraft:smithing_transform",
-  "template": [],
+  "template": "uranium:insulateduranium",
   "base": "uranium:uranium_armor_chestplate",
-  "addition": "uranium:insulateduranium",
+  "addition": "uranium:enricheduranium",
   "result": {
     "id": "uranium:enriched_uranium_armor_armor_chestplate"
   }

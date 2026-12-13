@@ -1,0 +1,29 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "Blocks.GLASS",
+      "Blocks.GLASS",
+      "Blocks.GLASS",
+      "CUSTOM:Steel",
+      "Blocks.CAULDRON",
+      "CUSTOM:Steel",
+      "CUSTOM:Steel",
+      "Items.REDSTONE",
+      "CUSTOM:Steel"
+    ],
+    "recipeReturnStack": "CUSTOM:Crystallizer",
+    "name": "craft_crystallizer",
+    "namespace": "mod"
+  }
+}

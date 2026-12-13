@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "uranium:block/metallurgicalfurnace"
+    },
+    "facing=east": {
+      "model": "uranium:block/metallurgicalfurnace",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "uranium:block/metallurgicalfurnace",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "uranium:block/metallurgicalfurnace",
+      "y": 270
+    }
+  }
+}

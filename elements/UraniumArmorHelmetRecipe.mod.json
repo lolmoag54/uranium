@@ -6,7 +6,7 @@
     "recipeRetstackSize": 1,
     "group": "",
     "unlockingItems": [
-      "CUSTOM:UraniumIngot"
+      "CUSTOM:Insulateduranium"
     ],
     "cookingBookCategory": "MISC",
     "xpReward": 0.0,
@@ -14,12 +14,12 @@
     "craftingBookCategory": "EQUIPMENT",
     "recipeShapeless": false,
     "recipeSlots": [
-      "CUSTOM:UraniumIngot",
-      "CUSTOM:UraniumIngot",
-      "CUSTOM:UraniumIngot",
-      "CUSTOM:UraniumIngot",
+      "CUSTOM:Insulateduranium",
+      "CUSTOM:Insulateduranium",
+      "CUSTOM:Insulateduranium",
+      "CUSTOM:Insulateduranium",
       "",
-      "CUSTOM:UraniumIngot",
+      "CUSTOM:Insulateduranium",
       "",
       "",
       ""

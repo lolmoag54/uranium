@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LLL",
+    "CRC",
+    "LLL"
+  ],
+  "key": {
+    "L": "uranium:lingotdeplomb",
+    "C": "minecraft:copper_ingot",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "uranium:storage_cable",
+    "count": 8
+  }
+}

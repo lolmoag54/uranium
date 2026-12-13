@@ -1,0 +1,9 @@
+{
+  "parent": "uranium:custom/metallurgical_furnace",
+  "textures": {
+    "all": "uranium:block/thorium_machines",
+    "particle": "uranium:block/thorium_machines",
+    "0": "uranium:block/thorium_machines",
+    "1": "uranium:block/thorium_furnace_glow"
+  }
+}

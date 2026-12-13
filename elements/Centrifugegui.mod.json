@@ -75,7 +75,7 @@
         "type": "inputslot",
         "data": {
           "inputLimit": {
-            "value": ""
+            "value": "CUSTOM:Uraniumhexafluoride"
           },
           "disablePlacement": {
             "fixedValue": false

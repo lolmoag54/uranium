@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BLB",
+    "LAL",
+    "SSS"
+  ],
+  "key": {
+    "B": "minecraft:bucket",
+    "L": "minecraft:lapis_lazuli",
+    "A": "uranium:random_acces_memory",
+    "S": "uranium:steel"
+  },
+  "result": {
+    "id": "uranium:fluid_cell_4k",
+    "count": 1
+  }
+}

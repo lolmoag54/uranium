@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SHS",
+    "DMD",
+    "SHS"
+  ],
+  "key": {
+    "S": "uranium:steel",
+    "H": "minecraft:hopper",
+    "D": "uranium:dram",
+    "M": "uranium:motherboard"
+  },
+  "result": {
+    "id": "uranium:io_port",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "SCS",
+    "SSS"
+  ],
+  "key": {
+    "P": "uranium:prossesor",
+    "S": "uranium:steel",
+    "C": "minecraft:crafting_table"
+  },
+  "result": {
+    "id": "uranium:cell_workbench",
+    "count": 1
+  }
+}

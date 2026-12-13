@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "uranium:engravedsilicon",
+    "minecraft:gold_ingot",
+    "minecraft:lava_bucket"
+  ],
+  "result": {
+    "id": "uranium:overflow_card",
+    "count": 1
+  }
+}

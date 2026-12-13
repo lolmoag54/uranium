@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "aca",
+    "ada"
+  ],
+  "key": {
+    "a": "minecraft:iron_ingot",
+    "b": "minecraft:glass",
+    "c": "minecraft:cauldron",
+    "d": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "uranium:leachingvat",
+    "count": 1
+  }
+}

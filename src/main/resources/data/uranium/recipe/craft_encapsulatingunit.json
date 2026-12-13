@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aaa"
+  ],
+  "key": {
+    "a": "uranium:steel",
+    "b": "minecraft:piston",
+    "c": "minecraft:glass",
+    "d": "uranium:prossesor"
+  },
+  "result": {
+    "id": "uranium:encapsulatingunit",
+    "count": 1
+  }
+}

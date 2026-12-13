@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/antenne",
+  "textures": {
+    "all": "uranium:block/antenne",
+    "particle": "uranium:block/antenne",
+    "1": "uranium:block/antenne"
+  }
+}

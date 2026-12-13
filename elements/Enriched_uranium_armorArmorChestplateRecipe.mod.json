@@ -14,8 +14,8 @@
     "craftingBookCategory": "EQUIPMENT",
     "recipeShapeless": false,
     "smithingInputStack": "CUSTOM:UraniumArmor.body",
-    "smithingInputAdditionStack": "CUSTOM:Insulateduranium",
-    "smithingInputTemplateStack": "",
+    "smithingInputAdditionStack": "CUSTOM:Enricheduranium",
+    "smithingInputTemplateStack": "CUSTOM:Insulateduranium",
     "smithingReturnStack": "CUSTOM:Enriched_uranium_armorArmor.body",
     "name": "enriched_uranium_armor_armor_chestplate_recipe",
     "namespace": "mod"

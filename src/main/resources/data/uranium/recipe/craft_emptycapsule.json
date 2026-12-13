@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "b b",
+    " a "
+  ],
+  "key": {
+    "a": "minecraft:glass",
+    "b": "uranium:lingotdeplomb"
+  },
+  "result": {
+    "id": "uranium:emptycapsule",
+    "count": 4
+  }
+}

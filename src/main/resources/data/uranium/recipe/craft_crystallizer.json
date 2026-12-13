@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bcb",
+    "bdb"
+  ],
+  "key": {
+    "a": "minecraft:glass",
+    "b": "uranium:steel",
+    "c": "minecraft:cauldron",
+    "d": "minecraft:redstone"
+  },
+  "result": {
+    "id": "uranium:crystallizer",
+    "count": 1
+  }
+}

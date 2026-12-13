@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "uranium:steel",
+    "uranium:prossesor",
+    "minecraft:hopper",
+    "minecraft:sticky_piston"
+  ],
+  "result": {
+    "id": "uranium:import_bus",
+    "count": 1
+  }
+}

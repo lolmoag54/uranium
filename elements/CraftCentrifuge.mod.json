@@ -1,0 +1,29 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:Steel",
+      "Blocks.GLASS",
+      "CUSTOM:Steel",
+      "CUSTOM:Thoriumingot",
+      "Items.REDSTONE",
+      "CUSTOM:Thoriumingot",
+      "CUSTOM:Steel",
+      "CUSTOM:Reinforcedconcrete",
+      "CUSTOM:Steel"
+    ],
+    "recipeReturnStack": "CUSTOM:Centrifuge",
+    "name": "craft_centrifuge",
+    "namespace": "mod"
+  }
+}
