@@ -30,5 +30,5 @@
       }
     }
   },
-  "parent": "uranium:adv_enriched"
+  "parent": "uranium:deleted_mod_element"
 }

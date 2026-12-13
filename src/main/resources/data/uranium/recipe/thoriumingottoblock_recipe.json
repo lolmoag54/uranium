@@ -7,10 +7,10 @@
     "aaa"
   ],
   "key": {
-    "a": "uranium:thoriumingot"
+    "a": "uranium:deleted_mod_element"
   },
   "result": {
-    "id": "uranium:thoriumblock",
+    "id": "uranium:deleted_mod_element",
     "count": 1
   }
 }

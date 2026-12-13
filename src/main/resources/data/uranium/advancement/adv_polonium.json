@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "uranium:poloniumingot"
+      "id": "uranium:deleted_mod_element"
     },
     "title": {
       "translate": "advancements.adv_polonium.title"
@@ -20,7 +20,7 @@
       "conditions": {
         "items": [
           {
-            "items": "uranium:poloniumingot",
+            "items": "uranium:deleted_mod_element",
             "count": {
               "min": 1,
               "max": 64

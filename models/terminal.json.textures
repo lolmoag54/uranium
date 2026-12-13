@@ -3,8 +3,7 @@
     "default": {
       "name": "default",
       "map": {
-        "0": "access_point",
-        "1": "access_point_antenna"
+        "1": "terminal"
       }
     }
   }

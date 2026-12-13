@@ -32,7 +32,7 @@ public class CoolantpipeLTBlock extends Block implements EntityBlock {
 	private final Function<BlockState, VoxelShape> shapes = this.makeShapes();
 
 	public CoolantpipeLTBlock(BlockBehaviour.Properties properties) {
-		super(properties.sound(SoundType.METAL).strength(2f, 6f).noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
+		super(properties.sound(SoundType.COPPER).strength(2f, 6f).noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
 		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
 	}
 

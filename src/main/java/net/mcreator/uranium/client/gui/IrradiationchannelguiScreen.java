@@ -1,22 +1,5 @@
 package net.mcreator.uranium.client.gui;
 
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.util.Mth;
-import net.minecraft.resources.Identifier;
-import net.minecraft.network.chat.Component;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-
-import net.mcreator.uranium.world.inventory.IrradiationchannelguiMenu;
-import net.mcreator.uranium.procedures.IrradiationchannelprogressProcedure;
-import net.mcreator.uranium.init.UraniumModScreens;
-
-import com.mojang.blaze3d.platform.InputConstants;
-
 public class IrradiationchannelguiScreen extends AbstractContainerScreen<IrradiationchannelguiMenu> implements UraniumModScreens.ScreenAccessor {
 	private final Level world;
 	private final int x, y, z;
@@ -51,7 +34,7 @@ public class IrradiationchannelguiScreen extends AbstractContainerScreen<Irradia
 		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SPRITE_0, this.leftPos + -1, this.topPos + 0, 0, 0, 176, 176, 176, 176);
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SPRITE_1, this.leftPos + 85, this.topPos + 37, 0, Mth.clamp((int) IrradiationchannelprogressProcedure.execute(world, x, y, z) * 38, 0, 304), 38, 38, 38, 342);
+		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SPRITE_1, this.leftPos + 85, this.topPos + 37, 0, 0, 38, 38, 38, 342);
 	}
 
 	@Override

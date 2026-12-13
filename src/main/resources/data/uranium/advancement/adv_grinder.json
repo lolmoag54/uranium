@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "uranium:thoriumgrinder"
+      "id": "uranium:deleted_mod_element"
     },
     "title": {
       "translate": "advancements.adv_grinder.title"
@@ -20,7 +20,7 @@
       "conditions": {
         "items": [
           {
-            "items": "uranium:thoriumgrinder",
+            "items": "uranium:deleted_mod_element",
             "count": {
               "min": 1,
               "max": 64
@@ -30,5 +30,5 @@
       }
     }
   },
-  "parent": "uranium:adv_thorium"
+  "parent": "uranium:deleted_mod_element"
 }

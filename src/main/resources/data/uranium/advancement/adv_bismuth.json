@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "uranium:bismuthingot"
+      "id": "uranium:deleted_mod_element"
     },
     "title": {
       "translate": "advancements.adv_bismuth.title"
@@ -20,7 +20,7 @@
       "conditions": {
         "items": [
           {
-            "items": "uranium:bismuthingot",
+            "items": "uranium:deleted_mod_element",
             "count": {
               "min": 1,
               "max": 64

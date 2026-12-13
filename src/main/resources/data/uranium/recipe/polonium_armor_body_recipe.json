@@ -7,10 +7,10 @@
     "aaa"
   ],
   "key": {
-    "a": "uranium:poloniumingot"
+    "a": "uranium:deleted_mod_element"
   },
   "result": {
-    "id": "uranium:polonium_armor_chestplate",
+    "id": "uranium:deleted_mod_element_chestplate",
     "count": 1
   }
 }

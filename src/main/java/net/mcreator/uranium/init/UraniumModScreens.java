@@ -14,10 +14,6 @@ import net.mcreator.uranium.client.gui.*;
 public class UraniumModScreens {
 	@SubscribeEvent
 	public static void clientLoad(RegisterMenuScreensEvent event) {
-		event.register(UraniumModMenus.IRRADIATIONCHANNELGUI.get(), IrradiationchannelguiScreen::new);
-		event.register(UraniumModMenus.POLONIUMDISSOLVERGUI.get(), PoloniumdissolverguiScreen::new);
-		event.register(UraniumModMenus.DEPOSITIONCELLGUI.get(), DepositioncellguiScreen::new);
-		event.register(UraniumModMenus.SUBLIMATIONFURNACEGUI.get(), SublimationfurnaceguiScreen::new);
 		event.register(UraniumModMenus.ENCAPSULATINGUNITGUI.get(), EncapsulatingunitguiScreen::new);
 		event.register(UraniumModMenus.XR_FANALYSERGUI.get(), XRFanalyserguiScreen::new);
 		event.register(UraniumModMenus.CENTRIFUGEGUI.get(), CentrifugeguiScreen::new);
@@ -34,6 +30,10 @@ public class UraniumModScreens {
 		event.register(UraniumModMenus.LEACHINGVATGUI.get(), LeachingvatguiScreen::new);
 		event.register(UraniumModMenus.PRECIPITATIONDRYERGUI.get(), PrecipitationdryerguiScreen::new);
 		event.register(UraniumModMenus.METALLURGICALFURNACEGUI.get(), MetallurgicalfurnaceguiScreen::new);
+		event.register(UraniumModMenus.SUBLIMATIONFURNACEGUI.get(), SublimationfurnaceguiScreen::new);
+		event.register(UraniumModMenus.POLONIUMDISSOLVERGUI.get(), PoloniumdissolverguiScreen::new);
+		event.register(UraniumModMenus.IRRADIATIONCHANNELGUI.get(), IrradiationchannelguiScreen::new);
+		event.register(UraniumModMenus.DEPOSITIONCELLGUI.get(), DepositioncellguiScreen::new);
 	}
 
 	public interface ScreenAccessor {
