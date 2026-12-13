@@ -3,6 +3,7 @@
   "values": [
     "uranium:uranium_armor_helmet",
     "uranium:enriched_uranium_armor_armor_helmet",
+    "uranium:polonium_armor_helmet",
     "uranium:thorium_armor_helmet"
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aba"
+  ],
+  "key": {
+    "a": "uranium:steel",
+    "b": "minecraft:copper_ingot",
+    "c": "minecraft:glass",
+    "d": "uranium:prossesor"
+  },
+  "result": {
+    "id": "uranium:depositioncell",
+    "count": 1
+  }
+}

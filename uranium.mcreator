@@ -1,6 +1,925 @@
 {
   "mod_elements": [
     {
+      "name": "Rawbismuth",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "rawbismuth",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/RawbismuthItem.java",
+          "src/main/resources/assets/uranium/models/item/rawbismuth.json",
+          "src/main/resources/assets/uranium/items/rawbismuth.json"
+        ]
+      },
+      "path": "~/minerais/Polonium"
+    },
+    {
+      "name": "Bismuthingot",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "bismuthingot",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/BismuthingotItem.java",
+          "src/main/resources/assets/uranium/models/item/bismuthingot.json",
+          "src/main/resources/assets/uranium/items/bismuthingot.json"
+        ]
+      },
+      "path": "~/minerais/Polonium"
+    },
+    {
+      "name": "Bismuthtarget",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "bismuthtarget",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/bismuthtarget.json",
+          "src/main/java/net/mcreator/uranium/item/BismuthtargetItem.java",
+          "src/main/resources/assets/uranium/models/item/bismuthtarget.json"
+        ]
+      },
+      "path": "~/minerais/Polonium"
+    },
+    {
+      "name": "Irradiatedtarget",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "irradiatedtarget",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/irradiatedtarget.json",
+          "src/main/resources/assets/uranium/items/irradiatedtarget.json",
+          "src/main/java/net/mcreator/uranium/item/IrradiatedtargetItem.java"
+        ]
+      },
+      "path": "~/minerais/Polonium"
+    },
+    {
+      "name": "Poloniumnitrate",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "poloniumnitrate",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/PoloniumnitrateItem.java",
+          "src/main/resources/assets/uranium/items/poloniumnitrate.json",
+          "src/main/resources/assets/uranium/models/item/poloniumnitrate.json"
+        ]
+      },
+      "path": "~/minerais/Polonium"
+    },
+    {
+      "name": "Poloniumplatedcopper",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "poloniumplatedcopper",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/poloniumplatedcopper.json",
+          "src/main/resources/assets/uranium/models/item/poloniumplatedcopper.json",
+          "src/main/java/net/mcreator/uranium/item/PoloniumplatedcopperItem.java"
+        ]
+      },
+      "path": "~/minerais/Polonium"
+    },
+    {
+      "name": "Poloniumingot",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "poloniumingot",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/PoloniumingotItem.java",
+          "src/main/resources/assets/uranium/items/poloniumingot.json",
+          "src/main/resources/assets/uranium/models/item/poloniumingot.json"
+        ]
+      },
+      "path": "~/minerais/Polonium"
+    },
+    {
+      "name": "Bismuthiniteore",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "bismuthiniteore",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/bismuthiniteore.json",
+          "src/main/java/net/mcreator/uranium/block/BismuthiniteoreBlock.java",
+          "src/main/resources/data/uranium/worldgen/configured_feature/bismuthiniteore.json",
+          "src/main/resources/assets/uranium/models/item/bismuthiniteore.json",
+          "src/main/resources/assets/uranium/items/bismuthiniteore.json",
+          "src/main/resources/assets/uranium/models/block/bismuthiniteore.json",
+          "src/main/resources/assets/uranium/blockstates/bismuthiniteore.json",
+          "src/main/resources/data/uranium/worldgen/placed_feature/bismuthiniteore.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/bismuthiniteore_biome_modifier.json"
+        ]
+      },
+      "path": "~/minerais/Polonium"
+    },
+    {
+      "name": "BismuthiniteoreDeepslate",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "bismuthiniteore_deepslate",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/placed_feature/bismuthiniteore_deepslate.json",
+          "src/main/java/net/mcreator/uranium/block/BismuthiniteoreDeepslateBlock.java",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/bismuthiniteore_deepslate_biome_modifier.json",
+          "src/main/resources/assets/uranium/blockstates/bismuthiniteore_deepslate.json",
+          "src/main/resources/assets/uranium/models/item/bismuthiniteore_deepslate.json",
+          "src/main/resources/assets/uranium/items/bismuthiniteore_deepslate.json",
+          "src/main/resources/data/uranium/worldgen/configured_feature/bismuthiniteore_deepslate.json",
+          "src/main/resources/data/uranium/loot_table/blocks/bismuthiniteore_deepslate.json",
+          "src/main/resources/assets/uranium/models/block/bismuthiniteore_deepslate.json"
+        ]
+      },
+      "path": "~/minerais/Polonium"
+    },
+    {
+      "name": "Poloniumblock",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "poloniumblock",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/poloniumblock.json",
+          "src/main/java/net/mcreator/uranium/block/PoloniumblockBlock.java",
+          "src/main/resources/assets/uranium/models/item/poloniumblock.json",
+          "src/main/resources/assets/uranium/blockstates/poloniumblock.json",
+          "src/main/resources/assets/uranium/models/block/poloniumblock.json",
+          "src/main/resources/data/uranium/loot_table/blocks/poloniumblock.json"
+        ]
+      },
+      "path": "~/minerais/Polonium"
+    },
+    {
+      "name": "Irradiationchannel",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "irradiationchannel",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/block/irradiationchannel.json",
+          "src/main/resources/assets/uranium/items/irradiationchannel.json",
+          "src/main/resources/assets/uranium/models/item/irradiationchannel.json",
+          "src/main/java/net/mcreator/uranium/block/IrradiationchannelBlock.java",
+          "src/main/resources/assets/uranium/blockstates/irradiationchannel.json",
+          "src/main/java/net/mcreator/uranium/block/entity/IrradiationchannelBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/irradiationchannel.json"
+        ]
+      },
+      "path": "~/machines/polonium"
+    },
+    {
+      "name": "Irradiationchannelgui",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "irradiationchannelgui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/client/gui/IrradiationchannelguiScreen.java",
+          "src/main/java/net/mcreator/uranium/world/inventory/IrradiationchannelguiMenu.java"
+        ]
+      },
+      "path": "~/machines/polonium"
+    },
+    {
+      "name": "Irradiationchanneltick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "irradiationchanneltick",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/IrradiationchanneltickProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ]
+      },
+      "path": "~/machines/polonium"
+    },
+    {
+      "name": "Irradiationchannelprogress",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "irradiationchannelprogress",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/IrradiationchannelprogressProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "number"
+      },
+      "path": "~/machines/polonium"
+    },
+    {
+      "name": "Poloniumdissolver",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "poloniumdissolver",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/poloniumdissolver.json",
+          "src/main/java/net/mcreator/uranium/block/PoloniumdissolverBlock.java",
+          "src/main/resources/assets/uranium/models/item/poloniumdissolver.json",
+          "src/main/resources/assets/uranium/blockstates/poloniumdissolver.json",
+          "src/main/java/net/mcreator/uranium/block/entity/PoloniumdissolverBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/poloniumdissolver.json",
+          "src/main/resources/assets/uranium/models/block/poloniumdissolver.json"
+        ]
+      },
+      "path": "~/machines/polonium"
+    },
+    {
+      "name": "Poloniumdissolvergui",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "poloniumdissolvergui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/client/gui/PoloniumdissolverguiScreen.java",
+          "src/main/java/net/mcreator/uranium/world/inventory/PoloniumdissolverguiMenu.java"
+        ]
+      },
+      "path": "~/machines/polonium"
+    },
+    {
+      "name": "Poloniumdissolvertick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "poloniumdissolvertick",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/PoloniumdissolvertickProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ]
+      },
+      "path": "~/machines/polonium"
+    },
+    {
+      "name": "Poloniumdissolverprogress",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "poloniumdissolverprogress",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/PoloniumdissolverprogressProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "number"
+      },
+      "path": "~/machines/polonium"
+    },
+    {
+      "name": "Depositioncell",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "depositioncell",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/depositioncell.json",
+          "src/main/resources/assets/uranium/blockstates/depositioncell.json",
+          "src/main/resources/assets/uranium/models/block/depositioncell.json",
+          "src/main/java/net/mcreator/uranium/block/DepositioncellBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/DepositioncellBlockEntity.java",
+          "src/main/resources/assets/uranium/items/depositioncell.json",
+          "src/main/resources/data/uranium/loot_table/blocks/depositioncell.json"
+        ]
+      },
+      "path": "~/machines/polonium"
+    },
+    {
+      "name": "Depositioncellgui",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "depositioncellgui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/world/inventory/DepositioncellguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/DepositioncellguiScreen.java"
+        ]
+      },
+      "path": "~/machines/polonium"
+    },
+    {
+      "name": "Depositioncelltick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "depositioncelltick",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DepositioncelltickProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ]
+      },
+      "path": "~/machines/polonium"
+    },
+    {
+      "name": "Depositioncellprogress",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "depositioncellprogress",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DepositioncellprogressProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "number"
+      },
+      "path": "~/machines/polonium"
+    },
+    {
+      "name": "Sublimationfurnace",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "sublimationfurnace",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/sublimationfurnace.json",
+          "src/main/resources/assets/uranium/blockstates/sublimationfurnace.json",
+          "src/main/java/net/mcreator/uranium/block/entity/SublimationfurnaceBlockEntity.java",
+          "src/main/java/net/mcreator/uranium/block/SublimationfurnaceBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/sublimationfurnace.json",
+          "src/main/resources/assets/uranium/items/sublimationfurnace.json",
+          "src/main/resources/assets/uranium/models/block/sublimationfurnace.json"
+        ]
+      },
+      "path": "~/machines/polonium"
+    },
+    {
+      "name": "Sublimationfurnacegui",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "sublimationfurnacegui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/world/inventory/SublimationfurnaceguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/SublimationfurnaceguiScreen.java"
+        ]
+      },
+      "path": "~/machines/polonium"
+    },
+    {
+      "name": "Sublimationfurnacetick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "sublimationfurnacetick",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/SublimationfurnacetickProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ]
+      },
+      "path": "~/machines/polonium"
+    },
+    {
+      "name": "Sublimationfurnaceprogress",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "sublimationfurnaceprogress",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/SublimationfurnaceprogressProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "number"
+      },
+      "path": "~/machines/polonium"
+    },
+    {
+      "name": "PoloniumArmor",
+      "type": "armor",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_armor",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/equipment/polonium_armor.json",
+          "src/main/resources/assets/uranium/items/polonium_armor_helmet.json",
+          "src/main/java/net/mcreator/uranium/item/PoloniumArmorItem.java",
+          "src/main/resources/assets/uranium/models/item/polonium_armor_boots.json",
+          "src/main/resources/assets/uranium/items/polonium_armor_chestplate.json",
+          "src/main/resources/assets/uranium/items/polonium_armor_leggings.json",
+          "src/main/resources/assets/uranium/models/item/polonium_armor_chestplate.json",
+          "src/main/resources/assets/uranium/items/polonium_armor_boots.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/item/PoloniumArmorArmor.java",
+          "src/main/resources/assets/uranium/models/item/polonium_armor_leggings.json",
+          "src/main/resources/assets/uranium/models/item/polonium_armor_helmet.json"
+        ]
+      },
+      "path": "~/minerais/Polonium/armor"
+    },
+    {
+      "name": "PoloniumPickaxe",
+      "type": "tool",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_pickaxe",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/PoloniumPickaxeItem.java",
+          "src/main/resources/assets/uranium/items/polonium_pickaxe.json",
+          "src/main/resources/assets/uranium/models/item/polonium_pickaxe.json"
+        ]
+      },
+      "path": "~/minerais/Polonium/armor"
+    },
+    {
+      "name": "PoloniumAxe",
+      "type": "tool",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_axe",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/PoloniumAxeItem.java",
+          "src/main/resources/assets/uranium/models/item/polonium_axe.json",
+          "src/main/resources/assets/uranium/items/polonium_axe.json"
+        ]
+      },
+      "path": "~/minerais/Polonium/armor"
+    },
+    {
+      "name": "PoloniumSword",
+      "type": "tool",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_sword",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/PoloniumSwordItem.java",
+          "src/main/resources/assets/uranium/items/polonium_sword.json",
+          "src/main/resources/assets/uranium/models/item/polonium_sword.json"
+        ]
+      },
+      "path": "~/minerais/Polonium/armor"
+    },
+    {
+      "name": "PoloniumShovel",
+      "type": "tool",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_shovel",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/polonium_shovel.json",
+          "src/main/resources/assets/uranium/models/item/polonium_shovel.json",
+          "src/main/java/net/mcreator/uranium/item/PoloniumShovelItem.java"
+        ]
+      },
+      "path": "~/minerais/Polonium/armor"
+    },
+    {
+      "name": "PoloniumHoe",
+      "type": "tool",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_hoe",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/PoloniumHoeItem.java",
+          "src/main/resources/assets/uranium/models/item/polonium_hoe.json",
+          "src/main/resources/assets/uranium/items/polonium_hoe.json"
+        ]
+      },
+      "path": "~/minerais/Polonium/armor"
+    },
+    {
+      "name": "BismuthingotSmelting",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "bismuth_ingot_smelting",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/bismuth_ingot_smelting.json"
+        ]
+      },
+      "path": "~/minerais/Polonium"
+    },
+    {
+      "name": "BismuthtargetRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "bismuth_target_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/bismuth_target_recipe.json",
+          "src/main/resources/data/uranium/recipe/bismuth_target_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Polonium"
+    },
+    {
+      "name": "PoloniumingottoblockRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "poloniumingottoblock_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/poloniumingottoblock_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Polonium"
+    },
+    {
+      "name": "PoloniumblocktoingotRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "poloniumblocktoingot_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/poloniumblocktoingot_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Polonium"
+    },
+    {
+      "name": "PoloniumArmorHelmetRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_armor_helmet_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polonium_armor_helmet_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Polonium/armor"
+    },
+    {
+      "name": "PoloniumArmorBodyRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_armor_body_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polonium_armor_body_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Polonium/armor"
+    },
+    {
+      "name": "PoloniumArmorLeggingsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_armor_leggings_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polonium_armor_leggings_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Polonium/armor"
+    },
+    {
+      "name": "PoloniumArmorBootsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_armor_boots_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polonium_armor_boots_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Polonium/armor"
+    },
+    {
+      "name": "PoloniumPickaxeRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_pickaxe_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polonium_pickaxe_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Polonium/armor"
+    },
+    {
+      "name": "PoloniumAxeRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_axe_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polonium_axe_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Polonium/armor"
+    },
+    {
+      "name": "PoloniumSwordRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_sword_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polonium_sword_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Polonium/armor"
+    },
+    {
+      "name": "PoloniumShovelRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_shovel_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polonium_shovel_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Polonium/armor"
+    },
+    {
+      "name": "PoloniumHoeRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_hoe_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polonium_hoe_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Polonium/armor"
+    },
+    {
+      "name": "IrradiationchannelRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "irradiationchannel_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/irradiationchannel_recipe.json"
+        ]
+      },
+      "path": "~/machines/polonium"
+    },
+    {
+      "name": "PoloniumdissolverRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "poloniumdissolver_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/poloniumdissolver_recipe.json"
+        ]
+      },
+      "path": "~/machines/polonium"
+    },
+    {
+      "name": "DepositioncellRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "depositioncell_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/depositioncell_recipe.json"
+        ]
+      },
+      "path": "~/machines/polonium"
+    },
+    {
+      "name": "SublimationfurnaceRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "sublimationfurnace_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/sublimationfurnace_recipe.json"
+        ]
+      },
+      "path": "~/machines/polonium"
+    },
+    {
+      "name": "AdvBismuth",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_bismuth",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_bismuth.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvIrradiated",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_irradiated",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_irradiated.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvPolonium",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_polonium",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_polonium.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "Poloniumcreativetab",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "poloniumcreativetab",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/minerais/Polonium"
+    },
+    {
       "name": "StorageController",
       "type": "block",
       "compiles": true,
@@ -8564,7 +9483,14 @@
       "~ImportBus@CUSTOM:ImportBus",
       "~StorageTerminal@CUSTOM:StorageTerminal",
       "~StorageDrive@CUSTOM:StorageDrive",
-      "~StorageController@CUSTOM:StorageController"
+      "~StorageController@CUSTOM:StorageController",
+      "~Sublimationfurnace@CUSTOM:Sublimationfurnace",
+      "~Depositioncell@CUSTOM:Depositioncell",
+      "~Poloniumdissolver@CUSTOM:Poloniumdissolver",
+      "~Irradiationchannel@CUSTOM:Irradiationchannel",
+      "~Poloniumblock@CUSTOM:Poloniumblock",
+      "~BismuthiniteoreDeepslate@CUSTOM:BismuthiniteoreDeepslate",
+      "~Bismuthiniteore@CUSTOM:Bismuthiniteore"
     ],
     "BLOCKS:minecraft:needs_iron_tool": [
       "~Encapsulatingunit@CUSTOM:Encapsulatingunit",
@@ -8578,7 +9504,76 @@
       "~ZicronOre@CUSTOM:ZicronOre",
       "~Reactor@CUSTOM:Reactor",
       "~Crusher@CUSTOM:Crusher",
-      "~Centrifuge@CUSTOM:Centrifuge"
+      "~Centrifuge@CUSTOM:Centrifuge",
+      "~Sublimationfurnace@CUSTOM:Sublimationfurnace",
+      "~Depositioncell@CUSTOM:Depositioncell",
+      "~Poloniumdissolver@CUSTOM:Poloniumdissolver",
+      "~Irradiationchannel@CUSTOM:Irradiationchannel",
+      "~Poloniumblock@CUSTOM:Poloniumblock",
+      "~BismuthiniteoreDeepslate@CUSTOM:BismuthiniteoreDeepslate",
+      "~Bismuthiniteore@CUSTOM:Bismuthiniteore"
+    ],
+    "ITEMS:minecraft:head_armor": [
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.helmet",
+      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.helmet",
+      "~UraniumArmor@CUSTOM:UraniumArmor.helmet",
+      "~PoloniumArmor@CUSTOM:PoloniumArmor.helmet"
+    ],
+    "ITEMS:minecraft:chest_armor": [
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.body",
+      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.body",
+      "~UraniumArmor@CUSTOM:UraniumArmor.body",
+      "~PoloniumArmor@CUSTOM:PoloniumArmor.body"
+    ],
+    "ITEMS:minecraft:leg_armor": [
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.legs",
+      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.legs",
+      "~UraniumArmor@CUSTOM:UraniumArmor.legs",
+      "~PoloniumArmor@CUSTOM:PoloniumArmor.legs"
+    ],
+    "ITEMS:minecraft:foot_armor": [
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.boots",
+      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.boots",
+      "~UraniumArmor@CUSTOM:UraniumArmor.boots",
+      "~PoloniumArmor@CUSTOM:PoloniumArmor.boots"
+    ],
+    "ITEMS:uranium:polonium_armor_repair_items": [
+      "~PoloniumArmor@CUSTOM:Poloniumingot"
+    ],
+    "ITEMS:minecraft:pickaxes": [
+      "~UraniumPickaxe@CUSTOM:UraniumPickaxe",
+      "~PoloniumPickaxe@CUSTOM:PoloniumPickaxe"
+    ],
+    "ITEMS:uranium:polonium_pickaxe_repair_items": [
+      "~PoloniumPickaxe@CUSTOM:Poloniumingot"
+    ],
+    "ITEMS:minecraft:axes": [
+      "~UraniumAxe@CUSTOM:UraniumAxe",
+      "~PoloniumAxe@CUSTOM:PoloniumAxe"
+    ],
+    "ITEMS:uranium:polonium_axe_repair_items": [
+      "~PoloniumAxe@CUSTOM:Poloniumingot"
+    ],
+    "ITEMS:minecraft:swords": [
+      "~UraniumSword@CUSTOM:UraniumSword",
+      "~PoloniumSword@CUSTOM:PoloniumSword"
+    ],
+    "ITEMS:uranium:polonium_sword_repair_items": [
+      "~PoloniumSword@CUSTOM:Poloniumingot"
+    ],
+    "ITEMS:minecraft:shovels": [
+      "~UraniumShovel@CUSTOM:UraniumShovel",
+      "~PoloniumShovel@CUSTOM:PoloniumShovel"
+    ],
+    "ITEMS:uranium:polonium_shovel_repair_items": [
+      "~PoloniumShovel@CUSTOM:Poloniumingot"
+    ],
+    "ITEMS:minecraft:hoes": [
+      "~UraniumHoe@CUSTOM:UraniumHoe",
+      "~PoloniumHoe@CUSTOM:PoloniumHoe"
+    ],
+    "ITEMS:uranium:polonium_hoe_repair_items": [
+      "~PoloniumHoe@CUSTOM:Poloniumingot"
     ],
     "BLOCKS:minecraft:replaceable": [
       "~Sulfuricacid@CUSTOM:Sulfuricacid"
@@ -8601,41 +9596,6 @@
     ],
     "ITEMS:minecraft:enchantable/durability": [
       "~SteelHammer@CUSTOM:SteelHammer"
-    ],
-    "ITEMS:minecraft:pickaxes": [
-      "~UraniumPickaxe@CUSTOM:UraniumPickaxe"
-    ],
-    "ITEMS:minecraft:axes": [
-      "~UraniumAxe@CUSTOM:UraniumAxe"
-    ],
-    "ITEMS:minecraft:swords": [
-      "~UraniumSword@CUSTOM:UraniumSword"
-    ],
-    "ITEMS:minecraft:shovels": [
-      "~UraniumShovel@CUSTOM:UraniumShovel"
-    ],
-    "ITEMS:minecraft:hoes": [
-      "~UraniumHoe@CUSTOM:UraniumHoe"
-    ],
-    "ITEMS:minecraft:head_armor": [
-      "~ThoriumArmor@CUSTOM:ThoriumArmor.helmet",
-      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.helmet",
-      "~UraniumArmor@CUSTOM:UraniumArmor.helmet"
-    ],
-    "ITEMS:minecraft:chest_armor": [
-      "~ThoriumArmor@CUSTOM:ThoriumArmor.body",
-      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.body",
-      "~UraniumArmor@CUSTOM:UraniumArmor.body"
-    ],
-    "ITEMS:minecraft:leg_armor": [
-      "~ThoriumArmor@CUSTOM:ThoriumArmor.legs",
-      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.legs",
-      "~UraniumArmor@CUSTOM:UraniumArmor.legs"
-    ],
-    "ITEMS:minecraft:foot_armor": [
-      "~ThoriumArmor@CUSTOM:ThoriumArmor.boots",
-      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.boots",
-      "~UraniumArmor@CUSTOM:UraniumArmor.boots"
     ],
     "BLOCKS:minecraft:needs_stone_tool": [
       "~Metallurgicalfurnace@CUSTOM:Metallurgicalfurnace",
@@ -9014,7 +9974,56 @@
       "item.uranium.storage_cable_nswd": "Storage Cable",
       "item.uranium.storage_cable_ewud": "Storage Cable",
       "item.uranium.storage_cable_sewud": "Storage Cable",
-      "item.uranium.storage_cable_nsewud": "Storage Cable"
+      "item.uranium.storage_cable_nsewud": "Storage Cable",
+      "item.uranium.rawbismuth": "Raw Bismuth",
+      "item.uranium.bismuthingot": "Bismuth Ingot",
+      "item.uranium.bismuthtarget": "Bismuth Target",
+      "item.uranium.irradiatedtarget": "Irradiated Bismuth Target",
+      "item.uranium.poloniumnitrate": "Bismuth-Polonium Nitrate",
+      "item.uranium.poloniumplatedcopper": "Polonium-Plated Copper",
+      "item.uranium.poloniumingot": "Polonium Ingot",
+      "block.uranium.bismuthiniteore": "Bismuthinite Ore",
+      "item.uranium.bismuthiniteore": "Bismuthinite Ore",
+      "block.uranium.bismuthiniteore_deepslate": "Deepslate Bismuthinite Ore",
+      "item.uranium.bismuthiniteore_deepslate": "Deepslate Bismuthinite Ore",
+      "block.uranium.poloniumblock": "Block of Polonium",
+      "item.uranium.poloniumblock": "Block of Polonium",
+      "block.uranium.irradiationchannel": "Irradiation Channel",
+      "item.uranium.irradiationchannel": "Irradiation Channel",
+      "gui.uranium.irradiationchannelgui.label_title": "IRRADIATION CHANNEL",
+      "block.uranium.poloniumdissolver": "Target Dissolver",
+      "item.uranium.poloniumdissolver": "Target Dissolver",
+      "gui.uranium.poloniumdissolvergui.label_title": "TARGET DISSOLVER",
+      "gui.uranium.poloniumdissolvergui.label_fe": "FE",
+      "gui.uranium.poloniumdissolvergui.label_in0": "Target",
+      "gui.uranium.poloniumdissolvergui.label_in1": "HNO3",
+      "block.uranium.depositioncell": "Deposition Cell",
+      "item.uranium.depositioncell": "Deposition Cell",
+      "gui.uranium.depositioncellgui.label_title": "DEPOSITION CELL",
+      "gui.uranium.depositioncellgui.label_fe": "FE",
+      "gui.uranium.depositioncellgui.label_in0": "Sol.",
+      "gui.uranium.depositioncellgui.label_in1": "Cu",
+      "block.uranium.sublimationfurnace": "Vacuum Sublimation Furnace",
+      "item.uranium.sublimationfurnace": "Vacuum Sublimation Furnace",
+      "gui.uranium.sublimationfurnacegui.label_title": "SUBLIMATION FURNACE",
+      "gui.uranium.sublimationfurnacegui.label_fe": "FE",
+      "gui.uranium.sublimationfurnacegui.label_in0": "Plated",
+      "item.uranium.polonium_armor_helmet": "Polonium Helmet",
+      "item.uranium.polonium_armor_chestplate": "Polonium Chestplate",
+      "item.uranium.polonium_armor_leggings": "Polonium Leggings",
+      "item.uranium.polonium_armor_boots": "Polonium Boots",
+      "item.uranium.polonium_pickaxe": "Polonium Pickaxe",
+      "item.uranium.polonium_axe": "Polonium Axe",
+      "item.uranium.polonium_sword": "Polonium Sword",
+      "item.uranium.polonium_shovel": "Polonium Shovel",
+      "item.uranium.polonium_hoe": "Polonium Hoe",
+      "advancements.adv_bismuth.title": "Pink Metal",
+      "advancements.adv_bismuth.descr": "Smelt a bismuth ingot",
+      "advancements.adv_irradiated.title": "Neutron Bath",
+      "advancements.adv_irradiated.descr": "Irradiate a bismuth target next to a running reactor",
+      "advancements.adv_polonium.title": "Curie\u0027s Second Element",
+      "advancements.adv_polonium.descr": "Sublimate a polonium ingot",
+      "item_group.uranium.poloniumcreativetab": "Polonium"
     }
   },
   "metadata": {
@@ -9118,6 +10127,10 @@
           {
             "name": "thorium",
             "children": []
+          },
+          {
+            "name": "polonium",
+            "children": []
           }
         ]
       },
@@ -9185,6 +10198,15 @@
           },
           {
             "name": "Thorium",
+            "children": [
+              {
+                "name": "armor",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Polonium",
             "children": [
               {
                 "name": "armor",

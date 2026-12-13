@@ -108,14 +108,15 @@ public final class UraniumTechTree {
     public static final class TechTree {
         public static final String MODID = "uranium";
 
-        // Ordre de progression : Metals (1) -> Thorium (2) -> Uranium (3) -> Radium (4) -> Plutonium (5)
+        // Ordre de progression : Metals (1) -> Thorium (2) -> Uranium (3) -> Radium (4) -> Polonium (5, UM-7) -> Plutonium (6)
         // Les colonnes des noeuds sont locales a chaque systeme ; off() ajoute le decalage pour aligner les systemes de gauche a droite.
         public static final TechSystem SYS_METALS    = new TechSystem("metals",    "Metals",    0xFF9AA4B0, "steel",                  1);
         public static final TechSystem SYS_THORIUM   = new TechSystem("thorium",   "Thorium",   0xFF4DA3FF, "thoriumboss_spawn_egg", 2);
         public static final TechSystem SYS_RADIUM    = new TechSystem("radium",    "Radium",    0xFF47E5A6, "radiferouscrystal", 4);
         public static final TechSystem SYS_URANIUM   = new TechSystem("uranium",   "Uranium",   0xFF7BE83A, "enricheduranium",   3);
-        public static final TechSystem SYS_PLUTONIUM = new TechSystem("plutonium", "Plutonium", 0xFFFF6A4D, "plutoniumdioxide",  5);
-        public static final List<TechSystem> SYSTEMS = List.of(SYS_METALS, SYS_THORIUM, SYS_URANIUM, SYS_RADIUM, SYS_PLUTONIUM);
+        public static final TechSystem SYS_PLUTONIUM = new TechSystem("plutonium", "Plutonium", 0xFFFF6A4D, "plutoniumdioxide",  6);
+        public static final TechSystem SYS_POLONIUM  = new TechSystem("polonium",  "Polonium",  0xFFB58CFF, "poloniumingot",     5);
+        public static final List<TechSystem> SYSTEMS = List.of(SYS_METALS, SYS_THORIUM, SYS_URANIUM, SYS_RADIUM, SYS_POLONIUM, SYS_PLUTONIUM);
 
         static final Category MINERAI    = new Category("ores",       "Ores",      0xFF2FC4B2);
         static final Category MATIERE    = new Category("materials",  "Materials", 0xFF6FCF3A);
@@ -193,11 +194,11 @@ public final class UraniumTechTree {
             add("valid_capsule", "radiferouscapsuleanalysed", "Validated capsule", "Radiferous capsule that passed the XRF analysis.", 12, 1, NUCLEAIRE, SYS_RADIUM, "xrf");
             add("invalid_capsule", "invalidradiferouscapsule", "Invalid capsule", "Radiferous capsule that failed the XRF analysis.", 12, 3, MATIERE, SYS_RADIUM, "xrf");
 
-            // Fin de la branche Radium (pour l'instant) : minerai de radium brut, puis chasse pour passer au Plutonium
+            // Fin de la branche Radium : minerai de radium brut, puis chasse pour passer au Polonium (UM-7)
             add("pitch_ore", "rawradiumore", "Raw radium ore", "Radioactive ore.", 13, 2, MINERAI, SYS_RADIUM, "valid_capsule");
-            kill("gate_radium", "crystalstag_spawn_egg", "Crystal stag hunt", "Defeat a crystal stag to unlock the plutonium tier.", 14, 2, NUCLEAIRE, SYS_RADIUM, "crystalstag", "pitch_ore");
+            kill("gate_radium", "crystalstag_spawn_egg", "Crystal stag hunt", "Defeat a crystal stag to unlock the polonium tier.", 14, 2, NUCLEAIRE, SYS_RADIUM, "crystalstag", "pitch_ore");
 
-            // Reseau de stockage (ticket UM-5, 2026-12-09) : branche bonus sous la RAM, ne bloque pas le Plutonium.
+            // Reseau de stockage (ticket UM-5, 2026-12-09) : branche bonus sous la RAM, ne bloque pas le Polonium.
             bonus("st_board", "motherboard", "Motherboard", "Main board of computers and of the storage controller.", 8, 5, MACHINE, SYS_RADIUM, "ram");
             bonus("st_dram", "dram", "DRAM", "Memory chip. The core of the 1k storage cells.", 8, 6, MACHINE, SYS_RADIUM, "ram");
             bonus("st_cpu", "centralunit", "Central unit", "Computing unit for big cells and the controller.", 9, 5, MACHINE, SYS_RADIUM, "st_board");
@@ -291,14 +292,41 @@ public final class UraniumTechTree {
             add("ia_boots", "enriched_uranium_armor_armor_boots", "Insulated boots", "Insulated uranium armor piece.", 10, 11, EQUIPEMENT, SYS_URANIUM, "insulated");
 
             // =========================================================================
+            // SYSTEME POLONIUM (ticket UM-7, 2026-12-13) : colonnes locales 0..12, entre Radium et Plutonium.
+            // Chaine reelle : bismuth 209 irradie (n,gamma) -> Bi-210 -> Po-210, dissolution nitrique,
+            // depot spontane sur cuivre, puis sublimation sous vide. Tous les noeuds non bonus ouvrent le Plutonium.
+            // =========================================================================
+            add("po_ore", "rawbismuth", "Bismuthinite ore", "Overworld ore (Bi2S3), stone and deepslate from Y -48 to 40. Drops raw bismuth. Iron pickaxe.", 0, 4, MINERAI, SYS_POLONIUM, "gate_radium");
+            add("po_bismuth", "bismuthingot", "Bismuth ingot", "Smelt raw bismuth in a furnace. Bismuth 209 is the starting material of polonium.", 1, 4, METAL, SYS_POLONIUM, "po_ore");
+            add("po_target", "bismuthtarget", "Bismuth target", "4 bismuth ingots sealed in 5 steel (crafting, gives 2). Ready to be irradiated.", 2, 4, NUCLEAIRE, SYS_POLONIUM, "po_bismuth", "steel");
+            add("po_channel", "irradiationchannel", "Irradiation channel", "Place it against a running reactor: its neutrons turn Bi-209 into Bi-210, which decays into Po-210. No FE.", 3, 3, MACHINE, SYS_POLONIUM, "po_target", "reactor");
+            add("po_irradiated", "irradiatedtarget", "Irradiated target", "Bismuth target holding a trace of polonium 210.", 4, 4, NUCLEAIRE, SYS_POLONIUM, "po_channel");
+            add("nitric", "nitricacid", "Nitric acid", "Dissolves irradiated targets here, and spent fuel later (PUREX).", 4, 6, FLUIDE, SYS_POLONIUM, "gate_radium");
+            add("po_dissolver", "poloniumdissolver", "Target dissolver", "Dissolves the irradiated target in nitric acid. Needs FE.", 5, 3, MACHINE, SYS_POLONIUM, "po_irradiated", "nitric");
+            add("po_nitrate", "poloniumnitrate", "Bismuth-polonium nitrate", "Bismuth and polonium dissolved together.", 6, 4, FLUIDE, SYS_POLONIUM, "po_dissolver");
+            add("po_cell", "depositioncell", "Deposition cell", "Polonium plates itself onto a copper ingot from the solution (spontaneous deposition). Needs FE.", 7, 3, MACHINE, SYS_POLONIUM, "po_nitrate");
+            add("po_plated", "poloniumplatedcopper", "Polonium-plated copper", "Copper ingot covered with a thin polonium film.", 8, 4, MATIERE, SYS_POLONIUM, "po_cell");
+            add("po_furnace", "sublimationfurnace", "Vacuum sublimation furnace", "Heats the plated copper under vacuum: polonium evaporates and condenses as metal. The copper comes back.", 9, 3, MACHINE, SYS_POLONIUM, "po_plated");
+            add("po_ingot", "poloniumingot", "Polonium ingot", "Po-210 metal, warm and glowing from its own alpha decay. Opens the plutonium tier.", 10, 4, METAL, SYS_POLONIUM, "po_furnace");
+            add("po_block", "poloniumblock", "Block of polonium", "Storage block: 9 polonium ingots.", 11, 3, METAL, SYS_POLONIUM, "po_ingot");
+            add("pa_helmet", "polonium_armor_helmet", "Polonium helmet", "Polonium armor: between diamond and netherite.", 11, 4, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            add("pa_chestplate", "polonium_armor_chestplate", "Polonium chestplate", "Polonium armor: between diamond and netherite.", 11, 5, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            add("pa_leggings", "polonium_armor_leggings", "Polonium leggings", "Polonium armor: between diamond and netherite.", 11, 6, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            add("pa_boots", "polonium_armor_boots", "Polonium boots", "Polonium armor: between diamond and netherite.", 11, 7, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            bonus("pt_pickaxe", "polonium_pickaxe", "Polonium pickaxe", "Netherite-tier pickaxe.", 12, 3, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            bonus("pt_axe", "polonium_axe", "Polonium axe", "Polonium axe.", 12, 4, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            bonus("pt_sword", "polonium_sword", "Polonium sword", "Polonium sword.", 12, 5, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            bonus("pt_shovel", "polonium_shovel", "Polonium shovel", "Polonium shovel.", 12, 6, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            bonus("pt_hoe", "polonium_hoe", "Polonium hoe", "Polonium hoe.", 12, 7, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+
+            // =========================================================================
             // 5. SYSTÈME PLUTONIUM (colonnes 12..18, rangées 8..13)
             // =========================================================================
-            add("cooling_pool", "coolingpool", "Cooling pool", "Cools spent fuel rods in water.", 12, 8, MACHINE, SYS_PLUTONIUM, "spent", "gate_radium");
+            add("cooling_pool", "coolingpool", "Cooling pool", "Cools spent fuel rods in water.", 12, 8, MACHINE, SYS_PLUTONIUM, "spent", "po_ingot");
             add("cooled", "cooledspentfuelrod", "Cooled spent fuel rod", "Left to decay in a cooling pool.", 13, 8, NUCLEAIRE, SYS_PLUTONIUM, "cooling_pool");
 
-            add("nitric", "nitricacid", "Nitric acid", "Dissolves spent fuel (PUREX process).", 12, 10, FLUIDE, SYS_PLUTONIUM, "spent", "gate_radium");
-            add("tbp", "tbpsolvent", "TBP solvent", "Tributyl phosphate in kerosene. Separates uranium, plutonium and waste.", 12, 11, FLUIDE, SYS_PLUTONIUM, "spent", "gate_radium");
-            add("oxalic", "oxalicacid", "Oxalic acid", "Precipitates plutonium as oxalate.", 12, 12, FLUIDE, SYS_PLUTONIUM, "spent", "gate_radium");
+            add("tbp", "tbpsolvent", "TBP solvent", "Tributyl phosphate in kerosene. Separates uranium, plutonium and waste.", 12, 11, FLUIDE, SYS_PLUTONIUM, "spent", "po_ingot");
+            add("oxalic", "oxalicacid", "Oxalic acid", "Precipitates plutonium as oxalate.", 12, 12, FLUIDE, SYS_PLUTONIUM, "spent", "po_ingot");
 
             add("reprocessing", "reprocessingplant", "Reprocessing plant", "PUREX: rod + nitric acid + TBP give plutonium, uranium and waste.", 14, 10, MACHINE, SYS_PLUTONIUM, "cooled", "nitric", "tbp");
             add("nitrate", "plutoniumnitrate", "Plutonium nitrate", "Plutonium nitrate solution. Precipitate and calcine it.", 15, 11, NUCLEAIRE, SYS_PLUTONIUM, "reprocessing");
@@ -326,6 +354,15 @@ public final class UraniumTechTree {
             process("depleted", "centrifuge", 1, "1 per cycle (2 s). 20% of the cycles also give 1 enriched uranium.", ing("uraniumhexafluoride", 1));
             process("conc", "splitter", 0, "", ing("powderedfertilizedsoil", 1));
             process("rock", "splitter", 0, "", ing("powderedfertilizedsoil", 1));
+            addManual("po_ore", new Recipe("Mining", "minecraft:iron_pickaxe", List.of(ing("bismuthiniteore", 1)), 1, 0,
+                    "Bismuthinite ore: stone, Y -48 to 40. Iron pickaxe or better.", 0, 0, List.of()));
+            addManual("po_ore", new Recipe("Mining", "minecraft:iron_pickaxe", List.of(ing("bismuthiniteore_deepslate", 1)), 1, 0,
+                    "Deepslate bismuthinite ore.", 0, 0, List.of()));
+            addManual("po_bismuth", new Recipe("Furnace", "minecraft:furnace", List.of(ing("rawbismuth", 1)), 1, "Smelt raw bismuth (10 seconds)."));
+            process("po_irradiated", "po_channel", 1, "About 60 seconds next to a running reactor. No FE.", ing("bismuthtarget", 1));
+            process("po_nitrate", "po_dissolver", 1, "About 10 seconds, 40 FE per step (about 4 000 FE).", ing("irradiatedtarget", 1), ing("nitricacid", 1));
+            process("po_plated", "po_cell", 1, "About 15 seconds, 30 FE per step (about 3 000 FE).", ing("poloniumnitrate", 1), ing("minecraft:copper_ingot", 1));
+            process("po_ingot", "po_furnace", 1, "About 10 seconds, 120 FE per step (about 12 000 FE). Gives the copper ingot back.", ing("poloniumplatedcopper", 1));
             process("cooled", "cooling_pool", 0, "Needs water.", ing("spentfuelrod", 1));
             process("nitrate", "reprocessing", 0, "", ing("cooledspentfuelrod", 1), ing("nitricacid", 1), ing("tbpsolvent", 1));
             process("waste", "reprocessing", 0, "", ing("cooledspentfuelrod", 1), ing("nitricacid", 1), ing("tbpsolvent", 1));
@@ -353,7 +390,8 @@ public final class UraniumTechTree {
             if (s == SYS_THORIUM) return 5;
             if (s == SYS_URANIUM) return 15;
             if (s == SYS_RADIUM) return 27;
-            if (s == SYS_PLUTONIUM) return 30;
+            if (s == SYS_POLONIUM) return 42;
+            if (s == SYS_PLUTONIUM) return 43;
             return 0;
         }
 
@@ -542,7 +580,12 @@ public final class UraniumTechTree {
             "storage_storage_bus", "storage_cell_workbench", "storage_io_port", "storage_access_point", "storage_item_cell_1k",
             "storage_item_cell_4k", "storage_item_cell_16k", "storage_item_cell_64k", "storage_fluid_cell_1k", "storage_fluid_cell_4k",
             "storage_fluid_cell_16k", "storage_equal_card", "storage_overflow_card", "storage_range_card", "storage_wireless_terminal",
-            "storage_network_tool"
+            "storage_network_tool",
+            // 2026-12-13 : polonium (UM-7)
+            "bismuth_target_recipe", "poloniumingottoblock_recipe", "poloniumblocktoingot_recipe",
+            "polonium_armor_helmet_recipe", "polonium_armor_body_recipe", "polonium_armor_leggings_recipe", "polonium_armor_boots_recipe",
+            "polonium_pickaxe_recipe", "polonium_axe_recipe", "polonium_sword_recipe", "polonium_shovel_recipe", "polonium_hoe_recipe",
+            "irradiationchannel_recipe", "poloniumdissolver_recipe", "depositioncell_recipe", "sublimationfurnace_recipe"
         };
 
         private static final Map<String, String> TAG_REP = Map.ofEntries(
@@ -1482,7 +1525,7 @@ public final class UraniumTechTree {
             return previousSystem(sys);
         }
 
-        // Chaîne stricte : Metals -> Thorium -> Uranium -> Radium -> Plutonium
+        // Chaîne stricte : Metals -> Thorium -> Uranium -> Radium -> Polonium -> Plutonium
         private static boolean isSystemUnlocked(TechSystem sys) {
             if (sys == null) return true;
             for (TechSystem s : TechTree.SYSTEMS) {
@@ -2048,7 +2091,7 @@ public final class UraniumTechTree {
             }
         }
 
-        private static final String[] BG_BLOCKS = { "stone_bricks", "deepslate_tiles", "polished_blackstone_bricks", "mud_bricks", "nether_bricks" };
+        private static final String[] BG_BLOCKS = { "stone_bricks", "deepslate_tiles", "polished_blackstone_bricks", "mud_bricks", "tuff_bricks", "nether_bricks" };
         private final Map<String, Identifier> bgIds = new HashMap<>();
 
         private Identifier bgTexture() {
@@ -3578,7 +3621,8 @@ public final class UraniumTechTree {
         // =====================================================================================
         private static final Set<String> MACHINES = Set.of("crusher", "centrifuge", "splitter", "closed", "crystallizer",
                 "encapsulating", "xrf", "cooling_pool", "reprocessing", "calcination", "lead_table", "reactor",
-                "th_grinder", "th_vat", "th_dryer", "th_furnace");
+                "th_grinder", "th_vat", "th_dryer", "th_furnace",
+                "po_channel", "po_dissolver", "po_cell", "po_furnace");
 
         static boolean hasPonder(TechNode n) { return n != null && MACHINES.contains(n.id()); }
 
@@ -3646,6 +3690,10 @@ public final class UraniumTechTree {
                 case "th_vat": return thVatScene();
                 case "th_dryer": return thDryerScene();
                 case "th_furnace": return thFurnaceScene();
+                case "po_channel": return poChannelScene();
+                case "po_dissolver": return poDissolverScene();
+                case "po_cell": return poCellScene();
+                case "po_furnace": return poFurnaceScene();
                 default: return new Scene().step(n.desc()).put(n.id(), 2, 1, 1);
             }
         }
@@ -3736,6 +3784,80 @@ public final class UraniumTechTree {
                             .cycle(3.4f));
             s.step("Thorium ingots make the thorium armor and the storage block. Discover every thorium technology to open the uranium tier.")
                     .at(2, 1, 1).flow("th_ingot", 1, 2f, 1.4f, 1f, 2.8f, 2.2f, 1.6f, 3.6f, 1.3f, 1.8f);
+            return s;
+        }
+
+        // ---- Polonium (UM-7) -------------------------------------------------------------
+        private static GuiSpec poStd(String tex, String over) {
+            return std(tex, over).over(over, 0, 1, 176, 166);
+        }
+
+        private static Scene poChannelScene() {
+            Scene s = new Scene()
+                    .step("The irradiation channel has no motor: it borrows the neutrons of a fission reactor.")
+                    .at(2, 1, 1).put("po_channel", 2, 1, 1);
+            s.step("Place it against a reactor, on any side. It only works while the reactor burns fuel, with the control rods not fully inserted and no SCRAM.")
+                    .at(3, 1, 1).put("reactor", 3, 1, 1, 0.2f);
+            s.step("Put a bismuth target in the input slot. After about 60 seconds of neutron bath it comes out irradiated. If the reactor stops, the progress waits.")
+                    .gui(thStd("irradiationchannelgui", "rc_m_poirr", false)
+                            .in(66, 37, "po_target", "Input: bismuth target")
+                            .out(126, 37, "po_irradiated", 1, "Output: irradiated bismuth target")
+                            .note("No FE: the reactor's neutron flux does the work.")
+                            .note("Cycle: about 60 seconds per target.")
+                            .cycle(3.6f));
+            s.step("Real physics: bismuth 209 captures a neutron and becomes bismuth 210, which decays into polonium 210. Next: dissolve the target.")
+                    .at(2, 1, 1).flow("po_irradiated", 1, 2f, 1.4f, 1f, 2.8f, 2.2f, 1.6f, 3.6f, 1.3f, 1.8f);
+            return s;
+        }
+
+        private static Scene poDissolverScene() {
+            Scene s = new Scene()
+                    .step("The target dissolver dissolves the irradiated target, bismuth and polonium together, in nitric acid.")
+                    .at(2, 1, 1).put("po_dissolver", 2, 1, 1);
+            powered(s, "po_dissolver", "It runs on FE: 40 FE per step, about 4 000 FE per target. It stores up to 20 000 FE.");
+            s.step("Irradiated target in the top slot, nitric acid in the bottom slot. One cycle takes about 10 seconds.")
+                    .gui(poStd("poloniumdissolvergui", "rc_m_podiss")
+                            .in(60, 27, "po_irradiated", "Input 1: irradiated target")
+                            .in(60, 49, "nitric", "Input 2: nitric acid")
+                            .out(126, 37, "po_nitrate", 1, "Output: bismuth-polonium nitrate")
+                            .note("40 FE per step, about 10 seconds.")
+                            .cycle(3.2f));
+            s.step("The nitrate solution goes to the deposition cell.")
+                    .at(2, 1, 1).flow("po_nitrate", 1, 2f, 1.4f, 1f, 2.8f, 2.2f, 1.6f, 3.6f, 1.3f, 1.8f);
+            return s;
+        }
+
+        private static Scene poCellScene() {
+            Scene s = new Scene()
+                    .step("The deposition cell separates polonium from bismuth: polonium plates itself onto copper on its own.")
+                    .at(2, 1, 1).put("po_cell", 2, 1, 1);
+            powered(s, "po_cell", "It runs on FE: 30 FE per step, about 3 000 FE per cycle.");
+            s.step("Nitrate solution in the top slot, a copper ingot in the bottom slot. One cycle takes about 15 seconds.")
+                    .gui(poStd("depositioncellgui", "rc_m_podep")
+                            .in(60, 27, "po_nitrate", "Input 1: bismuth-polonium nitrate")
+                            .in(60, 49, "minecraft:copper_ingot", "Input 2: copper ingot")
+                            .out(126, 37, "po_plated", 1, "Output: polonium-plated copper")
+                            .note("30 FE per step, about 15 seconds.")
+                            .cycle(3.4f));
+            s.step("The plated copper goes to the vacuum sublimation furnace.")
+                    .at(2, 1, 1).flow("po_plated", 1, 2f, 1.4f, 1f, 2.8f, 2.2f, 1.6f, 3.6f, 1.3f, 1.8f);
+            return s;
+        }
+
+        private static Scene poFurnaceScene() {
+            Scene s = new Scene()
+                    .step("The vacuum sublimation furnace heats the plated copper: polonium evaporates and condenses as pure metal.")
+                    .at(2, 1, 1).put("po_furnace", 2, 1, 1);
+            powered(s, "po_furnace", "It is hungry: 120 FE per step, about 12 000 FE per ingot. Keep a heavy battery next to it.");
+            s.step("Plated copper in the input slot. After about 10 seconds you get a polonium ingot, and the copper ingot comes back in the second output.")
+                    .gui(poStd("sublimationfurnacegui", "rc_m_posubl")
+                            .in(60, 37, "po_plated", "Input: polonium-plated copper")
+                            .out(126, 26, "po_ingot", 1, "Output 1: polonium ingot")
+                            .out(126, 48, "minecraft:copper_ingot", 1, "Output 2: copper ingot (given back)")
+                            .note("Both outputs need room for the machine to start.")
+                            .cycle(3.0f));
+            s.step("Polonium ingots make the polonium armor, tools and block. Discover every polonium technology to open the plutonium tier.")
+                    .at(2, 1, 1).flow("po_ingot", 1, 2f, 1.4f, 1f, 2.8f, 2.2f, 1.6f, 3.6f, 1.3f, 1.8f);
             return s;
         }
 
@@ -3870,7 +3992,7 @@ public final class UraniumTechTree {
                             .note("40 FE/t, 5 seconds per capsule.")
                             .note("Empty both outputs, otherwise it waits.")
                             .cycle(3.0f));
-            s.step("Validated capsules lead to raw radium ore and the crystal stag hunt, which opens the plutonium tier.")
+            s.step("Validated capsules lead to raw radium ore and the crystal stag hunt, which opens the polonium tier.")
                     .at(2, 1, 1).flow("valid_capsule", 1, 2f, 1.4f, 1f, 2.8f, 2.2f, 1.6f, 3.6f, 1.3f, 1.8f);
             return s;
         }

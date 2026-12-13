@@ -16,6 +16,13 @@ import java.util.function.Function;
 
 public class UraniumModBlocks {
 	public static final DeferredRegister.Blocks REGISTRY = DeferredRegister.createBlocks(UraniumMod.MODID);
+	public static final DeferredBlock<Block> BISMUTHINITEORE;
+	public static final DeferredBlock<Block> BISMUTHINITEORE_DEEPSLATE;
+	public static final DeferredBlock<Block> POLONIUMBLOCK;
+	public static final DeferredBlock<Block> IRRADIATIONCHANNEL;
+	public static final DeferredBlock<Block> POLONIUMDISSOLVER;
+	public static final DeferredBlock<Block> DEPOSITIONCELL;
+	public static final DeferredBlock<Block> SUBLIMATIONFURNACE;
 	public static final DeferredBlock<Block> STORAGE_CONTROLLER;
 	public static final DeferredBlock<Block> STORAGE_DRIVE;
 	public static final DeferredBlock<Block> STORAGE_TERMINAL;
@@ -108,6 +115,13 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> PRECIPITATIONDRYER;
 	public static final DeferredBlock<Block> METALLURGICALFURNACE;
 	static {
+		BISMUTHINITEORE = register("bismuthiniteore", BismuthiniteoreBlock::new);
+		BISMUTHINITEORE_DEEPSLATE = register("bismuthiniteore_deepslate", BismuthiniteoreDeepslateBlock::new);
+		POLONIUMBLOCK = register("poloniumblock", PoloniumblockBlock::new);
+		IRRADIATIONCHANNEL = register("irradiationchannel", IrradiationchannelBlock::new);
+		POLONIUMDISSOLVER = register("poloniumdissolver", PoloniumdissolverBlock::new);
+		DEPOSITIONCELL = register("depositioncell", DepositioncellBlock::new);
+		SUBLIMATIONFURNACE = register("sublimationfurnace", SublimationfurnaceBlock::new);
 		STORAGE_CONTROLLER = register("storage_controller", StorageControllerBlock::new);
 		STORAGE_DRIVE = register("storage_drive", StorageDriveBlock::new);
 		STORAGE_TERMINAL = register("storage_terminal", StorageTerminalBlock::new);
