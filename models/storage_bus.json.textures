@@ -4,7 +4,7 @@
       "name": "default",
       "map": {
         "0": "bus_storage",
-        "1": "storage_casing",
+        "1": "bus_casing",
         "2": "storage_cable"
       }
     }

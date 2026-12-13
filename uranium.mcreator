@@ -420,9 +420,9 @@
       "registry_name": "item_cell_4k",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/item_cell_4k.json",
           "src/main/resources/assets/uranium/models/item/item_cell_4k.json",
-          "src/main/java/net/mcreator/uranium/item/ItemCell4kItem.java"
+          "src/main/java/net/mcreator/uranium/item/ItemCell4kItem.java",
+          "src/main/resources/assets/uranium/items/item_cell_4k.json"
         ]
       },
       "path": "~/computing/stockage/objets"
@@ -450,8 +450,8 @@
       "registry_name": "item_cell_64k",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/ItemCell64kItem.java",
           "src/main/resources/assets/uranium/models/item/item_cell_64k.json",
+          "src/main/java/net/mcreator/uranium/item/ItemCell64kItem.java",
           "src/main/resources/assets/uranium/items/item_cell_64k.json"
         ]
       },
@@ -465,9 +465,9 @@
       "registry_name": "fluid_cell_1k",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/fluid_cell_1k.json",
           "src/main/java/net/mcreator/uranium/item/FluidCell1kItem.java",
-          "src/main/resources/assets/uranium/models/item/fluid_cell_1k.json"
+          "src/main/resources/assets/uranium/models/item/fluid_cell_1k.json",
+          "src/main/resources/assets/uranium/items/fluid_cell_1k.json"
         ]
       },
       "path": "~/computing/stockage/objets"
@@ -480,9 +480,9 @@
       "registry_name": "fluid_cell_4k",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/fluid_cell_4k.json",
           "src/main/resources/assets/uranium/models/item/fluid_cell_4k.json",
-          "src/main/java/net/mcreator/uranium/item/FluidCell4kItem.java"
+          "src/main/java/net/mcreator/uranium/item/FluidCell4kItem.java",
+          "src/main/resources/assets/uranium/items/fluid_cell_4k.json"
         ]
       },
       "path": "~/computing/stockage/objets"
@@ -495,8 +495,8 @@
       "registry_name": "fluid_cell_16k",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/FluidCell16kItem.java",
           "src/main/resources/assets/uranium/models/item/fluid_cell_16k.json",
+          "src/main/java/net/mcreator/uranium/item/FluidCell16kItem.java",
           "src/main/resources/assets/uranium/items/fluid_cell_16k.json"
         ]
       },
@@ -510,9 +510,9 @@
       "registry_name": "equal_distribution_card",
       "metadata": {
         "files": [
+          "src/main/java/net/mcreator/uranium/item/EqualDistributionCardItem.java",
           "src/main/resources/assets/uranium/models/item/equal_distribution_card.json",
-          "src/main/resources/assets/uranium/items/equal_distribution_card.json",
-          "src/main/java/net/mcreator/uranium/item/EqualDistributionCardItem.java"
+          "src/main/resources/assets/uranium/items/equal_distribution_card.json"
         ]
       },
       "path": "~/computing/stockage/objets"
@@ -525,9 +525,9 @@
       "registry_name": "overflow_card",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/OverflowCardItem.java",
           "src/main/resources/assets/uranium/models/item/overflow_card.json",
-          "src/main/resources/assets/uranium/items/overflow_card.json"
+          "src/main/resources/assets/uranium/items/overflow_card.json",
+          "src/main/java/net/mcreator/uranium/item/OverflowCardItem.java"
         ]
       },
       "path": "~/computing/stockage/objets"
@@ -540,9 +540,9 @@
       "registry_name": "range_card",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/models/item/range_card.json",
           "src/main/java/net/mcreator/uranium/item/RangeCardItem.java",
-          "src/main/resources/assets/uranium/items/range_card.json",
-          "src/main/resources/assets/uranium/models/item/range_card.json"
+          "src/main/resources/assets/uranium/items/range_card.json"
         ]
       },
       "path": "~/computing/stockage/objets"
@@ -555,8 +555,8 @@
       "registry_name": "wireless_terminal",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/wireless_terminal.json",
           "src/main/resources/assets/uranium/items/wireless_terminal.json",
+          "src/main/resources/assets/uranium/models/item/wireless_terminal.json",
           "src/main/java/net/mcreator/uranium/item/WirelessTerminalItem.java"
         ]
       },
@@ -570,9 +570,9 @@
       "registry_name": "network_tool",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/models/item/network_tool.json",
           "src/main/resources/assets/uranium/items/network_tool.json",
-          "src/main/java/net/mcreator/uranium/item/NetworkToolItem.java",
-          "src/main/resources/assets/uranium/models/item/network_tool.json"
+          "src/main/java/net/mcreator/uranium/item/NetworkToolItem.java"
         ]
       },
       "path": "~/computing/stockage/objets"
@@ -6670,8 +6670,8 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/items/random_acces_memory.json",
-          "src/main/java/net/mcreator/uranium/item/RandomAccesMemoryItem.java",
-          "src/main/resources/assets/uranium/models/item/random_acces_memory.json"
+          "src/main/resources/assets/uranium/models/item/random_acces_memory.json",
+          "src/main/java/net/mcreator/uranium/item/RandomAccesMemoryItem.java"
         ]
       },
       "path": "~/computing"
@@ -7100,8 +7100,8 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/items/motherboard.json",
-          "src/main/java/net/mcreator/uranium/item/MotherboardItem.java",
-          "src/main/resources/assets/uranium/models/item/motherboard.json"
+          "src/main/resources/assets/uranium/models/item/motherboard.json",
+          "src/main/java/net/mcreator/uranium/item/MotherboardItem.java"
         ]
       },
       "path": "~/computing"
@@ -7114,9 +7114,9 @@
       "registry_name": "centralunit",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/CentralunitItem.java",
           "src/main/resources/assets/uranium/items/centralunit.json",
-          "src/main/resources/assets/uranium/models/item/centralunit.json"
+          "src/main/resources/assets/uranium/models/item/centralunit.json",
+          "src/main/java/net/mcreator/uranium/item/CentralunitItem.java"
         ]
       },
       "path": "~/computing"
@@ -7130,8 +7130,8 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/items/dram.json",
-          "src/main/resources/assets/uranium/models/item/dram.json",
-          "src/main/java/net/mcreator/uranium/item/DRAMItem.java"
+          "src/main/java/net/mcreator/uranium/item/DRAMItem.java",
+          "src/main/resources/assets/uranium/models/item/dram.json"
         ]
       },
       "path": "~/computing"
@@ -7159,9 +7159,9 @@
       "registry_name": "engravedsilicon",
       "metadata": {
         "files": [
+          "src/main/java/net/mcreator/uranium/item/EngravedsiliconItem.java",
           "src/main/resources/assets/uranium/models/item/engravedsilicon.json",
-          "src/main/resources/assets/uranium/items/engravedsilicon.json",
-          "src/main/java/net/mcreator/uranium/item/EngravedsiliconItem.java"
+          "src/main/resources/assets/uranium/items/engravedsilicon.json"
         ]
       },
       "path": "~/computing"
