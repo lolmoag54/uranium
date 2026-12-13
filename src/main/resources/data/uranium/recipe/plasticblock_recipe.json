@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "aa",
+    "aa"
+  ],
+  "key": {
+    "a": "uranium:plasticsheet"
+  },
+  "result": {
+    "id": "uranium:plasticblock",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "uranium:steel",
+    "b": "minecraft:bucket",
+    "c": "uranium:coolantpipe",
+    "d": "minecraft:furnace",
+    "e": "uranium:prossesor"
+  },
+  "result": {
+    "id": "uranium:hotwaterextractor",
+    "count": 1
+  }
+}

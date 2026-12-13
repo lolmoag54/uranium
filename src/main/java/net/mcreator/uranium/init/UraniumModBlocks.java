@@ -16,6 +16,13 @@ import java.util.function.Function;
 
 public class UraniumModBlocks {
 	public static final DeferredRegister.Blocks REGISTRY = DeferredRegister.createBlocks(UraniumMod.MODID);
+	public static final DeferredBlock<Block> OILSAND;
+	public static final DeferredBlock<Block> ASPHALT;
+	public static final DeferredBlock<Block> PLASTICBLOCK;
+	public static final DeferredBlock<Block> HOTWATEREXTRACTOR;
+	public static final DeferredBlock<Block> DISTILLATIONCOLUMN;
+	public static final DeferredBlock<Block> STEAMCRACKER;
+	public static final DeferredBlock<Block> POLYMERIZATIONREACTOR;
 	public static final DeferredBlock<Block> STORAGE_CONTROLLER;
 	public static final DeferredBlock<Block> STORAGE_DRIVE;
 	public static final DeferredBlock<Block> STORAGE_TERMINAL;
@@ -115,6 +122,13 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> BISMUTHINITEORE;
 	public static final DeferredBlock<Block> BISMUTHINITEORE_DEEPSLATE;
 	static {
+		OILSAND = register("oilsand", OilsandBlock::new);
+		ASPHALT = register("asphalt", AsphaltBlock::new);
+		PLASTICBLOCK = register("plasticblock", PlasticblockBlock::new);
+		HOTWATEREXTRACTOR = register("hotwaterextractor", HotwaterextractorBlock::new);
+		DISTILLATIONCOLUMN = register("distillationcolumn", DistillationcolumnBlock::new);
+		STEAMCRACKER = register("steamcracker", SteamcrackerBlock::new);
+		POLYMERIZATIONREACTOR = register("polymerizationreactor", PolymerizationreactorBlock::new);
 		STORAGE_CONTROLLER = register("storage_controller", StorageControllerBlock::new);
 		STORAGE_DRIVE = register("storage_drive", StorageDriveBlock::new);
 		STORAGE_TERMINAL = register("storage_terminal", StorageTerminalBlock::new);

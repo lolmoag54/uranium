@@ -108,15 +108,16 @@ public final class UraniumTechTree {
     public static final class TechTree {
         public static final String MODID = "uranium";
 
-        // Ordre de progression : Metals (1) -> Thorium (2) -> Uranium (3) -> Radium (4) -> Polonium (5, UM-7) -> Plutonium (6)
+        // Ordre de progression : Metals (1) -> Thorium (2) -> Uranium (3) -> Plastics (4, UM-8) -> Radium (5) -> Polonium (6, UM-7) -> Plutonium (7)
         // Les colonnes des noeuds sont locales a chaque systeme ; off() ajoute le decalage pour aligner les systemes de gauche a droite.
         public static final TechSystem SYS_METALS    = new TechSystem("metals",    "Metals",    0xFF9AA4B0, "steel",                  1);
         public static final TechSystem SYS_THORIUM   = new TechSystem("thorium",   "Thorium",   0xFF4DA3FF, "thoriumboss_spawn_egg", 2);
-        public static final TechSystem SYS_RADIUM    = new TechSystem("radium",    "Radium",    0xFF47E5A6, "radiferouscrystal", 4);
+        public static final TechSystem SYS_RADIUM    = new TechSystem("radium",    "Radium",    0xFF47E5A6, "radiferouscrystal", 5);
         public static final TechSystem SYS_URANIUM   = new TechSystem("uranium",   "Uranium",   0xFF7BE83A, "enricheduranium",   3);
-        public static final TechSystem SYS_PLUTONIUM = new TechSystem("plutonium", "Plutonium", 0xFFFF6A4D, "plutoniumdioxide",  6);
-        public static final TechSystem SYS_POLONIUM  = new TechSystem("polonium",  "Polonium",  0xFFB58CFF, "poloniumingot",     5);
-        public static final List<TechSystem> SYSTEMS = List.of(SYS_METALS, SYS_THORIUM, SYS_URANIUM, SYS_RADIUM, SYS_POLONIUM, SYS_PLUTONIUM);
+        public static final TechSystem SYS_PLUTONIUM = new TechSystem("plutonium", "Plutonium", 0xFFFF6A4D, "plutoniumdioxide",  7);
+        public static final TechSystem SYS_POLONIUM  = new TechSystem("polonium",  "Polonium",  0xFFB58CFF, "poloniumingot",     6);
+        public static final TechSystem SYS_PLASTICS  = new TechSystem("plastics",  "Plastics",  0xFFE8B04A, "plasticsheet",      4);
+        public static final List<TechSystem> SYSTEMS = List.of(SYS_METALS, SYS_THORIUM, SYS_URANIUM, SYS_PLASTICS, SYS_RADIUM, SYS_POLONIUM, SYS_PLUTONIUM);
 
         static final Category MINERAI    = new Category("ores",       "Ores",      0xFF2FC4B2);
         static final Category MATIERE    = new Category("materials",  "Materials", 0xFF6FCF3A);
@@ -167,7 +168,7 @@ public final class UraniumTechTree {
 
             // Branche Radium : Pechblende -> Poudre -> Séparateur -> Concentré -> Unité -> Cristalliseur
             
-            add("pitch", "penchblende", "Pitchblende", "Radioactive mineral. The crusher can grind it.", 1, 0, MATIERE, SYS_RADIUM, "gate_uranium");
+            add("pitch", "penchblende", "Pitchblende", "Radioactive mineral. The crusher can grind it.", 1, 0, MATIERE, SYS_RADIUM, "pl_sheet");
             add("powder", "powderedfertilizedsoil", "Pitchblende powder", "Ground pitchblende.", 3, 0, MATIERE, SYS_RADIUM, "pitch", "crusher");
             add("splitter", "splitter", "Mineral separator", "Splits powder into concentrate and rock. Needs FE, heat and water.", 4, 0, MACHINE, SYS_RADIUM, "powder");
             add("conc", "pitchblendeconcentrate", "Pitchblende concentrate", "Concentrated output of the mineral separator.", 5, 0, NUCLEAIRE, SYS_RADIUM, "splitter");
@@ -212,7 +213,7 @@ public final class UraniumTechTree {
             bonus("st_wireless", "wireless_access_point", "Wireless access", "Access point + wireless terminal. Range cards add 16 blocks each.", 13, 5, MACHINE, SYS_RADIUM, "st_terminal");
 
             // Portail Wasteland
-            add("portal", "radioactivewasteland", "Wasteland portal igniter", "Opens the portal to the radioactive wasteland.", 1, 4, NUCLEAIRE, SYS_RADIUM, "gate_uranium");
+            add("portal", "radioactivewasteland", "Wasteland portal igniter", "Opens the portal to the radioactive wasteland.", 1, 4, NUCLEAIRE, SYS_RADIUM, "pl_sheet");
 
             // =========================================================================
             // 3. SYSTÈME URANIUM (rangées 6..18, colonnes 1..11)
@@ -269,7 +270,7 @@ public final class UraniumTechTree {
             add("reactor", "reactor", "Fission reactor", "We need a reactor now?", 10, 12, NUCLEAIRE, SYS_URANIUM, "fuelrod", "concrete");
             add("spent", "spentfuelrod", "Spent fuel rod", "Waste from the reactor.", 11, 11, NUCLEAIRE, SYS_URANIUM, "reactor");
 
-            kill("gate_uranium", "poissonchatte_spawn_egg", "Mutated catfish hunt", "Defeat a mutated catfish to unlock the radium tier.", 12, 11, NUCLEAIRE, SYS_URANIUM, "poissonchatte", "spent");
+            kill("gate_uranium", "poissonchatte_spawn_egg", "Mutated catfish hunt", "Defeat a mutated catfish to unlock the plastics tier.", 12, 11, NUCLEAIRE, SYS_URANIUM, "poissonchatte", "spent");
 
             // Outils & Armures Uranium appauvri (colonne 8, rangées 4..8)
             add("u_pickaxe", "uranium_pickaxe", "Uranium pickaxe", "Uranium pickaxe.", 8, 4, EQUIPEMENT, SYS_URANIUM, "depleted");
@@ -290,6 +291,32 @@ public final class UraniumTechTree {
             add("ia_chestplate", "enriched_uranium_armor_armor_chestplate", "Insulated chestplate", "Insulated uranium armor piece.", 10, 9, EQUIPEMENT, SYS_URANIUM, "insulated");
             add("ia_leggings", "enriched_uranium_armor_armor_leggings", "Insulated leggings", "Insulated uranium armor piece.", 10, 10, EQUIPEMENT, SYS_URANIUM, "insulated");
             add("ia_boots", "enriched_uranium_armor_armor_boots", "Insulated boots", "Insulated uranium armor piece.", 10, 11, EQUIPEMENT, SYS_URANIUM, "insulated");
+
+            // =========================================================================
+            // SYSTEME PLASTICS (ticket UM-8, 2026-12-14) : colonnes locales 0..10, entre Uranium et Radium.
+            // Chaine reelle des sables bitumineux : extraction a l'eau chaude -> bitume -> distillation -> naphta
+            // -> vapocraquage -> ethylene -> polymerisation (catalyseur Ziegler-Natta) -> granules de PE -> feuille.
+            // La combinaison anti-radiation et le compteur Geiger servent avec UraniumRadiation.java.
+            // =========================================================================
+            add("pl_oilsand", "oilsand", "Oil sand", "Sand soaked with bitumen, in sand from Y 45 to 100 (beaches, deserts). Dig it with a shovel.", 0, 10, MINERAI, SYS_PLASTICS, "gate_uranium");
+            add("pl_extractor", "hotwaterextractor", "Hot water extractor", "Washes oil sand with hot water: bitumen floats, clean sand comes back. Needs FE.", 1, 9, MACHINE, SYS_PLASTICS, "pl_oilsand", "cable");
+            add("pl_bitumen", "bitumen", "Bitumen", "Heavy, sticky crude extracted from oil sand.", 2, 10, MATIERE, SYS_PLASTICS, "pl_extractor");
+            add("pl_column", "distillationcolumn", "Distillation column", "Splits bitumen by boiling point: light naphtha on top, heavy residue at the bottom. Needs FE.", 3, 9, MACHINE, SYS_PLASTICS, "pl_bitumen");
+            add("pl_naphtha", "naphtha", "Naphtha", "Light petroleum cut, feedstock of the steam cracker.", 4, 10, FLUIDE, SYS_PLASTICS, "pl_column");
+            add("pl_residue", "heavyresidue", "Heavy residue", "Bottom of the column. Mixed with gravel and sand it makes asphalt.", 4, 12, MATIERE, SYS_PLASTICS, "pl_column");
+            bonus("pl_asphalt", "asphalt", "Asphalt", "Road block: you walk 30% faster on it. 4 residue + 4 gravel + 1 sand = 8.", 5, 13, MATIERE, SYS_PLASTICS, "pl_residue");
+            add("pl_cracker", "steamcracker", "Steam cracker", "Cracks naphtha with steam (a water vial) at about 850 C into ethylene. Needs a lot of FE.", 5, 9, MACHINE, SYS_PLASTICS, "pl_naphtha", "water_vial");
+            add("pl_ethylene", "ethylene", "Ethylene", "C2H4 gas in a canister, the monomer of polyethylene.", 6, 10, FLUIDE, SYS_PLASTICS, "pl_cracker");
+            add("pl_catalyst", "polymerizationcatalyst", "Ziegler-Natta catalyst", "Iron ingot + redstone + quartz + coal (shapeless, gives 2).", 6, 12, MATIERE, SYS_PLASTICS, "pl_ethylene");
+            add("pl_reactor", "polymerizationreactor", "Polymerization reactor", "Ethylene + catalyst give 4 polyethylene pellets. Needs FE.", 7, 9, MACHINE, SYS_PLASTICS, "pl_ethylene", "pl_catalyst");
+            add("pl_pellets", "pepellets", "Polyethylene pellets", "Raw plastic. Melt them in a furnace.", 8, 10, MATIERE, SYS_PLASTICS, "pl_reactor");
+            add("pl_sheet", "plasticsheet", "Plastic sheet", "Smelted polyethylene. Makes the hazmat suit and the Geiger counter. Opens the radium tier.", 9, 10, MATIERE, SYS_PLASTICS, "pl_pellets");
+            bonus("pl_block", "plasticblock", "Plastic block", "Decoration: 4 plastic sheets.", 10, 8, MATIERE, SYS_PLASTICS, "pl_sheet");
+            add("hz_helmet", "hazmat_suit_helmet", "Hazmat mask", "Each hazmat piece blocks 25% of radiation; the full suit blocks all of it.", 10, 9, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
+            add("hz_chestplate", "hazmat_suit_chestplate", "Hazmat suit", "Each hazmat piece blocks 25% of radiation; the full suit blocks all of it.", 10, 10, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
+            add("hz_leggings", "hazmat_suit_leggings", "Hazmat trousers", "Each hazmat piece blocks 25% of radiation; the full suit blocks all of it.", 10, 11, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
+            add("hz_boots", "hazmat_suit_boots", "Hazmat boots", "Each hazmat piece blocks 25% of radiation; the full suit blocks all of it.", 10, 12, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
+            add("pl_geiger", "geigercounter", "Geiger counter", "Hold it to read radiation (rad/s) and your dose. Radioactive items, running reactors and the wasteland irradiate you.", 10, 14, EQUIPEMENT, SYS_PLASTICS, "pl_sheet", "processor");
 
             // =========================================================================
             // SYSTEME POLONIUM (ticket UM-7, 2026-12-13) : colonnes locales 0..12, entre Radium et Plutonium.
@@ -363,6 +390,14 @@ public final class UraniumTechTree {
             process("po_nitrate", "po_dissolver", 1, "About 10 seconds, 40 FE per step (about 4 000 FE).", ing("irradiatedtarget", 1), ing("nitricacid", 1));
             process("po_plated", "po_cell", 1, "About 15 seconds, 30 FE per step (about 3 000 FE).", ing("poloniumnitrate", 1), ing("minecraft:copper_ingot", 1));
             process("po_ingot", "po_furnace", 1, "About 10 seconds, 120 FE per step (about 12 000 FE). Gives the copper ingot back.", ing("poloniumplatedcopper", 1));
+            addManual("pl_oilsand", new Recipe("Digging", "minecraft:iron_shovel", List.of(ing("oilsand", 1)), 1, 0,
+                    "Oil sand: patches in sand from Y 45 to 100. Any shovel.", 0, 0, List.of()));
+            process("pl_bitumen", "pl_extractor", 1, "About 10 seconds, 20 FE per step. Gives the sand back.", ing("oilsand", 1));
+            process("pl_naphtha", "pl_column", 1, "About 15 seconds, 40 FE per step. Also gives heavy residue.", ing("bitumen", 1));
+            process("pl_residue", "pl_column", 1, "Bottom product of the distillation (with naphtha).", ing("bitumen", 1));
+            process("pl_ethylene", "pl_cracker", 1, "About 10 seconds, 80 FE per step (about 8 000 FE).", ing("naphtha", 1), ing("watervial", 1));
+            process("pl_pellets", "pl_reactor", 4, "About 15 seconds, 30 FE per step. Gives 4 pellets.", ing("ethylene", 1), ing("polymerizationcatalyst", 1));
+            addManual("pl_sheet", new Recipe("Furnace", "minecraft:furnace", List.of(ing("pepellets", 1)), 1, "Melt the pellets (10 seconds)."));
             process("cooled", "cooling_pool", 0, "Needs water.", ing("spentfuelrod", 1));
             process("nitrate", "reprocessing", 0, "", ing("cooledspentfuelrod", 1), ing("nitricacid", 1), ing("tbpsolvent", 1));
             process("waste", "reprocessing", 0, "", ing("cooledspentfuelrod", 1), ing("nitricacid", 1), ing("tbpsolvent", 1));
@@ -389,9 +424,10 @@ public final class UraniumTechTree {
         private static int off(TechSystem s) {
             if (s == SYS_THORIUM) return 5;
             if (s == SYS_URANIUM) return 15;
-            if (s == SYS_RADIUM) return 27;
-            if (s == SYS_POLONIUM) return 42;
-            if (s == SYS_PLUTONIUM) return 43;
+            if (s == SYS_PLASTICS) return 28;
+            if (s == SYS_RADIUM) return 39;
+            if (s == SYS_POLONIUM) return 54;
+            if (s == SYS_PLUTONIUM) return 55;
             return 0;
         }
 
@@ -585,7 +621,11 @@ public final class UraniumTechTree {
             "bismuth_target_recipe", "poloniumingottoblock_recipe", "poloniumblocktoingot_recipe",
             "polonium_armor_helmet_recipe", "polonium_armor_body_recipe", "polonium_armor_leggings_recipe", "polonium_armor_boots_recipe",
             "polonium_pickaxe_recipe", "polonium_axe_recipe", "polonium_sword_recipe", "polonium_shovel_recipe", "polonium_hoe_recipe",
-            "irradiationchannel_recipe", "poloniumdissolver_recipe", "depositioncell_recipe", "sublimationfurnace_recipe"
+            "irradiationchannel_recipe", "poloniumdissolver_recipe", "depositioncell_recipe", "sublimationfurnace_recipe",
+            // 2026-12-14 : plastique (UM-8)
+            "asphalt_recipe", "plasticblock_recipe", "plasticblocktosheet_recipe", "polymerizationcatalyst_recipe", "geigercounter_recipe",
+            "hazmat_suit_helmet_recipe", "hazmat_suit_body_recipe", "hazmat_suit_leggings_recipe", "hazmat_suit_boots_recipe",
+            "hotwaterextractor_recipe", "distillationcolumn_recipe", "steamcracker_recipe", "polymerizationreactor_recipe"
         };
 
         private static final Map<String, String> TAG_REP = Map.ofEntries(
@@ -1525,7 +1565,7 @@ public final class UraniumTechTree {
             return previousSystem(sys);
         }
 
-        // Chaîne stricte : Metals -> Thorium -> Uranium -> Radium -> Polonium -> Plutonium
+        // Chaîne stricte : Metals -> Thorium -> Uranium -> Plastics -> Radium -> Polonium -> Plutonium
         private static boolean isSystemUnlocked(TechSystem sys) {
             if (sys == null) return true;
             for (TechSystem s : TechTree.SYSTEMS) {
@@ -2091,7 +2131,7 @@ public final class UraniumTechTree {
             }
         }
 
-        private static final String[] BG_BLOCKS = { "stone_bricks", "deepslate_tiles", "polished_blackstone_bricks", "mud_bricks", "tuff_bricks", "nether_bricks" };
+        private static final String[] BG_BLOCKS = { "stone_bricks", "deepslate_tiles", "polished_blackstone_bricks", "smooth_basalt", "mud_bricks", "tuff_bricks", "nether_bricks" };
         private final Map<String, Identifier> bgIds = new HashMap<>();
 
         private Identifier bgTexture() {
@@ -3622,7 +3662,8 @@ public final class UraniumTechTree {
         private static final Set<String> MACHINES = Set.of("crusher", "centrifuge", "splitter", "closed", "crystallizer",
                 "encapsulating", "xrf", "cooling_pool", "reprocessing", "calcination", "lead_table", "reactor",
                 "th_grinder", "th_vat", "th_dryer", "th_furnace",
-                "po_channel", "po_dissolver", "po_cell", "po_furnace");
+                "po_channel", "po_dissolver", "po_cell", "po_furnace",
+                "pl_extractor", "pl_column", "pl_cracker", "pl_reactor");
 
         static boolean hasPonder(TechNode n) { return n != null && MACHINES.contains(n.id()); }
 
@@ -3694,6 +3735,10 @@ public final class UraniumTechTree {
                 case "po_dissolver": return poDissolverScene();
                 case "po_cell": return poCellScene();
                 case "po_furnace": return poFurnaceScene();
+                case "pl_extractor": return plExtractorScene();
+                case "pl_column": return plColumnScene();
+                case "pl_cracker": return plCrackerScene();
+                case "pl_reactor": return plReactorScene();
                 default: return new Scene().step(n.desc()).put(n.id(), 2, 1, 1);
             }
         }
@@ -3858,6 +3903,75 @@ public final class UraniumTechTree {
                             .cycle(3.0f));
             s.step("Polonium ingots make the polonium armor, tools and block. Discover every polonium technology to open the plutonium tier.")
                     .at(2, 1, 1).flow("po_ingot", 1, 2f, 1.4f, 1f, 2.8f, 2.2f, 1.6f, 3.6f, 1.3f, 1.8f);
+            return s;
+        }
+
+        // ---- Plastics (UM-8) -------------------------------------------------------------
+        private static Scene plExtractorScene() {
+            Scene s = new Scene()
+                    .step("The hot water extractor is the first plastics machine: it separates bitumen from oil sand, like the plants of the Athabasca oil sands.")
+                    .at(2, 1, 1).put("pl_extractor", 2, 1, 1);
+            powered(s, "pl_extractor", "It runs on FE: 20 FE per step, about 2 000 FE per block of oil sand.");
+            s.step("Oil sand in the input slot. About 10 seconds later the bitumen floats out, and the washed sand comes back in the second output.")
+                    .gui(poStd("hotwaterextractorgui", "rc_m_plextract")
+                            .in(60, 37, "pl_oilsand", "Input: oil sand")
+                            .out(126, 26, "pl_bitumen", 1, "Output 1: bitumen")
+                            .out(126, 48, "minecraft:sand", 1, "Output 2: clean sand")
+                            .note("Both outputs need room for the machine to start.")
+                            .cycle(3.0f));
+            s.step("Next: refine the bitumen in the distillation column.")
+                    .at(2, 1, 1).flow("pl_bitumen", 1, 2f, 1.4f, 1f, 2.8f, 2.2f, 1.6f, 3.6f, 1.3f, 1.8f);
+            return s;
+        }
+
+        private static Scene plColumnScene() {
+            Scene s = new Scene()
+                    .step("The distillation column boils bitumen and splits it by boiling point.")
+                    .at(2, 1, 1).put("pl_column", 2, 1, 1);
+            powered(s, "pl_column", "It uses 40 FE per step, about 4 000 FE per bitumen.");
+            s.step("Bitumen in the input. About 15 seconds later: light naphtha comes out on top, heavy residue at the bottom.")
+                    .gui(poStd("distillationcolumngui", "rc_m_pldistill")
+                            .in(60, 37, "pl_bitumen", "Input: bitumen")
+                            .out(126, 26, "pl_naphtha", 1, "Output 1: naphtha")
+                            .out(126, 48, "pl_residue", 1, "Output 2: heavy residue")
+                            .note("Heavy residue + gravel + sand = asphalt (fast road).")
+                            .cycle(3.4f));
+            s.step("Naphtha goes to the steam cracker.")
+                    .at(2, 1, 1).flow("pl_naphtha", 1, 2f, 1.4f, 1f, 2.8f, 2.2f, 1.6f, 3.6f, 1.3f, 1.8f);
+            return s;
+        }
+
+        private static Scene plCrackerScene() {
+            Scene s = new Scene()
+                    .step("The steam cracker heats naphtha with steam to about 850 C: the long molecules break into ethylene.")
+                    .at(2, 1, 1).put("pl_cracker", 2, 1, 1);
+            powered(s, "pl_cracker", "It is the hungriest plastics machine: 80 FE per step, about 8 000 FE per canister.");
+            s.step("Naphtha in the top slot, a water vial in the bottom slot (the steam). About 10 seconds per ethylene canister.")
+                    .gui(poStd("steamcrackergui", "rc_m_plcrack")
+                            .in(60, 27, "pl_naphtha", "Input 1: naphtha")
+                            .in(60, 49, "water_vial", "Input 2: water vial (steam)")
+                            .out(126, 37, "pl_ethylene", 1, "Output: ethylene canister")
+                            .note("80 FE per step.")
+                            .cycle(3.0f));
+            s.step("Ethylene is the monomer: polymerize it into plastic.")
+                    .at(2, 1, 1).flow("pl_ethylene", 1, 2f, 1.4f, 1f, 2.8f, 2.2f, 1.6f, 3.6f, 1.3f, 1.8f);
+            return s;
+        }
+
+        private static Scene plReactorScene() {
+            Scene s = new Scene()
+                    .step("The polymerization reactor links ethylene molecules into long polyethylene chains, with a Ziegler-Natta catalyst.")
+                    .at(2, 1, 1).put("pl_reactor", 2, 1, 1);
+            powered(s, "pl_reactor", "It uses 30 FE per step, about 3 000 FE per batch.");
+            s.step("Ethylene in the top slot, catalyst in the bottom slot. About 15 seconds later you get 4 polyethylene pellets.")
+                    .gui(poStd("polymerizationreactorgui", "rc_m_plpoly")
+                            .in(60, 27, "pl_ethylene", "Input 1: ethylene canister")
+                            .in(60, 49, "pl_catalyst", "Input 2: Ziegler-Natta catalyst")
+                            .out(126, 37, "pl_pellets", 4, "Output: 4 polyethylene pellets")
+                            .note("Catalyst: iron ingot + redstone + quartz + coal.")
+                            .cycle(3.2f));
+            s.step("Melt the pellets in a furnace to get plastic sheets: hazmat suit, Geiger counter and plastic blocks.")
+                    .at(2, 1, 1).flow("pl_pellets", 1, 2f, 1.4f, 1f, 2.8f, 2.2f, 1.6f, 3.6f, 1.3f, 1.8f);
             return s;
         }
 

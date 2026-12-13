@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "uranium:steel",
+    "b": "uranium:coolantpipe",
+    "c": "minecraft:bricks",
+    "d": "minecraft:blast_furnace",
+    "e": "uranium:prossesor"
+  },
+  "result": {
+    "id": "uranium:steamcracker",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "aca",
+    "ada"
+  ],
+  "key": {
+    "a": "uranium:plasticsheet",
+    "b": "minecraft:glass_pane",
+    "c": "uranium:prossesor",
+    "d": "minecraft:redstone"
+  },
+  "result": {
+    "id": "uranium:geigercounter",
+    "count": 1
+  }
+}

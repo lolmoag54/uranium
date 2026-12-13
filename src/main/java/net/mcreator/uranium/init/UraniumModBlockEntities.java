@@ -22,6 +22,10 @@ import net.mcreator.uranium.UraniumMod;
 @EventBusSubscriber
 public class UraniumModBlockEntities {
 	public static final DeferredRegister<BlockEntityType<?>> REGISTRY = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, UraniumMod.MODID);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HotwaterextractorBlockEntity>> HOTWATEREXTRACTOR = register("hotwaterextractor", UraniumModBlocks.HOTWATEREXTRACTOR, HotwaterextractorBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DistillationcolumnBlockEntity>> DISTILLATIONCOLUMN = register("distillationcolumn", UraniumModBlocks.DISTILLATIONCOLUMN, DistillationcolumnBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamcrackerBlockEntity>> STEAMCRACKER = register("steamcracker", UraniumModBlocks.STEAMCRACKER, SteamcrackerBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PolymerizationreactorBlockEntity>> POLYMERIZATIONREACTOR = register("polymerizationreactor", UraniumModBlocks.POLYMERIZATIONREACTOR, PolymerizationreactorBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StorageControllerBlockEntity>> STORAGE_CONTROLLER = register("storage_controller", UraniumModBlocks.STORAGE_CONTROLLER, StorageControllerBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StorageDriveBlockEntity>> STORAGE_DRIVE = register("storage_drive", UraniumModBlocks.STORAGE_DRIVE, StorageDriveBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ImportBusBlockEntity>> IMPORT_BUS = register("import_bus", UraniumModBlocks.IMPORT_BUS, ImportBusBlockEntity::new);
@@ -98,6 +102,14 @@ public class UraniumModBlockEntities {
 
 	@SubscribeEvent
 	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+		event.registerBlockEntity(Capabilities.Item.BLOCK, HOTWATEREXTRACTOR.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, HOTWATEREXTRACTOR.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Item.BLOCK, DISTILLATIONCOLUMN.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, DISTILLATIONCOLUMN.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Item.BLOCK, STEAMCRACKER.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, STEAMCRACKER.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Item.BLOCK, POLYMERIZATIONREACTOR.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, POLYMERIZATIONREACTOR.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, STORAGE_CONTROLLER.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Energy.BLOCK, STORAGE_CONTROLLER.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, STORAGE_DRIVE.get(), WorldlyContainerWrapper::new);

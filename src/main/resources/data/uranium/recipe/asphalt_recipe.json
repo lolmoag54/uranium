@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "uranium:heavyresidue",
+    "uranium:heavyresidue",
+    "uranium:heavyresidue",
+    "uranium:heavyresidue",
+    "minecraft:gravel",
+    "minecraft:gravel",
+    "minecraft:gravel",
+    "minecraft:gravel",
+    "minecraft:sand"
+  ],
+  "result": {
+    "id": "uranium:asphalt",
+    "count": 8
+  }
+}

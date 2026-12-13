@@ -1,6 +1,835 @@
 {
   "mod_elements": [
     {
+      "name": "Bitumen",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "bitumen",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/BitumenItem.java",
+          "src/main/resources/assets/uranium/items/bitumen.json",
+          "src/main/resources/assets/uranium/models/item/bitumen.json"
+        ]
+      },
+      "path": "~/minerais/Plastique"
+    },
+    {
+      "name": "Naphtha",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "naphtha",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/NaphthaItem.java",
+          "src/main/resources/assets/uranium/models/item/naphtha.json",
+          "src/main/resources/assets/uranium/items/naphtha.json"
+        ]
+      },
+      "path": "~/minerais/Plastique"
+    },
+    {
+      "name": "Heavyresidue",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "heavyresidue",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/HeavyresidueItem.java",
+          "src/main/resources/assets/uranium/items/heavyresidue.json",
+          "src/main/resources/assets/uranium/models/item/heavyresidue.json"
+        ]
+      },
+      "path": "~/minerais/Plastique"
+    },
+    {
+      "name": "Ethylene",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "ethylene",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/ethylene.json",
+          "src/main/resources/assets/uranium/models/item/ethylene.json",
+          "src/main/java/net/mcreator/uranium/item/EthyleneItem.java"
+        ]
+      },
+      "path": "~/minerais/Plastique"
+    },
+    {
+      "name": "Polymerizationcatalyst",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polymerizationcatalyst",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/polymerizationcatalyst.json",
+          "src/main/java/net/mcreator/uranium/item/PolymerizationcatalystItem.java",
+          "src/main/resources/assets/uranium/items/polymerizationcatalyst.json"
+        ]
+      },
+      "path": "~/minerais/Plastique"
+    },
+    {
+      "name": "Pepellets",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "pepellets",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/pepellets.json",
+          "src/main/java/net/mcreator/uranium/item/PepelletsItem.java",
+          "src/main/resources/assets/uranium/items/pepellets.json"
+        ]
+      },
+      "path": "~/minerais/Plastique"
+    },
+    {
+      "name": "Plasticsheet",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plasticsheet",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/PlasticsheetItem.java",
+          "src/main/resources/assets/uranium/items/plasticsheet.json",
+          "src/main/resources/assets/uranium/models/item/plasticsheet.json"
+        ]
+      },
+      "path": "~/minerais/Plastique"
+    },
+    {
+      "name": "Geigercounter",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "geigercounter",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/geigercounter.json",
+          "src/main/java/net/mcreator/uranium/item/GeigercounterItem.java",
+          "src/main/resources/assets/uranium/models/item/geigercounter.json"
+        ]
+      },
+      "path": "~/minerais/Plastique/combinaison"
+    },
+    {
+      "name": "Oilsand",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "oilsand",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/placed_feature/oilsand.json",
+          "src/main/resources/assets/uranium/models/item/oilsand.json",
+          "src/main/resources/assets/uranium/blockstates/oilsand.json",
+          "src/main/resources/assets/uranium/items/oilsand.json",
+          "src/main/resources/data/uranium/loot_table/blocks/oilsand.json",
+          "src/main/resources/assets/uranium/models/block/oilsand.json",
+          "src/main/resources/data/uranium/worldgen/configured_feature/oilsand.json",
+          "src/main/java/net/mcreator/uranium/block/OilsandBlock.java",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/oilsand_biome_modifier.json"
+        ]
+      },
+      "path": "~/minerais/Plastique"
+    },
+    {
+      "name": "Asphalt",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "asphalt",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/block/asphalt.json",
+          "src/main/resources/assets/uranium/models/item/asphalt.json",
+          "src/main/resources/assets/uranium/blockstates/asphalt.json",
+          "src/main/java/net/mcreator/uranium/block/AsphaltBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/asphalt.json",
+          "src/main/resources/assets/uranium/items/asphalt.json"
+        ]
+      },
+      "path": "~/minerais/Plastique"
+    },
+    {
+      "name": "Plasticblock",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plasticblock",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/PlasticblockBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/plasticblock.json",
+          "src/main/resources/assets/uranium/models/block/plasticblock.json",
+          "src/main/resources/assets/uranium/models/item/plasticblock.json",
+          "src/main/resources/assets/uranium/items/plasticblock.json",
+          "src/main/resources/assets/uranium/blockstates/plasticblock.json"
+        ]
+      },
+      "path": "~/minerais/Plastique"
+    },
+    {
+      "name": "Hotwaterextractor",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hotwaterextractor",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/blockstates/hotwaterextractor.json",
+          "src/main/resources/assets/uranium/models/block/hotwaterextractor.json",
+          "src/main/resources/data/uranium/loot_table/blocks/hotwaterextractor.json",
+          "src/main/java/net/mcreator/uranium/block/HotwaterextractorBlock.java",
+          "src/main/resources/assets/uranium/models/item/hotwaterextractor.json",
+          "src/main/resources/assets/uranium/items/hotwaterextractor.json",
+          "src/main/java/net/mcreator/uranium/block/entity/HotwaterextractorBlockEntity.java"
+        ]
+      },
+      "path": "~/machines/plastique"
+    },
+    {
+      "name": "Hotwaterextractorgui",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hotwaterextractorgui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/world/inventory/HotwaterextractorguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/HotwaterextractorguiScreen.java"
+        ]
+      },
+      "path": "~/machines/plastique"
+    },
+    {
+      "name": "Hotwaterextractortick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hotwaterextractortick",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/HotwaterextractortickProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ]
+      },
+      "path": "~/machines/plastique"
+    },
+    {
+      "name": "Hotwaterextractorprogress",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hotwaterextractorprogress",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/HotwaterextractorprogressProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "number"
+      },
+      "path": "~/machines/plastique"
+    },
+    {
+      "name": "Distillationcolumn",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "distillationcolumn",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/distillationcolumn.json",
+          "src/main/java/net/mcreator/uranium/block/entity/DistillationcolumnBlockEntity.java",
+          "src/main/resources/assets/uranium/items/distillationcolumn.json",
+          "src/main/resources/data/uranium/loot_table/blocks/distillationcolumn.json",
+          "src/main/resources/assets/uranium/blockstates/distillationcolumn.json",
+          "src/main/java/net/mcreator/uranium/block/DistillationcolumnBlock.java",
+          "src/main/resources/assets/uranium/models/block/distillationcolumn.json"
+        ]
+      },
+      "path": "~/machines/plastique"
+    },
+    {
+      "name": "Distillationcolumngui",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "distillationcolumngui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/client/gui/DistillationcolumnguiScreen.java",
+          "src/main/java/net/mcreator/uranium/world/inventory/DistillationcolumnguiMenu.java"
+        ]
+      },
+      "path": "~/machines/plastique"
+    },
+    {
+      "name": "Distillationcolumntick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "distillationcolumntick",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DistillationcolumntickProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ]
+      },
+      "path": "~/machines/plastique"
+    },
+    {
+      "name": "Distillationcolumnprogress",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "distillationcolumnprogress",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DistillationcolumnprogressProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "number"
+      },
+      "path": "~/machines/plastique"
+    },
+    {
+      "name": "Steamcracker",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "steamcracker",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/entity/SteamcrackerBlockEntity.java",
+          "src/main/resources/assets/uranium/models/item/steamcracker.json",
+          "src/main/resources/assets/uranium/blockstates/steamcracker.json",
+          "src/main/java/net/mcreator/uranium/block/SteamcrackerBlock.java",
+          "src/main/resources/assets/uranium/items/steamcracker.json",
+          "src/main/resources/data/uranium/loot_table/blocks/steamcracker.json",
+          "src/main/resources/assets/uranium/models/block/steamcracker.json"
+        ]
+      },
+      "path": "~/machines/plastique"
+    },
+    {
+      "name": "Steamcrackergui",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "steamcrackergui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/world/inventory/SteamcrackerguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/SteamcrackerguiScreen.java"
+        ]
+      },
+      "path": "~/machines/plastique"
+    },
+    {
+      "name": "Steamcrackertick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "steamcrackertick",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/SteamcrackertickProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ]
+      },
+      "path": "~/machines/plastique"
+    },
+    {
+      "name": "Steamcrackerprogress",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "steamcrackerprogress",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/SteamcrackerprogressProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "number"
+      },
+      "path": "~/machines/plastique"
+    },
+    {
+      "name": "Polymerizationreactor",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polymerizationreactor",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/polymerizationreactor.json",
+          "src/main/java/net/mcreator/uranium/block/entity/PolymerizationreactorBlockEntity.java",
+          "src/main/resources/assets/uranium/items/polymerizationreactor.json",
+          "src/main/java/net/mcreator/uranium/block/PolymerizationreactorBlock.java",
+          "src/main/resources/assets/uranium/models/block/polymerizationreactor.json",
+          "src/main/resources/assets/uranium/blockstates/polymerizationreactor.json",
+          "src/main/resources/assets/uranium/models/item/polymerizationreactor.json"
+        ]
+      },
+      "path": "~/machines/plastique"
+    },
+    {
+      "name": "Polymerizationreactorgui",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polymerizationreactorgui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/world/inventory/PolymerizationreactorguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/PolymerizationreactorguiScreen.java"
+        ]
+      },
+      "path": "~/machines/plastique"
+    },
+    {
+      "name": "Polymerizationreactortick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polymerizationreactortick",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/PolymerizationreactortickProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ]
+      },
+      "path": "~/machines/plastique"
+    },
+    {
+      "name": "Polymerizationreactorprogress",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polymerizationreactorprogress",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/PolymerizationreactorprogressProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "number"
+      },
+      "path": "~/machines/plastique"
+    },
+    {
+      "name": "HazmatSuit",
+      "type": "armor",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hazmat_suit",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/hazmat_suit_leggings.json",
+          "src/main/resources/assets/uranium/items/hazmat_suit_helmet.json",
+          "src/main/resources/assets/uranium/models/item/hazmat_suit_chestplate.json",
+          "src/main/resources/assets/uranium/models/item/hazmat_suit_boots.json",
+          "src/main/resources/assets/uranium/items/hazmat_suit_chestplate.json",
+          "src/main/resources/assets/uranium/items/hazmat_suit_leggings.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/item/HazmatSuitArmor.java",
+          "src/main/resources/assets/uranium/models/item/hazmat_suit_helmet.json",
+          "src/main/java/net/mcreator/uranium/item/HazmatSuitItem.java",
+          "src/main/resources/assets/uranium/equipment/hazmat_suit.json",
+          "src/main/resources/assets/uranium/items/hazmat_suit_boots.json"
+        ]
+      },
+      "path": "~/minerais/Plastique/combinaison"
+    },
+    {
+      "name": "PlasticsheetSmelting",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plastic_sheet_smelting",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plastic_sheet_smelting.json"
+        ]
+      },
+      "path": "~/minerais/Plastique"
+    },
+    {
+      "name": "AsphaltRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "asphalt_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/asphalt_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Plastique"
+    },
+    {
+      "name": "PlasticblockRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plasticblock_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plasticblock_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Plastique"
+    },
+    {
+      "name": "PlasticblocktosheetRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plasticblocktosheet_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plasticblocktosheet_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Plastique"
+    },
+    {
+      "name": "CatalystRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polymerizationcatalyst_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polymerizationcatalyst_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Plastique"
+    },
+    {
+      "name": "GeigercounterRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "geigercounter_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/geigercounter_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Plastique/combinaison"
+    },
+    {
+      "name": "HazmatSuitHelmetRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hazmat_suit_helmet_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/hazmat_suit_helmet_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Plastique/combinaison"
+    },
+    {
+      "name": "HazmatSuitBodyRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hazmat_suit_body_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/hazmat_suit_body_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Plastique/combinaison"
+    },
+    {
+      "name": "HazmatSuitLeggingsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hazmat_suit_leggings_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/hazmat_suit_leggings_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Plastique/combinaison"
+    },
+    {
+      "name": "HazmatSuitBootsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hazmat_suit_boots_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/hazmat_suit_boots_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Plastique/combinaison"
+    },
+    {
+      "name": "HotwaterextractorRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hotwaterextractor_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/hotwaterextractor_recipe.json"
+        ]
+      },
+      "path": "~/machines/plastique"
+    },
+    {
+      "name": "DistillationcolumnRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "distillationcolumn_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/distillationcolumn_recipe.json"
+        ]
+      },
+      "path": "~/machines/plastique"
+    },
+    {
+      "name": "SteamcrackerRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "steamcracker_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/steamcracker_recipe.json"
+        ]
+      },
+      "path": "~/machines/plastique"
+    },
+    {
+      "name": "PolymerizationreactorRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polymerizationreactor_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polymerizationreactor_recipe.json"
+        ]
+      },
+      "path": "~/machines/plastique"
+    },
+    {
+      "name": "AdvBitumen",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_bitumen",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_bitumen.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvPlastic",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_plastic",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_plastic.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvHazmat",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_hazmat",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_hazmat.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "Plasticcreativetab",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plasticcreativetab",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/minerais/Plastique"
+    },
+    {
+      "name": "UraniumRadiation",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_radiation",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumRadiation.java"
+        ]
+      },
+      "path": "~/minerais/Plastique/combinaison"
+    },
+    {
       "name": "StorageController",
       "type": "block",
       "compiles": true,
@@ -9416,6 +10245,10 @@
     "ITEMS:uranium:polonium_armor_repair_items": [
       "~PoloniumArmor@CUSTOM:Poloniumingot"
     ],
+    "BLOCKS:minecraft:mineable/shovel": [
+      "~Monazitesand@CUSTOM:Monazitesand",
+      "~Oilsand@CUSTOM:Oilsand"
+    ],
     "BLOCKS:minecraft:mineable/pickaxe": [
       "~BismuthiniteoreDeepslate@CUSTOM:BismuthiniteoreDeepslate",
       "~Bismuthiniteore@CUSTOM:Bismuthiniteore",
@@ -9508,7 +10341,13 @@
       "~ImportBus@CUSTOM:ImportBus",
       "~StorageTerminal@CUSTOM:StorageTerminal",
       "~StorageDrive@CUSTOM:StorageDrive",
-      "~StorageController@CUSTOM:StorageController"
+      "~StorageController@CUSTOM:StorageController",
+      "~Polymerizationreactor@CUSTOM:Polymerizationreactor",
+      "~Steamcracker@CUSTOM:Steamcracker",
+      "~Distillationcolumn@CUSTOM:Distillationcolumn",
+      "~Hotwaterextractor@CUSTOM:Hotwaterextractor",
+      "~Plasticblock@CUSTOM:Plasticblock",
+      "~Asphalt@CUSTOM:Asphalt"
     ],
     "BLOCKS:minecraft:needs_iron_tool": [
       "~BismuthiniteoreDeepslate@CUSTOM:BismuthiniteoreDeepslate",
@@ -9529,7 +10368,42 @@
       "~ZicronOre@CUSTOM:ZicronOre",
       "~Reactor@CUSTOM:Reactor",
       "~Crusher@CUSTOM:Crusher",
-      "~Centrifuge@CUSTOM:Centrifuge"
+      "~Centrifuge@CUSTOM:Centrifuge",
+      "~Polymerizationreactor@CUSTOM:Polymerizationreactor",
+      "~Steamcracker@CUSTOM:Steamcracker",
+      "~Distillationcolumn@CUSTOM:Distillationcolumn",
+      "~Hotwaterextractor@CUSTOM:Hotwaterextractor"
+    ],
+    "ITEMS:minecraft:head_armor": [
+      "~PoloniumArmor@CUSTOM:PoloniumArmor.helmet",
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.helmet",
+      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.helmet",
+      "~UraniumArmor@CUSTOM:UraniumArmor.helmet",
+      "~HazmatSuit@CUSTOM:HazmatSuit.helmet"
+    ],
+    "ITEMS:minecraft:chest_armor": [
+      "~PoloniumArmor@CUSTOM:PoloniumArmor.body",
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.body",
+      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.body",
+      "~UraniumArmor@CUSTOM:UraniumArmor.body",
+      "~HazmatSuit@CUSTOM:HazmatSuit.body"
+    ],
+    "ITEMS:minecraft:leg_armor": [
+      "~PoloniumArmor@CUSTOM:PoloniumArmor.legs",
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.legs",
+      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.legs",
+      "~UraniumArmor@CUSTOM:UraniumArmor.legs",
+      "~HazmatSuit@CUSTOM:HazmatSuit.legs"
+    ],
+    "ITEMS:minecraft:foot_armor": [
+      "~PoloniumArmor@CUSTOM:PoloniumArmor.boots",
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.boots",
+      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.boots",
+      "~UraniumArmor@CUSTOM:UraniumArmor.boots",
+      "~HazmatSuit@CUSTOM:HazmatSuit.boots"
+    ],
+    "ITEMS:uranium:hazmat_suit_repair_items": [
+      "~HazmatSuit@CUSTOM:Plasticsheet"
     ],
     "BLOCKS:minecraft:replaceable": [
       "~Sulfuricacid@CUSTOM:Sulfuricacid"
@@ -9573,30 +10447,6 @@
       "~PoloniumHoe@CUSTOM:PoloniumHoe",
       "~UraniumHoe@CUSTOM:UraniumHoe"
     ],
-    "ITEMS:minecraft:head_armor": [
-      "~PoloniumArmor@CUSTOM:PoloniumArmor.helmet",
-      "~ThoriumArmor@CUSTOM:ThoriumArmor.helmet",
-      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.helmet",
-      "~UraniumArmor@CUSTOM:UraniumArmor.helmet"
-    ],
-    "ITEMS:minecraft:chest_armor": [
-      "~PoloniumArmor@CUSTOM:PoloniumArmor.body",
-      "~ThoriumArmor@CUSTOM:ThoriumArmor.body",
-      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.body",
-      "~UraniumArmor@CUSTOM:UraniumArmor.body"
-    ],
-    "ITEMS:minecraft:leg_armor": [
-      "~PoloniumArmor@CUSTOM:PoloniumArmor.legs",
-      "~ThoriumArmor@CUSTOM:ThoriumArmor.legs",
-      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.legs",
-      "~UraniumArmor@CUSTOM:UraniumArmor.legs"
-    ],
-    "ITEMS:minecraft:foot_armor": [
-      "~PoloniumArmor@CUSTOM:PoloniumArmor.boots",
-      "~ThoriumArmor@CUSTOM:ThoriumArmor.boots",
-      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.boots",
-      "~UraniumArmor@CUSTOM:UraniumArmor.boots"
-    ],
     "BLOCKS:minecraft:needs_stone_tool": [
       "~Metallurgicalfurnace@CUSTOM:Metallurgicalfurnace",
       "~Precipitationdryer@CUSTOM:Precipitationdryer",
@@ -9605,9 +10455,6 @@
       "~Thoriumblock@CUSTOM:Thoriumblock",
       "~ThoriumoreDeepslate@CUSTOM:ThoriumoreDeepslate",
       "~Thoriumore@CUSTOM:Thoriumore"
-    ],
-    "BLOCKS:minecraft:mineable/shovel": [
-      "~Monazitesand@CUSTOM:Monazitesand"
     ]
   },
   "tab_element_order": {},
@@ -10023,7 +10870,64 @@
       "item.uranium.polonium_armor_boots": "Polonium Boots",
       "item.uranium.bismuthiniteore": "Bismuthinite Ore",
       "item.uranium.bismuthtarget": "Bismuth Target",
-      "item.uranium.bismuthiniteore_deepslate": "Deepslate Bismuthinite Ore"
+      "item.uranium.bismuthiniteore_deepslate": "Deepslate Bismuthinite Ore",
+      "item.uranium.bitumen": "Bitumen",
+      "item.uranium.naphtha": "Naphtha",
+      "item.uranium.heavyresidue": "Heavy Residue",
+      "item.uranium.ethylene": "Ethylene Canister",
+      "item.uranium.polymerizationcatalyst": "Ziegler-Natta Catalyst",
+      "item.uranium.pepellets": "Polyethylene Pellets",
+      "item.uranium.plasticsheet": "Plastic Sheet",
+      "item.uranium.geigercounter": "Geiger Counter",
+      "block.uranium.oilsand": "Oil Sand",
+      "item.uranium.oilsand": "Oil Sand",
+      "block.uranium.asphalt": "Asphalt",
+      "item.uranium.asphalt": "Asphalt",
+      "block.uranium.plasticblock": "Plastic Block",
+      "item.uranium.plasticblock": "Plastic Block",
+      "block.uranium.hotwaterextractor": "Hot Water Extractor",
+      "item.uranium.hotwaterextractor": "Hot Water Extractor",
+      "gui.uranium.hotwaterextractorgui.label_title": "HOT WATER EXTRACTOR",
+      "gui.uranium.hotwaterextractorgui.label_fe": "FE",
+      "gui.uranium.hotwaterextractorgui.label_in0": "Sand",
+      "block.uranium.distillationcolumn": "Distillation Column",
+      "item.uranium.distillationcolumn": "Distillation Column",
+      "gui.uranium.distillationcolumngui.label_title": "DISTILLATION COLUMN",
+      "gui.uranium.distillationcolumngui.label_fe": "FE",
+      "gui.uranium.distillationcolumngui.label_in0": "Bitum.",
+      "block.uranium.steamcracker": "Steam Cracker",
+      "item.uranium.steamcracker": "Steam Cracker",
+      "gui.uranium.steamcrackergui.label_title": "STEAM CRACKER",
+      "gui.uranium.steamcrackergui.label_fe": "FE",
+      "gui.uranium.steamcrackergui.label_in0": "Naph.",
+      "gui.uranium.steamcrackergui.label_in1": "H2O",
+      "block.uranium.polymerizationreactor": "Polymerization Reactor",
+      "item.uranium.polymerizationreactor": "Polymerization Reactor",
+      "gui.uranium.polymerizationreactorgui.label_title": "POLYMERIZATION REACTOR",
+      "gui.uranium.polymerizationreactorgui.label_fe": "FE",
+      "gui.uranium.polymerizationreactorgui.label_in0": "C2H4",
+      "gui.uranium.polymerizationreactorgui.label_in1": "Cat.",
+      "item.uranium.hazmat_suit_helmet": "Hazmat Mask",
+      "item.uranium.hazmat_suit_chestplate": "Hazmat Suit",
+      "item.uranium.hazmat_suit_leggings": "Hazmat Trousers",
+      "item.uranium.hazmat_suit_boots": "Hazmat Boots",
+      "advancements.adv_bitumen.title": "Black Gold",
+      "advancements.adv_bitumen.descr": "Extract bitumen from oil sand",
+      "advancements.adv_plastic.title": "Fantastic Plastic",
+      "advancements.adv_plastic.descr": "Melt polyethylene pellets into a plastic sheet",
+      "advancements.adv_hazmat.title": "Dress Code: Yellow",
+      "advancements.adv_hazmat.descr": "Get a hazmat suit",
+      "item_group.uranium.plasticcreativetab": "Plastics",
+      "item.uranium.geigercounter.description_1": "Right-click: dose report",
+      "item.uranium.geigercounter.description_0": "Hold it to read the radiation around you",
+      "item.uranium.hazmat_suit_boots.description_1": "Full suit: 100%",
+      "item.uranium.hazmat_suit_boots.description_0": "Blocks 25% of radiation",
+      "item.uranium.hazmat_suit_leggings.description_1": "Full suit: 100%",
+      "item.uranium.hazmat_suit_helmet.description_0": "Blocks 25% of radiation",
+      "item.uranium.hazmat_suit_helmet.description_1": "Full suit: 100%",
+      "item.uranium.hazmat_suit_leggings.description_0": "Blocks 25% of radiation",
+      "item.uranium.hazmat_suit_chestplate.description_0": "Blocks 25% of radiation",
+      "item.uranium.hazmat_suit_chestplate.description_1": "Full suit: 100%"
     }
   },
   "metadata": {
@@ -10131,6 +11035,10 @@
           {
             "name": "polonium",
             "children": []
+          },
+          {
+            "name": "plastique",
+            "children": []
           }
         ]
       },
@@ -10210,6 +11118,15 @@
             "children": [
               {
                 "name": "armor",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Plastique",
+            "children": [
+              {
+                "name": "combinaison",
                 "children": []
               }
             ]

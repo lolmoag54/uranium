@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "uranium:hazmat_suit_chestplate"
+    },
+    "title": {
+      "translate": "advancements.adv_hazmat.title"
+    },
+    "description": {
+      "translate": "advancements.adv_hazmat.descr"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "adv_hazmat_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "uranium:hazmat_suit_chestplate",
+            "count": {
+              "min": 1,
+              "max": 64
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 40
+  },
+  "parent": "uranium:adv_plastic"
+}

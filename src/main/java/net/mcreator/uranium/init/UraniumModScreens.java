@@ -14,6 +14,10 @@ import net.mcreator.uranium.client.gui.*;
 public class UraniumModScreens {
 	@SubscribeEvent
 	public static void clientLoad(RegisterMenuScreensEvent event) {
+		event.register(UraniumModMenus.HOTWATEREXTRACTORGUI.get(), HotwaterextractorguiScreen::new);
+		event.register(UraniumModMenus.DISTILLATIONCOLUMNGUI.get(), DistillationcolumnguiScreen::new);
+		event.register(UraniumModMenus.STEAMCRACKERGUI.get(), SteamcrackerguiScreen::new);
+		event.register(UraniumModMenus.POLYMERIZATIONREACTORGUI.get(), PolymerizationreactorguiScreen::new);
 		event.register(UraniumModMenus.ENCAPSULATINGUNITGUI.get(), EncapsulatingunitguiScreen::new);
 		event.register(UraniumModMenus.XR_FANALYSERGUI.get(), XRFanalyserguiScreen::new);
 		event.register(UraniumModMenus.CENTRIFUGEGUI.get(), CentrifugeguiScreen::new);
