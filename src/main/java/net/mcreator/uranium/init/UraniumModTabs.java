@@ -20,6 +20,31 @@ import net.mcreator.uranium.UraniumMod;
 @EventBusSubscriber
 public class UraniumModTabs {
 	public static final DeferredRegister<CreativeModeTab> REGISTRY = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, UraniumMod.MODID);
+	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> URANIUMSTORAGE = REGISTRY.register("uraniumstorage",
+			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.uraniumstorage")).icon(() -> new ItemStack(UraniumModBlocks.STORAGE_TERMINAL.get())).displayItems((parameters, tabData) -> {
+				tabData.accept(UraniumModBlocks.STORAGE_CONTROLLER.get().asItem());
+				tabData.accept(UraniumModBlocks.STORAGE_DRIVE.get().asItem());
+				tabData.accept(UraniumModBlocks.STORAGE_TERMINAL.get().asItem());
+				tabData.accept(UraniumModBlocks.IMPORT_BUS.get().asItem());
+				tabData.accept(UraniumModBlocks.EXPORT_BUS.get().asItem());
+				tabData.accept(UraniumModBlocks.STORAGE_BUS.get().asItem());
+				tabData.accept(UraniumModBlocks.CELL_WORKBENCH.get().asItem());
+				tabData.accept(UraniumModBlocks.IO_PORT.get().asItem());
+				tabData.accept(UraniumModBlocks.WIRELESS_ACCESS_POINT.get().asItem());
+				tabData.accept(UraniumModBlocks.STORAGE_CABLE.get().asItem());
+				tabData.accept(UraniumModItems.ITEM_CELL_1K.get());
+				tabData.accept(UraniumModItems.ITEM_CELL_4K.get());
+				tabData.accept(UraniumModItems.ITEM_CELL_16K.get());
+				tabData.accept(UraniumModItems.ITEM_CELL_64K.get());
+				tabData.accept(UraniumModItems.FLUID_CELL_1K.get());
+				tabData.accept(UraniumModItems.FLUID_CELL_4K.get());
+				tabData.accept(UraniumModItems.FLUID_CELL_16K.get());
+				tabData.accept(UraniumModItems.EQUAL_DISTRIBUTION_CARD.get());
+				tabData.accept(UraniumModItems.OVERFLOW_CARD.get());
+				tabData.accept(UraniumModItems.RANGE_CARD.get());
+				tabData.accept(UraniumModItems.WIRELESS_TERMINAL.get());
+				tabData.accept(UraniumModItems.NETWORK_TOOL.get());
+			}).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> RADIUMCREATIVETAB = REGISTRY.register("radiumcreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.radiumcreativetab")).icon(() -> new ItemStack(UraniumModItems.PENCHBLENDE.get())).displayItems((parameters, tabData) -> {
 				tabData.accept(UraniumModItems.INVALIDRADIFEROUSCAPSULE.get());
@@ -43,7 +68,7 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModBlocks.ENCAPSULATINGUNIT.get().asItem());
 				tabData.accept(UraniumModBlocks.XR_FANALYSER.get().asItem());
 				tabData.accept(UraniumModItems.RAWRADIUMORE.get());
-			}).build());
+			}).withTabsBefore(URANIUMSTORAGE.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> URANIUMCREATIVETAB = REGISTRY.register("uraniumcreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.uraniumcreativetab")).icon(() -> new ItemStack(UraniumModItems.ENRICHEDURANIUM.get())).displayItems((parameters, tabData) -> {
 				tabData.accept(UraniumModItems.STEEL.get());
@@ -100,24 +125,24 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.CENTRALUNIT.get());
 				tabData.accept(UraniumModItems.DRAM.get());
 				tabData.accept(UraniumModItems.ENGRAVINGTOOL.get());
-				tabData.accept(UraniumModItems.THORIUMSOLUTION.get());
-				tabData.accept(UraniumModBlocks.THORIUMORE_DEEPSLATE.get().asItem());
-				tabData.accept(UraniumModItems.THORIUMOXIDE.get());
 				tabData.accept(UraniumModItems.RAWTHORIUM.get());
-				tabData.accept(UraniumModBlocks.LEACHINGVAT.get().asItem());
-				tabData.accept(UraniumModBlocks.METALLURGICALFURNACE.get().asItem());
-				tabData.accept(UraniumModBlocks.THORIUMBLOCK.get().asItem());
-				tabData.accept(UraniumModBlocks.THORIUMORE.get().asItem());
+				tabData.accept(UraniumModItems.THORIUMCONCENTRATE.get());
+				tabData.accept(UraniumModItems.LEACHINGREAGENT.get());
+				tabData.accept(UraniumModItems.THORIUMSOLUTION.get());
+				tabData.accept(UraniumModItems.THORIUMOXIDE.get());
 				tabData.accept(UraniumModItems.THORIUMINGOT.get());
+				tabData.accept(UraniumModBlocks.THORIUMORE.get().asItem());
+				tabData.accept(UraniumModBlocks.THORIUMORE_DEEPSLATE.get().asItem());
+				tabData.accept(UraniumModBlocks.MONAZITESAND.get().asItem());
+				tabData.accept(UraniumModBlocks.THORIUMBLOCK.get().asItem());
 				tabData.accept(UraniumModItems.THORIUM_ARMOR_HELMET.get());
 				tabData.accept(UraniumModItems.THORIUM_ARMOR_CHESTPLATE.get());
 				tabData.accept(UraniumModItems.THORIUM_ARMOR_LEGGINGS.get());
 				tabData.accept(UraniumModItems.THORIUM_ARMOR_BOOTS.get());
-				tabData.accept(UraniumModBlocks.PRECIPITATIONDRYER.get().asItem());
-				tabData.accept(UraniumModBlocks.MONAZITESAND.get().asItem());
-				tabData.accept(UraniumModItems.THORIUMCONCENTRATE.get());
 				tabData.accept(UraniumModBlocks.THORIUMGRINDER.get().asItem());
-				tabData.accept(UraniumModItems.LEACHINGREAGENT.get());
+				tabData.accept(UraniumModBlocks.LEACHINGVAT.get().asItem());
+				tabData.accept(UraniumModBlocks.PRECIPITATIONDRYER.get().asItem());
+				tabData.accept(UraniumModBlocks.METALLURGICALFURNACE.get().asItem());
 			}).withTabsBefore(RADIUMCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> POLONIUM = REGISTRY.register("polonium",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.polonium")).icon(() -> new ItemStack(UraniumModItems.PLUTONIUMCORE.get())).displayItems((parameters, tabData) -> {
@@ -134,31 +159,6 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModBlocks.REPROCESSINGPLANT.get().asItem());
 				tabData.accept(UraniumModBlocks.CALCINATIONFURNACE.get().asItem());
 			}).withTabsBefore(URANIUMCREATIVETAB.getId()).build());
-	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> URANIUMSTORAGE = REGISTRY.register("uraniumstorage",
-			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.uraniumstorage")).icon(() -> new ItemStack(UraniumModBlocks.STORAGE_TERMINAL.get())).displayItems((parameters, tabData) -> {
-				tabData.accept(UraniumModItems.ITEM_CELL_64K.get());
-				tabData.accept(UraniumModBlocks.STORAGE_CABLE.get().asItem());
-				tabData.accept(UraniumModBlocks.STORAGE_DRIVE.get().asItem());
-				tabData.accept(UraniumModBlocks.CELL_WORKBENCH.get().asItem());
-				tabData.accept(UraniumModBlocks.IO_PORT.get().asItem());
-				tabData.accept(UraniumModItems.WIRELESS_TERMINAL.get());
-				tabData.accept(UraniumModItems.ITEM_CELL_4K.get());
-				tabData.accept(UraniumModItems.RANGE_CARD.get());
-				tabData.accept(UraniumModBlocks.WIRELESS_ACCESS_POINT.get().asItem());
-				tabData.accept(UraniumModItems.FLUID_CELL_16K.get());
-				tabData.accept(UraniumModBlocks.STORAGE_CONTROLLER.get().asItem());
-				tabData.accept(UraniumModBlocks.IMPORT_BUS.get().asItem());
-				tabData.accept(UraniumModItems.NETWORK_TOOL.get());
-				tabData.accept(UraniumModItems.EQUAL_DISTRIBUTION_CARD.get());
-				tabData.accept(UraniumModBlocks.STORAGE_BUS.get().asItem());
-				tabData.accept(UraniumModItems.ITEM_CELL_16K.get());
-				tabData.accept(UraniumModBlocks.EXPORT_BUS.get().asItem());
-				tabData.accept(UraniumModItems.ITEM_CELL_1K.get());
-				tabData.accept(UraniumModItems.FLUID_CELL_1K.get());
-				tabData.accept(UraniumModBlocks.STORAGE_TERMINAL.get().asItem());
-				tabData.accept(UraniumModItems.OVERFLOW_CARD.get());
-				tabData.accept(UraniumModItems.FLUID_CELL_4K.get());
-			}).withTabsBefore(POLONIUM.getId()).build());
 
 	@SubscribeEvent
 	public static void buildTabContentsVanilla(BuildCreativeModeTabContentsEvent tabData) {
