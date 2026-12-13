@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "uranium:deleted_mod_element"
+      "id": "uranium:thoriumingot"
     },
     "title": {
       "translate": "advancements.adv_thoriumingot.title"
@@ -20,7 +20,7 @@
       "conditions": {
         "items": [
           {
-            "items": "uranium:deleted_mod_element",
+            "items": "uranium:thoriumingot",
             "count": {
               "min": 1,
               "max": 64
@@ -33,5 +33,5 @@
   "rewards": {
     "experience": 20
   },
-  "parent": "uranium:deleted_mod_element"
+  "parent": "uranium:adv_leach"
 }

@@ -6,10 +6,10 @@
     "a a"
   ],
   "key": {
-    "a": "uranium:deleted_mod_element"
+    "a": "uranium:poloniumingot"
   },
   "result": {
-    "id": "uranium:deleted_mod_element_helmet",
+    "id": "uranium:polonium_armor_helmet",
     "count": 1
   }
 }

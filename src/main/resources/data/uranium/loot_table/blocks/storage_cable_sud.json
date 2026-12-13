@@ -12,7 +12,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "uranium:deleted_mod_element"
+          "name": "uranium:storage_cable"
         }
       ]
     }
