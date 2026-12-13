@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "aca",
+    "ada"
+  ],
+  "key": {
+    "a": "uranium:deleted_mod_element",
+    "b": "minecraft:glass_pane",
+    "c": "uranium:prossesor",
+    "d": "minecraft:redstone"
+  },
+  "result": {
+    "id": "uranium:deleted_mod_element",
+    "count": 1
+  }
+}

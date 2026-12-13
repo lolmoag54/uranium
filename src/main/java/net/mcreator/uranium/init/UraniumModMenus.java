@@ -36,10 +36,18 @@ public class UraniumModMenus {
 	public static final DeferredHolder<MenuType<?>, MenuType<SplitterguiMenu>> SPLITTERGUI = REGISTRY.register("splittergui", () -> IMenuTypeExtension.create(SplitterguiMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<CrystallizerguiMenu>> CRYSTALLIZERGUI = REGISTRY.register("crystallizergui", () -> IMenuTypeExtension.create(CrystallizerguiMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<CipuguiMenu>> CIPUGUI = REGISTRY.register("cipugui", () -> IMenuTypeExtension.create(CipuguiMenu::new));
-	public static final DeferredHolder<MenuType<?>, MenuType<ThoriumgrinderguiMenu>> THORIUMGRINDERGUI = REGISTRY.register("thoriumgrindergui", () -> IMenuTypeExtension.create(ThoriumgrinderguiMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<LeachingvatguiMenu>> LEACHINGVATGUI = REGISTRY.register("leachingvatgui", () -> IMenuTypeExtension.create(LeachingvatguiMenu::new));
-	public static final DeferredHolder<MenuType<?>, MenuType<PrecipitationdryerguiMenu>> PRECIPITATIONDRYERGUI = REGISTRY.register("precipitationdryergui", () -> IMenuTypeExtension.create(PrecipitationdryerguiMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<MetallurgicalfurnaceguiMenu>> METALLURGICALFURNACEGUI = REGISTRY.register("metallurgicalfurnacegui", () -> IMenuTypeExtension.create(MetallurgicalfurnaceguiMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<PrecipitationdryerguiMenu>> PRECIPITATIONDRYERGUI = REGISTRY.register("precipitationdryergui", () -> IMenuTypeExtension.create(PrecipitationdryerguiMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<ThoriumgrinderguiMenu>> THORIUMGRINDERGUI = REGISTRY.register("thoriumgrindergui", () -> IMenuTypeExtension.create(ThoriumgrinderguiMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<HotwaterextractorguiMenu>> HOTWATEREXTRACTORGUI = REGISTRY.register("hotwaterextractorgui", () -> IMenuTypeExtension.create(HotwaterextractorguiMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<PoloniumdissolverguiMenu>> POLONIUMDISSOLVERGUI = REGISTRY.register("poloniumdissolvergui", () -> IMenuTypeExtension.create(PoloniumdissolverguiMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<IrradiationchannelguiMenu>> IRRADIATIONCHANNELGUI = REGISTRY.register("irradiationchannelgui", () -> IMenuTypeExtension.create(IrradiationchannelguiMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<SublimationfurnaceguiMenu>> SUBLIMATIONFURNACEGUI = REGISTRY.register("sublimationfurnacegui", () -> IMenuTypeExtension.create(SublimationfurnaceguiMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<SteamcrackerguiMenu>> STEAMCRACKERGUI = REGISTRY.register("steamcrackergui", () -> IMenuTypeExtension.create(SteamcrackerguiMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<DistillationcolumnguiMenu>> DISTILLATIONCOLUMNGUI = REGISTRY.register("distillationcolumngui", () -> IMenuTypeExtension.create(DistillationcolumnguiMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<DepositioncellguiMenu>> DEPOSITIONCELLGUI = REGISTRY.register("depositioncellgui", () -> IMenuTypeExtension.create(DepositioncellguiMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<PolymerizationreactorguiMenu>> POLYMERIZATIONREACTORGUI = REGISTRY.register("polymerizationreactorgui", () -> IMenuTypeExtension.create(PolymerizationreactorguiMenu::new));
 
 	public interface MenuAccessor {
 		Map<String, Object> getMenuState();

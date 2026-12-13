@@ -1,11 +1,5 @@
 package net.mcreator.uranium.item;
 
-import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemInstance;
-import net.minecraft.world.item.Item;
-import net.minecraft.core.component.DataComponents;
-
 public class SteelHammerItem extends Item {
 	public SteelHammerItem(Item.Properties properties) {
 		super(properties.durability(100).setNoCombineRepair());

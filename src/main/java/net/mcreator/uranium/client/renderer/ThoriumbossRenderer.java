@@ -1,25 +1,5 @@
 package net.mcreator.uranium.client.renderer;
 
-import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.api.distmarker.Dist;
-
-import net.minecraft.util.context.ContextKey;
-import net.minecraft.resources.Identifier;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
-import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.animation.KeyframeAnimation;
-import net.minecraft.client.animation.AnimationDefinition;
-
-import net.mcreator.uranium.entity.ThoriumbossEntity;
-import net.mcreator.uranium.client.model.animations.LienThoriumUraniumAnimation;
-import net.mcreator.uranium.client.model.ModelLienThoriumUranium;
-
-import java.util.Map;
-
 public class ThoriumbossRenderer extends MobRenderer<ThoriumbossEntity, LivingEntityRenderState, ModelLienThoriumUranium> {
 	private final Identifier entityTexture = Identifier.parse("uranium:textures/entities/lien_thorium_uranium.png");
 

@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/distillation_column",
+  "textures": {
+    "all": "uranium:block/plastic_machines",
+    "particle": "uranium:block/plastic_machines",
+    "0": "uranium:block/plastic_machines"
+  }
+}

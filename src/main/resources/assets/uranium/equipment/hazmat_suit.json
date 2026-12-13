@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "uranium:hazmat_suit"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "uranium:hazmat_suit"
+      }
+    ]
+  }
+}

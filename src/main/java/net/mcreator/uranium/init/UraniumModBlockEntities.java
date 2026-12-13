@@ -19,14 +19,6 @@ import net.mcreator.uranium.UraniumMod;
 @EventBusSubscriber
 public class UraniumModBlockEntities {
 	public static final DeferredRegister<BlockEntityType<?>> REGISTRY = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, UraniumMod.MODID);
-	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StorageControllerBlockEntity>> STORAGE_CONTROLLER = register("storage_controller", UraniumModBlocks.STORAGE_CONTROLLER, StorageControllerBlockEntity::new);
-	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StorageDriveBlockEntity>> STORAGE_DRIVE = register("storage_drive", UraniumModBlocks.STORAGE_DRIVE, StorageDriveBlockEntity::new);
-	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ImportBusBlockEntity>> IMPORT_BUS = register("import_bus", UraniumModBlocks.IMPORT_BUS, ImportBusBlockEntity::new);
-	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ExportBusBlockEntity>> EXPORT_BUS = register("export_bus", UraniumModBlocks.EXPORT_BUS, ExportBusBlockEntity::new);
-	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StorageBusBlockEntity>> STORAGE_BUS = register("storage_bus", UraniumModBlocks.STORAGE_BUS, StorageBusBlockEntity::new);
-	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CellWorkbenchBlockEntity>> CELL_WORKBENCH = register("cell_workbench", UraniumModBlocks.CELL_WORKBENCH, CellWorkbenchBlockEntity::new);
-	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<IoPortBlockEntity>> IO_PORT = register("io_port", UraniumModBlocks.IO_PORT, IoPortBlockEntity::new);
-	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WirelessAccessPointBlockEntity>> WIRELESS_ACCESS_POINT = register("wireless_access_point", UraniumModBlocks.WIRELESS_ACCESS_POINT, WirelessAccessPointBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CentrifugeBlockEntity>> CENTRIFUGE = register("centrifuge", UraniumModBlocks.CENTRIFUGE, CentrifugeBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GrossebatterieBlockEntity>> GROSSEBATTERIE = register("grossebatterie", UraniumModBlocks.GROSSEBATTERIE, GrossebatterieBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarpanelBlockEntity>> SOLARPANEL = register("solarpanel", UraniumModBlocks.SOLARPANEL, SolarpanelBlockEntity::new);
@@ -78,10 +70,26 @@ public class UraniumModBlockEntities {
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrystallizerBlockEntity>> CRYSTALLIZER = register("crystallizer", UraniumModBlocks.CRYSTALLIZER, CrystallizerBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EncapsulatingunitBlockEntity>> ENCAPSULATINGUNIT = register("encapsulatingunit", UraniumModBlocks.ENCAPSULATINGUNIT, EncapsulatingunitBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<XRFanalyserBlockEntity>> XR_FANALYSER = register("xr_fanalyser", UraniumModBlocks.XR_FANALYSER, XRFanalyserBlockEntity::new);
-	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ThoriumgrinderBlockEntity>> THORIUMGRINDER = register("thoriumgrinder", UraniumModBlocks.THORIUMGRINDER, ThoriumgrinderBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StorageDriveBlockEntity>> STORAGE_DRIVE = register("storage_drive", UraniumModBlocks.STORAGE_DRIVE, StorageDriveBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CellWorkbenchBlockEntity>> CELL_WORKBENCH = register("cell_workbench", UraniumModBlocks.CELL_WORKBENCH, CellWorkbenchBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<IoPortBlockEntity>> IO_PORT = register("io_port", UraniumModBlocks.IO_PORT, IoPortBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LeachingvatBlockEntity>> LEACHINGVAT = register("leachingvat", UraniumModBlocks.LEACHINGVAT, LeachingvatBlockEntity::new);
-	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PrecipitationdryerBlockEntity>> PRECIPITATIONDRYER = register("precipitationdryer", UraniumModBlocks.PRECIPITATIONDRYER, PrecipitationdryerBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MetallurgicalfurnaceBlockEntity>> METALLURGICALFURNACE = register("metallurgicalfurnace", UraniumModBlocks.METALLURGICALFURNACE, MetallurgicalfurnaceBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WirelessAccessPointBlockEntity>> WIRELESS_ACCESS_POINT = register("wireless_access_point", UraniumModBlocks.WIRELESS_ACCESS_POINT, WirelessAccessPointBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StorageControllerBlockEntity>> STORAGE_CONTROLLER = register("storage_controller", UraniumModBlocks.STORAGE_CONTROLLER, StorageControllerBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ImportBusBlockEntity>> IMPORT_BUS = register("import_bus", UraniumModBlocks.IMPORT_BUS, ImportBusBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StorageBusBlockEntity>> STORAGE_BUS = register("storage_bus", UraniumModBlocks.STORAGE_BUS, StorageBusBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ExportBusBlockEntity>> EXPORT_BUS = register("export_bus", UraniumModBlocks.EXPORT_BUS, ExportBusBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PrecipitationdryerBlockEntity>> PRECIPITATIONDRYER = register("precipitationdryer", UraniumModBlocks.PRECIPITATIONDRYER, PrecipitationdryerBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ThoriumgrinderBlockEntity>> THORIUMGRINDER = register("thoriumgrinder", UraniumModBlocks.THORIUMGRINDER, ThoriumgrinderBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PolymerizationreactorBlockEntity>> POLYMERIZATIONREACTOR = register("polymerizationreactor", UraniumModBlocks.POLYMERIZATIONREACTOR, PolymerizationreactorBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SublimationfurnaceBlockEntity>> SUBLIMATIONFURNACE = register("sublimationfurnace", UraniumModBlocks.SUBLIMATIONFURNACE, SublimationfurnaceBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PoloniumdissolverBlockEntity>> POLONIUMDISSOLVER = register("poloniumdissolver", UraniumModBlocks.POLONIUMDISSOLVER, PoloniumdissolverBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DepositioncellBlockEntity>> DEPOSITIONCELL = register("depositioncell", UraniumModBlocks.DEPOSITIONCELL, DepositioncellBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<IrradiationchannelBlockEntity>> IRRADIATIONCHANNEL = register("irradiationchannel", UraniumModBlocks.IRRADIATIONCHANNEL, IrradiationchannelBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamcrackerBlockEntity>> STEAMCRACKER = register("steamcracker", UraniumModBlocks.STEAMCRACKER, SteamcrackerBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HotwaterextractorBlockEntity>> HOTWATEREXTRACTOR = register("hotwaterextractor", UraniumModBlocks.HOTWATEREXTRACTOR, HotwaterextractorBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DistillationcolumnBlockEntity>> DISTILLATIONCOLUMN = register("distillationcolumn", UraniumModBlocks.DISTILLATIONCOLUMN, DistillationcolumnBlockEntity::new);
 
 	private static <T extends BlockEntity> DeferredHolder<BlockEntityType<?>, BlockEntityType<T>> register(String registryname, DeferredHolder<Block, Block> block, BlockEntityType.BlockEntitySupplier<T> supplier) {
 		return REGISTRY.register(registryname, () -> new BlockEntityType(supplier, block.get()));
@@ -89,15 +97,6 @@ public class UraniumModBlockEntities {
 
 	@SubscribeEvent
 	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
-		event.registerBlockEntity(Capabilities.Item.BLOCK, STORAGE_CONTROLLER.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, STORAGE_CONTROLLER.get(), (blockEntity, side) -> ((StorageControllerBlockEntity) blockEntity).getEnergyStorage());
-		event.registerBlockEntity(Capabilities.Item.BLOCK, STORAGE_DRIVE.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Item.BLOCK, IMPORT_BUS.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Item.BLOCK, EXPORT_BUS.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Item.BLOCK, STORAGE_BUS.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Item.BLOCK, CELL_WORKBENCH.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Item.BLOCK, IO_PORT.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Item.BLOCK, WIRELESS_ACCESS_POINT.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CENTRIFUGE.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Energy.BLOCK, CENTRIFUGE.get(), (blockEntity, side) -> ((CentrifugeBlockEntity) blockEntity).getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, GROSSEBATTERIE.get(), WorldlyContainerWrapper::new);
@@ -179,9 +178,33 @@ public class UraniumModBlockEntities {
 		event.registerBlockEntity(Capabilities.Energy.BLOCK, ENCAPSULATINGUNIT.get(), (blockEntity, side) -> ((EncapsulatingunitBlockEntity) blockEntity).getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, XR_FANALYSER.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Energy.BLOCK, XR_FANALYSER.get(), (blockEntity, side) -> ((XRFanalyserBlockEntity) blockEntity).getEnergyStorage());
-		event.registerBlockEntity(Capabilities.Item.BLOCK, THORIUMGRINDER.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, STORAGE_DRIVE.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, CELL_WORKBENCH.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, IO_PORT.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, LEACHINGVAT.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Item.BLOCK, PRECIPITATIONDRYER.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, METALLURGICALFURNACE.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, WIRELESS_ACCESS_POINT.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, STORAGE_CONTROLLER.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, STORAGE_CONTROLLER.get(), (blockEntity, side) -> ((StorageControllerBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Item.BLOCK, IMPORT_BUS.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, STORAGE_BUS.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, EXPORT_BUS.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, PRECIPITATIONDRYER.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, THORIUMGRINDER.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, POLYMERIZATIONREACTOR.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, POLYMERIZATIONREACTOR.get(), (blockEntity, side) -> ((PolymerizationreactorBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Item.BLOCK, SUBLIMATIONFURNACE.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, SUBLIMATIONFURNACE.get(), (blockEntity, side) -> ((SublimationfurnaceBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Item.BLOCK, POLONIUMDISSOLVER.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, POLONIUMDISSOLVER.get(), (blockEntity, side) -> ((PoloniumdissolverBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Item.BLOCK, DEPOSITIONCELL.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, DEPOSITIONCELL.get(), (blockEntity, side) -> ((DepositioncellBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Item.BLOCK, IRRADIATIONCHANNEL.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, STEAMCRACKER.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, STEAMCRACKER.get(), (blockEntity, side) -> ((SteamcrackerBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Item.BLOCK, HOTWATEREXTRACTOR.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, HOTWATEREXTRACTOR.get(), (blockEntity, side) -> ((HotwaterextractorBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Item.BLOCK, DISTILLATIONCOLUMN.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, DISTILLATIONCOLUMN.get(), (blockEntity, side) -> ((DistillationcolumnBlockEntity) blockEntity).getEnergyStorage());
 	}
 }

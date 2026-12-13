@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 2,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:Bismuthingot"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:Steel",
+      "CUSTOM:Bismuthingot",
+      "CUSTOM:Steel",
+      "CUSTOM:Bismuthingot",
+      "CUSTOM:Steel",
+      "CUSTOM:Bismuthingot",
+      "CUSTOM:Steel",
+      "CUSTOM:Bismuthingot",
+      "CUSTOM:Steel"
+    ],
+    "recipeReturnStack": "CUSTOM:Bismuthtarget",
+    "name": "bismuth_target_recipe",
+    "namespace": "mod"
+  }
+}

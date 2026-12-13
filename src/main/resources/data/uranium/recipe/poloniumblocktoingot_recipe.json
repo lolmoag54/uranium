@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "uranium:deleted_mod_element"
+  ],
+  "result": {
+    "id": "uranium:poloniumingot",
+    "count": 9
+  }
+}
