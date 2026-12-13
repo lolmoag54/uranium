@@ -65,13 +65,13 @@
       "registry_name": "import_bus",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/import_bus.json",
           "src/main/resources/assets/uranium/models/block/import_bus.json",
+          "src/main/resources/assets/uranium/models/item/import_bus.json",
+          "src/main/resources/assets/uranium/blockstates/import_bus.json",
+          "src/main/java/net/mcreator/uranium/block/entity/ImportBusBlockEntity.java",
           "src/main/resources/data/uranium/loot_table/blocks/import_bus.json",
           "src/main/java/net/mcreator/uranium/block/ImportBusBlock.java",
-          "src/main/java/net/mcreator/uranium/block/entity/ImportBusBlockEntity.java",
-          "src/main/resources/assets/uranium/items/import_bus.json",
-          "src/main/resources/assets/uranium/blockstates/import_bus.json"
+          "src/main/resources/assets/uranium/items/import_bus.json"
         ]
       },
       "path": "~/computing/stockage/blocs"
@@ -85,12 +85,12 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/items/export_bus.json",
-          "src/main/resources/data/uranium/loot_table/blocks/export_bus.json",
+          "src/main/java/net/mcreator/uranium/block/ExportBusBlock.java",
           "src/main/resources/assets/uranium/models/item/export_bus.json",
           "src/main/resources/assets/uranium/blockstates/export_bus.json",
+          "src/main/java/net/mcreator/uranium/block/entity/ExportBusBlockEntity.java",
           "src/main/resources/assets/uranium/models/block/export_bus.json",
-          "src/main/java/net/mcreator/uranium/block/ExportBusBlock.java",
-          "src/main/java/net/mcreator/uranium/block/entity/ExportBusBlockEntity.java"
+          "src/main/resources/data/uranium/loot_table/blocks/export_bus.json"
         ]
       },
       "path": "~/computing/stockage/blocs"
@@ -103,13 +103,13 @@
       "registry_name": "storage_bus",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/storage_bus.json",
+          "src/main/java/net/mcreator/uranium/block/entity/StorageBusBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_bus.json",
           "src/main/java/net/mcreator/uranium/block/StorageBusBlock.java",
+          "src/main/resources/assets/uranium/models/item/storage_bus.json",
           "src/main/resources/assets/uranium/items/storage_bus.json",
           "src/main/resources/assets/uranium/blockstates/storage_bus.json",
-          "src/main/resources/assets/uranium/models/block/storage_bus.json",
-          "src/main/java/net/mcreator/uranium/block/entity/StorageBusBlockEntity.java",
-          "src/main/resources/data/uranium/loot_table/blocks/storage_bus.json"
+          "src/main/resources/assets/uranium/models/block/storage_bus.json"
         ]
       },
       "path": "~/computing/stockage/blocs"
@@ -179,12 +179,12 @@
       "registry_name": "storage_cable",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/block/storage_cable.json",
           "src/main/resources/assets/uranium/items/storage_cable.json",
-          "src/main/resources/data/uranium/loot_table/blocks/storage_cable.json",
-          "src/main/resources/assets/uranium/blockstates/storage_cable.json",
           "src/main/resources/assets/uranium/models/item/storage_cable.json",
-          "src/main/java/net/mcreator/uranium/block/StorageCableBlock.java"
+          "src/main/resources/assets/uranium/blockstates/storage_cable.json",
+          "src/main/java/net/mcreator/uranium/block/StorageCableBlock.java",
+          "src/main/resources/assets/uranium/models/block/storage_cable.json",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable.json"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -197,10 +197,10 @@
       "registry_name": "storage_cable_s",
       "metadata": {
         "files": [
+          "src/main/java/net/mcreator/uranium/block/StorageCableSBlock.java",
           "src/main/resources/data/uranium/loot_table/blocks/storage_cable_s.json",
           "src/main/resources/assets/uranium/blockstates/storage_cable_s.json",
-          "src/main/resources/assets/uranium/models/block/storage_cable_s.json",
-          "src/main/java/net/mcreator/uranium/block/StorageCableSBlock.java"
+          "src/main/resources/assets/uranium/models/block/storage_cable_s.json"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -213,10 +213,10 @@
       "registry_name": "storage_cable_ns",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_ns.json",
+          "src/main/resources/assets/uranium/models/block/storage_cable_ns.json",
           "src/main/java/net/mcreator/uranium/block/StorageCableNSBlock.java",
           "src/main/resources/assets/uranium/blockstates/storage_cable_ns.json",
-          "src/main/resources/assets/uranium/models/block/storage_cable_ns.json"
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_ns.json"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -229,10 +229,10 @@
       "registry_name": "storage_cable_ed",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/block/storage_cable_ed.json",
           "src/main/java/net/mcreator/uranium/block/StorageCableEDBlock.java",
-          "src/main/resources/assets/uranium/blockstates/storage_cable_ed.json",
-          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_ed.json"
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_ed.json",
+          "src/main/resources/assets/uranium/models/block/storage_cable_ed.json",
+          "src/main/resources/assets/uranium/blockstates/storage_cable_ed.json"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -247,8 +247,8 @@
         "files": [
           "src/main/java/net/mcreator/uranium/block/StorageCableWUBlock.java",
           "src/main/resources/data/uranium/loot_table/blocks/storage_cable_wu.json",
-          "src/main/resources/assets/uranium/models/block/storage_cable_wu.json",
-          "src/main/resources/assets/uranium/blockstates/storage_cable_wu.json"
+          "src/main/resources/assets/uranium/blockstates/storage_cable_wu.json",
+          "src/main/resources/assets/uranium/models/block/storage_cable_wu.json"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -261,10 +261,10 @@
       "registry_name": "storage_cable_ned",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/blockstates/storage_cable_ned.json",
-          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_ned.json",
+          "src/main/resources/assets/uranium/models/block/storage_cable_ned.json",
           "src/main/java/net/mcreator/uranium/block/StorageCableNEDBlock.java",
-          "src/main/resources/assets/uranium/models/block/storage_cable_ned.json"
+          "src/main/resources/assets/uranium/blockstates/storage_cable_ned.json",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_ned.json"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -278,9 +278,9 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/models/block/storage_cable_sew.json",
-          "src/main/resources/assets/uranium/blockstates/storage_cable_sew.json",
           "src/main/resources/data/uranium/loot_table/blocks/storage_cable_sew.json",
-          "src/main/java/net/mcreator/uranium/block/StorageCableSEWBlock.java"
+          "src/main/java/net/mcreator/uranium/block/StorageCableSEWBlock.java",
+          "src/main/resources/assets/uranium/blockstates/storage_cable_sew.json"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -294,9 +294,9 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/models/block/storage_cable_swu.json",
-          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_swu.json",
+          "src/main/java/net/mcreator/uranium/block/StorageCableSWUBlock.java",
           "src/main/resources/assets/uranium/blockstates/storage_cable_swu.json",
-          "src/main/java/net/mcreator/uranium/block/StorageCableSWUBlock.java"
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_swu.json"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -309,10 +309,10 @@
       "registry_name": "storage_cable_sud",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_sud.json",
-          "src/main/java/net/mcreator/uranium/block/StorageCableSUDBlock.java",
           "src/main/resources/assets/uranium/blockstates/storage_cable_sud.json",
-          "src/main/resources/assets/uranium/models/block/storage_cable_sud.json"
+          "src/main/resources/assets/uranium/models/block/storage_cable_sud.json",
+          "src/main/java/net/mcreator/uranium/block/StorageCableSUDBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_sud.json"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -326,9 +326,9 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/blockstates/storage_cable_nseu.json",
-          "src/main/resources/assets/uranium/models/block/storage_cable_nseu.json",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_nseu.json",
           "src/main/java/net/mcreator/uranium/block/StorageCableNSEUBlock.java",
-          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_nseu.json"
+          "src/main/resources/assets/uranium/models/block/storage_cable_nseu.json"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -341,10 +341,10 @@
       "registry_name": "storage_cable_nswd",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/block/storage_cable_nswd.json",
-          "src/main/resources/assets/uranium/blockstates/storage_cable_nswd.json",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_nswd.json",
           "src/main/java/net/mcreator/uranium/block/StorageCableNSWDBlock.java",
-          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_nswd.json"
+          "src/main/resources/assets/uranium/models/block/storage_cable_nswd.json",
+          "src/main/resources/assets/uranium/blockstates/storage_cable_nswd.json"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -357,10 +357,10 @@
       "registry_name": "storage_cable_ewud",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/block/storage_cable_ewud.json",
-          "src/main/resources/assets/uranium/blockstates/storage_cable_ewud.json",
           "src/main/resources/data/uranium/loot_table/blocks/storage_cable_ewud.json",
-          "src/main/java/net/mcreator/uranium/block/StorageCableEWUDBlock.java"
+          "src/main/resources/assets/uranium/models/block/storage_cable_ewud.json",
+          "src/main/java/net/mcreator/uranium/block/StorageCableEWUDBlock.java",
+          "src/main/resources/assets/uranium/blockstates/storage_cable_ewud.json"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -374,9 +374,9 @@
       "metadata": {
         "files": [
           "src/main/resources/data/uranium/loot_table/blocks/storage_cable_sewud.json",
+          "src/main/resources/assets/uranium/blockstates/storage_cable_sewud.json",
           "src/main/java/net/mcreator/uranium/block/StorageCableSEWUDBlock.java",
-          "src/main/resources/assets/uranium/models/block/storage_cable_sewud.json",
-          "src/main/resources/assets/uranium/blockstates/storage_cable_sewud.json"
+          "src/main/resources/assets/uranium/models/block/storage_cable_sewud.json"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -389,9 +389,9 @@
       "registry_name": "storage_cable_nsewud",
       "metadata": {
         "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_nsewud.json",
           "src/main/java/net/mcreator/uranium/block/StorageCableNSEWUDBlock.java",
           "src/main/resources/assets/uranium/models/block/storage_cable_nsewud.json",
-          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_nsewud.json",
           "src/main/resources/assets/uranium/blockstates/storage_cable_nsewud.json"
         ]
       },
@@ -8480,6 +8480,23 @@
       "~ThoriumArmor@CUSTOM:Thoriumingot"
     ],
     "BLOCKS:minecraft:mineable/pickaxe": [
+      "~StorageCableNSEWUD@CUSTOM:StorageCableNSEWUD",
+      "~StorageCableSEWUD@CUSTOM:StorageCableSEWUD",
+      "~StorageCableEWUD@CUSTOM:StorageCableEWUD",
+      "~StorageCableNSWD@CUSTOM:StorageCableNSWD",
+      "~StorageCableNSEU@CUSTOM:StorageCableNSEU",
+      "~StorageCableSUD@CUSTOM:StorageCableSUD",
+      "~StorageCableSWU@CUSTOM:StorageCableSWU",
+      "~StorageCableSEW@CUSTOM:StorageCableSEW",
+      "~StorageCableNED@CUSTOM:StorageCableNED",
+      "~StorageCableWU@CUSTOM:StorageCableWU",
+      "~StorageCableED@CUSTOM:StorageCableED",
+      "~StorageCableNS@CUSTOM:StorageCableNS",
+      "~StorageCableS@CUSTOM:StorageCableS",
+      "~StorageCable@CUSTOM:StorageCable",
+      "~ImportBus@CUSTOM:ImportBus",
+      "~ExportBus@CUSTOM:ExportBus",
+      "~StorageBus@CUSTOM:StorageBus",
       "~CellWorkbench@CUSTOM:CellWorkbench",
       "~IoPort@CUSTOM:IoPort",
       "~WirelessAccessPoint@CUSTOM:WirelessAccessPoint",
@@ -8547,24 +8564,7 @@
       "~Grossebatterie@CUSTOM:Grossebatterie",
       "~Blockdeplomb@CUSTOM:Blockdeplomb",
       "~Rawuranium@CUSTOM:Rawuranium",
-      "~Centrifuge@CUSTOM:Centrifuge",
-      "~StorageCableNSEWUD@CUSTOM:StorageCableNSEWUD",
-      "~StorageCableSEWUD@CUSTOM:StorageCableSEWUD",
-      "~StorageCableEWUD@CUSTOM:StorageCableEWUD",
-      "~StorageCableNSWD@CUSTOM:StorageCableNSWD",
-      "~StorageCableNSEU@CUSTOM:StorageCableNSEU",
-      "~StorageCableSUD@CUSTOM:StorageCableSUD",
-      "~StorageCableSWU@CUSTOM:StorageCableSWU",
-      "~StorageCableSEW@CUSTOM:StorageCableSEW",
-      "~StorageCableNED@CUSTOM:StorageCableNED",
-      "~StorageCableWU@CUSTOM:StorageCableWU",
-      "~StorageCableED@CUSTOM:StorageCableED",
-      "~StorageCableNS@CUSTOM:StorageCableNS",
-      "~StorageCableS@CUSTOM:StorageCableS",
-      "~StorageCable@CUSTOM:StorageCable",
-      "~StorageBus@CUSTOM:StorageBus",
-      "~ExportBus@CUSTOM:ExportBus",
-      "~ImportBus@CUSTOM:ImportBus"
+      "~Centrifuge@CUSTOM:Centrifuge"
     ],
     "BLOCKS:minecraft:needs_iron_tool": [
       "~Encapsulatingunit@CUSTOM:Encapsulatingunit",
