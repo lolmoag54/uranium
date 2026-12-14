@@ -165,6 +165,7 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModBlocks.LEACHINGVAT.get().asItem());
 				tabData.accept(UraniumModBlocks.PRECIPITATIONDRYER.get().asItem());
 				tabData.accept(UraniumModBlocks.METALLURGICALFURNACE.get().asItem());
+				tabData.accept(UraniumModBlocks.TELEPORTEUR.get().asItem());
 			}).withTabsBefore(RADIUMCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> POLONIUM = REGISTRY.register("polonium",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.polonium")).icon(() -> new ItemStack(UraniumModItems.PLUTONIUMCORE.get())).displayItems((parameters, tabData) -> {

@@ -1,6 +1,3 @@
-/*
- *    MCreator note: This file will be REGENERATED on each build.
- */
 package net.mcreator.uranium.init;
 
 import net.neoforged.neoforge.transfer.fluid.BucketResourceHandler;
@@ -233,6 +230,7 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> BISMUTHINITEORE;
 	public static final DeferredItem<Item> BISMUTHTARGET;
 	public static final DeferredItem<Item> BISMUTHINITEORE_DEEPSLATE;
+	public static final DeferredItem<Item> TELEPORTEUR;
 	static {
 		BITUMEN = register("bitumen", BitumenItem::new);
 		NAPHTHA = register("naphtha", NaphthaItem::new);
@@ -442,6 +440,7 @@ public class UraniumModItems {
 		BISMUTHINITEORE = block(UraniumModBlocks.BISMUTHINITEORE);
 		BISMUTHTARGET = register("bismuthtarget", BismuthtargetItem::new);
 		BISMUTHINITEORE_DEEPSLATE = block(UraniumModBlocks.BISMUTHINITEORE_DEEPSLATE);
+		TELEPORTEUR = block(UraniumModBlocks.TELEPORTEUR);
 	}
 
 	// Start of user code block custom items

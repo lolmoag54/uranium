@@ -121,6 +121,7 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> POLONIUMDISSOLVER;
 	public static final DeferredBlock<Block> BISMUTHINITEORE;
 	public static final DeferredBlock<Block> BISMUTHINITEORE_DEEPSLATE;
+	public static final DeferredBlock<Block> TELEPORTEUR;
 	static {
 		OILSAND = register("oilsand", OilsandBlock::new);
 		ASPHALT = register("asphalt", AsphaltBlock::new);
@@ -227,6 +228,7 @@ public class UraniumModBlocks {
 		POLONIUMDISSOLVER = register("poloniumdissolver", PoloniumdissolverBlock::new);
 		BISMUTHINITEORE = register("bismuthiniteore", BismuthiniteoreBlock::new);
 		BISMUTHINITEORE_DEEPSLATE = register("bismuthiniteore_deepslate", BismuthiniteoreDeepslateBlock::new);
+		TELEPORTEUR = register("teleporteur", TeleporteurBlock::new);
 	}
 
 	// Start of user code block custom blocks
