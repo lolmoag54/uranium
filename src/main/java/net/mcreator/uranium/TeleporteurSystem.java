@@ -11,6 +11,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -26,9 +27,12 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.storage.LevelResource;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -41,6 +45,8 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
@@ -58,6 +64,7 @@ public class TeleporteurSystem {
     public static final String MOD_ID = "uranium";
     public static final int TELEPORT_ENERGY_COST = 200;
     public static final int MAX_ENERGY = 500;
+    public static final int DISCOVERY_RADIUS = 16;
 
     public static boolean isTeleporteurBlock(BlockState state) {
         Identifier id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
@@ -91,13 +98,23 @@ public class TeleporteurSystem {
                                 }))));
     }
 
+    /**
+     * ✅ Pose : enregistre + découvre + effet visuel + sync "on".
+     */
     @SubscribeEvent
     public static void onBlockPlace(BlockEvent.EntityPlaceEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer sp)) return;
         if (!(event.getLevel() instanceof ServerLevel sl)) return;
         if (!isTeleporteurBlock(event.getPlacedBlock())) return;
         BlockPos pos = event.getPos();
-        TeleporteurNetwork.register(sl, pos, "Teleporter_" + pos.getX() + "_" + pos.getY() + "_" + pos.getZ(), sp.getUUID());
+
+        String name = "Teleporter_" + pos.getX() + "_" + pos.getY() + "_" + pos.getZ();
+        TeleporteurNetwork.register(sl, pos, name, sp.getUUID());
+        discoverWithEffect(sp, sl, pos, name);
+
+        EnergyHandler handler = getEnergyHandler(sl, pos);
+        boolean hasPower = handler != null && handler.getAmountAsInt() > 0;
+        updateOnProperty(sl, pos, hasPower);
     }
 
     @SubscribeEvent
@@ -105,6 +122,7 @@ public class TeleporteurSystem {
         if (!(event.getLevel() instanceof ServerLevel sl)) return;
         if (!isTeleporteurBlock(event.getState())) return;
         TeleporteurNetwork.unregister(sl, event.getPos());
+        TeleporteurNetwork.forgetPosition(sl.dimension().identifier(), event.getPos());
     }
 
     @SubscribeEvent
@@ -119,12 +137,18 @@ public class TeleporteurSystem {
         BlockPos pos = event.getPos();
         TeleporteurEntry existing = TeleporteurNetwork.findByPos(sl, pos);
         if (existing == null) {
-            TeleporteurNetwork.register(sl, pos, "Teleporter_" + pos.getX() + "_" + pos.getY() + "_" + pos.getZ(), sp.getUUID());
+            String defaultName = "Teleporter_" + pos.getX() + "_" + pos.getY() + "_" + pos.getZ();
+            TeleporteurNetwork.register(sl, pos, defaultName, sp.getUUID());
+            existing = TeleporteurNetwork.findByPos(sl, pos);
         } else if (!sp.getUUID().equals(existing.owner())) {
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.CONSUME);
             return;
         }
+
+        // ✅ Découverte à l'interaction (avec effet si première fois)
+        String name = existing != null ? existing.name() : "?";
+        discoverWithEffect(sp, sl, pos, name);
 
         if (!consumeStoredEnergy(sl, pos)) {
             sp.sendSystemMessage(Component.literal("§cEnergie insuffisante"), true);
@@ -136,6 +160,102 @@ public class TeleporteurSystem {
         TeleporteurNetwork.sendList(sp, sl, pos);
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.CONSUME);
+    }
+
+    @SubscribeEvent
+    public static void onServerTick(ServerTickEvent.Post event) {
+        MinecraftServer server = event.getServer();
+        if (server.getTickCount() % 20 != 0) return;
+
+        for (ServerLevel sl : server.getAllLevels()) {
+            Map<BlockPos, TeleporteurEntry> map = TeleporteurNetwork.ENTRIES.get(sl.dimension());
+            if (map == null || map.isEmpty()) continue;
+
+            for (TeleporteurEntry e : map.values()) {
+                if (!sl.isLoaded(e.pos())) continue;
+                EnergyHandler handler = getEnergyHandler(sl, e.pos());
+                boolean hasPower = handler != null && handler.getAmountAsInt() > 0;
+                updateOnProperty(sl, e.pos(), hasPower);
+            }
+        }
+    }
+
+    /**
+     * ✅ Découverte par proximité (fallback si un téléporteur a été placé hors-jeu, ex: /setblock).
+     */
+    @SubscribeEvent
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer sp)) return;
+        ServerLevel sl = (ServerLevel) sp.level();
+        if (sl.getGameTime() % 20 != 0) return;
+
+        UUID uid = sp.getUUID();
+        BlockPos pp = sp.blockPosition();
+        int r2 = DISCOVERY_RADIUS * DISCOVERY_RADIUS;
+        Identifier dimId = sl.dimension().identifier();
+
+        Map<BlockPos, TeleporteurEntry> map = TeleporteurNetwork.ENTRIES.get(sl.dimension());
+        if (map == null) return;
+
+        for (TeleporteurEntry e : map.values()) {
+            if (!uid.equals(e.owner())) continue;
+            if (TeleporteurNetwork.isDiscovered(uid, dimId, e.pos())) continue;
+            if (e.pos().distSqr(pp) <= r2) {
+                discoverWithEffect(sp, sl, e.pos(), e.name());
+            }
+        }
+    }
+
+    /**
+     * ✅ Méthode commune : découvre + joue l'effet seulement si la découverte est NOUVELLE.
+     *    Retourne true si c'était une nouvelle découverte.
+     */
+    private static boolean discoverWithEffect(ServerPlayer player, ServerLevel level, BlockPos pos, String name) {
+        UUID uid = player.getUUID();
+        Identifier dimId = level.dimension().identifier();
+        boolean isNew = TeleporteurNetwork.discover(uid, dimId, pos);
+        if (!isNew) return false;
+
+        // ─── Action bar (auto-fade, pas de spam chat) ───
+        player.sendSystemMessage(
+                Component.literal("§a◆ §7Téléporteur découvert : §f" + name),
+                true);
+
+        // ─── Double son (ping principal + accent) ───
+        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0f, 1.4f);
+        level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.6f, 1.7f);
+
+        // ─── Burst de particules autour du bloc ───
+        double cx = pos.getX() + 0.5;
+        double cy = pos.getY() + 0.5;
+        double cz = pos.getZ() + 0.5;
+
+        // Étincelles électriques (thème uranium/énergie)
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK,
+                cx, cy, cz,
+                16, 0.5, 0.5, 0.5, 0.08);
+
+        // Halo blanc montant (effet hologramme)
+        level.sendParticles(ParticleTypes.END_ROD,
+                cx, pos.getY() + 1.05, cz,
+                8, 0.3, 0.35, 0.3, 0.03);
+
+        return true;
+    }
+
+    private static void updateOnProperty(ServerLevel level, BlockPos pos, boolean on) {
+        BlockState state = level.getBlockState(pos);
+        if (!isTeleporteurBlock(state)) return;
+
+        for (Property<?> prop : state.getProperties()) {
+            if (prop.getName().equals("on") && prop instanceof BooleanProperty boolProp) {
+                boolean current = state.getValue(boolProp);
+                if (current != on) {
+                    level.setBlock(pos, state.setValue(boolProp, on), 3);
+                }
+                return;
+            }
+        }
     }
 
     private static boolean consumeStoredEnergy(ServerLevel level, BlockPos pos) {
@@ -174,10 +294,36 @@ record SpawnResult(BlockPos pos, float yRot) {}
 
 class TeleporteurNetwork {
 
-    private static final Map<ResourceKey<Level>, Map<BlockPos, TeleporteurEntry>> ENTRIES = new HashMap<>();
+    static final Map<ResourceKey<Level>, Map<BlockPos, TeleporteurEntry>> ENTRIES = new HashMap<>();
+    private static final Map<UUID, Set<String>> DISCOVERED = new HashMap<>();
 
     private static Path getSavePath(MinecraftServer server) {
         return server.getWorldPath(LevelResource.ROOT).resolve("uranium_teleporteurs.dat");
+    }
+
+    private static String key(Identifier dim, BlockPos pos) {
+        return dim + "|" + pos.getX() + "," + pos.getY() + "," + pos.getZ();
+    }
+
+    /**
+     * ✅ Retourne true si la position N'ÉTAIT PAS découverte auparavant.
+     *    C'est ce booléen qui conditionne le déclenchement de l'effet.
+     */
+    static boolean discover(UUID uid, Identifier dim, BlockPos pos) {
+        Set<String> set = DISCOVERED.computeIfAbsent(uid, k -> new HashSet<>());
+        return set.add(key(dim, pos));
+    }
+
+    static boolean isDiscovered(UUID uid, Identifier dim, BlockPos pos) {
+        Set<String> set = DISCOVERED.get(uid);
+        return set != null && set.contains(key(dim, pos));
+    }
+
+    static void forgetPosition(Identifier dim, BlockPos pos) {
+        String k = key(dim, pos);
+        for (Set<String> set : DISCOVERED.values()) {
+            set.remove(k);
+        }
     }
 
     static void register(ServerLevel level, BlockPos pos, String name, UUID owner) {
@@ -207,6 +353,7 @@ class TeleporteurNetwork {
                 String defaultName = "Teleporter_" + sourcePos.getX() + "_" + sourcePos.getY() + "_" + sourcePos.getZ();
                 register(sourceLevel, sourcePos, defaultName, uid);
                 sourceEntry = findByPos(sourceLevel, sourcePos);
+                discover(uid, sourceLevel.dimension().identifier(), sourcePos);
             }
             sourceDim = sourceLevel.dimension().identifier();
             sourceName = sourceEntry != null ? sourceEntry.name() : "";
@@ -218,6 +365,9 @@ class TeleporteurNetwork {
         for (Map<BlockPos, TeleporteurEntry> map : ENTRIES.values()) {
             for (TeleporteurEntry e : map.values()) {
                 if (!uid.equals(e.owner())) continue;
+                // ✅ Filtre découverte : seuls les téléporteurs découverts apparaissent
+                if (!isDiscovered(uid, e.dimension().identifier(), e.pos())) continue;
+
                 boolean isSource = sourceLevel != null && sourcePos != null
                         && e.dimension().equals(sourceLevel.dimension())
                         && e.pos().equals(sourcePos);
@@ -310,6 +460,29 @@ class TeleporteurNetwork {
                 }
             }
             root.put("Teleporteurs", list);
+
+            ListTag discList = new ListTag();
+            for (Map.Entry<UUID, Set<String>> entry : DISCOVERED.entrySet()) {
+                UUID uid = entry.getKey();
+                for (String k : entry.getValue()) {
+                    String[] parts = k.split("\\|");
+                    if (parts.length != 2) continue;
+                    String dimStr = parts[0];
+                    String[] coords = parts[1].split(",");
+                    if (coords.length != 3) continue;
+                    try {
+                        CompoundTag t = new CompoundTag();
+                        t.putString("Owner", uid.toString());
+                        t.putString("Dim", dimStr);
+                        t.putInt("X", Integer.parseInt(coords[0]));
+                        t.putInt("Y", Integer.parseInt(coords[1]));
+                        t.putInt("Z", Integer.parseInt(coords[2]));
+                        discList.add(t);
+                    } catch (NumberFormatException ignored) {}
+                }
+            }
+            root.put("Discovered", discList);
+
             Path path = getSavePath(server);
             Files.createDirectories(path.getParent());
             NbtIo.writeCompressed(root, path);
@@ -321,6 +494,7 @@ class TeleporteurNetwork {
             Path path = getSavePath(server);
             if (!Files.exists(path)) return;
             CompoundTag root = NbtIo.readCompressed(path, NbtAccounter.unlimitedHeap());
+
             ListTag list = root.getList("Teleporteurs").orElseGet(ListTag::new);
             ENTRIES.clear();
             for (int i = 0; i < list.size(); i++) {
@@ -339,6 +513,25 @@ class TeleporteurNetwork {
                 BlockPos pos = new BlockPos(x, y, z);
                 ENTRIES.computeIfAbsent(dimKey, k -> new HashMap<>())
                         .put(pos, new TeleporteurEntry(name, pos, dimKey, owner));
+            }
+
+            DISCOVERED.clear();
+            ListTag discList = root.getList("Discovered").orElseGet(ListTag::new);
+            for (int i = 0; i < discList.size(); i++) {
+                Optional<CompoundTag> optTag = discList.getCompound(i);
+                if (optTag.isEmpty()) continue;
+                CompoundTag tag = optTag.get();
+                String ownerStr = tag.getString("Owner").orElse("");
+                if (ownerStr.isEmpty()) continue;
+                try {
+                    UUID uid = UUID.fromString(ownerStr);
+                    String dimStr = tag.getString("Dim").orElse("minecraft:overworld");
+                    Identifier dimId = Identifier.parse(dimStr);
+                    int x = tag.getInt("X").orElse(0);
+                    int y = tag.getInt("Y").orElse(0);
+                    int z = tag.getInt("Z").orElse(0);
+                    discover(uid, dimId, new BlockPos(x, y, z));
+                } catch (IllegalArgumentException ignored) {}
             }
         } catch (Exception ex) { ex.printStackTrace(); }
     }
@@ -502,12 +695,11 @@ record TeleporteurRenamePayload(BlockPos pos, Identifier dim, String newName) im
     }
 }
 
-// =====================================================================
-//        ÉCRAN HMI INDUSTRIEL — HUD CORRIGÉ ET ALIGNÉ
-// =====================================================================
+// ═══════════════════════════════════════════════════════════════════
+//              ÉCRAN HMI INDUSTRIEL (inchangé)
+// ═══════════════════════════════════════════════════════════════════
 class TeleporteurScreen extends Screen {
 
-    // ══════════════════════ PALETTE ══════════════════════
     private static final int SCRIM          = 0x80000000;
     private static final int PANEL          = 0xFF14161A;
     private static final int PANEL_ELEV     = 0xFF1C1F24;
@@ -515,24 +707,18 @@ class TeleporteurScreen extends Screen {
     private static final int ROW_HOVER      = 0xFF23262C;
     private static final int INPUT_BG       = 0xFF0D0E11;
     private static final int BADGE_BG       = 0xFF2A2D33;
-
     private static final int BORDER_DIM     = 0xFF2A2D33;
     private static final int BORDER         = 0xFF3A3E45;
     private static final int BORDER_LIGHT   = 0xFF50555E;
     private static final int BORDER_BRIGHT  = 0xFF6E7480;
-
     private static final int TXT_FAINT      = 0xFF7A808C;
     private static final int TXT_DIM        = 0xFF8F95A0;
     private static final int TXT            = 0xFFB4B9C2;
     private static final int TXT_BRIGHT     = 0xFFEBEEF2;
     private static final int TXT_WHITE      = 0xFFFFFFFF;
-
     private static final int ACCENT         = 0xFFF0A800;
     private static final int OK             = 0xFF4ADE80;
-    private static final int WARN           = 0xFFFBBF24;
     private static final int DANGER         = 0xFFEF4444;
-
-    // ══════════════════════ CONSTANTES LAYOUT ══════════════════════
     private static final int PAD = 14;
     private static final int TITLE_H = 24;
     private static final int LABEL_H = 10;
@@ -540,7 +726,7 @@ class TeleporteurScreen extends Screen {
     private static final int SECTION_GAP = 10;
     private static final int CURRENT_BOX_H = 46;
     private static final int INPUT_H = 20;
-    private static final int OUTER_INPUT_H = INPUT_H + 4; // 24
+    private static final int OUTER_INPUT_H = INPUT_H + 4;
     private static final int BTN_W = 76;
     private static final int ROW_H = 22;
     private static final int ROW_GAP = 2;
@@ -548,7 +734,6 @@ class TeleporteurScreen extends Screen {
     private static final int FOOTER_TEXT_H = 9;
     private static final int FOOTER_PAD = 8;
 
-    // ══════════════════════ LAYOUT ══════════════════════
     private int panelX, panelY, panelW, panelH;
     private int titleTextY;
     private int currentLabelY, currentBoxY;
@@ -560,7 +745,6 @@ class TeleporteurScreen extends Screen {
     private int btnX, btnY, btnH;
     private int visibleRows;
 
-    // ══════════════════════ ÉTAT ══════════════════════
     private List<TeleporteurEntry> entries;
     private String sourceName;
     private int sourceEnergy;
@@ -614,27 +798,23 @@ class TeleporteurScreen extends Screen {
         if (panelW > this.width - m * 2) panelW = this.width - m * 2;
         panelW = Math.max(280, panelW);
 
-        // Calcul prévisionnel de la hauteur
         int req = TITLE_H + SECTION_GAP;
         if (sourcePos != null) {
             req += LABEL_H + LABEL_GAP + CURRENT_BOX_H + SECTION_GAP;
             req += LABEL_H + LABEL_GAP + OUTER_INPUT_H + SECTION_GAP;
         }
-        req += LABEL_H + LABEL_GAP;                 // dest label
-        req += (ROW_H + ROW_GAP) * 5;               // 5 lignes min
-        req += FOOTER_PAD + 1 + FOOTER_TEXT_H + PAD; // footer + marge basse
+        req += LABEL_H + LABEL_GAP;
+        req += (ROW_H + ROW_GAP) * 5;
+        req += FOOTER_PAD + 1 + FOOTER_TEXT_H + PAD;
 
         panelH = Math.min(req + 40, this.height - m * 2);
         panelH = Math.max(panelH, req);
         panelX = (this.width - panelW) / 2;
         panelY = (this.height - panelH) / 2;
 
-        // Barre de titre
         titleTextY = panelY + (TITLE_H - 8) / 2;
 
-        // Curseur Y pour le contenu (commence sous la barre de titre)
         int cy = panelY + TITLE_H + SECTION_GAP;
-
         if (sourcePos != null) {
             currentLabelY = cy;
             cy += LABEL_H + LABEL_GAP;
@@ -643,8 +823,8 @@ class TeleporteurScreen extends Screen {
 
             renameLabelY = cy;
             cy += LABEL_H + LABEL_GAP;
-            renameOuterY = cy;          // top du cadre externe (24px)
-            renameFieldY = cy + 2;      // top du EditBox (20px)
+            renameOuterY = cy;
+            renameFieldY = cy + 2;
             cy += OUTER_INPUT_H + SECTION_GAP;
         }
 
@@ -652,7 +832,6 @@ class TeleporteurScreen extends Screen {
         cy += LABEL_H + LABEL_GAP;
         listStartY = cy;
 
-        // Footer ancré en bas
         footerTextY = panelY + panelH - PAD - FOOTER_TEXT_H;
         footerLineY = footerTextY - FOOTER_PAD;
         listEndY = footerLineY - 6;
@@ -660,7 +839,6 @@ class TeleporteurScreen extends Screen {
         int avail = Math.max(ROW_H, listEndY - listStartY);
         visibleRows = Math.max(1, avail / (ROW_H + ROW_GAP));
 
-        // Input + bouton (alignés sur l'extérieur 24px)
         inputX = panelX + PAD;
         inputW = panelW - PAD * 2 - BTN_W - 6;
         btnX = panelX + panelW - PAD - BTN_W;
@@ -668,7 +846,6 @@ class TeleporteurScreen extends Screen {
         btnH = OUTER_INPUT_H;
     }
 
-    // ══════════════════════ RENDU ══════════════════════
     @Override
     public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float pt) {
         super.extractBackground(g, mx, my, pt);
@@ -678,14 +855,12 @@ class TeleporteurScreen extends Screen {
         g.fill(panelX, panelY, panelX + panelW, panelY + panelH, PANEL);
         drawFrame(g, panelX, panelY, panelW, panelH, BORDER);
 
-        // Barre de titre
         g.fill(panelX + 1, panelY + 1, panelX + panelW - 1, panelY + TITLE_H, PANEL_ELEV);
-        g.fill(panelX + 1, panelY + 1, panelX + panelW - 1, panelY + 2, BORDER_LIGHT); // reflet haut
+        g.fill(panelX + 1, panelY + 1, panelX + panelW - 1, panelY + 2, BORDER_LIGHT);
         g.fill(panelX + 1, panelY + TITLE_H, panelX + panelW - 1, panelY + TITLE_H + 1, BORDER);
 
         textLeft(g, "TELEPORTER NETWORK", panelX + PAD, titleTextY, TXT_BRIGHT);
 
-        // Indicateur LIVE aligné verticalement (centre sur la hauteur du texte)
         long now = System.currentTimeMillis();
         float pulse = 0.5f + 0.5f * (float) Math.sin(now / 400.0);
         int dotA = (int) (0xAA + 0x55 * pulse);
@@ -715,7 +890,6 @@ class TeleporteurScreen extends Screen {
         super.extractRenderState(g, mx, my, pt);
     }
 
-    // ══════════════════════ HELPERS ══════════════════════
     private void drawFrame(GuiGraphicsExtractor g, int x, int y, int w, int h, int c) {
         g.fill(x, y, x + w, y + 1, c);
         g.fill(x, y + h - 1, x + w, y + h, c);
@@ -751,7 +925,6 @@ class TeleporteurScreen extends Screen {
         return sb + ell;
     }
 
-    // ══════════════════════ CURRENT NODE ══════════════════════
     private void drawCurrentNode(GuiGraphicsExtractor g) {
         textLeft(g, "CURRENT NODE", panelX + PAD, currentLabelY, TXT_FAINT);
 
@@ -763,7 +936,6 @@ class TeleporteurScreen extends Screen {
         g.fill(bx, by, bx + bw, by + bh, PANEL_ELEV);
         drawFrame(g, bx, by, bw, bh, BORDER);
 
-        // Couleur selon disponibilité
         int energyColor;
         String pctStr;
         int pct = (int) (100f * sourceEnergy / TeleporteurSystem.MAX_ENERGY);
@@ -778,14 +950,12 @@ class TeleporteurScreen extends Screen {
             pctStr = pct + "%";
         }
 
-        // Ligne 1 : nom + %
         int pctW = this.font.width(pctStr);
         int nameMaxW = bw - 16 - pctW - 6;
         String displayName = truncate(sourceName.isEmpty() ? "(unnamed)" : sourceName, nameMaxW);
         textLeft(g, displayName, bx + 8, by + 6, TXT_BRIGHT);
         textRight(g, pctStr, bx + bw - 8, by + 6, energyColor);
 
-        // Ligne 2 : barre
         int barX = bx + 8;
         int barY = by + 22;
         int barW = bw - 16;
@@ -800,16 +970,13 @@ class TeleporteurScreen extends Screen {
         }
         drawFrame(g, barX - 1, barY - 1, barW + 2, barH + 2, BORDER);
 
-        // Ligne 3 : texte énergie
         String energyStr = sourceEnergy + " / " + TeleporteurSystem.MAX_ENERGY + " FE";
         textLeft(g, energyStr, bx + 8, by + 32, energyColor);
     }
 
-    // ══════════════════════ RENAME ══════════════════════
     private void drawRename(GuiGraphicsExtractor g, int mx, int my) {
         textLeft(g, "RENAME", panelX + PAD, renameLabelY, TXT_FAINT);
 
-        // Cadre externe du champ (même hauteur que le bouton = 24px)
         int fx = inputX - 2;
         int fy = renameOuterY;
         int fw = inputW + 4;
@@ -817,22 +984,18 @@ class TeleporteurScreen extends Screen {
         g.fill(fx, fy, fx + fw, fy + fh, INPUT_BG);
         drawFrame(g, fx, fy, fw, fh, (nameField != null && nameField.isFocused()) ? BORDER_BRIGHT : BORDER_LIGHT);
 
-        // Bouton APPLY (même outer height)
         boolean hover = mx >= btnX && mx <= btnX + BTN_W && my >= btnY && my <= btnY + btnH;
         int bg = hover ? 0xFF3A4048 : 0xFF242830;
         g.fill(btnX, btnY, btnX + BTN_W, btnY + btnH, bg);
         drawFrame(g, btnX, btnY, BTN_W, btnH, hover ? BORDER_BRIGHT : BORDER_LIGHT);
 
-        String label = "APPLY";
-        g.centeredText(this.font, Component.literal(label),
+        g.centeredText(this.font, Component.literal("APPLY"),
                 btnX + BTN_W / 2, btnY + (btnH - 8) / 2, hover ? TXT_WHITE : TXT);
     }
 
-    // ══════════════════════ DESTINATIONS ══════════════════════
     private void drawDestinations(GuiGraphicsExtractor g, int mx, int my) {
         textLeft(g, "DESTINATIONS", panelX + PAD, destLabelY, TXT_FAINT);
 
-        // Info à droite : compteur + plage si scroll
         String countStr;
         if (entries.size() > visibleRows) {
             countStr = (scrollOffset + 1) + "-" + Math.min(scrollOffset + visibleRows, entries.size())
@@ -842,13 +1005,12 @@ class TeleporteurScreen extends Screen {
         }
         textRight(g, countStr, panelX + panelW - PAD, destLabelY, TXT_DIM);
 
-        // Ligne de séparation
         g.fill(panelX + PAD, destLabelY + LABEL_H - 1, panelX + panelW - PAD, destLabelY + LABEL_H, BORDER_DIM);
 
         if (entries.isEmpty()) {
             int cy = listStartY + (listEndY - listStartY) / 2 - 12;
             textCenter(g, "NO DESTINATIONS", panelX + panelW / 2, cy, TXT_DIM);
-            String hint = sourcePos != null ? "Place another teleporter" : "Place a teleporter first";
+            String hint = sourcePos != null ? "Place another teleporter and visit it" : "Place a teleporter first";
             textCenter(g, hint, panelX + panelW / 2, cy + 14, TXT_FAINT);
             return;
         }
@@ -868,7 +1030,6 @@ class TeleporteurScreen extends Screen {
             g.fill(bx, ry + ROW_H - 1, bx + bw, ry + ROW_H, BORDER_DIM);
             g.fill(bx, ry, bx + 2, ry + ROW_H, hover ? ACCENT : BORDER);
 
-            // Badge
             int badgeX = bx + 6;
             int badgeY = ry + (ROW_H - BADGE_S) / 2;
             g.fill(badgeX, badgeY, badgeX + BADGE_S, badgeY + BADGE_S, BADGE_BG);
@@ -877,7 +1038,6 @@ class TeleporteurScreen extends Screen {
             g.centeredText(this.font, Component.literal(num),
                     badgeX + BADGE_S / 2, badgeY + (BADGE_S - 8) / 2, hover ? TXT_WHITE : TXT_DIM);
 
-            // Info droite
             int dist = distanceTo(entry);
             String rightTxt;
             int rightColor;
@@ -890,7 +1050,6 @@ class TeleporteurScreen extends Screen {
             }
             int rightW = this.font.width(rightTxt);
 
-            // Nom
             int nameX = badgeX + BADGE_S + 6;
             int nameMaxW = (bx + bw) - nameX - rightW - 14;
             String name = truncate(entry.name(), Math.max(40, nameMaxW));
@@ -899,7 +1058,6 @@ class TeleporteurScreen extends Screen {
             textRight(g, rightTxt, bx + bw - 6, ry + (ROW_H - 8) / 2, hover ? TXT_WHITE : rightColor);
         }
 
-        // Scrollbar
         if (entries.size() > visibleRows) {
             int sbX = panelX + panelW - PAD - 4;
             int sbY = listStartY;
@@ -915,14 +1073,12 @@ class TeleporteurScreen extends Screen {
         }
     }
 
-    // ══════════════════════ FOOTER ══════════════════════
     private void drawFooter(GuiGraphicsExtractor g) {
         g.fill(panelX + PAD, footerLineY, panelX + panelW - PAD, footerLineY + 1, BORDER_DIM);
         textLeft(g, "ESC  Close", panelX + PAD, footerTextY, TXT_FAINT);
         textRight(g, "Click destination to travel", panelX + panelW - PAD, footerTextY, TXT_FAINT);
     }
 
-    // ══════════════════════ HELPERS DONNÉES ══════════════════════
     private int distanceTo(TeleporteurEntry entry) {
         var p = Minecraft.getInstance().player;
         if (p == null) return -1;
@@ -943,7 +1099,6 @@ class TeleporteurScreen extends Screen {
         };
     }
 
-    // ══════════════════════ INTERACTIONS ══════════════════════
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         double mx = event.x();
