@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "uranium:oilsand"
+    "uranium:oilsand",
+    "uranium:monazitesand"
   ]
 }

@@ -3,7 +3,9 @@
   "values": [
     "uranium:leachingvat",
     "uranium:metallurgicalfurnace",
+    "uranium:thoriumore",
     "uranium:precipitationdryer",
+    "uranium:thoriumore_deepslate",
     "uranium:thoriumgrinder",
     "uranium:thoriumblock"
   ]
