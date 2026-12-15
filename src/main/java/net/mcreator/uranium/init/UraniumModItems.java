@@ -1,3 +1,6 @@
+/*
+ *    MCreator note: This file will be REGENERATED on each build.
+ */
 package net.mcreator.uranium.init;
 
 import net.neoforged.neoforge.transfer.fluid.BucketResourceHandler;
