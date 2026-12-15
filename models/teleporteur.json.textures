@@ -1,0 +1,28 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "2": "",
+        "3": "",
+        "4": ""
+      }
+    },
+    "off": {
+      "name": "off",
+      "map": {
+        "2": "teleporteur_off",
+        "3": "teleporteur_off",
+        "4": "teleporteur_portail_off"
+      }
+    },
+    "on": {
+      "name": "on",
+      "map": {
+        "2": "teleporteur",
+        "3": "teleporteur",
+        "4": "teleporteur_portail"
+      }
+    }
+  }
+}

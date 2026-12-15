@@ -10206,13 +10206,45 @@
       "registry_name": "teleporteur",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/teleporteur.json",
-          "src/main/java/net/mcreator/uranium/block/entity/TeleporteurBlockEntity.java",
           "src/main/java/net/mcreator/uranium/block/TeleporteurBlock.java",
-          "src/main/resources/assets/uranium/models/item/teleporteur.json",
           "src/main/resources/data/uranium/loot_table/blocks/teleporteur.json",
+          "src/main/resources/assets/uranium/models/item/teleporteur.json",
+          "src/main/java/net/mcreator/uranium/block/entity/TeleporteurBlockEntity.java",
           "src/main/resources/assets/uranium/blockstates/teleporteur.json",
-          "src/main/resources/assets/uranium/models/block/teleporteur.json"
+          "src/main/resources/assets/uranium/models/block/teleporteur_0.json",
+          "src/main/resources/assets/uranium/models/block/teleporteur.json",
+          "src/main/resources/assets/uranium/items/teleporteur.json"
+        ]
+      },
+      "path": "~/computing/teleporteur"
+    },
+    {
+      "name": "TeleporteurOnTickUpdate",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "teleporteur_on_tick_update",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/TeleporteurOnTickUpdateProcedure.java"
         ]
       },
       "path": "~/computing/teleporteur"
@@ -10967,21 +10999,21 @@
     "files": [
       "src/main/java/net/mcreator/uranium/init/UraniumModFluids.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModFluidTypes.java",
-      "src/main/java/net/mcreator/uranium/init/UraniumModMenus.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModScreens.java",
       "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModMenus.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlocks.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlockEntities.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModItems.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntityRenderers.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntities.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java",
       "src/main/resources/META-INF/neoforge.mods.toml",
+      "src/main/java/net/mcreator/uranium/UraniumMod.java",
       "src/main/resources/pack.mcmeta",
       "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
-      "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
-      "src/main/java/net/mcreator/uranium/UraniumMod.java",
       "src/main/resources/META-INF/accesstransformer.cfg",
-      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java"
+      "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java"
     ]
   },
   "foldersRoot": {
