@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "uranium:block/polonium_block",
+    "up": "uranium:block/polonium_block",
+    "north": "uranium:block/polonium_block",
+    "east": "uranium:block/polonium_block",
+    "south": "uranium:block/polonium_block",
+    "west": "uranium:block/polonium_block",
+    "particle": "uranium:block/polonium_block"
+  }
+}

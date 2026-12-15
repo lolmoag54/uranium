@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "aca",
+    "ada"
+  ],
+  "key": {
+    "a": "uranium:steel",
+    "b": "uranium:coolantpipe",
+    "c": "minecraft:cauldron",
+    "d": "uranium:prossesor"
+  },
+  "result": {
+    "id": "uranium:deleted_mod_element",
+    "count": 1
+  }
+}

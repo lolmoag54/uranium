@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "ada"
+  ],
+  "key": {
+    "a": "uranium:steel",
+    "b": "uranium:lingotdeplomb",
+    "c": "minecraft:blast_furnace",
+    "d": "uranium:prossesor"
+  },
+  "result": {
+    "id": "uranium:deleted_mod_element",
+    "count": 1
+  }
+}

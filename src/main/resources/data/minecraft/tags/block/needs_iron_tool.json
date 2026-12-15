@@ -1,17 +1,28 @@
 {
   "replace": false,
   "values": [
-    "uranium:closedindustrialprocessingunit",
     "uranium:calcinationfurnace",
-    "uranium:leadore",
     "uranium:zicron_ore",
-    "uranium:coolingpool",
-    "uranium:splitter",
+    "uranium:hotwaterextractor",
     "uranium:encapsulatingunit",
     "uranium:reactor",
+    "uranium:distillationcolumn",
+    "uranium:steamcracker",
+    "uranium:irradiationchannel",
+    "uranium:leadore",
+    "uranium:closedindustrialprocessingunit",
+    "uranium:bismuthiniteore",
+    "uranium:polymerizationreactor",
+    "uranium:coolingpool",
+    "uranium:bismuthiniteore_deepslate",
+    "uranium:splitter",
+    "uranium:poloniumblock",
+    "uranium:sublimationfurnace",
     "uranium:crusher",
     "uranium:leadcraftingtable",
     "uranium:centrifuge",
+    "uranium:poloniumdissolver",
+    "uranium:depositioncell",
     "uranium:reprocessingplant"
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "uranium:block/irradiationchannel"
+    },
+    "facing=east": {
+      "model": "uranium:block/irradiationchannel",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "uranium:block/irradiationchannel",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "uranium:block/irradiationchannel",
+      "y": 270
+    }
+  }
+}

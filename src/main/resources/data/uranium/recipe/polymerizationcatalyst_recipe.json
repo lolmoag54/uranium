@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:redstone",
+    "minecraft:quartz",
+    "minecraft:coal"
+  ],
+  "result": {
+    "id": "uranium:polymerizationcatalyst",
+    "count": 2
+  }
+}

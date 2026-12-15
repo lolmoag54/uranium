@@ -1,0 +1,10 @@
+{
+  "parent": "uranium:custom/teleporteur",
+  "textures": {
+    "all": "uranium:block/teleporteur",
+    "particle": "uranium:block/teleporteur",
+    "2": "uranium:block/teleporteur_off",
+    "3": "uranium:block/teleporteur_off",
+    "4": "uranium:block/teleporteur_portail_off"
+  }
+}

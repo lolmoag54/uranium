@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "ada"
+  ],
+  "key": {
+    "a": "uranium:steel",
+    "b": "minecraft:glass",
+    "c": "minecraft:cauldron",
+    "d": "uranium:prossesor"
+  },
+  "result": {
+    "id": "uranium:poloniumdissolver",
+    "count": 1
+  }
+}
