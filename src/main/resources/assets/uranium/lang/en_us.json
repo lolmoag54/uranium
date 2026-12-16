@@ -467,5 +467,6 @@
   "item.uranium.hazmat_suit_leggings.description_0": "Blocks 25% of radiation",
   "item.uranium.hazmat_suit_chestplate.description_0": "Blocks 25% of radiation",
   "item.uranium.hazmat_suit_chestplate.description_1": "Full suit: 100%",
-  "item.uranium.teleporteur": "Teleporteur"
+  "item.uranium.teleporteur": "Teleporteur",
+  "item.uranium.shaper": "Shaper"
 }

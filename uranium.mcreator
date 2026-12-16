@@ -9082,7 +9082,7 @@
           "src/main/resources/data/uranium/recipe/craft_solarpanel.json"
         ]
       },
-      "path": "~/energy"
+      "path": "~/energy/panneau solaire"
     },
     {
       "name": "CraftCable",
@@ -9095,7 +9095,7 @@
           "src/main/resources/data/uranium/recipe/craft_cable.json"
         ]
       },
-      "path": "~/energy"
+      "path": "~/machines/cables/cables"
     },
     {
       "name": "CraftBattery",
@@ -9108,7 +9108,7 @@
           "src/main/resources/data/uranium/recipe/craft_battery.json"
         ]
       },
-      "path": "~/energy"
+      "path": "~/energy/batterie"
     },
     {
       "name": "CraftWindturbine",
@@ -9121,7 +9121,7 @@
           "src/main/resources/data/uranium/recipe/craft_windturbine.json"
         ]
       },
-      "path": "~/energy"
+      "path": "~/energy/wind_turbine"
     },
     {
       "name": "CraftCrusher",
@@ -9134,7 +9134,7 @@
           "src/main/resources/data/uranium/recipe/craft_crusher.json"
         ]
       },
-      "path": "~/machines"
+      "path": "~/machines/crusher"
     },
     {
       "name": "CraftCentrifuge",
@@ -9147,7 +9147,7 @@
           "src/main/resources/data/uranium/recipe/craft_centrifuge.json"
         ]
       },
-      "path": "~/machines"
+      "path": "~/machines/centrifuge"
     },
     {
       "name": "CraftReactor",
@@ -9160,7 +9160,7 @@
           "src/main/resources/data/uranium/recipe/craft_reactor.json"
         ]
       },
-      "path": "~/machines"
+      "path": "~/energy/reactor"
     },
     {
       "name": "CraftSplitter",
@@ -9173,7 +9173,7 @@
           "src/main/resources/data/uranium/recipe/craft_splitter.json"
         ]
       },
-      "path": "~/machines"
+      "path": "~/machines/splitter"
     },
     {
       "name": "CraftProcessingunit",
@@ -9186,7 +9186,7 @@
           "src/main/resources/data/uranium/recipe/craft_processingunit.json"
         ]
       },
-      "path": "~/machines"
+      "path": "~/machines/reprossesingplant"
     },
     {
       "name": "CraftCrystallizer",
@@ -9199,7 +9199,7 @@
           "src/main/resources/data/uranium/recipe/craft_crystallizer.json"
         ]
       },
-      "path": "~/machines"
+      "path": "~/machines/crystalizer"
     },
     {
       "name": "CraftEncapsulatingunit",
@@ -9212,7 +9212,7 @@
           "src/main/resources/data/uranium/recipe/craft_encapsulatingunit.json"
         ]
       },
-      "path": "~/machines"
+      "path": "~/machines/encapsulating unit"
     },
     {
       "name": "CraftXrfanalyser",
@@ -9225,7 +9225,7 @@
           "src/main/resources/data/uranium/recipe/craft_xrfanalyser.json"
         ]
       },
-      "path": "~/machines"
+      "path": "~/machines/XRF analyser"
     },
     {
       "name": "CraftEmptycapsule",
@@ -10248,6 +10248,24 @@
         ]
       },
       "path": "~/computing/teleporteur"
+    },
+    {
+      "name": "Shaper",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "shaper",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/shaper.json",
+          "src/main/resources/assets/uranium/items/shaper.json",
+          "src/main/resources/assets/uranium/blockstates/shaper.json",
+          "src/main/resources/assets/uranium/models/block/shaper.json",
+          "src/main/java/net/mcreator/uranium/block/ShaperBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/shaper.json"
+        ]
+      },
+      "path": "~/machines/Shaper"
     }
   ],
   "variable_elements": [
@@ -10314,6 +10332,7 @@
       "~Oilsand@CUSTOM:Oilsand"
     ],
     "BLOCKS:minecraft:mineable/pickaxe": [
+      "~Shaper@CUSTOM:Shaper",
       "~Metallurgicalfurnace@CUSTOM:Metallurgicalfurnace",
       "~Precipitationdryer@CUSTOM:Precipitationdryer",
       "~Leachingvat@CUSTOM:Leachingvat",
@@ -10414,6 +10433,7 @@
       "~Asphalt@CUSTOM:Asphalt"
     ],
     "BLOCKS:minecraft:needs_iron_tool": [
+      "~Shaper@CUSTOM:Shaper",
       "~BismuthiniteoreDeepslate@CUSTOM:BismuthiniteoreDeepslate",
       "~Bismuthiniteore@CUSTOM:Bismuthiniteore",
       "~Poloniumdissolver@CUSTOM:Poloniumdissolver",
@@ -10992,7 +11012,8 @@
       "item.uranium.hazmat_suit_leggings.description_0": "Blocks 25% of radiation",
       "item.uranium.hazmat_suit_chestplate.description_0": "Blocks 25% of radiation",
       "item.uranium.hazmat_suit_chestplate.description_1": "Full suit: 100%",
-      "item.uranium.teleporteur": "Teleporteur"
+      "item.uranium.teleporteur": "Teleporteur",
+      "item.uranium.shaper": "Shaper"
     }
   },
   "metadata": {
@@ -11103,6 +11124,10 @@
           },
           {
             "name": "plastique",
+            "children": []
+          },
+          {
+            "name": "Shaper",
             "children": []
           }
         ]

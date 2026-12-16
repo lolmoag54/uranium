@@ -234,6 +234,7 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> BISMUTHTARGET;
 	public static final DeferredItem<Item> BISMUTHINITEORE_DEEPSLATE;
 	public static final DeferredItem<Item> TELEPORTEUR;
+	public static final DeferredItem<Item> SHAPER;
 	static {
 		BITUMEN = register("bitumen", BitumenItem::new);
 		NAPHTHA = register("naphtha", NaphthaItem::new);
@@ -444,6 +445,7 @@ public class UraniumModItems {
 		BISMUTHTARGET = register("bismuthtarget", BismuthtargetItem::new);
 		BISMUTHINITEORE_DEEPSLATE = block(UraniumModBlocks.BISMUTHINITEORE_DEEPSLATE);
 		TELEPORTEUR = block(UraniumModBlocks.TELEPORTEUR);
+		SHAPER = block(UraniumModBlocks.SHAPER);
 	}
 
 	// Start of user code block custom items

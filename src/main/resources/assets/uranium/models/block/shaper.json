@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/faconneuse",
+  "textures": {
+    "all": "uranium:block/faconneuse",
+    "particle": "uranium:block/faconneuse",
+    "0": "uranium:block/faconneuse"
+  }
+}
