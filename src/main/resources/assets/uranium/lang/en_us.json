@@ -470,5 +470,17 @@
   "item.uranium.teleporteur": "Teleporteur",
   "item.uranium.shaper": "Shaper",
   "block.uranium.pattern_encoder": "Pattern Encoder",
-  "block.uranium.crafting_assembler": "Crafting Assembler"
+  "block.uranium.crafting_assembler": "Crafting Assembler",
+  "item.uranium.crafting_assembler": "Crafting Assembler",
+  "item.uranium.pattern_encoder": "Pattern Encoder",
+  "advancements.adv_geiger.descr": "Craft a Geiger counter",
+  "advancements.adv_geiger.title": "Click Click Click",
+  "item.uranium.encoded_pattern": "Encoded Pattern",
+  "advancements.adv_asphalt.title": "Road Works",
+  "advancements.adv_asphalt.descr": "Make asphalt from heavy residue",
+  "advancements.adv_autocraft.descr": "Encode a crafting pattern",
+  "advancements.adv_autocraft.title": "Let the Machines Do It",
+  "advancements.adv_polonium_armor.descr": "Craft a polonium chestplate",
+  "advancements.adv_polonium_armor.title": "Glow in the Dark",
+  "item.uranium.blank_pattern": "Blank Pattern"
 }
