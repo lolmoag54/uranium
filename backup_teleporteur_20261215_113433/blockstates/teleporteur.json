@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "uranium:block/teleporteur"
+    },
+    "facing=east": {
+      "model": "uranium:block/teleporteur",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "uranium:block/teleporteur",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "uranium:block/teleporteur",
+      "y": 270
+    }
+  }
+}
