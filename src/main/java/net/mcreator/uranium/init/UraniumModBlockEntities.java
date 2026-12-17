@@ -22,6 +22,8 @@ import net.mcreator.uranium.UraniumMod;
 @EventBusSubscriber
 public class UraniumModBlockEntities {
 	public static final DeferredRegister<BlockEntityType<?>> REGISTRY = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, UraniumMod.MODID);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PatternEncoderBlockEntity>> PATTERN_ENCODER = register("pattern_encoder", UraniumModBlocks.PATTERN_ENCODER, PatternEncoderBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CraftingAssemblerBlockEntity>> CRAFTING_ASSEMBLER = register("crafting_assembler", UraniumModBlocks.CRAFTING_ASSEMBLER, CraftingAssemblerBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HotwaterextractorBlockEntity>> HOTWATEREXTRACTOR = register("hotwaterextractor", UraniumModBlocks.HOTWATEREXTRACTOR, HotwaterextractorBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DistillationcolumnBlockEntity>> DISTILLATIONCOLUMN = register("distillationcolumn", UraniumModBlocks.DISTILLATIONCOLUMN, DistillationcolumnBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamcrackerBlockEntity>> STEAMCRACKER = register("steamcracker", UraniumModBlocks.STEAMCRACKER, SteamcrackerBlockEntity::new);
@@ -103,6 +105,8 @@ public class UraniumModBlockEntities {
 
 	@SubscribeEvent
 	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+		event.registerBlockEntity(Capabilities.Item.BLOCK, PATTERN_ENCODER.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, CRAFTING_ASSEMBLER.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, HOTWATEREXTRACTOR.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Energy.BLOCK, HOTWATEREXTRACTOR.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, DISTILLATIONCOLUMN.get(), WorldlyContainerWrapper::new);

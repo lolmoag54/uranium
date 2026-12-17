@@ -211,6 +211,10 @@ public final class UraniumTechTree {
             bonus("st_bus", "import_bus", "Buses", "Import, export and storage buses, with filters and priority.", 12, 6, MACHINE, SYS_RADIUM, "st_drive");
             bonus("st_workbench", "cell_workbench", "Cell workbench", "Partition a cell, add equal distribution or overflow void cards.", 12, 7, MACHINE, SYS_RADIUM, "st_cell");
             bonus("st_wireless", "wireless_access_point", "Wireless access", "Access point + wireless terminal. Range cards add 16 blocks each.", 13, 5, MACHINE, SYS_RADIUM, "st_terminal");
+            // Autocraft (2026-12-17)
+            bonus("st_pattern", "blank_pattern", "Crafting patterns", "Blank patterns hold one crafting recipe once encoded.", 13, 6, MATIERE, SYS_RADIUM, "st_terminal");
+            bonus("st_encoder", "pattern_encoder", "Pattern encoder", "Ghost 3x3 grid: press Encode to write the recipe on a blank pattern.", 14, 6, MACHINE, SYS_RADIUM, "st_pattern");
+            bonus("st_assembler", "crafting_assembler", "Crafting assembler", "Holds 9 patterns. Ctrl+click a craftable item in the terminal to autocraft it (sub-crafts included).", 14, 7, MACHINE, SYS_RADIUM, "st_pattern");
 
             // Portail Wasteland
             add("portal", "radioactivewasteland", "Wasteland portal igniter", "Opens the portal to the radioactive wasteland.", 1, 4, NUCLEAIRE, SYS_RADIUM, "pl_sheet");
@@ -299,24 +303,24 @@ public final class UraniumTechTree {
             // La combinaison anti-radiation et le compteur Geiger servent avec UraniumRadiation.java.
             // =========================================================================
             add("pl_oilsand", "oilsand", "Oil sand", "Sand soaked with bitumen, in sand from Y 45 to 100 (beaches, deserts). Dig it with a shovel.", 0, 10, MINERAI, SYS_PLASTICS, "gate_uranium");
-            add("pl_extractor", "hotwaterextractor", "Hot water extractor", "Washes oil sand with hot water: bitumen floats, clean sand comes back. Needs FE.", 1, 9, MACHINE, SYS_PLASTICS, "pl_oilsand", "cable");
+            add("pl_extractor", "hotwaterextractor", "Hot water extractor", "Washes oil sand with hot water: bitumen floats, clean sand comes back. Needs FE.", 1, 8, MACHINE, SYS_PLASTICS, "pl_oilsand", "cable");
             add("pl_bitumen", "bitumen", "Bitumen", "Heavy, sticky crude extracted from oil sand.", 2, 10, MATIERE, SYS_PLASTICS, "pl_extractor");
-            add("pl_column", "distillationcolumn", "Distillation column", "Splits bitumen by boiling point: light naphtha on top, heavy residue at the bottom. Needs FE.", 3, 9, MACHINE, SYS_PLASTICS, "pl_bitumen");
+            add("pl_column", "distillationcolumn", "Distillation column", "Splits bitumen by boiling point: light naphtha on top, heavy residue at the bottom. Needs FE.", 3, 8, MACHINE, SYS_PLASTICS, "pl_bitumen");
             add("pl_naphtha", "naphtha", "Naphtha", "Light petroleum cut, feedstock of the steam cracker.", 4, 10, FLUIDE, SYS_PLASTICS, "pl_column");
             add("pl_residue", "heavyresidue", "Heavy residue", "Bottom of the column. Mixed with gravel and sand it makes asphalt.", 4, 12, MATIERE, SYS_PLASTICS, "pl_column");
-            bonus("pl_asphalt", "asphalt", "Asphalt", "Road block: you walk 30% faster on it. 4 residue + 4 gravel + 1 sand = 8.", 5, 13, MATIERE, SYS_PLASTICS, "pl_residue");
-            add("pl_cracker", "steamcracker", "Steam cracker", "Cracks naphtha with steam (a water vial) at about 850 C into ethylene. Needs a lot of FE.", 5, 9, MACHINE, SYS_PLASTICS, "pl_naphtha", "water_vial");
+            bonus("pl_asphalt", "asphalt", "Asphalt", "Road block: you walk 30% faster on it. 4 residue + 4 gravel + 1 sand = 8.", 5, 12, MATIERE, SYS_PLASTICS, "pl_residue");
+            add("pl_cracker", "steamcracker", "Steam cracker", "Cracks naphtha with steam (a water vial) at about 850 C into ethylene. Needs a lot of FE.", 5, 8, MACHINE, SYS_PLASTICS, "pl_naphtha", "water_vial");
             add("pl_ethylene", "ethylene", "Ethylene", "C2H4 gas in a canister, the monomer of polyethylene.", 6, 10, FLUIDE, SYS_PLASTICS, "pl_cracker");
-            add("pl_catalyst", "polymerizationcatalyst", "Ziegler-Natta catalyst", "Iron ingot + redstone + quartz + coal (shapeless, gives 2).", 6, 12, MATIERE, SYS_PLASTICS, "pl_ethylene");
-            add("pl_reactor", "polymerizationreactor", "Polymerization reactor", "Ethylene + catalyst give 4 polyethylene pellets. Needs FE.", 7, 9, MACHINE, SYS_PLASTICS, "pl_ethylene", "pl_catalyst");
-            add("pl_pellets", "pepellets", "Polyethylene pellets", "Raw plastic. Melt them in a furnace.", 8, 10, MATIERE, SYS_PLASTICS, "pl_reactor");
-            add("pl_sheet", "plasticsheet", "Plastic sheet", "Smelted polyethylene. Makes the hazmat suit and the Geiger counter. Opens the radium tier.", 9, 10, MATIERE, SYS_PLASTICS, "pl_pellets");
-            bonus("pl_block", "plasticblock", "Plastic block", "Decoration: 4 plastic sheets.", 10, 8, MATIERE, SYS_PLASTICS, "pl_sheet");
-            add("hz_helmet", "hazmat_suit_helmet", "Hazmat mask", "Each hazmat piece blocks 25% of radiation; the full suit blocks all of it.", 10, 9, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
-            add("hz_chestplate", "hazmat_suit_chestplate", "Hazmat suit", "Each hazmat piece blocks 25% of radiation; the full suit blocks all of it.", 10, 10, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
-            add("hz_leggings", "hazmat_suit_leggings", "Hazmat trousers", "Each hazmat piece blocks 25% of radiation; the full suit blocks all of it.", 10, 11, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
-            add("hz_boots", "hazmat_suit_boots", "Hazmat boots", "Each hazmat piece blocks 25% of radiation; the full suit blocks all of it.", 10, 12, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
-            add("pl_geiger", "geigercounter", "Geiger counter", "Hold it to read radiation (rad/s) and your dose. Radioactive items, running reactors and the wasteland irradiate you.", 10, 14, EQUIPEMENT, SYS_PLASTICS, "pl_sheet", "processor");
+            add("pl_catalyst", "polymerizationcatalyst", "Ziegler-Natta catalyst", "Iron ingot + redstone + quartz + coal (shapeless, gives 2).", 7, 12, MATIERE, SYS_PLASTICS, "pl_ethylene");
+            add("pl_reactor", "polymerizationreactor", "Polymerization reactor", "Ethylene + catalyst give 4 polyethylene pellets. Needs FE.", 8, 8, MACHINE, SYS_PLASTICS, "pl_ethylene", "pl_catalyst");
+            add("pl_pellets", "pepellets", "Polyethylene pellets", "Raw plastic. Melt them in a furnace.", 9, 10, MATIERE, SYS_PLASTICS, "pl_reactor");
+            add("pl_sheet", "plasticsheet", "Plastic sheet", "Smelted polyethylene. Makes the hazmat suit and the Geiger counter. Opens the radium tier.", 10, 10, MATIERE, SYS_PLASTICS, "pl_pellets");
+            bonus("pl_block", "plasticblock", "Plastic block", "Decoration: 4 plastic sheets.", 11, 8, MATIERE, SYS_PLASTICS, "pl_sheet");
+            add("hz_helmet", "hazmat_suit_helmet", "Hazmat mask", "Each hazmat piece blocks 25% of radiation; the full suit blocks all of it.", 11, 9, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
+            add("hz_chestplate", "hazmat_suit_chestplate", "Hazmat suit", "Each hazmat piece blocks 25% of radiation; the full suit blocks all of it.", 11, 10, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
+            add("hz_leggings", "hazmat_suit_leggings", "Hazmat trousers", "Each hazmat piece blocks 25% of radiation; the full suit blocks all of it.", 11, 11, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
+            add("hz_boots", "hazmat_suit_boots", "Hazmat boots", "Each hazmat piece blocks 25% of radiation; the full suit blocks all of it.", 11, 12, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
+            add("pl_geiger", "geigercounter", "Geiger counter", "Hold it to read radiation (rad/s) and your dose. Radioactive items, running reactors and the wasteland irradiate you.", 11, 14, EQUIPEMENT, SYS_PLASTICS, "pl_sheet", "processor");
 
             // =========================================================================
             // SYSTEME POLONIUM (ticket UM-7, 2026-12-13) : colonnes locales 0..12, entre Radium et Plutonium.
@@ -326,25 +330,25 @@ public final class UraniumTechTree {
             add("po_ore", "rawbismuth", "Bismuthinite ore", "Overworld ore (Bi2S3), stone and deepslate from Y -48 to 40. Drops raw bismuth. Iron pickaxe.", 0, 4, MINERAI, SYS_POLONIUM, "gate_radium");
             add("po_bismuth", "bismuthingot", "Bismuth ingot", "Smelt raw bismuth in a furnace. Bismuth 209 is the starting material of polonium.", 1, 4, METAL, SYS_POLONIUM, "po_ore");
             add("po_target", "bismuthtarget", "Bismuth target", "4 bismuth ingots sealed in 5 steel (crafting, gives 2). Ready to be irradiated.", 2, 4, NUCLEAIRE, SYS_POLONIUM, "po_bismuth", "steel");
-            add("po_channel", "irradiationchannel", "Irradiation channel", "Place it against a running reactor: its neutrons turn Bi-209 into Bi-210, which decays into Po-210. No FE.", 3, 3, MACHINE, SYS_POLONIUM, "po_target", "reactor");
+            add("po_channel", "irradiationchannel", "Irradiation channel", "Place it against a running reactor: its neutrons turn Bi-209 into Bi-210, which decays into Po-210. No FE.", 3, 2, MACHINE, SYS_POLONIUM, "po_target", "reactor");
             add("po_irradiated", "irradiatedtarget", "Irradiated target", "Bismuth target holding a trace of polonium 210.", 4, 4, NUCLEAIRE, SYS_POLONIUM, "po_channel");
             add("nitric", "nitricacid", "Nitric acid", "Dissolves irradiated targets here, and spent fuel later (PUREX).", 4, 6, FLUIDE, SYS_POLONIUM, "gate_radium");
-            add("po_dissolver", "poloniumdissolver", "Target dissolver", "Dissolves the irradiated target in nitric acid. Needs FE.", 5, 3, MACHINE, SYS_POLONIUM, "po_irradiated", "nitric");
+            add("po_dissolver", "poloniumdissolver", "Target dissolver", "Dissolves the irradiated target in nitric acid. Needs FE.", 5, 2, MACHINE, SYS_POLONIUM, "po_irradiated", "nitric");
             add("po_nitrate", "poloniumnitrate", "Bismuth-polonium nitrate", "Bismuth and polonium dissolved together.", 6, 4, FLUIDE, SYS_POLONIUM, "po_dissolver");
-            add("po_cell", "depositioncell", "Deposition cell", "Polonium plates itself onto a copper ingot from the solution (spontaneous deposition). Needs FE.", 7, 3, MACHINE, SYS_POLONIUM, "po_nitrate");
+            add("po_cell", "depositioncell", "Deposition cell", "Polonium plates itself onto a copper ingot from the solution (spontaneous deposition). Needs FE.", 7, 2, MACHINE, SYS_POLONIUM, "po_nitrate");
             add("po_plated", "poloniumplatedcopper", "Polonium-plated copper", "Copper ingot covered with a thin polonium film.", 8, 4, MATIERE, SYS_POLONIUM, "po_cell");
-            add("po_furnace", "sublimationfurnace", "Vacuum sublimation furnace", "Heats the plated copper under vacuum: polonium evaporates and condenses as metal. The copper comes back.", 9, 3, MACHINE, SYS_POLONIUM, "po_plated");
+            add("po_furnace", "sublimationfurnace", "Vacuum sublimation furnace", "Heats the plated copper under vacuum: polonium evaporates and condenses as metal. The copper comes back.", 9, 2, MACHINE, SYS_POLONIUM, "po_plated");
             add("po_ingot", "poloniumingot", "Polonium ingot", "Po-210 metal, warm and glowing from its own alpha decay. Opens the plutonium tier.", 10, 4, METAL, SYS_POLONIUM, "po_furnace");
-            add("po_block", "poloniumblock", "Block of polonium", "Storage block: 9 polonium ingots.", 11, 3, METAL, SYS_POLONIUM, "po_ingot");
-            add("pa_helmet", "polonium_armor_helmet", "Polonium helmet", "Polonium armor: between diamond and netherite.", 11, 4, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
-            add("pa_chestplate", "polonium_armor_chestplate", "Polonium chestplate", "Polonium armor: between diamond and netherite.", 11, 5, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
-            add("pa_leggings", "polonium_armor_leggings", "Polonium leggings", "Polonium armor: between diamond and netherite.", 11, 6, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
-            add("pa_boots", "polonium_armor_boots", "Polonium boots", "Polonium armor: between diamond and netherite.", 11, 7, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
-            bonus("pt_pickaxe", "polonium_pickaxe", "Polonium pickaxe", "Netherite-tier pickaxe.", 12, 3, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
-            bonus("pt_axe", "polonium_axe", "Polonium axe", "Polonium axe.", 12, 4, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
-            bonus("pt_sword", "polonium_sword", "Polonium sword", "Polonium sword.", 12, 5, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
-            bonus("pt_shovel", "polonium_shovel", "Polonium shovel", "Polonium shovel.", 12, 6, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
-            bonus("pt_hoe", "polonium_hoe", "Polonium hoe", "Polonium hoe.", 12, 7, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            add("po_block", "poloniumblock", "Block of polonium", "Storage block: 9 polonium ingots.", 11, 2, METAL, SYS_POLONIUM, "po_ingot");
+            add("pa_helmet", "polonium_armor_helmet", "Polonium helmet", "Polonium armor: between diamond and netherite.", 11, 3, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            add("pa_chestplate", "polonium_armor_chestplate", "Polonium chestplate", "Polonium armor: between diamond and netherite.", 11, 4, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            add("pa_leggings", "polonium_armor_leggings", "Polonium leggings", "Polonium armor: between diamond and netherite.", 11, 5, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            add("pa_boots", "polonium_armor_boots", "Polonium boots", "Polonium armor: between diamond and netherite.", 11, 6, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            bonus("pt_pickaxe", "polonium_pickaxe", "Polonium pickaxe", "Netherite-tier pickaxe.", 11, 8, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            bonus("pt_axe", "polonium_axe", "Polonium axe", "Polonium axe.", 11, 9, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            bonus("pt_sword", "polonium_sword", "Polonium sword", "Polonium sword.", 11, 10, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            bonus("pt_shovel", "polonium_shovel", "Polonium shovel", "Polonium shovel.", 11, 11, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            bonus("pt_hoe", "polonium_hoe", "Polonium hoe", "Polonium hoe.", 11, 12, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
 
             // =========================================================================
             // 5. SYSTÈME PLUTONIUM (colonnes 12..18, rangées 8..13)
@@ -625,7 +629,9 @@ public final class UraniumTechTree {
             // 2026-12-14 : plastique (UM-8)
             "asphalt_recipe", "plasticblock_recipe", "plasticblocktosheet_recipe", "polymerizationcatalyst_recipe", "geigercounter_recipe",
             "hazmat_suit_helmet_recipe", "hazmat_suit_body_recipe", "hazmat_suit_leggings_recipe", "hazmat_suit_boots_recipe",
-            "hotwaterextractor_recipe", "distillationcolumn_recipe", "steamcracker_recipe", "polymerizationreactor_recipe"
+            "hotwaterextractor_recipe", "distillationcolumn_recipe", "steamcracker_recipe", "polymerizationreactor_recipe",
+            // 2026-12-17 : autocraft du stockage
+            "blank_pattern_recipe", "pattern_encoder_recipe", "crafting_assembler_recipe"
         };
 
         private static final Map<String, String> TAG_REP = Map.ofEntries(
@@ -2323,9 +2329,20 @@ public final class UraniumTechTree {
                 float ap = appear(n);
                 if (ap <= 0f) continue;
                 boolean nav = available(n), fogN = isFog(n);
+                int farTotal = 0, farIdx = 0;
+                for (String pid : n.parents()) {
+                    TechNode q = TechTree.BY_ID.get(pid);
+                    if (q != null && isVisible(q) && farLink(q, n)) farTotal++;
+                }
                 for (String pid : n.parents()) {
                     TechNode p = TechTree.BY_ID.get(pid);
                     if (p == null || !isVisible(p)) continue;
+                    // Lien long venant d'un autre systeme (2026-12-17) : il traversait tout l'arbre et frolait les autres lignes.
+                    // On dessine seulement un court talon avec l'icone du parent ; la ligne complete revient quand le chemin est selectionne.
+                    if (farLink(p, n) && !(selected != null && path.contains(n.id()) && path.contains(pid))) {
+                        drawStub(g, p, n, farIdx++, farTotal, ap * (1f - 0.45f * anim(n).dim), isFog(n) || isFog(p), unlocked(n) && unlocked(p));
+                        continue;
+                    }
                     Route r = new Route(nx(p) + BOX, ny(p) + BOX / 2, nx(n), ny(n) + BOX / 2);
                     if (!onScreen(Math.min(r.ax, r.bx) - 8, Math.min(r.ay, r.by) - 8,
                             Math.abs(r.bx - r.ax) + 16, Math.abs(r.by - r.ay) + 16)) continue;
@@ -2348,6 +2365,30 @@ public final class UraniumTechTree {
                     // Fleche a l'arrivee : on lit l'arbre dans le sens des fleches.
                     if (!fog) arrowHead(g, r.bx, r.by, c2);
                 }
+            }
+        }
+
+        // Lien "lointain" : parent dans un autre systeme et a plus de 2 colonnes, en arriere, ou a plus de 4 rangees.
+        private static boolean farLink(TechNode p, TechNode n) {
+            return p.system() != n.system() && (n.col() - p.col() > 2 || n.col() <= p.col() || Math.abs(n.row() - p.row()) > 4);
+        }
+
+        private void drawStub(GuiGraphicsExtractor g, TechNode p, TechNode n, int idx, int total, float al, boolean fog, boolean done) {
+            if (al <= 0.02f || !onScreen(nx(n) - 40, ny(n) - 10, 44, BOX + 20)) return;
+            int bx = nx(n), step = 13;
+            int by = ny(n) + BOX / 2 + Math.round((idx - (total - 1) / 2f) * step);
+            int col = fog ? 0xFF2E3338 : done ? 0xFFB9C1C8 : 0xFF6B7580;
+            int c = Draw.alpha(col, al * 0.95f);
+            Draw.rect(g, bx - 20, by - 1, bx, by + 1, Draw.alpha(0xFF000000, al * 0.45f));
+            Draw.rect(g, bx - 20, by, bx, by + 1, c);
+            if (!fog) arrowHead(g, bx, by, c);
+            int cx = bx - 27;
+            Draw.rect(g, cx - 7, by - 7, cx + 7, by + 7, Draw.alpha(0xFF101214, al * 0.85f));
+            g.outline(cx - 7, by - 7, 14, 14, c);
+            if (!fog) {
+                Draw.push(g, cx - 5, by - 5, 0.625f);
+                Draw.item(g, stack(p), 0, 0);
+                Draw.pop(g);
             }
         }
 

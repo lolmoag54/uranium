@@ -25,6 +25,10 @@ import java.util.function.Function;
 @EventBusSubscriber
 public class UraniumModItems {
 	public static final DeferredRegister.Items REGISTRY = DeferredRegister.createItems(UraniumMod.MODID);
+	public static final DeferredItem<Item> BLANK_PATTERN;
+	public static final DeferredItem<Item> ENCODED_PATTERN;
+	public static final DeferredItem<Item> PATTERN_ENCODER;
+	public static final DeferredItem<Item> CRAFTING_ASSEMBLER;
 	public static final DeferredItem<Item> BITUMEN;
 	public static final DeferredItem<Item> NAPHTHA;
 	public static final DeferredItem<Item> HEAVYRESIDUE;
@@ -234,7 +238,12 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> BISMUTHTARGET;
 	public static final DeferredItem<Item> BISMUTHINITEORE_DEEPSLATE;
 	public static final DeferredItem<Item> TELEPORTEUR;
+	public static final DeferredItem<Item> SHAPER;
 	static {
+		BLANK_PATTERN = register("blank_pattern", BlankPatternItem::new);
+		ENCODED_PATTERN = register("encoded_pattern", EncodedPatternItem::new);
+		PATTERN_ENCODER = block(UraniumModBlocks.PATTERN_ENCODER);
+		CRAFTING_ASSEMBLER = block(UraniumModBlocks.CRAFTING_ASSEMBLER);
 		BITUMEN = register("bitumen", BitumenItem::new);
 		NAPHTHA = register("naphtha", NaphthaItem::new);
 		HEAVYRESIDUE = register("heavyresidue", HeavyresidueItem::new);
@@ -444,6 +453,7 @@ public class UraniumModItems {
 		BISMUTHTARGET = register("bismuthtarget", BismuthtargetItem::new);
 		BISMUTHINITEORE_DEEPSLATE = block(UraniumModBlocks.BISMUTHINITEORE_DEEPSLATE);
 		TELEPORTEUR = block(UraniumModBlocks.TELEPORTEUR);
+		SHAPER = block(UraniumModBlocks.SHAPER);
 	}
 
 	// Start of user code block custom items

@@ -16,6 +16,8 @@ import java.util.function.Function;
 
 public class UraniumModBlocks {
 	public static final DeferredRegister.Blocks REGISTRY = DeferredRegister.createBlocks(UraniumMod.MODID);
+	public static final DeferredBlock<Block> PATTERN_ENCODER;
+	public static final DeferredBlock<Block> CRAFTING_ASSEMBLER;
 	public static final DeferredBlock<Block> OILSAND;
 	public static final DeferredBlock<Block> ASPHALT;
 	public static final DeferredBlock<Block> PLASTICBLOCK;
@@ -122,7 +124,10 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> BISMUTHINITEORE;
 	public static final DeferredBlock<Block> BISMUTHINITEORE_DEEPSLATE;
 	public static final DeferredBlock<Block> TELEPORTEUR;
+	public static final DeferredBlock<Block> SHAPER;
 	static {
+		PATTERN_ENCODER = register("pattern_encoder", PatternEncoderBlock::new);
+		CRAFTING_ASSEMBLER = register("crafting_assembler", CraftingAssemblerBlock::new);
 		OILSAND = register("oilsand", OilsandBlock::new);
 		ASPHALT = register("asphalt", AsphaltBlock::new);
 		PLASTICBLOCK = register("plasticblock", PlasticblockBlock::new);
@@ -229,6 +234,7 @@ public class UraniumModBlocks {
 		BISMUTHINITEORE = register("bismuthiniteore", BismuthiniteoreBlock::new);
 		BISMUTHINITEORE_DEEPSLATE = register("bismuthiniteore_deepslate", BismuthiniteoreDeepslateBlock::new);
 		TELEPORTEUR = register("teleporteur", TeleporteurBlock::new);
+		SHAPER = register("shaper", ShaperBlock::new);
 	}
 
 	// Start of user code block custom blocks

@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/crafting_assembler",
+  "textures": {
+    "all": "uranium:block/crafting_assembler",
+    "particle": "uranium:block/crafting_assembler",
+    "1": "uranium:block/crafting_assembler"
+  }
+}
