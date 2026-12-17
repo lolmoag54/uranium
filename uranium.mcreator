@@ -569,16 +569,16 @@
       "registry_name": "hazmat_suit",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/HazmatSuitItem.java",
-          "src/main/resources/assets/uranium/items/hazmat_suit_helmet.json",
-          "src/main/resources/assets/uranium/models/item/hazmat_suit_helmet.json",
-          "src/main/resources/assets/uranium/models/item/hazmat_suit_chestplate.json",
-          "src/main/resources/assets/uranium/items/hazmat_suit_leggings.json",
-          "src/main/resources/assets/uranium/items/hazmat_suit_chestplate.json",
           "src/main/resources/assets/uranium/models/item/hazmat_suit_leggings.json",
+          "src/main/resources/assets/uranium/items/hazmat_suit_helmet.json",
+          "src/main/resources/assets/uranium/models/item/hazmat_suit_chestplate.json",
           "src/main/resources/assets/uranium/models/item/hazmat_suit_boots.json",
-          "src/main/resources/assets/uranium/equipment/hazmat_suit.json",
+          "src/main/resources/assets/uranium/items/hazmat_suit_chestplate.json",
+          "src/main/resources/assets/uranium/items/hazmat_suit_leggings.json",
           "src/main/java/net/mcreator/uranium/client/renderer/item/HazmatSuitArmor.java",
+          "src/main/resources/assets/uranium/models/item/hazmat_suit_helmet.json",
+          "src/main/java/net/mcreator/uranium/item/HazmatSuitItem.java",
+          "src/main/resources/assets/uranium/equipment/hazmat_suit.json",
           "src/main/resources/assets/uranium/items/hazmat_suit_boots.json"
         ]
       },
@@ -4245,17 +4245,17 @@
       "registry_name": "uranium_armor",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/uranium_armor_boots.json",
-          "src/main/resources/assets/uranium/models/item/uranium_armor_leggings.json",
+          "src/main/resources/assets/uranium/items/uranium_armor_chestplate.json",
+          "src/main/resources/assets/uranium/items/uranium_armor_boots.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/item/UraniumArmorArmor.java",
+          "src/main/resources/assets/uranium/models/item/uranium_armor_helmet.json",
+          "src/main/java/net/mcreator/uranium/item/UraniumArmorItem.java",
+          "src/main/resources/assets/uranium/items/uranium_armor_leggings.json",
           "src/main/resources/assets/uranium/items/uranium_armor_helmet.json",
           "src/main/resources/assets/uranium/models/item/uranium_armor_chestplate.json",
-          "src/main/java/net/mcreator/uranium/item/UraniumArmorItem.java",
-          "src/main/java/net/mcreator/uranium/client/renderer/item/UraniumArmorArmor.java",
           "src/main/resources/assets/uranium/equipment/uranium_armor.json",
-          "src/main/resources/assets/uranium/items/uranium_armor_boots.json",
-          "src/main/resources/assets/uranium/items/uranium_armor_leggings.json",
-          "src/main/resources/assets/uranium/models/item/uranium_armor_helmet.json",
-          "src/main/resources/assets/uranium/items/uranium_armor_chestplate.json"
+          "src/main/resources/assets/uranium/models/item/uranium_armor_leggings.json",
+          "src/main/resources/assets/uranium/models/item/uranium_armor_boots.json"
         ]
       },
       "path": "~/minerais/Uranium/armor"
@@ -4339,16 +4339,16 @@
       "registry_name": "enriched_uranium_armor_armor",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/client/renderer/item/Enriched_uranium_armorArmorArmor.java",
-          "src/main/resources/assets/uranium/items/enriched_uranium_armor_armor_chestplate.json",
-          "src/main/resources/assets/uranium/models/item/enriched_uranium_armor_armor_leggings.json",
-          "src/main/resources/assets/uranium/items/enriched_uranium_armor_armor_helmet.json",
           "src/main/resources/assets/uranium/models/item/enriched_uranium_armor_armor_chestplate.json",
+          "src/main/resources/assets/uranium/equipment/enriched_uranium_armor_armor.json",
+          "src/main/resources/assets/uranium/items/enriched_uranium_armor_armor_leggings.json",
           "src/main/java/net/mcreator/uranium/item/Enriched_uranium_armorArmorItem.java",
           "src/main/resources/assets/uranium/models/item/enriched_uranium_armor_armor_helmet.json",
-          "src/main/resources/assets/uranium/items/enriched_uranium_armor_armor_leggings.json",
-          "src/main/resources/assets/uranium/equipment/enriched_uranium_armor_armor.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/item/Enriched_uranium_armorArmorArmor.java",
           "src/main/resources/assets/uranium/items/enriched_uranium_armor_armor_boots.json",
+          "src/main/resources/assets/uranium/items/enriched_uranium_armor_armor_chestplate.json",
+          "src/main/resources/assets/uranium/items/enriched_uranium_armor_armor_helmet.json",
+          "src/main/resources/assets/uranium/models/item/enriched_uranium_armor_armor_leggings.json",
           "src/main/resources/assets/uranium/models/item/enriched_uranium_armor_armor_boots.json"
         ]
       },
@@ -8239,17 +8239,17 @@
       "registry_name": "thorium_armor",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/equipment/thorium_armor.json",
-          "src/main/resources/assets/uranium/items/thorium_armor_boots.json",
           "src/main/resources/assets/uranium/models/item/thorium_armor_leggings.json",
-          "src/main/resources/assets/uranium/models/item/thorium_armor_boots.json",
+          "src/main/resources/assets/uranium/models/item/thorium_armor_chestplate.json",
           "src/main/java/net/mcreator/uranium/client/renderer/item/ThoriumArmorArmor.java",
           "src/main/resources/assets/uranium/items/thorium_armor_chestplate.json",
-          "src/main/resources/assets/uranium/models/item/thorium_armor_chestplate.json",
           "src/main/java/net/mcreator/uranium/item/ThoriumArmorItem.java",
-          "src/main/resources/assets/uranium/items/thorium_armor_helmet.json",
           "src/main/resources/assets/uranium/items/thorium_armor_leggings.json",
-          "src/main/resources/assets/uranium/models/item/thorium_armor_helmet.json"
+          "src/main/resources/assets/uranium/models/item/thorium_armor_helmet.json",
+          "src/main/resources/assets/uranium/items/thorium_armor_helmet.json",
+          "src/main/resources/assets/uranium/models/item/thorium_armor_boots.json",
+          "src/main/resources/assets/uranium/equipment/thorium_armor.json",
+          "src/main/resources/assets/uranium/items/thorium_armor_boots.json"
         ]
       },
       "path": "~/minerais/Thorium/armor"
@@ -8339,13 +8339,13 @@
       "registry_name": "thoriumgrinder",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/thoriumgrinder.json",
           "src/main/resources/data/uranium/loot_table/blocks/thoriumgrinder.json",
           "src/main/resources/assets/uranium/models/item/thoriumgrinder.json",
-          "src/main/java/net/mcreator/uranium/block/entity/ThoriumgrinderBlockEntity.java",
           "src/main/resources/assets/uranium/models/block/thoriumgrinder.json",
+          "src/main/resources/assets/uranium/items/thoriumgrinder.json",
+          "src/main/resources/assets/uranium/blockstates/thoriumgrinder.json",
           "src/main/java/net/mcreator/uranium/block/ThoriumgrinderBlock.java",
-          "src/main/resources/assets/uranium/blockstates/thoriumgrinder.json"
+          "src/main/java/net/mcreator/uranium/block/entity/ThoriumgrinderBlockEntity.java"
         ]
       },
       "path": "~/machines/thorium"
@@ -8435,13 +8435,13 @@
       "registry_name": "leachingvat",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/blockstates/leachingvat.json",
-          "src/main/resources/assets/uranium/models/item/leachingvat.json",
+          "src/main/java/net/mcreator/uranium/block/LeachingvatBlock.java",
           "src/main/resources/data/uranium/loot_table/blocks/leachingvat.json",
-          "src/main/java/net/mcreator/uranium/block/entity/LeachingvatBlockEntity.java",
           "src/main/resources/assets/uranium/items/leachingvat.json",
           "src/main/resources/assets/uranium/models/block/leachingvat.json",
-          "src/main/java/net/mcreator/uranium/block/LeachingvatBlock.java"
+          "src/main/resources/assets/uranium/blockstates/leachingvat.json",
+          "src/main/java/net/mcreator/uranium/block/entity/LeachingvatBlockEntity.java",
+          "src/main/resources/assets/uranium/models/item/leachingvat.json"
         ]
       },
       "path": "~/machines/thorium"
@@ -8531,13 +8531,13 @@
       "registry_name": "precipitationdryer",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/block/precipitationdryer.json",
-          "src/main/resources/data/uranium/loot_table/blocks/precipitationdryer.json",
+          "src/main/resources/assets/uranium/items/precipitationdryer.json",
           "src/main/java/net/mcreator/uranium/block/entity/PrecipitationdryerBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/precipitationdryer.json",
+          "src/main/resources/assets/uranium/models/block/precipitationdryer.json",
           "src/main/java/net/mcreator/uranium/block/PrecipitationdryerBlock.java",
           "src/main/resources/assets/uranium/models/item/precipitationdryer.json",
-          "src/main/resources/assets/uranium/items/precipitationdryer.json",
-          "src/main/resources/assets/uranium/blockstates/precipitationdryer.json"
+          "src/main/resources/data/uranium/loot_table/blocks/precipitationdryer.json"
         ]
       },
       "path": "~/machines/thorium"
@@ -8627,13 +8627,13 @@
       "registry_name": "metallurgicalfurnace",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/blockstates/metallurgicalfurnace.json",
-          "src/main/resources/assets/uranium/models/item/metallurgicalfurnace.json",
-          "src/main/java/net/mcreator/uranium/block/entity/MetallurgicalfurnaceBlockEntity.java",
-          "src/main/resources/data/uranium/loot_table/blocks/metallurgicalfurnace.json",
-          "src/main/java/net/mcreator/uranium/block/MetallurgicalfurnaceBlock.java",
           "src/main/resources/assets/uranium/items/metallurgicalfurnace.json",
-          "src/main/resources/assets/uranium/models/block/metallurgicalfurnace.json"
+          "src/main/java/net/mcreator/uranium/block/MetallurgicalfurnaceBlock.java",
+          "src/main/resources/assets/uranium/models/item/metallurgicalfurnace.json",
+          "src/main/resources/assets/uranium/blockstates/metallurgicalfurnace.json",
+          "src/main/java/net/mcreator/uranium/block/entity/MetallurgicalfurnaceBlockEntity.java",
+          "src/main/resources/assets/uranium/models/block/metallurgicalfurnace.json",
+          "src/main/resources/data/uranium/loot_table/blocks/metallurgicalfurnace.json"
         ]
       },
       "path": "~/machines/thorium"
@@ -9889,17 +9889,17 @@
       "registry_name": "polonium_armor",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/equipment/polonium_armor.json",
+          "src/main/resources/assets/uranium/items/polonium_armor_helmet.json",
           "src/main/java/net/mcreator/uranium/item/PoloniumArmorItem.java",
           "src/main/resources/assets/uranium/models/item/polonium_armor_boots.json",
-          "src/main/resources/assets/uranium/equipment/polonium_armor.json",
-          "src/main/resources/assets/uranium/models/item/polonium_armor_helmet.json",
-          "src/main/resources/assets/uranium/models/item/polonium_armor_leggings.json",
-          "src/main/java/net/mcreator/uranium/client/renderer/item/PoloniumArmorArmor.java",
-          "src/main/resources/assets/uranium/items/polonium_armor_boots.json",
-          "src/main/resources/assets/uranium/items/polonium_armor_helmet.json",
-          "src/main/resources/assets/uranium/models/item/polonium_armor_chestplate.json",
           "src/main/resources/assets/uranium/items/polonium_armor_chestplate.json",
-          "src/main/resources/assets/uranium/items/polonium_armor_leggings.json"
+          "src/main/resources/assets/uranium/items/polonium_armor_leggings.json",
+          "src/main/resources/assets/uranium/models/item/polonium_armor_chestplate.json",
+          "src/main/resources/assets/uranium/items/polonium_armor_boots.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/item/PoloniumArmorArmor.java",
+          "src/main/resources/assets/uranium/models/item/polonium_armor_leggings.json",
+          "src/main/resources/assets/uranium/models/item/polonium_armor_helmet.json"
         ]
       },
       "path": "~/minerais/Polonium/armor"
@@ -10206,14 +10206,14 @@
       "registry_name": "teleporteur",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/teleporteur.json",
-          "src/main/java/net/mcreator/uranium/block/entity/TeleporteurBlockEntity.java",
-          "src/main/java/net/mcreator/uranium/block/TeleporteurBlock.java",
-          "src/main/resources/assets/uranium/models/item/teleporteur.json",
-          "src/main/resources/data/uranium/loot_table/blocks/teleporteur.json",
           "src/main/resources/assets/uranium/blockstates/teleporteur.json",
+          "src/main/resources/assets/uranium/models/block/teleporteur_0.json",
           "src/main/resources/assets/uranium/models/block/teleporteur.json",
-          "src/main/resources/assets/uranium/models/block/teleporteur_0.json"
+          "src/main/java/net/mcreator/uranium/block/TeleporteurBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/TeleporteurBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/teleporteur.json",
+          "src/main/resources/assets/uranium/items/teleporteur.json",
+          "src/main/resources/assets/uranium/models/item/teleporteur.json"
         ]
       },
       "path": "~/computing/teleporteur"
@@ -10257,12 +10257,12 @@
       "registry_name": "shaper",
       "metadata": {
         "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/shaper.json",
           "src/main/resources/assets/uranium/models/item/shaper.json",
-          "src/main/resources/assets/uranium/items/shaper.json",
-          "src/main/resources/assets/uranium/blockstates/shaper.json",
           "src/main/resources/assets/uranium/models/block/shaper.json",
-          "src/main/java/net/mcreator/uranium/block/ShaperBlock.java",
-          "src/main/resources/data/uranium/loot_table/blocks/shaper.json"
+          "src/main/resources/assets/uranium/blockstates/shaper.json",
+          "src/main/resources/assets/uranium/items/shaper.json",
+          "src/main/java/net/mcreator/uranium/block/ShaperBlock.java"
         ]
       },
       "path": "~/machines/Shaper"
@@ -10315,8 +10315,8 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/models/item/encoded_pattern.json",
-          "src/main/java/net/mcreator/uranium/item/EncodedPatternItem.java",
-          "src/main/resources/assets/uranium/items/encoded_pattern.json"
+          "src/main/resources/assets/uranium/items/encoded_pattern.json",
+          "src/main/java/net/mcreator/uranium/item/EncodedPatternItem.java"
         ]
       },
       "path": "~/computing/stockage/objets"
@@ -10355,12 +10355,12 @@
       "registry_name": "crafting_assembler",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/CraftingAssemblerBlock.java",
-          "src/main/resources/data/uranium/loot_table/blocks/crafting_assembler.json",
-          "src/main/resources/assets/uranium/models/item/crafting_assembler.json",
-          "src/main/resources/assets/uranium/blockstates/crafting_assembler.json",
           "src/main/java/net/mcreator/uranium/block/entity/CraftingAssemblerBlockEntity.java",
+          "src/main/resources/assets/uranium/models/item/crafting_assembler.json",
+          "src/main/java/net/mcreator/uranium/block/CraftingAssemblerBlock.java",
           "src/main/resources/assets/uranium/items/crafting_assembler.json",
+          "src/main/resources/assets/uranium/blockstates/crafting_assembler.json",
+          "src/main/resources/data/uranium/loot_table/blocks/crafting_assembler.json",
           "src/main/resources/assets/uranium/models/block/crafting_assembler.json"
         ]
       },
@@ -10400,9 +10400,9 @@
       "registry_name": "blank_pattern",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/blank_pattern.json",
+          "src/main/resources/assets/uranium/models/item/blank_pattern.json",
           "src/main/java/net/mcreator/uranium/item/BlankPatternItem.java",
-          "src/main/resources/assets/uranium/models/item/blank_pattern.json"
+          "src/main/resources/assets/uranium/items/blank_pattern.json"
         ]
       },
       "path": "~/computing/stockage/objets"
@@ -10415,13 +10415,13 @@
       "registry_name": "pattern_encoder",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/PatternEncoderBlock.java",
-          "src/main/java/net/mcreator/uranium/block/entity/PatternEncoderBlockEntity.java",
-          "src/main/resources/assets/uranium/items/pattern_encoder.json",
-          "src/main/resources/assets/uranium/blockstates/pattern_encoder.json",
           "src/main/resources/assets/uranium/models/block/pattern_encoder.json",
           "src/main/resources/assets/uranium/models/item/pattern_encoder.json",
-          "src/main/resources/data/uranium/loot_table/blocks/pattern_encoder.json"
+          "src/main/java/net/mcreator/uranium/block/PatternEncoderBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/PatternEncoderBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/pattern_encoder.json",
+          "src/main/resources/assets/uranium/blockstates/pattern_encoder.json",
+          "src/main/resources/assets/uranium/items/pattern_encoder.json"
         ]
       },
       "path": "~/computing/stockage/blocs"
@@ -10486,6 +10486,9 @@
     "ITEMS:uranium:polonium_armor_repair_items": [
       "~PoloniumArmor@CUSTOM:Poloniumingot"
     ],
+    "ITEMS:uranium:hazmat_suit_repair_items": [
+      "~HazmatSuit@CUSTOM:Plasticsheet"
+    ],
     "BLOCKS:minecraft:mineable/shovel": [
       "~Monazitesand@CUSTOM:Monazitesand",
       "~Oilsand@CUSTOM:Oilsand"
@@ -10494,10 +10497,6 @@
       "~PatternEncoder@CUSTOM:PatternEncoder",
       "~CraftingAssembler@CUSTOM:CraftingAssembler",
       "~Shaper@CUSTOM:Shaper",
-      "~Metallurgicalfurnace@CUSTOM:Metallurgicalfurnace",
-      "~Precipitationdryer@CUSTOM:Precipitationdryer",
-      "~Leachingvat@CUSTOM:Leachingvat",
-      "~Thoriumgrinder@CUSTOM:Thoriumgrinder",
       "~BismuthiniteoreDeepslate@CUSTOM:BismuthiniteoreDeepslate",
       "~Bismuthiniteore@CUSTOM:Bismuthiniteore",
       "~Poloniumdissolver@CUSTOM:Poloniumdissolver",
@@ -10505,6 +10504,10 @@
       "~Sublimationfurnace@CUSTOM:Sublimationfurnace",
       "~Irradiationchannel@CUSTOM:Irradiationchannel",
       "~Depositioncell@CUSTOM:Depositioncell",
+      "~Metallurgicalfurnace@CUSTOM:Metallurgicalfurnace",
+      "~Precipitationdryer@CUSTOM:Precipitationdryer",
+      "~Leachingvat@CUSTOM:Leachingvat",
+      "~Thoriumgrinder@CUSTOM:Thoriumgrinder",
       "~Thoriumblock@CUSTOM:Thoriumblock",
       "~ThoriumoreDeepslate@CUSTOM:ThoriumoreDeepslate",
       "~Thoriumore@CUSTOM:Thoriumore",
@@ -10620,35 +10623,32 @@
       "~Hotwaterextractor@CUSTOM:Hotwaterextractor"
     ],
     "ITEMS:minecraft:head_armor": [
-      "~HazmatSuit@CUSTOM:HazmatSuit.helmet",
       "~PoloniumArmor@CUSTOM:PoloniumArmor.helmet",
       "~ThoriumArmor@CUSTOM:ThoriumArmor.helmet",
       "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.helmet",
-      "~UraniumArmor@CUSTOM:UraniumArmor.helmet"
+      "~UraniumArmor@CUSTOM:UraniumArmor.helmet",
+      "~HazmatSuit@CUSTOM:HazmatSuit.helmet"
     ],
     "ITEMS:minecraft:chest_armor": [
-      "~HazmatSuit@CUSTOM:HazmatSuit.body",
       "~PoloniumArmor@CUSTOM:PoloniumArmor.body",
       "~ThoriumArmor@CUSTOM:ThoriumArmor.body",
       "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.body",
-      "~UraniumArmor@CUSTOM:UraniumArmor.body"
+      "~UraniumArmor@CUSTOM:UraniumArmor.body",
+      "~HazmatSuit@CUSTOM:HazmatSuit.body"
     ],
     "ITEMS:minecraft:leg_armor": [
-      "~HazmatSuit@CUSTOM:HazmatSuit.legs",
       "~PoloniumArmor@CUSTOM:PoloniumArmor.legs",
       "~ThoriumArmor@CUSTOM:ThoriumArmor.legs",
       "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.legs",
-      "~UraniumArmor@CUSTOM:UraniumArmor.legs"
+      "~UraniumArmor@CUSTOM:UraniumArmor.legs",
+      "~HazmatSuit@CUSTOM:HazmatSuit.legs"
     ],
     "ITEMS:minecraft:foot_armor": [
-      "~HazmatSuit@CUSTOM:HazmatSuit.boots",
       "~PoloniumArmor@CUSTOM:PoloniumArmor.boots",
       "~ThoriumArmor@CUSTOM:ThoriumArmor.boots",
       "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.boots",
-      "~UraniumArmor@CUSTOM:UraniumArmor.boots"
-    ],
-    "ITEMS:uranium:hazmat_suit_repair_items": [
-      "~HazmatSuit@CUSTOM:Plasticsheet"
+      "~UraniumArmor@CUSTOM:UraniumArmor.boots",
+      "~HazmatSuit@CUSTOM:HazmatSuit.boots"
     ],
     "BLOCKS:minecraft:replaceable": [
       "~Sulfuricacid@CUSTOM:Sulfuricacid"
@@ -11176,28 +11176,40 @@
       "item.uranium.teleporteur": "Teleporteur",
       "item.uranium.shaper": "Shaper",
       "block.uranium.pattern_encoder": "Pattern Encoder",
-      "block.uranium.crafting_assembler": "Crafting Assembler"
+      "block.uranium.crafting_assembler": "Crafting Assembler",
+      "advancements.adv_geiger.descr": "Craft a Geiger counter",
+      "advancements.adv_geiger.title": "Click Click Click",
+      "item.uranium.encoded_pattern": "Encoded Pattern",
+      "advancements.adv_asphalt.title": "Road Works",
+      "advancements.adv_asphalt.descr": "Make asphalt from heavy residue",
+      "advancements.adv_autocraft.descr": "Encode a crafting pattern",
+      "advancements.adv_autocraft.title": "Let the Machines Do It",
+      "item.uranium.crafting_assembler": "Crafting Assembler",
+      "advancements.adv_polonium_armor.descr": "Craft a polonium chestplate",
+      "advancements.adv_polonium_armor.title": "Glow in the Dark",
+      "item.uranium.blank_pattern": "Blank Pattern",
+      "item.uranium.pattern_encoder": "Pattern Encoder"
     }
   },
   "metadata": {
     "files": [
-      "src/main/java/net/mcreator/uranium/init/UraniumModFluids.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModFluidTypes.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModFluids.java",
+      "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModMenus.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModScreens.java",
-      "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlocks.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlockEntities.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModItems.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntityRenderers.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntities.java",
-      "src/main/resources/META-INF/neoforge.mods.toml",
-      "src/main/resources/pack.mcmeta",
-      "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
-      "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
-      "src/main/java/net/mcreator/uranium/UraniumMod.java",
       "src/main/resources/META-INF/accesstransformer.cfg",
-      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java"
+      "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
+      "src/main/resources/META-INF/neoforge.mods.toml",
+      "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
+      "src/main/resources/pack.mcmeta",
+      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java",
+      "src/main/java/net/mcreator/uranium/UraniumMod.java"
     ]
   },
   "foldersRoot": {
