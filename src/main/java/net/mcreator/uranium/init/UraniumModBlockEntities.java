@@ -1,3 +1,6 @@
+/*
+ *    MCreator note: This file will be REGENERATED on each build.
+ */
 package net.mcreator.uranium.init;
 
 import net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper;
@@ -92,6 +95,8 @@ public class UraniumModBlockEntities {
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PoloniumdissolverBlockEntity>> POLONIUMDISSOLVER = register("poloniumdissolver", UraniumModBlocks.POLONIUMDISSOLVER, PoloniumdissolverBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TeleporteurBlockEntity>> TELEPORTEUR = register("teleporteur", UraniumModBlocks.TELEPORTEUR, TeleporteurBlockEntity::new);
 
+	// Start of user code block custom block entities
+	// End of user code block custom block entities
 	private static <T extends BlockEntity> DeferredHolder<BlockEntityType<?>, BlockEntityType<T>> register(String registryname, DeferredHolder<Block, Block> block, BlockEntityType.BlockEntitySupplier<T> supplier) {
 		return REGISTRY.register(registryname, () -> new BlockEntityType(supplier, block.get()));
 	}
@@ -99,15 +104,15 @@ public class UraniumModBlockEntities {
 	@SubscribeEvent
 	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
 		event.registerBlockEntity(Capabilities.Item.BLOCK, HOTWATEREXTRACTOR.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, HOTWATEREXTRACTOR.get(), (blockEntity, side) -> ((HotwaterextractorBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, HOTWATEREXTRACTOR.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, DISTILLATIONCOLUMN.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, DISTILLATIONCOLUMN.get(), (blockEntity, side) -> ((DistillationcolumnBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, DISTILLATIONCOLUMN.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, STEAMCRACKER.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, STEAMCRACKER.get(), (blockEntity, side) -> ((SteamcrackerBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, STEAMCRACKER.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, POLYMERIZATIONREACTOR.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, POLYMERIZATIONREACTOR.get(), (blockEntity, side) -> ((PolymerizationreactorBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, POLYMERIZATIONREACTOR.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, STORAGE_CONTROLLER.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, STORAGE_CONTROLLER.get(), (blockEntity, side) -> ((StorageControllerBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, STORAGE_CONTROLLER.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, STORAGE_DRIVE.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, IMPORT_BUS.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, EXPORT_BUS.get(), WorldlyContainerWrapper::new);
@@ -116,52 +121,52 @@ public class UraniumModBlockEntities {
 		event.registerBlockEntity(Capabilities.Item.BLOCK, IO_PORT.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, WIRELESS_ACCESS_POINT.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CENTRIFUGE.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, CENTRIFUGE.get(), (blockEntity, side) -> ((CentrifugeBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CENTRIFUGE.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, GROSSEBATTERIE.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, GROSSEBATTERIE.get(), (blockEntity, side) -> ((GrossebatterieBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, GROSSEBATTERIE.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, SOLARPANEL.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, SOLARPANEL.get(), (blockEntity, side) -> ((SolarpanelBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, SOLARPANEL.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CABLE.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE.get(), (blockEntity, side) -> ((CableBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CABLE_E.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_E.get(), (blockEntity, side) -> ((CableEBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_E.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CABLE_I.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_I.get(), (blockEntity, side) -> ((CableIBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_I.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CABLE_L.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_L.get(), (blockEntity, side) -> ((CableLBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_L.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CABLE_LC.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_LC.get(), (blockEntity, side) -> ((CableLCBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_LC.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CABLE_LCC.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_LCC.get(), (blockEntity, side) -> ((CableLCCBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_LCC.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CABLE_LT.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_LT.get(), (blockEntity, side) -> ((CableLTBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_LT.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CABLE_LTC.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_LTC.get(), (blockEntity, side) -> ((CableLTCBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_LTC.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CABLE_T.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_T.get(), (blockEntity, side) -> ((CableTBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_T.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CABLE_TC.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_TC.get(), (blockEntity, side) -> ((CableTCBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_TC.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CABLE_TX.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_TX.get(), (blockEntity, side) -> ((CableTXBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_TX.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CABLE_TXC.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_TXC.get(), (blockEntity, side) -> ((CableTXCBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_TXC.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CABLE_TXCC.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_TXCC.get(), (blockEntity, side) -> ((CableTXCCBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_TXCC.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CABLE_X.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_X.get(), (blockEntity, side) -> ((CableXBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_X.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CABLE_XC.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_XC.get(), (blockEntity, side) -> ((CableXCBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_XC.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CABLE_F.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_F.get(), (blockEntity, side) -> ((CableFBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_F.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CABLE_S.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_S.get(), (blockEntity, side) -> ((CableSBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CABLE_S.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CRUSHER.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, CRUSHER.get(), (blockEntity, side) -> ((CrusherBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CRUSHER.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, REACTOR.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, REACTOR.get(), (blockEntity, side) -> ((ReactorBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, REACTOR.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, LEADCRAFTINGTABLE.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, WINDTURBINE.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, WINDTURBINE.get(), (blockEntity, side) -> ((WindturbineBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, WINDTURBINE.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, COOLANTPIPE.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, COOLANTPIPEE.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, COOLANTPIPEI.get(), WorldlyContainerWrapper::new);
@@ -181,33 +186,33 @@ public class UraniumModBlockEntities {
 		event.registerBlockEntity(Capabilities.Item.BLOCK, COOLANTPIPES.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, WATERPUMP.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, COOLINGPOOL.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, COOLINGPOOL.get(), (blockEntity, side) -> ((CoolingpoolBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, COOLINGPOOL.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, REPROCESSINGPLANT.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, REPROCESSINGPLANT.get(), (blockEntity, side) -> ((ReprocessingplantBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, REPROCESSINGPLANT.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CALCINATIONFURNACE.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, CALCINATIONFURNACE.get(), (blockEntity, side) -> ((CalcinationfurnaceBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CALCINATIONFURNACE.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, SPLITTER.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, SPLITTER.get(), (blockEntity, side) -> ((SplitterBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, SPLITTER.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CLOSEDINDUSTRIALPROCESSINGUNIT.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, CLOSEDINDUSTRIALPROCESSINGUNIT.get(), (blockEntity, side) -> ((ClosedindustrialprocessingunitBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CLOSEDINDUSTRIALPROCESSINGUNIT.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CRYSTALLIZER.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, CRYSTALLIZER.get(), (blockEntity, side) -> ((CrystallizerBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CRYSTALLIZER.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, ENCAPSULATINGUNIT.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, ENCAPSULATINGUNIT.get(), (blockEntity, side) -> ((EncapsulatingunitBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, ENCAPSULATINGUNIT.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, XR_FANALYSER.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, XR_FANALYSER.get(), (blockEntity, side) -> ((XRFanalyserBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, XR_FANALYSER.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, THORIUMGRINDER.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, LEACHINGVAT.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, PRECIPITATIONDRYER.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, METALLURGICALFURNACE.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, DEPOSITIONCELL.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, DEPOSITIONCELL.get(), (blockEntity, side) -> ((DepositioncellBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, DEPOSITIONCELL.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, IRRADIATIONCHANNEL.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, SUBLIMATIONFURNACE.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, SUBLIMATIONFURNACE.get(), (blockEntity, side) -> ((SublimationfurnaceBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, SUBLIMATIONFURNACE.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, POLONIUMDISSOLVER.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, POLONIUMDISSOLVER.get(), (blockEntity, side) -> ((PoloniumdissolverBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, POLONIUMDISSOLVER.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, TELEPORTEUR.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Energy.BLOCK, TELEPORTEUR.get(), (blockEntity, side) -> ((TeleporteurBlockEntity) blockEntity).getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, TELEPORTEUR.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 	}
 }
