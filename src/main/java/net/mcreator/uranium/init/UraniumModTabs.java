@@ -66,6 +66,10 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.RANGE_CARD.get());
 				tabData.accept(UraniumModItems.WIRELESS_TERMINAL.get());
 				tabData.accept(UraniumModItems.NETWORK_TOOL.get());
+				tabData.accept(UraniumModItems.ENCODED_PATTERN.get());
+				tabData.accept(UraniumModBlocks.CRAFTING_ASSEMBLER.get().asItem());
+				tabData.accept(UraniumModItems.BLANK_PATTERN.get());
+				tabData.accept(UraniumModBlocks.PATTERN_ENCODER.get().asItem());
 			}).withTabsBefore(PLASTICCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> RADIUMCREATIVETAB = REGISTRY.register("radiumcreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.radiumcreativetab")).icon(() -> new ItemStack(UraniumModItems.PENCHBLENDE.get())).displayItems((parameters, tabData) -> {

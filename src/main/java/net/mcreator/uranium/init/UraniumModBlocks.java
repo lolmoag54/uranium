@@ -123,6 +123,8 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> BISMUTHINITEORE_DEEPSLATE;
 	public static final DeferredBlock<Block> TELEPORTEUR;
 	public static final DeferredBlock<Block> SHAPER;
+	public static final DeferredBlock<Block> CRAFTING_ASSEMBLER;
+	public static final DeferredBlock<Block> PATTERN_ENCODER;
 	static {
 		OILSAND = register("oilsand", OilsandBlock::new);
 		ASPHALT = register("asphalt", AsphaltBlock::new);
@@ -231,6 +233,8 @@ public class UraniumModBlocks {
 		BISMUTHINITEORE_DEEPSLATE = register("bismuthiniteore_deepslate", BismuthiniteoreDeepslateBlock::new);
 		TELEPORTEUR = register("teleporteur", TeleporteurBlock::new);
 		SHAPER = register("shaper", ShaperBlock::new);
+		CRAFTING_ASSEMBLER = register("crafting_assembler", CraftingAssemblerBlock::new);
+		PATTERN_ENCODER = register("pattern_encoder", PatternEncoderBlock::new);
 	}
 
 	// Start of user code block custom blocks

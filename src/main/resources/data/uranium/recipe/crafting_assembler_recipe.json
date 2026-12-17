@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "uranium:steel",
+    "b": "minecraft:glass",
+    "c": "uranium:prossesor",
+    "d": "minecraft:crafting_table",
+    "e": "uranium:storage_cable"
+  },
+  "result": {
+    "id": "uranium:deleted_mod_element",
+    "count": 1
+  }
+}

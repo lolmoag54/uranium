@@ -235,6 +235,10 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> BISMUTHINITEORE_DEEPSLATE;
 	public static final DeferredItem<Item> TELEPORTEUR;
 	public static final DeferredItem<Item> SHAPER;
+	public static final DeferredItem<Item> ENCODED_PATTERN;
+	public static final DeferredItem<Item> CRAFTING_ASSEMBLER;
+	public static final DeferredItem<Item> BLANK_PATTERN;
+	public static final DeferredItem<Item> PATTERN_ENCODER;
 	static {
 		BITUMEN = register("bitumen", BitumenItem::new);
 		NAPHTHA = register("naphtha", NaphthaItem::new);
@@ -446,6 +450,10 @@ public class UraniumModItems {
 		BISMUTHINITEORE_DEEPSLATE = block(UraniumModBlocks.BISMUTHINITEORE_DEEPSLATE);
 		TELEPORTEUR = block(UraniumModBlocks.TELEPORTEUR);
 		SHAPER = block(UraniumModBlocks.SHAPER);
+		ENCODED_PATTERN = register("encoded_pattern", EncodedPatternItem::new);
+		CRAFTING_ASSEMBLER = block(UraniumModBlocks.CRAFTING_ASSEMBLER);
+		BLANK_PATTERN = register("blank_pattern", BlankPatternItem::new);
+		PATTERN_ENCODER = block(UraniumModBlocks.PATTERN_ENCODER);
 	}
 
 	// Start of user code block custom items
