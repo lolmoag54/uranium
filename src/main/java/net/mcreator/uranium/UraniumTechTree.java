@@ -4114,7 +4114,7 @@ public final class UraniumTechTree {
                     .at(2, 1, 1).put("st_controller", 2, 1, 1).put("st_drive", 3, 1, 1).put("wireless_access_point", 2, 2, 1, 0.2f);
             s.step("Right-click the access point with the wireless terminal to link it. Then right-click in the air anywhere in range to open the terminal.")
                     .at(2, 2, 1).flow("wireless_terminal", 1, 0.5f, 2.2f, 2.5f, 1.5f, 2.6f, 1.8f, 2.4f, 2.6f, 1.5f);
-            s.step("Base range: 16 blocks. Each range card put in the access point (right-click with it) adds 16 blocks. Sneak-right-click to take the cards back. Same dimension only.")
+            s.step("Base range: 32 blocks. Each range card put in the access point (right-click with it) adds 16 blocks, 4 cards at most. Sneak-right-click empty-handed to take them back. Same dimension only.")
                     .at(2, 2, 1).flow("range_card", 3, 4.5f, 2.2f, 2.5f, 3.5f, 2.6f, 1.8f, 2.6f, 2.6f, 1.5f);
             return s;
         }
