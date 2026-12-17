@@ -2358,12 +2358,14 @@ public final class UraniumTechTree {
                     else if (hot) col = GOLD;
                     else if (doneLink) col = 0xFFB9C1C8;
                     else col = 0xFF4A525A;
-                    int th = onPath || hot ? 2 : 1;
+                    // Epaisseur en unites de l'arbre : grossit quand on dezoome pour rester d'au moins 1 pixel (2026-12-17 :
+                    // a 0.35x une ligne de 1 tombait sous le pixel et des morceaux disparaissaient).
+                    int th = lw(onPath || hot ? 2 : 1);
                     int c2 = Draw.alpha(col, al * (fog ? 0.55f : 0.95f));
-                    route(g, r, th + 1, Draw.alpha(0xFF000000, al * 0.45f));
+                    route(g, r, th + lw(1), Draw.alpha(0xFF000000, al * 0.45f));
                     route(g, r, th, c2);
                     // Fleche a l'arrivee : on lit l'arbre dans le sens des fleches.
-                    if (!fog) arrowHead(g, r.bx, r.by, c2);
+                    if (!fog) arrowHead(g, r.bx, r.by, c2, lw(1));
                 }
             }
         }
@@ -2378,13 +2380,16 @@ public final class UraniumTechTree {
             int bx = nx(n), step = 13;
             int by = ny(n) + BOX / 2 + Math.round((idx - (total - 1) / 2f) * step);
             int col = fog ? 0xFF2E3338 : done ? 0xFFB9C1C8 : 0xFF6B7580;
-            int c = Draw.alpha(col, al * 0.95f);
-            Draw.rect(g, bx - 20, by - 1, bx, by + 1, Draw.alpha(0xFF000000, al * 0.45f));
-            Draw.rect(g, bx - 20, by, bx, by + 1, c);
-            if (!fog) arrowHead(g, bx, by, c);
+            int c = Draw.alpha(col, al * 0.95f), t = lw(1);
+            Draw.rect(g, bx - 20, by - t, bx, by + t, Draw.alpha(0xFF000000, al * 0.45f));
+            Draw.rect(g, bx - 20, by, bx, by + t, c);
+            if (!fog) arrowHead(g, bx, by, c, t);
             int cx = bx - 27;
             Draw.rect(g, cx - 7, by - 7, cx + 7, by + 7, Draw.alpha(0xFF101214, al * 0.85f));
-            g.outline(cx - 7, by - 7, 14, 14, c);
+            Draw.rect(g, cx - 7, by - 7, cx + 7, by - 7 + t, c);
+            Draw.rect(g, cx - 7, by + 7 - t, cx + 7, by + 7, c);
+            Draw.rect(g, cx - 7, by - 7, cx - 7 + t, by + 7, c);
+            Draw.rect(g, cx + 7 - t, by - 7, cx + 7, by + 7, c);
             if (!fog) {
                 Draw.push(g, cx - 5, by - 5, 0.625f);
                 Draw.item(g, stack(p), 0, 0);
@@ -2392,8 +2397,15 @@ public final class UraniumTechTree {
             }
         }
 
-        private static void arrowHead(GuiGraphicsExtractor g, int bx, int by, int c) {
-            for (int i = 0; i < 4; i++) Draw.rect(g, bx - 5 + i, by - 3 + i, bx - 4 + i, by + 4 - i, c);
+        // Epaisseur d'un trait (unites de l'arbre) pour qu'il fasse au moins un pixel d'interface au zoom actuel.
+        private int lw(int th) {
+            return Math.max(th, (int) Math.ceil(th / Math.max(0.05f, zoom)));
+        }
+
+        // Fleche : k = facteur d'agrandissement (1 au zoom normal), pour garder sa taille a l'ecran quand on dezoome.
+        private static void arrowHead(GuiGraphicsExtractor g, int bx, int by, int c, int k) {
+            k = Math.max(1, Math.min(k, 3));
+            for (int i = 0; i < 4; i++) Draw.rect(g, bx - (5 - i) * k, by - (3 - i) * k, bx - (4 - i) * k, by + (4 - i) * k, c);
         }
 
         private static void route(GuiGraphicsExtractor g, Route r, int th, int c) {
