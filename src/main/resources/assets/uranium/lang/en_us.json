@@ -482,5 +482,7 @@
   "advancements.adv_autocraft.title": "Let the Machines Do It",
   "advancements.adv_polonium_armor.descr": "Craft a polonium chestplate",
   "advancements.adv_polonium_armor.title": "Glow in the Dark",
-  "item.uranium.blank_pattern": "Blank Pattern"
+  "item.uranium.blank_pattern": "Blank Pattern",
+  "gui.uranium.shapergui.label_title": "SHAPER",
+  "gui.uranium.shapergui.label_fe": "FE"
 }
