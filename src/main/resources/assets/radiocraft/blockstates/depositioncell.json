@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "radiocraft:block/depositioncell"
+    },
+    "facing=east": {
+      "model": "radiocraft:block/depositioncell",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "radiocraft:block/depositioncell",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "radiocraft:block/depositioncell",
+      "y": 270
+    }
+  }
+}

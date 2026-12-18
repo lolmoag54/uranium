@@ -1,0 +1,8 @@
+{
+  "parent": "radiocraft:custom/storage_drive",
+  "textures": {
+    "all": "radiocraft:block/storage_drive",
+    "particle": "radiocraft:block/storage_drive",
+    "1": "radiocraft:block/storage_drive"
+  }
+}

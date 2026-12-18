@@ -1,0 +1,9 @@
+{
+  "parent": "radiocraft:custom/metallurgical_furnace",
+  "textures": {
+    "all": "radiocraft:block/thorium_machines",
+    "particle": "radiocraft:block/thorium_machines",
+    "0": "radiocraft:block/analyseur_xrf",
+    "1": "radiocraft:block/thorium_furnace_glow"
+  }
+}

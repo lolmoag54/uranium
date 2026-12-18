@@ -1,14 +1,16 @@
 modLoader="javafml"
 loaderVersion="[4,)"
-license="Not specified"
+license="Creative Commons Attribution-NonCommercial 3.0"
 
 [[mods]]
-modId="uranium"
-version="0.0.1"
-displayName="uranium"
+modId="radiocraft"
+version="0.0.2"
+displayName="radiocraft"
 displayURL="https://mcreator.net"
+logoFile="logo.png"
 credits="Created using mod maker MCreator - https://mcreator.net/about"
-authors="moddeurs"
+authors="Radioteam"
+description="RadioCraft is a mod focused on nuclear industry and radioactive material management in Minecraft. The goal is to offer a coherent technical progression: you mine unstable resources, analyze them, refine them, and craft the gear needed to protect yourself from radiation.  What the mod adds:  A complete processing chain: Several machines are available to process your ores, including a centrifuge, a hydraulic press, an XRF analyzer, and an encapsulation unit.  Custom interfaces: Each machine features its own GUI with real-time progress tracking. An interactive tech tree is also built into the game to guide your progression.  Protective gear: Multiple tiers of specialized armor to handle radioactive elements and explore hazardous areas without dying from radiation.  New creatures: Custom mobs with their own 3D models, tied to the mod's radioactive theme.  Technical info:  Minecraft: 26.2  Modloader: NeoForge (26.1.2)  Note: The mod is still in active development, with more machines and mechanics coming in future updates. Compatible with both singleplayer and multiplayer."
 
 # Start of user code block mod configuration
 # End of user code block mod configuration
@@ -17,14 +19,14 @@ authors="moddeurs"
 # Start of user code block custom mixins
 # End of user code block custom mixins
 
-[[dependencies.uranium]]
+[[dependencies.radiocraft]]
     modId="neoforge"
     type="required"
     versionRange="[26.1.2.95,)"
     ordering="AFTER"
     side="BOTH"
 
-[[dependencies.uranium]]
+[[dependencies.radiocraft]]
     modId="minecraft"
     type="required"
     versionRange="[26.1.2]"

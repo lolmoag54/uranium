@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "radiocraft:lingotdeplomb",
+  "base": "radiocraft:enricheduranium",
+  "addition": "radiocraft:lingotdeplomb",
+  "result": {
+    "id": "radiocraft:insulateduranium"
+  }
+}

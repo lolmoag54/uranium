@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bca",
+    "aaa"
+  ],
+  "key": {
+    "a": "radiocraft:lingotdeplomb",
+    "b": "radiocraft:steel_hammer",
+    "c": "radiocraft:enricheduranium"
+  },
+  "result": {
+    "id": "radiocraft:uraniumpellet",
+    "count": 3
+  }
+}

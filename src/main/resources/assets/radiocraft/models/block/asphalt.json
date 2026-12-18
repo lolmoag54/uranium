@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "radiocraft:block/asphalt",
+    "up": "radiocraft:block/asphalt",
+    "north": "radiocraft:block/asphalt",
+    "east": "radiocraft:block/asphalt",
+    "south": "radiocraft:block/asphalt",
+    "west": "radiocraft:block/asphalt",
+    "particle": "radiocraft:block/asphalt"
+  }
+}

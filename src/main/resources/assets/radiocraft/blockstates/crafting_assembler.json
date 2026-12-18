@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "radiocraft:block/crafting_assembler"
+    },
+    "facing=east": {
+      "model": "radiocraft:block/crafting_assembler",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "radiocraft:block/crafting_assembler",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "radiocraft:block/crafting_assembler",
+      "y": 270
+    }
+  }
+}

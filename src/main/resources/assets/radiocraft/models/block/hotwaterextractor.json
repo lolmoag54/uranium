@@ -1,0 +1,9 @@
+{
+  "parent": "radiocraft:custom/hot_water_extractor",
+  "textures": {
+    "all": "radiocraft:block/plastic_machines",
+    "particle": "radiocraft:block/plastic_machines",
+    "0": "radiocraft:block/plastic_machines",
+    "1": "radiocraft:block/plastic_drum"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "radiocraft:custom/reacteur_cuve",
+  "textures": {
+    "all": "radiocraft:block/separateur_usee",
+    "particle": "radiocraft:block/separateur_usee",
+    "0": "radiocraft:block/reacteur_inox_use"
+  }
+}

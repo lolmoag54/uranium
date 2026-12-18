@@ -1,8 +1,0 @@
-{
-  "parent": "uranium:custom/pattern_encoder",
-  "textures": {
-    "all": "uranium:block/pattern_encoder",
-    "particle": "uranium:block/pattern_encoder",
-    "0": "uranium:block/pattern_encoder"
-  }
-}

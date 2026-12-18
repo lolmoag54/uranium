@@ -1,10 +1,10 @@
 {
   "replace": false,
   "values": [
-    "uranium:hazmat_suit_boots",
-    "uranium:thorium_armor_boots",
-    "uranium:enriched_uranium_armor_armor_boots",
-    "uranium:uranium_armor_boots",
-    "uranium:polonium_armor_boots"
+    "radiocraft:hazmat_suit_boots",
+    "radiocraft:thorium_armor_boots",
+    "radiocraft:enriched_uranium_armor_armor_boots",
+    "radiocraft:uranium_armor_boots",
+    "radiocraft:polonium_armor_boots"
   ]
 }

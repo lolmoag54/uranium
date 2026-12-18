@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "radiocraft:steel",
+    "b": "radiocraft:coolantpipe",
+    "c": "minecraft:bricks",
+    "d": "minecraft:blast_furnace",
+    "e": "radiocraft:prossesor"
+  },
+  "result": {
+    "id": "radiocraft:steamcracker",
+    "count": 1
+  }
+}

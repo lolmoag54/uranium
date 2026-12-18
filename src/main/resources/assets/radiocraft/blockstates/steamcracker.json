@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "radiocraft:block/steamcracker"
+    },
+    "facing=east": {
+      "model": "radiocraft:block/steamcracker",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "radiocraft:block/steamcracker",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "radiocraft:block/steamcracker",
+      "y": 270
+    }
+  }
+}

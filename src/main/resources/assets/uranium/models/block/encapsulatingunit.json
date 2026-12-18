@@ -1,8 +1,0 @@
-{
-  "parent": "uranium:custom/pastilleuse",
-  "textures": {
-    "all": "uranium:block/pastilleuse",
-    "particle": "uranium:block/pastilleuse",
-    "1": "uranium:block/pastilleuse"
-  }
-}

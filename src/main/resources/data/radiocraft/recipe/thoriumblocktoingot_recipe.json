@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "radiocraft:thoriumblock"
+  ],
+  "result": {
+    "id": "radiocraft:thoriumingot",
+    "count": 9
+  }
+}

@@ -1,8 +1,0 @@
-{
-  "parent": "uranium:custom/analyseur_xrf",
-  "textures": {
-    "all": "uranium:block/analyseur_xrf",
-    "particle": "uranium:block/analyseur_xrf",
-    "0": "uranium:block/analyseur_xrf"
-  }
-}

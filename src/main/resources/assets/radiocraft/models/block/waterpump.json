@@ -1,0 +1,8 @@
+{
+  "parent": "radiocraft:custom/pompe_a_eau",
+  "textures": {
+    "all": "radiocraft:block/pompe_usee",
+    "particle": "radiocraft:block/pompe_usee",
+    "0": "radiocraft:block/pompe_usee"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "radiocraft:steel",
+    "radiocraft:prossesor",
+    "minecraft:hopper",
+    "minecraft:piston"
+  ],
+  "result": {
+    "id": "radiocraft:export_bus",
+    "count": 1
+  }
+}

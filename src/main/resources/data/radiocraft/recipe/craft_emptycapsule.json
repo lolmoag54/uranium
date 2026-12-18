@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "b b",
+    " a "
+  ],
+  "key": {
+    "a": "minecraft:glass",
+    "b": "radiocraft:lingotdeplomb"
+  },
+  "result": {
+    "id": "radiocraft:emptycapsule",
+    "count": 4
+  }
+}

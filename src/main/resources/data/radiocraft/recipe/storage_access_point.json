@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " E ",
+    "SPS",
+    "SKS"
+  ],
+  "key": {
+    "E": "minecraft:ender_pearl",
+    "S": "radiocraft:steel",
+    "P": "radiocraft:prossesor",
+    "K": "radiocraft:storage_cable"
+  },
+  "result": {
+    "id": "radiocraft:wireless_access_point",
+    "count": 1
+  }
+}

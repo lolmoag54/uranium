@@ -1,0 +1,8 @@
+{
+  "parent": "radiocraft:custom/pattern_encoder",
+  "textures": {
+    "all": "radiocraft:block/pattern_encoder",
+    "particle": "radiocraft:block/pattern_encoder",
+    "0": "radiocraft:block/pattern_encoder"
+  }
+}

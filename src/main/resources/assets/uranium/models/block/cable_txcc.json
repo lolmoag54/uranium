@@ -1,8 +1,0 @@
-{
-  "parent": "uranium:custom/electrical_cable_txcc",
-  "textures": {
-    "all": "uranium:block/electrical_cable_worn",
-    "particle": "uranium:block/electrical_cable_worn",
-    "1": "uranium:block/electrical_cable_worn"
-  }
-}

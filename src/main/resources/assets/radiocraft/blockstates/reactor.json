@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "radiocraft:block/reactor"
+    },
+    "facing=east": {
+      "model": "radiocraft:block/reactor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "radiocraft:block/reactor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "radiocraft:block/reactor",
+      "y": 270
+    }
+  }
+}

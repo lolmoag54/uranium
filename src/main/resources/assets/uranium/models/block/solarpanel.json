@@ -1,8 +1,0 @@
-{
-  "parent": "uranium:custom/panneau_solaire",
-  "textures": {
-    "all": "uranium:block/panneau_solaire",
-    "particle": "uranium:block/panneau_solaire",
-    "0": "uranium:block/panneau_solaire"
-  }
-}

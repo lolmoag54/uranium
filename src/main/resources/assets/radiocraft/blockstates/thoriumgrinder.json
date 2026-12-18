@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "radiocraft:block/thoriumgrinder"
+    },
+    "facing=east": {
+      "model": "radiocraft:block/thoriumgrinder",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "radiocraft:block/thoriumgrinder",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "radiocraft:block/thoriumgrinder",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "radiocraft:block/metallurgicalfurnace"
+    },
+    "facing=east": {
+      "model": "radiocraft:block/metallurgicalfurnace",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "radiocraft:block/metallurgicalfurnace",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "radiocraft:block/metallurgicalfurnace",
+      "y": 270
+    }
+  }
+}

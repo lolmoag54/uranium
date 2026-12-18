@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aa",
+    "ab",
+    " b"
+  ],
+  "key": {
+    "a": "radiocraft:insulateduranium",
+    "b": "minecraft:stick"
+  },
+  "result": {
+    "id": "radiocraft:uranium_axe",
+    "count": 1
+  }
+}

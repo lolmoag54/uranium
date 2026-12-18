@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "radiocraft:thorium_armor"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "radiocraft:thorium_armor"
+      }
+    ]
+  }
+}

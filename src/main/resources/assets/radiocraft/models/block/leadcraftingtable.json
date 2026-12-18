@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "radiocraft:block/lead_crafting_table_bottom",
+    "up": "radiocraft:block/lead_crafting_table_top",
+    "north": "radiocraft:block/lead_crafting_table_front",
+    "east": "radiocraft:block/lead_crafting_table_side",
+    "south": "radiocraft:block/lead_crafting_table_front",
+    "west": "radiocraft:block/lead_crafting_table_side",
+    "particle": "radiocraft:block/lead_crafting_table_bottom"
+  }
+}

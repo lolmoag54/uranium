@@ -1,0 +1,9 @@
+{
+  "parent": "radiocraft:custom/centrifugeuse",
+  "textures": {
+    "all": "radiocraft:block/centrifugeuse_off",
+    "particle": "radiocraft:block/centrifugeuse_off",
+    "2": "radiocraft:block/centrifugeuse_off",
+    "3": "radiocraft:block/centrifugeuse_off"
+  }
+}

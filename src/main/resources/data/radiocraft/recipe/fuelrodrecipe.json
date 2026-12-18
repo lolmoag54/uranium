@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "bbb",
+    " a "
+  ],
+  "key": {
+    "a": "radiocraft:zicronium",
+    "b": "radiocraft:uraniumpellet"
+  },
+  "result": {
+    "id": "radiocraft:fuelrod",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bbb",
+    "aaa"
+  ],
+  "key": {
+    "a": "radiocraft:steel",
+    "b": "radiocraft:dram"
+  },
+  "result": {
+    "id": "radiocraft:random_acces_memory",
+    "count": 1
+  }
+}

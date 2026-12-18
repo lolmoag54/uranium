@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "bcb",
+    " a "
+  ],
+  "key": {
+    "a": "radiocraft:zicronium",
+    "b": "radiocraft:plutoniumdioxide",
+    "c": "radiocraft:depleteduranium"
+  },
+  "result": {
+    "id": "radiocraft:moxfuelrod",
+    "count": 1
+  }
+}

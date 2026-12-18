@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "radiocraft:lingotdeplomb"
+  ],
+  "result": {
+    "id": "radiocraft:pepitedeplomb",
+    "count": 9
+  }
+}

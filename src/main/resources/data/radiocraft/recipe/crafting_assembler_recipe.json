@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "radiocraft:steel",
+    "b": "minecraft:glass",
+    "c": "radiocraft:prossesor",
+    "d": "minecraft:crafting_table",
+    "e": "radiocraft:storage_cable"
+  },
+  "result": {
+    "id": "radiocraft:crafting_assembler",
+    "count": 1
+  }
+}

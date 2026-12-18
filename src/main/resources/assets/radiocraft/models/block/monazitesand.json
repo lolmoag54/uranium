@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "radiocraft:block/monazite_sand",
+    "up": "radiocraft:block/monazite_sand",
+    "north": "radiocraft:block/monazite_sand",
+    "east": "radiocraft:block/monazite_sand",
+    "south": "radiocraft:block/monazite_sand",
+    "west": "radiocraft:block/monazite_sand",
+    "particle": "radiocraft:block/monazite_sand"
+  }
+}

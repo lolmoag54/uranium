@@ -1,0 +1,10 @@
+{
+  "parent": "radiocraft:custom/export_bus",
+  "textures": {
+    "all": "radiocraft:block/bus_export",
+    "particle": "radiocraft:block/bus_export",
+    "0": "radiocraft:block/bus_export",
+    "1": "radiocraft:block/bus_casing",
+    "2": "radiocraft:block/storage_cable"
+  }
+}

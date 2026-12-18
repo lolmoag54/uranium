@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "radiocraft:item/fluid_cell_1k"
+  }
+}

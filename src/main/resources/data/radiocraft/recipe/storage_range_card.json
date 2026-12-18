@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "radiocraft:engravedsilicon",
+    "minecraft:gold_ingot",
+    "minecraft:ender_pearl"
+  ],
+  "result": {
+    "id": "radiocraft:range_card",
+    "count": 1
+  }
+}

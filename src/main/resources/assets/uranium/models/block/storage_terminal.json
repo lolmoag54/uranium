@@ -1,8 +1,0 @@
-{
-  "parent": "uranium:custom/terminal",
-  "textures": {
-    "all": "uranium:block/terminal",
-    "particle": "uranium:block/terminal",
-    "1": "uranium:block/terminal"
-  }
-}

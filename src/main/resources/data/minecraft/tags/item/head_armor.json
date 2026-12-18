@@ -1,10 +1,10 @@
 {
   "replace": false,
   "values": [
-    "uranium:uranium_armor_helmet",
-    "uranium:hazmat_suit_helmet",
-    "uranium:enriched_uranium_armor_armor_helmet",
-    "uranium:polonium_armor_helmet",
-    "uranium:thorium_armor_helmet"
+    "radiocraft:uranium_armor_helmet",
+    "radiocraft:hazmat_suit_helmet",
+    "radiocraft:enriched_uranium_armor_armor_helmet",
+    "radiocraft:polonium_armor_helmet",
+    "radiocraft:thorium_armor_helmet"
   ]
 }

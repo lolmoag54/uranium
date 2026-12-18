@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "aa",
+    "aa"
+  ],
+  "key": {
+    "a": "radiocraft:plasticsheet"
+  },
+  "result": {
+    "id": "radiocraft:plasticblock",
+    "count": 1
+  }
+}

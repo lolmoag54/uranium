@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "radiocraft:block/deepslate_bismuthinite_ore",
+    "up": "radiocraft:block/deepslate_bismuthinite_ore",
+    "north": "radiocraft:block/deepslate_bismuthinite_ore",
+    "east": "radiocraft:block/deepslate_bismuthinite_ore",
+    "south": "radiocraft:block/deepslate_bismuthinite_ore",
+    "west": "radiocraft:block/deepslate_bismuthinite_ore",
+    "particle": "radiocraft:block/deepslate_bismuthinite_ore"
+  }
+}

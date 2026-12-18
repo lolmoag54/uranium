@@ -1,0 +1,8 @@
+{
+  "parent": "radiocraft:custom/crafting_assembler",
+  "textures": {
+    "all": "radiocraft:block/crafting_assembler",
+    "particle": "radiocraft:block/crafting_assembler",
+    "1": "radiocraft:block/crafting_assembler"
+  }
+}

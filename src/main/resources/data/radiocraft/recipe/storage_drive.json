@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SDS",
+    "KMK",
+    "SDS"
+  ],
+  "key": {
+    "S": "radiocraft:steel",
+    "D": "radiocraft:dram",
+    "K": "radiocraft:storage_cable",
+    "M": "radiocraft:motherboard"
+  },
+  "result": {
+    "id": "radiocraft:storage_drive",
+    "count": 1
+  }
+}

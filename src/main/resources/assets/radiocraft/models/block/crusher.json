@@ -1,0 +1,8 @@
+{
+  "parent": "radiocraft:custom/crusher",
+  "textures": {
+    "all": "radiocraft:block/crusher",
+    "particle": "radiocraft:block/crusher",
+    "0": "radiocraft:block/crusher"
+  }
+}

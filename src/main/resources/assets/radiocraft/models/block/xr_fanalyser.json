@@ -1,0 +1,8 @@
+{
+  "parent": "radiocraft:custom/analyseur_xrf",
+  "textures": {
+    "all": "radiocraft:block/analyseur_xrf",
+    "particle": "radiocraft:block/analyseur_xrf",
+    "0": "radiocraft:block/analyseur_xrf"
+  }
+}

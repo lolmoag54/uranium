@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "radiocraft:sulfuricwasteland",
+  "spawners": {
+    "type": "radiocraft:crystalstag",
+    "weight": 20,
+    "minCount": 2,
+    "maxCount": 4
+  }
+}

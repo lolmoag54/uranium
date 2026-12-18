@@ -1,0 +1,9 @@
+{
+  "parent": "radiocraft:custom/steam_cracker",
+  "textures": {
+    "all": "radiocraft:block/plastic_machines",
+    "particle": "radiocraft:block/plastic_machines",
+    "0": "radiocraft:block/plastic_machines",
+    "1": "radiocraft:block/plastic_furnace_glow"
+  }
+}

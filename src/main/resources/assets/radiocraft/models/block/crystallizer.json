@@ -1,0 +1,8 @@
+{
+  "parent": "radiocraft:custom/cristalliseur",
+  "textures": {
+    "all": "radiocraft:block/cristalliseur_use",
+    "particle": "radiocraft:block/cristalliseur_use",
+    "0": "radiocraft:block/cristalliseur_use"
+  }
+}

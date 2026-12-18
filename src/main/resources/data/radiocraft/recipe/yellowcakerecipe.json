@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "aba",
+    "aaa"
+  ],
+  "key": {
+    "a": "radiocraft:cruched_rawuranium",
+    "b": "radiocraft:sulfuricacid_bucket"
+  },
+  "result": {
+    "id": "radiocraft:yellowcake",
+    "count": 1
+  }
+}

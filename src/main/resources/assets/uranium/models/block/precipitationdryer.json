@@ -1,8 +1,0 @@
-{
-  "parent": "uranium:custom/precipitation_dryer",
-  "textures": {
-    "all": "uranium:block/thorium_machines",
-    "particle": "uranium:block/thorium_machines",
-    "0": "uranium:block/analyseur_xrf"
-  }
-}

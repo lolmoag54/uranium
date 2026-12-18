@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "radiocraft:block/hotwaterextractor"
+    },
+    "facing=east": {
+      "model": "radiocraft:block/hotwaterextractor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "radiocraft:block/hotwaterextractor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "radiocraft:block/hotwaterextractor",
+      "y": 270
+    }
+  }
+}

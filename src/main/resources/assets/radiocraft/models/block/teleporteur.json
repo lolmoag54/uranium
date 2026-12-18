@@ -1,0 +1,10 @@
+{
+  "parent": "radiocraft:custom/teleporteur",
+  "textures": {
+    "all": "radiocraft:block/teleporteur",
+    "particle": "radiocraft:block/teleporteur",
+    "2": "radiocraft:block/teleporteur_off",
+    "3": "radiocraft:block/teleporteur_off",
+    "4": "radiocraft:block/teleporteur_portail_off"
+  }
+}

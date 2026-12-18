@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "radiocraft:block/poloniumdissolver"
+    },
+    "facing=east": {
+      "model": "radiocraft:block/poloniumdissolver",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "radiocraft:block/poloniumdissolver",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "radiocraft:block/poloniumdissolver",
+      "y": 270
+    }
+  }
+}

@@ -1,10 +1,10 @@
 {
   "replace": false,
   "values": [
-    "uranium:thorium_armor_chestplate",
-    "uranium:uranium_armor_chestplate",
-    "uranium:polonium_armor_chestplate",
-    "uranium:hazmat_suit_chestplate",
-    "uranium:enriched_uranium_armor_armor_chestplate"
+    "radiocraft:thorium_armor_chestplate",
+    "radiocraft:uranium_armor_chestplate",
+    "radiocraft:polonium_armor_chestplate",
+    "radiocraft:hazmat_suit_chestplate",
+    "radiocraft:enriched_uranium_armor_armor_chestplate"
   ]
 }

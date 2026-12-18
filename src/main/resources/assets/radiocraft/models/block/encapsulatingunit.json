@@ -1,0 +1,8 @@
+{
+  "parent": "radiocraft:custom/pastilleuse",
+  "textures": {
+    "all": "radiocraft:block/pastilleuse",
+    "particle": "radiocraft:block/pastilleuse",
+    "1": "radiocraft:block/pastilleuse"
+  }
+}

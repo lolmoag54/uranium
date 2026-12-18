@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "radiocraft:block/polonium_block",
+    "up": "radiocraft:block/polonium_block",
+    "north": "radiocraft:block/polonium_block",
+    "east": "radiocraft:block/polonium_block",
+    "south": "radiocraft:block/polonium_block",
+    "west": "radiocraft:block/polonium_block",
+    "particle": "radiocraft:block/polonium_block"
+  }
+}

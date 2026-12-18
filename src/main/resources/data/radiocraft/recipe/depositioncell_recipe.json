@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aba"
+  ],
+  "key": {
+    "a": "radiocraft:steel",
+    "b": "minecraft:copper_ingot",
+    "c": "minecraft:glass",
+    "d": "radiocraft:prossesor"
+  },
+  "result": {
+    "id": "radiocraft:depositioncell",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "aba",
+    " a "
+  ],
+  "key": {
+    "a": "radiocraft:steel",
+    "b": "radiocraft:engravedsilicon"
+  },
+  "result": {
+    "id": "radiocraft:prossesor",
+    "count": 1
+  }
+}

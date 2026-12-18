@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "radiocraft:block/cable"
+    },
+    "facing=east": {
+      "model": "radiocraft:block/cable",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "radiocraft:block/cable",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "radiocraft:block/cable",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "radiocraft:block/cable",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "radiocraft:block/cable",
+      "x": 90
+    }
+  }
+}

@@ -1,9 +1,0 @@
-{
-  "parent": "uranium:custom/thorium_grinder",
-  "textures": {
-    "all": "uranium:block/thorium_machines",
-    "particle": "uranium:block/thorium_machines",
-    "0": "uranium:block/analyseur_xrf",
-    "1": "uranium:block/thorium_drum"
-  }
-}

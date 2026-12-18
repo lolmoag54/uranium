@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aaa"
+  ],
+  "key": {
+    "a": "radiocraft:steel",
+    "b": "radiocraft:prossesor",
+    "c": "radiocraft:random_acces_memory",
+    "d": "radiocraft:motherboard"
+  },
+  "result": {
+    "id": "radiocraft:centralunit",
+    "count": 1
+  }
+}

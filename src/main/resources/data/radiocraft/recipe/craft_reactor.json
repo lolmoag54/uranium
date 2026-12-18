@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "ada"
+  ],
+  "key": {
+    "a": "radiocraft:reinforcedconcrete",
+    "b": "radiocraft:lingotdeplomb",
+    "c": "radiocraft:zicronium",
+    "d": "radiocraft:coolantpipe"
+  },
+  "result": {
+    "id": "radiocraft:reactor",
+    "count": 1
+  }
+}

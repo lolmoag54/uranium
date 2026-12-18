@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "radiocraft:block/storage_terminal"
+    },
+    "facing=east": {
+      "model": "radiocraft:block/storage_terminal",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "radiocraft:block/storage_terminal",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "radiocraft:block/storage_terminal",
+      "y": 270
+    }
+  }
+}

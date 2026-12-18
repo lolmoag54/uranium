@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "aba"
+  ],
+  "key": {
+    "a": "radiocraft:reinforcedconcrete",
+    "b": "radiocraft:lingotdeplomb",
+    "c": "radiocraft:zicronium"
+  },
+  "result": {
+    "id": "radiocraft:irradiationchannel",
+    "count": 1
+  }
+}

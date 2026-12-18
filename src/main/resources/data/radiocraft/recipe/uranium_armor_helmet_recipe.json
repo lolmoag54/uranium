@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aaa",
+    "a a"
+  ],
+  "key": {
+    "a": "radiocraft:insulateduranium"
+  },
+  "result": {
+    "id": "radiocraft:uranium_armor_helmet",
+    "count": 1
+  }
+}

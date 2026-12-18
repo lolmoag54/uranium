@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "radiocraft:block/sublimationfurnace"
+    },
+    "facing=east": {
+      "model": "radiocraft:block/sublimationfurnace",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "radiocraft:block/sublimationfurnace",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "radiocraft:block/sublimationfurnace",
+      "y": 270
+    }
+  }
+}

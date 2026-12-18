@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "radiocraft:block/waterpump"
+    },
+    "facing=east": {
+      "model": "radiocraft:block/waterpump",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "radiocraft:block/waterpump",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "radiocraft:block/waterpump",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aaa"
+  ],
+  "key": {
+    "a": "radiocraft:steel",
+    "b": "minecraft:piston",
+    "c": "radiocraft:thoriumingot",
+    "d": "minecraft:stonecutter"
+  },
+  "result": {
+    "id": "radiocraft:crusher",
+    "count": 1
+  }
+}

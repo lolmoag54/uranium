@@ -1,0 +1,8 @@
+{
+  "parent": "radiocraft:custom/terminal",
+  "textures": {
+    "all": "radiocraft:block/terminal",
+    "particle": "radiocraft:block/terminal",
+    "1": "radiocraft:block/terminal"
+  }
+}

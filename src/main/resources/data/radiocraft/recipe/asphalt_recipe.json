@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "radiocraft:heavyresidue",
+    "radiocraft:heavyresidue",
+    "radiocraft:heavyresidue",
+    "radiocraft:heavyresidue",
+    "minecraft:gravel",
+    "minecraft:gravel",
+    "minecraft:gravel",
+    "minecraft:gravel",
+    "minecraft:sand"
+  ],
+  "result": {
+    "id": "radiocraft:asphalt",
+    "count": 8
+  }
+}

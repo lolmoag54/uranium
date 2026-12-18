@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "E",
+    "T",
+    "A"
+  ],
+  "key": {
+    "E": "minecraft:ender_pearl",
+    "T": "radiocraft:storage_terminal",
+    "A": "radiocraft:random_acces_memory"
+  },
+  "result": {
+    "id": "radiocraft:wireless_terminal",
+    "count": 1
+  }
+}

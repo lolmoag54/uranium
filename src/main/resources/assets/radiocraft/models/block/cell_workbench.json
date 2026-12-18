@@ -1,0 +1,8 @@
+{
+  "parent": "radiocraft:custom/cell_workbench",
+  "textures": {
+    "all": "radiocraft:block/cell_workbench",
+    "particle": "radiocraft:block/cell_workbench",
+    "0": "radiocraft:block/cell_workbench"
+  }
+}

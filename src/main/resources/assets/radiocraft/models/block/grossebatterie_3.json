@@ -1,0 +1,9 @@
+{
+  "parent": "radiocraft:custom/battery",
+  "textures": {
+    "all": "radiocraft:block/battery_4",
+    "particle": "radiocraft:block/battery_0",
+    "missing": "radiocraft:block/battery_4",
+    "battery_worn": "radiocraft:block/battery_4"
+  }
+}

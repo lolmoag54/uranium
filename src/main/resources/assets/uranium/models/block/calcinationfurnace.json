@@ -1,9 +1,0 @@
-{
-  "parent": "uranium:custom/calcinationfurnace",
-  "textures": {
-    "all": "uranium:block/nuclear_machines_worn",
-    "particle": "uranium:block/nuclear_machines_worn",
-    "missing": "uranium:block/nuclear_machines_worn",
-    "nuclear_machines_worn": "uranium:block/nuclear_machines_worn"
-  }
-}

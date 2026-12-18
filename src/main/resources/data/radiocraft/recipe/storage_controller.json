@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "MCM",
+    "SPS"
+  ],
+  "key": {
+    "S": "radiocraft:steel",
+    "P": "radiocraft:prossesor",
+    "M": "radiocraft:motherboard",
+    "C": "radiocraft:centralunit"
+  },
+  "result": {
+    "id": "radiocraft:storage_controller",
+    "count": 1
+  }
+}

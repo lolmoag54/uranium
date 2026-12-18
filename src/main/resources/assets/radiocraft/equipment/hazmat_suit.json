@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "radiocraft:hazmat_suit"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "radiocraft:hazmat_suit"
+      }
+    ]
+  }
+}

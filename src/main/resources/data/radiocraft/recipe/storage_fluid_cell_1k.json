@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BLB",
+    "LDL",
+    "SSS"
+  ],
+  "key": {
+    "B": "minecraft:bucket",
+    "L": "minecraft:lapis_lazuli",
+    "D": "radiocraft:dram",
+    "S": "radiocraft:steel"
+  },
+  "result": {
+    "id": "radiocraft:fluid_cell_1k",
+    "count": 1
+  }
+}

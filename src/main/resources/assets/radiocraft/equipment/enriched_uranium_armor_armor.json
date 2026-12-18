@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "radiocraft:enriched_uranium_armor_armor"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "radiocraft:enriched_uranium_armor_armor"
+      }
+    ]
+  }
+}

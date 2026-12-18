@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "aba",
+    "aaa"
+  ],
+  "key": {
+    "a": "radiocraft:steel",
+    "b": "minecraft:copper_block"
+  },
+  "result": {
+    "id": "radiocraft:motherboard",
+    "count": 1
+  }
+}

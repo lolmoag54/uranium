@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "ada"
+  ],
+  "key": {
+    "a": "radiocraft:steel",
+    "b": "radiocraft:lingotdeplomb",
+    "c": "minecraft:blast_furnace",
+    "d": "radiocraft:prossesor"
+  },
+  "result": {
+    "id": "radiocraft:sublimationfurnace",
+    "count": 1
+  }
+}

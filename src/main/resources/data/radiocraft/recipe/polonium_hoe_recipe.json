@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aa",
+    " b",
+    " b"
+  ],
+  "key": {
+    "a": "radiocraft:poloniumingot",
+    "b": "minecraft:stick"
+  },
+  "result": {
+    "id": "radiocraft:polonium_hoe",
+    "count": 1
+  }
+}

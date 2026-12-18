@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "radiocraft:block/crusher"
+    },
+    "facing=east": {
+      "model": "radiocraft:block/crusher",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "radiocraft:block/crusher",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "radiocraft:block/crusher",
+      "y": 270
+    }
+  }
+}

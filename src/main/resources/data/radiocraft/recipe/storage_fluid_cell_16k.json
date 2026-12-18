@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BAB",
+    "ACA",
+    "SSS"
+  ],
+  "key": {
+    "B": "minecraft:bucket",
+    "A": "radiocraft:random_acces_memory",
+    "C": "radiocraft:centralunit",
+    "S": "radiocraft:steel"
+  },
+  "result": {
+    "id": "radiocraft:fluid_cell_16k",
+    "count": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "radiocraft:block/coolantpipelt"
+    },
+    "facing=east": {
+      "model": "radiocraft:block/coolantpipelt",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "radiocraft:block/coolantpipelt",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "radiocraft:block/coolantpipelt",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "radiocraft:block/coolantpipelt",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "radiocraft:block/coolantpipelt",
+      "x": 90
+    }
+  }
+}

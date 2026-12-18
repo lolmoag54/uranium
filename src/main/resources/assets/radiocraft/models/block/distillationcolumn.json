@@ -1,0 +1,8 @@
+{
+  "parent": "radiocraft:custom/distillation_column",
+  "textures": {
+    "all": "radiocraft:block/plastic_machines",
+    "particle": "radiocraft:block/plastic_machines",
+    "0": "radiocraft:block/plastic_machines"
+  }
+}

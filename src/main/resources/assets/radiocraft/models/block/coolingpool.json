@@ -1,0 +1,9 @@
+{
+  "parent": "radiocraft:custom/coolingpool",
+  "textures": {
+    "all": "radiocraft:block/nuclear_machines_worn",
+    "particle": "radiocraft:block/nuclear_machines_worn",
+    "missing": "radiocraft:block/nuclear_machines_worn",
+    "nuclear_machines_worn": "radiocraft:block/nuclear_machines_worn"
+  }
+}

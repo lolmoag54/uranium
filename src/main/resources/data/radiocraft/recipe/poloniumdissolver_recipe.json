@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "ada"
+  ],
+  "key": {
+    "a": "radiocraft:steel",
+    "b": "minecraft:glass",
+    "c": "minecraft:cauldron",
+    "d": "radiocraft:prossesor"
+  },
+  "result": {
+    "id": "radiocraft:poloniumdissolver",
+    "count": 1
+  }
+}

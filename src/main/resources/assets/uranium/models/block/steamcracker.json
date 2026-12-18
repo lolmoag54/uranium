@@ -1,9 +1,0 @@
-{
-  "parent": "uranium:custom/steam_cracker",
-  "textures": {
-    "all": "uranium:block/plastic_machines",
-    "particle": "uranium:block/plastic_machines",
-    "0": "uranium:block/plastic_machines",
-    "1": "uranium:block/plastic_furnace_glow"
-  }
-}

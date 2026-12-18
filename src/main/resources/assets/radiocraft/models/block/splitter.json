@@ -1,0 +1,8 @@
+{
+  "parent": "radiocraft:custom/separateur",
+  "textures": {
+    "all": "radiocraft:block/separateur_usee",
+    "particle": "radiocraft:block/separateur_usee",
+    "0": "radiocraft:block/separateur_usee"
+  }
+}

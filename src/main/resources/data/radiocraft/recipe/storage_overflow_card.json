@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "radiocraft:engravedsilicon",
+    "minecraft:gold_ingot",
+    "minecraft:lava_bucket"
+  ],
+  "result": {
+    "id": "radiocraft:overflow_card",
+    "count": 1
+  }
+}

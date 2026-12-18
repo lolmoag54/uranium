@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "SCS",
+    "SSS"
+  ],
+  "key": {
+    "P": "radiocraft:prossesor",
+    "S": "radiocraft:steel",
+    "C": "minecraft:crafting_table"
+  },
+  "result": {
+    "id": "radiocraft:cell_workbench",
+    "count": 1
+  }
+}

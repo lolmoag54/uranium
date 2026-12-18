@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "   ",
+    "aaa"
+  ],
+  "key": {
+    "a": "radiocraft:steel"
+  },
+  "result": {
+    "id": "radiocraft:coolantpipe",
+    "count": 6
+  }
+}

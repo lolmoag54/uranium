@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "radiocraft:steel",
+    "radiocraft:prossesor",
+    "minecraft:chest",
+    "minecraft:piston"
+  ],
+  "result": {
+    "id": "radiocraft:storage_bus",
+    "count": 1
+  }
+}

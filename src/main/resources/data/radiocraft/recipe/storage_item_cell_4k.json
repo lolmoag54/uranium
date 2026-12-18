@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GRG",
+    "RAR",
+    "SSS"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "R": "minecraft:redstone",
+    "A": "radiocraft:random_acces_memory",
+    "S": "radiocraft:steel"
+  },
+  "result": {
+    "id": "radiocraft:item_cell_4k",
+    "count": 1
+  }
+}

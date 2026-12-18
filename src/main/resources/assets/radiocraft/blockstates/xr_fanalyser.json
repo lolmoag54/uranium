@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "radiocraft:block/xr_fanalyser"
+    },
+    "facing=east": {
+      "model": "radiocraft:block/xr_fanalyser",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "radiocraft:block/xr_fanalyser",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "radiocraft:block/xr_fanalyser",
+      "y": 270
+    }
+  }
+}

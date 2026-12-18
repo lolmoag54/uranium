@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:gunpowder",
+    "minecraft:gunpowder",
+    "radiocraft:sulfuricacid_bucket",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "radiocraft:nitricacid",
+    "count": 2
+  }
+}

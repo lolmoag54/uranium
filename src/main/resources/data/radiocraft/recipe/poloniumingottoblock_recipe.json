@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "aaa",
+    "aaa",
+    "aaa"
+  ],
+  "key": {
+    "a": "radiocraft:poloniumingot"
+  },
+  "result": {
+    "id": "radiocraft:poloniumblock",
+    "count": 1
+  }
+}

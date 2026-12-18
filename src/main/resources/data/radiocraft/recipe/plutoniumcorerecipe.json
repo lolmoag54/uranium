@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "aba"
+  ],
+  "key": {
+    "a": "radiocraft:steel",
+    "b": "radiocraft:lingotdeplomb",
+    "c": "radiocraft:plutoniumdioxide"
+  },
+  "result": {
+    "id": "radiocraft:plutoniumcore",
+    "count": 1
+  }
+}

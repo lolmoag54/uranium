@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "uranium:polonium_hoe",
-    "uranium:uranium_hoe"
+    "radiocraft:polonium_hoe",
+    "radiocraft:uranium_hoe"
   ]
 }

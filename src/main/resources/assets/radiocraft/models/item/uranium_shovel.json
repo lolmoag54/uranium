@@ -1,0 +1,6 @@
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "radiocraft:item/fa16457b-7ff1-442a-b733-4c73cbd37d91-removebg-preview"
+  }
+}

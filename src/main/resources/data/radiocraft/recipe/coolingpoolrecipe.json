@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "aca",
+    "aaa"
+  ],
+  "key": {
+    "a": "radiocraft:reinforcedconcrete",
+    "b": "radiocraft:steel",
+    "c": "minecraft:water_bucket"
+  },
+  "result": {
+    "id": "radiocraft:coolingpool",
+    "count": 1
+  }
+}

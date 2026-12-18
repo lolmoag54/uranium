@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "radiocraft:bismuthingot"
+    },
+    "title": {
+      "translate": "advancements.adv_bismuth.title"
+    },
+    "description": {
+      "translate": "advancements.adv_bismuth.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "adv_bismuth_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "radiocraft:bismuthingot",
+            "count": {
+              "min": 1,
+              "max": 64
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 20
+  },
+  "parent": "radiocraft:adv_capsule"
+}

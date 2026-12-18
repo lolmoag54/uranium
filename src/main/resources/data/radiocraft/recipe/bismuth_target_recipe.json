@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bab",
+    "aba"
+  ],
+  "key": {
+    "a": "radiocraft:steel",
+    "b": "radiocraft:bismuthingot"
+  },
+  "result": {
+    "id": "radiocraft:bismuthtarget",
+    "count": 2
+  }
+}

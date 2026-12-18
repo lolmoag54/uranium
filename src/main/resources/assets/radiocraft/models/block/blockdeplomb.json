@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "radiocraft:block/block_de_plomb",
+    "up": "radiocraft:block/block_de_plomb",
+    "north": "radiocraft:block/block_de_plomb",
+    "east": "radiocraft:block/block_de_plomb",
+    "south": "radiocraft:block/block_de_plomb",
+    "west": "radiocraft:block/block_de_plomb",
+    "particle": "radiocraft:block/block_de_plomb"
+  }
+}

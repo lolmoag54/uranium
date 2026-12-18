@@ -1,0 +1,8 @@
+{
+  "parent": "radiocraft:custom/deposition_cell",
+  "textures": {
+    "all": "radiocraft:block/polonium_machines",
+    "particle": "radiocraft:block/polonium_machines",
+    "0": "radiocraft:block/polonium_machines"
+  }
+}

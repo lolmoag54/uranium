@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "aba",
+    " c "
+  ],
+  "key": {
+    "a": "radiocraft:steel",
+    "b": "minecraft:copper_ingot",
+    "c": "radiocraft:thoriumingot"
+  },
+  "result": {
+    "id": "radiocraft:windturbine",
+    "count": 1
+  }
+}

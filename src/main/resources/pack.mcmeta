@@ -2,6 +2,6 @@
   "pack": {
     "min_format": 101.1,
     "max_format": 101.1,
-    "description": ""
+    "description": "RadioCraft is a mod focused on nuclear industry and radioactive material management in Minecraft. The goal is to offer a coherent technical progression: you mine unstable resources, analyze them, refine them, and craft the gear needed to protect yourself from radiation.  What the mod adds:  A complete processing chain: Several machines are available to process your ores, including a centrifuge, a hydraulic press, an XRF analyzer, and an encapsulation unit.  Custom interfaces: Each machine features its own GUI with real-time progress tracking. An interactive tech tree is also built into the game to guide your progression.  Protective gear: Multiple tiers of specialized armor to handle radioactive elements and explore hazardous areas without dying from radiation.  New creatures: Custom mobs with their own 3D models, tied to the mod's radioactive theme.  Technical info:  Minecraft: 26.2  Modloader: NeoForge (26.1.2)  Note: The mod is still in active development, with more machines and mechanics coming in future updates. Compatible with both singleplayer and multiplayer."
   }
 }

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "radiocraft:steel",
+    "b": "minecraft:crafting_table",
+    "c": "radiocraft:plasticsheet",
+    "d": "radiocraft:prossesor",
+    "e": "radiocraft:storage_cable"
+  },
+  "result": {
+    "id": "radiocraft:pattern_encoder",
+    "count": 1
+  }
+}

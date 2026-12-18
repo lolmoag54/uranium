@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "aca",
+    "ada"
+  ],
+  "key": {
+    "a": "radiocraft:plasticsheet",
+    "b": "minecraft:glass_pane",
+    "c": "radiocraft:prossesor",
+    "d": "minecraft:redstone"
+  },
+  "result": {
+    "id": "radiocraft:geigercounter",
+    "count": 1
+  }
+}

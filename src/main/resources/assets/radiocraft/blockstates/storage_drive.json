@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "radiocraft:block/storage_drive"
+    },
+    "facing=east": {
+      "model": "radiocraft:block/storage_drive",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "radiocraft:block/storage_drive",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "radiocraft:block/storage_drive",
+      "y": 270
+    }
+  }
+}

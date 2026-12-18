@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "radiocraft:engravedsilicon",
+    "minecraft:gold_ingot",
+    "minecraft:comparator"
+  ],
+  "result": {
+    "id": "radiocraft:equal_distribution_card",
+    "count": 1
+  }
+}

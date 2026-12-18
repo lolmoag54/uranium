@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aa",
+    "aa",
+    " b"
+  ],
+  "key": {
+    "a": "radiocraft:nitricacid",
+    "b": "minecraft:glass_bottle"
+  },
+  "result": {
+    "id": "radiocraft:tbpsolvent",
+    "count": 2
+  }
+}

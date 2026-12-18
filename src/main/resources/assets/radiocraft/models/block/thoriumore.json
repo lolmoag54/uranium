@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "radiocraft:block/thorium_ore",
+    "up": "radiocraft:block/thorium_ore",
+    "north": "radiocraft:block/thorium_ore",
+    "east": "radiocraft:block/thorium_ore",
+    "south": "radiocraft:block/thorium_ore",
+    "west": "radiocraft:block/thorium_ore",
+    "particle": "radiocraft:block/thorium_ore"
+  }
+}

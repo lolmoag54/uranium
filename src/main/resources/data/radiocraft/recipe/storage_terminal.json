@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "PAP",
+    "SKS"
+  ],
+  "key": {
+    "S": "radiocraft:steel",
+    "G": "minecraft:glass_pane",
+    "P": "radiocraft:prossesor",
+    "A": "radiocraft:random_acces_memory",
+    "K": "radiocraft:storage_cable"
+  },
+  "result": {
+    "id": "radiocraft:storage_terminal",
+    "count": 1
+  }
+}

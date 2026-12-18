@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    " PS",
+    "S  "
+  ],
+  "key": {
+    "S": "radiocraft:steel",
+    "P": "radiocraft:prossesor"
+  },
+  "result": {
+    "id": "radiocraft:network_tool",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "radiocraft:block/wireless_access_point"
+    },
+    "facing=east": {
+      "model": "radiocraft:block/wireless_access_point",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "radiocraft:block/wireless_access_point",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "radiocraft:block/wireless_access_point",
+      "y": 270
+    }
+  }
+}

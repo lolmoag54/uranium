@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GAG",
+    "ACA",
+    "SSS"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "A": "radiocraft:random_acces_memory",
+    "C": "radiocraft:centralunit",
+    "S": "radiocraft:steel"
+  },
+  "result": {
+    "id": "radiocraft:item_cell_16k",
+    "count": 1
+  }
+}

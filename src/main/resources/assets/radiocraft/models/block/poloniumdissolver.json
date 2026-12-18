@@ -1,0 +1,9 @@
+{
+  "parent": "radiocraft:custom/polonium_dissolver",
+  "textures": {
+    "all": "radiocraft:block/polonium_machines",
+    "particle": "radiocraft:block/polonium_machines",
+    "0": "radiocraft:block/polonium_machines",
+    "1": "radiocraft:block/polonium_liquid"
+  }
+}

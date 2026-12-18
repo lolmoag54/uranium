@@ -1,0 +1,9 @@
+{
+  "parent": "radiocraft:custom/storage_controller",
+  "textures": {
+    "all": "radiocraft:block/storage_controller",
+    "particle": "radiocraft:block/storage_controller",
+    "0": "radiocraft:block/storage_controller",
+    "missing": "radiocraft:block/storage_controller"
+  }
+}

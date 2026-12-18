@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aba"
+  ],
+  "key": {
+    "a": "radiocraft:steel",
+    "b": "radiocraft:lingotdeplomb",
+    "c": "minecraft:copper_ingot",
+    "d": "minecraft:redstone_block"
+  },
+  "result": {
+    "id": "radiocraft:grossebatterie",
+    "count": 1
+  }
+}

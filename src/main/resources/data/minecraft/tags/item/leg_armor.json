@@ -1,10 +1,10 @@
 {
   "replace": false,
   "values": [
-    "uranium:thorium_armor_leggings",
-    "uranium:enriched_uranium_armor_armor_leggings",
-    "uranium:hazmat_suit_leggings",
-    "uranium:polonium_armor_leggings",
-    "uranium:uranium_armor_leggings"
+    "radiocraft:thorium_armor_leggings",
+    "radiocraft:enriched_uranium_armor_armor_leggings",
+    "radiocraft:hazmat_suit_leggings",
+    "radiocraft:polonium_armor_leggings",
+    "radiocraft:uranium_armor_leggings"
   ]
 }

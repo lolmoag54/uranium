@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SHS",
+    "DMD",
+    "SHS"
+  ],
+  "key": {
+    "S": "radiocraft:steel",
+    "H": "minecraft:hopper",
+    "D": "radiocraft:dram",
+    "M": "radiocraft:motherboard"
+  },
+  "result": {
+    "id": "radiocraft:io_port",
+    "count": 1
+  }
+}

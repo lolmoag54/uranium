@@ -1,0 +1,16 @@
+{
+  "parent": "radiocraft:custom/dildo",
+  "textures": {
+    "all": "minecraft:block/bubble_coral_block",
+    "particle": "minecraft:block/bubble_coral_block",
+    "0": "radiocraft:block/",
+    "1": "radiocraft:block/",
+    "2": "radiocraft:block/",
+    "3": "radiocraft:block/",
+    "4": "radiocraft:block/",
+    "5": "radiocraft:block/",
+    "6": "radiocraft:block/",
+    "7": "radiocraft:block/",
+    "8": "radiocraft:block/"
+  }
+}

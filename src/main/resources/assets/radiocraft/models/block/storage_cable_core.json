@@ -1,0 +1,7 @@
+{
+  "parent": "radiocraft:custom/storage_cable_core",
+  "textures": {
+    "0": "radiocraft:block/storage_cable",
+    "particle": "radiocraft:block/storage_cable"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LLL",
+    "CRC",
+    "LLL"
+  ],
+  "key": {
+    "L": "radiocraft:lingotdeplomb",
+    "C": "minecraft:copper_ingot",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "radiocraft:storage_cable",
+    "count": 8
+  }
+}

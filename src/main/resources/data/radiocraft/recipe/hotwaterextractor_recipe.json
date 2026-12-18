@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "radiocraft:steel",
+    "b": "minecraft:bucket",
+    "c": "radiocraft:coolantpipe",
+    "d": "minecraft:furnace",
+    "e": "radiocraft:prossesor"
+  },
+  "result": {
+    "id": "radiocraft:hotwaterextractor",
+    "count": 1
+  }
+}

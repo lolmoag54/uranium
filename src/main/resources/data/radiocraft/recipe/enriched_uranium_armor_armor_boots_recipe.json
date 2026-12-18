@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "radiocraft:insulateduranium",
+  "base": "radiocraft:uranium_armor_boots",
+  "addition": "radiocraft:enricheduranium",
+  "result": {
+    "id": "radiocraft:enriched_uranium_armor_armor_boots"
+  }
+}

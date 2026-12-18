@@ -1,0 +1,8 @@
+{
+  "parent": "radiocraft:custom/pipe_xc",
+  "textures": {
+    "all": "radiocraft:block/pipe_worn",
+    "particle": "radiocraft:block/pipe_worn",
+    "pipe_worn": "radiocraft:block/pipe_worn"
+  }
+}

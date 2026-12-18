@@ -1,0 +1,8 @@
+{
+  "parent": "radiocraft:custom/io_port",
+  "textures": {
+    "all": "radiocraft:block/io_port",
+    "particle": "radiocraft:block/io_port",
+    "0": "radiocraft:block/io_port"
+  }
+}

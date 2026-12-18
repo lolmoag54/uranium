@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "radiocraft:lingotdeplomb",
+  "base": "minecraft:crafting_table",
+  "addition": "radiocraft:lingotdeplomb",
+  "result": {
+    "id": "radiocraft:leadcraftingtable"
+  }
+}

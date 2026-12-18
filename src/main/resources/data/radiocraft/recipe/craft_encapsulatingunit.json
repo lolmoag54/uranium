@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aaa"
+  ],
+  "key": {
+    "a": "radiocraft:steel",
+    "b": "minecraft:piston",
+    "c": "minecraft:glass",
+    "d": "radiocraft:prossesor"
+  },
+  "result": {
+    "id": "radiocraft:encapsulatingunit",
+    "count": 1
+  }
+}
