@@ -1,10 +1,6 @@
 package net.mcreator.uranium.procedures;
 
-import net.minecraft.world.level.block.state.properties.Property;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.core.BlockPos;
+import net.neoforged.bus.api.Event;
 
 public class PolymerizationreactorprogressProcedure {
 	public static double execute(LevelAccessor world, double x, double y, double z) {

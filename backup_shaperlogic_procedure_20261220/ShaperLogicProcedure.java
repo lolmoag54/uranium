@@ -1,0 +1,462 @@
+package net.mcreator.uranium;
+
+import com.mojang.logging.LogUtils;
+
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.extensions.ILevelExtension;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.level.ChunkEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.CraftingMenu;
+import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.inventory.SmithingMenu;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.chunk.LevelChunk;
+
+import org.slf4j.Logger;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Queue;
+import java.util.Set;
+import java.util.WeakHashMap;
+import java.util.concurrent.ConcurrentLinkedQueue;
+
+/**
+ * Faconneuse (Shaper) v2 : code personnalise verrouille.
+ *
+ * - Grille 5x5 (cases 0-24, ligne par ligne) + sortie (case 25).
+ * - Toutes les machines et utilitaires du mod se fabriquent ICI ; le resultat de la table de craft,
+ *   de la grille 2x2 et de l'enclume de forge est vide pour ces objets (voir playerTick).
+ * - Motif exact (les cases '.' doivent rester vides), le motif peut etre inverse gauche/droite.
+ * - Chaque recette coute des FE par tick et avance la propriete de bloc "shaping" (0-100).
+ * - Le bloc, le block entity, le menu et l'ecran sont generes par MCreator (element Shaper / Shapergui).
+ *
+ * Pour ajouter une recette : une ligne add(...) dans buildRecipes + une lettre dans LEGEND si besoin.
+ */
+@EventBusSubscriber(modid = ShaperLogic.MODID)
+public final class ShaperLogic {
+    public static final String MODID = "uranium";
+
+    private static final Logger LOGGER = LogUtils.getLogger();
+
+    private static final int GRID = 5;
+    private static final int INPUTS = GRID * GRID;
+    private static final int OUTPUT = INPUTS;
+    private static final int MAX_PROGRESS = 100;
+    private static final String SHAPER_PATH = "shaper";
+    private static final String PROGRESS_PROPERTY = "shaping";
+
+    private ShaperLogic() {}
+
+    // ============================================================ legende des motifs
+
+    /** Une lettre = un objet. '.' = case vide. */
+    private static final Map<Character, String> LEGEND = Map.ofEntries(
+        Map.entry('A', "uranium:steel"),
+        Map.entry('C', "minecraft:copper_ingot"),
+        Map.entry('R', "minecraft:redstone"),
+        Map.entry('I', "minecraft:iron_ingot"),
+        Map.entry('P', "uranium:lingotdeplomb"),
+        Map.entry('T', "uranium:thoriumingot"),
+        Map.entry('G', "minecraft:glass"),
+        Map.entry('B', "uranium:reinforcedconcrete"),
+        Map.entry('K', "minecraft:bricks"),
+        Map.entry('Z', "uranium:zicronium"),
+        Map.entry('X', "uranium:prossesor"),
+        Map.entry('Y', "uranium:coolantpipe"),
+        Map.entry('H', "minecraft:blast_furnace"),
+        Map.entry('F', "minecraft:furnace"),
+        Map.entry('W', "minecraft:cauldron"),
+        Map.entry('M', "minecraft:crafting_table"),
+        Map.entry('N', "minecraft:piston"),
+        Map.entry('S', "minecraft:sticky_piston"),
+        Map.entry('U', "minecraft:stonecutter"),
+        Map.entry('L', "minecraft:flint"),
+        Map.entry('E', "minecraft:lava_bucket"),
+        Map.entry('O', "minecraft:water_bucket"),
+        Map.entry('Q', "minecraft:bucket"),
+        Map.entry('V', "uranium:centrifuge"),
+        Map.entry('J', "minecraft:chest"),
+        Map.entry('D', "minecraft:hopper"),
+        Map.entry('d', "uranium:dram"),
+        Map.entry('m', "uranium:motherboard"),
+        Map.entry('r', "uranium:random_acces_memory"),
+        Map.entry('u', "uranium:centralunit"),
+        Map.entry('e', "minecraft:ender_pearl"),
+        Map.entry('q', "minecraft:quartz"),
+        Map.entry('b', "minecraft:redstone_block"),
+        Map.entry('c', "uranium:storage_cable"),
+        Map.entry('g', "minecraft:glass_pane")
+    );
+
+    // ============================================================ recettes
+
+    private record Recipe(String outputId, Item output, int count, int fePerTick, int progressPerTick,
+                          String[] inputIds, Item[] inputs) {
+
+        boolean matches(Container inv) {
+            return matches(inv, false) || matches(inv, true);
+        }
+
+        private boolean matches(Container inv, boolean mirrored) {
+            for (int row = 0; row < GRID; row++) {
+                for (int col = 0; col < GRID; col++) {
+                    Item required = inputs[row * GRID + (mirrored ? GRID - 1 - col : col)];
+                    ItemStack stack = inv.getItem(row * GRID + col);
+                    if (required == null) {
+                        if (!stack.isEmpty()) return false;
+                    } else if (stack.isEmpty() || stack.getItem() != required) {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+
+        boolean outputFits(Container inv) {
+            ItemStack current = inv.getItem(OUTPUT);
+            if (current.isEmpty()) return true;
+            if (!ItemStack.isSameItemSameComponents(current, new ItemStack(output))) return false;
+            int limit = Math.min(inv.getMaxStackSize(), current.getMaxStackSize());
+            return current.getCount() + count <= limit;
+        }
+    }
+
+    /** Vue publique (arbre technologique, Ponder, documentation) : cells = 25 ids, null = case vide. */
+    public record Shape(String output, int count, int fePerTick, int ticks, int fePerCycle, String[] cells) {}
+
+    private static volatile List<Recipe> RECIPES;
+    private static volatile Set<Item> SHAPER_ONLY;
+
+    private static List<Recipe> recipes() {
+        List<Recipe> cached = RECIPES;
+        if (cached != null) return cached;
+        synchronized (ShaperLogic.class) {
+            cached = RECIPES;
+            if (cached == null) {
+                List<Recipe> list = new ArrayList<>();
+                buildRecipes(list);
+                Set<Item> outputs = new HashSet<>();
+                for (Recipe recipe : list) outputs.add(recipe.output());
+                SHAPER_ONLY = Set.copyOf(outputs);
+                cached = List.copyOf(list);
+                RECIPES = cached;
+                LOGGER.info("Shaper: {} recipes loaded", cached.size());
+            }
+        }
+        return cached;
+    }
+
+    private static Set<Item> shaperOnly() {
+        recipes();
+        return SHAPER_ONLY;
+    }
+
+    /** Toutes les recettes de la Faconneuse, pour l'affichage. */
+    public static List<Shape> shapes() {
+        List<Shape> out = new ArrayList<>();
+        for (Recipe recipe : recipes()) {
+            int ticks = (MAX_PROGRESS + recipe.progressPerTick() - 1) / recipe.progressPerTick();
+            out.add(new Shape(recipe.outputId(), recipe.count(), recipe.fePerTick(), ticks,
+                    ticks * recipe.fePerTick(), recipe.inputIds()));
+        }
+        return out;
+    }
+
+    /** Vrai si cet objet ne se fabrique que dans la Faconneuse. */
+    public static boolean isShaperOnly(Item item) {
+        return shaperOnly().contains(item);
+    }
+
+    private static void buildRecipes(List<Recipe> list) {
+        add(list, "uranium:cable", 6, 20, 5, ".CCC.", "CRCRC", "CCRCC", "CRCRC", ".CCC.");
+        add(list, "uranium:coolantpipe", 6, 20, 5, ".ACA.", "AIAIA", "CARAC", "AIAIA", ".ACA.");
+        add(list, "uranium:storage_cable", 8, 32, 5, "..P..", ".PCP.", "PCRCP", ".PCP.", "..P..");
+        add(list, "uranium:grossebatterie", 1, 40, 2, "ACPCA", "CAPAC", "PCbCP", "CAPAC", "ACPCA");
+        add(list, "uranium:leadcraftingtable", 1, 40, 2, "PAPAP", "APAPA", "PAMAP", "APAPA", "PAPAP");
+        add(list, "uranium:solarpanel", 1, 40, 2, "ACACA", "CGGGC", "AqRqA", "CAAAC", "ACACA");
+        add(list, "uranium:waterpump", 1, 40, 2, "ACACA", "CIAIC", "AAYAA", "CIRIC", "ACACA");
+        add(list, "uranium:windturbine", 1, 40, 2, "ACACA", "C.A.C", "AACAA", "C.T.C", "ACACA");
+        add(list, "uranium:cell_workbench", 1, 64, 1, "ACXCA", "CAAAC", "XAMAX", "CAAAC", "ACXCA");
+        add(list, "uranium:closedindustrialprocessingunit", 1, 64, 1, "ACACA", "CAXAC", "AGFGA", "CAAAC", "ACACA");
+        add(list, "uranium:crusher", 1, 64, 1, "ABABA", "BANAB", "ATUTA", "BAAAB", "ABABA");
+        add(list, "uranium:crystallizer", 1, 64, 1, "AGPGA", "GGGGG", "PAWAP", "GARAG", "AGPGA");
+        add(list, "uranium:hotwaterextractor", 1, 64, 1, "AIAIA", "IAQAI", "AYFYA", "IAXAI", "AIAIA");
+        add(list, "uranium:leachingvat", 1, 64, 1, "IPIPI", "PIGIP", "IIWII", "PICIP", "IPIPI");
+        add(list, "uranium:precipitationdryer", 1, 64, 1, "KIKIK", "IIGII", "KGFGK", "IKKKI", "KIKIK");
+        add(list, "uranium:splitter", 1, 64, 1, "APAPA", "PAGAP", "ATNTA", "PAWAP", "APAPA");
+        add(list, "uranium:thoriumgrinder", 1, 64, 1, "IAIAI", "AINIA", "ILULI", "AIIIA", "IAIAI");
+        add(list, "uranium:calcinationfurnace", 1, 80, 1, "BABAB", "ABABA", "BAHAB", "ABABA", "BABAB");
+        add(list, "uranium:centrifuge", 1, 80, 1, "ACACA", "CAGAC", "ATRTA", "CABAC", "ACACA");
+        add(list, "uranium:coolingpool", 1, 80, 1, "BIBIB", "IBABI", "BBOBB", "IBBBI", "BIBIB");
+        add(list, "uranium:depositioncell", 1, 80, 1, "ABABA", "BACAB", "AGXGA", "BACAB", "ABABA");
+        add(list, "uranium:distillationcolumn", 1, 80, 1, "AGAGA", "GAYAG", "AAWAA", "GAXAG", "AGAGA");
+        add(list, "uranium:encapsulatingunit", 1, 80, 1, "APAPA", "PANAP", "AGXGA", "PAAAP", "APAPA");
+        add(list, "uranium:export_bus", 1, 80, 1, "ACXCA", "CADAC", "XDNDX", "CARAC", "ACXCA");
+        add(list, "uranium:import_bus", 1, 80, 1, "ACXCA", "CADAC", "XDSDX", "CARAC", "ACXCA");
+        add(list, "uranium:io_port", 1, 80, 1, "ACACA", "CADAC", "AdmdA", "CADAC", "ACACA");
+        add(list, "uranium:irradiationchannel", 1, 80, 1, "BABAB", "ABPBA", "BPZPB", "ABPBA", "BABAB");
+        add(list, "uranium:metallurgicalfurnace", 1, 80, 1, "KAKAK", "AKIKA", "KKHKK", "AKEKA", "KAKAK");
+        add(list, "uranium:poloniumdissolver", 1, 80, 1, "APAPA", "PAGAP", "AGWGA", "PAXAP", "APAPA");
+        add(list, "uranium:polymerizationreactor", 1, 80, 1, "AIAIA", "IAGAI", "AYNYA", "IAXAI", "AIAIA");
+        add(list, "uranium:steamcracker", 1, 80, 1, "ACACA", "CAYAC", "AKHKA", "CAXAC", "ACACA");
+        add(list, "uranium:storage_bus", 1, 80, 1, "ACXCA", "CAJAC", "XJNJX", "CARAC", "ACXCA");
+        add(list, "uranium:storage_drive", 1, 80, 1, "ACACA", "CAdAC", "AcmcA", "CAdAC", "ACACA");
+        add(list, "uranium:storage_terminal", 1, 80, 1, "ACACA", "CAgAC", "AXrXA", "CAcAC", "ACACA");
+        add(list, "uranium:sublimationfurnace", 1, 80, 1, "ABABA", "BAPAB", "APHPA", "BAXAB", "ABABA");
+        add(list, "uranium:wireless_access_point", 1, 80, 1, "ACeCA", "CAXAC", "AXcXA", "CAXAC", "ACeCA");
+        add(list, "uranium:xr_fanalyser", 1, 80, 1, "ACACA", "CAGAC", "APXPA", "CARAC", "ACACA");
+        add(list, "uranium:reactor", 1, 128, 1, "BABAB", "ABPBA", "BPZPB", "ABYBA", "BABAB");
+        add(list, "uranium:reprocessingplant", 1, 128, 1, "APAPA", "PABAP", "AZVZA", "PABAP", "APAPA");
+        add(list, "uranium:storage_controller", 1, 128, 1, "ACACA", "CAXAC", "AmumA", "CAXAC", "ACACA");
+        add(list, "uranium:teleporteur", 1, 128, 1, "AdAdA", "dAeAd", "AeueA", "dArAd", "AdAdA");
+        add(list, "uranium:crafting_assembler", 1, 128, 1, "ACXCA", "CAMAC", "AXuXA", "CAmAC", "ACXCA");  // NOUVELLE (proposee, a valider)
+        add(list, "uranium:pattern_encoder", 1, 80, 1, "ACACA", "CAMAC", "AXmXA", "CArAC", "ACACA");  // NOUVELLE (proposee, a valider)
+    }
+
+    private static void add(List<Recipe> list, String outputId, int count, int fePerTick, int progressPerTick, String... rows) {
+        try {
+            if (rows.length != GRID) throw new IllegalArgumentException("5 rows needed");
+            String[] ids = new String[INPUTS];
+            Item[] inputs = new Item[INPUTS];
+            int cell = 0;
+            for (String row : rows) {
+                if (row.length() != GRID) throw new IllegalArgumentException("row needs 5 cells: " + row);
+                for (char symbol : row.toCharArray()) {
+                    if (symbol != '.') {
+                        String id = LEGEND.get(symbol);
+                        if (id == null) throw new IllegalArgumentException("unknown symbol '" + symbol + "'");
+                        Item item = item(id);
+                        if (item == Items.AIR) throw new IllegalArgumentException("unknown item " + id);
+                        ids[cell] = id;
+                        inputs[cell] = item;
+                    }
+                    cell++;
+                }
+            }
+            Item output = item(outputId);
+            if (output == Items.AIR) throw new IllegalArgumentException("unknown output " + outputId);
+            list.add(new Recipe(outputId, output, count, fePerTick, progressPerTick, ids, inputs));
+        } catch (RuntimeException e) {
+            LOGGER.error("Shaper: recipe '{}' ignored: {}", outputId, e.getMessage());
+        }
+    }
+
+    private static Item item(String id) {
+        return BuiltInRegistries.ITEM.getValue(Identifier.parse(id));
+    }
+
+    // ============================================================ crafts reserves a la Faconneuse
+
+    @SubscribeEvent
+    public static void playerTick(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        AbstractContainerMenu menu = player.containerMenu;
+        int resultIndex;
+        if (menu instanceof CraftingMenu || menu instanceof InventoryMenu) {
+            resultIndex = 0;
+        } else if (menu instanceof SmithingMenu) {
+            resultIndex = 3;
+        } else {
+            return;
+        }
+        if (resultIndex >= menu.slots.size()) return;
+        Slot result = menu.getSlot(resultIndex);
+        ItemStack stack = result.getItem();
+        if (stack.isEmpty() || !isShaperOnly(stack.getItem())) return;
+        result.set(ItemStack.EMPTY);
+        menu.broadcastChanges();
+        if (player.tickCount % 20 == 0) {
+            player.displayClientMessage(Component.literal("This can only be crafted in the Shaper."), true);
+        }
+    }
+
+    // ============================================================ suivi des blocs a ticquer
+
+    record PendingChunk(Level level, ChunkPos pos) {}
+
+    private static final Map<Level, Set<BlockPos>> TICKING = new WeakHashMap<>();
+    // Les evenements de chunk peuvent venir d'un autre thread : scan au tick suivant.
+    private static final Queue<PendingChunk> PENDING = new ConcurrentLinkedQueue<>();
+
+    private static boolean isShaper(BlockState state) {
+        Identifier id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+        return id != null && MODID.equals(id.getNamespace()) && SHAPER_PATH.equals(id.getPath());
+    }
+
+    private static void track(Level level, BlockPos pos) {
+        TICKING.computeIfAbsent(level, k -> new HashSet<>()).add(pos.immutable());
+    }
+
+    @SubscribeEvent
+    public static void chunkLoad(ChunkEvent.Load event) {
+        if (event.getLevel() instanceof ServerLevel level) {
+            PENDING.add(new PendingChunk(level, event.getChunk().getPos()));
+        }
+    }
+
+    @SubscribeEvent
+    public static void neighborNotify(BlockEvent.NeighborNotifyEvent event) {
+        if (event.getLevel() instanceof ServerLevel level && isShaper(event.getState())) {
+            track(level, event.getPos());
+        }
+    }
+
+    @SubscribeEvent
+    public static void rightClick(PlayerInteractEvent.RightClickBlock event) {
+        if (event.getLevel() instanceof ServerLevel level && level.isLoaded(event.getPos())
+                && isShaper(level.getBlockState(event.getPos()))) {
+            track(level, event.getPos());
+        }
+    }
+
+    @SubscribeEvent
+    public static void levelTick(LevelTickEvent.Post event) {
+        if (!(event.getLevel() instanceof ServerLevel level)) return;
+        for (Iterator<PendingChunk> it = PENDING.iterator(); it.hasNext(); ) {
+            PendingChunk pending = it.next();
+            if (pending.level() != level) continue;
+            it.remove();
+            LevelChunk chunk = level.getChunkSource().getChunkNow(pending.pos().x(), pending.pos().z());
+            if (chunk == null) continue;
+            for (BlockEntity be : chunk.getBlockEntities().values()) {
+                if (isShaper(be.getBlockState())) track(level, be.getBlockPos());
+            }
+        }
+        Set<BlockPos> positions = TICKING.get(level);
+        if (positions == null || positions.isEmpty()) return;
+        for (BlockPos pos : new ArrayList<>(positions)) {
+            if (!level.isLoaded(pos)) {
+                positions.remove(pos);
+                continue;
+            }
+            BlockState state = level.getBlockState(pos);
+            if (!isShaper(state)) {
+                positions.remove(pos);
+                continue;
+            }
+            if (level.getBlockEntity(pos) == null) continue;
+            tickShaper(level, pos, state);
+        }
+    }
+
+    // ============================================================ logique de fabrication
+
+    private static void tickShaper(ServerLevel level, BlockPos pos, BlockState state) {
+        BlockEntity be = level.getBlockEntity(pos);
+        if (!(be instanceof Container inv)) return;
+        int current = progress(state);
+        if (inv.isEmpty()) {
+            if (current != 0) setProgress(level, pos, state, 0);
+            return;
+        }
+        Recipe recipe = findRecipe(inv);
+        if (recipe == null || !recipe.outputFits(inv)) {
+            if (current != 0) setProgress(level, pos, state, 0);
+            return;
+        }
+        EnergyHandler energy = energyAt(level, pos);
+        if (energy == null || energy.getAmountAsInt() < recipe.fePerTick()) {
+            if (current != 0) setProgress(level, pos, state, 0);
+            return;
+        }
+        try (Transaction tx = Transaction.openRoot()) {
+            energy.extract(recipe.fePerTick(), tx);
+            tx.commit();
+        }
+        int next = current + recipe.progressPerTick();
+        if (next >= MAX_PROGRESS) {
+            consume(inv, recipe);
+            produce(inv, recipe);
+            setProgress(level, pos, state, 0);
+        } else {
+            setProgress(level, pos, state, next);
+        }
+    }
+
+    private static Recipe findRecipe(Container inv) {
+        for (Recipe recipe : recipes()) {
+            if (recipe.matches(inv)) return recipe;
+        }
+        return null;
+    }
+
+    private static EnergyHandler energyAt(LevelAccessor level, BlockPos pos) {
+        if (level instanceof ILevelExtension ext) {
+            if (ext.getCapability(Capabilities.Energy.BLOCK, pos, null) instanceof EnergyHandler handler) {
+                return handler;
+            }
+        }
+        return null;
+    }
+
+    private static void consume(Container inv, Recipe recipe) {
+        for (int i = 0; i < INPUTS; i++) {
+            if (recipe.inputs()[i] == null) continue;
+            ItemStack stack = inv.getItem(i);
+            stack.shrink(1);
+            if (stack.isEmpty()) inv.setItem(i, ItemStack.EMPTY);
+        }
+        inv.setChanged();
+    }
+
+    private static void produce(Container inv, Recipe recipe) {
+        ItemStack output = inv.getItem(OUTPUT);
+        if (output.isEmpty()) {
+            inv.setItem(OUTPUT, new ItemStack(recipe.output(), recipe.count()));
+        } else {
+            output.grow(recipe.count());
+            inv.setItem(OUTPUT, output);
+        }
+        inv.setChanged();
+    }
+
+    private static IntegerProperty shaping(BlockState state) {
+        for (var property : state.getProperties()) {
+            if (property instanceof IntegerProperty integer && PROGRESS_PROPERTY.equals(property.getName())) {
+                return integer;
+            }
+        }
+        return null;
+    }
+
+    private static int progress(BlockState state) {
+        IntegerProperty property = shaping(state);
+        return property != null ? state.getValue(property) : 0;
+    }
+
+    private static void setProgress(ServerLevel level, BlockPos pos, BlockState state, int value) {
+        IntegerProperty property = shaping(state);
+        if (property == null || state.getValue(property) == value || !property.getPossibleValues().contains(value)) return;
+        // flag 2 : envoi au client sans propagation aux voisins (evite un tick de voisinage par tick de craft)
+        level.setBlock(pos, state.setValue(property, value), 2);
+    }
+}

@@ -1,0 +1,37 @@
+
+Executing Gradle task: build 
+Build info: MCreator 2026.2.33518, neoforge-26.1.2, 64-bit, 32688 MB, Windows 11, JVM 25.0.2, JAVA_HOME: C:\Program Files\Pylo\MCreator\jdk, started on: 2026-12-20-01:01:13 
+ 
+Reusing configuration cache. 
+> Task :jarJar NO-SOURCE 
+> Task :processTestResources NO-SOURCE 
+> Task :createMinecraftArtifacts UP-TO-DATE 
+> Task :compileJava 
+C:\Users\lolmo\Documents\mcreator_true\src\main\java\net\mcreator\uranium\ShaperLogic.java:298: error: cannot find symbol 
+            player.displayClientMessage(Component.literal("This can only be crafted in the Shaper."), true); 
+                  ^ 
+  symbol:   method displayClientMessage(MutableComponent,boolean) 
+  location: variable player of type ServerPlayer 
+1 error 
+> Task :compileJava FAILED 
+> Task :processResources 
+FAILURE: Build failed with an exception. 
+* What went wrong: 
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin'). 
+> Compilation failed; see the compiler output below. 
+C:\Users\lolmo\Documents\mcreator_true\src\main\java\net\mcreator\uranium\ShaperLogic.java:298: error: cannot find symbol 
+              player.displayClientMessage(Component.literal("This can only be crafted in the Shaper."), true); 
+                    ^ 
+    symbol:   method displayClientMessage(MutableComponent,boolean) 
+    location: variable player of type ServerPlayer 
+  1 error 
+* Try: 
+> Check your code and dependencies to fix the compilation error(s) 
+> Run with --scan to get full insights from a Build Scan (powered by Develocity). 
+BUILD FAILED in 9s 
+3 actionable tasks: 2 executed, 1 up-to-date 
+Configuration cache entry reused. 
+ 
+BUILD FAILED 
+Task completed in 9 seconds 
+ 

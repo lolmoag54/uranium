@@ -1,16 +1,6 @@
 package net.mcreator.uranium.procedures;
 
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.common.extensions.ILevelExtension;
-import net.neoforged.neoforge.capabilities.Capabilities;
-
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.core.Direction;
-import net.minecraft.core.BlockPos;
+import net.neoforged.bus.api.Event;
 
 public class TeleporteurOnTickUpdateProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z) {
