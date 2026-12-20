@@ -114,7 +114,8 @@ public final class ShaperLogic {
         Map.entry('q', "minecraft:quartz"),
         Map.entry('b', "minecraft:redstone_block"),
         Map.entry('c', "uranium:storage_cable"),
-        Map.entry('g', "minecraft:glass_pane")
+        Map.entry('g', "minecraft:glass_pane"),
+        Map.entry('p', "uranium:plasticsheet")
     );
 
     // ============================================================ recettes
@@ -164,6 +165,7 @@ public final class ShaperLogic {
             if (cached == null) {
                 List<Recipe> list = new ArrayList<>();
                 buildRecipes(list);
+                if (list.isEmpty()) return List.of();
                 Set<Item> outputs = new HashSet<>();
                 for (Recipe recipe : list) outputs.add(recipe.output());
                 SHAPER_ONLY = Set.copyOf(outputs);
@@ -177,7 +179,8 @@ public final class ShaperLogic {
 
     private static Set<Item> shaperOnly() {
         recipes();
-        return SHAPER_ONLY;
+        Set<Item> cached = SHAPER_ONLY;
+        return cached == null ? Set.of() : cached;
     }
 
     /** Toutes les recettes de la Faconneuse, pour l'affichage. */
@@ -238,8 +241,8 @@ public final class ShaperLogic {
         add(list, "uranium:reprocessingplant", 1, 128, 1, "APAPA", "PABAP", "AZVZA", "PABAP", "APAPA");
         add(list, "uranium:storage_controller", 1, 128, 1, "ACACA", "CAXAC", "AmumA", "CAXAC", "ACACA");
         add(list, "uranium:teleporteur", 1, 128, 1, "AdAdA", "dAeAd", "AeueA", "dArAd", "AdAdA");
-        add(list, "uranium:crafting_assembler", 1, 128, 1, "ACXCA", "CAMAC", "AXuXA", "CAmAC", "ACXCA");  // NOUVELLE (proposee, a valider)
-        add(list, "uranium:pattern_encoder", 1, 80, 1, "ACACA", "CAMAC", "AXmXA", "CArAC", "ACACA");  // NOUVELLE (proposee, a valider)
+        add(list, "uranium:crafting_assembler", 1, 128, 1, ".....", ".AGA.", ".XMX.", ".AcA.", ".....");  // recette d'origine (3x3) centree
+        add(list, "uranium:pattern_encoder", 1, 80, 1, ".....", ".AMA.", ".pXp.", ".AcA.", ".....");  // recette d'origine (3x3) centree
     }
 
     private static void add(List<Recipe> list, String outputId, int count, int fePerTick, int progressPerTick, String... rows) {

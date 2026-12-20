@@ -6420,6 +6420,38 @@
       "path": "~/machines/reprossesingplant"
     },
     {
+      "name": "Rcshaperprogress",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "rcshaperprogress",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/RcshaperprogressProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "number"
+      },
+      "path": "~/machines/Shaper"
+    },
+    {
       "name": "Rccalctick",
       "type": "procedure",
       "compiles": true,
@@ -10257,6 +10289,7 @@
       "registry_name": "shaper",
       "metadata": {
         "files": [
+          "src/main/java/net/mcreator/uranium/block/entity/ShaperBlockEntity.java",
           "src/main/resources/assets/uranium/models/item/shaper.json",
           "src/main/resources/assets/uranium/items/shaper.json",
           "src/main/resources/assets/uranium/blockstates/shaper.json",
@@ -10425,6 +10458,95 @@
         ]
       },
       "path": "~/computing/stockage/blocs"
+    },
+    {
+      "name": "ShaperLogic",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "shaper_logic",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/ShaperLogic.java"
+        ]
+      },
+      "path": "~/machines/Shaper"
+    },
+    {
+      "name": "Shapergui",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "shapergui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/world/inventory/ShaperguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/ShaperguiScreen.java"
+        ]
+      },
+      "path": "~/machines/Shaper"
+    },
+    {
+      "name": "Thoriumgrindercraft",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thoriumgrindercraft",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ThoriumgrindercraftProcedure.java"
+        ]
+      },
+      "path": "~/machines/Shaper/crafts"
+    },
+    {
+      "name": "ShaperLorsDeLaMiseAJourDuTick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "shaper_lors_de_la_mise_a_jour_du_tick",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ShaperLorsDeLaMiseAJourDuTickProcedure.java"
+        ]
+      },
+      "path": "~/machines/Shaper"
     }
   ],
   "variable_elements": [
@@ -10494,9 +10616,9 @@
       "~Oilsand@CUSTOM:Oilsand"
     ],
     "BLOCKS:minecraft:mineable/pickaxe": [
+      "~Shaper@CUSTOM:Shaper",
       "~PatternEncoder@CUSTOM:PatternEncoder",
       "~CraftingAssembler@CUSTOM:CraftingAssembler",
-      "~Shaper@CUSTOM:Shaper",
       "~BismuthiniteoreDeepslate@CUSTOM:BismuthiniteoreDeepslate",
       "~Bismuthiniteore@CUSTOM:Bismuthiniteore",
       "~Poloniumdissolver@CUSTOM:Poloniumdissolver",
@@ -11188,7 +11310,9 @@
       "advancements.adv_autocraft.title": "Let the Machines Do It",
       "advancements.adv_polonium_armor.descr": "Craft a polonium chestplate",
       "advancements.adv_polonium_armor.title": "Glow in the Dark",
-      "item.uranium.blank_pattern": "Blank Pattern"
+      "item.uranium.blank_pattern": "Blank Pattern",
+      "gui.uranium.shapergui.label_title": "SHAPER",
+      "gui.uranium.shapergui.label_fe": "FE"
     }
   },
   "metadata": {
@@ -11255,7 +11379,12 @@
           },
           {
             "name": "Shaper",
-            "children": []
+            "children": [
+              {
+                "name": "crafts",
+                "children": []
+              }
+            ]
           },
           {
             "name": "plastique",

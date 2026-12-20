@@ -661,6 +661,9 @@ public final class UraniumTechTree {
                     parseRecipe(Json.parse(read("data/" + TechTree.MODID + "/recipe/" + f + ".json")), itemToNode);
                 } catch (RuntimeException ignored) {}
             }
+            try {
+                for (ShaperLogic.Shape s : ShaperLogic.shapes()) addShaper(s, itemToNode);
+            } catch (RuntimeException | LinkageError ignored) {}
             for (TechNode ore : TechTree.BY_ID.values()) {
                 if (ore.cat() != TechTree.MINERAI) continue;
                 try {
@@ -677,6 +680,28 @@ public final class UraniumTechTree {
                         USED_IN.computeIfAbsent(ore.id(), k -> new LinkedHashSet<>()).add(nid);
                     }
                 } catch (RuntimeException ignored) {}
+            }
+        }
+
+        // Recettes de la Faconneuse (grille 5x5) : une carte par machine ou utilitaire fabrique dedans.
+        private static void addShaper(ShaperLogic.Shape s, Map<String, String> itemToNode) {
+            String nodeId = itemToNode.get(TechTree.full(s.output()));
+            if (nodeId == null) return;
+            List<String> cells = new ArrayList<>();
+            Map<String, Integer> tot = new LinkedHashMap<>();
+            for (String c : s.cells()) {
+                String id = c == null ? "" : c;
+                cells.add(id);
+                if (!id.isEmpty()) tot.merge(id, 1, Integer::sum);
+            }
+            List<Ing> ins = new ArrayList<>();
+            for (Map.Entry<String, Integer> e : tot.entrySet()) ins.add(new Ing(e.getKey(), e.getValue()));
+            String note = "Shaper only: " + Math.round(s.ticks() / 2.0) / 10.0 + " s, " + s.fePerTick() + " FE per tick (" + s.fePerCycle() + " FE in total).";
+            BY_NODE.computeIfAbsent(nodeId, k -> new ArrayList<>())
+                    .add(new Recipe("Shaper", "uranium:shaper", ins, s.count(), 0, note, 5, 5, cells));
+            for (String id : tot.keySet()) {
+                String in = itemToNode.get(TechTree.full(id));
+                if (in != null && !in.equals(nodeId)) USED_IN.computeIfAbsent(in, k -> new LinkedHashSet<>()).add(nodeId);
             }
         }
 
@@ -700,6 +725,8 @@ public final class UraniumTechTree {
             if (res == null) return;
             String nodeId = itemToNode.get(res[0]);
             if (nodeId == null) return;
+            Item resultItem = TechTree.resolve(res[0]);
+            if (resultItem != null && ShaperLogic.isShaperOnly(resultItem)) return; // se fabrique uniquement dans la Faconneuse
             int out = Integer.parseInt(res[1]);
             String station = "", stationItem = null, note = "";
             int gw = 0, gh = 0;

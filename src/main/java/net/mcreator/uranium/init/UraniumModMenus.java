@@ -48,6 +48,7 @@ public class UraniumModMenus {
 	public static final DeferredHolder<MenuType<?>, MenuType<PoloniumdissolverguiMenu>> POLONIUMDISSOLVERGUI = REGISTRY.register("poloniumdissolvergui", () -> IMenuTypeExtension.create(PoloniumdissolverguiMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<IrradiationchannelguiMenu>> IRRADIATIONCHANNELGUI = REGISTRY.register("irradiationchannelgui", () -> IMenuTypeExtension.create(IrradiationchannelguiMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<DepositioncellguiMenu>> DEPOSITIONCELLGUI = REGISTRY.register("depositioncellgui", () -> IMenuTypeExtension.create(DepositioncellguiMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<ShaperguiMenu>> SHAPERGUI = REGISTRY.register("shapergui", () -> IMenuTypeExtension.create(ShaperguiMenu::new));
 
 	public interface MenuAccessor {
 		Map<String, Object> getMenuState();

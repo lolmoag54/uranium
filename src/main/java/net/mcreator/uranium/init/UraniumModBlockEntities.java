@@ -94,6 +94,7 @@ public class UraniumModBlockEntities {
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SublimationfurnaceBlockEntity>> SUBLIMATIONFURNACE = register("sublimationfurnace", UraniumModBlocks.SUBLIMATIONFURNACE, SublimationfurnaceBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PoloniumdissolverBlockEntity>> POLONIUMDISSOLVER = register("poloniumdissolver", UraniumModBlocks.POLONIUMDISSOLVER, PoloniumdissolverBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TeleporteurBlockEntity>> TELEPORTEUR = register("teleporteur", UraniumModBlocks.TELEPORTEUR, TeleporteurBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ShaperBlockEntity>> SHAPER = register("shaper", UraniumModBlocks.SHAPER, ShaperBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CraftingAssemblerBlockEntity>> CRAFTING_ASSEMBLER = register("crafting_assembler", UraniumModBlocks.CRAFTING_ASSEMBLER, CraftingAssemblerBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PatternEncoderBlockEntity>> PATTERN_ENCODER = register("pattern_encoder", UraniumModBlocks.PATTERN_ENCODER, PatternEncoderBlockEntity::new);
 
@@ -216,6 +217,8 @@ public class UraniumModBlockEntities {
 		event.registerBlockEntity(Capabilities.Energy.BLOCK, POLONIUMDISSOLVER.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, TELEPORTEUR.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Energy.BLOCK, TELEPORTEUR.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Item.BLOCK, SHAPER.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, SHAPER.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CRAFTING_ASSEMBLER.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, PATTERN_ENCODER.get(), WorldlyContainerWrapper::new);
 	}
