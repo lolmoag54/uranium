@@ -16,7 +16,6 @@ import net.minecraft.core.BlockPos;
 public class ShaperLorsDeLaMiseAJourDuTickProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z) {
 		if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 12).copy()).getItem() == Items.NETHERITE_INGOT) {
-			ThoriumgrindercraftProcedure.execute(world, x, y, z);
 			if (world instanceof ILevelExtension _ext) {
 				if (_ext.getCapability(Capabilities.Energy.BLOCK, BlockPos.containing(x, y, z), null) instanceof EnergyHandler _energyHandler) {
 					try (var _tx = Transaction.openRoot()) {

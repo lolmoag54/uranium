@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "L",
+    "L"
+  ],
+  "key": {
+    "L": "uranium:lingotdeplomb"
+  },
+  "result": {
+    "id": "uranium:lead_plate",
+    "count": 2
+  }
+}

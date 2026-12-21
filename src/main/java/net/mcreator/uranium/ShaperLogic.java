@@ -115,7 +115,19 @@ public final class ShaperLogic {
         Map.entry('b', "minecraft:redstone_block"),
         Map.entry('c', "uranium:storage_cable"),
         Map.entry('g', "minecraft:glass_pane"),
-        Map.entry('p', "uranium:plasticsheet")
+        Map.entry('p', "uranium:plasticsheet"),
+        Map.entry('a', "uranium:steel_plate"),
+        Map.entry('l', "uranium:lead_plate"),
+        Map.entry('k', "uranium:steel_gear"),
+        Map.entry('o', "uranium:copper_coil"),
+        Map.entry('i', "uranium:circuit_board"),
+        Map.entry('n', "uranium:capacitor"),
+        Map.entry('f', "uranium:machine_casing"),
+        Map.entry('x', "uranium:electric_motor"),
+        Map.entry('s', "uranium:heat_sink"),
+        Map.entry('t', "uranium:radiation_shield"),
+        Map.entry('y', "uranium:hydraulic_piston"),
+        Map.entry('z', "uranium:control_unit")
     );
 
     // ============================================================ recettes
@@ -201,48 +213,48 @@ public final class ShaperLogic {
 
     private static void buildRecipes(List<Recipe> list) {
         add(list, "uranium:cable", 6, 20, 5, ".CCC.", "CRCRC", "CCRCC", "CRCRC", ".CCC.");
-        add(list, "uranium:coolantpipe", 6, 20, 5, ".ACA.", "AIAIA", "CARAC", "AIAIA", ".ACA.");
-        add(list, "uranium:storage_cable", 8, 32, 5, "..P..", ".PCP.", "PCRCP", ".PCP.", "..P..");
-        add(list, "uranium:grossebatterie", 1, 40, 2, "ACPCA", "CAPAC", "PCbCP", "CAPAC", "ACPCA");
-        add(list, "uranium:leadcraftingtable", 1, 40, 2, "PAPAP", "APAPA", "PAMAP", "APAPA", "PAPAP");
-        add(list, "uranium:solarpanel", 1, 40, 2, "ACACA", "CGGGC", "AqRqA", "CAAAC", "ACACA");
-        add(list, "uranium:waterpump", 1, 40, 2, "ACACA", "CIAIC", "AAYAA", "CIRIC", "ACACA");
-        add(list, "uranium:windturbine", 1, 40, 2, "ACACA", "C.A.C", "AACAA", "C.T.C", "ACACA");
-        add(list, "uranium:cell_workbench", 1, 64, 1, "ACXCA", "CAAAC", "XAMAX", "CAAAC", "ACXCA");
-        add(list, "uranium:closedindustrialprocessingunit", 1, 64, 1, "ACACA", "CAXAC", "AGFGA", "CAAAC", "ACACA");
-        add(list, "uranium:crusher", 1, 64, 1, "ABABA", "BANAB", "ATUTA", "BAAAB", "ABABA");
-        add(list, "uranium:crystallizer", 1, 64, 1, "AGPGA", "GGGGG", "PAWAP", "GARAG", "AGPGA");
-        add(list, "uranium:hotwaterextractor", 1, 64, 1, "AIAIA", "IAQAI", "AYFYA", "IAXAI", "AIAIA");
-        add(list, "uranium:leachingvat", 1, 64, 1, "IPIPI", "PIGIP", "IIWII", "PICIP", "IPIPI");
-        add(list, "uranium:precipitationdryer", 1, 64, 1, "KIKIK", "IIGII", "KGFGK", "IKKKI", "KIKIK");
-        add(list, "uranium:splitter", 1, 64, 1, "APAPA", "PAGAP", "ATNTA", "PAWAP", "APAPA");
-        add(list, "uranium:thoriumgrinder", 1, 64, 1, "IAIAI", "AINIA", "ILULI", "AIIIA", "IAIAI");
-        add(list, "uranium:calcinationfurnace", 1, 80, 1, "BABAB", "ABABA", "BAHAB", "ABABA", "BABAB");
-        add(list, "uranium:centrifuge", 1, 80, 1, "ACACA", "CAGAC", "ATRTA", "CABAC", "ACACA");
-        add(list, "uranium:coolingpool", 1, 80, 1, "BIBIB", "IBABI", "BBOBB", "IBBBI", "BIBIB");
-        add(list, "uranium:depositioncell", 1, 80, 1, "ABABA", "BACAB", "AGXGA", "BACAB", "ABABA");
-        add(list, "uranium:distillationcolumn", 1, 80, 1, "AGAGA", "GAYAG", "AAWAA", "GAXAG", "AGAGA");
-        add(list, "uranium:encapsulatingunit", 1, 80, 1, "APAPA", "PANAP", "AGXGA", "PAAAP", "APAPA");
-        add(list, "uranium:export_bus", 1, 80, 1, "ACXCA", "CADAC", "XDNDX", "CARAC", "ACXCA");
-        add(list, "uranium:import_bus", 1, 80, 1, "ACXCA", "CADAC", "XDSDX", "CARAC", "ACXCA");
-        add(list, "uranium:io_port", 1, 80, 1, "ACACA", "CADAC", "AdmdA", "CADAC", "ACACA");
-        add(list, "uranium:irradiationchannel", 1, 80, 1, "BABAB", "ABPBA", "BPZPB", "ABPBA", "BABAB");
-        add(list, "uranium:metallurgicalfurnace", 1, 80, 1, "KAKAK", "AKIKA", "KKHKK", "AKEKA", "KAKAK");
-        add(list, "uranium:poloniumdissolver", 1, 80, 1, "APAPA", "PAGAP", "AGWGA", "PAXAP", "APAPA");
-        add(list, "uranium:polymerizationreactor", 1, 80, 1, "AIAIA", "IAGAI", "AYNYA", "IAXAI", "AIAIA");
-        add(list, "uranium:steamcracker", 1, 80, 1, "ACACA", "CAYAC", "AKHKA", "CAXAC", "ACACA");
-        add(list, "uranium:storage_bus", 1, 80, 1, "ACXCA", "CAJAC", "XJNJX", "CARAC", "ACXCA");
-        add(list, "uranium:storage_drive", 1, 80, 1, "ACACA", "CAdAC", "AcmcA", "CAdAC", "ACACA");
-        add(list, "uranium:storage_terminal", 1, 80, 1, "ACACA", "CAgAC", "AXrXA", "CAcAC", "ACACA");
-        add(list, "uranium:sublimationfurnace", 1, 80, 1, "ABABA", "BAPAB", "APHPA", "BAXAB", "ABABA");
-        add(list, "uranium:wireless_access_point", 1, 80, 1, "ACeCA", "CAXAC", "AXcXA", "CAXAC", "ACeCA");
-        add(list, "uranium:xr_fanalyser", 1, 80, 1, "ACACA", "CAGAC", "APXPA", "CARAC", "ACACA");
-        add(list, "uranium:reactor", 1, 128, 1, "BABAB", "ABPBA", "BPZPB", "ABYBA", "BABAB");
-        add(list, "uranium:reprocessingplant", 1, 128, 1, "APAPA", "PABAP", "AZVZA", "PABAP", "APAPA");
-        add(list, "uranium:storage_controller", 1, 128, 1, "ACACA", "CAXAC", "AmumA", "CAXAC", "ACACA");
-        add(list, "uranium:teleporteur", 1, 128, 1, "AdAdA", "dAeAd", "AeueA", "dArAd", "AdAdA");
-        add(list, "uranium:crafting_assembler", 1, 128, 1, ".....", ".AGA.", ".XMX.", ".AcA.", ".....");  // recette d'origine (3x3) centree
-        add(list, "uranium:pattern_encoder", 1, 80, 1, ".....", ".AMA.", ".pXp.", ".AcA.", ".....");  // recette d'origine (3x3) centree
+        add(list, "uranium:coolantpipe", 6, 20, 5, ".aCa.", "AIAIA", "CARAC", "AIAIA", ".aCa.");
+        add(list, "uranium:storage_cable", 8, 32, 5, "..P..", ".PCP.", "PCiCP", ".PCP.", "..P..");
+        add(list, "uranium:grossebatterie", 1, 40, 2, "ACPCA", "CAPAC", "PnbnP", "CAPAC", "ACPCA");
+        add(list, "uranium:leadcraftingtable", 1, 40, 2, "PAPAP", "AlAlA", "PAMAP", "AlAlA", "PAPAP");
+        add(list, "uranium:solarpanel", 1, 40, 2, "ACACA", "CGGGC", "AqiqA", "CAnAC", "ACACA");
+        add(list, "uranium:waterpump", 1, 40, 2, "ACACA", "CIxIC", "AAYAA", "CIRIC", "ACACA");
+        add(list, "uranium:windturbine", 1, 40, 2, "ACACA", "CoAoC", "AAxAA", "C.T.C", "ACACA");
+        add(list, "uranium:cell_workbench", 1, 64, 1, "ACiCA", "CAAAC", "XAMAX", "CAAAC", "ACiCA");
+        add(list, "uranium:closedindustrialprocessingunit", 1, 64, 1, "ACACA", "CAzAC", "AGFGA", "CAfAC", "ACACA");
+        add(list, "uranium:crusher", 1, 64, 1, "ABABA", "BAyAB", "ATUTA", "BAxAB", "ABABA");
+        add(list, "uranium:crystallizer", 1, 64, 1, "AGlGA", "GGGGG", "PAWAP", "GAsAG", "AGPGA");
+        add(list, "uranium:hotwaterextractor", 1, 64, 1, "AIAIA", "IAQAI", "AYFYA", "IAzAI", "AIsIA");
+        add(list, "uranium:leachingvat", 1, 64, 1, "IPIPI", "PIGIP", "IIWII", "PIxIP", "IPlPI");
+        add(list, "uranium:precipitationdryer", 1, 64, 1, "KIKIK", "IIsII", "KGFGK", "IKfKI", "KIKIK");
+        add(list, "uranium:splitter", 1, 64, 1, "APAPA", "PAxAP", "ATyTA", "PAWAP", "APAPA");
+        add(list, "uranium:thoriumgrinder", 1, 64, 1, "IAIAI", "AIyIA", "ILULI", "AIxIA", "IAIAI");
+        add(list, "uranium:calcinationfurnace", 1, 80, 1, "BABAB", "AsBsA", "BAHAB", "AsBsA", "BABAB");
+        add(list, "uranium:centrifuge", 1, 80, 1, "ACACA", "CAxAC", "ATzTA", "CABAC", "ACACA");
+        add(list, "uranium:coolingpool", 1, 80, 1, "BIBIB", "IBsBI", "BBOBB", "IBxBI", "BIBIB");
+        add(list, "uranium:depositioncell", 1, 80, 1, "ABABA", "BAoAB", "AGzGA", "BACAB", "ABABA");
+        add(list, "uranium:distillationcolumn", 1, 80, 1, "AGAGA", "GAYAG", "AAWAA", "GAzAG", "AGsGA");
+        add(list, "uranium:encapsulatingunit", 1, 80, 1, "APAPA", "PAyAP", "AGzGA", "PAfAP", "APAPA");
+        add(list, "uranium:export_bus", 1, 80, 1, "ACzCA", "CADAC", "XDNDX", "CAiAC", "ACXCA");
+        add(list, "uranium:import_bus", 1, 80, 1, "ACzCA", "CADAC", "XDSDX", "CAiAC", "ACXCA");
+        add(list, "uranium:io_port", 1, 80, 1, "ACzCA", "CADAC", "AdmdA", "CADAC", "ACACA");
+        add(list, "uranium:irradiationchannel", 1, 80, 1, "BABAB", "ABtBA", "BPZPB", "ABtBA", "BABAB");
+        add(list, "uranium:metallurgicalfurnace", 1, 80, 1, "KAKAK", "AKsKA", "KKHKK", "AKEKA", "KAfAK");
+        add(list, "uranium:poloniumdissolver", 1, 80, 1, "AlAlA", "PAtAP", "AGWGA", "PAzAP", "APAPA");
+        add(list, "uranium:polymerizationreactor", 1, 80, 1, "AIAIA", "IAGAI", "AYyYA", "IAzAI", "AIAIA");
+        add(list, "uranium:steamcracker", 1, 80, 1, "ACsCA", "CAYAC", "AKHKA", "CAzAC", "ACACA");
+        add(list, "uranium:storage_bus", 1, 80, 1, "ACzCA", "CAJAC", "XJyJX", "CAiAC", "ACXCA");
+        add(list, "uranium:storage_drive", 1, 80, 1, "ACiCA", "CAdAC", "AcmcA", "CAdAC", "ACfCA");
+        add(list, "uranium:storage_terminal", 1, 80, 1, "ACiCA", "CAgAC", "AXrXA", "CAcAC", "ACfCA");
+        add(list, "uranium:sublimationfurnace", 1, 80, 1, "ABABA", "BAsAB", "APHPA", "BAzAB", "ABABA");
+        add(list, "uranium:wireless_access_point", 1, 80, 1, "ACeCA", "CAzAC", "AXcXA", "CAiAC", "ACeCA");
+        add(list, "uranium:xr_fanalyser", 1, 80, 1, "ACtCA", "CAGAC", "APzPA", "CAiAC", "ACACA");
+        add(list, "uranium:reactor", 1, 128, 1, "BAzAB", "ABtBA", "BPZPB", "ABYBA", "BAtAB");
+        add(list, "uranium:reprocessingplant", 1, 128, 1, "AlAlA", "PAtAP", "AZVZA", "PAzAP", "APAPA");
+        add(list, "uranium:storage_controller", 1, 128, 1, "ACACA", "CAzAC", "AmumA", "CAzAC", "ACfCA");
+        add(list, "uranium:teleporteur", 1, 128, 1, "AdzdA", "dAeAd", "AeueA", "dArAd", "AdndA");
+        add(list, "uranium:crafting_assembler", 1, 128, 1, ".....", ".AGA.", ".zMz.", ".AcA.", ".....");  // recette d'origine (3x3) centree
+        add(list, "uranium:pattern_encoder", 1, 80, 1, ".....", ".AMA.", ".pzp.", ".AcA.", ".....");  // recette d'origine (3x3) centree
     }
 
     private static void add(List<Recipe> list, String outputId, int count, int fePerTick, int progressPerTick, String... rows) {

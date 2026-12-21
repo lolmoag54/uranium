@@ -3,13 +3,13 @@
   "_type": "item",
   "definition": {
     "renderType": 0,
-    "texture": "processor",
+    "texture": "hydraulic_piston",
     "customModelName": "Normal",
     "guiTexture": "",
     "customProperties": {},
     "states": [],
     "animations": [],
-    "name": "Prossesor",
+    "name": "HydraulicPiston",
     "rarity": "COMMON",
     "creativeTabs": [
       "CUSTOM:Uraniumcreativetab"

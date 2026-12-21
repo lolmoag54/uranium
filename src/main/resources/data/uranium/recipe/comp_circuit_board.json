@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CRC",
+    "PPP",
+    "CRC"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "R": "minecraft:redstone",
+    "P": "uranium:plasticsheet"
+  },
+  "result": {
+    "id": "uranium:circuit_board",
+    "count": 2
+  }
+}

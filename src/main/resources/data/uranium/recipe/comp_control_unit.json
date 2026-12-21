@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BRB",
+    "XKX",
+    "BRB"
+  ],
+  "key": {
+    "B": "uranium:circuit_board",
+    "R": "minecraft:redstone",
+    "X": "uranium:prossesor",
+    "K": "uranium:capacitor"
+  },
+  "result": {
+    "id": "uranium:control_unit",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "PIP",
+    " P "
+  ],
+  "key": {
+    "P": "uranium:steel_plate",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "uranium:steel_gear",
+    "count": 1
+  }
+}
