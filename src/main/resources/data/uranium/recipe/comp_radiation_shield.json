@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LBL",
+    "BLB",
+    "LBL"
+  ],
+  "key": {
+    "L": "uranium:lead_plate",
+    "B": "uranium:reinforcedconcrete"
+  },
+  "result": {
+    "id": "uranium:radiation_shield",
+    "count": 1
+  }
+}

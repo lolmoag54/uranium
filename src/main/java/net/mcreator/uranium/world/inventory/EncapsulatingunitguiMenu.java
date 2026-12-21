@@ -1,37 +1,6 @@
 package net.mcreator.uranium.world.inventory;
 
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
-import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
-import net.neoforged.neoforge.transfer.item.ItemUtil;
-import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.capabilities.Capabilities;
-
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.inventory.ContainerLevelAccess;
-import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.Container;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.core.BlockPos;
-
-import net.mcreator.uranium.init.UraniumModMenus;
-import net.mcreator.uranium.init.UraniumModItems;
-
-import java.util.function.Supplier;
-import java.util.Map;
-import java.util.HashMap;
-import java.util.Collections;
+import net.mcreator.uranium.UraniumMod;
 
 public class EncapsulatingunitguiMenu extends AbstractContainerMenu implements UraniumModMenus.MenuAccessor {
 	public final Map<String, Object> menuState = new HashMap<>() {
@@ -194,65 +163,7 @@ public class EncapsulatingunitguiMenu extends AbstractContainerMenu implements U
 		return itemstack;
 	}
 
-	@Override
-	protected boolean moveItemStackTo(ItemStack itemStack, int startSlot, int endSlot, boolean backwards) {
-		boolean anythingChanged = false;
-		int destSlot = startSlot;
-		if (backwards) {
-			destSlot = endSlot - 1;
-		}
-		if (itemStack.isStackable()) {
-			while (!itemStack.isEmpty() && (backwards ? destSlot >= startSlot : destSlot < endSlot)) {
-				Slot slot = this.slots.get(destSlot);
-				ItemStack target = slot.getItem();
-				if (slot.mayPlace(target) && !target.isEmpty() && ItemStack.isSameItemSameComponents(itemStack, target)) {
-					int totalStack = target.getCount() + itemStack.getCount();
-					int maxStackSize = slot.getMaxStackSize(target);
-					if (totalStack <= maxStackSize) {
-						itemStack.setCount(0);
-						target.setCount(totalStack);
-						slot.set(target);
-						anythingChanged = true;
-					} else if (target.getCount() < maxStackSize) {
-						itemStack.shrink(maxStackSize - target.getCount());
-						target.setCount(maxStackSize);
-						slot.set(target);
-						anythingChanged = true;
-					}
-				}
-				if (backwards) {
-					destSlot--;
-				} else {
-					destSlot++;
-				}
-			}
-		}
-		if (!itemStack.isEmpty()) {
-			if (backwards) {
-				destSlot = endSlot - 1;
-			} else {
-				destSlot = startSlot;
-			}
-			while (backwards ? destSlot >= startSlot : destSlot < endSlot) {
-				Slot slotx = this.slots.get(destSlot);
-				ItemStack targetx = slotx.getItem();
-				if (targetx.isEmpty() && slotx.mayPlace(itemStack)) {
-					int maxStackSize = slotx.getMaxStackSize(itemStack);
-					slotx.setByPlayer(itemStack.split(Math.min(itemStack.getCount(), maxStackSize)));
-					slotx.setChanged();
-					anythingChanged = true;
-					break;
-				}
-				if (backwards) {
-					destSlot--;
-				} else {
-					destSlot++;
-				}
-			}
-		}
-		return anythingChanged;
-	}
-
+	@Override /* failed to load code for net.minecraft.world.inventory.AbstractContainerMenu */
 	@Override
 	public void removed(Player playerIn) {
 		super.removed(playerIn);

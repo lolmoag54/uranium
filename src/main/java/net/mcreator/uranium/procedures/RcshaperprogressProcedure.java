@@ -1,8 +1,6 @@
 package net.mcreator.uranium.procedures;
 
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.core.BlockPos;
+import net.neoforged.bus.api.Event;
 
 public class RcshaperprogressProcedure {
 	public static double execute(LevelAccessor world, double x, double y, double z) {

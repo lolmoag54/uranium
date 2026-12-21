@@ -3,13 +3,13 @@
   "_type": "item",
   "definition": {
     "renderType": 0,
-    "texture": "processor",
+    "texture": "control_unit",
     "customModelName": "Normal",
     "guiTexture": "",
     "customProperties": {},
     "states": [],
     "animations": [],
-    "name": "Prossesor",
+    "name": "ControlUnit",
     "rarity": "COMMON",
     "creativeTabs": [
       "CUSTOM:Uraniumcreativetab"
