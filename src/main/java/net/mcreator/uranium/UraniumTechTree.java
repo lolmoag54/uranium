@@ -163,8 +163,9 @@ public final class UraniumTechTree {
             add("ta_leggings", "thorium_armor_leggings", "Thorium leggings", "Thorium armor: between iron and diamond.", 9, 7, EQUIPEMENT, SYS_THORIUM, "th_ingot");
             add("ta_boots", "thorium_armor_boots", "Thorium boots", "Thorium armor: between iron and diamond.", 9, 8, EQUIPEMENT, SYS_THORIUM, "th_ingot");
 
-            // Boss Thorium-Uranium : noeud bonus (non bloquant tant que le boss n'a pas de spawn naturel en survie).
-            bonusKill("thorium_boss", "thoriumboss_spawn_egg", "Thorium-Uranium link", "Optional boss. Defeat it to complete the Thorium bonus.", 8, 1, NUCLEAIRE, SYS_THORIUM, "thoriumboss", "th_ingot");
+            // Boss Thorium-Uranium : bonus, invoque avec la balise de fusion (2026-12-22, moteur : UraniumBosses).
+            bonus("fusion_beacon", "fusion_beacon", "Fusion beacon", "Use it on the ground, in the open, to call the Thorium-Uranium link. You get it back if the boss leaves.", 8, 2, NUCLEAIRE, SYS_THORIUM, "th_ingot");
+            bonusKill("thorium_boss", "thoriumboss_spawn_egg", "Thorium-Uranium link", "Optional boss, called with a fusion beacon. Jump over the shockwaves, and lure its charge into a wall to stun it.", 8, 1, NUCLEAIRE, SYS_THORIUM, "thoriumboss", "fusion_beacon");
 
             // Branche Radium : Pechblende -> Poudre -> Séparateur -> Concentré -> Unité -> Cristalliseur
             
@@ -207,7 +208,7 @@ public final class UraniumTechTree {
             bonus("st_cable", "storage_cable", "Storage cable", "Links storage devices to the controller. Does not carry FE.", 10, 6, MATIERE, SYS_RADIUM, "st_controller");
             bonus("st_drive", "storage_drive", "Storage drive", "Holds 10 storage cells. Priority with the network tool.", 11, 5, MACHINE, SYS_RADIUM, "st_controller");
             bonus("st_cell", "item_cell_1k", "Storage cells", "Item cells 1k to 64k (63 types), fluid cells 1k to 16k (5 types).", 11, 6, MATIERE, SYS_RADIUM, "st_drive");
-            bonus("st_terminal", "storage_terminal", "Storage terminal", "Search (@mod, #tag), sort, take and store everything.", 12, 5, MACHINE, SYS_RADIUM, "st_drive");
+            bonus("st_terminal", "storage_terminal", "Storage terminal", "Search (@mod, #tag), sort, take and store everything. Built-in 3x3 crafting grid fed by the network.", 12, 5, MACHINE, SYS_RADIUM, "st_drive");
             bonus("st_bus", "import_bus", "Buses", "Import, export and storage buses, with filters and priority.", 12, 6, MACHINE, SYS_RADIUM, "st_drive");
             bonus("st_workbench", "cell_workbench", "Cell workbench", "Partition a cell, add equal distribution or overflow void cards.", 12, 7, MACHINE, SYS_RADIUM, "st_cell");
             bonus("st_wireless", "wireless_access_point", "Wireless access", "Access point + wireless terminal. Range cards add 16 blocks each.", 13, 5, MACHINE, SYS_RADIUM, "st_terminal");
@@ -274,7 +275,10 @@ public final class UraniumTechTree {
             add("reactor", "reactor", "Fission reactor", "We need a reactor now?", 10, 12, NUCLEAIRE, SYS_URANIUM, "fuelrod", "concrete");
             add("spent", "spentfuelrod", "Spent fuel rod", "Waste from the reactor.", 11, 11, NUCLEAIRE, SYS_URANIUM, "reactor");
 
-            kill("gate_uranium", "poissonchatte_spawn_egg", "Mutated catfish hunt", "Defeat a mutated catfish to unlock the plastics tier.", 12, 11, NUCLEAIRE, SYS_URANIUM, "poissonchatte", "spent");
+            // Boss de fin du systeme Uranium (2026-12-22) : Vaelkor remplace le poisson-chat. L'id du noeud ne change pas : la progression des joueurs est gardee.
+            bonus("meltdown_sigil", "meltdown_sigil", "Meltdown sigil", "Use it on the ground, in the open, to call Vaelkor. You get it back if he leaves.", 11, 13, NUCLEAIRE, SYS_URANIUM, "spent");
+            kill("gate_uranium", "vaelkor_spawn_egg", "Vaelkor, the Meltdown Knight", "Boss. Call him with a meltdown sigil and defeat him to unlock the plastics tier.", 12, 11, NUCLEAIRE, SYS_URANIUM, "vaelkor", "meltdown_sigil");
+            bonus("vaelkor_sword", "vaelkor_greatsword", "Vaelkor's greatsword", "Dropped by Vaelkor, one per player. Right click: corium wave.", 12, 9, EQUIPEMENT, SYS_URANIUM, "gate_uranium");
 
             // Outils & Armures Uranium appauvri (colonne 8, rangées 4..8)
             add("u_pickaxe", "uranium_pickaxe", "Uranium pickaxe", "Uranium pickaxe.", 8, 4, EQUIPEMENT, SYS_URANIUM, "depleted");
@@ -421,7 +425,9 @@ public final class UraniumTechTree {
                     drop("minecraft:cod", 1, 2, 100), drop("fissionwaste", 1, 1, 30));
             mob("crystalstag", "Crystal stag", "crystalstag_spawn_egg", "Rideable; tempted by raw radium ore.",
                     drop("radiferouscrystal", 1, 2, 50));
-            mob("thoriumboss", "Thorium-Uranium link", "thoriumboss_spawn_egg", "Boss (WIP). No natural spawn yet.",
+            mob("vaelkor", "Vaelkor", "vaelkor_spawn_egg", "Boss. Called with a meltdown sigil.",
+                    drop("vaelkor_greatsword", 1, 1, 100), drop("enricheduranium", 8, 8, 100), drop("fuelrod", 2, 2, 100));
+            mob("thoriumboss", "Thorium-Uranium link", "thoriumboss_spawn_egg", "Boss. Called with a fusion beacon.",
                     drop("enricheduranium", 4, 4, 100));
         }
 
@@ -625,6 +631,7 @@ public final class UraniumTechTree {
             "bismuth_target_recipe", "poloniumingottoblock_recipe", "poloniumblocktoingot_recipe",
             "polonium_armor_helmet_recipe", "polonium_armor_body_recipe", "polonium_armor_leggings_recipe", "polonium_armor_boots_recipe",
             "polonium_pickaxe_recipe", "polonium_axe_recipe", "polonium_sword_recipe", "polonium_shovel_recipe", "polonium_hoe_recipe",
+            "meltdown_sigil_recipe", "fusion_beacon_recipe", // 2026-12-22 : objets d'invocation des boss
             "irradiationchannel_recipe", "poloniumdissolver_recipe", "depositioncell_recipe", "sublimationfurnace_recipe",
             // 2026-12-14 : plastique (UM-8)
             "asphalt_recipe", "plasticblock_recipe", "plasticblocktosheet_recipe", "polymerizationcatalyst_recipe", "geigercounter_recipe",
@@ -1096,16 +1103,14 @@ public final class UraniumTechTree {
 
             @SubscribeEvent
             public static void onKill(LivingDeathEvent e) {
-                ServerPlayer sp = e.getSource().getEntity() instanceof ServerPlayer p ? p : null;
                 String type = BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType()).toString();
-                if (sp == null) {
-                    // Mort scenarisee du boss Thorium : il se tue lui-meme (DamageTypes.GENERIC),
-                    // donc on credite le joueur le plus proche pour que le noeud bonus puisse se debloquer.
-                    if (!TechTree.full("thoriumboss").equals(type)) return;
-                    sp = e.getEntity().level().getEntitiesOfClass(ServerPlayer.class, e.getEntity().getBoundingBox().inflate(40.0)).stream()
-                            .min(Comparator.comparingDouble(pl -> pl.distanceToSqr(e.getEntity()))).orElse(null);
-                    if (sp == null) return;
-                }
+                // Boss : tous les joueurs du combat sont credites, pas seulement celui qui donne le dernier coup.
+                if (TechTree.full("thoriumboss").equals(type) || TechTree.full("vaelkor").equals(type)) {
+                    for (ServerPlayer pl : e.getEntity().level().getEntitiesOfClass(ServerPlayer.class, e.getEntity().getBoundingBox().inflate(48.0))) if (!pl.isSpectator()) credit(pl, type);
+                } else if (e.getSource().getEntity() instanceof ServerPlayer p) credit(p, type);
+            }
+
+            private static void credit(ServerPlayer sp, String type) {
                 Set<String> have = new LinkedHashSet<>(sp.getData(UNLOCKED));
                 boolean changed = false;
                 for (TechNode n : TechTree.BY_ID.values()) {
@@ -3439,7 +3444,7 @@ public final class UraniumTechTree {
                 Draw.round(g, dx, top, dx + dw, bottom, Draw.alpha(TechTreeScreen.PANEL_LINE, open));
                 Draw.round(g, dx + 1, top + 1, dx + dw - 1, bottom - 1, Draw.alpha(TechTreeScreen.PANEL, 0.97f * open));
                 int cx = dx + 12 + slide, cy = top + 12;
-                boolean boss = mob.id().equals("thoriumboss");
+                boolean boss = mob.id().equals("thoriumboss") || mob.id().equals("vaelkor");
                 boolean big = dw >= 232 && bottom - cy >= 140;
                 int pw = big ? Math.min(106, Math.max(76, dw / 3)) : 40;
                 int ph = big ? Math.min(112, Math.max(84, bottom - cy - 92)) : 40;
@@ -3743,7 +3748,10 @@ public final class UraniumTechTree {
                 "encapsulating", "xrf", "cooling_pool", "reprocessing", "calcination", "lead_table", "reactor",
                 "th_grinder", "th_vat", "th_dryer", "th_furnace",
                 "po_channel", "po_dissolver", "po_cell", "po_furnace",
-                "pl_extractor", "pl_column", "pl_cracker", "pl_reactor");
+                "pl_extractor", "pl_column", "pl_cracker", "pl_reactor",
+                // 2026-12-17 (retour de Paul) : le stockage et l'autocraft ont aussi leur guide "How it works"
+                "st_controller", "st_cable", "st_drive", "st_cell", "st_terminal", "st_bus", "st_workbench", "st_wireless",
+                "st_pattern", "st_encoder", "st_assembler");
 
         static boolean hasPonder(TechNode n) { return n != null && MACHINES.contains(n.id()); }
 
@@ -3819,6 +3827,13 @@ public final class UraniumTechTree {
                 case "pl_column": return plColumnScene();
                 case "pl_cracker": return plCrackerScene();
                 case "pl_reactor": return plReactorScene();
+                case "st_controller", "st_cable", "st_drive", "st_cell": return stNetworkScene();
+                case "st_terminal": return stTerminalScene();
+                case "st_bus": return stBusScene();
+                case "st_workbench": return stWorkbenchScene();
+                case "st_wireless": return stWirelessScene();
+                case "st_pattern", "st_encoder": return stEncoderScene();
+                case "st_assembler": return stAssemblerScene();
                 default: return new Scene().step(n.desc()).put(n.id(), 2, 1, 1);
             }
         }
@@ -4052,6 +4067,113 @@ public final class UraniumTechTree {
                             .cycle(3.2f));
             s.step("Melt the pellets in a furnace to get plastic sheets: hazmat suit, Geiger counter and plastic blocks.")
                     .at(2, 1, 1).flow("pl_pellets", 1, 2f, 1.4f, 1f, 2.8f, 2.2f, 1.6f, 3.6f, 1.3f, 1.8f);
+            return s;
+        }
+
+        // ---- Stockage et autocraft (2026-12-17) ---------------------------------------------
+        // Pas de texture de GUI (les interfaces du stockage sont dessinees par le code) : installation 3D + explications.
+        // Disposition commune : controleur (2,1,1) alimente, lecteur (3,1,1), terminal (1,1,1).
+        private static Scene stBase(Scene s, String text) {
+            powered(s, "st_controller", text);
+            return s;
+        }
+
+        private static Scene stNetworkScene() {
+            Scene s = new Scene()
+                    .step("The storage controller is the heart of the network. Every storage block linked to it shares the same items and fluids.")
+                    .at(2, 1, 1).put("st_controller", 2, 1, 1);
+            stBase(s, "Power it with FE through normal energy cables: 2 FE/t, plus a little per drive, bus, terminal and assembler. Without power the whole network goes offline.");
+            s.step("Storage blocks connect when they touch, or through storage cables. Storage cables only carry the network, not FE.")
+                    .at(3, 1, 0).put("st_drive", 3, 1, 1, 0.1f).put("st_cable", 3, 1, 0, 0.3f).put("st_cable", 4, 1, 0, 0.45f);
+            s.step("The storage drive holds 10 storage cells. Right-click it and put the cells in; a green, yellow or red dot shows how full each cell is.")
+                    .at(3, 1, 1).flow("item_cell_1k", 2, 4.2f, 1.6f, 2.4f, 3.6f, 1.6f, 1.6f, 3.5f, 1.4f, 1.5f);
+            s.step("Item cells 1k, 4k, 16k and 64k count bytes: up to 63 item types each. Fluid cells 1k to 16k hold up to 5 fluids. Several drives add their space together.")
+                    .at(3, 1, 1).flow("fluid_cell_1k", 1, 4.2f, 1.6f, 2.4f, 3.6f, 1.6f, 1.6f, 3.5f, 1.4f, 1.5f);
+            s.step("Add a storage terminal to see and use everything (see its own guide). The network tool shows the status, energy and space of a network.")
+                    .at(1, 1, 1).put("st_terminal", 1, 1, 1, 0.1f);
+            return s;
+        }
+
+        private static Scene stTerminalScene() {
+            Scene s = new Scene()
+                    .step("The storage terminal is the window on the network: every item and fluid of every cell, in one list.")
+                    .at(1, 1, 1).put("st_controller", 2, 1, 1).put("st_drive", 3, 1, 1).put("st_terminal", 1, 1, 1, 0.2f);
+            s.step("Left side: left-click takes a stack, right-click half, shift-click sends it to your inventory. Click with an item in hand to store it. Empty bucket on a fluid: 1000 mB.")
+                    .at(1, 1, 1).flow("minecraft:iron_ingot", 2, 1.5f, 1.6f, 1.5f, 1.2f, 2.2f, 2.4f, 0.6f, 1.6f, 3.4f);
+            s.step("Search by name, @mod or #tag. The sort button switches between name, count and mod. Store inventory sends your whole inventory (not the hotbar) to the network.")
+                    .at(1, 1, 1);
+            s.step("Right side: a crafting table that works with the network. Put items from the list in the 3x3 grid and take the result. Each used ingredient is refilled from the network.")
+                    .at(1, 1, 1).flow("minecraft:oak_planks", 1, 1.5f, 1.6f, 1.5f, 1.4f, 2.4f, 2.2f).flow("minecraft:stick", 1, 1.4f, 2.4f, 2.2f, 0.6f, 1.6f, 3.4f);
+            s.step("Shift-click the result to craft a whole stack in one go. Alt+click an item (or search a name and click a blue-corner item) to place its recipe with ingredients from the network. Clear puts the grid back.")
+                    .at(1, 1, 1);
+            s.step("With crafting assemblers and encoded patterns, orange-corner items can be autocrafted: set the amount on the right and Ctrl+click them. Messages show in the terminal, not in the chat.")
+                    .at(2, 2, 1).put("st_assembler", 2, 2, 1, 0.2f);
+            return s;
+        }
+
+        private static Scene stBusScene() {
+            Scene s = new Scene()
+                    .step("Buses link the network to normal containers. They face the container they work on.")
+                    .at(2, 1, 1).put("st_controller", 2, 1, 1).put("st_drive", 3, 1, 1)
+                    .put("import_bus", 1, 1, 1, 0.2f).put("minecraft:chest", 0, 1, 1, 0.35f);
+            s.step("Import bus: pulls the items of the container into the network, a few at a time. Put it on a furnace or a machine output to collect its products.")
+                    .at(1, 1, 1).flow("minecraft:iron_ingot", 2, 0.5f, 1.6f, 1.5f, 1.5f, 1.6f, 1.5f, 2.5f, 1.6f, 1.5f);
+            s.step("Export bus: pushes the item set in its filter from the network into the container. Good to feed machines automatically.")
+                    .at(2, 1, 3).put("export_bus", 2, 1, 2, 0.1f).put("minecraft:chest", 2, 1, 3, 0.25f)
+                    .flow("minecraft:coal", 2, 2.5f, 1.6f, 1.5f, 2.5f, 1.6f, 2.5f, 2.5f, 1.6f, 3.5f);
+            s.step("Storage bus: the container's content becomes part of the network, as if it were a cell. Useful for a big chest or a barrel wall.")
+                    .at(3, 1, 0).put("storage_bus", 3, 1, 0, 0.1f).put("minecraft:barrel", 4, 1, 0, 0.25f);
+            s.step("Right-click a bus: 9 filter slots (click with an item to set, empty-handed to clear), whitelist or blacklist, and a priority from -9 to 9. Higher priority is filled and used first.")
+                    .at(1, 1, 1);
+            return s;
+        }
+
+        private static Scene stWorkbenchScene() {
+            Scene s = new Scene()
+                    .step("The cell workbench sets up a storage cell. It is not part of the network: place it anywhere.")
+                    .at(2, 1, 1).put("st_workbench", 2, 1, 1);
+            s.step("Put a cell in the left slot. The 18 ghost slots are its partition: click with an item to allow only that type in the cell. From cell copies what the cell already holds.")
+                    .at(2, 1, 1).flow("item_cell_4k", 1, 0.5f, 1.6f, 1.5f, 1.5f, 1.6f, 1.5f, 2.3f, 1.5f, 1.5f);
+            s.step("Equal puts an equal distribution card in the cell: every partition type gets the same space. Void puts an overflow card: extra items of the partition are destroyed when the cell is full. Both use a card from your inventory.")
+                    .at(2, 1, 1).flow("equal_distribution_card", 1, 0.5f, 1.6f, 1.5f, 2.3f, 1.5f, 1.5f)
+                    .flow("overflow_card", 1, 4.5f, 1.6f, 1.5f, 2.7f, 1.5f, 1.5f);
+            return s;
+        }
+
+        private static Scene stWirelessScene() {
+            Scene s = new Scene()
+                    .step("The wireless access point lets a wireless terminal reach the network from a distance.")
+                    .at(2, 1, 1).put("st_controller", 2, 1, 1).put("st_drive", 3, 1, 1).put("wireless_access_point", 2, 2, 1, 0.2f);
+            s.step("Right-click the access point with the wireless terminal to link it. Then right-click in the air anywhere in range to open the terminal.")
+                    .at(2, 2, 1).flow("wireless_terminal", 1, 0.5f, 2.2f, 2.5f, 1.5f, 2.6f, 1.8f, 2.4f, 2.6f, 1.5f);
+            s.step("Base range: 32 blocks. Each range card put in the access point (right-click with it) adds 16 blocks, 4 cards at most. Sneak-right-click empty-handed to take them back. Same dimension only.")
+                    .at(2, 2, 1).flow("range_card", 3, 4.5f, 2.2f, 2.5f, 3.5f, 2.6f, 1.8f, 2.6f, 2.6f, 1.5f);
+            return s;
+        }
+
+        private static Scene stEncoderScene() {
+            Scene s = new Scene()
+                    .step("Autocraft starts with patterns. A blank pattern stores one crafting table recipe once it is encoded.")
+                    .at(2, 1, 1).put("st_encoder", 2, 1, 1).flow("blank_pattern", 1, 0.5f, 1.6f, 1.5f, 1.5f, 1.6f, 1.5f, 2.3f, 1.5f, 1.5f);
+            s.step("Open the pattern encoder. In the 3x3 ghost grid on the left, click with an item to place a copy (nothing is used). The middle slot shows the result if the recipe is valid.")
+                    .at(2, 1, 1);
+            s.step("Put a blank pattern in the top right slot and press Encode: the encoded pattern comes out in the bottom right slot. Its tooltip shows the result and the ingredients.")
+                    .at(2, 1, 1).flow("encoded_pattern", 1, 2.5f, 1.6f, 1.5f, 3.4f, 1.8f, 2.4f, 4.2f, 1.6f, 3.2f);
+            s.step("Load copies the recipe of an encoded pattern back into the grid to change it; Clear empties the grid. Then put the patterns in a crafting assembler.")
+                    .at(3, 1, 2).put("st_assembler", 3, 1, 2, 0.2f);
+            return s;
+        }
+
+        private static Scene stAssemblerScene() {
+            Scene s = new Scene()
+                    .step("The crafting assembler joins the storage network and holds 9 encoded patterns. Each assembler is one more worker.")
+                    .at(3, 1, 1).put("st_controller", 2, 1, 1).put("st_drive", 1, 1, 1).put("st_assembler", 3, 1, 1, 0.2f).put("st_terminal", 2, 2, 1, 0.3f);
+            s.step("Put encoded patterns in it. In the storage terminal, the items of the patterns get an orange corner, even when you have none.")
+                    .at(3, 1, 1).flow("encoded_pattern", 3, 4.5f, 1.8f, 2.5f, 3.5f, 1.6f, 1.5f);
+            s.step("Set the amount on the right of the terminal and Ctrl+click (or middle-click) an orange item. Sub-crafts are planned too: a stick pattern uses the plank pattern if you only have logs.")
+                    .at(2, 2, 1).flow("minecraft:oak_log", 2, 1.5f, 1.6f, 1.5f, 3.5f, 1.6f, 1.5f).flow("minecraft:stick", 2, 3.5f, 1.6f, 1.5f, 1.5f, 1.6f, 1.5f);
+            s.step("Speed: one step per assembler every half second (8 at most). Energy: 20 FE per step from the controller. If something is missing, the terminal says what and how much; nothing is lost.")
+                    .at(3, 1, 1);
             return s;
         }
 

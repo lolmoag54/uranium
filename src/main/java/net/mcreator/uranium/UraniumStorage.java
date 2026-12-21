@@ -265,6 +265,7 @@ public final class UraniumStorage {
     public static void payloads(RegisterPayloadHandlersEvent e) {
         var r = e.registrar("storage1");
         r.playToClient(TerminalSync.TYPE, TerminalSync.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientData.accept(p)));
+        r.playToClient(TerminalRecipes.TYPE, TerminalRecipes.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientData.acceptRecipes(p)));
         r.playToServer(TerminalAction.TYPE, TerminalAction.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer sp && sp.containerMenu instanceof TerminalMenu tm) tm.handle(sp, p);
         }));
@@ -992,6 +993,107 @@ public final class UraniumStorage {
         }
     }
 
+    // Recettes d'etabli (table de craft du terminal) : objets craftables et disposition 3x3 des ingredients.
+    static final class Recipes {
+        static Object cacheKey;
+        static List<String> cache = List.of();
+
+        static boolean produces(CraftingRecipe cr, Item it) {
+            for (net.minecraft.world.item.crafting.display.RecipeDisplay d : cr.display()) {
+                net.minecraft.world.item.crafting.display.SlotDisplay r = d.result();
+                if (r instanceof net.minecraft.world.item.crafting.display.SlotDisplay.ItemStackSlotDisplay(ItemStackTemplate t) && t.item().value() == it) return true;
+                if (r instanceof net.minecraft.world.item.crafting.display.SlotDisplay.ItemSlotDisplay(var h) && h.value() == it) return true;
+            }
+            return false;
+        }
+
+        static Item output(CraftingRecipe cr) {
+            for (net.minecraft.world.item.crafting.display.RecipeDisplay d : cr.display()) {
+                net.minecraft.world.item.crafting.display.SlotDisplay r = d.result();
+                if (r instanceof net.minecraft.world.item.crafting.display.SlotDisplay.ItemStackSlotDisplay(ItemStackTemplate t)) return t.item().value();
+                if (r instanceof net.minecraft.world.item.crafting.display.SlotDisplay.ItemSlotDisplay(var h)) return h.value();
+            }
+            return null;
+        }
+
+        // Grille 3x3 (index x + 3y) ou null pour les recettes speciales (feux d'artifice, teintures...).
+        static List<Optional<net.minecraft.world.item.crafting.Ingredient>> layout(CraftingRecipe cr) {
+            List<Optional<net.minecraft.world.item.crafting.Ingredient>> g = new ArrayList<>(Collections.nCopies(9, Optional.empty()));
+            if (cr instanceof net.minecraft.world.item.crafting.ShapedRecipe s) {
+                int w = s.getWidth(), h = s.getHeight();
+                if (w > 3 || h > 3) return null;
+                List<Optional<net.minecraft.world.item.crafting.Ingredient>> in = s.getIngredients();
+                for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) g.set(x + y * 3, in.get(x + y * w));
+                return g;
+            }
+            if (cr instanceof net.minecraft.world.item.crafting.ShapelessRecipe) {
+                List<net.minecraft.world.item.crafting.Ingredient> in = cr.placementInfo().ingredients();
+                if (in.isEmpty() || in.size() > 9) return null;
+                for (int i = 0; i < in.size(); i++) g.set(i, Optional.of(in.get(i)));
+                return g;
+            }
+            return null;
+        }
+
+        static List<String> outputs(ServerLevel l) {
+            var rm = l.getServer().getRecipeManager();
+            if (rm == cacheKey) return cache;
+            TreeSet<String> out = new TreeSet<>();
+            for (RecipeHolder<?> h : rm.getRecipes()) {
+                if (!(h.value() instanceof CraftingRecipe cr) || layout(cr) == null) continue;
+                Item it = output(cr);
+                if (it != null && it != Items.AIR) out.add(BuiltInRegistries.ITEM.getKey(it).toString());
+            }
+            cacheKey = rm;
+            cache = new ArrayList<>(out);
+            return cache;
+        }
+
+        static List<Optional<net.minecraft.world.item.crafting.Ingredient>> find(ServerLevel l, Item it, Map<Key, Long> avail) {
+            List<Optional<net.minecraft.world.item.crafting.Ingredient>> best = null;
+            int bestOk = -1;
+            for (RecipeHolder<?> h : l.getServer().getRecipeManager().getRecipes()) {
+                if (!(h.value() instanceof CraftingRecipe cr) || !produces(cr, it)) continue;
+                List<Optional<net.minecraft.world.item.crafting.Ingredient>> lay = layout(cr);
+                if (lay == null) continue;
+                Map<Key, Long> left = new HashMap<>(avail);
+                int ok = 0, need = 0;
+                for (Optional<net.minecraft.world.item.crafting.Ingredient> o : lay) {
+                    if (o.isEmpty()) continue;
+                    need++;
+                    Key k = pick(o.get(), left);
+                    if (k != null) {
+                        ok++;
+                        left.merge(k, -1L, Long::sum);
+                    }
+                }
+                if (ok == need) return lay;
+                if (ok > bestOk) { bestOk = ok; best = lay; }
+            }
+            return best;
+        }
+
+        // L'objet du reseau qui convient a l'ingredient (le plus abondant).
+        static Key pick(net.minecraft.world.item.crafting.Ingredient ing, Map<Key, Long> avail) {
+            Key best = null;
+            long bc = 0;
+            for (Map.Entry<Key, Long> e : avail.entrySet())
+                if (e.getValue() > bc && ing.test(e.getKey().proto)) { best = e.getKey(); bc = e.getValue(); }
+            return best;
+        }
+
+        static String name(net.minecraft.world.item.crafting.Ingredient ing) {
+            return ing.items().findFirst().map(h -> new ItemStack(h.value()).getHoverName().getString()).orElse("?");
+        }
+    }
+
+    // Message pour le joueur sans passer par le chat (2026-12-17, demande de Paul) : dans le terminal s'il est ouvert,
+    // sinon dans la barre d'action au-dessus de la hotbar.
+    static void tellPlayer(ServerPlayer p, Component c) {
+        if (p.containerMenu instanceof TerminalMenu tm) tm.say(c);
+        else p.sendOverlayMessage(c);
+    }
+
     // ===================================================================== autocraft
     public static final class Crafting {
         static final int MAX_STEPS = 4096, MAX_JOBS = 8, FE_PER_STEP = 20;
@@ -1090,7 +1192,7 @@ public final class UraniumStorage {
 
         static void tell(ServerLevel level, Job j, Component c) {
             ServerPlayer p = level.getServer().getPlayerList().getPlayer(j.player);
-            if (p != null) p.sendSystemMessage(c);
+            if (p != null) tellPlayer(p, c);
         }
 
         // Appele par le controleur principal alimente, a chaque tick.
@@ -1361,7 +1463,7 @@ public final class UraniumStorage {
             consume(e);
             if (sp != null) {
                 held.set(BINDING, new Binding(level.dimension().identifier().toString(), pos.asLong()));
-                sp.sendSystemMessage(Component.literal("Wireless terminal linked to this access point."));
+                sp.sendOverlayMessage(Component.literal("Wireless terminal linked to this access point."));
             }
             return;
         }
@@ -1376,7 +1478,7 @@ public final class UraniumStorage {
                         break;
                     }
                 }
-                sp.sendSystemMessage(Component.literal("Wireless range: " + range(ap) + " blocks (" + rangeCards(ap) + "/" + ap.getContainerSize() + " range cards)"));
+                sp.sendOverlayMessage(Component.literal("Wireless range: " + range(ap) + " blocks (" + rangeCards(ap) + "/" + ap.getContainerSize() + " range cards)"));
             }
             return;
         }
@@ -1422,7 +1524,7 @@ public final class UraniumStorage {
                         }
                         be.setChanged();
                     }
-                    sp.sendSystemMessage(Component.literal("Wireless range: " + range(ap) + " blocks. Right-click with a range card to extend it, sneak to take them back."));
+                    sp.sendOverlayMessage(Component.literal("Wireless range: " + range(ap) + " blocks. Right-click with a range card to extend it, sneak to take them back."));
                 }
             }
             default -> {}
@@ -1438,13 +1540,13 @@ public final class UraniumStorage {
         if (!(e.getEntity() instanceof ServerPlayer sp)) return;
         Binding b = s.get(BINDING);
         if (b == null) {
-            sp.sendSystemMessage(Component.literal("Link it first: right-click a wireless access point."));
+            sp.sendOverlayMessage(Component.literal("Link it first: right-click a wireless access point."));
             return;
         }
         BlockPos ap = BlockPos.of(b.pos());
         String why = TerminalMenu.wirelessProblem(sp, ap, b.dim());
         if (why != null) {
-            sp.sendSystemMessage(Component.literal(why).withStyle(ChatFormatting.RED));
+            sp.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
             return;
         }
         TerminalMenu.open(sp, ap, true, s.getHoverName());
@@ -1455,7 +1557,7 @@ public final class UraniumStorage {
         if (pl.isShiftKeyDown() && be != null && (r == Role.DRIVE || r == Role.BUS)) {
             int p = (partOf(be).priority() + 1) % 10;
             savePart(be, partOf(be).withPriority(p));
-            pl.sendSystemMessage(Component.literal("Priority set to " + p + " (higher is filled first)"));
+            pl.sendOverlayMessage(Component.literal("Priority set to " + p + " (higher is filled first)"));
             return;
         }
         Network n = Networks.get(level, pos);
@@ -1764,7 +1866,7 @@ public final class UraniumStorage {
                     return;
                 }
             }
-            p.sendSystemMessage(Component.literal("You need a " + card.getName(new ItemStack(card)).getString() + " in your inventory.").withStyle(ChatFormatting.RED));
+            p.sendOverlayMessage(Component.literal("You need a " + card.getName(new ItemStack(card)).getString() + " in your inventory.").withStyle(ChatFormatting.RED));
         }
 
         @Override public boolean stillValid(Player p) { return cellSlot.stillValid(p); }
@@ -1831,10 +1933,10 @@ public final class UraniumStorage {
             this.inv = c;
             this.grid = grid;
             this.be = be;
-            for (int i = 0; i < 9; i++) addSlot(new GhostSlot(grid, i, 30 + (i % 3) * 18, 17 + (i / 3) * 18));
-            addSlot(new GhostSlot(preview, 0, 94, 35));
-            addSlot(new FilterSlot(c, 0, 134, 17, s -> is(s, BLANK_PATTERN) || is(s, ENCODED_PATTERN)));
-            addSlot(new FilterSlot(c, 1, 134, 53, s -> false));
+            for (int i = 0; i < 9; i++) addSlot(new GhostSlot(grid, i, 8 + (i % 3) * 18, 17 + (i / 3) * 18));
+            addSlot(new GhostSlot(preview, 0, 82, 35));
+            addSlot(new FilterSlot(c, 0, 152, 17, s -> is(s, BLANK_PATTERN) || is(s, ENCODED_PATTERN)));
+            addSlot(new FilterSlot(c, 1, 152, 53, s -> false));
             addPlayerSlots(this, pinv, 8, 84, this::addSlot);
             if (be != null) updatePreview();
         }
@@ -1935,12 +2037,21 @@ public final class UraniumStorage {
     }
 
     public static final class TerminalMenu extends AbstractContainerMenu {
-        static final int ROWS = 6;
+        // Mise en page (2026-12-17) : grille du reseau a gauche, table de craft 3x3 a droite (panneau de 106 px),
+        // inventaire du joueur en bas a gauche. Tout est dans le cadre de l'interface.
+        static final int ROWS = 6, PY = 20 + ROWS * 18 + 36, CX = 200, CY = 20, RX = 278, RY = 38;
+        static final int GRID0 = 36, RESULT = 45;
         final BlockPos pos;
         final boolean wireless;
         final Player player;
+        final net.minecraft.world.inventory.TransientCraftingContainer craft;
+        final net.minecraft.world.inventory.ResultContainer result = new net.minecraft.world.inventory.ResultContainer();
         int syncTimer;
         int lastHash = 1;
+        boolean sentRecipes;
+        String msg = "";
+        int msgCol = 0xFF404040;
+        long msgUntil;
 
         public TerminalMenu(int id, Inventory inv, net.minecraft.network.FriendlyByteBuf buf) { this(id, inv, buf.readBlockPos(), buf.readBoolean()); }
 
@@ -1949,7 +2060,133 @@ public final class UraniumStorage {
             this.pos = pos;
             this.wireless = wireless;
             this.player = inv.player;
-            addPlayerSlots(this, inv, 8, 20 + ROWS * 18 + 16, this::addSlot);
+            addPlayerSlots(this, inv, 8, PY, this::addSlot);
+            craft = new net.minecraft.world.inventory.TransientCraftingContainer(this, 3, 3);
+            for (int i = 0; i < 9; i++) addSlot(new Slot(craft, i, CX + (i % 3) * 18, CY + (i / 3) * 18));
+            addSlot(new TermResultSlot(inv.player, RX, RY));
+        }
+
+        // Case resultat : apres chaque craft, les cases de la grille qui se sont videes sont remplies depuis le reseau
+        // (meme objet), et les restes (seau vide...) partent dans le reseau.
+        final class TermResultSlot extends net.minecraft.world.inventory.ResultSlot {
+            TermResultSlot(Player p, int x, int y) { super(p, craft, result, 0, x, y); }
+
+            @Override
+            public void onTake(Player p, ItemStack carried) {
+                ItemStack[] before = new ItemStack[9];
+                for (int i = 0; i < 9; i++) {
+                    ItemStack s = craft.getItem(i);
+                    before[i] = s.isEmpty() ? ItemStack.EMPTY : s.copyWithCount(1);
+                }
+                super.onTake(p, carried);
+                if (p instanceof ServerPlayer) refill(before);
+            }
+        }
+
+        void refill(ItemStack[] before) {
+            Network n = net(player);
+            if (!n.online()) return;
+            for (int i = 0; i < 9; i++) {
+                if (before[i].isEmpty()) continue;
+                ItemStack cur = craft.getItem(i);
+                if (!cur.isEmpty() && !ItemStack.isSameItemSameComponents(cur, before[i])) {
+                    ItemStack rest = n.insertStack(cur.copy());
+                    if (!rest.isEmpty() && !player.getInventory().add(rest)) player.drop(rest, false);
+                    craft.setItem(i, ItemStack.EMPTY);
+                    cur = ItemStack.EMPTY;
+                }
+                if (cur.isEmpty()) {
+                    Key k = new Key(before[i]);
+                    if (n.extract(k, 1, false) == 1) craft.setItem(i, k.proto.copy());
+                }
+            }
+        }
+
+        @Override
+        public void slotsChanged(Container c) {
+            super.slotsChanged(c);
+            if (c == craft) updateResult();
+        }
+
+        void updateResult() {
+            if (!(player.level() instanceof ServerLevel sl)) return;
+            CraftingInput in = craft.asCraftInput();
+            ItemStack out = ItemStack.EMPTY;
+            if (!in.isEmpty()) {
+                Optional<RecipeHolder<CraftingRecipe>> r = sl.recipeAccess().getRecipeFor(RecipeType.CRAFTING, in, sl);
+                if (r.isPresent()) {
+                    ItemStack a = r.get().value().assemble(in);
+                    if (a.isItemEnabled(sl.enabledFeatures())) out = a;
+                }
+            }
+            result.setItem(0, out);
+        }
+
+        // Vide la grille dans le reseau (ou l'inventaire si le reseau est plein / hors ligne).
+        void returnGrid(Player p) {
+            Network n = net(p);
+            for (int i = 0; i < 9; i++) {
+                ItemStack s = craft.removeItemNoUpdate(i);
+                if (s.isEmpty()) continue;
+                if (n.online()) s = n.insertStack(s);
+                if (!s.isEmpty() && !p.getInventory().add(s)) p.drop(s, false);
+            }
+            updateResult();
+        }
+
+        @Override
+        public void removed(Player p) {
+            super.removed(p);
+            if (p instanceof ServerPlayer) returnGrid(p);
+        }
+
+        void say(Component c) {
+            msg = c.getString();
+            var col = c.getStyle().getColor();
+            int v = col == null ? -1 : col.getValue();
+            msgCol = v == 0xFF5555 ? 0xFFB02020 : v == 0x55FF55 ? 0xFF207020 : 0xFF303060;
+            msgUntil = player.level().getGameTime() + 400;
+            syncTimer = 10;
+        }
+
+        // Remplit la grille avec la recette de l'objet : son motif s'il en a un, sinon une recette d'etabli,
+        // en prenant les ingredients dans le reseau (on prefere la recette dont tout est disponible).
+        void fillGrid(ServerPlayer sp, Network n, ItemStack want) {
+            returnGrid(sp);
+            Map<Key, Long> avail = n.contents();
+            PatternData pat = n.patterns().get(new Key(want));
+            List<Optional<net.minecraft.world.item.crafting.Ingredient>> lay = null;
+            List<ItemStack> exact = pat != null ? pat.grid() : null;
+            if (exact == null) {
+                lay = Recipes.find((ServerLevel) sp.level(), want.getItem(), avail);
+                if (lay == null) {
+                    say(Component.literal("No crafting table recipe for " + want.getHoverName().getString() + ".").withStyle(ChatFormatting.RED));
+                    return;
+                }
+            }
+            List<String> missing = new ArrayList<>();
+            for (int i = 0; i < 9; i++) {
+                Key k = null;
+                String need = null;
+                if (exact != null) {
+                    ItemStack e = exact.get(i);
+                    if (e.isEmpty()) continue;
+                    k = avail.getOrDefault(new Key(e), 0L) > 0 ? new Key(e) : null;
+                    need = e.getHoverName().getString();
+                } else {
+                    Optional<net.minecraft.world.item.crafting.Ingredient> o = lay.get(i);
+                    if (o.isEmpty()) continue;
+                    k = Recipes.pick(o.get(), avail);
+                    need = Recipes.name(o.get());
+                }
+                if (k != null && n.extract(k, 1, false) == 1) {
+                    avail.merge(k, -1L, Long::sum);
+                    craft.setItem(i, k.proto.copy());
+                } else if (!missing.contains(need)) missing.add(need);
+            }
+            updateResult();
+            if (missing.isEmpty()) say(Component.literal("Recipe of " + want.getHoverName().getString() + " placed. Take the result, or shift-click it to craft a stack.").withStyle(ChatFormatting.GREEN));
+            else say(Component.literal("Missing in the network: " + String.join(", ", missing)).withStyle(ChatFormatting.RED));
         }
 
         static void open(ServerPlayer sp, BlockPos pos, boolean wireless, Component title) {
@@ -1973,6 +2210,11 @@ public final class UraniumStorage {
         Network net(Player p) { return Networks.get(p.level(), pos); }
 
         @Override
+        public boolean canTakeItemForPickAll(ItemStack carried, Slot target) {
+            return target.container != result && super.canTakeItemForPickAll(carried, target);
+        }
+
+        @Override
         public boolean stillValid(Player p) {
             Level l = p.level();
             if (!l.isLoaded(pos)) return false;
@@ -1993,11 +2235,16 @@ public final class UraniumStorage {
                 s.collectFluids(fluids);
             }
             long[] t = n.online() ? n.totals() : new long[] { 0, 0, 0 };
-            List<ItemStack> craft = new ArrayList<>();
-            if (n.online()) for (Key k : n.patterns().keySet()) craft.add(k.proto);
+            List<ItemStack> craftable = new ArrayList<>();
+            if (n.online()) for (Key k : n.patterns().keySet()) craftable.add(k.proto);
             String status = n.online() ? Crafting.status(n) : "";
-            int h = Objects.hash(n.online(), t[0], t[1], t[2], status);
-            for (ItemStack c : craft) h = h * 31 + ItemStack.hashItemAndComponents(c);
+            if (!msg.isEmpty() && sp.level().getGameTime() > msgUntil) msg = "";
+            if (!sentRecipes) {
+                sentRecipes = true;
+                PacketDistributor.sendToPlayer(sp, new TerminalRecipes(containerId, Recipes.outputs((ServerLevel) sp.level())));
+            }
+            int h = Objects.hash(n.online(), t[0], t[1], t[2], status, msg, msgCol);
+            for (ItemStack c : craftable) h = h * 31 + ItemStack.hashItemAndComponents(c);
             for (Map.Entry<Key, Long> en : items.entrySet()) h = h * 31 + en.getKey().hash * 17 + Long.hashCode(en.getValue());
             for (Map.Entry<String, Long> en : fluids.entrySet()) h = h * 31 + en.getKey().hashCode() + Long.hashCode(en.getValue());
             if (h == lastHash) return;
@@ -2011,7 +2258,7 @@ public final class UraniumStorage {
             List<String> fl = new ArrayList<>(fluids.keySet());
             List<Long> fa = new ArrayList<>();
             for (String f : fl) fa.add(fluids.get(f));
-            PacketDistributor.sendToPlayer(sp, new TerminalSync(containerId, stacks, counts, fl, fa, n.online(), t[0], t[1], t[2], craft, status));
+            PacketDistributor.sendToPlayer(sp, new TerminalSync(containerId, stacks, counts, fl, fa, n.online(), t[0], t[1], t[2], craftable, status, msg, msgCol));
         }
 
         @Override
@@ -2049,7 +2296,11 @@ public final class UraniumStorage {
                 case TerminalAction.INSERT -> insertCarried(n, a.button() == 1);
                 case TerminalAction.CLICK_FLUID -> clickFluid(sp, n, a.fluid());
                 case TerminalAction.CRAFT -> {
-                    if (!a.stack().isEmpty()) sp.sendSystemMessage(Crafting.request(sp, n, new Key(a.stack()), Math.max(1, Math.min(4096, a.button()))));
+                    if (!a.stack().isEmpty()) say(Crafting.request(sp, n, new Key(a.stack()), Math.max(1, Math.min(4096, a.button()))));
+                }
+                case TerminalAction.CLEAR_GRID -> returnGrid(sp);
+                case TerminalAction.FILL_GRID -> {
+                    if (!a.stack().isEmpty()) fillGrid(sp, n, a.stack());
                 }
                 case TerminalAction.DEPOSIT -> {
                     Inventory inv = sp.getInventory();
@@ -2097,6 +2348,26 @@ public final class UraniumStorage {
         @Override
         public ItemStack quickMoveStack(Player p, int index) {
             if (p.level().isClientSide()) return ItemStack.EMPTY;
+            if (index == RESULT) {
+                // Shift-clic sur le resultat : craft en boucle (jusqu'a une pile) en rechargeant la grille depuis le reseau.
+                Slot rs = slots.get(RESULT);
+                ItemStack first = rs.getItem().copy();
+                int made = 0;
+                for (int guard = 0; guard < 64 && made < first.getMaxStackSize() && rs.hasItem(); guard++) {
+                    ItemStack r = rs.getItem().copy();
+                    if (!ItemStack.isSameItemSameComponents(r, first)) break;
+                    made += r.getCount();
+                    ItemStack give = r.copy();
+                    p.getInventory().add(give);
+                    if (!give.isEmpty()) {
+                        ItemStack rest = net(p).insertStack(give);
+                        if (!rest.isEmpty()) p.drop(rest, false);
+                    }
+                    rs.onTake(p, r);
+                }
+                syncTimer = 10;
+                return ItemStack.EMPTY;
+            }
             Slot s = slots.get(index);
             if (!s.hasItem()) return ItemStack.EMPTY;
             Network n = net(p);
@@ -2109,7 +2380,8 @@ public final class UraniumStorage {
 
     // ===================================================================== paquets
     public record TerminalSync(int containerId, List<ItemStack> stacks, List<Long> counts, List<String> fluids, List<Long> amounts,
-                               boolean online, long used, long total, long types, List<ItemStack> craftables, String status) implements CustomPacketPayload {
+                               boolean online, long used, long total, long types, List<ItemStack> craftables, String status,
+                               String msg, int msgCol) implements CustomPacketPayload {
         public static final Type<TerminalSync> TYPE = new Type<>(id("terminal_sync"));
         public static final StreamCodec<RegistryFriendlyByteBuf, TerminalSync> CODEC = StreamCodec.of((buf, v) -> {
             buf.writeVarInt(v.containerId);
@@ -2130,6 +2402,8 @@ public final class UraniumStorage {
             buf.writeVarInt(v.craftables.size());
             for (ItemStack c : v.craftables) ItemStack.STREAM_CODEC.encode(buf, c);
             buf.writeUtf(v.status);
+            buf.writeUtf(v.msg);
+            buf.writeInt(v.msgCol);
         }, buf -> {
             int cid = buf.readVarInt();
             int n = buf.readVarInt();
@@ -2151,14 +2425,32 @@ public final class UraniumStorage {
             int cn = buf.readVarInt();
             List<ItemStack> cr = new ArrayList<>();
             for (int i = 0; i < cn; i++) cr.add(ItemStack.STREAM_CODEC.decode(buf));
-            return new TerminalSync(cid, st, ct, fl, fa, on, u, tt, ty, cr, buf.readUtf());
+            String status = buf.readUtf(), msg = buf.readUtf();
+            return new TerminalSync(cid, st, ct, fl, fa, on, u, tt, ty, cr, status, msg, buf.readInt());
+        });
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    // Objets qu'une recette d'etabli sait faire (ids), pour la recherche du terminal : envoye une fois par ouverture.
+    public record TerminalRecipes(int containerId, List<String> items) implements CustomPacketPayload {
+        public static final Type<TerminalRecipes> TYPE = new Type<>(id("terminal_recipes"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, TerminalRecipes> CODEC = StreamCodec.of((buf, v) -> {
+            buf.writeVarInt(v.containerId);
+            buf.writeVarInt(v.items.size());
+            for (String s : v.items) buf.writeUtf(s);
+        }, buf -> {
+            int cid = buf.readVarInt(), n = buf.readVarInt();
+            List<String> l = new ArrayList<>();
+            for (int i = 0; i < n; i++) l.add(buf.readUtf());
+            return new TerminalRecipes(cid, l);
         });
 
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
     public record TerminalAction(int containerId, int action, ItemStack stack, String fluid, int button, boolean shift) implements CustomPacketPayload {
-        static final int CLICK_ITEM = 0, INSERT = 1, CLICK_FLUID = 2, DEPOSIT = 3, CRAFT = 4;
+        static final int CLICK_ITEM = 0, INSERT = 1, CLICK_FLUID = 2, DEPOSIT = 3, CRAFT = 4, CLEAR_GRID = 5, FILL_GRID = 6;
         public static final Type<TerminalAction> TYPE = new Type<>(id("terminal_action"));
         public static final StreamCodec<RegistryFriendlyByteBuf, TerminalAction> CODEC = StreamCodec.of((buf, v) -> {
             buf.writeVarInt(v.containerId);
@@ -2175,8 +2467,22 @@ public final class UraniumStorage {
     // ===================================================================== client
     public static final class ClientData {
         static TerminalSync last;
+        static int recipesFor = -1;
+        static List<ItemStack> recipes = List.of();
 
         static void accept(TerminalSync s) { last = s; }
+
+        static void acceptRecipes(TerminalRecipes r) {
+            List<ItemStack> l = new ArrayList<>();
+            for (String s : r.items()) {
+                Identifier i = Identifier.tryParse(s);
+                if (i == null) continue;
+                Item it = BuiltInRegistries.ITEM.getValue(i);
+                if (it != Items.AIR) l.add(new ItemStack(it));
+            }
+            recipes = l;
+            recipesFor = r.containerId();
+        }
     }
 
     @EventBusSubscriber(modid = MODID, value = Dist.CLIENT)
@@ -2236,47 +2542,60 @@ public final class UraniumStorage {
         }
     }
 
+    // Terminal (2026-12-17) : a gauche le contenu du reseau (9x6) et l'inventaire, a droite la table de craft 3x3
+    // (ingredients pris et recharges depuis le reseau), le tri, l'autocraft et les messages. Tout dans le cadre.
     public static final class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
-        static final int COLS = 9, ROWS = TerminalMenu.ROWS, GX = 8, GY = 20;
+        static final int COLS = 9, ROWS = TerminalMenu.ROWS, GX = 8, GY = 20, LW = 192, RP = 194, W = 300;
+        static final int H = TerminalMenu.PY + 80;
         EditBox search;
+        EditBox amount;
+        Button sortBtn;
         int scroll;
         int sort; // 0 nom, 1 quantite, 2 mod
         static final String[] SORTS = { "A-Z", "Count", "Mod" };
-        record Entry(ItemStack stack, long count, String fluid, boolean craft) {}
-        EditBox amount;
+        // craft = un motif sait le faire (autocraft) ; recipe = une recette d'etabli existe (grille)
+        record Entry(ItemStack stack, long count, String fluid, boolean craft, boolean recipe) {}
         List<Entry> view = new ArrayList<>();
         TerminalSync seen;
+        List<ItemStack> seenRecipes;
         String lastQuery = "";
         int lastSort = -1;
 
         public TerminalScreen(TerminalMenu m, Inventory inv, Component title) {
-            super(m, inv, title, 195, 20 + ROWS * 18 + 16 + 76 + 8);
+            super(m, inv, title, W, H);
+        }
+
+        static net.minecraft.client.gui.components.Tooltip tip(String s) {
+            return net.minecraft.client.gui.components.Tooltip.create(Component.literal(s));
         }
 
         @Override
         protected void init() {
             super.init();
-            search = new EditBox(font, leftPos + 100, topPos + 5, 72, 11, Component.literal("Search"));
+            search = new EditBox(font, leftPos + 104, topPos + 5, 84, 11, Component.literal("Search"));
             search.setMaxLength(64);
             search.setBordered(true);
             search.setHint(Component.literal("Search...").withStyle(ChatFormatting.DARK_GRAY));
-            search.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Name, @mod or #tag")));
+            search.setTooltip(tip("Name, @mod or #tag. Items that a crafting table recipe can make are listed too (blue corner)."));
             addRenderableWidget(search);
-            addRenderableWidget(Button.builder(Component.literal(SORTS[sort]), b -> {
+            int x = leftPos + RP + 6;
+            addRenderableWidget(Button.builder(Component.literal("Clear"), b -> send(TerminalAction.CLEAR_GRID, ItemStack.EMPTY, "", 0, false))
+                    .bounds(x, topPos + 78, 46, 14).tooltip(tip("Put the crafting grid back into the network")).build());
+            sortBtn = addRenderableWidget(Button.builder(Component.literal(SORTS[sort]), b -> {
                 sort = (sort + 1) % 3;
                 b.setMessage(Component.literal(SORTS[sort]));
-            }).bounds(leftPos + 196, topPos + 20, 40, 14).tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Sort: name, count or mod"))).build());
-            addRenderableWidget(Button.builder(Component.literal("Dump"), b -> send(TerminalAction.DEPOSIT, ItemStack.EMPTY, "", 0, false))
-                    .bounds(leftPos + 196, topPos + 38, 40, 14).tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Put your whole inventory (not the hotbar) into the network"))).build());
-            amount = new EditBox(font, leftPos + 197, topPos + 70, 38, 12, Component.literal("Craft amount"));
+            }).bounds(x + 48, topPos + 78, 46, 14).tooltip(tip("Sort the network: name (A-Z), count or mod")).build());
+            addRenderableWidget(Button.builder(Component.literal("Store inventory"), b -> send(TerminalAction.DEPOSIT, ItemStack.EMPTY, "", 0, false))
+                    .bounds(x, topPos + 94, 94, 14).tooltip(tip("Put your whole inventory (not the hotbar) into the network")).build());
+            amount = new EditBox(font, leftPos + RP + 58, topPos + 124, 36, 12, Component.literal("Craft amount"));
             amount.setMaxLength(4);
             amount.setValue("1");
-            amount.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("How many to craft (Ctrl+click or middle-click a craftable item)")));
+            amount.setTooltip(tip("How many to autocraft (1 to 4096)"));
             addRenderableWidget(amount);
         }
 
         int craftAmount() {
-            try { return Math.max(1, Math.min(4096, Integer.parseInt(amount.getValue()))); } catch (NumberFormatException e) { return 1; }
+            try { return Math.max(1, Math.min(4096, Integer.parseInt(amount.getValue().trim()))); } catch (NumberFormatException e) { return 1; }
         }
 
         void send(int action, ItemStack s, String f, int button, boolean shift) {
@@ -2285,27 +2604,34 @@ public final class UraniumStorage {
 
         void rebuild() {
             TerminalSync s = ClientData.last;
+            List<ItemStack> rec = ClientData.recipesFor == menu.containerId ? ClientData.recipes : List.of();
             String q = search == null ? "" : search.getValue().trim().toLowerCase(Locale.ROOT);
-            if (s == seen && q.equals(lastQuery) && sort == lastSort) return;
+            if (s == seen && rec == seenRecipes && q.equals(lastQuery) && sort == lastSort) return;
             seen = s;
+            seenRecipes = rec;
             lastQuery = q;
             lastSort = sort;
             view = new ArrayList<>();
             if (s == null || s.containerId() != menu.containerId) return;
+            Set<Item> recipeItems = new HashSet<>();
+            for (ItemStack r : rec) recipeItems.add(r.getItem());
             List<ItemStack> craft = s.craftables();
-            List<ItemStack> shown = new ArrayList<>();
+            Set<Item> shown = new HashSet<>();
             for (int i = 0; i < s.stacks().size(); i++) {
                 ItemStack st = s.stacks().get(i);
                 boolean c = craft.stream().anyMatch(x -> ItemStack.isSameItemSameComponents(x, st));
-                if (match(st, q)) view.add(new Entry(st, s.counts().get(i), null, c));
-                shown.add(st);
+                if (match(st, q)) view.add(new Entry(st, s.counts().get(i), null, c, recipeItems.contains(st.getItem())));
+                shown.add(st.getItem());
             }
             for (ItemStack c : craft)
-                if (shown.stream().noneMatch(x -> ItemStack.isSameItemSameComponents(x, c)) && match(c, q)) view.add(new Entry(c, 0, null, true));
+                if (!shown.contains(c.getItem()) && match(c, q)) {
+                    view.add(new Entry(c, 0, null, true, recipeItems.contains(c.getItem())));
+                    shown.add(c.getItem());
+                }
             for (int i = 0; i < s.fluids().size(); i++) {
                 Fluid f = fluidOf(s.fluids().get(i));
                 ItemStack icon = new ItemStack(f.getBucket() == Items.AIR ? Items.BUCKET : f.getBucket());
-                if (match(icon, q)) view.add(new Entry(icon, s.amounts().get(i), s.fluids().get(i), false));
+                if (match(icon, q)) view.add(new Entry(icon, s.amounts().get(i), s.fluids().get(i), false, false));
             }
             Comparator<Entry> c = switch (sort) {
                 case 1 -> Comparator.comparingLong(Entry::count).reversed();
@@ -2313,6 +2639,13 @@ public final class UraniumStorage {
                 default -> Comparator.comparing(e -> e.stack().getHoverName().getString());
             };
             view.sort(c);
+            // Recherche : on ajoute a la fin les objets qu'une recette d'etabli sait faire (clic = recette dans la grille).
+            if (q.length() >= 2) {
+                List<Entry> extra = new ArrayList<>();
+                for (ItemStack r : rec) if (!shown.contains(r.getItem()) && match(r, q)) extra.add(new Entry(r, 0, null, false, true));
+                extra.sort(Comparator.comparing(e -> e.stack().getHoverName().getString()));
+                view.addAll(extra);
+            }
         }
 
         static boolean match(ItemStack s, String q) {
@@ -2338,8 +2671,8 @@ public final class UraniumStorage {
             super.extractBackground(g, mx, my, a);
             rebuild();
             scroll = Math.min(scroll, maxScroll());
-            Ui.panel(g, leftPos, topPos, 178 + 14, imageHeight);
-            Ui.panel(g, leftPos + 194, topPos + 16, 44, 84);
+            Ui.panel(g, leftPos, topPos, LW, imageHeight);
+            Ui.panel(g, leftPos + RP, topPos, W - RP, imageHeight);
             for (int r = 0; r < ROWS; r++) for (int c = 0; c < COLS; c++) Ui.slot(g, leftPos + GX + c * 18, topPos + GY + r * 18);
             // barre de defilement
             int bx = leftPos + 174, by = topPos + GY - 1, bh = ROWS * 18;
@@ -2347,37 +2680,61 @@ public final class UraniumStorage {
             int ms = maxScroll();
             int ky = ms == 0 ? by : by + Math.round((bh - 15) * (scroll / (float) ms));
             g.fill(bx + 1, ky, bx + 11, ky + 15, ms == 0 ? 0xFFAAAAAA : 0xFFE0E0E0);
-            Ui.playerSlots(g, leftPos, topPos + GY + ROWS * 18 + 16);
+            Ui.playerSlots(g, leftPos, topPos + TerminalMenu.PY);
+            // table de craft
+            for (int i = 0; i < 9; i++) Ui.slot(g, leftPos + TerminalMenu.CX + (i % 3) * 18, topPos + TerminalMenu.CY + (i / 3) * 18);
+            int ax = leftPos + 257, ay = topPos + 46;
+            g.fill(ax, ay - 1, ax + 10, ay + 2, 0xFF555555);
+            for (int i = 0; i < 4; i++) g.fill(ax + 10 + i, ay - 4 + i, ax + 11 + i, ay + 5 - i, 0xFF555555);
+            g.fill(leftPos + TerminalMenu.RX - 3, topPos + TerminalMenu.RY - 3, leftPos + TerminalMenu.RX + 19, topPos + TerminalMenu.RY + 19, 0xFF8B8B8B);
+            Ui.slot(g, leftPos + TerminalMenu.RX, topPos + TerminalMenu.RY);
+            // separateurs du panneau de droite
+            g.fill(leftPos + RP + 5, topPos + 112, leftPos + W - 5, topPos + 113, 0xFF8B8B8B);
+            g.fill(leftPos + RP + 5, topPos + 160, leftPos + W - 5, topPos + 161, 0xFF8B8B8B);
             for (int i = 0; i < ROWS * COLS; i++) {
                 int idx = scroll * COLS + i;
                 if (idx >= view.size()) break;
                 Entry e = view.get(idx);
                 int x = leftPos + GX + (i % COLS) * 18, y = topPos + GY + (i / COLS) * 18;
+                boolean ghost = e.count() == 0 && e.fluid() == null;
                 g.item(e.stack(), x, y);
+                if (ghost) g.fill(x, y, x + 16, y + 16, 0x70C6C6C6);
                 if (e.fluid() != null) {
                     g.fill(x, y, x + 3, y + 3, 0xFF3FA9F5);
                     Ui.smallText(g, font, Ui.fmt(e.count() / 1000) + "B", x + 17, y + 17, 0xFFFFFFFF);
-                } else if (e.craft() && e.count() == 0) Ui.smallText(g, font, "Craft", x + 17, y + 17, 0xFFFFB040);
-                else Ui.smallText(g, font, Ui.fmt(e.count()), x + 17, y + 17, 0xFFFFFFFF);
+                } else if (e.count() > 0) Ui.smallText(g, font, Ui.fmt(e.count()), x + 17, y + 17, 0xFFFFFFFF);
                 if (e.craft()) g.fill(x, y, x + 3, y + 3, 0xFFFFA020);
+                else if (ghost && e.recipe()) g.fill(x, y, x + 3, y + 3, 0xFF4080FF);
                 if (indexAt(mx, my) == idx) g.fill(x, y, x + 16, y + 16, 0x80FFFFFF);
             }
         }
 
         @Override
         protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
-            g.text(font, font.plainSubstrByWidth(title.getString(), 90), 8, 6, 0xFF404040, false);
+            g.text(font, font.plainSubstrByWidth(title.getString(), 94), 8, 6, 0xFF404040, false);
             TerminalSync s = ClientData.last;
+            boolean ok = s != null && s.containerId() == menu.containerId;
             String st;
             int col;
-            if (s == null || s.containerId() != menu.containerId) { st = "Connecting..."; col = 0xFF404040; }
+            if (!ok) { st = "Connecting..."; col = 0xFF404040; }
             else if (!s.online()) { st = "Offline: the controller needs power"; col = 0xFFB02020; }
-            else { st = Ui.fmt(s.used()) + " / " + Ui.fmt(s.total()) + " bytes  -  " + s.types() + " types"; col = 0xFF404040; }
-            g.text(font, st, 8, GY + ROWS * 18 + 4, col, false);
-            g.text(font, "Craft", 198, 59, 0xFF404040, false);
-            if (s != null && s.containerId() == menu.containerId && !s.status().isEmpty()) {
-                String[] ls = s.status().split(", ");
-                for (int i = 0; i < Math.min(2, ls.length); i++) g.text(font, font.plainSubstrByWidth(ls[i], 40), 197, 85 + i * 9, 0xFF2060A0, false);
+            else { st = Ui.fmt(s.used()) + " / " + Ui.fmt(s.total()) + " bytes - " + s.types() + " types"; col = 0xFF404040; }
+            g.text(font, font.plainSubstrByWidth(st, LW - 14), 8, GY + ROWS * 18 + 5, col, false);
+            g.text(font, playerInventoryTitle, 8, TerminalMenu.PY - 11, 0xFF404040, false);
+            int x = RP + 6;
+            g.text(font, "Crafting", x, 6, 0xFF404040, false);
+            g.text(font, "Autocraft", x, 116, 0xFF404040, false);
+            g.text(font, "Amount", x, 127, 0xFF606060, false);
+            String jobs = ok && !s.status().isEmpty() ? s.status() : "No pattern job";
+            g.text(font, font.plainSubstrByWidth(jobs, W - RP - 12), x, 145, ok && !s.status().isEmpty() ? 0xFF2060A0 : 0xFF808080, false);
+            // messages (autocraft, grille) : dans l'interface, plus dans le chat
+            if (ok && !s.msg().isEmpty()) {
+                List<net.minecraft.util.FormattedCharSequence> ls = font.split(Component.literal(s.msg()), W - RP - 12);
+                for (int i = 0; i < Math.min(8, ls.size()); i++) g.text(font, ls.get(i), x, 166 + i * 9, s.msgCol(), false);
+            } else {
+                List<net.minecraft.util.FormattedCharSequence> ls = font.split(Component.literal(
+                        "Click an item to take it, put it in the grid and take the result. Alt+click: place its recipe. Ctrl+click an orange item: autocraft."), W - RP - 12);
+                for (int i = 0; i < Math.min(8, ls.size()); i++) g.text(font, ls.get(i), x, 166 + i * 9, 0xFF808080, false);
             }
         }
 
@@ -2396,7 +2753,8 @@ public final class UraniumStorage {
                     tip.addAll(getTooltipFromContainerItem(e.stack()));
                     tip.add(Component.literal(String.format(Locale.ROOT, "Stored: %,d", e.count())).withStyle(ChatFormatting.GRAY));
                     if (e.count() > 0) tip.add(Component.literal("Left: a stack  Right: half  Shift: to inventory").withStyle(ChatFormatting.DARK_GRAY));
-                    if (e.craft()) tip.add(Component.literal((e.count() == 0 ? "Click" : "Ctrl+click or middle-click") + ": craft " + craftAmount()).withStyle(ChatFormatting.GOLD));
+                    if (e.craft()) tip.add(Component.literal((e.count() == 0 ? "Click" : "Ctrl+click") + ": autocraft " + craftAmount()).withStyle(ChatFormatting.GOLD));
+                    if (e.recipe() || e.craft()) tip.add(Component.literal((e.count() == 0 && !e.craft() ? "Click" : "Alt+click") + ": put its recipe in the crafting grid").withStyle(ChatFormatting.AQUA));
                 }
                 g.setTooltipForNextFrame(font, tip, Optional.empty(), e.stack(), mx, my);
             }
@@ -2420,10 +2778,13 @@ public final class UraniumStorage {
                 amount.setFocused(false);
                 if (idx < view.size()) {
                     Entry e = view.get(idx);
+                    boolean empty = menu.getCarried().isEmpty();
                     if (e.fluid() != null) send(TerminalAction.CLICK_FLUID, ItemStack.EMPTY, e.fluid(), ev.button(), false);
-                    else if (e.craft() && menu.getCarried().isEmpty() && (e.count() == 0 || ev.button() == 2 || ev.hasControlDown()))
+                    else if (empty && (e.recipe() || e.craft()) && (ev.hasAltDown() || (e.count() == 0 && !e.craft())))
+                        send(TerminalAction.FILL_GRID, e.stack(), "", 0, false);
+                    else if (empty && e.craft() && (e.count() == 0 || ev.button() == 2 || ev.hasControlDown()))
                         send(TerminalAction.CRAFT, e.stack(), "", craftAmount(), false);
-                    else send(TerminalAction.CLICK_ITEM, e.stack(), "", ev.button(), ev.hasShiftDown());
+                    else if (e.count() > 0 || !empty) send(TerminalAction.CLICK_ITEM, e.stack(), "", ev.button(), ev.hasShiftDown());
                 } else send(TerminalAction.INSERT, ItemStack.EMPTY, "", ev.button(), false);
                 return true;
             }
@@ -2432,7 +2793,7 @@ public final class UraniumStorage {
 
         @Override
         public boolean mouseScrolled(double x, double y, double sx, double sy) {
-            if (x >= leftPos && x < leftPos + 190 && y >= topPos + GY && y < topPos + GY + ROWS * 18) {
+            if (x >= leftPos && x < leftPos + LW && y >= topPos + GY && y < topPos + GY + ROWS * 18) {
                 scroll = Math.max(0, Math.min(maxScroll(), scroll - (int) Math.signum(sy)));
                 return true;
             }
@@ -2442,7 +2803,7 @@ public final class UraniumStorage {
         @Override
         public boolean keyPressed(KeyEvent e) {
             if (amount.isFocused()) {
-                if (e.key() == 256) {
+                if (e.key() == 256 || e.key() == 257) {
                     amount.setFocused(false);
                     return true;
                 }
@@ -2450,7 +2811,7 @@ public final class UraniumStorage {
                 return true;
             }
             if (search.isFocused()) {
-                if (e.key() == 256) {
+                if (e.key() == 256 || e.key() == 257) {
                     search.setFocused(false);
                     return true;
                 }
@@ -2498,7 +2859,12 @@ public final class UraniumStorage {
         }
     }
 
+    // Bouton dont la largeur suit son texte (2026-12-17 : certains boutons coupaient leur texte).
+    static int bw(net.minecraft.client.gui.Font f, String s, int min) { return Math.max(min, f.width(s) + 10); }
+
     public static final class BusScreen extends AbstractContainerScreen<BusMenu> {
+        Button modeBtn;
+
         public BusScreen(BusMenu m, Inventory inv, Component t) { super(m, inv, t, 176, 166); }
 
         void press(int id) { minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id); }
@@ -2506,14 +2872,22 @@ public final class UraniumStorage {
         @Override
         protected void init() {
             super.init();
-            addRenderableWidget(Button.builder(Component.literal("Mode"), b -> press(0)).bounds(leftPos + 8, topPos + 58, 58, 14).build());
-            addRenderableWidget(Button.builder(Component.literal("-"), b -> press(1)).bounds(leftPos + 112, topPos + 58, 14, 14).build());
-            addRenderableWidget(Button.builder(Component.literal("+"), b -> press(2)).bounds(leftPos + 154, topPos + 58, 14, 14).build());
-            addRenderableWidget(Button.builder(Component.literal("Clear"), b -> press(3)).bounds(leftPos + 68, topPos + 58, 40, 14).build());
+            int w = bw(font, "Blacklist", 56);
+            modeBtn = addRenderableWidget(Button.builder(Component.literal("Whitelist"), b -> press(0)).bounds(leftPos + 8, topPos + 58, w, 14)
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Whitelist: only the filter items. Blacklist: everything except them."))).build());
+            int cw = bw(font, "Clear", 36);
+            addRenderableWidget(Button.builder(Component.literal("Clear"), b -> press(3)).bounds(leftPos + 10 + w, topPos + 58, cw, 14)
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Empty the filter"))).build());
+            addRenderableWidget(Button.builder(Component.literal("-"), b -> press(1)).bounds(leftPos + 116, topPos + 58, 14, 14)
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Lower priority"))).build());
+            addRenderableWidget(Button.builder(Component.literal("+"), b -> press(2)).bounds(leftPos + 154, topPos + 58, 14, 14)
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Higher priority (filled / used first)"))).build());
         }
 
         @Override
         public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float a) {
+            boolean white = menu.white.get() == 1;
+            if (modeBtn != null) modeBtn.setMessage(Component.literal(white ? "Whitelist" : "Blacklist"));
             super.extractBackground(g, mx, my, a);
             Ui.panel(g, leftPos, topPos, imageWidth, imageHeight);
             for (int i = 0; i < 9; i++) Ui.slot(g, leftPos + 8 + i * 18, topPos + 36);
@@ -2522,12 +2896,11 @@ public final class UraniumStorage {
 
         @Override
         protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
-            g.text(font, title, 8, 6, 0xFF404040, false);
-            boolean white = menu.white.get() == 1;
+            g.text(font, font.plainSubstrByWidth(title.getString(), 160), 8, 6, 0xFF404040, false);
             String what = menu.mode.get() == EXPORT ? "Export: click with an item" : "Filter (empty = all items)";
-            g.text(font, what, 8, 24, 0xFF606060, false);
-            g.text(font, white ? "Whitelist" : "Blacklist", 8, 74, white ? 0xFF207020 : 0xFFA02020, false);
-            g.text(font, "P " + menu.prio.get(), 129, 61, 0xFF404040, false);
+            g.text(font, font.plainSubstrByWidth(what, 160), 8, 24, 0xFF606060, false);
+            String p = "P " + menu.prio.get();
+            g.text(font, p, 142 - font.width(p) / 2, 61, 0xFF404040, false);
         }
     }
 
@@ -2539,12 +2912,21 @@ public final class UraniumStorage {
         @Override
         protected void init() {
             super.init();
-            addRenderableWidget(Button.builder(Component.literal("Clear"), b -> press(0)).bounds(leftPos + 8, topPos + 58, 38, 14).build());
-            addRenderableWidget(Button.builder(Component.literal("From cell"), b -> press(1)).bounds(leftPos + 48, topPos + 58, 54, 14).build());
-            addRenderableWidget(Button.builder(Component.literal("Equal"), b -> press(2)).bounds(leftPos + 104, topPos + 58, 32, 14)
-                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Equal distribution card: same space for every type. Uses a card from your inventory."))).build());
-            addRenderableWidget(Button.builder(Component.literal("Void"), b -> press(3)).bounds(leftPos + 138, topPos + 58, 30, 14)
-                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Overflow card: destroys extra items of the partition when the cell is full. Uses a card from your inventory."))).build());
+            String[] labels = { "Clear", "From cell", "Equal", "Void" };
+            String[] tips = { "Empty the partition",
+                    "Copy the item types already in the cell into the partition",
+                    "Equal distribution card: same space for every type. Uses a card from your inventory.",
+                    "Overflow card: destroys extra items of the partition when the cell is full. Uses a card from your inventory." };
+            int total = 0;
+            int[] w = new int[4];
+            for (int i = 0; i < 4; i++) { w[i] = bw(font, labels[i], 24); total += w[i]; }
+            int gap = Math.max(1, (160 - total) / 3), x = leftPos + 8;
+            for (int i = 0; i < 4; i++) {
+                final int id = i;
+                addRenderableWidget(Button.builder(Component.literal(labels[i]), b -> press(id)).bounds(x, topPos + 58, w[i], 14)
+                        .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(tips[i]))).build());
+                x += w[i] + gap;
+            }
         }
 
         @Override
@@ -2562,10 +2944,10 @@ public final class UraniumStorage {
 
         @Override
         protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
-            g.text(font, title, 8, 6, 0xFF404040, false);
+            g.text(font, font.plainSubstrByWidth(title.getString(), 160), 8, 6, 0xFF404040, false);
             int f = menu.flags.get();
             String cards = (f & 4) == 0 ? "Put a cell on the left" : "Cards: " + ((f & 1) != 0 ? "Equal " : "") + ((f & 2) != 0 ? "Void" : "") + ((f & 3) == 0 ? "none" : "");
-            g.text(font, cards, 8, 74, 0xFF404040, false);
+            g.text(font, font.plainSubstrByWidth(cards, 160), 8, 74, 0xFF404040, false);
         }
     }
 
@@ -2575,8 +2957,10 @@ public final class UraniumStorage {
         @Override
         protected void init() {
             super.init();
+            int w = bw(font, "Mode", 36);
             addRenderableWidget(Button.builder(Component.literal("Mode"), b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 0))
-                    .bounds(leftPos + 70, topPos + 58, 36, 14).build());
+                    .bounds(leftPos + 88 - w / 2, topPos + 58, w, 14)
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Switch between emptying and filling the cell"))).build());
         }
 
         @Override
@@ -2591,11 +2975,14 @@ public final class UraniumStorage {
 
         @Override
         protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
-            g.text(font, title, 8, 6, 0xFF404040, false);
-            g.text(font, menu.mode.get() == 0 ? "Empty the cell into the network" : "Fill the cell from the network", 8, 20, 0xFF404040, false);
+            g.text(font, font.plainSubstrByWidth(title.getString(), 160), 8, 6, 0xFF404040, false);
+            String m = menu.mode.get() == 0 ? "Empty: cell -> network" : "Fill: network -> cell";
+            g.text(font, m, 88 - font.width(m) / 2, 20, 0xFF404040, false);
         }
     }
 
+    // Encodeur (2026-12-17) : grille a gauche, apercu au milieu, colonne de boutons, motif vierge en haut a droite
+    // et motif encode en bas a droite. Plus de bouton de 18 px.
     public static final class EncoderScreen extends AbstractContainerScreen<EncoderMenu> {
         public EncoderScreen(EncoderMenu m, Inventory inv, Component t) { super(m, inv, t, 176, 166); }
 
@@ -2604,11 +2991,13 @@ public final class UraniumStorage {
         @Override
         protected void init() {
             super.init();
-            addRenderableWidget(Button.builder(Component.literal("Encode"), b -> press(0)).bounds(leftPos + 84, topPos + 56, 44, 14)
-                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Write the recipe of the grid on the pattern (top right) into the output slot"))).build());
-            addRenderableWidget(Button.builder(Component.literal("Clear"), b -> press(1)).bounds(leftPos + 8, topPos + 70, 40, 12).build());
-            addRenderableWidget(Button.builder(Component.literal("Load"), b -> press(2)).bounds(leftPos + 152, topPos + 17, 18, 16)
-                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Copy the recipe of the encoded pattern in the input slot to the grid"))).build());
+            int x = leftPos + 104, w = 44;
+            addRenderableWidget(Button.builder(Component.literal("Encode"), b -> press(0)).bounds(x, topPos + 17, w, 14)
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Write the recipe of the grid on the blank pattern (top right) into the bottom right slot"))).build());
+            addRenderableWidget(Button.builder(Component.literal("Load"), b -> press(2)).bounds(x, topPos + 35, w, 14)
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Copy the recipe of an encoded pattern put in the top right slot into the grid"))).build());
+            addRenderableWidget(Button.builder(Component.literal("Clear"), b -> press(1)).bounds(x, topPos + 53, w, 14)
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Empty the grid"))).build());
         }
 
         @Override
@@ -2616,25 +3005,41 @@ public final class UraniumStorage {
             super.extractBackground(g, mx, my, a);
             Ui.panel(g, leftPos, topPos, imageWidth, imageHeight);
             for (int i = 0; i < 9; i++) {
-                int x = leftPos + 30 + (i % 3) * 18, y = topPos + 17 + (i / 3) * 18;
+                int x = leftPos + 8 + (i % 3) * 18, y = topPos + 17 + (i / 3) * 18;
                 g.fill(x - 1, y - 1, x + 17, y + 17, 0xFF7A7A8F);
                 g.fill(x, y, x + 16, y + 16, 0xFF9A9AB0);
             }
-            g.fill(leftPos + 87, topPos + 30, leftPos + 89, topPos + 40, 0xFF555555);
-            g.fill(leftPos + 82, topPos + 42, leftPos + 90, topPos + 44, 0xFF555555);
-            Ui.slot(g, leftPos + 94, topPos + 35);
-            Ui.slot(g, leftPos + 134, topPos + 17);
-            Ui.slot(g, leftPos + 134, topPos + 53);
-            g.fill(leftPos + 141, topPos + 36, leftPos + 143, topPos + 51, 0xFF555555);
+            int ax = leftPos + 65, ay = topPos + 43;
+            g.fill(ax, ay - 1, ax + 8, ay + 2, 0xFF555555);
+            for (int i = 0; i < 4; i++) g.fill(ax + 8 + i, ay - 4 + i, ax + 9 + i, ay + 5 - i, 0xFF555555);
+            Ui.slot(g, leftPos + 82, topPos + 35);
+            Ui.slot(g, leftPos + 152, topPos + 17);
+            Ui.slot(g, leftPos + 152, topPos + 53);
+            g.fill(leftPos + 159, topPos + 36, leftPos + 161, topPos + 51, 0xFF555555);
             Ui.playerSlots(g, leftPos, topPos + 84);
         }
 
         @Override
         protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
-            g.text(font, title, 8, 6, 0xFF404040, false);
-            Ui.smallText(g, font, "Blank", 132, 26, 0xFF606060);
-            Ui.smallText(g, font, "Out", 132, 62, 0xFF606060);
+            g.text(font, font.plainSubstrByWidth(title.getString(), 160), 8, 6, 0xFF404040, false);
+            g.text(font, playerInventoryTitle, 8, 73, 0xFF404040, false);
         }
+
+        @Override
+        public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float a) {
+            super.extractRenderState(g, mx, my, a);
+            if (!menu.getCarried().isEmpty()) return;
+            String t = null;
+            if (in(mx, my, 152, 17) && menu.slots.get(10).getItem().isEmpty()) t = "Blank pattern (or an encoded one to rewrite / load)";
+            else if (in(mx, my, 152, 53) && menu.slots.get(11).getItem().isEmpty()) t = "Encoded pattern comes out here";
+            else if (in(mx, my, 82, 35) && menu.slots.get(9).getItem().isEmpty()) t = "Result of the grid (needs a valid crafting recipe)";
+            else if (mx >= leftPos + 8 && mx < leftPos + 62 && my >= topPos + 17 && my < topPos + 71
+                    && menu.slots.get((mx - leftPos - 8) / 18 + (my - topPos - 17) / 18 * 3).getItem().isEmpty())
+                t = "Click with an item to place a ghost copy, click empty-handed to remove it";
+            if (t != null) g.setTooltipForNextFrame(font, Component.literal(t), mx, my);
+        }
+
+        boolean in(int mx, int my, int x, int y) { return mx >= leftPos + x && mx < leftPos + x + 16 && my >= topPos + y && my < topPos + y + 16; }
     }
 
     public static final class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu> {

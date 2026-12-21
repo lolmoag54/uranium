@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "uranium:thoriumingot",
+    "b": "minecraft:redstone_block",
+    "c": "minecraft:diamond",
+    "d": "uranium:thoriumblock",
+    "e": "minecraft:glowstone"
+  },
+  "result": {
+    "id": "uranium:fusion_beacon",
+    "count": 1
+  }
+}

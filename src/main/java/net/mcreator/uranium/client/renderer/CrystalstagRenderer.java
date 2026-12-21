@@ -1,5 +1,25 @@
 package net.mcreator.uranium.client.renderer;
 
+import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.api.distmarker.Dist;
+
+import net.minecraft.util.context.ContextKey;
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.animation.KeyframeAnimation;
+import net.minecraft.client.animation.AnimationDefinition;
+
+import net.mcreator.uranium.entity.CrystalstagEntity;
+import net.mcreator.uranium.client.model.animations.cerf_cristallinAnimation;
+import net.mcreator.uranium.client.model.Modelcerf_cristallin;
+
+import java.util.Map;
+
 public class CrystalstagRenderer extends MobRenderer<CrystalstagEntity, LivingEntityRenderState, Modelcerf_cristallin> {
 	private final Identifier entityTexture = Identifier.parse("uranium:textures/entities/cerf_cristallin.png");
 

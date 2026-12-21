@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "uranium:vaelkor_greatsword"
+    },
+    "title": {
+      "translate": "advancements.adv_vaelkor.title"
+    },
+    "description": {
+      "translate": "advancements.adv_vaelkor.descr"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "adv_vaelkor_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "uranium:vaelkor_greatsword",
+            "count": {
+              "min": 1,
+              "max": 64
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 150
+  },
+  "parent": "uranium:adv_meltdown_sigil"
+}

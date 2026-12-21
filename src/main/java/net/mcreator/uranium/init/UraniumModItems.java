@@ -25,6 +25,10 @@ import java.util.function.Function;
 @EventBusSubscriber
 public class UraniumModItems {
 	public static final DeferredRegister.Items REGISTRY = DeferredRegister.createItems(UraniumMod.MODID);
+	public static final DeferredItem<Item> VAELKOR_SPAWN_EGG;
+	public static final DeferredItem<Item> MELTDOWN_SIGIL;
+	public static final DeferredItem<Item> FUSION_BEACON;
+	public static final DeferredItem<Item> VAELKOR_GREATSWORD;
 	public static final DeferredItem<Item> INVALIDRADIFEROUSCAPSULE;
 	public static final DeferredItem<Item> STEEL;
 	public static final DeferredItem<Item> CENTRIFUGE;
@@ -252,6 +256,10 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> MACHINE_CASING;
 	public static final DeferredItem<Item> HYDRAULIC_PISTON;
 	static {
+		VAELKOR_SPAWN_EGG = register("vaelkor_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(UraniumModEntities.VAELKOR.get())));
+		MELTDOWN_SIGIL = register("meltdown_sigil", MeltdownSigilItem::new);
+		FUSION_BEACON = register("fusion_beacon", FusionBeaconItem::new);
+		VAELKOR_GREATSWORD = register("vaelkor_greatsword", VaelkorGreatswordItem::new);
 		INVALIDRADIFEROUSCAPSULE = register("invalidradiferouscapsule", InvalidradiferouscapsuleItem::new);
 		STEEL = register("steel", SteelItem::new);
 		CENTRIFUGE = block(UraniumModBlocks.CENTRIFUGE, new Item.Properties().stacksTo(16));

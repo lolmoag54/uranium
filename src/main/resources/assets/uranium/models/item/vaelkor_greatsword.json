@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/vaelkor_greatsword",
+  "textures": {
+    "layer0": "uranium:block/vaelkor_greatsword",
+    "particle": "uranium:item/vaelkor_greatsword"
+  }
+}
