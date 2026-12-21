@@ -171,18 +171,18 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModBlocks.METALLURGICALFURNACE.get().asItem());
 				tabData.accept(UraniumModBlocks.TELEPORTEUR.get().asItem());
 				tabData.accept(UraniumModBlocks.SHAPER.get().asItem());
+				tabData.accept(UraniumModItems.STEEL_GEAR.get());
+				tabData.accept(UraniumModItems.RADIATION_SHIELD.get());
+				tabData.accept(UraniumModItems.ELECTRIC_MOTOR.get());
 				tabData.accept(UraniumModItems.STEEL_PLATE.get());
 				tabData.accept(UraniumModItems.LEAD_PLATE.get());
-				tabData.accept(UraniumModItems.STEEL_GEAR.get());
+				tabData.accept(UraniumModItems.HEAT_SINK.get());
 				tabData.accept(UraniumModItems.COPPER_COIL.get());
 				tabData.accept(UraniumModItems.CIRCUIT_BOARD.get());
+				tabData.accept(UraniumModItems.CONTROL_UNIT.get());
 				tabData.accept(UraniumModItems.CAPACITOR.get());
 				tabData.accept(UraniumModItems.MACHINE_CASING.get());
-				tabData.accept(UraniumModItems.ELECTRIC_MOTOR.get());
-				tabData.accept(UraniumModItems.HEAT_SINK.get());
-				tabData.accept(UraniumModItems.RADIATION_SHIELD.get());
 				tabData.accept(UraniumModItems.HYDRAULIC_PISTON.get());
-				tabData.accept(UraniumModItems.CONTROL_UNIT.get());
 			}).withTabsBefore(RADIUMCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> POLONIUM = REGISTRY.register("polonium",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.polonium")).icon(() -> new ItemStack(UraniumModItems.PLUTONIUMCORE.get())).displayItems((parameters, tabData) -> {

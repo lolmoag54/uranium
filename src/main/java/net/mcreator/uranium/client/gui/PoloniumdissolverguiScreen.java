@@ -1,23 +1,5 @@
 package net.mcreator.uranium.client.gui;
 
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.util.Mth;
-import net.minecraft.resources.Identifier;
-import net.minecraft.network.chat.Component;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-
-import net.mcreator.uranium.world.inventory.PoloniumdissolverguiMenu;
-import net.mcreator.uranium.procedures.RcreppowerProcedure;
-import net.mcreator.uranium.procedures.PoloniumdissolverprogressProcedure;
-import net.mcreator.uranium.init.UraniumModScreens;
-
-import com.mojang.blaze3d.platform.InputConstants;
-
 public class PoloniumdissolverguiScreen extends AbstractContainerScreen<PoloniumdissolverguiMenu> implements UraniumModScreens.ScreenAccessor {
 	private final Level world;
 	private final int x, y, z;

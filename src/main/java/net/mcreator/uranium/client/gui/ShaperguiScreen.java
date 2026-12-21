@@ -1,23 +1,5 @@
 package net.mcreator.uranium.client.gui;
 
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.util.Mth;
-import net.minecraft.resources.Identifier;
-import net.minecraft.network.chat.Component;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-
-import net.mcreator.uranium.world.inventory.ShaperguiMenu;
-import net.mcreator.uranium.procedures.RcshaperprogressProcedure;
-import net.mcreator.uranium.procedures.RcreppowerProcedure;
-import net.mcreator.uranium.init.UraniumModScreens;
-
-import com.mojang.blaze3d.platform.InputConstants;
-
 public class ShaperguiScreen extends AbstractContainerScreen<ShaperguiMenu> implements UraniumModScreens.ScreenAccessor {
 	private final Level world;
 	private final int x, y, z;
@@ -54,7 +36,7 @@ public class ShaperguiScreen extends AbstractContainerScreen<ShaperguiMenu> impl
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SPRITE_0, this.leftPos + 0, this.topPos + 1, 0, 0, 198, 118, 198, 118);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SPRITE_1, this.leftPos + 10, this.topPos + 21, 0, Mth.clamp((int) RcreppowerProcedure.execute(world, x, y, z) * 50, 0, 1000), 50, 50, 50, 1050);
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SPRITE_2, this.leftPos + 128, this.topPos + 57, 0, Mth.clamp((int) RcshaperprogressProcedure.execute(world, x, y, z) * 38, 0, 304), 38, 38, 38, 342);
+		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SPRITE_2, this.leftPos + 128, this.topPos + 57, 0, 0, 38, 38, 38, 342);
 	}
 
 	@Override

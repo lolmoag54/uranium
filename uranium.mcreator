@@ -6448,8 +6448,7 @@
           }
         ],
         "return_type": "number"
-      },
-      "path": "~/machines/Shaper"
+      }
     },
     {
       "name": "Rccalctick",
@@ -10297,188 +10296,7 @@
           "src/main/java/net/mcreator/uranium/block/ShaperBlock.java",
           "src/main/resources/data/uranium/loot_table/blocks/shaper.json"
         ]
-      },
-      "path": "~/machines/Shaper"
-    },
-    {
-      "name": "SteelPlate",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "steel_plate",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/item/SteelPlateItem.java",
-          "src/main/resources/assets/uranium/items/steel_plate.json",
-          "src/main/resources/assets/uranium/models/item/steel_plate.json"
-        ]
-      },
-      "path": "~/computing"
-    },
-    {
-      "name": "LeadPlate",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "lead_plate",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/lead_plate.json",
-          "src/main/java/net/mcreator/uranium/item/LeadPlateItem.java",
-          "src/main/resources/assets/uranium/models/item/lead_plate.json"
-        ]
-      },
-      "path": "~/computing"
-    },
-    {
-      "name": "SteelGear",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "steel_gear",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/item/SteelGearItem.java",
-          "src/main/resources/assets/uranium/items/steel_gear.json",
-          "src/main/resources/assets/uranium/models/item/steel_gear.json"
-        ]
-      },
-      "path": "~/computing"
-    },
-    {
-      "name": "CopperCoil",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copper_coil",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/models/item/copper_coil.json",
-          "src/main/resources/assets/uranium/items/copper_coil.json",
-          "src/main/java/net/mcreator/uranium/item/CopperCoilItem.java"
-        ]
-      },
-      "path": "~/computing"
-    },
-    {
-      "name": "CircuitBoard",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "circuit_board",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/circuit_board.json",
-          "src/main/resources/assets/uranium/models/item/circuit_board.json",
-          "src/main/java/net/mcreator/uranium/item/CircuitBoardItem.java"
-        ]
-      },
-      "path": "~/computing"
-    },
-    {
-      "name": "Capacitor",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "capacitor",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/capacitor.json",
-          "src/main/java/net/mcreator/uranium/item/CapacitorItem.java",
-          "src/main/resources/assets/uranium/models/item/capacitor.json"
-        ]
-      },
-      "path": "~/computing"
-    },
-    {
-      "name": "MachineCasing",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "machine_casing",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/models/item/machine_casing.json",
-          "src/main/java/net/mcreator/uranium/item/MachineCasingItem.java",
-          "src/main/resources/assets/uranium/items/machine_casing.json"
-        ]
-      },
-      "path": "~/computing"
-    },
-    {
-      "name": "ElectricMotor",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "electric_motor",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/item/ElectricMotorItem.java",
-          "src/main/resources/assets/uranium/models/item/electric_motor.json",
-          "src/main/resources/assets/uranium/items/electric_motor.json"
-        ]
-      },
-      "path": "~/computing"
-    },
-    {
-      "name": "HeatSink",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "heat_sink",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/models/item/heat_sink.json",
-          "src/main/java/net/mcreator/uranium/item/HeatSinkItem.java",
-          "src/main/resources/assets/uranium/items/heat_sink.json"
-        ]
-      },
-      "path": "~/computing"
-    },
-    {
-      "name": "RadiationShield",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "radiation_shield",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/models/item/radiation_shield.json",
-          "src/main/resources/assets/uranium/items/radiation_shield.json",
-          "src/main/java/net/mcreator/uranium/item/RadiationShieldItem.java"
-        ]
-      },
-      "path": "~/computing"
-    },
-    {
-      "name": "HydraulicPiston",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "hydraulic_piston",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/item/HydraulicPistonItem.java",
-          "src/main/resources/assets/uranium/models/item/hydraulic_piston.json",
-          "src/main/resources/assets/uranium/items/hydraulic_piston.json"
-        ]
-      },
-      "path": "~/computing"
-    },
-    {
-      "name": "ControlUnit",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "control_unit",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/models/item/control_unit.json",
-          "src/main/resources/assets/uranium/items/control_unit.json",
-          "src/main/java/net/mcreator/uranium/item/ControlUnitItem.java"
-        ]
-      },
-      "path": "~/computing"
+      }
     },
     {
       "name": "AdvGeiger",
@@ -10649,8 +10467,7 @@
         "files": [
           "src/main/java/net/mcreator/uranium/ShaperLogic.java"
         ]
-      },
-      "path": "~/machines/Shaper"
+      }
     },
     {
       "name": "Shapergui",
@@ -10663,8 +10480,7 @@
           "src/main/java/net/mcreator/uranium/world/inventory/ShaperguiMenu.java",
           "src/main/java/net/mcreator/uranium/client/gui/ShaperguiScreen.java"
         ]
-      },
-      "path": "~/machines/Shaper"
+      }
     },
     {
       "name": "ShaperLorsDeLaMiseAJourDuTick",
@@ -10694,8 +10510,187 @@
         "files": [
           "src/main/java/net/mcreator/uranium/procedures/ShaperLorsDeLaMiseAJourDuTickProcedure.java"
         ]
+      }
+    },
+    {
+      "name": "SteelGear",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "steel_gear",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/SteelGearItem.java",
+          "src/main/resources/assets/uranium/items/steel_gear.json",
+          "src/main/resources/assets/uranium/models/item/steel_gear.json"
+        ]
       },
-      "path": "~/machines/Shaper"
+      "path": "~/computing"
+    },
+    {
+      "name": "RadiationShield",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radiation_shield",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/radiation_shield.json",
+          "src/main/resources/assets/uranium/items/radiation_shield.json",
+          "src/main/java/net/mcreator/uranium/item/RadiationShieldItem.java"
+        ]
+      },
+      "path": "~/computing"
+    },
+    {
+      "name": "ElectricMotor",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "electric_motor",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/ElectricMotorItem.java",
+          "src/main/resources/assets/uranium/models/item/electric_motor.json",
+          "src/main/resources/assets/uranium/items/electric_motor.json"
+        ]
+      },
+      "path": "~/computing"
+    },
+    {
+      "name": "SteelPlate",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "steel_plate",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/SteelPlateItem.java",
+          "src/main/resources/assets/uranium/items/steel_plate.json",
+          "src/main/resources/assets/uranium/models/item/steel_plate.json"
+        ]
+      },
+      "path": "~/computing"
+    },
+    {
+      "name": "LeadPlate",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "lead_plate",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/lead_plate.json",
+          "src/main/java/net/mcreator/uranium/item/LeadPlateItem.java",
+          "src/main/resources/assets/uranium/models/item/lead_plate.json"
+        ]
+      },
+      "path": "~/computing"
+    },
+    {
+      "name": "HeatSink",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "heat_sink",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/heat_sink.json",
+          "src/main/java/net/mcreator/uranium/item/HeatSinkItem.java",
+          "src/main/resources/assets/uranium/items/heat_sink.json"
+        ]
+      },
+      "path": "~/computing"
+    },
+    {
+      "name": "CopperCoil",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copper_coil",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/copper_coil.json",
+          "src/main/resources/assets/uranium/items/copper_coil.json",
+          "src/main/java/net/mcreator/uranium/item/CopperCoilItem.java"
+        ]
+      },
+      "path": "~/computing"
+    },
+    {
+      "name": "CircuitBoard",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "circuit_board",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/circuit_board.json",
+          "src/main/resources/assets/uranium/models/item/circuit_board.json",
+          "src/main/java/net/mcreator/uranium/item/CircuitBoardItem.java"
+        ]
+      },
+      "path": "~/computing"
+    },
+    {
+      "name": "ControlUnit",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "control_unit",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/control_unit.json",
+          "src/main/resources/assets/uranium/items/control_unit.json",
+          "src/main/java/net/mcreator/uranium/item/ControlUnitItem.java"
+        ]
+      },
+      "path": "~/computing"
+    },
+    {
+      "name": "Capacitor",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "capacitor",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/capacitor.json",
+          "src/main/java/net/mcreator/uranium/item/CapacitorItem.java",
+          "src/main/resources/assets/uranium/models/item/capacitor.json"
+        ]
+      },
+      "path": "~/computing"
+    },
+    {
+      "name": "MachineCasing",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "machine_casing",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/machine_casing.json",
+          "src/main/java/net/mcreator/uranium/item/MachineCasingItem.java",
+          "src/main/resources/assets/uranium/items/machine_casing.json"
+        ]
+      },
+      "path": "~/computing"
+    },
+    {
+      "name": "HydraulicPiston",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hydraulic_piston",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/HydraulicPistonItem.java",
+          "src/main/resources/assets/uranium/models/item/hydraulic_piston.json",
+          "src/main/resources/assets/uranium/items/hydraulic_piston.json"
+        ]
+      },
+      "path": "~/computing"
     }
   ],
   "variable_elements": [
@@ -10765,9 +10760,9 @@
       "~Oilsand@CUSTOM:Oilsand"
     ],
     "BLOCKS:minecraft:mineable/pickaxe": [
+      "~Shaper@CUSTOM:Shaper",
       "~PatternEncoder@CUSTOM:PatternEncoder",
       "~CraftingAssembler@CUSTOM:CraftingAssembler",
-      "~Shaper@CUSTOM:Shaper",
       "~BismuthiniteoreDeepslate@CUSTOM:BismuthiniteoreDeepslate",
       "~Bismuthiniteore@CUSTOM:Bismuthiniteore",
       "~Poloniumdissolver@CUSTOM:Poloniumdissolver",
@@ -11444,36 +11439,7 @@
       "item.uranium.hazmat_suit_leggings.description_0": "Blocks 25% of radiation",
       "item.uranium.hazmat_suit_chestplate.description_0": "Blocks 25% of radiation",
       "item.uranium.hazmat_suit_chestplate.description_1": "Full suit: 100%",
-      "item.uranium.teleporteur": "Teleporteur",
-      "item.uranium.shaper": "Shaper",
-      "item.uranium.steel_plate": "SteelPlate",
-      "item.uranium.lead_plate": "LeadPlate",
-      "item.uranium.steel_gear": "SteelGear",
-      "item.uranium.copper_coil": "CopperCoil",
-      "item.uranium.circuit_board": "CircuitBoard",
-      "item.uranium.capacitor": "Capacitor",
-      "item.uranium.machine_casing": "MachineCasing",
-      "item.uranium.electric_motor": "ElectricMotor",
-      "item.uranium.heat_sink": "HeatSink",
-      "item.uranium.radiation_shield": "RadiationShield",
-      "item.uranium.hydraulic_piston": "HydraulicPiston",
-      "item.uranium.control_unit": "ControlUnit",
-      "block.uranium.pattern_encoder": "Pattern Encoder",
-      "block.uranium.crafting_assembler": "Crafting Assembler",
-      "item.uranium.crafting_assembler": "Crafting Assembler",
-      "item.uranium.pattern_encoder": "Pattern Encoder",
-      "advancements.adv_geiger.descr": "Craft a Geiger counter",
-      "advancements.adv_geiger.title": "Click Click Click",
-      "item.uranium.encoded_pattern": "Encoded Pattern",
-      "advancements.adv_asphalt.title": "Road Works",
-      "advancements.adv_asphalt.descr": "Make asphalt from heavy residue",
-      "advancements.adv_autocraft.descr": "Encode a crafting pattern",
-      "advancements.adv_autocraft.title": "Let the Machines Do It",
-      "advancements.adv_polonium_armor.descr": "Craft a polonium chestplate",
-      "advancements.adv_polonium_armor.title": "Glow in the Dark",
-      "item.uranium.blank_pattern": "Blank Pattern",
-      "gui.uranium.shapergui.label_title": "SHAPER",
-      "gui.uranium.shapergui.label_fe": "FE"
+      "item.uranium.teleporteur": "Teleporteur"
     }
   },
   "metadata": {
@@ -11535,15 +11501,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "name": "Shaper",
-            "children": [
-              {
-                "name": "crafts",
-                "children": []
               }
             ]
           },
