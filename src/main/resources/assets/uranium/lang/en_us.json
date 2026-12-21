@@ -494,5 +494,6 @@
   "item.uranium.control_unit": "ControlUnit",
   "item.uranium.capacitor": "Capacitor",
   "item.uranium.machine_casing": "MachineCasing",
-  "item.uranium.hydraulic_piston": "HydraulicPiston"
+  "item.uranium.hydraulic_piston": "HydraulicPiston",
+  "key.uranium.techtreekey": "Techtree key"
 }

@@ -10691,6 +10691,18 @@
         ]
       },
       "path": "~/computing"
+    },
+    {
+      "name": "Techtreekey",
+      "type": "keybind",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "techtreekey",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/network/TechtreekeyMessage.java"
+        ]
+      }
     }
   ],
   "variable_elements": [
@@ -11466,7 +11478,8 @@
       "item.uranium.control_unit": "ControlUnit",
       "item.uranium.capacitor": "Capacitor",
       "item.uranium.machine_casing": "MachineCasing",
-      "item.uranium.hydraulic_piston": "HydraulicPiston"
+      "item.uranium.hydraulic_piston": "HydraulicPiston",
+      "key.uranium.techtreekey": "Techtree key"
     }
   },
   "metadata": {
@@ -11476,6 +11489,7 @@
       "src/main/java/net/mcreator/uranium/init/UraniumModMenus.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModScreens.java",
       "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModKeyMappings.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlocks.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlockEntities.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModItems.java",
