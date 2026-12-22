@@ -1,8 +1,43 @@
 package net.mcreator.uranium.client.renderer.block;
 
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.api.distmarker.Dist;
+
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.resources.Identifier;
+import net.minecraft.core.Direction;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.animation.KeyframeAnimation;
+import net.minecraft.client.animation.AnimationDefinition;
+
+import net.mcreator.uranium.procedures.WindturbineConditionDeLectureSlowProcedure;
+import net.mcreator.uranium.procedures.WindturbineConditionDeLectureMediumProcedure;
+import net.mcreator.uranium.procedures.WindturbineConditionDeLectureFastProcedure;
+import net.mcreator.uranium.init.UraniumModBlockEntities;
+import net.mcreator.uranium.client.model.animations.eolienneAnimation;
+import net.mcreator.uranium.client.model.Modeleolienne;
+import net.mcreator.uranium.block.entity.WindturbineBlockEntity;
+import net.mcreator.uranium.block.WindturbineBlock;
+
+import java.util.Map;
+
+import com.mojang.math.Axis;
+import com.mojang.blaze3d.vertex.PoseStack;
+
 @EventBusSubscriber(Dist.CLIENT)
 public class WindturbineRenderer implements BlockEntityRenderer<WindturbineBlockEntity, WindturbineRenderer.CustomRenderState> {
-
 	private final CustomHierarchicalModel model;
 	private final Identifier texture;
 
@@ -19,13 +54,10 @@ public class WindturbineRenderer implements BlockEntityRenderer<WindturbineBlock
 	@Override
 	public void extractRenderState(WindturbineBlockEntity blockEntity, CustomRenderState state, float partialTicks, Vec3 cameraPosition, ModelFeatureRenderer.CrumblingOverlay breakProgress) {
 		BlockEntityRenderState.extractBase(blockEntity, state, breakProgress);
-
 		state.blockEntity = blockEntity;
 		state.blockState = blockEntity.getBlockState();
-
 		int tickCount = (int) blockEntity.getLevel().getGameTime();
 		state.entityRenderState.ageInTicks = tickCount + partialTicks;
-
 		blockEntity.animationState0.animateWhen(WindturbineConditionDeLectureSlowProcedure.execute(blockEntity.getLevel(), blockEntity.getBlockPos().getX(), blockEntity.getBlockPos().getY(), blockEntity.getBlockPos().getZ()), tickCount);
 		blockEntity.animationState1.animateWhen(WindturbineConditionDeLectureMediumProcedure.execute(blockEntity.getLevel(), blockEntity.getBlockPos().getX(), blockEntity.getBlockPos().getY(), blockEntity.getBlockPos().getZ()), tickCount);
 		blockEntity.animationState2.animateWhen(WindturbineConditionDeLectureFastProcedure.execute(blockEntity.getLevel(), blockEntity.getBlockPos().getX(), blockEntity.getBlockPos().getY(), blockEntity.getBlockPos().getZ()), tickCount);
@@ -63,7 +95,6 @@ public class WindturbineRenderer implements BlockEntityRenderer<WindturbineBlock
 	}
 
 	private static final class CustomHierarchicalModel extends Modeleolienne {
-
 		private final KeyframeAnimation keyframeAnimation0;
 		private final KeyframeAnimation keyframeAnimation1;
 		private final KeyframeAnimation keyframeAnimation2;
@@ -90,7 +121,5 @@ public class WindturbineRenderer implements BlockEntityRenderer<WindturbineBlock
 			this.keyframeAnimation2.apply(blockEntity.animationState2, state.ageInTicks, 3f);
 			super.setupAnim(state);
 		}
-
 	}
-
 }

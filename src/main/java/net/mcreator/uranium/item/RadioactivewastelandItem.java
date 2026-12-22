@@ -1,7 +1,16 @@
 package net.mcreator.uranium.item;
 
-public class RadioactivewastelandItem extends Item {
+import net.minecraft.world.level.Level;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.core.BlockPos;
 
+import net.mcreator.uranium.block.RadioactivewastelandPortalBlock;
+
+public class RadioactivewastelandItem extends Item {
 	public RadioactivewastelandItem(Item.Properties properties) {
 		super(properties
 
@@ -21,13 +30,11 @@ public class RadioactivewastelandItem extends Item {
 			int y = pos.getY();
 			int z = pos.getZ();
 			boolean success = false;
-
 			if (world.isEmptyBlock(pos) && true) {
 				RadioactivewastelandPortalBlock.portalSpawn(world, pos);
 				itemstack.hurtAndBreak(1, entity, context.getHand().asEquipmentSlot());
 				success = true;
 			}
-
 			return success ? InteractionResult.SUCCESS : InteractionResult.FAIL;
 		}
 	}

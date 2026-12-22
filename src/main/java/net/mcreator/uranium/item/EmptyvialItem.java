@@ -1,5 +1,13 @@
 package net.mcreator.uranium.item;
 
+import net.minecraft.world.level.Level;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionHand;
+
+import net.mcreator.uranium.procedures.EmptyvialEvenementAuClicDroitDansLairProcedure;
+
 public class EmptyvialItem extends Item {
 	public EmptyvialItem(Item.Properties properties) {
 		super(properties);

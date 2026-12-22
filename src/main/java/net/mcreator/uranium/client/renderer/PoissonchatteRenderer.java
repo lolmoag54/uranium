@@ -1,5 +1,25 @@
 package net.mcreator.uranium.client.renderer;
 
+import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.api.distmarker.Dist;
+
+import net.minecraft.util.context.ContextKey;
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.animation.KeyframeAnimation;
+import net.minecraft.client.animation.AnimationDefinition;
+
+import net.mcreator.uranium.entity.PoissonchatteEntity;
+import net.mcreator.uranium.client.model.animations.poisson_chatAnimation;
+import net.mcreator.uranium.client.model.Modelpoisson_chat;
+
+import java.util.Map;
+
 public class PoissonchatteRenderer extends MobRenderer<PoissonchatteEntity, LivingEntityRenderState, Modelpoisson_chat> {
 	private final Identifier entityTexture = Identifier.parse("uranium:textures/entities/poisson_chat.png");
 

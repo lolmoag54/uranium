@@ -484,5 +484,18 @@
   "advancements.adv_polonium_armor.title": "Glow in the Dark",
   "item.uranium.blank_pattern": "Blank Pattern",
   "gui.uranium.shapergui.label_title": "SHAPER",
-  "gui.uranium.shapergui.label_fe": "FE"
+  "gui.uranium.shapergui.label_fe": "FE",
+  "item.uranium.steel_gear": "SteelGear",
+  "item.uranium.electric_motor": "ElectricMotor",
+  "key.uranium.techtreekey": "Techtree key",
+  "item.uranium.steel_plate": "SteelPlate",
+  "item.uranium.copper_coil": "CopperCoil",
+  "item.uranium.circuit_board": "CircuitBoard",
+  "item.uranium.control_unit": "ControlUnit",
+  "item.uranium.radiation_shield": "RadiationShield",
+  "item.uranium.lead_plate": "LeadPlate",
+  "item.uranium.heat_sink": "HeatSink",
+  "item.uranium.capacitor": "Capacitor",
+  "item.uranium.machine_casing": "MachineCasing",
+  "item.uranium.hydraulic_piston": "HydraulicPiston"
 }

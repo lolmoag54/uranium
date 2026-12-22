@@ -22,8 +22,8 @@
       "registry_name": "xr_fanalysergui",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/world/inventory/XRFanalyserguiMenu.java",
-          "src/main/java/net/mcreator/uranium/client/gui/XRFanalyserguiScreen.java"
+          "src/main/java/net/mcreator/uranium/client/gui/XRFanalyserguiScreen.java",
+          "src/main/java/net/mcreator/uranium/world/inventory/XRFanalyserguiMenu.java"
         ]
       },
       "path": "~/machines/XRF analyser"
@@ -450,9 +450,9 @@
       "registry_name": "lingotdeplomb",
       "metadata": {
         "files": [
+          "src/main/java/net/mcreator/uranium/item/LingotdeplombItem.java",
           "src/main/resources/assets/uranium/items/lingotdeplomb.json",
-          "src/main/resources/assets/uranium/models/item/lingotdeplomb.json",
-          "src/main/java/net/mcreator/uranium/item/LingotdeplombItem.java"
+          "src/main/resources/assets/uranium/models/item/lingotdeplomb.json"
         ]
       },
       "path": "~/minerais/plomb"
@@ -2866,8 +2866,8 @@
       "registry_name": "uranium_armor_leggings_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/recipe/uranium_armor_leggings_recipe.json",
-          "src/main/resources/data/uranium/advancement/recipes/uranium_armor_leggings_recipe.json"
+          "src/main/resources/data/uranium/advancement/recipes/uranium_armor_leggings_recipe.json",
+          "src/main/resources/data/uranium/recipe/uranium_armor_leggings_recipe.json"
         ]
       },
       "path": "~/minerais/Uranium/armor"
@@ -5298,8 +5298,8 @@
       "registry_name": "reprocessingplantgui",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/client/gui/ReprocessingplantguiScreen.java",
-          "src/main/java/net/mcreator/uranium/world/inventory/ReprocessingplantguiMenu.java"
+          "src/main/java/net/mcreator/uranium/world/inventory/ReprocessingplantguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/ReprocessingplantguiScreen.java"
         ]
       },
       "path": "~/machines/reprossesingplant"
@@ -5312,8 +5312,8 @@
       "registry_name": "calcinationfurnacegui",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/world/inventory/CalcinationfurnaceguiMenu.java",
-          "src/main/java/net/mcreator/uranium/client/gui/CalcinationfurnaceguiScreen.java"
+          "src/main/java/net/mcreator/uranium/client/gui/CalcinationfurnaceguiScreen.java",
+          "src/main/java/net/mcreator/uranium/world/inventory/CalcinationfurnaceguiMenu.java"
         ]
       },
       "path": "~/machines/calcination_furnace"
@@ -6083,9 +6083,9 @@
       "registry_name": "silicon",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/silicon.json",
           "src/main/resources/assets/uranium/items/silicon.json",
-          "src/main/java/net/mcreator/uranium/item/SiliconItem.java"
+          "src/main/java/net/mcreator/uranium/item/SiliconItem.java",
+          "src/main/resources/assets/uranium/models/item/silicon.json"
         ]
       },
       "path": "~/computing"
@@ -10262,36 +10262,6 @@
       "path": "~/achievement"
     },
     {
-      "name": "Thoriumgrindercraft",
-      "type": "procedure",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "thoriumgrindercraft",
-      "metadata": {
-        "dependencies": [
-          {
-            "name": "x",
-            "type": "number"
-          },
-          {
-            "name": "y",
-            "type": "number"
-          },
-          {
-            "name": "z",
-            "type": "number"
-          },
-          {
-            "name": "world",
-            "type": "world"
-          }
-        ],
-        "files": [
-          "src/main/java/net/mcreator/uranium/procedures/ThoriumgrindercraftProcedure.java"
-        ]
-      }
-    },
-    {
       "name": "CraftingAssembler",
       "type": "block",
       "compiles": true,
@@ -10676,192 +10646,6 @@
     "ITEMS:uranium:enriched_uranium_armor_armor_repair_items": [
       "~Enriched_uranium_armorArmor@CUSTOM:Enricheduranium"
     ],
-    "BLOCKS:minecraft:mineable/pickaxe": [
-      "~Crusher@CUSTOM:Crusher",
-      "~Splitter@CUSTOM:Splitter",
-      "~Leadore@CUSTOM:Leadore",
-      "~Bismuthiniteore@CUSTOM:Bismuthiniteore",
-      "~CableTXCC@CUSTOM:CableTXCC",
-      "~Poloniumblock@CUSTOM:Poloniumblock",
-      "~CoolantpipeI@CUSTOM:CoolantpipeI",
-      "~Distillationcolumn@CUSTOM:Distillationcolumn",
-      "~CoolantpipeTXC@CUSTOM:CoolantpipeTXC",
-      "~CoolantpipeE@CUSTOM:CoolantpipeE",
-      "~CoolantpipeF@CUSTOM:CoolantpipeF",
-      "~Hotwaterextractor@CUSTOM:Hotwaterextractor",
-      "~Precipitationdryer@CUSTOM:Precipitationdryer",
-      "~StorageCableNED@CUSTOM:StorageCableNED",
-      "~StorageCableSEWUD@CUSTOM:StorageCableSEWUD",
-      "~Cable@CUSTOM:Cable",
-      "~StorageCableNSEWUD@CUSTOM:StorageCableNSEWUD",
-      "~StorageCableWU@CUSTOM:StorageCableWU",
-      "~Steamcracker@CUSTOM:Steamcracker",
-      "~CoolantpipeS@CUSTOM:CoolantpipeS",
-      "~CoolantpipeL@CUSTOM:CoolantpipeL",
-      "~CoolantpipeX@CUSTOM:CoolantpipeX",
-      "~CoolantpipeT@CUSTOM:CoolantpipeT",
-      "~Centrifuge@CUSTOM:Centrifuge",
-      "~Closedindustrialprocessingunit@CUSTOM:Closedindustrialprocessingunit",
-      "~Solarpanel@CUSTOM:Solarpanel",
-      "~Irradiationchannel@CUSTOM:Irradiationchannel",
-      "~CoolantpipeLC@CUSTOM:CoolantpipeLC",
-      "~CoolantpipeLT@CUSTOM:CoolantpipeLT",
-      "~Reinforcedconcrete@CUSTOM:Reinforcedconcrete",
-      "~CableTXC@CUSTOM:CableTXC",
-      "~Depositioncell@CUSTOM:Depositioncell",
-      "~Rawuranium@CUSTOM:Rawuranium",
-      "~Plasticblock@CUSTOM:Plasticblock",
-      "~Blockdeplomb@CUSTOM:Blockdeplomb",
-      "~StorageBus@CUSTOM:StorageBus",
-      "~BismuthiniteoreDeepslate@CUSTOM:BismuthiniteoreDeepslate",
-      "~ImportBus@CUSTOM:ImportBus",
-      "~StorageController@CUSTOM:StorageController",
-      "~Coolantpipe@CUSTOM:Coolantpipe",
-      "~CraftingAssembler@CUSTOM:CraftingAssembler",
-      "~CoolantpipeTC@CUSTOM:CoolantpipeTC",
-      "~Waterpump@CUSTOM:Waterpump",
-      "~StorageCableNS@CUSTOM:StorageCableNS",
-      "~WirelessAccessPoint@CUSTOM:WirelessAccessPoint",
-      "~Thoriumblock@CUSTOM:Thoriumblock",
-      "~RawuraniumDeepslate@CUSTOM:RawuraniumDeepslate",
-      "~Leachingvat@CUSTOM:Leachingvat",
-      "~PatternEncoder@CUSTOM:PatternEncoder",
-      "~CableLT@CUSTOM:CableLT",
-      "~CellWorkbench@CUSTOM:CellWorkbench",
-      "~XRFanalyser@CUSTOM:XRFanalyser",
-      "~StorageCable@CUSTOM:StorageCable",
-      "~Coolingpool@CUSTOM:Coolingpool",
-      "~CableLC@CUSTOM:CableLC",
-      "~Windturbine@CUSTOM:Windturbine",
-      "~Polymerizationreactor@CUSTOM:Polymerizationreactor",
-      "~CableLTC@CUSTOM:CableLTC",
-      "~CableLCC@CUSTOM:CableLCC",
-      "~CoolantpipeXC@CUSTOM:CoolantpipeXC",
-      "~Thoriumgrinder@CUSTOM:Thoriumgrinder",
-      "~StorageCableSWU@CUSTOM:StorageCableSWU",
-      "~StorageTerminal@CUSTOM:StorageTerminal",
-      "~Shaper@CUSTOM:Shaper",
-      "~CableXC@CUSTOM:CableXC",
-      "~ExportBus@CUSTOM:ExportBus",
-      "~Asphalt@CUSTOM:Asphalt",
-      "~Calcinationfurnace@CUSTOM:Calcinationfurnace",
-      "~StorageCableEWUD@CUSTOM:StorageCableEWUD",
-      "~CoolantpipeTX@CUSTOM:CoolantpipeTX",
-      "~StorageCableED@CUSTOM:StorageCableED",
-      "~Thoriumore@CUSTOM:Thoriumore",
-      "~Grossebatterie@CUSTOM:Grossebatterie",
-      "~Poloniumdissolver@CUSTOM:Poloniumdissolver",
-      "~CoolantpipeLTC@CUSTOM:CoolantpipeLTC",
-      "~Metallurgicalfurnace@CUSTOM:Metallurgicalfurnace",
-      "~Encapsulatingunit@CUSTOM:Encapsulatingunit",
-      "~CoolantpipeLCC@CUSTOM:CoolantpipeLCC",
-      "~Sublimationfurnace@CUSTOM:Sublimationfurnace",
-      "~Leadcraftingtable@CUSTOM:Leadcraftingtable",
-      "~CableTX@CUSTOM:CableTX",
-      "~IoPort@CUSTOM:IoPort",
-      "~StorageCableSEW@CUSTOM:StorageCableSEW",
-      "~CoolantpipeTXCC@CUSTOM:CoolantpipeTXCC",
-      "~StorageDrive@CUSTOM:StorageDrive",
-      "~Reprocessingplant@CUSTOM:Reprocessingplant",
-      "~Reactor@CUSTOM:Reactor",
-      "~CableL@CUSTOM:CableL",
-      "~CableI@CUSTOM:CableI",
-      "~CableTC@CUSTOM:CableTC",
-      "~ThoriumoreDeepslate@CUSTOM:ThoriumoreDeepslate",
-      "~CableE@CUSTOM:CableE",
-      "~StorageCableNSWD@CUSTOM:StorageCableNSWD",
-      "~CableF@CUSTOM:CableF",
-      "~CableS@CUSTOM:CableS",
-      "~ZicronOre@CUSTOM:ZicronOre",
-      "~CableT@CUSTOM:CableT",
-      "~StorageCableSUD@CUSTOM:StorageCableSUD",
-      "~CableX@CUSTOM:CableX",
-      "~StorageCableS@CUSTOM:StorageCableS",
-      "~StorageCableNSEU@CUSTOM:StorageCableNSEU"
-    ],
-    "BLOCKS:minecraft:needs_iron_tool": [
-      "~Crusher@CUSTOM:Crusher",
-      "~Splitter@CUSTOM:Splitter",
-      "~Leadore@CUSTOM:Leadore",
-      "~Bismuthiniteore@CUSTOM:Bismuthiniteore",
-      "~Poloniumblock@CUSTOM:Poloniumblock",
-      "~Distillationcolumn@CUSTOM:Distillationcolumn",
-      "~Hotwaterextractor@CUSTOM:Hotwaterextractor",
-      "~Steamcracker@CUSTOM:Steamcracker",
-      "~Centrifuge@CUSTOM:Centrifuge",
-      "~Closedindustrialprocessingunit@CUSTOM:Closedindustrialprocessingunit",
-      "~Irradiationchannel@CUSTOM:Irradiationchannel",
-      "~Depositioncell@CUSTOM:Depositioncell",
-      "~BismuthiniteoreDeepslate@CUSTOM:BismuthiniteoreDeepslate",
-      "~Coolingpool@CUSTOM:Coolingpool",
-      "~Polymerizationreactor@CUSTOM:Polymerizationreactor",
-      "~Shaper@CUSTOM:Shaper",
-      "~Calcinationfurnace@CUSTOM:Calcinationfurnace",
-      "~Poloniumdissolver@CUSTOM:Poloniumdissolver",
-      "~Encapsulatingunit@CUSTOM:Encapsulatingunit",
-      "~Sublimationfurnace@CUSTOM:Sublimationfurnace",
-      "~Leadcraftingtable@CUSTOM:Leadcraftingtable",
-      "~Reprocessingplant@CUSTOM:Reprocessingplant",
-      "~Reactor@CUSTOM:Reactor",
-      "~ZicronOre@CUSTOM:ZicronOre"
-    ],
-    "ITEMS:minecraft:pickaxes": [
-      "~PoloniumPickaxe@CUSTOM:PoloniumPickaxe",
-      "~UraniumPickaxe@CUSTOM:UraniumPickaxe"
-    ],
-    "ITEMS:minecraft:axes": [
-      "~PoloniumAxe@CUSTOM:PoloniumAxe",
-      "~UraniumAxe@CUSTOM:UraniumAxe"
-    ],
-    "ITEMS:minecraft:swords": [
-      "~PoloniumSword@CUSTOM:PoloniumSword",
-      "~UraniumSword@CUSTOM:UraniumSword"
-    ],
-    "ITEMS:minecraft:shovels": [
-      "~UraniumShovel@CUSTOM:UraniumShovel",
-      "~PoloniumShovel@CUSTOM:PoloniumShovel"
-    ],
-    "ITEMS:minecraft:hoes": [
-      "~UraniumHoe@CUSTOM:UraniumHoe",
-      "~PoloniumHoe@CUSTOM:PoloniumHoe"
-    ],
-    "ITEMS:minecraft:head_armor": [
-      "~UraniumArmor@CUSTOM:UraniumArmor.helmet",
-      "~HazmatSuit@CUSTOM:HazmatSuit.helmet",
-      "~PoloniumArmor@CUSTOM:PoloniumArmor.helmet",
-      "~ThoriumArmor@CUSTOM:ThoriumArmor.helmet",
-      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.helmet"
-    ],
-    "ITEMS:minecraft:chest_armor": [
-      "~UraniumArmor@CUSTOM:UraniumArmor.body",
-      "~HazmatSuit@CUSTOM:HazmatSuit.body",
-      "~PoloniumArmor@CUSTOM:PoloniumArmor.body",
-      "~ThoriumArmor@CUSTOM:ThoriumArmor.body",
-      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.body"
-    ],
-    "ITEMS:minecraft:leg_armor": [
-      "~UraniumArmor@CUSTOM:UraniumArmor.legs",
-      "~HazmatSuit@CUSTOM:HazmatSuit.legs",
-      "~PoloniumArmor@CUSTOM:PoloniumArmor.legs",
-      "~ThoriumArmor@CUSTOM:ThoriumArmor.legs",
-      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.legs"
-    ],
-    "ITEMS:minecraft:foot_armor": [
-      "~UraniumArmor@CUSTOM:UraniumArmor.boots",
-      "~HazmatSuit@CUSTOM:HazmatSuit.boots",
-      "~PoloniumArmor@CUSTOM:PoloniumArmor.boots",
-      "~ThoriumArmor@CUSTOM:ThoriumArmor.boots",
-      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.boots"
-    ],
-    "BLOCKS:minecraft:needs_stone_tool": [
-      "~Precipitationdryer@CUSTOM:Precipitationdryer",
-      "~Thoriumblock@CUSTOM:Thoriumblock",
-      "~Leachingvat@CUSTOM:Leachingvat",
-      "~Thoriumgrinder@CUSTOM:Thoriumgrinder",
-      "~Thoriumore@CUSTOM:Thoriumore",
-      "~Metallurgicalfurnace@CUSTOM:Metallurgicalfurnace",
-      "~ThoriumoreDeepslate@CUSTOM:ThoriumoreDeepslate"
-    ],
     "ITEMS:uranium:thorium_armor_repair_items": [
       "~ThoriumArmor@CUSTOM:Thoriumingot"
     ],
@@ -10886,16 +10670,137 @@
     "ITEMS:uranium:polonium_armor_repair_items": [
       "~PoloniumArmor@CUSTOM:Poloniumingot"
     ],
-    "ITEMS:minecraft:enchantable/durability": [
-      "~SteelHammer@CUSTOM:SteelHammer"
+    "BLOCKS:minecraft:mineable/pickaxe": [
+      "~PatternEncoder@CUSTOM:PatternEncoder",
+      "~Shaper@CUSTOM:Shaper",
+      "~CraftingAssembler@CUSTOM:CraftingAssembler",
+      "~Bismuthiniteore@CUSTOM:Bismuthiniteore",
+      "~Poloniumblock@CUSTOM:Poloniumblock",
+      "~Distillationcolumn@CUSTOM:Distillationcolumn",
+      "~Hotwaterextractor@CUSTOM:Hotwaterextractor",
+      "~Steamcracker@CUSTOM:Steamcracker",
+      "~Irradiationchannel@CUSTOM:Irradiationchannel",
+      "~Asphalt@CUSTOM:Asphalt",
+      "~Depositioncell@CUSTOM:Depositioncell",
+      "~Plasticblock@CUSTOM:Plasticblock",
+      "~BismuthiniteoreDeepslate@CUSTOM:BismuthiniteoreDeepslate",
+      "~Poloniumdissolver@CUSTOM:Poloniumdissolver",
+      "~Sublimationfurnace@CUSTOM:Sublimationfurnace",
+      "~Polymerizationreactor@CUSTOM:Polymerizationreactor",
+      "~StorageCableS@CUSTOM:StorageCableS",
+      "~Thoriumgrinder@CUSTOM:Thoriumgrinder",
+      "~Precipitationdryer@CUSTOM:Precipitationdryer",
+      "~StorageCableSWU@CUSTOM:StorageCableSWU",
+      "~StorageTerminal@CUSTOM:StorageTerminal",
+      "~StorageCableNED@CUSTOM:StorageCableNED",
+      "~StorageCableSEWUD@CUSTOM:StorageCableSEWUD",
+      "~StorageCableNSEWUD@CUSTOM:StorageCableNSEWUD",
+      "~StorageCableWU@CUSTOM:StorageCableWU",
+      "~ExportBus@CUSTOM:ExportBus",
+      "~StorageCableEWUD@CUSTOM:StorageCableEWUD",
+      "~StorageBus@CUSTOM:StorageBus",
+      "~StorageCableED@CUSTOM:StorageCableED",
+      "~ImportBus@CUSTOM:ImportBus",
+      "~StorageController@CUSTOM:StorageController",
+      "~Thoriumore@CUSTOM:Thoriumore",
+      "~StorageCableNS@CUSTOM:StorageCableNS",
+      "~WirelessAccessPoint@CUSTOM:WirelessAccessPoint",
+      "~Thoriumblock@CUSTOM:Thoriumblock",
+      "~Metallurgicalfurnace@CUSTOM:Metallurgicalfurnace",
+      "~Leachingvat@CUSTOM:Leachingvat",
+      "~StorageCableNSEU@CUSTOM:StorageCableNSEU",
+      "~IoPort@CUSTOM:IoPort",
+      "~CellWorkbench@CUSTOM:CellWorkbench",
+      "~StorageCableSEW@CUSTOM:StorageCableSEW",
+      "~StorageDrive@CUSTOM:StorageDrive",
+      "~StorageCable@CUSTOM:StorageCable",
+      "~ThoriumoreDeepslate@CUSTOM:ThoriumoreDeepslate",
+      "~StorageCableNSWD@CUSTOM:StorageCableNSWD",
+      "~StorageCableSUD@CUSTOM:StorageCableSUD",
+      "~XRFanalyser@CUSTOM:XRFanalyser",
+      "~Encapsulatingunit@CUSTOM:Encapsulatingunit",
+      "~Closedindustrialprocessingunit@CUSTOM:Closedindustrialprocessingunit",
+      "~Splitter@CUSTOM:Splitter",
+      "~Calcinationfurnace@CUSTOM:Calcinationfurnace",
+      "~Reprocessingplant@CUSTOM:Reprocessingplant",
+      "~Coolingpool@CUSTOM:Coolingpool",
+      "~Waterpump@CUSTOM:Waterpump",
+      "~CoolantpipeS@CUSTOM:CoolantpipeS",
+      "~CoolantpipeF@CUSTOM:CoolantpipeF",
+      "~CoolantpipeXC@CUSTOM:CoolantpipeXC",
+      "~CoolantpipeX@CUSTOM:CoolantpipeX",
+      "~CoolantpipeTXCC@CUSTOM:CoolantpipeTXCC",
+      "~CoolantpipeTXC@CUSTOM:CoolantpipeTXC",
+      "~CoolantpipeTX@CUSTOM:CoolantpipeTX",
+      "~CoolantpipeTC@CUSTOM:CoolantpipeTC",
+      "~CoolantpipeT@CUSTOM:CoolantpipeT",
+      "~CoolantpipeLTC@CUSTOM:CoolantpipeLTC",
+      "~CoolantpipeLT@CUSTOM:CoolantpipeLT",
+      "~CoolantpipeLCC@CUSTOM:CoolantpipeLCC",
+      "~CoolantpipeLC@CUSTOM:CoolantpipeLC",
+      "~CoolantpipeL@CUSTOM:CoolantpipeL",
+      "~CoolantpipeI@CUSTOM:CoolantpipeI",
+      "~CoolantpipeE@CUSTOM:CoolantpipeE",
+      "~Coolantpipe@CUSTOM:Coolantpipe",
+      "~Windturbine@CUSTOM:Windturbine",
+      "~Leadore@CUSTOM:Leadore",
+      "~Leadcraftingtable@CUSTOM:Leadcraftingtable",
+      "~Reinforcedconcrete@CUSTOM:Reinforcedconcrete",
+      "~ZicronOre@CUSTOM:ZicronOre",
+      "~Reactor@CUSTOM:Reactor",
+      "~Crusher@CUSTOM:Crusher",
+      "~RawuraniumDeepslate@CUSTOM:RawuraniumDeepslate",
+      "~CableS@CUSTOM:CableS",
+      "~CableF@CUSTOM:CableF",
+      "~CableXC@CUSTOM:CableXC",
+      "~CableX@CUSTOM:CableX",
+      "~CableTXCC@CUSTOM:CableTXCC",
+      "~CableTXC@CUSTOM:CableTXC",
+      "~CableTX@CUSTOM:CableTX",
+      "~CableTC@CUSTOM:CableTC",
+      "~CableT@CUSTOM:CableT",
+      "~CableLTC@CUSTOM:CableLTC",
+      "~CableLT@CUSTOM:CableLT",
+      "~CableLCC@CUSTOM:CableLCC",
+      "~CableLC@CUSTOM:CableLC",
+      "~CableL@CUSTOM:CableL",
+      "~CableI@CUSTOM:CableI",
+      "~CableE@CUSTOM:CableE",
+      "~Cable@CUSTOM:Cable",
+      "~Solarpanel@CUSTOM:Solarpanel",
+      "~Grossebatterie@CUSTOM:Grossebatterie",
+      "~Blockdeplomb@CUSTOM:Blockdeplomb",
+      "~Rawuranium@CUSTOM:Rawuranium",
+      "~Centrifuge@CUSTOM:Centrifuge"
     ],
-    "BLOCKS:minecraft:mineable/shovel": [
-      "~Oilsand@CUSTOM:Oilsand",
-      "~Monazitesand@CUSTOM:Monazitesand"
+    "BLOCKS:minecraft:needs_iron_tool": [
+      "~Shaper@CUSTOM:Shaper",
+      "~Bismuthiniteore@CUSTOM:Bismuthiniteore",
+      "~Poloniumblock@CUSTOM:Poloniumblock",
+      "~Distillationcolumn@CUSTOM:Distillationcolumn",
+      "~Hotwaterextractor@CUSTOM:Hotwaterextractor",
+      "~Steamcracker@CUSTOM:Steamcracker",
+      "~Irradiationchannel@CUSTOM:Irradiationchannel",
+      "~Depositioncell@CUSTOM:Depositioncell",
+      "~BismuthiniteoreDeepslate@CUSTOM:BismuthiniteoreDeepslate",
+      "~Poloniumdissolver@CUSTOM:Poloniumdissolver",
+      "~Sublimationfurnace@CUSTOM:Sublimationfurnace",
+      "~Polymerizationreactor@CUSTOM:Polymerizationreactor",
+      "~Encapsulatingunit@CUSTOM:Encapsulatingunit",
+      "~Closedindustrialprocessingunit@CUSTOM:Closedindustrialprocessingunit",
+      "~Splitter@CUSTOM:Splitter",
+      "~Calcinationfurnace@CUSTOM:Calcinationfurnace",
+      "~Reprocessingplant@CUSTOM:Reprocessingplant",
+      "~Coolingpool@CUSTOM:Coolingpool",
+      "~Leadore@CUSTOM:Leadore",
+      "~Leadcraftingtable@CUSTOM:Leadcraftingtable",
+      "~ZicronOre@CUSTOM:ZicronOre",
+      "~Reactor@CUSTOM:Reactor",
+      "~Crusher@CUSTOM:Crusher",
+      "~Centrifuge@CUSTOM:Centrifuge"
     ],
-    "BLOCKS:minecraft:overworld_carver_replaceables": [
-      "~Radioactivewasteland@Blocks.DIRT#0",
-      "~Radioactivewasteland@Blocks.GRASS"
+    "BLOCKS:minecraft:replaceable": [
+      "~Sulfuricacid@CUSTOM:Sulfuricacid"
     ],
     "ENTITIES:minecraft:aquatic": [
       "~Poissonchatte@CUSTOM:Poissonchatte"
@@ -10909,8 +10814,73 @@
     "BIOMES:minecraft:has_structure/nether_fossil": [
       "~Sulfuricwasteland@CUSTOM:Sulfuricwasteland"
     ],
-    "BLOCKS:minecraft:replaceable": [
-      "~Sulfuricacid@CUSTOM:Sulfuricacid"
+    "BLOCKS:minecraft:overworld_carver_replaceables": [
+      "~Radioactivewasteland@Blocks.DIRT#0",
+      "~Radioactivewasteland@Blocks.GRASS"
+    ],
+    "ITEMS:minecraft:enchantable/durability": [
+      "~SteelHammer@CUSTOM:SteelHammer"
+    ],
+    "ITEMS:minecraft:pickaxes": [
+      "~PoloniumPickaxe@CUSTOM:PoloniumPickaxe",
+      "~UraniumPickaxe@CUSTOM:UraniumPickaxe"
+    ],
+    "ITEMS:minecraft:axes": [
+      "~PoloniumAxe@CUSTOM:PoloniumAxe",
+      "~UraniumAxe@CUSTOM:UraniumAxe"
+    ],
+    "ITEMS:minecraft:swords": [
+      "~PoloniumSword@CUSTOM:PoloniumSword",
+      "~UraniumSword@CUSTOM:UraniumSword"
+    ],
+    "ITEMS:minecraft:shovels": [
+      "~PoloniumShovel@CUSTOM:PoloniumShovel",
+      "~UraniumShovel@CUSTOM:UraniumShovel"
+    ],
+    "ITEMS:minecraft:hoes": [
+      "~PoloniumHoe@CUSTOM:PoloniumHoe",
+      "~UraniumHoe@CUSTOM:UraniumHoe"
+    ],
+    "ITEMS:minecraft:head_armor": [
+      "~PoloniumArmor@CUSTOM:PoloniumArmor.helmet",
+      "~HazmatSuit@CUSTOM:HazmatSuit.helmet",
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.helmet",
+      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.helmet",
+      "~UraniumArmor@CUSTOM:UraniumArmor.helmet"
+    ],
+    "ITEMS:minecraft:chest_armor": [
+      "~PoloniumArmor@CUSTOM:PoloniumArmor.body",
+      "~HazmatSuit@CUSTOM:HazmatSuit.body",
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.body",
+      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.body",
+      "~UraniumArmor@CUSTOM:UraniumArmor.body"
+    ],
+    "ITEMS:minecraft:leg_armor": [
+      "~PoloniumArmor@CUSTOM:PoloniumArmor.legs",
+      "~HazmatSuit@CUSTOM:HazmatSuit.legs",
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.legs",
+      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.legs",
+      "~UraniumArmor@CUSTOM:UraniumArmor.legs"
+    ],
+    "ITEMS:minecraft:foot_armor": [
+      "~PoloniumArmor@CUSTOM:PoloniumArmor.boots",
+      "~HazmatSuit@CUSTOM:HazmatSuit.boots",
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.boots",
+      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.boots",
+      "~UraniumArmor@CUSTOM:UraniumArmor.boots"
+    ],
+    "BLOCKS:minecraft:needs_stone_tool": [
+      "~Thoriumgrinder@CUSTOM:Thoriumgrinder",
+      "~Precipitationdryer@CUSTOM:Precipitationdryer",
+      "~Thoriumore@CUSTOM:Thoriumore",
+      "~Thoriumblock@CUSTOM:Thoriumblock",
+      "~Metallurgicalfurnace@CUSTOM:Metallurgicalfurnace",
+      "~Leachingvat@CUSTOM:Leachingvat",
+      "~ThoriumoreDeepslate@CUSTOM:ThoriumoreDeepslate"
+    ],
+    "BLOCKS:minecraft:mineable/shovel": [
+      "~Oilsand@CUSTOM:Oilsand",
+      "~Monazitesand@CUSTOM:Monazitesand"
     ]
   },
   "tab_element_order": {},
@@ -11401,28 +11371,42 @@
       "advancements.adv_polonium_armor.title": "Glow in the Dark",
       "item.uranium.blank_pattern": "Blank Pattern",
       "gui.uranium.shapergui.label_title": "SHAPER",
-      "gui.uranium.shapergui.label_fe": "FE"
+      "gui.uranium.shapergui.label_fe": "FE",
+      "item.uranium.steel_gear": "SteelGear",
+      "item.uranium.electric_motor": "ElectricMotor",
+      "key.uranium.techtreekey": "Techtree key",
+      "item.uranium.steel_plate": "SteelPlate",
+      "item.uranium.copper_coil": "CopperCoil",
+      "item.uranium.circuit_board": "CircuitBoard",
+      "item.uranium.control_unit": "ControlUnit",
+      "item.uranium.radiation_shield": "RadiationShield",
+      "item.uranium.lead_plate": "LeadPlate",
+      "item.uranium.heat_sink": "HeatSink",
+      "item.uranium.capacitor": "Capacitor",
+      "item.uranium.machine_casing": "MachineCasing",
+      "item.uranium.hydraulic_piston": "HydraulicPiston"
     }
   },
   "metadata": {
     "files": [
       "src/main/java/net/mcreator/uranium/init/UraniumModFluids.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModFluidTypes.java",
+      "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModMenus.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModScreens.java",
-      "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModKeyMappings.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlocks.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlockEntities.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModItems.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntities.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntityRenderers.java",
-      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java",
       "src/main/resources/META-INF/neoforge.mods.toml",
+      "src/main/resources/META-INF/accesstransformer.cfg",
+      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java",
+      "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
       "src/main/java/net/mcreator/uranium/UraniumMod.java",
-      "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
-      "src/main/resources/pack.mcmeta",
-      "src/main/resources/META-INF/accesstransformer.cfg"
+      "src/main/resources/pack.mcmeta"
     ]
   },
   "foldersRoot": {
