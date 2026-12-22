@@ -1,6 +1,962 @@
 {
   "mod_elements": [
     {
+      "name": "DemonCorePhaseOne",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_phase_one",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCorePhaseOneProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCorePhaseTwoAura",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_phase_two_aura",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCorePhaseTwoAuraProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCorePhaseThreeAura",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_phase_three_aura",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCorePhaseThreeAuraProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreUnarmed",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_unarmed",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreUnarmedProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreIdle",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_idle",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreIdleProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreDormant",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_dormant",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreDormantProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreIdleGrip",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_idle_grip",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreIdleGripProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreCombo",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_combo",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreComboProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreStomp",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_stomp",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreStompProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreLeap",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_leap",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreLeapProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreGuard",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_guard",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreGuardProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreCounter",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_counter",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreCounterProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreBeam",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_beam",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreBeamProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreMeteors",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_meteors",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreMeteorsProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreBricks",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_bricks",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreBricksProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreLance",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_lance",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreLanceProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreImpale",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_impale",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreImpaleProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreCollapse",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_collapse",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreCollapseProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreGravity",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_gravity",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreGravityProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreShadows",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_shadows",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreShadowsProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreNova",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_nova",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreNovaProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreCross",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_cross",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreCrossProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreBlink",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_blink",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreBlinkProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreToPhaseTwo",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_to_phase_two",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreToPhaseTwoProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreToPhaseThree",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_to_phase_three",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreToPhaseThreeProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreStagger",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_stagger",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreStaggerProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreIntro",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_intro",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreIntroProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreDeath",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_death",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreDeathProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreComboGrip",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_combo_grip",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreComboGripProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreStompGrip",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_stomp_grip",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreStompGripProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreLeapGrip",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_leap_grip",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreLeapGripProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreGuardGrip",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_guard_grip",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreGuardGripProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreCounterGrip",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_counter_grip",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreCounterGripProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreBeamGrip",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_beam_grip",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreBeamGripProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreMeteorsGrip",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_meteors_grip",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreMeteorsGripProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreBricksGrip",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_bricks_grip",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreBricksGripProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreStaggerGrip",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_stagger_grip",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreStaggerGripProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCoreShade",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core_shade",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DemonCoreShadeProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "DemonCore",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "demon_core",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/demon_core_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/DemonCoreEntity.java",
+          "src/main/resources/assets/uranium/models/item/demon_core_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/DemonCoreRenderer.java"
+        ]
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "VaelkorShade",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vaelkor_shade",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/VaelkorShadeProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/vaelkor"
+    },
+    {
+      "name": "ThoriumbossShade",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thoriumboss_shade",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ThoriumbossShadeProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "SlotinScrewdriver",
+      "type": "tool",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "slotin_screwdriver",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/slotin_screwdriver.json",
+          "src/main/resources/assets/uranium/items/slotin_screwdriver.json",
+          "src/main/java/net/mcreator/uranium/item/SlotinScrewdriverItem.java"
+        ]
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "SleepingCore",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "sleeping_core",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/SleepingCoreItem.java",
+          "src/main/resources/assets/uranium/items/sleeping_core.json",
+          "src/main/resources/assets/uranium/models/item/sleeping_core.json"
+        ]
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "CriticalAssembly",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "critical_assembly",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/CriticalAssemblyBlock.java",
+          "src/main/resources/assets/uranium/items/critical_assembly.json",
+          "src/main/resources/assets/uranium/models/item/critical_assembly.json",
+          "src/main/resources/data/uranium/loot_table/blocks/critical_assembly.json",
+          "src/main/resources/assets/uranium/blockstates/critical_assembly.json",
+          "src/main/resources/assets/uranium/models/block/critical_assembly.json"
+        ]
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "CriticalAssemblyRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "critical_assembly_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/critical_assembly_recipe.json"
+        ]
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "AdvCriticalAssembly",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_critical_assembly",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_critical_assembly.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvRufus",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_rufus",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_rufus.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AshenPlain",
+      "type": "biome",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "ashen_plain",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/biome/ashen_plain.json"
+        ]
+      },
+      "path": "~/dimension_biome"
+    },
+    {
+      "name": "GroundZero",
+      "type": "dimension",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "ground_zero",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/dimension_type/ground_zero.json",
+          "src/main/resources/data/uranium/dimension/ground_zero.json"
+        ]
+      },
+      "path": "~/dimension_biome"
+    },
+    {
+      "name": "UraniumRufus",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_rufus",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumRufus.java"
+        ]
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "UraniumGroundZero",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_ground_zero",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumGroundZero.java"
+        ]
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
       "name": "ShaperRecipe",
       "type": "recipe",
       "compiles": true,
@@ -10866,13 +11822,13 @@
       "registry_name": "shaper",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/entity/ShaperBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/shaper.json",
           "src/main/resources/assets/uranium/models/item/shaper.json",
-          "src/main/resources/assets/uranium/items/shaper.json",
-          "src/main/resources/assets/uranium/blockstates/shaper.json",
+          "src/main/java/net/mcreator/uranium/block/entity/ShaperBlockEntity.java",
           "src/main/resources/assets/uranium/models/block/shaper.json",
-          "src/main/java/net/mcreator/uranium/block/ShaperBlock.java",
-          "src/main/resources/data/uranium/loot_table/blocks/shaper.json"
+          "src/main/resources/assets/uranium/blockstates/shaper.json",
+          "src/main/resources/assets/uranium/items/shaper.json",
+          "src/main/java/net/mcreator/uranium/block/ShaperBlock.java"
         ]
       }
     },
@@ -11168,6 +12124,41 @@
         "thorium_phase1"
       ],
       "category": "music"
+    },
+    {
+      "name": "rufus_phase1",
+      "files": [
+        "rufus_phase1"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "rufus_phase2",
+      "files": [
+        "rufus_phase2"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "rufus_phase3",
+      "files": [
+        "rufus_phase3"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "rufus_requiem",
+      "files": [
+        "rufus_requiem"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "ground_zero",
+      "files": [
+        "ground_zero"
+      ],
+      "category": "music"
     }
   ],
   "tag_elements": {
@@ -11226,11 +12217,12 @@
     "ITEMS:minecraft:swords": [
       "~PoloniumSword@CUSTOM:PoloniumSword",
       "~UraniumSword@CUSTOM:UraniumSword",
-      "~VaelkorGreatsword@CUSTOM:VaelkorGreatsword"
+      "~VaelkorGreatsword@CUSTOM:VaelkorGreatsword",
+      "~SlotinScrewdriver@CUSTOM:SlotinScrewdriver"
     ],
     "BLOCKS:minecraft:mineable/pickaxe": [
-      "~Shaper@CUSTOM:Shaper",
       "~PatternEncoder@CUSTOM:PatternEncoder",
+      "~Shaper@CUSTOM:Shaper",
       "~CraftingAssembler@CUSTOM:CraftingAssembler",
       "~Bismuthiniteore@CUSTOM:Bismuthiniteore",
       "~Poloniumblock@CUSTOM:Poloniumblock",
@@ -11302,7 +12294,6 @@
       "~Coolantpipe@CUSTOM:Coolantpipe",
       "~Windturbine@CUSTOM:Windturbine",
       "~Leadore@CUSTOM:Leadore",
-      "~Leadcraftingtable@CUSTOM:Leadcraftingtable",
       "~Reinforcedconcrete@CUSTOM:Reinforcedconcrete",
       "~ZicronOre@CUSTOM:ZicronOre",
       "~Reactor@CUSTOM:Reactor",
@@ -11329,7 +12320,15 @@
       "~Grossebatterie@CUSTOM:Grossebatterie",
       "~Blockdeplomb@CUSTOM:Blockdeplomb",
       "~Rawuranium@CUSTOM:Rawuranium",
-      "~Centrifuge@CUSTOM:Centrifuge"
+      "~Centrifuge@CUSTOM:Centrifuge",
+      "~CriticalAssembly@CUSTOM:CriticalAssembly"
+    ],
+    "BLOCKS:minecraft:overworld_carver_replaceables": [
+      "~Radioactivewasteland@Blocks.DIRT#0",
+      "~Radioactivewasteland@Blocks.GRASS",
+      "~GroundZero@Blocks.GRAVEL",
+      "~GroundZero@Blocks.AIR",
+      "~GroundZero@Blocks.STONE#0"
     ],
     "BLOCKS:minecraft:needs_iron_tool": [
       "~Shaper@CUSTOM:Shaper",
@@ -11351,7 +12350,6 @@
       "~Reprocessingplant@CUSTOM:Reprocessingplant",
       "~Coolingpool@CUSTOM:Coolingpool",
       "~Leadore@CUSTOM:Leadore",
-      "~Leadcraftingtable@CUSTOM:Leadcraftingtable",
       "~ZicronOre@CUSTOM:ZicronOre",
       "~Reactor@CUSTOM:Reactor",
       "~Crusher@CUSTOM:Crusher",
@@ -11371,10 +12369,6 @@
     ],
     "BIOMES:minecraft:has_structure/nether_fossil": [
       "~Sulfuricwasteland@CUSTOM:Sulfuricwasteland"
-    ],
-    "BLOCKS:minecraft:overworld_carver_replaceables": [
-      "~Radioactivewasteland@Blocks.DIRT#0",
-      "~Radioactivewasteland@Blocks.GRASS"
     ],
     "ITEMS:minecraft:enchantable/durability": [
       "~SteelHammer@CUSTOM:SteelHammer"
@@ -11951,7 +12945,24 @@
       "advancements.adv_meltdown_sigil.title": "Bad Idea",
       "advancements.adv_meltdown_sigil.descr": "Craft a meltdown sigil",
       "advancements.adv_vaelkor.title": "Meltdown Contained",
-      "advancements.adv_vaelkor.descr": "Defeat Vaelkor and take his greatsword"
+      "advancements.adv_vaelkor.descr": "Defeat Vaelkor and take his greatsword",
+      "entity.uranium.demon_core": "Rufus, the Demon Core",
+      "item.uranium.demon_core_spawn_egg": "Rufus, the Demon Core Spawn Egg",
+      "item.uranium.slotin_screwdriver": "Slotin\u0027s Screwdriver",
+      "item.uranium.slotin_screwdriver.description_0": "Right click: Cherenkov beam (4 s cooldown)",
+      "item.uranium.slotin_screwdriver.description_1": "Sneak + right click: blink",
+      "item.uranium.sleeping_core": "Sleeping Core",
+      "item.uranium.sleeping_core.description_0": "Rufus, asleep. It drinks radiation:",
+      "item.uranium.sleeping_core.description_1": "whoever carries it is immune.",
+      "block.uranium.critical_assembly": "Critical Assembly",
+      "block.uranium.critical_assembly.description_0": "Right click with a Plutonium core to arm it, then again to leave for Ground Zero.",
+      "block.uranium.critical_assembly.description_1": "Free to retry until Rufus falls.",
+      "advancements.adv_critical_assembly.title": "Tickling the Dragon\u0027s Tail",
+      "advancements.adv_critical_assembly.descr": "Build a critical assembly, and mind the screwdriver",
+      "advancements.adv_rufus.title": "The Core Sleeps",
+      "advancements.adv_rufus.descr": "Defeat Rufus, the Demon Core",
+      "biome.uranium.ashen_plain": "Ashen Plain",
+      "item.uranium.critical_assembly": "Critical Assembly"
     }
   },
   "metadata": {
@@ -12194,6 +13205,10 @@
           },
           {
             "name": "vaelkor",
+            "children": []
+          },
+          {
+            "name": "demon_core",
             "children": []
           }
         ]

@@ -16,6 +16,7 @@ import java.util.function.Function;
 
 public class UraniumModBlocks {
 	public static final DeferredRegister.Blocks REGISTRY = DeferredRegister.createBlocks(UraniumMod.MODID);
+	public static final DeferredBlock<Block> CRITICAL_ASSEMBLY;
 	public static final DeferredBlock<Block> CENTRIFUGE;
 	public static final DeferredBlock<Block> SULFURICACID;
 	public static final DeferredBlock<Block> RAWURANIUM;
@@ -125,6 +126,7 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> SHAPER;
 	public static final DeferredBlock<Block> PATTERN_ENCODER;
 	static {
+		CRITICAL_ASSEMBLY = register("critical_assembly", CriticalAssemblyBlock::new);
 		CENTRIFUGE = register("centrifuge", CentrifugeBlock::new);
 		SULFURICACID = register("sulfuricacid", SulfuricacidBlock::new);
 		RAWURANIUM = register("rawuranium", RawuraniumBlock::new);

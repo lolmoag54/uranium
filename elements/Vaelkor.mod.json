@@ -7,7 +7,8 @@
     "mobModelName": "ModelVaelkor",
     "mobModelTexture": "vaelkor.png",
     "transparentModelCondition": {
-      "fixedValue": false
+      "fixedValue": false,
+      "name": "VaelkorShade"
     },
     "isShakingCondition": {
       "fixedValue": false

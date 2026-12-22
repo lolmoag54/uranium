@@ -18,6 +18,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.BlockItem;
 
 import net.mcreator.uranium.item.*;
+import net.mcreator.uranium.block.CriticalAssemblyBlock;
 import net.mcreator.uranium.UraniumMod;
 
 import java.util.function.Function;
@@ -25,6 +26,10 @@ import java.util.function.Function;
 @EventBusSubscriber
 public class UraniumModItems {
 	public static final DeferredRegister.Items REGISTRY = DeferredRegister.createItems(UraniumMod.MODID);
+	public static final DeferredItem<Item> DEMON_CORE_SPAWN_EGG;
+	public static final DeferredItem<Item> SLOTIN_SCREWDRIVER;
+	public static final DeferredItem<Item> SLEEPING_CORE;
+	public static final DeferredItem<Item> CRITICAL_ASSEMBLY;
 	public static final DeferredItem<Item> VAELKOR_SPAWN_EGG;
 	public static final DeferredItem<Item> MELTDOWN_SIGIL;
 	public static final DeferredItem<Item> FUSION_BEACON;
@@ -255,6 +260,10 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> MACHINE_CASING;
 	public static final DeferredItem<Item> HYDRAULIC_PISTON;
 	static {
+		DEMON_CORE_SPAWN_EGG = register("demon_core_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(UraniumModEntities.DEMON_CORE.get())));
+		SLOTIN_SCREWDRIVER = register("slotin_screwdriver", SlotinScrewdriverItem::new);
+		SLEEPING_CORE = register("sleeping_core", SleepingCoreItem::new);
+		CRITICAL_ASSEMBLY = register("critical_assembly", properties -> new CriticalAssemblyBlock.Item(properties.fireResistant()));
 		VAELKOR_SPAWN_EGG = register("vaelkor_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(UraniumModEntities.VAELKOR.get())));
 		MELTDOWN_SIGIL = register("meltdown_sigil", MeltdownSigilItem::new);
 		FUSION_BEACON = register("fusion_beacon", FusionBeaconItem::new);

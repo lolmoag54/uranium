@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "critical_assembly",
+        "particle": "critical_assembly"
+      }
+    }
+  }
+}

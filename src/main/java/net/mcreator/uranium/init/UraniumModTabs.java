@@ -22,6 +22,10 @@ public class UraniumModTabs {
 	public static final DeferredRegister<CreativeModeTab> REGISTRY = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, UraniumMod.MODID);
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> URANIUMCREATIVETAB = REGISTRY.register("uraniumcreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.uraniumcreativetab")).icon(() -> new ItemStack(UraniumModItems.ENRICHEDURANIUM.get())).displayItems((parameters, tabData) -> {
+				tabData.accept(UraniumModItems.DEMON_CORE_SPAWN_EGG.get());
+				tabData.accept(UraniumModItems.SLOTIN_SCREWDRIVER.get());
+				tabData.accept(UraniumModItems.SLEEPING_CORE.get());
+				tabData.accept(UraniumModBlocks.CRITICAL_ASSEMBLY.get().asItem());
 				tabData.accept(UraniumModItems.VAELKOR_SPAWN_EGG.get());
 				tabData.accept(UraniumModItems.MELTDOWN_SIGIL.get());
 				tabData.accept(UraniumModItems.FUSION_BEACON.get());

@@ -20,12 +20,17 @@ import net.minecraft.core.registries.Registries;
 import net.mcreator.uranium.entity.VaelkorEntity;
 import net.mcreator.uranium.entity.ThoriumbossEntity;
 import net.mcreator.uranium.entity.PoissonchatteEntity;
+import net.mcreator.uranium.entity.DemonCoreEntity;
 import net.mcreator.uranium.entity.CrystalstagEntity;
 import net.mcreator.uranium.UraniumMod;
 
 @EventBusSubscriber
 public class UraniumModEntities {
 	public static final DeferredRegister<EntityType<?>> REGISTRY = DeferredRegister.create(Registries.ENTITY_TYPE, UraniumMod.MODID);
+	public static final DeferredHolder<EntityType<?>, EntityType<DemonCoreEntity>> DEMON_CORE = register("demon_core",
+			EntityType.Builder.<DemonCoreEntity>of(DemonCoreEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(3).fireImmune()
+
+					.notInPeaceful().sized(3.4f, 7.6f));
 	public static final DeferredHolder<EntityType<?>, EntityType<VaelkorEntity>> VAELKOR = register("vaelkor",
 			EntityType.Builder.<VaelkorEntity>of(VaelkorEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(96).setUpdateInterval(3).fireImmune()
 
@@ -51,6 +56,7 @@ public class UraniumModEntities {
 
 	@SubscribeEvent
 	public static void init(RegisterSpawnPlacementsEvent event) {
+		DemonCoreEntity.init(event);
 		VaelkorEntity.init(event);
 		PoissonchatteEntity.init(event);
 		CrystalstagEntity.init(event);
@@ -59,6 +65,7 @@ public class UraniumModEntities {
 
 	@SubscribeEvent
 	public static void registerAttributes(EntityAttributeCreationEvent event) {
+		event.put(DEMON_CORE.get(), DemonCoreEntity.createAttributes().build());
 		event.put(VAELKOR.get(), VaelkorEntity.createAttributes().build());
 		event.put(POISSONCHATTE.get(), PoissonchatteEntity.createAttributes().build());
 		event.put(CRYSTALSTAG.get(), CrystalstagEntity.createAttributes().build());

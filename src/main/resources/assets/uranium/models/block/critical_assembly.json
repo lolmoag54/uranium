@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/critical_assembly",
+  "textures": {
+    "all": "uranium:block/critical_assembly",
+    "particle": "uranium:block/critical_assembly",
+    "0": "uranium:block/critical_assembly"
+  }
+}

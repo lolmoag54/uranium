@@ -7,7 +7,8 @@
     "mobModelName": "ModelLienThoriumUranium",
     "mobModelTexture": "lien_thorium_uranium.png",
     "transparentModelCondition": {
-      "fixedValue": false
+      "fixedValue": false,
+      "name": "ThoriumbossShade"
     },
     "isShakingCondition": {
       "fixedValue": false
