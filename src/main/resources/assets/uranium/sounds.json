@@ -1,0 +1,34 @@
+{
+  "vaelkor_phase1": {
+    "sounds": [
+      {
+        "name": "uranium:vaelkor_phase1",
+        "stream": true
+      }
+    ]
+  },
+  "vaelkor_phase2": {
+    "sounds": [
+      {
+        "name": "uranium:vaelkor_phase2",
+        "stream": true
+      }
+    ]
+  },
+  "thorium_phase2": {
+    "sounds": [
+      {
+        "name": "uranium:thorium_phase2",
+        "stream": true
+      }
+    ]
+  },
+  "thorium_phase1": {
+    "sounds": [
+      {
+        "name": "uranium:thorium_phase1",
+        "stream": true
+      }
+    ]
+  }
+}
