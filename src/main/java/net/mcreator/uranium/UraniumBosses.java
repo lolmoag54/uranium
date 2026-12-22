@@ -1454,12 +1454,79 @@ public final class UraniumBosses {
         @SubscribeEvent
         public static void onTick(ClientTickEvent.Post e) {
             Minecraft mc = Minecraft.getInstance();
-            if (mc.level == null) { LIVE.clear(); SHAKES.clear(); BOSSES.clear(); titleAt = -9999; return; }
+            if (mc.level == null) { LIVE.clear(); SHAKES.clear(); BOSSES.clear(); titleAt = -9999; playing = null; return; }
             if (mc.isPaused()) return;
             clock++;
             LIVE.removeIf(l -> clock - l.born > (l.f.kind == BEAM ? l.f.dur & 255 : l.f.dur));
             SHAKES.removeIf(s -> s[0] <= clock);
             BOSSES.keySet().removeIf(m -> m.isRemoved() || m.level() != mc.level);
+            music(mc);
+        }
+
+        // ------------------------------------------------------------------ musique (sons vaelkor_phase1/2 et thorium_phase1/2, onglet Ressources > Sons)
+        static Theme playing;
+        static final org.slf4j.Logger LOG = com.mojang.logging.LogUtils.getLogger();
+        static int playedAt;
+
+        /** Musique en boucle, sans position, dont le volume glisse vers sa cible. Suit le curseur « Musique » du jeu. */
+        static final class Theme extends net.minecraft.client.resources.sounds.AbstractTickableSoundInstance {
+            final String id;
+            float target = 1, step;
+
+            Theme(String id, SoundEvent e, int fadeIn) {
+                super(e, SoundSource.MUSIC, net.minecraft.util.RandomSource.create());
+                this.id = id;
+                step = 1f / Math.max(1, fadeIn);
+                volume = 0.02f;
+                looping = true;
+                relative = true;
+                attenuation = net.minecraft.client.resources.sounds.SoundInstance.Attenuation.NONE;
+            }
+
+            void fadeOut(int ticks) { target = 0; step = 1f / ticks; }
+
+            @Override public boolean canStartSilent() { return true; }
+
+            @Override public void tick() {
+                volume = target > volume ? Math.min(target, volume + step) : Math.max(target, volume - step);
+                if (target <= 0 && volume <= 0.001f) stop();
+            }
+        }
+
+        /** Morceau voulu : celui du boss le plus proche. "" = silence voulu, null = aucun boss. */
+        static String wanted(Player p) {
+            Mob best = null;
+            for (Map.Entry<Mob, Seen> x : BOSSES.entrySet()) {
+                Mob m = x.getKey();
+                boolean dying = x.getValue().atk == (m instanceof VaelkorEntity ? DEATH : T_DEATH);
+                if (dying || !m.isAlive() || m.distanceTo(p) > (playing != null ? 80 : 64)) continue;
+                if (best == null || m.distanceTo(p) < best.distanceTo(p)) best = m;
+            }
+            if (best == null) return null;
+            boolean knight = best instanceof VaelkorEntity, two = phase(best) >= 2;
+            // Vaelkor implose : le silence tombe, puis la phase 2 demarre pile sur l'explosion (gong + percussions au premier temps).
+            if (knight && !two && attack(best) == PHASE) return "";
+            return (knight ? "vaelkor" : "thorium") + (two ? "_phase2" : "_phase1");
+        }
+
+        static void music(Minecraft mc) {
+            if (mc.player == null) return;
+            String want = wanted(mc.player);
+            if (playing != null && !playing.id.equals(want)) {
+                LOG.debug("Boss music: fade out {} (volume {}, heard {})", playing.id, playing.getVolume(), mc.getSoundManager().isActive(playing));
+                playing.fadeOut(want == null ? 70 : want.isEmpty() ? 34 : 22); // fin du combat : fondu long ; changement de phase : court
+                playing = null;
+            }
+            if (want == null) return;
+            mc.getMusicManager().stopPlaying(); // la musique d'ambiance se tait pendant le combat
+            // coupe (volume a zero, F3+T, son vole par la limite de canaux) : on relance
+            if (playing != null && clock - playedAt > 60 && !mc.getSoundManager().isActive(playing)) playing = null;
+            if (playing != null || want.isEmpty()) return;
+            SoundEvent e = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.fromNamespaceAndPath(MODID, want));
+            if (e == null) return;
+            playing = new Theme(want, e, want.endsWith("2") ? 3 : 20);
+            playedAt = clock;
+            LOG.debug("Boss music: {} -> {}", want, mc.getSoundManager().play(playing));
         }
 
         @SubscribeEvent

@@ -49,6 +49,7 @@ public class UraniumMod {
 		// End of user code block mod constructor
 		NeoForge.EVENT_BUS.register(this);
 		modEventBus.addListener(this::registerNetworking);
+		UraniumModSounds.REGISTRY.register(modEventBus);
 		UraniumModBlocks.REGISTRY.register(modEventBus);
 		UraniumModBlockEntities.REGISTRY.register(modEventBus);
 		UraniumModItems.REGISTRY.register(modEventBus);
