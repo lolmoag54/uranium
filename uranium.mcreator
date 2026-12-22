@@ -1,6 +1,19 @@
 {
   "mod_elements": [
     {
+      "name": "ShaperRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "shaper_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/shaper_recipe.json"
+        ]
+      },
+      "path": "~/machines"
+    },
+    {
       "name": "VaelkorPhaseTwo",
       "type": "procedure",
       "compiles": true,
@@ -12007,19 +12020,19 @@
       "advancements.adv_meltdown_sigil.descr": "Craft a meltdown sigil",
       "advancements.adv_vaelkor.title": "Meltdown Contained",
       "advancements.adv_vaelkor.descr": "Defeat Vaelkor and take his greatsword",
-      "item.uranium.steel_gear": "SteelGear",
-      "item.uranium.electric_motor": "ElectricMotor",
+      "item.uranium.steel_gear": "Steel Gear",
+      "item.uranium.electric_motor": "Electric Motor",
       "key.uranium.techtreekey": "Techtree key",
-      "item.uranium.steel_plate": "SteelPlate",
-      "item.uranium.copper_coil": "CopperCoil",
-      "item.uranium.circuit_board": "CircuitBoard",
-      "item.uranium.control_unit": "ControlUnit",
-      "item.uranium.radiation_shield": "RadiationShield",
-      "item.uranium.lead_plate": "LeadPlate",
-      "item.uranium.heat_sink": "HeatSink",
+      "item.uranium.steel_plate": "Steel Plate",
+      "item.uranium.copper_coil": "Copper Coil",
+      "item.uranium.circuit_board": "Circuit Board",
+      "item.uranium.control_unit": "Control Unit",
+      "item.uranium.radiation_shield": "Radiation Shield",
+      "item.uranium.lead_plate": "Lead Plate",
+      "item.uranium.heat_sink": "Heat Sink",
       "item.uranium.capacitor": "Capacitor",
-      "item.uranium.machine_casing": "MachineCasing",
-      "item.uranium.hydraulic_piston": "HydraulicPiston"
+      "item.uranium.machine_casing": "Machine Casing",
+      "item.uranium.hydraulic_piston": "Hydraulic Piston"
     }
   },
   "metadata": {

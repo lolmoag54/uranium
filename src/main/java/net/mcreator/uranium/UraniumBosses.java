@@ -1395,7 +1395,7 @@ public final class UraniumBosses {
         static final class Seen {
             int atk, since, last;
             float ghost = -1, hp = -1, sum;
-            int sumAt = -999, ghostHold;
+            int sumAt = -999, ghostHold, twoAt = -1;
             final ArrayDeque<Sample> trail = new ArrayDeque<>();
         }
 
@@ -1663,14 +1663,20 @@ public final class UraniumBosses {
         }
 
         // ------------------------------------------------------------------ interface
-        static boolean ours(Component name) {
-            for (Mob m : BOSSES.keySet()) if (m.getDisplayName().getString().equals(name.getString())) return true;
-            return false;
+        static Mob named(Component name) {
+            Mob best = null;
+            Player pl = Minecraft.getInstance().player;
+            for (Mob m : BOSSES.keySet()) if (m.getDisplayName().getString().equals(name.getString()) && (best == null || pl != null && m.distanceTo(pl) < best.distanceTo(pl))) best = m;
+            return best;
         }
 
         @SubscribeEvent
         public static void onVanillaBar(CustomizeGuiOverlayEvent.BossEventProgress e) {
-            if (ours(e.getBossEvent().getName())) { e.setCanceled(true); e.setIncrement(0); }
+            // Meme emplacement que l'Ender Dragon et le Wither (l'evenement donne la position) ; on dessine notre barre a la place.
+            Mob m = named(e.getBossEvent().getName());
+            if (m == null) return;
+            e.setCanceled(true);
+            e.setIncrement(bar(e.getGuiGraphics(), Minecraft.getInstance().font, m, BOSSES.get(m), e.getX(), e.getY() + 3) ? 30 : 0);
         }
 
         @SubscribeEvent
@@ -1686,38 +1692,52 @@ public final class UraniumBosses {
                 int a = (int) (flashPower * (1 - fl) * (1 - fl) * 255 * effects());
                 if (a > 3) g.fill(0, 0, w, h, a << 24 | flashColor);
             }
-            Mob best = null;
-            for (Mob m : BOSSES.keySet()) if (clock - BOSSES.get(m).last < 5 && m.distanceTo(mc.player) < 60 && (best == null || m.distanceTo(mc.player) < best.distanceTo(mc.player))) best = m;
-            if (best != null) bar(g, mc.font, best, BOSSES.get(best), w, h);
             title(g, mc.font, w, h, now);
         }
 
-        static void bar(GuiGraphicsExtractor g, Font f, Mob m, Seen s, int w, int h) {
-            boolean dying = s.atk == (m instanceof VaelkorEntity ? DEATH : T_DEATH);
-            if (dying && s.since > 30) return;
-            int bw = Math.min(300, w - 40), x = (w - bw) / 2, y = h - 74;
-            boolean two = phase(m) >= 2;
+        static final Identifier BAR = Identifier.fromNamespaceAndPath(MODID, "textures/screens/uranium_boss_bar.png");
+        // Lignes de la texture uranium_boss_bar.png (256x64) : remplissages de 182x5.
+        static final int V_GREEN = 16, V_ORANGE = 22, V_BLUE = 28, V_GOLD = 34, V_HURT = 40;
+
+        static void strip(GuiGraphicsExtractor g, int x, int y, int v, int w, float a) {
+            if (w > 0 && a > 0.02f) g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, BAR, x, y, 0f, v, w, 5, w, 5, 256, 64, (int) (Mth.clamp(a, 0, 1) * 255) << 24 | 0xFFFFFF);
+        }
+
+        /** Barre du boss : x, y = coin de la barre vanilla (182x5). Verte, puis orange (Vaelkor) ou bleue (Thorium) en phase 2, or quand il est etourdi. */
+        static boolean bar(GuiGraphicsExtractor g, Font f, Mob m, Seen s, int x, int y) {
+            boolean knight = m instanceof VaelkorEntity, dying = s.atk == (knight ? DEATH : T_DEATH);
+            if (dying && s.since > 40) return false;
+            double now = clock + part();
+            boolean two = phase(m) >= 2, stun = s.atk == (knight ? STAGGER : T_STAGGER);
+            if (two && s.twoAt < 0) s.twoAt = clock;
+            if (!two) s.twoAt = -1;
+            float k = two ? (float) Mth.clamp((now - s.twoAt) / 20, 0, 1) : 0; // la couleur change en une seconde
             float max = Math.max(1, m.getMaxHealth()), hp = dying ? 0 : Mth.clamp(s.hp / max, 0, 1), gh = Mth.clamp(s.ghost / max, 0, 1);
-            g.text(f, m.getDisplayName(), x, y - 11, 0xFFEDE6D2, true);
+            int full = (int) Math.ceil(182 * hp), ghost = (int) Math.ceil(182 * gh);
+            g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, BAR, x - 12, y - 4, 0f, 0f, 206, 13, 206, 13, 256, 64, 0xFFFFFFFF);
+            strip(g, x, y, V_HURT, ghost, 0.9f);
+            strip(g, x, y, V_GREEN, full, 1);
+            strip(g, x, y, knight ? V_ORANGE : V_BLUE, full, k);
+            if (stun) strip(g, x, y, V_GOLD, full, 0.65f + 0.35f * (float) Math.sin(now * 0.8));
+
+            // reflet qui parcourt le crayon, et eclair blanc a chaque coup
+            int sx = (int) (now * 2.4 % 300) - 30;
+            for (int i = 0; i < 14; i++) {
+                int px = sx + i;
+                if (px >= 0 && px < full) g.fill(x + px, y, x + px + 1, y + 4, (int) (90 * (1 - Math.abs(i - 7) / 7f)) << 24 | 0xFFFFFF);
+            }
+            double hit = 1 - (now - s.sumAt) / 5;
+            if (hit > 0 && hit <= 1 && full > 0) g.fill(x, y, x + full, y + 5, (int) (110 * hit) << 24 | 0xFFFFFF);
+            // posture : trait dore sous la barre, qui se remplit depuis le centre
+            int pw = stun ? 91 : (int) (91 * Mth.clamp(poise(m) / 100f, 0, 1));
+            if (pw > 0) g.fill(x + 91 - pw, y + 10, x + 91 + pw, y + 12, stun ? (clock / 3 % 2 == 0 ? 0xFFFFF3B0 : 0xFFE8B030) : poise(m) > 75 ? 0xFFFFD35A : 0xFFC0902C);
+            Component name = m.getDisplayName();
+            g.text(f, name, x + 91 - f.width(name) / 2, y - 13, 0xFF000000 | mix(0xC9FFA0, knight ? 0xFFC27A : 0xA8DCFF, k), true);
             if (clock - s.sumAt < 45 && s.sum >= 0.5f) {
-                String d = String.valueOf(Math.round(s.sum));
-                g.text(f, d, x + bw - f.width(d), y - 11, 0xFFFFE08A, true);
+                String d = "-" + Math.round(s.sum);
+                g.text(f, d, x + 198, y - 1, 0xFFFFE08A, true);
             }
-            g.fill(x - 1, y - 1, x + bw + 1, y + 6, 0xFF15110C);
-            g.fill(x - 1, y - 1, x + bw + 1, y, 0xFF6B5B3A);
-            g.fill(x - 1, y + 5, x + bw + 1, y + 6, 0xFF6B5B3A);
-            g.fill(x, y, x + bw, y + 5, 0xC0201410);
-            g.fill(x, y, x + (int) (bw * gh), y + 5, 0xFFD9A62E);
-            g.fillGradient(x, y, x + (int) (bw * hp), y + 5, !two ? 0xFFB3261E : m instanceof VaelkorEntity ? 0xFFE0561C : 0xFF3A86D8, !two ? 0xFF6E120E : m instanceof VaelkorEntity ? 0xFF8C2A0A : 0xFF17467E);
-            int half = x + bw / 2;
-            if (!two) g.fill(half, y, half + 1, y + 5, 0x90000000); // la ou commence la phase 2
-            float po = Mth.clamp(poise(m) / 100f, 0, 1);
-            int st = m instanceof VaelkorEntity ? STAGGER : T_STAGGER;
-            int pw = s.atk == st ? bw / 2 : (int) (bw / 2f * po);
-            if (pw > 0) {
-                int c = s.atk == st ? (clock / 3 % 2 == 0 ? 0xFFFFF3B0 : 0xFFE8B030) : po > 0.75f ? 0xFFFFC23A : 0xFFB98A2A;
-                g.fill(half - pw, y + 7, half + pw, y + 9, c);
-            }
+            return true;
         }
 
         static final String[][] TITLES = {
