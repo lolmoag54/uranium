@@ -2,7 +2,7 @@
   "_fv": 89,
   "_type": "livingentity",
   "definition": {
-    "mobName": "Thorium-Uranium Link",
+    "mobName": "Reactodon",
     "mobLabel": "",
     "mobModelName": "ModelLienThoriumUranium",
     "mobModelTexture": "lien_thorium_uranium.png",
