@@ -2,8 +2,8 @@
   "replace": false,
   "values": [
     "uranium:calcinationfurnace",
-    "uranium:hotwaterextractor",
     "uranium:zicron_ore",
+    "uranium:hotwaterextractor",
     "uranium:encapsulatingunit",
     "uranium:reactor",
     "uranium:distillationcolumn",

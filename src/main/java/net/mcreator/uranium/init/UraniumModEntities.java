@@ -17,7 +17,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.core.registries.Registries;
 
-import net.mcreator.uranium.entity.VaelkorEntity;
 import net.mcreator.uranium.entity.ThoriumbossEntity;
 import net.mcreator.uranium.entity.PoissonchatteEntity;
 import net.mcreator.uranium.entity.CrystalstagEntity;
@@ -26,10 +25,6 @@ import net.mcreator.uranium.UraniumMod;
 @EventBusSubscriber
 public class UraniumModEntities {
 	public static final DeferredRegister<EntityType<?>> REGISTRY = DeferredRegister.create(Registries.ENTITY_TYPE, UraniumMod.MODID);
-	public static final DeferredHolder<EntityType<?>, EntityType<VaelkorEntity>> VAELKOR = register("vaelkor",
-			EntityType.Builder.<VaelkorEntity>of(VaelkorEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(96).setUpdateInterval(3).fireImmune()
-
-					.notInPeaceful().sized(1.7f, 4f));
 	public static final DeferredHolder<EntityType<?>, EntityType<PoissonchatteEntity>> POISSONCHATTE = register("poissonchatte",
 			EntityType.Builder.<PoissonchatteEntity>of(PoissonchatteEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).fireImmune()
 
@@ -39,9 +34,9 @@ public class UraniumModEntities {
 
 					.sized(2f, 4f));
 	public static final DeferredHolder<EntityType<?>, EntityType<ThoriumbossEntity>> THORIUMBOSS = register("thoriumboss",
-			EntityType.Builder.<ThoriumbossEntity>of(ThoriumbossEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(96).setUpdateInterval(3).fireImmune()
+			EntityType.Builder.<ThoriumbossEntity>of(ThoriumbossEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
 
-					.notInPeaceful().sized(2.6f, 4.6f));
+					.notInPeaceful().sized(3f, 5f));
 
 	// Start of user code block custom entities
 	// End of user code block custom entities
@@ -51,7 +46,6 @@ public class UraniumModEntities {
 
 	@SubscribeEvent
 	public static void init(RegisterSpawnPlacementsEvent event) {
-		VaelkorEntity.init(event);
 		PoissonchatteEntity.init(event);
 		CrystalstagEntity.init(event);
 		ThoriumbossEntity.init(event);
@@ -59,7 +53,6 @@ public class UraniumModEntities {
 
 	@SubscribeEvent
 	public static void registerAttributes(EntityAttributeCreationEvent event) {
-		event.put(VAELKOR.get(), VaelkorEntity.createAttributes().build());
 		event.put(POISSONCHATTE.get(), PoissonchatteEntity.createAttributes().build());
 		event.put(CRYSTALSTAG.get(), CrystalstagEntity.createAttributes().build());
 		event.put(THORIUMBOSS.get(), ThoriumbossEntity.createAttributes().build());
