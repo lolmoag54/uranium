@@ -7012,10 +7012,10 @@
       "registry_name": "thoriumboss",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/thoriumboss_spawn_egg.json",
-          "src/main/java/net/mcreator/uranium/entity/ThoriumbossEntity.java",
           "src/main/java/net/mcreator/uranium/client/renderer/ThoriumbossRenderer.java",
-          "src/main/resources/assets/uranium/items/thoriumboss_spawn_egg.json"
+          "src/main/resources/assets/uranium/items/thoriumboss_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/ThoriumbossEntity.java",
+          "src/main/resources/assets/uranium/models/item/thoriumboss_spawn_egg.json"
         ]
       },
       "path": "~/mob/thorium_boss"
@@ -11726,8 +11726,8 @@
       "item.uranium.invalidradiferouscapsule": "Invalid radiferous capsule",
       "item.uranium.rawradiumore": "Raw radium ore",
       "entity.uranium.crystalstag": "Crystal stag",
-      "item.uranium.thoriumboss_spawn_egg": "Thorium-Uranium Link Spawn Egg",
-      "entity.uranium.thoriumboss": "Thorium-Uranium Link",
+      "item.uranium.thoriumboss_spawn_egg": "Reactodon Spawn Egg",
+      "entity.uranium.thoriumboss": "Reactodon",
       "item.uranium.crystalstag_spawn_egg": "Crystal stag Spawn Egg",
       "item.uranium.motherboard": "Motherboard",
       "item.uranium.centralunit": "Central unit",
@@ -12024,24 +12024,24 @@
   },
   "metadata": {
     "files": [
-      "src/main/java/net/mcreator/uranium/init/UraniumModFluidTypes.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModFluids.java",
-      "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModFluidTypes.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModMenus.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModScreens.java",
+      "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModKeyMappings.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlocks.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlockEntities.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModItems.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntityRenderers.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntities.java",
-      "src/main/resources/META-INF/accesstransformer.cfg",
-      "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
       "src/main/resources/META-INF/neoforge.mods.toml",
-      "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
       "src/main/resources/pack.mcmeta",
-      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java",
-      "src/main/java/net/mcreator/uranium/UraniumMod.java"
+      "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
+      "src/main/java/net/mcreator/uranium/UraniumMod.java",
+      "src/main/resources/META-INF/accesstransformer.cfg",
+      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java"
     ]
   },
   "foldersRoot": {
