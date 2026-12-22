@@ -78,7 +78,6 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> ZICRON;
 	public static final DeferredItem<Item> ZICRON_ORE;
 	public static final DeferredItem<Item> REINFORCEDCONCRETE;
-	public static final DeferredItem<Item> LEADCRAFTINGTABLE;
 	public static final DeferredItem<Item> LEADORE;
 	public static final DeferredItem<Item> URANIUM_PICKAXE;
 	public static final DeferredItem<Item> URANIUM_AXE;
@@ -309,7 +308,6 @@ public class UraniumModItems {
 		ZICRON = register("zicron", ZicronItem::new);
 		ZICRON_ORE = block(UraniumModBlocks.ZICRON_ORE);
 		REINFORCEDCONCRETE = block(UraniumModBlocks.REINFORCEDCONCRETE);
-		LEADCRAFTINGTABLE = block(UraniumModBlocks.LEADCRAFTINGTABLE);
 		LEADORE = block(UraniumModBlocks.LEADORE);
 		URANIUM_PICKAXE = register("uranium_pickaxe", UraniumPickaxeItem::new);
 		URANIUM_AXE = register("uranium_axe", UraniumAxeItem::new);

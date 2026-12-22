@@ -47,7 +47,6 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> DEEPSLATE_FLUORITE_ORE;
 	public static final DeferredBlock<Block> ZICRON_ORE;
 	public static final DeferredBlock<Block> REINFORCEDCONCRETE;
-	public static final DeferredBlock<Block> LEADCRAFTINGTABLE;
 	public static final DeferredBlock<Block> LEADORE;
 	public static final DeferredBlock<Block> WINDTURBINE;
 	public static final DeferredBlock<Block> COOLANTPIPE;
@@ -157,7 +156,6 @@ public class UraniumModBlocks {
 		DEEPSLATE_FLUORITE_ORE = register("deepslate_fluorite_ore", DeepslateFluoriteOreBlock::new);
 		ZICRON_ORE = register("zicron_ore", ZicronOreBlock::new);
 		REINFORCEDCONCRETE = register("reinforcedconcrete", ReinforcedconcreteBlock::new);
-		LEADCRAFTINGTABLE = register("leadcraftingtable", LeadcraftingtableBlock::new);
 		LEADORE = register("leadore", LeadoreBlock::new);
 		WINDTURBINE = register("windturbine", WindturbineBlock::new);
 		COOLANTPIPE = register("coolantpipe", CoolantpipeBlock::new);

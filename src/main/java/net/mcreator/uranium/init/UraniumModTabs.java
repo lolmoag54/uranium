@@ -57,7 +57,6 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.ZICRON.get());
 				tabData.accept(UraniumModBlocks.ZICRON_ORE.get().asItem());
 				tabData.accept(UraniumModBlocks.REINFORCEDCONCRETE.get().asItem());
-				tabData.accept(UraniumModBlocks.LEADCRAFTINGTABLE.get().asItem());
 				tabData.accept(UraniumModBlocks.LEADORE.get().asItem());
 				tabData.accept(UraniumModItems.URANIUM_ARMOR_HELMET.get());
 				tabData.accept(UraniumModItems.URANIUM_ARMOR_CHESTPLATE.get());

@@ -47,13 +47,13 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.inventory.Slot;
+import net.mcreator.uranium.init.UraniumModKeyMappings;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -72,7 +72,7 @@ import org.joml.Vector3f;
 
 /**
  * ARBRE TECHNOLOGIQUE URANIUM — UN SEUL FICHIER (MC 26.1 / NeoForge 26.1).
- * Place dans src/main/java/net/mcreator/uranium/. Touche K en jeu + bouton ☢ dans l'inventaire.
+ * Place dans src/main/java/net/mcreator/uranium/. Touche configurable (Techtree key, K par defaut) + bouton ☢ dans l'inventaire.
  * Aucune modification de la classe principale MCreator.
  * Inspiré de SQ-Nuclear (MIT, (c) 2026 SideQuestChris).
  */
@@ -1220,8 +1220,8 @@ public final class UraniumTechTree {
     }
 
     public static final class TechTreeClient {
-        static final KeyMapping KEY = new KeyMapping("key." + TechTree.MODID + ".tech_tree",
-                InputConstants.KEY_K, KeyMapping.Category.MISC);
+        // Touche configurable dans MCreator : element Techtreekey (categorie Inventaire, K par defaut).
+        static final KeyMapping KEY = UraniumModKeyMappings.TECHTREEKEY;
 
         private static Button invButton;
         private static Screen invOwner;
@@ -1248,12 +1248,6 @@ public final class UraniumTechTree {
                 }
             }
             return new int[] { (s.width - 176) / 2 + 130, ry - 1 };
-        }
-
-        @EventBusSubscriber(modid = TechTree.MODID, value = Dist.CLIENT)
-        public static final class ModBus {
-            @SubscribeEvent
-            public static void keys(RegisterKeyMappingsEvent e) { e.register(KEY); }
         }
 
         @EventBusSubscriber(modid = TechTree.MODID, value = Dist.CLIENT)
@@ -2161,7 +2155,7 @@ public final class UraniumTechTree {
             if (k == InputConstants.KEY_B) { replayBuild(); return true; }
             if (k == InputConstants.KEY_N) { guideNext(); return true; }
             if (k == InputConstants.KEY_M) { openAlmanac(null); return true; }
-            if (k == InputConstants.KEY_K || k == InputConstants.KEY_E || TechTreeClient.KEY.matches(e)) { onClose(); return true; }
+            if (k == InputConstants.KEY_E || TechTreeClient.KEY.matches(e)) { onClose(); return true; }
             if (k == InputConstants.KEY_F) { searchFocused = true; searchQuery = ""; skipChar = true; return true; }
             if (k == InputConstants.KEY_O) { toggleOverview(); return true; }
             if (k == InputConstants.KEY_BACKSPACE && selected != null) { back(); return true; }
@@ -3749,7 +3743,7 @@ public final class UraniumTechTree {
         @Override public boolean keyPressed(KeyEvent e) {
             int k = e.key();
             k = Draw.letter(e);
-            if (k == InputConstants.KEY_M || k == InputConstants.KEY_K || k == InputConstants.KEY_E) { onClose(); return true; }
+            if (k == InputConstants.KEY_M || k == InputConstants.KEY_E || TechTreeClient.KEY.matches(e)) { onClose(); return true; }
             if (k == InputConstants.KEY_UP) { select(sel - 1); return true; }
             if (k == InputConstants.KEY_DOWN) { select(sel + 1); return true; }
             return super.keyPressed(e);
@@ -4165,7 +4159,7 @@ public final class UraniumTechTree {
         @Override public boolean keyPressed(KeyEvent e) {
             int k = Draw.letter(e);
             if (k == InputConstants.KEY_BACKSPACE) { back(); return true; }
-            if (k == InputConstants.KEY_C || k == InputConstants.KEY_K || k == InputConstants.KEY_E) { onClose(); return true; }
+            if (k == InputConstants.KEY_C || k == InputConstants.KEY_E || TechTreeClient.KEY.matches(e)) { onClose(); return true; }
             if (k == InputConstants.KEY_LEFT) { pick(idx - 1); return true; }
             if (k == InputConstants.KEY_RIGHT) { pick(idx + 1); return true; }
             if (k == InputConstants.KEY_UP) { change(1); return true; }
@@ -5738,7 +5732,7 @@ public final class UraniumTechTree {
         @Override public boolean keyPressed(KeyEvent e) {
             int k = Draw.letter(e);
             if (closing) return true;
-            if (k == InputConstants.KEY_P || k == InputConstants.KEY_K) { onClose(); return true; }
+            if (k == InputConstants.KEY_P || TechTreeClient.KEY.matches(e)) { onClose(); return true; }
             if (k == InputConstants.KEY_C) { openRecipe(); return true; }
             if (k == InputConstants.KEY_PAGEDOWN) { cycleGuide(1); return true; }
             if (k == InputConstants.KEY_PAGEUP) { cycleGuide(-1); return true; }

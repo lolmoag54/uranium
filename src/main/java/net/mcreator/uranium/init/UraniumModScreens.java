@@ -18,7 +18,6 @@ public class UraniumModScreens {
 		event.register(UraniumModMenus.XR_FANALYSERGUI.get(), XRFanalyserguiScreen::new);
 		event.register(UraniumModMenus.CENTRIFUGEGUI.get(), CentrifugeguiScreen::new);
 		event.register(UraniumModMenus.CRUSHERGUI.get(), CrusherguiScreen::new);
-		event.register(UraniumModMenus.LEADCRAFTINGTABLE_GUI.get(), LeadcraftingtableGuiScreen::new);
 		event.register(UraniumModMenus.REACTORCONTROLGUI.get(), ReactorcontrolguiScreen::new);
 		event.register(UraniumModMenus.COOLINGPOOLGUI.get(), CoolingpoolguiScreen::new);
 		event.register(UraniumModMenus.REPROCESSINGPLANTGUI.get(), ReprocessingplantguiScreen::new);

@@ -65,8 +65,6 @@
   "advancements.weneeareactornow.title": "We need a reactor now ?",
   "advancements.weneeareactornow.descr": "craft a reactor",
   "item.uranium.reinforcedconcrete": "Reinforced concrete",
-  "gui.uranium.leadcraftingtable_gui.label_lead_crafting_table": "lead crafting table",
-  "item.uranium.leadcraftingtable": "Lead crafting table",
   "item.uranium.leadore": "Leadore",
   "item.uranium.uranium_pickaxe": "Uranium Pickaxe",
   "item.uranium.uranium_axe": "Uranium Axe",
