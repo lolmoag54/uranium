@@ -6,62 +6,6 @@
 	},
 	"elements": [
 		{
-			"name": "zz_cube",
-			"from": [0, 0, 0],
-			"to": [2, 2, 2],
-			"color": 0,
-			"faces": {
-				"north": {"uv": [0, 0, 1, 1], "texture": "#missing"},
-				"east": {"uv": [0, 0, 1, 1], "texture": "#missing"},
-				"south": {"uv": [0, 0, 1, 1], "texture": "#missing"},
-				"west": {"uv": [0, 0, 1, 1], "texture": "#missing"},
-				"up": {"uv": [0, 0, 1, 1], "texture": "#missing"},
-				"down": {"uv": [0, 0, 1, 1], "texture": "#missing"}
-			}
-		},
-		{
-			"name": "zz_cube",
-			"from": [0, 0, 0],
-			"to": [2, 2, 2],
-			"color": 5,
-			"faces": {
-				"north": {"uv": [0, 0, 1, 1], "texture": "#missing"},
-				"east": {"uv": [0, 0, 1, 1], "texture": "#missing"},
-				"south": {"uv": [0, 0, 1, 1], "texture": "#missing"},
-				"west": {"uv": [0, 0, 1, 1], "texture": "#missing"},
-				"up": {"uv": [0, 0, 1, 1], "texture": "#missing"},
-				"down": {"uv": [0, 0, 1, 1], "texture": "#missing"}
-			}
-		},
-		{
-			"name": "zz_cube",
-			"from": [0, 0, 0],
-			"to": [2, 2, 2],
-			"color": 4,
-			"faces": {
-				"north": {"uv": [0, 0, 1, 1], "texture": "#missing"},
-				"east": {"uv": [0, 0, 1, 1], "texture": "#missing"},
-				"south": {"uv": [0, 0, 1, 1], "texture": "#missing"},
-				"west": {"uv": [0, 0, 1, 1], "texture": "#missing"},
-				"up": {"uv": [0, 0, 1, 1], "texture": "#missing"},
-				"down": {"uv": [0, 0, 1, 1], "texture": "#missing"}
-			}
-		},
-		{
-			"name": "zz_cube",
-			"from": [0, 0, 0],
-			"to": [2, 2, 2],
-			"color": 5,
-			"faces": {
-				"north": {"uv": [0, 0, 1, 1], "texture": "#missing"},
-				"east": {"uv": [0, 0, 1, 1], "texture": "#missing"},
-				"south": {"uv": [0, 0, 1, 1], "texture": "#missing"},
-				"west": {"uv": [0, 0, 1, 1], "texture": "#missing"},
-				"up": {"uv": [0, 0, 1, 1], "texture": "#missing"},
-				"down": {"uv": [0, 0, 1, 1], "texture": "#missing"}
-			}
-		},
-		{
 			"name": "plinthe",
 			"from": [0.3, 0, 0.3],
 			"to": [15.7, 0.9, 15.7],
@@ -1233,90 +1177,87 @@
 			}
 		}
 	],
+	"display": {
+		"thirdperson_righthand": {
+			"scale": [0.2, 0.2, 0.2]
+		},
+		"thirdperson_lefthand": {
+			"scale": [0.2, 0.2, 0.2]
+		},
+		"firstperson_righthand": {
+			"scale": [0.4, 0.4, 0.4]
+		},
+		"firstperson_lefthand": {
+			"scale": [0.4, 0.4, 0.4]
+		},
+		"ground": {
+			"translation": [0, 2, 0],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"gui": {
+			"rotation": [16, -160, 0],
+			"scale": [0.7, 0.7, 0.7]
+		},
+		"on_shelf": {
+			"rotation": [0, 180, 0]
+		}
+	},
 	"groups": [
-		{
-			"name": "zz_test",
-			"origin": [8, 8, 8],
-			"scope": 0,
-			"color": 0,
-			"children": [3]
-		},
-		{
-			"name": "zz_test",
-			"origin": [8, 8, 8],
-			"scope": 0,
-			"color": 0,
-			"children": [3]
-		},
-		{
-			"name": "zz_test",
-			"origin": [8, 8, 8],
-			"scope": 0,
-			"color": 0,
-			"children": [3]
-		},
-		{
-			"name": "zz_test",
-			"origin": [8, 8, 8],
-			"scope": 0,
-			"color": 0,
-			"children": [3]
-		},
 		{
 			"name": "socle",
 			"origin": [8, 8, 8],
 			"scope": 0,
 			"color": 0,
-			"children": [4, 5, 6, 7, 8, 9]
+			"children": [0, 1, 2, 3, 4, 5]
 		},
 		{
 			"name": "caisson",
 			"origin": [8, 8, 8],
 			"scope": 0,
 			"color": 0,
-			"children": [10, 11, 12, 13, 14, 15]
+			"children": [6, 7, 8, 9, 10, 11]
 		},
 		{
 			"name": "cadre",
 			"origin": [8, 8, 8],
 			"scope": 0,
 			"color": 0,
-			"children": [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+			"children": [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
 		},
 		{
 			"name": "ecran",
 			"origin": [8, 8, 8],
 			"scope": 0,
 			"color": 0,
-			"children": [28, 29, 30, 31, 32]
+			"children": [24, 25, 26, 27, 28]
 		},
 		{
 			"name": "commandes",
 			"origin": [8, 8, 8],
 			"scope": 0,
 			"color": 0,
-			"children": [33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62]
+			"children": [29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58]
 		},
 		{
 			"name": "ventilation",
 			"origin": [8, 8, 8],
 			"scope": 0,
 			"color": 0,
-			"children": [63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78]
+			"children": [59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74]
 		},
 		{
 			"name": "capot",
 			"origin": [8, 8, 8],
 			"scope": 0,
 			"color": 0,
-			"children": [79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91]
+			"children": [75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87]
 		},
 		{
 			"name": "arriere",
 			"origin": [8, 8, 8],
 			"scope": 0,
 			"color": 0,
-			"children": [92, 93, 94, 95, 96, 97, 98, 99, 100, 101]
+			"children": [88, 89, 90, 91, 92, 93, 94, 95, 96, 97]
 		}
 	]
 }

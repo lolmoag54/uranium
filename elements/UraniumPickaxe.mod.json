@@ -17,11 +17,11 @@
     "creativeTabs": [
       "TOOLS"
     ],
-    "efficiency": 18.0,
-    "attackSpeed": 18.0,
-    "enchantability": 84,
-    "damageVsEntity": 24.0,
-    "usageCount": 3072,
+    "efficiency": 9.0,
+    "attackSpeed": 1.2,
+    "enchantability": 15,
+    "damageVsEntity": 6.0,
+    "usageCount": 2000,
     "glowCondition": {
       "fixedValue": false
     },

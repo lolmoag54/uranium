@@ -23,8 +23,8 @@ import javax.annotation.Nullable;
 import java.util.Map;
 
 public abstract class UraniumArmorItem extends Item {
-	public static ArmorMaterial ARMOR_MATERIAL = new ArmorMaterial(90, Map.of(ArmorType.BOOTS, 12, ArmorType.LEGGINGS, 30, ArmorType.CHESTPLATE, 36, ArmorType.HELMET, 12, ArmorType.BODY, 36), 54,
-			BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.EMPTY), 0f, 0f, TagKey.create(Registries.ITEM, Identifier.parse("uranium:uranium_armor_repair_items")),
+	public static ArmorMaterial ARMOR_MATERIAL = new ArmorMaterial(35, Map.of(ArmorType.BOOTS, 3, ArmorType.LEGGINGS, 6, ArmorType.CHESTPLATE, 8, ArmorType.HELMET, 3, ArmorType.BODY, 8), 14,
+			BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.EMPTY), 2.5f, 0f, TagKey.create(Registries.ITEM, Identifier.parse("uranium:uranium_armor_repair_items")),
 			ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.parse("uranium:uranium_armor")));
 
 	private UraniumArmorItem(Item.Properties properties) {

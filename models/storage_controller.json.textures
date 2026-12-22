@@ -3,8 +3,7 @@
     "default": {
       "name": "default",
       "map": {
-        "0": "storage_controller",
-        "missing": "storage_controller"
+        "0": "storage_controller"
       }
     }
   }
