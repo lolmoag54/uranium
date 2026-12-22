@@ -1,6 +1,8 @@
 package net.mcreator.uranium.procedures;
 
-import net.neoforged.bus.api.Event;
+import net.minecraft.world.entity.Entity;
+
+import net.mcreator.uranium.entity.VaelkorEntity;
 
 public class VaelkorAttackClawProcedure {
 	public static boolean execute(Entity entity) {

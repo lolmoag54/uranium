@@ -1,5 +1,36 @@
 package net.mcreator.uranium.client.renderer;
 
+import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.api.distmarker.Dist;
+
+import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.util.context.ContextKey;
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.animation.KeyframeAnimation;
+import net.minecraft.client.animation.AnimationDefinition;
+
+import net.mcreator.uranium.procedures.VaelkorPhaseTwoProcedure;
+import net.mcreator.uranium.procedures.VaelkorPhaseOneProcedure;
+import net.mcreator.uranium.entity.VaelkorEntity;
+import net.mcreator.uranium.client.model.animations.VaelkorAnimation;
+import net.mcreator.uranium.client.model.ModelVaelkor;
+
+import java.util.Map;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+
 public class VaelkorRenderer extends MobRenderer<VaelkorEntity, LivingEntityRenderState, ModelVaelkor> {
 	private final Identifier entityTexture = Identifier.parse("uranium:textures/entities/vaelkor.png");
 
@@ -11,7 +42,14 @@ public class VaelkorRenderer extends MobRenderer<VaelkorEntity, LivingEntityRend
 
 			@Override
 			public void submit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int light, LivingEntityRenderState state, float headYaw, float headPitch) {
-				submitNodeCollector.submitModel(this.getParentModel(), state, poseStack, RENDER_TYPE, light, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+				Entity entity = state.getRenderData(ENTITY_KEY);
+				Level world = entity.level();
+				double x = entity.getX();
+				double y = entity.getY();
+				double z = entity.getZ();
+				if (VaelkorPhaseOneProcedure.execute(entity)) {
+					submitNodeCollector.submitModel(this.getParentModel(), state, poseStack, RENDER_TYPE, light, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+				}
 			}
 		});
 		this.addLayer(new RenderLayer<>(this) {
@@ -20,7 +58,14 @@ public class VaelkorRenderer extends MobRenderer<VaelkorEntity, LivingEntityRend
 
 			@Override
 			public void submit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int light, LivingEntityRenderState state, float headYaw, float headPitch) {
-				submitNodeCollector.submitModel(this.getParentModel(), state, poseStack, RENDER_TYPE, light, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+				Entity entity = state.getRenderData(ENTITY_KEY);
+				Level world = entity.level();
+				double x = entity.getX();
+				double y = entity.getY();
+				double z = entity.getZ();
+				if (VaelkorPhaseTwoProcedure.execute(entity)) {
+					submitNodeCollector.submitModel(this.getParentModel(), state, poseStack, RENDER_TYPE, light, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+				}
 			}
 		});
 	}

@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "uranium:deleted_mod_element"
+      "id": "uranium:fusion_beacon"
     },
     "title": {
       "translate": "advancements.adv_fusion_beacon.title"
@@ -20,7 +20,7 @@
       "conditions": {
         "items": [
           {
-            "items": "uranium:deleted_mod_element",
+            "items": "uranium:fusion_beacon",
             "count": {
               "min": 1,
               "max": 64
