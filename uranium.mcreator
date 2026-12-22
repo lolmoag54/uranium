@@ -10687,8 +10687,7 @@
           "src/main/java/net/mcreator/uranium/world/inventory/ShaperguiMenu.java",
           "src/main/java/net/mcreator/uranium/client/gui/ShaperguiScreen.java"
         ]
-      },
-      "path": "~/machines/Shaper"
+      }
     },
     {
       "name": "AdvGeiger",
@@ -10731,8 +10730,7 @@
         "files": [
           "src/main/java/net/mcreator/uranium/procedures/ShaperLorsDeLaMiseAJourDuTickProcedure.java"
         ]
-      },
-      "path": "~/machines/Shaper"
+      }
     },
     {
       "name": "ShaperLogic",
@@ -10744,8 +10742,7 @@
         "files": [
           "src/main/java/net/mcreator/uranium/ShaperLogic.java"
         ]
-      },
-      "path": "~/machines/Shaper"
+      }
     },
     {
       "name": "BlankPatternRecipe",
@@ -10869,16 +10866,15 @@
       "registry_name": "shaper",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/loot_table/blocks/shaper.json",
-          "src/main/resources/assets/uranium/models/item/shaper.json",
           "src/main/java/net/mcreator/uranium/block/entity/ShaperBlockEntity.java",
-          "src/main/resources/assets/uranium/models/block/shaper.json",
-          "src/main/resources/assets/uranium/blockstates/shaper.json",
+          "src/main/resources/assets/uranium/models/item/shaper.json",
           "src/main/resources/assets/uranium/items/shaper.json",
-          "src/main/java/net/mcreator/uranium/block/ShaperBlock.java"
+          "src/main/resources/assets/uranium/blockstates/shaper.json",
+          "src/main/resources/assets/uranium/models/block/shaper.json",
+          "src/main/java/net/mcreator/uranium/block/ShaperBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/shaper.json"
         ]
-      },
-      "path": "~/machines/Shaper"
+      }
     },
     {
       "name": "Rcshaperprogress",
@@ -10909,8 +10905,7 @@
           }
         ],
         "return_type": "number"
-      },
-      "path": "~/machines/Shaper"
+      }
     },
     {
       "name": "AdvPoloniumArmor",
@@ -11234,8 +11229,8 @@
       "~VaelkorGreatsword@CUSTOM:VaelkorGreatsword"
     ],
     "BLOCKS:minecraft:mineable/pickaxe": [
-      "~PatternEncoder@CUSTOM:PatternEncoder",
       "~Shaper@CUSTOM:Shaper",
+      "~PatternEncoder@CUSTOM:PatternEncoder",
       "~CraftingAssembler@CUSTOM:CraftingAssembler",
       "~Bismuthiniteore@CUSTOM:Bismuthiniteore",
       "~Poloniumblock@CUSTOM:Poloniumblock",
@@ -11307,6 +11302,7 @@
       "~Coolantpipe@CUSTOM:Coolantpipe",
       "~Windturbine@CUSTOM:Windturbine",
       "~Leadore@CUSTOM:Leadore",
+      "~Leadcraftingtable@CUSTOM:Leadcraftingtable",
       "~Reinforcedconcrete@CUSTOM:Reinforcedconcrete",
       "~ZicronOre@CUSTOM:ZicronOre",
       "~Reactor@CUSTOM:Reactor",
@@ -11355,6 +11351,7 @@
       "~Reprocessingplant@CUSTOM:Reprocessingplant",
       "~Coolingpool@CUSTOM:Coolingpool",
       "~Leadore@CUSTOM:Leadore",
+      "~Leadcraftingtable@CUSTOM:Leadcraftingtable",
       "~ZicronOre@CUSTOM:ZicronOre",
       "~Reactor@CUSTOM:Reactor",
       "~Crusher@CUSTOM:Crusher",
@@ -11959,26 +11956,26 @@
   },
   "metadata": {
     "files": [
-      "src/main/java/net/mcreator/uranium/init/UraniumModFluids.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModFluidTypes.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModFluids.java",
+      "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModMenus.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModScreens.java",
-      "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModKeyMappings.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlocks.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlockEntities.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModItems.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntityRenderers.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntities.java",
-      "src/main/resources/META-INF/neoforge.mods.toml",
-      "src/main/resources/pack.mcmeta",
-      "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
-      "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
-      "src/main/java/net/mcreator/uranium/UraniumMod.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModSounds.java",
       "src/main/resources/META-INF/accesstransformer.cfg",
+      "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
+      "src/main/resources/META-INF/neoforge.mods.toml",
       "src/main/resources/assets/uranium/sounds.json",
-      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java"
+      "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
+      "src/main/resources/pack.mcmeta",
+      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java",
+      "src/main/java/net/mcreator/uranium/UraniumMod.java"
     ]
   },
   "foldersRoot": {
