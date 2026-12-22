@@ -251,6 +251,10 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> CAPACITOR;
 	public static final DeferredItem<Item> MACHINE_CASING;
 	public static final DeferredItem<Item> HYDRAULIC_PISTON;
+	public static final DeferredItem<Item> VAELKOR_SPAWN_EGG;
+	public static final DeferredItem<Item> VAELKOR_GREATSWORD;
+	public static final DeferredItem<Item> FUSION_BEACON;
+	public static final DeferredItem<Item> MELTDOWN_SIGIL;
 	static {
 		INVALIDRADIFEROUSCAPSULE = register("invalidradiferouscapsule", InvalidradiferouscapsuleItem::new);
 		STEEL = register("steel", SteelItem::new);
@@ -478,6 +482,10 @@ public class UraniumModItems {
 		CAPACITOR = register("capacitor", CapacitorItem::new);
 		MACHINE_CASING = register("machine_casing", MachineCasingItem::new);
 		HYDRAULIC_PISTON = register("hydraulic_piston", HydraulicPistonItem::new);
+		VAELKOR_SPAWN_EGG = register("vaelkor_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(UraniumModEntities.VAELKOR.get())));
+		VAELKOR_GREATSWORD = register("vaelkor_greatsword", VaelkorGreatswordItem::new);
+		FUSION_BEACON = register("fusion_beacon", FusionBeaconItem::new);
+		MELTDOWN_SIGIL = register("meltdown_sigil", MeltdownSigilItem::new);
 	}
 
 	// Start of user code block custom items

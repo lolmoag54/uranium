@@ -20,7 +20,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.inventory.InventoryMenu;
@@ -351,6 +354,45 @@ public final class ShaperLogic {
                 && isShaper(level.getBlockState(event.getPos()))) {
             track(level, event.getPos());
         }
+    }
+
+    /** FE donnes par un combustible mis a la main (0 = pas un combustible). */
+    private static int fuelValue(ItemStack stack) {
+        if (stack.is(Items.COAL) || stack.is(Items.CHARCOAL)) return 1600;
+        return stack.is(Items.COAL_BLOCK) ? 16000 : 0;
+    }
+
+    /**
+     * Demarrage a la main (2026-12-22) : cable, panneau solaire et eolienne se fabriquent uniquement ici, et la
+     * Faconneuse demande des FE. Clic droit avec du charbon = +1600 FE (accroupi : toute la pile). Pleine, elle s'ouvre.
+     */
+    @SubscribeEvent
+    public static void handFuel(PlayerInteractEvent.RightClickBlock event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || !(event.getLevel() instanceof ServerLevel level)) return;
+        BlockPos pos = event.getPos();
+        int value = fuelValue(event.getItemStack());
+        if (value == 0 || !isShaper(level.getBlockState(pos))) return;
+        EnergyHandler energy = energyAt(level, pos);
+        if (energy == null) return;
+        ItemStack stack = event.getItemStack();
+        int wanted = player.isShiftKeyDown() ? stack.getCount() : 1, used = 0;
+        while (used < wanted && energy.getCapacityAsInt() - energy.getAmountAsInt() >= value) {
+            int left = value;
+            try (Transaction tx = Transaction.openRoot()) {
+                // l'entree est limitee par operation : on insere en plusieurs fois
+                for (int got = 1; left > 0 && got > 0; left -= got) got = energy.insert(left, tx);
+                if (left > 0) break;
+                tx.commit();
+            }
+            used++;
+        }
+        if (used == 0) return;
+        stack.consume(used, player);
+        track(level, pos);
+        level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.4f, 1.4f);
+        player.sendOverlayMessage(Component.literal("Shaper: " + energy.getAmountAsInt() + " / " + energy.getCapacityAsInt() + " FE"));
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.SUCCESS);
     }
 
     @SubscribeEvent

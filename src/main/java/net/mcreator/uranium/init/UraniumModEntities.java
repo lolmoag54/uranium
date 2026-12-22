@@ -17,6 +17,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.core.registries.Registries;
 
+import net.mcreator.uranium.entity.VaelkorEntity;
 import net.mcreator.uranium.entity.ThoriumbossEntity;
 import net.mcreator.uranium.entity.PoissonchatteEntity;
 import net.mcreator.uranium.entity.CrystalstagEntity;
@@ -34,9 +35,13 @@ public class UraniumModEntities {
 
 					.sized(2f, 4f));
 	public static final DeferredHolder<EntityType<?>, EntityType<ThoriumbossEntity>> THORIUMBOSS = register("thoriumboss",
-			EntityType.Builder.<ThoriumbossEntity>of(ThoriumbossEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+			EntityType.Builder.<ThoriumbossEntity>of(ThoriumbossEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(96).setUpdateInterval(3).fireImmune()
 
-					.notInPeaceful().sized(3f, 5f));
+					.notInPeaceful().sized(2.6f, 4.6f));
+	public static final DeferredHolder<EntityType<?>, EntityType<VaelkorEntity>> VAELKOR = register("vaelkor",
+			EntityType.Builder.<VaelkorEntity>of(VaelkorEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(96).setUpdateInterval(3).fireImmune()
+
+					.notInPeaceful().sized(1.7f, 4f));
 
 	// Start of user code block custom entities
 	// End of user code block custom entities
@@ -49,6 +54,7 @@ public class UraniumModEntities {
 		PoissonchatteEntity.init(event);
 		CrystalstagEntity.init(event);
 		ThoriumbossEntity.init(event);
+		VaelkorEntity.init(event);
 	}
 
 	@SubscribeEvent
@@ -56,5 +62,6 @@ public class UraniumModEntities {
 		event.put(POISSONCHATTE.get(), PoissonchatteEntity.createAttributes().build());
 		event.put(CRYSTALSTAG.get(), CrystalstagEntity.createAttributes().build());
 		event.put(THORIUMBOSS.get(), ThoriumbossEntity.createAttributes().build());
+		event.put(VAELKOR.get(), VaelkorEntity.createAttributes().build());
 	}
 }

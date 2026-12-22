@@ -1,0 +1,1779 @@
+package net.mcreator.uranium;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+import java.util.Set;
+import java.util.WeakHashMap;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+
+import net.mcreator.uranium.entity.ThoriumbossEntity;
+import net.mcreator.uranium.entity.VaelkorEntity;
+
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
+import net.neoforged.neoforge.client.event.ViewportEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.DoubleTag;
+import net.minecraft.nbt.FloatTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ExperienceOrb;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Boss du mod (2026-12-22, demande de Paul : « un boss avec des attaques stylees, un peu comme un boss d'Elden Ring »).
+ * Element MCreator « Code personnalise » verrouille.
+ *
+ * Deux boss, tous les deux de vrais elements MCreator (modele, texture, PV, animations modifiables dans MCreator) :
+ *  - Vaelkor (element Vaelkor) : fin du systeme Uranium, ouvre Plastics.  Objet d'invocation : meltdown_sigil.
+ *  - Lien Thorium-Uranium (element Thoriumboss, modele de Paul) : fin du Thorium. Objet d'invocation : fusion_beacon.
+ *
+ * Fonctionnement :
+ *  - Les donnees d'entite MCreator « attack », « phase », « poise » sont synchronisees au client. Chaque animation MCreator
+ *    a une procedure de condition « attack == N » : changer « attack » ici lance donc l'animation.
+ *  - Fight = le cerveau cote serveur (un par boss) : choix de l'attaque, minutage en ticks, degats, effets.
+ *  - Les coups d'epee touchent la ou la lame passe vraiment : Blade contient la position de la garde et de la pointe
+ *    a chaque tick, calculee depuis les animations (si on change une animation d'epee, il faut regenerer la table).
+ *  - Fx = paquet d'effets (anneaux, cercles au sol, rayons, titres...) dessine cote client dans Client.
+ * Pour equilibrer : DMG_*, SOFT_CAP, POISE_*, et les PV dans l'element MCreator.
+ */
+@EventBusSubscriber(modid = UraniumBosses.MODID)
+public final class UraniumBosses {
+    public static final String MODID = "uranium";
+
+    // ------------------------------------------------------------------ numeros d'attaque (= valeur de la donnee « attack »)
+    static final int COMBO = 1, THRUST = 2, LEAP = 3, WAVE = 4, RAIN = 5, CRIT = 6, SPIN = 7, CLAW = 8, STEP = 9, PHASE = 10, STAGGER = 11, INTRO = 12, DEATH = 13;
+    static final int T_SLAM = 1, T_BEAM = 2, T_BURST = 3, T_TAIL = 4, T_CHARGE = 5, T_ROAR = 6, T_STAGGER = 7, T_DEATH = 8;
+
+    // ------------------------------------------------------------------ reglages
+    /** Au-dela de SOFT_CAP degats par coup, le surplus est divise par 8 (l'epee en uranium fait 24 : le boss tiendrait 20 s sinon). */
+    static final float SOFT_CAP = 8f, OVER = 0.125f, STAGGER_BONUS = 1.6f;
+    static final float POISE_BASE = 3.5f, POISE_PER_DMG = 0.45f;
+    static final double PLAYER_RANGE = 48;
+    static final int RESET_TICKS = 400;
+    static final int GREEN = 0x8DFF3C, PALE = 0xE9FFC4, ORANGE = 0xFF7A18, GOLD = 0xFFD44A, BLUE = 0x5AB8FF, RED = 0xFF4A2A;
+    static final String SIGIL = "meltdown_sigil", BEACON = "fusion_beacon", GREATSWORD = "vaelkor_greatsword", FX_TAG = "uranium_fx", SUMMONED = "uranium_summoned";
+
+    // ------------------------------------------------------------------ effets envoyes au client
+    static final int RING = 0, CIRCLE = 1, LINE = 2, PILLAR = 3, BEAM = 4, SPHERE = 5, SHAKE = 6, TITLE = 7, RAYS = 8, IMPLODE = 9, FLASH = 10;
+
+    public record Fx(int kind, double x, double y, double z, float a, float b, float c, int dur, int color) implements CustomPacketPayload {
+        public static final Type<Fx> TYPE = new Type<>(Identifier.fromNamespaceAndPath(MODID, "boss_fx"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Fx> CODEC = StreamCodec.of((buf, v) -> {
+            buf.writeByte(v.kind);
+            buf.writeDouble(v.x);
+            buf.writeDouble(v.y);
+            buf.writeDouble(v.z);
+            buf.writeFloat(v.a);
+            buf.writeFloat(v.b);
+            buf.writeFloat(v.c);
+            buf.writeVarInt(v.dur);
+            buf.writeInt(v.color);
+        }, buf -> new Fx(buf.readByte(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readVarInt(), buf.readInt()));
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    @SubscribeEvent
+    public static void payloads(RegisterPayloadHandlersEvent e) {
+        e.registrar("bosses1").playToClient(Fx.TYPE, Fx.CODEC, (p, ctx) -> ctx.enqueueWork(() -> Client.accept(p)));
+    }
+
+    static void fx(ServerLevel l, int kind, Vec3 p, double a, double b, double c, int dur, int color) {
+        PacketDistributor.sendToPlayersNear(l, null, p.x, p.y, p.z, 96, new Fx(kind, p.x, p.y, p.z, (float) a, (float) b, (float) c, dur, color));
+    }
+
+    // ------------------------------------------------------------------ outils
+    static boolean isBoss(Entity e) { return e instanceof VaelkorEntity || e instanceof ThoriumbossEntity; }
+
+    static int attack(Entity e) {
+        return e instanceof VaelkorEntity v ? v.getEntityData().get(VaelkorEntity.DATA_attack) : e instanceof ThoriumbossEntity t ? t.getEntityData().get(ThoriumbossEntity.DATA_attack) : 0;
+    }
+
+    static int phase(Entity e) {
+        return e instanceof VaelkorEntity v ? v.getEntityData().get(VaelkorEntity.DATA_phase) : e instanceof ThoriumbossEntity t ? t.getEntityData().get(ThoriumbossEntity.DATA_phase) : 0;
+    }
+
+    static int poise(Entity e) {
+        return e instanceof VaelkorEntity v ? v.getEntityData().get(VaelkorEntity.DATA_poise) : e instanceof ThoriumbossEntity t ? t.getEntityData().get(ThoriumbossEntity.DATA_poise) : 0;
+    }
+
+    static void data(Entity e, int which, int val) {
+        if (e instanceof VaelkorEntity v) v.getEntityData().set(which == 0 ? VaelkorEntity.DATA_attack : which == 1 ? VaelkorEntity.DATA_phase : VaelkorEntity.DATA_poise, val);
+        else if (e instanceof ThoriumbossEntity t) t.getEntityData().set(which == 0 ? ThoriumbossEntity.DATA_attack : which == 1 ? ThoriumbossEntity.DATA_phase : ThoriumbossEntity.DATA_poise, val);
+    }
+
+    static Item item(String id) { return BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MODID, id)); }
+
+    static boolean holds(ItemStack s, String id) { return !s.isEmpty() && BuiltInRegistries.ITEM.getKey(s.getItem()).equals(Identifier.fromNamespaceAndPath(MODID, id)); }
+
+    static void sound(Level l, Vec3 p, String id, float vol, float pitch) {
+        SoundEvent s = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.withDefaultNamespace(id));
+        if (s != null) l.playSound(null, p.x, p.y, p.z, s, SoundSource.HOSTILE, vol, pitch);
+    }
+
+    static Vec3 dir(float yaw) {
+        double r = Math.toRadians(yaw);
+        return new Vec3(-Math.sin(r), 0, Math.cos(r));
+    }
+
+    /** Point local (avant, droite, haut) d'un boss vers le monde. */
+    static Vec3 local(Vec3 pos, float yaw, double f, double r, double u) {
+        Vec3 d = dir(yaw);
+        return new Vec3(pos.x + d.x * f - d.z * r, pos.y + u, pos.z + d.z * f + d.x * r);
+    }
+
+    static ParticleOptions dust(int color, float size) { return new DustParticleOptions(color, size); }
+
+    static void parts(ServerLevel l, ParticleOptions o, Vec3 p, int n, double spread, double speed) {
+        l.sendParticles(o, p.x, p.y, p.z, n, spread, spread, spread, speed);
+    }
+
+    /** Hauteur du sol sous (ou juste au-dessus de) un point. */
+    static double ground(Level l, double x, double y, double z) {
+        HitResult h = l.clip(new ClipContext(new Vec3(x, y + 2.5, z), new Vec3(x, y - 8, z), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty()));
+        return h.getType() == HitResult.Type.MISS ? y : h.getLocation().y;
+    }
+
+    static BlockState floor(Level l, Vec3 p) {
+        BlockState s = l.getBlockState(BlockPos.containing(p.x, p.y - 0.3, p.z));
+        return s.isAir() || !s.getFluidState().isEmpty() ? Blocks.BLACKSTONE.defaultBlockState() : s;
+    }
+
+    static boolean valid(LivingEntity e) {
+        return e.isAlive() && !isBoss(e) && !(e instanceof Player p && (p.isCreative() || p.isSpectator()));
+    }
+
+    static void later(int ticks, Runnable r) { UraniumMod.queueServerWork(Math.max(1, ticks), r); }
+
+    // ------------------------------------------------------------------ blocs decoratifs (Display) : pics de corium, rochers souleves
+    static ListTag floats(double... v) {
+        ListTag t = new ListTag();
+        for (double d : v) t.add(FloatTag.valueOf((float) d));
+        return t;
+    }
+
+    static void display(ServerLevel l, Entity e, Vec3 p, BlockState st, double sx, double sy, double sz, double ty, double yaw, double tilt, int interp, boolean bright) {
+        CompoundTag t = new CompoundTag();
+        ListTag pos = new ListTag();
+        pos.add(DoubleTag.valueOf(p.x));
+        pos.add(DoubleTag.valueOf(p.y));
+        pos.add(DoubleTag.valueOf(p.z));
+        t.put("Pos", pos);
+        CompoundTag bs = new CompoundTag();
+        bs.putString("Name", BuiltInRegistries.BLOCK.getKey(st.getBlock()).toString());
+        t.put("block_state", bs);
+        org.joml.Quaternionf q = new org.joml.Quaternionf().rotateY((float) yaw).rotateX((float) tilt);
+        org.joml.Vector3f o = q.transform(new org.joml.Vector3f((float) (-sx / 2), 0, (float) (-sz / 2)));
+        CompoundTag tr = new CompoundTag();
+        tr.put("left_rotation", floats(q.x, q.y, q.z, q.w));
+        tr.put("right_rotation", floats(0, 0, 0, 1));
+        tr.put("scale", floats(sx, sy, sz));
+        tr.put("translation", floats(o.x, o.y + ty, o.z));
+        t.put("transformation", tr);
+        t.putInt("interpolation_duration", interp);
+        t.putInt("start_interpolation", 0);
+        t.putFloat("view_range", 2f);
+        if (bright) {
+            CompoundTag b = new CompoundTag();
+            b.putInt("sky", 15);
+            b.putInt("block", 15);
+            t.put("brightness", b);
+        }
+        ListTag tags = new ListTag();
+        tags.add(net.minecraft.nbt.StringTag.valueOf(FX_TAG));
+        t.put("Tags", tags);
+        e.load(TagValueInput.create(ProblemReporter.DISCARDING, l.registryAccess(), t));
+    }
+
+    /** Un bloc qui jaillit du sol puis se retracte. */
+    static void spike(ServerLevel l, Vec3 p, BlockState st, double w, double h, double yaw, double tilt, int life, boolean bright) {
+        Entity e = EntityType.BLOCK_DISPLAY.create(l, EntitySpawnReason.TRIGGERED);
+        if (e == null) return;
+        display(l, e, p, st, w, h, w, -h - 0.2, yaw, tilt, 0, bright);
+        l.addFreshEntity(e);
+        later(2, () -> { if (!e.isRemoved()) display(l, e, p, st, w, h, w, -h * 0.12, yaw, tilt, 2, bright); });
+        later(2 + life, () -> { if (!e.isRemoved()) display(l, e, p, st, w * 0.6, h, w * 0.6, -h - 0.4, yaw, tilt, 6, bright); });
+        later(10 + life, e::discard);
+    }
+
+    /** Anneau de rochers arraches au sol (blocs copies du terrain, rien n'est casse). */
+    static void rocks(ServerLevel l, Vec3 c, double r, int n, int life, Random rnd) {
+        for (int i = 0; i < n; i++) {
+            double a = Math.PI * 2 * i / n + rnd.nextDouble() * 0.3, x = c.x + Math.cos(a) * r, z = c.z + Math.sin(a) * r;
+            Vec3 p = new Vec3(x, ground(l, x, c.y, z), z);
+            spike(l, p, floor(l, p), 0.6 + rnd.nextDouble() * 0.6, 0.7 + rnd.nextDouble() * 0.7, -a + Math.PI / 2, 0.5 + rnd.nextDouble() * 0.4, life + rnd.nextInt(8), false);
+        }
+    }
+
+    /** Eruption de corium : pic sombre + colonne de lumiere + degats. */
+    static void erupt(ServerLevel l, LivingEntity src, Vec3 at, double radius, float dmg, int color, Set<Entity> once, Random rnd) {
+        Vec3 p = new Vec3(at.x, ground(l, at.x, at.y, at.z), at.z);
+        double yaw = rnd.nextDouble() * 6.28;
+        spike(l, p, (rnd.nextInt(3) == 0 ? Blocks.MAGMA_BLOCK : Blocks.BLACKSTONE).defaultBlockState(), 0.55 + rnd.nextDouble() * 0.35, 1.5 + rnd.nextDouble() * 1.1, yaw, 0.15 + rnd.nextDouble() * 0.35, 9 + rnd.nextInt(5), false);
+        fx(l, PILLAR, p, radius * 0.75, 3.4, 0, 9, color);
+        parts(l, new BlockParticleOption(ParticleTypes.BLOCK, floor(l, p)), p.add(0, 0.3, 0), 12, 0.4, 0.2);
+        parts(l, dust(color, 1.6f), p.add(0, 0.9, 0), 8, 0.35, 0.02);
+        sound(l, p, "block.lava.extinguish", 0.5f, 0.6f + rnd.nextFloat() * 0.3f);
+        sound(l, p, "entity.evoker_fangs.attack", 0.8f, 0.6f);
+        for (LivingEntity t : l.getEntitiesOfClass(LivingEntity.class, new AABB(p.x - radius, p.y - 0.5, p.z - radius, p.x + radius, p.y + 2.6, p.z + radius))) {
+            if (t == src || once.contains(t) || !(src instanceof Player ? t.isAlive() && !(t instanceof Player) : valid(t))) continue;
+            once.add(t);
+            hurt(l, src, t, dmg, new Vec3(0, 0.45, 0), 15);
+        }
+    }
+
+    /** Ligne d'eruptions qui avance (vague de corium). */
+    static void fissure(ServerLevel l, LivingEntity src, Vec3 from, float yaw, int length, float dmg, int color) {
+        Set<Entity> once = new HashSet<>();
+        Random rnd = new Random();
+        Vec3 d = dir(yaw);
+        for (int i = 1; i <= length; i++) {
+            int k = i;
+            later(i, () -> { if (src.isAlive()) erupt(l, src, from.add(d.x * (1.5 + k * 1.05), 0, d.z * (1.5 + k * 1.05)), 1.25, dmg, color, once, rnd); });
+        }
+    }
+
+    static boolean hurt(ServerLevel l, LivingEntity src, LivingEntity t, float dmg, Vec3 push, double dose) {
+        boolean ok = t.hurtServer(l, src instanceof Player p ? l.damageSources().playerAttack(p) : l.damageSources().mobAttack(src), dmg);
+        if (!ok) return false;
+        double res = 1 - Math.min(0.8, t.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
+        t.setDeltaMovement(t.getDeltaMovement().scale(0.4).add(push.scale(res)));
+        t.hurtMarked = true;
+        parts(l, dust(GREEN, 1.3f), t.position().add(0, t.getBbHeight() * 0.6, 0), 10, 0.3, 0.05);
+        // chaque coup irradie un peu (la combinaison anti-radiation protege)
+        if (t instanceof ServerPlayer sp && dose > 0 && !sp.isCreative())
+            sp.setData(UraniumRadiation.DOSE, Math.min(1000, sp.getData(UraniumRadiation.DOSE) + dose * (1 - UraniumRadiation.suitPieces(sp) * 0.25)));
+        return true;
+    }
+
+    // ------------------------------------------------------------------ trajectoire de la lame de Vaelkor (centiemes de bloc : garde avant/droite/haut, pointe avant/droite/haut)
+    static final class Blade {
+        static final short[] COMBO = { 28, 130, 157, 276, 256, -11, 38, 147, 167, 277, 325, 36, 44, 173, 184, 251, 412, 108, 40, 203, 211, 186, 493, 193, 22, 231, 245, 87, 548, 281, -8, 250, 284, -25, 565, 364, -45, 255, 324, -130, 547, 440, -80, 247, 361, -215, 503, 509, -108, 230, 391, -273, 447, 567, -127, 211, 412, -307, 395, 610, -168, 150, 442, -377, 226, 679, -189, 115, 443, -412, 135, 678, -161, 169, 428, -374, 279, 647, 12, 259, 379, 11, 550, 524, 234, 95, 291, 554, 154, 280, 147, -143, 257, 264, -438, 186, 24, -177, 272, -80, -482, 233, -18, -169, 286, -184, -448, 274, -31, -164, 297, -207, -437, 306, -29, -164, 307, -188, -446, 336, -22, -165, 318, -153, -458, 368, -19, -162, 330, -130, -459, 403, -53, -139, 346, -213, -403, 450, -63, -126, 356, -237, -373, 479, 13, -167, 341, -24, -473, 443, 184, -116, 289, 410, -348, 303, 216, 135, 248, 512, 249, 177, 16, 271, 258, 61, 583, 176, -99, 259, 293, -204, 564, 257, -120, 249, 331, -257, 543, 357, -105, 244, 380, -228, 523, 493, -77, 220, 439, -176, 445, 651, -65, 168, 491, -169, 290, 774, -82, 106, 518, -225, 107, 810, -116, 46, 520, -304, -63, 762, -163, -10, 492, -391, -194, 631, -204, -42, 439, -455, -248, 457, -230, -46, 385, -485, -230, 304, -239, -32, 356, -497, -181, 225, -235, -12, 367, -513, -133, 250, -117, 30, 498, -390, -52, 654, 196, 53, 436, 333, 11, 728, 259, 37, 154, 577, -21, 117, 213, 29, 80, 509, -42, -35, 202, 26, 70, 503, -45, -30, 204, 24, 68, 508, -43, -25, 213, 24, 72, 518, -39, -21, 223, 25, 80, 528, -33, -15, 228, 29, 91, 533, -24, -9, 224, 36, 98, 527, -12, -10, 215, 42, 100, 516, -1, -15, 203, 51, 105, 504, 17, -15, 188, 63, 111, 487, 40, -16, 170, 76, 117, 467, 68, -16, 150, 89, 124, 444, 99, -14, 128, 101, 131, 417, 132, -14, 104, 112, 138, 386, 166, -14, 81, 120, 144, 355, 196, -14, 59, 126, 149, 323, 222, -14, 41, 129, 154, 296, 242, -13, 28, 130, 157, 276, 256, -11 };
+        static final short[] THRUST = { 28, 130, 157, 276, 256, -11, 21, 137, 161, 259, 296, 5, 12, 145, 167, 228, 344, 29, -1, 152, 175, 184, 392, 56, -16, 157, 185, 126, 431, 84, -32, 159, 195, 63, 457, 108, -47, 157, 204, 2, 469, 127, -60, 154, 214, -51, 470, 140, -69, 149, 222, -93, 465, 149, -76, 144, 228, -123, 457, 155, -80, 140, 233, -143, 450, 158, -85, 135, 237, -162, 442, 165, -92, 127, 241, -190, 428, 168, -99, 119, 243, -221, 411, 168, -105, 110, 244, -251, 390, 166, -111, 103, 244, -276, 371, 162, -114, 99, 242, -292, 358, 157, -115, 99, 238, -295, 354, 150, -112, 105, 232, -283, 366, 141, -102, 120, 223, -238, 397, 122, 51, 207, 181, 176, 496, 99, 286, 88, 226, 605, 146, 216, 311, -20, 271, 625, -96, 301, 308, -42, 281, 612, -150, 322, 305, -55, 287, 601, -179, 338, 304, -60, 290, 595, -193, 348, 304, -60, 290, 594, -193, 351, 306, -53, 287, 599, -181, 347, 308, -42, 282, 608, -157, 336, 311, -27, 274, 619, -122, 316, 311, -9, 263, 628, -78, 286, 310, 5, 255, 631, -41, 262, 305, 23, 244, 630, 4, 233, 297, 43, 231, 621, 56, 201, 284, 64, 218, 602, 109, 169, 266, 85, 205, 576, 161, 141, 243, 103, 193, 542, 206, 116, 217, 119, 182, 505, 243, 96, 187, 131, 174, 465, 269, 78, 156, 139, 167, 427, 284, 62, 125, 142, 162, 390, 289, 45, 95, 142, 159, 355, 287, 29, 68, 140, 157, 324, 279, 13, 45, 135, 157, 297, 267, -1, 28, 130, 157, 276, 256, -11 };
+        static final short[] LEAP = { 28, 130, 157, 276, 256, -11, 20, 128, 148, 258, 244, -40, 6, 124, 140, 232, 226, -70, -6, 121, 139, 218, 204, -81, -13, 118, 143, 214, 177, -82, -12, 117, 148, 214, 151, -83, -5, 116, 149, 220, 126, -84, 4, 115, 143, 234, 105, -87, 13, 117, 123, 231, 105, -118, 106, 101, 117, 415, 59, 25, 183, 64, 330, 369, -6, 587, -6, 46, 513, -192, -8, 774, -143, 53, 496, -444, 28, 616, -188, 58, 475, -496, 42, 576, -217, 65, 457, -522, 57, 567, -232, 72, 446, -522, 72, 593, -237, 78, 442, -492, 86, 643, -232, 83, 443, -433, 96, 698, -221, 88, 446, -352, 100, 743, -205, 91, 449, -265, 100, 768, -189, 93, 451, -182, 97, 775, -163, 95, 457, -85, 98, 772, -122, 97, 468, 30, 98, 756, -65, 97, 477, 157, 97, 715, 8, 96, 472, 290, 91, 633, 87, 92, 444, 407, 76, 499, 180, 73, 369, 480, 26, 254, 232, 46, 203, 300, -16, -109, 182, 37, 105, -37, 18, -134, 168, 38, 99, -105, 38, -77, 165, 37, 90, -114, 38, -77, 165, 35, 86, -116, 37, -77, 167, 34, 86, -114, 36, -77, 170, 34, 90, -108, 34, -77, 174, 33, 95, -100, 32, -79, 178, 33, 102, -91, 30, -80, 180, 34, 110, -83, 29, -81, 180, 35, 116, -78, 30, -81, 178, 37, 121, -78, 34, -80, 173, 40, 122, -82, 39, -79, 166, 43, 121, -90, 46, -80, 253, 35, 120, 501, -25, -80, 240, 44, 119, 493, -4, -79, 225, 55, 118, 482, 22, -78, 206, 68, 118, 465, 52, -77, 184, 82, 119, 443, 85, -78, 159, 95, 121, 415, 119, -78, 132, 108, 124, 382, 153, -79, 105, 118, 128, 345, 184, -80, 79, 125, 133, 312, 210, -76, 57, 129, 141, 292, 230, -59, 40, 130, 150, 281, 246, -35, 28, 130, 157, 276, 256, -11 };
+        static final short[] WAVE = { 28, 130, 157, 276, 256, -11, 18, 133, 156, 257, 273, -14, 5, 135, 156, 232, 293, -16, -10, 137, 156, 201, 315, -15, -27, 137, 157, 164, 336, -15, -45, 135, 158, 119, 355, -16, -64, 130, 160, 69, 368, -16, -82, 122, 163, 16, 376, -16, -98, 113, 167, -41, 375, -15, -114, 101, 170, -100, 367, -16, -127, 87, 174, -159, 348, -17, -138, 73, 177, -215, 321, -17, -146, 58, 181, -265, 287, -17, -167, -15, 183, -402, -118, -17, -167, -16, 184, -408, -83, -24, -159, -39, 197, -413, -104, 4, -145, -64, 209, -402, -158, 33, -141, -70, 210, -396, -172, 36, -160, -21, 190, -414, 0, -12, -59, 150, 145, 43, 414, -15, 193, 60, 205, 512, 27, 151, 146, -102, 398, 298, -320, 586, 110, -98, 446, 201, -290, 692, 78, -73, 487, 119, -206, 781, 54, -35, 516, 63, -89, 836, 41, 10, 532, 34, 37, 855, 34, 51, 536, 25, 152, 845, 32, 84, 533, 24, 241, 818, 29, 105, 528, 21, 299, 789, 25, 113, 525, 10, 322, 773, 19, 104, 526, -9, 307, 778, 17, 87, 529, -24, 271, 794, 19, 59, 530, -33, 206, 815, 30, 26, 526, -23, 118, 833, 52, -9, 512, 17, 19, 834, 86, -35, 486, 92, -74, 808, 126, -46, 447, 194, -139, 750, 161, -37, 397, 307, -161, 660, 184, -11, 342, 406, -133, 545, 186, 26, 288, 470, -67, 417, 169, 65, 241, 487, 21, 292, 136, 97, 204, 460, 108, 181, 97, 117, 179, 404, 179, 92, 58, 128, 164, 336, 228, 29, 28, 130, 157, 276, 256, -11 };
+        static final short[] SPIN = { 28, 130, 157, 276, 256, -11, 24, 145, 163, 248, 333, 21, 9, 167, 173, 173, 427, 69, -24, 189, 189, 38, 502, 126, -76, 200, 209, -141, 517, 187, -137, 190, 233, -322, 457, 245, -194, 156, 260, -462, 337, 299, -236, 108, 287, -543, 194, 348, -258, 58, 312, -573, 67, 392, -265, 19, 332, -573, -22, 428, -267, 1, 345, -570, -51, 449, -259, 90, 338, -565, 164, 418, -175, 221, 279, -373, 478, 250, -41, 273, 229, -54, 577, 115, 140, 237, 226, 327, 473, 105, 257, 97, 223, 550, 160, 97, 260, -85, 220, 525, -222, 91, 150, -229, 218, 267, -501, 85, -26, -272, 216, -108, -556, 80, -190, -195, 214, -432, -363, 76, -271, -34, 212, -563, -11, 73, -232, 142, 211, -445, 344, 70, -93, 256, 210, -132, 546, 68, 86, 258, 209, 238, 508, 66, 228, 149, 208, 502, 249, 65, 271, -24, 207, 548, -118, 65, 198, -187, 207, 357, -432, 64, 40, -269, 207, 13, -560, 65, -134, -236, 207, -335, -449, 65, -251, -104, 207, -540, -148, 66, -262, 72, 207, -518, 214, 67, -163, 217, 208, -280, 486, 69, 3, 270, 209, 73, 556, 71, 167, 212, 209, 395, 400, 74, 215, 153, 213, 491, 264, 81, 241, 84, 222, 542, 110, 102, 244, 18, 231, 546, -35, 124, 230, -34, 235, 517, -147, 134, 217, -26, 227, 507, -124, 116, 212, -12, 220, 510, -83, 110, 205, 9, 210, 509, -27, 100, 193, 34, 198, 499, 36, 88, 176, 61, 187, 479, 98, 76, 153, 86, 177, 450, 153, 63, 126, 107, 169, 414, 197, 49, 97, 121, 163, 374, 228, 32, 69, 129, 160, 334, 247, 15, 45, 131, 158, 300, 255, -1, 28, 130, 157, 276, 256, -11 };
+
+        static short[] table(int atk) {
+            return switch (atk) {
+                case UraniumBosses.COMBO -> COMBO;
+                case UraniumBosses.THRUST -> THRUST;
+                case UraniumBosses.LEAP -> LEAP;
+                case UraniumBosses.WAVE -> WAVE;
+                case UraniumBosses.SPIN -> SPIN;
+                default -> null;
+            };
+        }
+
+        /** Position monde de la garde (tip = false) ou de la pointe (tip = true) au temps t (ticks). */
+        static Vec3 at(short[] v, double t, boolean tip, Vec3 pos, float yaw) {
+            int n = v.length / 6 - 1, i = (int) Mth.clamp(Math.floor(t), 0, n), j = Math.min(n, i + 1), o = tip ? 3 : 0;
+            double k = Mth.clamp(t - i, 0, 1);
+            return local(pos, yaw, Mth.lerp(k, v[i * 6 + o], v[j * 6 + o]) / 100, Mth.lerp(k, v[i * 6 + o + 1], v[j * 6 + o + 1]) / 100, Mth.lerp(k, v[i * 6 + o + 2], v[j * 6 + o + 2]) / 100);
+        }
+    }
+
+    // ================================================================== cerveau du boss (serveur)
+    static final Map<Entity, Fight> FIGHTS = new WeakHashMap<>();
+
+    static Fight fight(Mob m) { return FIGHTS.computeIfAbsent(m, k -> m instanceof VaelkorEntity ? new Vaelkor(m) : new Link(m)); }
+
+    abstract static class Fight {
+        final Mob b;
+        final Random rnd = new Random();
+        ServerLevel l;
+        LivingEntity target, killer;
+        int atk, t, cooldown = 20, last, repeat, lonely, sinceHit = 999, strafe = 1, window = -1;
+        float poise;
+        boolean two, started;
+        long seenAt;
+        final Set<Entity> hit = new HashSet<>();
+        final List<Wave> waves = new ArrayList<>();
+        Vec3 from, to;
+
+        Fight(Mob m) { b = m; }
+
+        abstract int introId();
+        abstract int phaseId();
+        abstract int staggerId();
+        abstract int deathId();
+        abstract int length(int a);
+        abstract void run();
+        abstract void choose(double d);
+        abstract void finish();
+        abstract boolean untouchable();
+
+        Vec3 pos() { return b.position(); }
+        float yaw() { return b.getYRot(); }
+        double dist() { return target == null ? 99 : Math.max(0, Math.sqrt(b.distanceToSqr(target.getX(), b.getY(), target.getZ()))); }
+        int color() { return two ? ORANGE : GREEN; }
+
+        void set(int a) {
+            atk = a;
+            t = 0;
+            window = -1;
+            hit.clear();
+            data(b, 0, a);
+            b.getNavigation().stop();
+            b.setNoGravity(false);
+        }
+
+        void end(int cd) {
+            last = atk == last ? last : atk;
+            set(0);
+            cooldown = Math.max(3, cd); // au moins 3 ticks a 0 : sinon la meme animation ne repartirait pas
+        }
+
+        void start(int a) {
+            repeat = a == last ? repeat + 1 : 0;
+            last = a;
+            set(a);
+        }
+
+        void tick() {
+            l = (ServerLevel) b.level();
+            // Zone dechargee (joueurs morts ou partis) ou monde recharge en plein combat : le boss est reparti.
+            boolean away = started ? l.getGameTime() - seenAt > 200 : phase(b) > 0;
+            seenAt = l.getGameTime();
+            if (!started) {
+                started = true;
+                if (away && attack(b) == deathId()) { set(deathId()); away = false; }
+                else data(b, 0, 0);
+            }
+            if (away && atk != deathId()) { giveUp(); return; }
+            // Test d'une attaque : /data merge entity @e[type=uranium:vaelkor,limit=1] {Dataattack:5}
+            if (attack(b) != atk && attack(b) != 0 && atk != deathId()) start(attack(b));
+            t++;
+            sinceHit++;
+            two = phase(b) >= 2;
+            if (sinceHit > 80 && poise > 0) poise = Math.max(0, poise - 0.35f);
+            data(b, 2, (int) poise);
+            tickWaves();
+            findTarget();
+            if (phase(b) == 0) {
+                data(b, 1, 1);
+                scaleHealth();
+                set(introId());
+            }
+            if (lonely > RESET_TICKS && atk != deathId()) {
+                giveUp();
+                return;
+            }
+            if (atk == 0) {
+                if (!two && b.getHealth() <= b.getMaxHealth() * 0.5f) set(phaseId());
+                else prowl();
+            } else {
+                run();
+                if (atk != 0 && atk != deathId() && t >= length(atk)) end(two ? 6 + rnd.nextInt(12) : 16 + rnd.nextInt(18));
+            }
+            b.setYBodyRot(b.getYRot());
+            b.setYHeadRot(b.getYRot());
+        }
+
+        void scaleHealth() {
+            int n = 0;
+            for (ServerPlayer p : l.players()) if (p.distanceToSqr(b) < PLAYER_RANGE * PLAYER_RANGE && !p.isSpectator()) n++;
+            var a = b.getAttribute(Attributes.MAX_HEALTH);
+            if (a != null && n > 1) a.setBaseValue(Math.min(1024, a.getBaseValue() * (1 + 0.5 * (n - 1))));
+            b.setHealth(b.getMaxHealth());
+            b.setPersistenceRequired();
+        }
+
+        void findTarget() {
+            boolean anyone = false;
+            LivingEntity best = null;
+            double bd = PLAYER_RANGE * PLAYER_RANGE;
+            for (ServerPlayer p : l.players()) {
+                double d = p.distanceToSqr(b);
+                if (d < 64 * 64) anyone = true;
+                if (valid(p) && d < bd) { bd = d; best = p; }
+            }
+            if (target == null || !valid(target) || target.distanceToSqr(b) > PLAYER_RANGE * PLAYER_RANGE || (atk == 0 && best != null && bd < target.distanceToSqr(b) * 0.4)) target = best;
+            b.setTarget(target);
+            lonely = anyone ? 0 : lonely + 1;
+        }
+
+        /** Tous les joueurs sont morts ou partis : le boss s'en va et rend l'objet d'invocation. */
+        void giveUp() {
+            fx(l, IMPLODE, pos().add(0, 2, 0), 5, 0, 0, 20, color());
+            sound(l, pos(), "entity.enderman.teleport", 2, 0.5f);
+            if (b.entityTags().contains(SUMMONED)) l.addFreshEntity(new ItemEntity(l, b.getX(), b.getY() + 0.5, b.getZ(), new ItemStack(item(b instanceof VaelkorEntity ? SIGIL : BEACON))));
+            b.discard();
+        }
+
+        void face(float max) {
+            if (target == null) return;
+            float want = (float) Math.toDegrees(Math.atan2(-(target.getX() - b.getX()), target.getZ() - b.getZ()));
+            b.setYRot(b.getYRot() + Mth.clamp(Mth.wrapDegrees(want - b.getYRot()), -max, max));
+        }
+
+        /** Avance pendant une attaque (blocs par tick), sans traverser la cible. */
+        void step(double speed) {
+            if (target != null && speed > 0 && dist() < 1.9) speed = 0;
+            Vec3 d = dir(yaw());
+            b.setDeltaMovement(d.x * speed, b.getDeltaMovement().y, d.z * speed);
+        }
+
+        /** Entre deux attaques : s'approche, tourne autour du joueur, puis choisit. */
+        void prowl() {
+            if (target == null) { b.getNavigation().stop(); return; }
+            double d = dist();
+            boolean see = b.hasLineOfSight(target);
+            if (see) face(14);
+            if (d > 5.5 || !see) b.getNavigation().moveTo(target, two ? 1.25 : 1.0);
+            else {
+                b.getNavigation().stop();
+                if (rnd.nextInt(30) == 0) strafe = -strafe;
+                Vec3 f = dir(yaw());
+                double s = 0.10 * strafe, k = d < 3 ? -0.10 : d > 4.2 ? 0.07 : 0;
+                if (b.onGround()) b.setDeltaMovement(-f.z * s + f.x * k, b.getDeltaMovement().y, f.x * s + f.z * k);
+            }
+            if (--cooldown <= 0 && (see || rnd.nextInt(40) == 0)) choose(d);
+        }
+
+        int pick(int... idWeight) {
+            int sum = 0;
+            for (int i = 0; i < idWeight.length; i += 2) if (!(idWeight[i] == last && repeat >= 1)) sum += idWeight[i + 1];
+            int r = rnd.nextInt(Math.max(1, sum));
+            for (int i = 0; i < idWeight.length; i += 2) {
+                if (idWeight[i] == last && repeat >= 1) continue;
+                r -= idWeight[i + 1];
+                if (r < 0) return idWeight[i];
+            }
+            return idWeight[0];
+        }
+
+        /** Ouvre une fenetre de coup : chaque cible ne prend qu'un coup par fenetre. */
+        void window(int id) {
+            if (window != id) { window = id; hit.clear(); }
+        }
+
+        void area(Vec3 c, double r, double up, float dmg, double push, double lift, double dose) {
+            for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, new AABB(c.x - r, c.y - 1.5, c.z - r, c.x + r, c.y + up, c.z + r))) {
+                if (!valid(e) || hit.contains(e)) continue;
+                double dx = e.getX() - c.x, dz = e.getZ() - c.z, d = Math.sqrt(dx * dx + dz * dz);
+                if (d > r + e.getBbWidth() / 2) continue;
+                hit.add(e);
+                hurt(l, b, e, dmg, new Vec3(dx / Math.max(0.2, d) * push, lift, dz / Math.max(0.2, d) * push), dose);
+            }
+        }
+
+        void shake(double power, int dur) { fx(l, SHAKE, pos(), power, 0, 0, dur, 0); }
+
+        // --- onde de choc au ras du sol : il faut sauter par-dessus
+        final class Wave {
+            final Vec3 c;
+            final double max, speed;
+            final float dmg;
+            double r;
+            final Set<Entity> done = new HashSet<>();
+            Wave(Vec3 c, double r0, double max, double speed, float dmg) { this.c = c; this.r = r0; this.max = max; this.speed = speed; this.dmg = dmg; }
+        }
+
+        void shock(Vec3 c, double r0, double max, double speed, float dmg, int color) {
+            Vec3 g = new Vec3(c.x, ground(l, c.x, c.y, c.z), c.z);
+            waves.add(new Wave(g, r0, max, speed, dmg));
+            fx(l, RING, g, r0, max, 1.0, (int) Math.ceil((max - r0) / speed), color);
+        }
+
+        void tickWaves() {
+            for (Iterator<Wave> it = waves.iterator(); it.hasNext(); ) {
+                Wave w = it.next();
+                double prev = w.r;
+                w.r += w.speed;
+                for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, new AABB(w.c.x - w.r - 1, w.c.y - 2, w.c.z - w.r - 1, w.c.x + w.r + 1, w.c.y + 2.5, w.c.z + w.r + 1))) {
+                    if (!valid(e) || w.done.contains(e)) continue;
+                    double d = Math.sqrt(Math.pow(e.getX() - w.c.x, 2) + Math.pow(e.getZ() - w.c.z, 2));
+                    if (d < prev - 0.3 || d > w.r + 0.3) continue;
+                    w.done.add(e);
+                    if (!e.onGround() && e.getY() > w.c.y + 0.25) continue; // saute : evite
+                    if (e.getY() > w.c.y + 1.3) continue;
+                    hurt(l, b, e, w.dmg, new Vec3((e.getX() - w.c.x) / Math.max(0.3, d) * 0.5, 0.35, (e.getZ() - w.c.z) / Math.max(0.3, d) * 0.5), 12);
+                }
+                if (w.r >= w.max) it.remove();
+            }
+        }
+
+        // --- degats recus
+        float incoming(float amount, Entity src) {
+            float eff = amount <= SOFT_CAP ? amount : SOFT_CAP + (amount - SOFT_CAP) * OVER;
+            boolean open = atk == staggerId();
+            if (open) eff *= STAGGER_BONUS;
+            else if (!untouchable()) {
+                poise += (POISE_BASE + eff * POISE_PER_DMG) * poiseFactor();
+                sinceHit = 0;
+                if (poise >= 100) breakPosture();
+            }
+            if (src instanceof LivingEntity le) killer = le;
+            return eff;
+        }
+
+        float poiseFactor() { return 1; }
+
+        void breakPosture() {
+            poise = 0;
+            set(staggerId());
+            fx(l, RAYS, pos().add(0, b.getBbHeight() * 0.6, 0), 4, 0, 0, 14, PALE);
+            fx(l, FLASH, pos(), 0.25, 0, 0, 6, PALE);
+            sound(l, pos(), "item.shield.break", 3, 0.5f);
+            sound(l, pos(), "item.mace.smash_ground_heavy", 2, 0.7f);
+            shake(0.8, 10);
+        }
+
+        void loot(String id, int n) {
+            ItemEntity e = new ItemEntity(l, b.getX(), b.getY() + 1.2, b.getZ(), new ItemStack(item(id), n));
+            e.setDeltaMovement((rnd.nextDouble() - 0.5) * 0.25, 0.35, (rnd.nextDouble() - 0.5) * 0.25);
+            e.setGlowingTag(true);
+            e.setUnlimitedLifetime();
+            l.addFreshEntity(e);
+        }
+
+        void dieNow() {
+            b.setNoGravity(false);
+            b.die(killer instanceof Player p ? l.damageSources().playerAttack(p) : l.damageSources().generic());
+            b.remove(Entity.RemovalReason.KILLED);
+        }
+    }
+
+    // ================================================================== Vaelkor, the Meltdown Knight
+    static final class Vaelkor extends Fight {
+        static final float DMG_SLASH = 14, DMG_SLAM = 20, DMG_THRUST = 22, DMG_LEAP = 24, DMG_RING = 10, DMG_WAVE = 15, DMG_ROD = 15, DMG_SPIN = 10, DMG_CLAW = 18, DMG_NOVA = 46;
+        int critCd = 300;
+        final Set<Entity> shared = new HashSet<>();
+
+        Vaelkor(Mob m) { super(m); }
+
+        @Override int introId() { return INTRO; }
+        @Override int phaseId() { return PHASE; }
+        @Override int staggerId() { return STAGGER; }
+        @Override int deathId() { return DEATH; }
+        @Override boolean untouchable() { return atk == INTRO || atk == PHASE || atk == DEATH; }
+        @Override float poiseFactor() { return atk == CRIT ? 2.6f : 1; } // coeur expose pendant la charge : c'est le moment de le casser
+
+        @Override int length(int a) {
+            return switch (a) {
+                case COMBO -> 60;
+                case THRUST -> 44;
+                case LEAP -> 52;
+                case WAVE -> 44;
+                case RAIN -> 60;
+                case CRIT -> 96;
+                case SPIN -> 48;
+                case CLAW -> 40;
+                case STEP -> 10;
+                case PHASE -> 100;
+                case STAGGER -> 80;
+                case INTRO -> 80;
+                default -> 120;
+            };
+        }
+
+        @Override void choose(double d) {
+            if (two && critCd <= 0 && d < 16) {
+                critCd = 900;
+                start(CRIT);
+                return;
+            }
+            // il punit celui qui se soigne
+            if (target.isUsingItem() && target.getUseItem().has(net.minecraft.core.component.DataComponents.FOOD) && d > 4 && d < 13) {
+                start(THRUST);
+                return;
+            }
+            if (d < 5) start(two ? pick(COMBO, 5, SPIN, 4, CLAW, 3, STEP, 2, WAVE, 1, LEAP, 1) : pick(COMBO, 6, CLAW, 4, STEP, 2, THRUST, 1));
+            else if (d < 10) start(two ? pick(THRUST, 4, WAVE, 4, LEAP, 3, SPIN, 2, RAIN, 1) : pick(THRUST, 4, WAVE, 3, LEAP, 2));
+            else if (d < 26) start(pick(LEAP, 5, RAIN, 4, WAVE, 2, THRUST, d < 13 ? 3 : 0));
+            else cooldown = 10;
+        }
+
+        /** Balaye la lame entre le tick precedent et ce tick : touche ce que le segment garde-pointe traverse. */
+        void blade(float dmg, double push, double lift) {
+            short[] v = Blade.table(atk);
+            Vec3 p = pos();
+            for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, b.getBoundingBox().inflate(6.5, 3, 6.5))) {
+                if (!valid(e) || hit.contains(e)) continue;
+                AABB bb = e.getBoundingBox().inflate(0.45);
+                for (int i = 0; i <= 5; i++) {
+                    double k = t - 1 + i / 5.0;
+                    Vec3 g = Blade.at(v, k, false, p, yaw()), tip = Blade.at(v, k, true, p, yaw());
+                    if (!bb.contains(g) && !bb.contains(tip) && bb.clip(g, tip).isEmpty()) continue;
+                    hit.add(e);
+                    Vec3 d = e.position().subtract(p).multiply(1, 0, 1).normalize();
+                    if (hurt(l, b, e, dmg, new Vec3(d.x * push, lift, d.z * push), 15)) {
+                        sound(l, e.position(), "entity.player.attack.crit", 1.2f, 0.6f);
+                        fx(l, SHAKE, e.position(), 0.35, 0, 0, 5, 0);
+                    }
+                    break;
+                }
+            }
+        }
+
+        void swing(float pitch) {
+            sound(l, pos(), "entity.player.attack.sweep", 2.2f, pitch);
+            sound(l, pos(), "item.trident.riptide_1", 0.9f, pitch * 1.2f);
+        }
+
+        void crash(Vec3 c, double power) {
+            sound(l, c, "item.mace.smash_ground_heavy", 2.5f, 0.75f);
+            sound(l, c, "entity.generic.explode", 1.2f, 1.3f);
+            shake(power, 9);
+        }
+
+        @Override void tick() {
+            critCd--;
+            super.tick();
+            if (b.isRemoved()) return;
+            if (two && t % 2 == 0) parts(l, ParticleTypes.LAVA, pos().add(0, 2.2, 0), 1, 0.7, 0);
+        }
+
+        @Override void run() {
+            switch (atk) {
+                case INTRO -> intro();
+                case COMBO -> combo();
+                case THRUST -> thrust();
+                case LEAP -> leap();
+                case WAVE -> wave();
+                case RAIN -> rain();
+                case CRIT -> criticality();
+                case SPIN -> spin();
+                case CLAW -> claw();
+                case STEP -> quickstep();
+                case PHASE -> phaseTwo();
+                case STAGGER -> { if (t % 6 == 0) parts(l, ParticleTypes.ELECTRIC_SPARK, pos().add(0, 2, 0), 6, 0.6, 0.1); }
+                case DEATH -> finish();
+            }
+        }
+
+        void intro() {
+            if (t == 1) {
+                sound(l, pos(), "block.beacon.activate", 3, 0.5f);
+                sound(l, pos(), "entity.warden.emerge", 1.5f, 1.4f);
+            }
+            if (t < 40) face(20);
+            if (t == 40) {
+                fx(l, TITLE, pos(), 1, 0, 0, 90, GREEN);
+                fx(l, RING, pos(), 1, 16, 1.4, 22, GREEN);
+                fx(l, RAYS, pos().add(0, 2.6, 0), 6, 0, 0, 30, GREEN);
+                sound(l, pos(), "entity.warden.roar", 3, 0.75f);
+                sound(l, pos(), "entity.lightning_bolt.thunder", 2, 0.7f);
+                shake(0.9, 24);
+                rocks(l, pos(), 3.4, 14, 14, rnd);
+            }
+            if (t == 58) { swing(0.6f); }
+        }
+
+        void combo() {
+            if (t < 10) face(12);
+            if (t == 12) swing(0.75f);
+            if (t >= 12 && t <= 16) { window(1); step(0.30); blade(DMG_SLASH, 0.55, 0.18); }
+            else if (t > 16 && t < 22) { face(12); step(0.05); }
+            if (t == 24) swing(0.65f);
+            if (t >= 24 && t <= 28) { window(2); step(0.34); blade(DMG_SLASH, 0.55, 0.18); }
+            else if (t > 28 && t < 38) { face(9); step(t > 33 ? 0.12 : 0); }
+            if (t == 38) sound(l, pos(), "item.mace.smash_air", 2, 0.7f);
+            if (t >= 39 && t <= 43) { window(3); step(t < 42 ? 0.42 : 0); blade(DMG_SLAM, 0.4, 0.35); }
+            if (t == 42) {
+                Vec3 c = local(pos(), yaw(), 4.2, 0, 0);
+                c = new Vec3(c.x, ground(l, c.x, c.y, c.z), c.z);
+                area(c, 2.4, 2.5, DMG_SLAM, 0.6, 0.45, 15);
+                fx(l, RING, c, 0.5, 5, 0.8, 9, color());
+                fx(l, PILLAR, c, 0.9, 4, 0, 10, color());
+                rocks(l, c, 2.4, 9, 12, rnd);
+                crash(c, 0.9);
+                if (two) for (int i = -1; i <= 1; i++) fissure(l, b, c, yaw() + i * 24, 9, DMG_WAVE * 0.8f, ORANGE);
+            }
+            // phase 2 : enchaine parfois sans prevenir
+            if (t == 52 && two && target != null && dist() < 6 && rnd.nextInt(100) < 45) { end(3); chain = SPIN; }
+        }
+
+        int chain;
+
+        @Override void prowl() {
+            if (chain != 0 && t >= 3 && target != null) {
+                int c = chain;
+                chain = 0;
+                start(c);
+                return;
+            }
+            super.prowl();
+        }
+
+        void thrust() {
+            if (t < 17) face(14);
+            if (t == 4) sound(l, pos(), "item.trident.return", 2, 0.5f);
+            if (t < 18 && t % 2 == 0) {
+                Vec3 tip = Blade.at(Blade.THRUST, t, true, pos(), yaw());
+                parts(l, dust(color(), 1.4f), tip, 5, 0.12, 0.02);
+            }
+            if (t == 16) {
+                fx(l, RAYS, Blade.at(Blade.THRUST, t, true, pos(), yaw()), 1.2, 0, 0, 5, PALE);
+                sound(l, pos(), "block.amethyst_block.chime", 3, 1.6f);
+            }
+            if (t == 20) {
+                swing(1.0f);
+                sound(l, pos(), "entity.breeze.shoot", 2.5f, 0.6f);
+                fx(l, RING, pos(), 0.6, 4, 1.6, 7, color());
+                shake(0.5, 6);
+            }
+            if (t >= 20 && t <= 26) {
+                window(1);
+                step(dist() < 2.4 ? 0.2 : two ? 1.9 : 1.5);
+                blade(DMG_THRUST, 1.3, 0.3);
+                parts(l, ParticleTypes.CAMPFIRE_COSY_SMOKE, pos().add(0, 0.2, 0), 2, 0.3, 0.01);
+            } else if (t > 26 && t < 30) step(0.12);
+        }
+
+        void leap() {
+            if (t < 10) face(16);
+            if (t == 9) { sound(l, pos(), "entity.breeze.jump", 3, 0.5f); from = pos(); }
+            if (t == 10) {
+                from = pos();
+                aim();
+                fx(l, RING, pos(), 0.5, 4, 1, 8, color());
+                rocks(l, pos(), 1.8, 7, 8, rnd);
+                b.setNoGravity(true);
+            }
+            if (t >= 10 && t < 28) {
+                if (t < 19) aim();
+                if (t == 19) fx(l, CIRCLE, to, 4.4, 0, 0, 9, two ? ORANGE : RED);
+                face(20);
+                double k = (t - 9) / 18.0, y = Math.sin(Math.PI * k) * 7.5;
+                Vec3 want = new Vec3(Mth.lerp(k, from.x, to.x), Mth.lerp(k, from.y, to.y) + y, Mth.lerp(k, from.z, to.z));
+                b.setDeltaMovement(want.subtract(pos()));
+                b.fallDistance = 0;
+            }
+            if (t == 28) {
+                b.setNoGravity(false);
+                b.setDeltaMovement(0, -0.6, 0);
+                b.fallDistance = 0;
+                Vec3 c = new Vec3(b.getX(), ground(l, b.getX(), b.getY(), b.getZ()), b.getZ());
+                window(1);
+                area(c, 4.4, 3, DMG_LEAP, 0.9, 0.6, 20);
+                shock(c, 3, two ? 17 : 13, 0.62, DMG_RING, color());
+                fx(l, PILLAR, c, 1.6, 9, 0, 14, color());
+                rocks(l, c, 3.6, 14, 16, rnd);
+                crash(c, 1.3);
+                if (two) later(9, () -> { if (b.isAlive() && atk != STAGGER) shock(c, 2, 17, 0.62, DMG_RING, GOLD); });
+            }
+        }
+
+        void aim() {
+            if (target == null) { to = from; return; }
+            Vec3 g = target.position().add(target.getDeltaMovement().multiply(5, 0, 5)).subtract(from).multiply(1, 0, 1);
+            double d = g.length();
+            Vec3 p = d < 0.1 ? from : from.add(g.scale(Math.min(18, Math.max(0.5, d - 1)) / d));
+            to = new Vec3(p.x, ground(l, p.x, target.getY(), p.z), p.z);
+        }
+
+        void wave() {
+            if (t < 16) face(9);
+            if (t < 18 && t % 2 == 0) parts(l, new BlockParticleOption(ParticleTypes.BLOCK, floor(l, pos())), Blade.at(Blade.WAVE, t, true, pos(), yaw()), 8, 0.2, 0.1);
+            if (t == 4) sound(l, pos(), "block.grindstone.use", 2, 0.5f);
+            if (t == 12) for (int i = two ? -1 : 0; i <= (two ? 1 : 0); i++) fx(l, LINE, pos(), yaw() + i * 22, 19, 1.3, 9, two ? ORANGE : RED);
+            if (t == 19) swing(0.55f);
+            if (t >= 19 && t <= 23) { window(1); blade(DMG_SLASH, 0.5, 0.7); }
+            if (t == 20) {
+                for (int i = two ? -1 : 0; i <= (two ? 1 : 0); i++) fissure(l, b, pos(), yaw() + i * 22, 17, DMG_WAVE, color());
+                shake(0.7, 14);
+                sound(l, pos(), "entity.warden.sonic_boom", 1.4f, 1.3f);
+            }
+        }
+
+        void rain() {
+            if (t < 12) face(12);
+            if (t == 12) {
+                sound(l, pos(), "block.beacon.power_select", 3, 0.6f);
+                fx(l, PILLAR, local(pos(), yaw(), 0.2, 1.0, 5), 0.5, 18, 0, 40, color());
+                fx(l, RING, pos(), 1, 9, 0.8, 14, color());
+            }
+            if (t >= 14 && t <= 48 && t % (two ? 3 : 4) == 0) {
+                for (ServerPlayer p : l.players()) if (valid(p) && p.distanceToSqr(b) < 32 * 32) rod(p.position().add(p.getDeltaMovement().multiply(9, 0, 9)));
+                double a = rnd.nextDouble() * 6.28, r = 2.5 + rnd.nextDouble() * 9;
+                Vec3 c = target == null ? pos() : target.position();
+                rod(c.add(Math.cos(a) * r, 0, Math.sin(a) * r));
+            }
+        }
+
+        /** Un crayon de combustible tombe du ciel apres un avertissement au sol. */
+        void rod(Vec3 at) {
+            Vec3 p = new Vec3(at.x, ground(l, at.x, at.y, at.z), at.z);
+            int c = color();
+            fx(l, CIRCLE, p, 1.7, 0, 0, 17, two ? ORANGE : RED);
+            Entity shell = EntityType.BLOCK_DISPLAY.create(l, EntitySpawnReason.TRIGGERED), core = EntityType.BLOCK_DISPLAY.create(l, EntitySpawnReason.TRIGGERED);
+            if (shell == null || core == null) return;
+            BlockState s1 = Blocks.LIME_STAINED_GLASS.defaultBlockState(), s2 = (two ? Blocks.OCHRE_FROGLIGHT : Blocks.VERDANT_FROGLIGHT).defaultBlockState();
+            double yw = rnd.nextDouble() * 1.5, tilt = (rnd.nextDouble() - 0.5) * 0.3;
+            display(l, shell, p, s1, 0.5, 4, 0.5, 26, yw, tilt, 0, true);
+            display(l, core, p, s2, 0.28, 4.2, 0.28, 26, yw, tilt, 0, true);
+            l.addFreshEntity(shell);
+            l.addFreshEntity(core);
+            later(11, () -> {
+                display(l, shell, p, s1, 0.5, 4, 0.5, -0.8, yw, tilt, 6, true);
+                display(l, core, p, s2, 0.28, 4.2, 0.28, -0.8, yw, tilt, 6, true);
+                sound(l, p, "item.trident.throw", 1.2f, 0.6f);
+            });
+            later(17, () -> {
+                hit.clear();
+                area(p, 1.7, 3, DMG_ROD, 0.35, 0.3, 15);
+                fx(l, PILLAR, p, 1.0, 6, 0, 8, c);
+                fx(l, RING, p, 0.3, 2.6, 0.6, 7, c);
+                parts(l, new BlockParticleOption(ParticleTypes.BLOCK, floor(l, p)), p.add(0, 0.2, 0), 14, 0.4, 0.2);
+                sound(l, p, "item.trident.hit_ground", 1.5f, 0.6f);
+                sound(l, p, "entity.generic.explode", 0.5f, 1.7f);
+            });
+            later(two ? 40 : 32, () -> {
+                if (two && b.isAlive()) { // phase 2 : le crayon plante explose
+                    fx(l, SPHERE, p.add(0, 0.8, 0), 0.4, 2.6, 0, 7, ORANGE);
+                    hit.clear();
+                    area(p, 2.4, 3, DMG_ROD * 0.6f, 0.6, 0.35, 10);
+                    sound(l, p, "entity.generic.explode", 0.7f, 1.4f);
+                }
+                display(l, shell, p, s1, 0.05, 4, 0.05, -4.6, yw, tilt, 6, true);
+                display(l, core, p, s2, 0.02, 4.2, 0.02, -4.8, yw, tilt, 6, true);
+            });
+            later(two ? 47 : 39, () -> { shell.discard(); core.discard(); });
+        }
+
+        void criticality() {
+            Vec3 c = pos().add(0, 2, 0);
+            if (t == 6) {
+                fx(l, TITLE, pos(), 3, 0, 0, 60, ORANGE);
+                sound(l, pos(), "block.respawn_anchor.charge", 3, 0.5f);
+            }
+            if (t == 12) {
+                fx(l, CIRCLE, pos(), 15, 0, 0, 60, ORANGE);
+                fx(l, IMPLODE, c, 15, 0, 0, 58, GOLD);
+            }
+            if (t >= 12 && t < 70) {
+                if (t % 10 == 0) {
+                    sound(l, pos(), "block.beacon.ambient", 3, 0.6f + t / 50f);
+                    sound(l, pos(), "entity.warden.heartbeat", 3, 0.8f + t / 90f);
+                    shake(0.15 + t / 160.0, 8);
+                }
+                for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, b.getBoundingBox().inflate(16))) {
+                    if (!valid(e)) continue;
+                    Vec3 d = pos().subtract(e.position()).multiply(1, 0, 1);
+                    if (d.length() < 2.5) continue;
+                    e.setDeltaMovement(e.getDeltaMovement().add(d.normalize().scale(0.032)));
+                    e.hurtMarked = true;
+                }
+            }
+            if (t == 72) {
+                fx(l, SPHERE, c, 1, 16, 0, 16, GOLD);
+                fx(l, SPHERE, c, 0.5, 13, 0, 20, ORANGE);
+                fx(l, RING, pos(), 1, 22, 3, 18, GOLD);
+                fx(l, PILLAR, pos(), 3, 40, 0, 26, GOLD);
+                fx(l, FLASH, pos(), 0.8, 0, 0, 16, 0xFFF6D8);
+                parts(l, ParticleTypes.EXPLOSION_EMITTER, c, 3, 2, 0);
+                sound(l, pos(), "entity.generic.explode", 4, 0.5f);
+                sound(l, pos(), "entity.warden.sonic_boom", 4, 0.5f);
+                sound(l, pos(), "entity.lightning_bolt.thunder", 4, 0.6f);
+                shake(2.2, 26);
+                rocks(l, pos(), 5, 18, 18, rnd);
+                for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, b.getBoundingBox().inflate(15))) {
+                    if (!valid(e) || !b.hasLineOfSight(e)) continue; // se cacher derriere un mur protege
+                    double d = Math.sqrt(e.distanceToSqr(b));
+                    if (d > 15) continue;
+                    Vec3 k = e.position().subtract(pos()).multiply(1, 0, 1).normalize();
+                    hurt(l, b, e, (float) (DMG_NOVA * (d < 9 ? 1 : 1 - (d - 9) / 9)), new Vec3(k.x * 1.6, 0.7, k.z * 1.6), 150);
+                }
+            }
+        }
+
+        void spin() {
+            if (t < 12) face(16);
+            if (t == 6) sound(l, pos(), "entity.breeze.inhale", 3, 0.6f);
+            if (t >= 13 && t <= 33) {
+                window(1 + (t - 13) / 8);
+                face(5);
+                step(0.34);
+                blade(DMG_SPIN, 0.45, 0.2);
+                if (t % 5 == 0) swing(0.8f + t * 0.01f);
+                if (t % 3 == 0) parts(l, ParticleTypes.CLOUD, pos().add(0, 0.2, 0), 5, 1.2, 0.05);
+            }
+            if (t == 34) { fx(l, RING, pos(), 2, 7, 1.2, 9, color()); shake(0.4, 6); }
+        }
+
+        void claw() {
+            if (t < 15) face(12);
+            if (t == 15) sound(l, pos(), "entity.ravager.attack", 2.5f, 0.6f);
+            if (t == 8) fx(l, CIRCLE, local(pos(), yaw(), 2.2, -0.7, 0), 3, 0, 0, 10, two ? ORANGE : RED);
+            if (t == 18) {
+                Vec3 g = local(pos(), yaw(), 2.2, -0.7, 0), c = new Vec3(g.x, ground(l, g.x, g.y, g.z), g.z);
+                window(1);
+                area(c, 3, 2.5, DMG_CLAW, 0.4, 0.5, 20);
+                crash(c, 1.0);
+                fx(l, RING, c, 0.5, 8, 0.7, 13, color());
+                shared.clear();
+                for (int k = 0; k < (two ? 4 : 3); k++) {
+                    int n = 7 + k * 4;
+                    double r = 3.2 + k * 1.9, o = rnd.nextDouble() * 6.28;
+                    later(3 + k * 4, () -> {
+                        if (b.isAlive()) for (int i = 0; i < n; i++) erupt(l, b, c.add(Math.cos(o + 6.283 * i / n) * r, 0, Math.sin(o + 6.283 * i / n) * r), 1.05, DMG_WAVE * 0.8f, color(), shared, rnd);
+                    });
+                }
+            }
+        }
+
+        void quickstep() {
+            if (t == 1) {
+                fx(l, RAYS, pos().add(0, 2, 0), 1.6, 0, 0, 5, color());
+                sound(l, pos(), "entity.breeze.slide", 2.5f, 0.8f);
+                strafe = rnd.nextBoolean() ? 1 : -1;
+            }
+            face(25);
+            if (t <= 6) {
+                Vec3 f = dir(yaw());
+                double back = dist() < 5 ? -0.75 : 0.5, side = 0.55 * strafe;
+                b.setDeltaMovement(f.x * back - f.z * side, b.getDeltaMovement().y, f.z * back + f.x * side);
+                parts(l, dust(color(), 1.8f), pos().add(0, 1.8, 0), 14, 0.7, 0.02);
+            }
+            if (t == 9) { end(3); chain = pick(THRUST, 4, WAVE, 2, LEAP, 1); }
+        }
+
+        void phaseTwo() {
+            if (t == 1) {
+                poise = 0;
+                waves.clear();
+                sound(l, pos(), "entity.wither.hurt", 3, 0.5f);
+            }
+            if (t == 14) fx(l, IMPLODE, pos().add(0, 2, 0), 12, 0, 0, 32, GOLD);
+            if (t > 14 && t < 46 && t % 8 == 0) { sound(l, pos(), "entity.warden.heartbeat", 4, 0.6f + t / 60f); shake(0.3, 6); }
+            if (t == 47) {
+                data(b, 1, 2);
+                fx(l, TITLE, pos(), 2, 0, 0, 80, ORANGE);
+                fx(l, FLASH, pos(), 0.7, 0, 0, 14, 0xFFB050);
+                fx(l, SPHERE, pos().add(0, 2, 0), 1, 9, 0, 14, ORANGE);
+                fx(l, PILLAR, pos(), 2.4, 40, 0, 40, ORANGE);
+                fx(l, RAYS, pos().add(0, 2.4, 0), 9, 0, 0, 44, GOLD);
+                shock(pos(), 2, 20, 0.8, 8, ORANGE);
+                rocks(l, pos(), 4.5, 18, 22, rnd);
+                sound(l, pos(), "entity.ender_dragon.growl", 4, 0.6f);
+                sound(l, pos(), "entity.warden.roar", 4, 0.6f);
+                sound(l, pos(), "entity.generic.explode", 3, 0.6f);
+                shake(1.8, 40);
+                window(1);
+                area(pos(), 7, 4, 6, 1.6, 0.6, 30);
+                critCd = 260;
+            }
+            if (t > 47 && t < 90 && t % 5 == 0) {
+                double a = rnd.nextDouble() * 6.28, r = 3 + rnd.nextDouble() * 6;
+                erupt(l, b, pos().add(Math.cos(a) * r, 0, Math.sin(a) * r), 1.0, 8, ORANGE, new HashSet<>(), rnd);
+            }
+        }
+
+        @Override void finish() {
+            if (t == 1) {
+                waves.clear();
+                b.setHealth(1);
+                sound(l, pos(), "entity.wither.death", 3, 0.6f);
+                fx(l, FLASH, pos(), 0.5, 0, 0, 10, PALE);
+            }
+            if (t == 14) { sound(l, pos(), "item.trident.hit_ground", 3, 0.4f); shake(0.6, 8); }
+            if (t == 60) fx(l, RAYS, pos().add(0, 2.2, 0), 7, 0, 0, 58, GOLD);
+            if (t > 20 && t % 8 == 0) {
+                sound(l, pos(), "block.beacon.ambient", 2.5f, 0.5f + t / 80f);
+                parts(l, dust(GREEN, 2), pos().add(0, 2, 0), 20, 0.8, 0.02);
+                shake(t / 200.0, 7);
+            }
+            if (t == 84) fx(l, TITLE, pos(), 4, 0, 0, 110, GOLD);
+            if (t >= 116) {
+                fx(l, SPHERE, pos().add(0, 1.6, 0), 0.5, 11, 0, 18, PALE);
+                fx(l, RING, pos(), 1, 24, 2, 24, GREEN);
+                fx(l, PILLAR, pos(), 2.5, 60, 0, 50, GREEN);
+                fx(l, FLASH, pos(), 0.7, 0, 0, 20, PALE);
+                parts(l, ParticleTypes.TOTEM_OF_UNDYING, pos().add(0, 2, 0), 160, 0.8, 0.8);
+                sound(l, pos(), "entity.generic.explode", 4, 0.6f);
+                sound(l, pos(), "ui.toast.challenge_complete", 3, 0.8f);
+                shake(1.6, 24);
+                int n = 0;
+                for (ServerPlayer p : l.players()) if (p.distanceToSqr(b) < PLAYER_RANGE * PLAYER_RANGE && !p.isSpectator()) n++;
+                loot(GREATSWORD, 1);
+                for (int i = 1; i < n; i++) loot(GREATSWORD, 1);
+                loot("enricheduranium", 8);
+                loot("fuelrod", 2);
+                ExperienceOrb.award(l, pos().add(0, 1, 0), 800);
+                dieNow();
+            }
+        }
+    }
+
+    // ================================================================== Lien Thorium-Uranium (modele et animations de Paul)
+    static final class Link extends Fight {
+        static final float DMG_SLAM = 13, DMG_RING = 7, DMG_BEAM = 5, DMG_TAIL = 11, DMG_CHARGE = 15, DMG_BURST = 8;
+        float beamYaw, beamPitch;
+
+        Link(Mob m) { super(m); }
+
+        @Override int introId() { return T_ROAR; }
+        @Override int phaseId() { return T_ROAR; }
+        @Override int staggerId() { return T_STAGGER; }
+        @Override int deathId() { return T_DEATH; }
+        @Override boolean untouchable() { return atk == T_ROAR || atk == T_DEATH; }
+        @Override int color() { return two ? BLUE : GREEN; }
+
+        @Override int length(int a) {
+            return switch (a) {
+                case T_SLAM -> 48;
+                case T_BEAM -> 76;
+                case T_BURST -> 80;
+                case T_TAIL -> 36;
+                case T_CHARGE -> 44;
+                case T_ROAR -> 60;
+                case T_STAGGER -> 70;
+                default -> 120;
+            };
+        }
+
+        @Override void choose(double d) {
+            boolean behind = Math.abs(Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-(target.getX() - b.getX()), target.getZ() - b.getZ())) - yaw())) > 80;
+            if (d < 5.5) start(behind ? T_TAIL : pick(T_SLAM, 6, T_TAIL, 3, T_BURST, two ? 3 : 2));
+            else if (d < 11) start(pick(T_CHARGE, 4, T_BEAM, 3, T_BURST, 2, T_SLAM, 1));
+            else if (d < 30) start(pick(T_BEAM, 5, T_CHARGE, d < 15 ? 4 : 1));
+            else cooldown = 10;
+        }
+
+        @Override void tick() {
+            if (b.getEntityData().get(ThoriumbossEntity.DATA_mort) && atk != T_DEATH) set(T_DEATH);
+            super.tick();
+        }
+
+        @Override void run() {
+            switch (atk) {
+                case T_ROAR -> roar();
+                case T_SLAM -> slam();
+                case T_BEAM -> beam();
+                case T_BURST -> burst();
+                case T_TAIL -> tail();
+                case T_CHARGE -> charge();
+                case T_STAGGER -> { if (t % 6 == 0) parts(l, ParticleTypes.ELECTRIC_SPARK, pos().add(0, 2.5, 0), 6, 0.8, 0.1); }
+                case T_DEATH -> finish();
+            }
+        }
+
+        void roar() {
+            boolean second = b.getHealth() <= b.getMaxHealth() * 0.5f;
+            if (t < 16) face(20);
+            if (t == 18) {
+                fx(l, TITLE, pos(), second ? 6 : 5, 0, 0, 80, second ? BLUE : GREEN);
+                if (second) { data(b, 1, 2); poise = 0; waves.clear(); shock(pos(), 2, 16, 0.7, 6, BLUE); }
+                else fx(l, RING, pos(), 1, 14, 1.4, 20, GREEN);
+                fx(l, RAYS, pos().add(0, 2.6, 0), 6, 0, 0, 30, second ? BLUE : GREEN);
+                sound(l, pos(), "entity.ender_dragon.growl", 4, 0.7f);
+                sound(l, pos(), "entity.ravager.roar", 3, 0.5f);
+                shake(1.2, 30);
+                rocks(l, pos(), 3.6, 14, 18, rnd);
+            }
+        }
+
+        void slam() {
+            if (t < 18) face(10);
+            if (t == 10) sound(l, pos(), "block.piston.extend", 2.5f, 0.5f);
+            if (t == 14) fx(l, CIRCLE, local(pos(), yaw(), 2.4, -0.6, 0), 3.4, 0, 0, 10, RED);
+            if (t >= 18 && t < 23) step(0.22);
+            if (t == 24) {
+                Vec3 g = local(pos(), yaw(), 2.4, -0.6, 0), c = new Vec3(g.x, ground(l, g.x, g.y, g.z), g.z);
+                window(1);
+                area(c, 3.4, 3, DMG_SLAM, 0.5, 0.5, 6);
+                shock(c, 2.5, two ? 14 : 10, 0.55, DMG_RING, color());
+                fx(l, PILLAR, c, 1.2, 5, 0, 10, color());
+                rocks(l, c, 3, 11, 14, rnd);
+                sound(l, c, "item.mace.smash_ground_heavy", 3, 0.6f);
+                shake(1.1, 12);
+                if (two) for (int i = -1; i <= 1; i++) fissure(l, b, c, yaw() + i * 35, 8, DMG_RING, BLUE);
+            }
+        }
+
+        Vec3 muzzle() { return local(pos(), yaw(), 2.2, 1.1, 2.5); }
+
+        void beam() {
+            if (target != null) {
+                Vec3 m = muzzle(), d = target.position().add(0, target.getBbHeight() * 0.5, 0).subtract(m);
+                float p = (float) Math.toDegrees(Math.atan2(-d.y, Math.sqrt(d.x * d.x + d.z * d.z)));
+                beamPitch += Mth.clamp(p - beamPitch, -2.2f, 2.2f);
+                beamPitch = Mth.clamp(beamPitch, -40, 40);
+                float w = Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-d.x, d.z)) - yaw()), turn = t < 24 ? 8 : two ? 2.1f : 1.5f;
+                beamYaw = Mth.clamp(beamYaw + Mth.clamp(w - beamYaw, -turn, turn), -30, 30); // ecart avec le corps : le canon est decale a droite
+            }
+            if (t < 24) face(8);
+            else if (t < 60) face(two ? 1.6f : 1.1f);
+            if (t == 6) { beamPitch = 0; beamYaw = 0; sound(l, pos(), "block.beacon.power_select", 3, 1.6f); }
+            if (t == 12) fx(l, IMPLODE, muzzle(), 2.2, 0, 0, 16, color());
+            Vec3 m = muzzle(), d = Vec3.directionFromRotation(beamPitch, yaw() + beamYaw);
+            HitResult h = l.clip(new ClipContext(m, m.add(d.scale(30)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, b));
+            Vec3 e = h.getLocation();
+            if (t >= 10 && t < 28) laser(m, e, 0.04, RED);
+            if (t == 28) {
+                sound(l, pos(), "entity.warden.sonic_boom", 3, 0.7f);
+                fx(l, RING, pos(), 1, 6, 1, 8, color());
+                shake(0.8, 36);
+            }
+            if (t >= 28 && t < 60) {
+                laser(m, e, two ? 0.62 : 0.45, color());
+                if (t % 4 == 0) {
+                    sound(l, pos(), "block.beacon.ambient", 3, 1.8f);
+                    parts(l, new BlockParticleOption(ParticleTypes.BLOCK, floor(l, e)), e, 8, 0.3, 0.1);
+                    parts(l, ParticleTypes.LAVA, e, 3, 0.2, 0);
+                }
+                window((t - 28) / 7);
+                for (LivingEntity x : l.getEntitiesOfClass(LivingEntity.class, new AABB(m, e).inflate(1))) {
+                    if (!valid(x) || hit.contains(x) || x.getBoundingBox().inflate(0.45).clip(m, e).isEmpty()) continue;
+                    hit.add(x);
+                    x.invulnerableTime = 0;
+                    hurt(l, b, x, two ? DMG_BEAM * 1.3f : DMG_BEAM, d.scale(0.25), 14);
+                }
+                if (two && t % 8 == 0) erupt(l, b, new Vec3(e.x, e.y, e.z), 1.6, DMG_BURST, BLUE, new HashSet<>(), rnd);
+            }
+            if (t == 60) { sound(l, pos(), "block.fire.extinguish", 2.5f, 0.6f); parts(l, ParticleTypes.CAMPFIRE_COSY_SMOKE, m, 12, 0.15, 0.02); }
+        }
+
+        void laser(Vec3 a, Vec3 e, double r, int c) {
+            PacketDistributor.sendToPlayersNear(l, null, a.x, a.y, a.z, 96, new Fx(BEAM, a.x, a.y, a.z, (float) (e.x - a.x), (float) (e.y - a.y), (float) (e.z - a.z), 2 + (int) (r * 100) * 256, c));
+        }
+
+        void burst() {
+            if (t < 20) face(6);
+            if (t == 8) {
+                fx(l, IMPLODE, pos().add(0, 2.6, 0), 9, 0, 0, 40, color());
+                sound(l, pos(), "block.respawn_anchor.charge", 3, 0.6f);
+            }
+            if (t > 8 && t < 48 && t % 10 == 0) { sound(l, pos(), "entity.warden.heartbeat", 3, 0.7f + t / 60f); shake(0.2, 6); }
+            for (int i = 0; i < (two ? 4 : 3); i++) if (t == 50 + i * 7) {
+                shock(pos(), 1.5, 15, 0.7, DMG_BURST, i % 2 == 0 ? GREEN : BLUE);
+                sound(l, pos(), "entity.generic.explode", 2.5f, 0.8f + i * 0.15f);
+                shake(0.9, 7);
+                if (i == 0) { window(1); area(pos(), 3.2, 4, DMG_SLAM, 1.1, 0.5, 10); fx(l, SPHERE, pos().add(0, 2.4, 0), 0.5, 4.5, 0, 9, color()); rocks(l, pos(), 3, 12, 20, rnd); }
+            }
+        }
+
+        void tail() {
+            if (t == 4) sound(l, pos(), "entity.ravager.ambient", 2.5f, 0.6f);
+            if (t == 5) fx(l, CIRCLE, pos(), 4.6, 0, 0, 9, RED);
+            if (t == 12) { sound(l, pos(), "entity.player.attack.sweep", 3, 0.5f); fx(l, RING, pos(), 1.5, 5.5, 1, 8, color()); }
+            if (t >= 13 && t <= 19) { window(1); area(pos(), 4.6, 2.6, DMG_TAIL, 1.5, 0.45, 6); }
+            if (t == 16) { shake(0.5, 6); parts(l, ParticleTypes.CLOUD, pos().add(0, 0.3, 0), 24, 2, 0.1); }
+        }
+
+        void charge() {
+            if (t < 13) face(12);
+            if (t == 3) sound(l, pos(), "entity.ravager.roar", 2.5f, 0.8f);
+            if (t == 8) fx(l, LINE, pos(), yaw(), 13, 2.4, 7, RED);
+            if (t >= 15 && t <= 29) {
+                window(1);
+                Vec3 f = dir(yaw());
+                b.setDeltaMovement(f.x * 0.85, b.getDeltaMovement().y, f.z * 0.85);
+                area(local(pos(), yaw(), 1.2, 0, 0), 2.1, 3, DMG_CHARGE, 1.4, 0.5, 6);
+                if (t % 4 == 0) { sound(l, pos(), "entity.iron_golem.step", 3, 0.5f); shake(0.4, 4); parts(l, new BlockParticleOption(ParticleTypes.BLOCK, floor(l, pos())), pos(), 14, 0.7, 0.1); }
+                if (t > 17 && b.horizontalCollision) { // il fonce dans un mur : il se sonne tout seul
+                    fx(l, RING, pos(), 1, 6, 1.5, 8, PALE);
+                    breakPosture();
+                }
+            }
+        }
+
+        @Override void finish() {
+            if (t == 1) {
+                b.getEntityData().set(ThoriumbossEntity.DATA_mort, true);
+                b.setHealth(Math.max(1, b.getHealth()));
+                waves.clear();
+                sound(l, pos(), "entity.wither.death", 3, 0.7f);
+            }
+            b.getNavigation().stop();
+            if (t > 10 && t < 92 && t % 8 == 0) { parts(l, ParticleTypes.EXPLOSION, pos().add(rnd.nextDouble() * 2 - 1, 1 + rnd.nextDouble() * 3, rnd.nextDouble() * 2 - 1), 1, 0.1, 0); sound(l, pos(), "entity.generic.explode", 1.2f, 1.4f); shake(0.4, 6); }
+            if (t == 40) fx(l, RAYS, pos().add(0, 2, 0), 7, 0, 0, 48, GREEN);
+            if (t == 60) fx(l, TITLE, pos(), 7, 0, 0, 110, GOLD);
+            if (t == 89) { // le modele de Paul eclate en morceaux a 4,45 s
+                fx(l, SPHERE, pos().add(0, 1.6, 0), 0.5, 9, 0, 16, BLUE);
+                fx(l, SPHERE, pos().add(0, 1.6, 0), 0.3, 7, 0, 18, GREEN);
+                fx(l, RING, pos(), 1, 20, 2, 22, GREEN);
+                fx(l, FLASH, pos(), 0.6, 0, 0, 14, PALE);
+                sound(l, pos(), "entity.generic.explode", 4, 0.6f);
+                sound(l, pos(), "entity.lightning_bolt.thunder", 3, 0.6f);
+                sound(l, pos(), "ui.toast.challenge_complete", 3, 0.8f);
+                shake(1.8, 24);
+            }
+            if (t >= 117) { // avant la procedure Thoriumbossmort (120 ticks), qui effacait les objets au sol dans 40 blocs
+                ExperienceOrb.award(l, pos().add(0, 1, 0), 350);
+                dieNow();
+            }
+        }
+    }
+
+    // ================================================================== evenements serveur
+    @SubscribeEvent
+    public static void onEntityTick(EntityTickEvent.Post e) {
+        if (!isBoss(e.getEntity())) return;
+        Mob m = (Mob) e.getEntity();
+        if (m.level().isClientSide()) {
+            m.yBodyRot = m.getYRot();
+            m.yHeadRot = m.getYRot();
+            Client.bossTick(m);
+        } else if (m.isAlive() && !m.isNoAi()) fight(m).tick();
+    }
+
+    @SubscribeEvent
+    public static void onIncoming(LivingIncomingDamageEvent e) {
+        LivingEntity b = e.getEntity();
+        if (!isBoss(b) || !(b.level() instanceof ServerLevel)) return;
+        if (e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return; // /kill et le vide
+        Fight f = fight((Mob) b);
+        if (f.untouchable() || e.getSource().is(DamageTypeTags.IS_FALL) || e.getSource().is(DamageTypeTags.IS_DROWNING) || e.getSource().is(DamageTypeTags.IS_FIRE) || (e.getSource().getEntity() == null && e.getAmount() < 1000)) {
+            e.setCanceled(true);
+            return;
+        }
+        if (isBoss(e.getSource().getEntity())) { e.setCanceled(true); return; }
+        f.l = (ServerLevel) b.level();
+        e.setAmount(f.incoming(e.getAmount(), e.getSource().getEntity()));
+    }
+
+    /** Le coup fatal lance la mort mise en scene au lieu de tuer tout de suite. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onDamage(LivingDamageEvent.Pre e) {
+        LivingEntity b = e.getEntity();
+        if (!isBoss(b) || !(b.level() instanceof ServerLevel) || e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
+        Fight f = fight((Mob) b);
+        if (e.getNewDamage() >= b.getHealth() - 1) {
+            e.setNewDamage(Math.max(0, b.getHealth() - 1));
+            if (f.atk != f.deathId()) f.set(f.deathId());
+        }
+    }
+
+    /** Un monde ferme pendant un effet : on ne garde pas les blocs decoratifs. */
+    @SubscribeEvent
+    public static void onJoin(EntityJoinLevelEvent e) {
+        if (e.loadedFromDisk() && e.getEntity().entityTags().contains(FX_TAG)) e.setCanceled(true);
+    }
+
+    // ------------------------------------------------------------------ invocation et competence de l'epee
+    @SubscribeEvent
+    public static void onUseBlock(PlayerInteractEvent.RightClickBlock e) {
+        boolean v = holds(e.getItemStack(), SIGIL), th = holds(e.getItemStack(), BEACON);
+        if (!v && !th) return;
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.SUCCESS);
+        if (!(e.getLevel() instanceof ServerLevel l) || !(e.getEntity() instanceof ServerPlayer sp)) return;
+        BlockPos at = e.getFace() == Direction.UP ? e.getPos().above() : e.getPos().relative(e.getFace() == null ? Direction.UP : e.getFace());
+        Vec3 p = Vec3.atBottomCenterOf(at);
+        String why = null;
+        if (l.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) why = "The boss will not come in peaceful difficulty.";
+        else if (!l.noCollision(new AABB(p.x - 1.4, p.y + 0.1, p.z - 1.4, p.x + 1.4, p.y + 4.6, p.z + 1.4))) why = "It needs an open space (3 x 5 x 3) here.";
+        else if (!l.getEntitiesOfClass(Mob.class, new AABB(p, p).inflate(80), UraniumBosses::isBoss).isEmpty()) why = "A boss is already awake nearby.";
+        if (why != null) {
+            sp.sendOverlayMessage(Component.literal(why).withStyle(net.minecraft.ChatFormatting.RED));
+            return;
+        }
+        if (!sp.isCreative()) e.getItemStack().shrink(1);
+        ritual(l, p, v);
+    }
+
+    static void ritual(ServerLevel l, Vec3 p, boolean v) {
+        int c = v ? GREEN : BLUE;
+        fx(l, CIRCLE, p, 6, 0, 0, 70, c);
+        fx(l, PILLAR, p, 0.7, 60, 0, 90, c);
+        fx(l, IMPLODE, p.add(0, 1.5, 0), 10, 0, 0, 66, c);
+        sound(l, p, "block.respawn_anchor.charge", 3, 0.5f);
+        for (int i = 1; i <= 6; i++) {
+            int k = i;
+            later(i * 11, () -> {
+                sound(l, p, "entity.warden.heartbeat", 4, 0.5f + k * 0.12f);
+                fx(l, RING, p, 6, 0.5, 0.6, 10, c);
+                fx(l, SHAKE, p, 0.15 * k, 0, 0, 8, 0);
+            });
+        }
+        later(74, () -> {
+            EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.fromNamespaceAndPath(MODID, v ? "vaelkor" : "thoriumboss"));
+            Entity b = type.create(l, EntitySpawnReason.TRIGGERED);
+            if (!(b instanceof Mob m)) return;
+            m.snapTo(p.x, p.y, p.z, l.getRandom().nextFloat() * 360, 0);
+            m.addTag(SUMMONED);
+            l.addFreshEntity(m);
+            fx(l, FLASH, p, 0.6, 0, 0, 12, PALE);
+            fx(l, SPHERE, p.add(0, 1.5, 0), 0.5, 6, 0, 12, c);
+            sound(l, p, "entity.lightning_bolt.thunder", 4, 0.8f);
+            sound(l, p, "entity.lightning_bolt.impact", 3, 0.6f);
+        });
+    }
+
+    /** Epee de Vaelkor : clic droit = vague de corium (4 s de recharge). */
+    @SubscribeEvent
+    public static void onUseItem(PlayerInteractEvent.RightClickItem e) {
+        if (e.getHand() != InteractionHand.MAIN_HAND || !holds(e.getItemStack(), GREATSWORD)) return;
+        Player p = e.getEntity();
+        if (p.getCooldowns().isOnCooldown(e.getItemStack())) return;
+        p.getCooldowns().addCooldown(e.getItemStack(), 80);
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.SUCCESS);
+        if (!(e.getLevel() instanceof ServerLevel l)) return;
+        e.getItemStack().hurtAndBreak(3, p, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+        fissure(l, p, p.position(), p.getYRot(), 13, 18, GREEN);
+        fx(l, RING, p.position(), 0.5, 3, 0.8, 7, GREEN);
+        fx(l, SHAKE, p.position(), 0.35, 0, 0, 10, 0);
+        sound(l, p.position(), "entity.player.attack.sweep", 1.5f, 0.6f);
+        sound(l, p.position(), "entity.warden.sonic_boom", 0.6f, 1.6f);
+    }
+
+    // ================================================================== client : effets, barre de vie, titres, tremblements
+    @EventBusSubscriber(modid = MODID, value = Dist.CLIENT)
+    public static final class Client {
+        static int clock;
+        static final List<Live> LIVE = new ArrayList<>();
+        static final List<double[]> SHAKES = new ArrayList<>(); // fin, duree, force
+        static final Map<Mob, Seen> BOSSES = new WeakHashMap<>();
+        static int title, titleAt = -9999, titleDur, titleColor;
+        static int flashAt = -9999, flashDur = 1, flashColor;
+        static float flashPower;
+        static final Random RND = new Random();
+
+        record Live(Fx f, int born, long seed) {}
+
+        static final class Seen {
+            int atk, since, last;
+            float ghost = -1, hp = -1, sum;
+            int sumAt = -999, ghostHold, twoAt = -1;
+            final ArrayDeque<Sample> trail = new ArrayDeque<>();
+        }
+
+        /** Un point de la trainee d'epee : instant, garde, pointe, vitesse de la pointe. */
+        record Sample(double at, Vec3 g, Vec3 p, float v) {}
+
+        static float part() { return Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false); }
+        static float effects() { return Minecraft.getInstance().options.screenEffectScale().get().floatValue(); }
+
+        static void accept(Fx f) {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.level == null || mc.player == null) return;
+            double d = mc.player.position().distanceTo(new Vec3(f.x, f.y, f.z));
+            switch (f.kind) {
+                case SHAKE -> {
+                    double p = f.a * Mth.clamp(1.25 - d / 32, 0, 1);
+                    if (p > 0.01) SHAKES.add(new double[]{clock + f.dur, f.dur, p});
+                }
+                case TITLE -> { title = (int) f.a; titleAt = clock; titleDur = f.dur; titleColor = f.color; }
+                case FLASH -> { if (d < 40) { flashAt = clock; flashDur = Math.max(1, f.dur); flashColor = f.color; flashPower = f.a; } }
+                default -> LIVE.add(new Live(f, clock, RND.nextLong()));
+            }
+        }
+
+        static void bossTick(Mob m) {
+            Seen s = BOSSES.computeIfAbsent(m, k -> new Seen());
+            int a = attack(m);
+            if (a != s.atk) { s.atk = a; s.since = 0; } else s.since++;
+            s.last = clock;
+            float hp = m.getHealth();
+            if (s.hp < 0) { s.hp = hp; s.ghost = hp; }
+            if (hp < s.hp) {
+                if (clock - s.sumAt > 45) s.sum = 0;
+                s.sum += s.hp - hp;
+                s.sumAt = clock;
+                s.ghostHold = 22;
+            }
+            s.hp = hp;
+            if (s.ghostHold > 0) s.ghostHold--;
+            else if (s.ghost > hp) s.ghost = Math.max(hp, s.ghost - Math.max(0.6f, (s.ghost - hp) * 0.13f));
+            if (s.ghost < hp) s.ghost = hp;
+            // trainee de la lame
+            short[] v = m instanceof VaelkorEntity ? Blade.table(a) : null;
+            if (v != null) for (int j = 0; j < 6; j++) {
+                double k = j / 6.0;
+                Vec3 pos = new Vec3(Mth.lerp(k, m.xo, m.getX()), Mth.lerp(k, m.yo, m.getY()), Mth.lerp(k, m.zo, m.getZ()));
+                float yaw = Mth.rotLerp((float) k, m.yBodyRotO, m.yBodyRot);
+                Vec3 g = Blade.at(v, s.since + k, false, pos, yaw), p = Blade.at(v, s.since + k, true, pos, yaw);
+                Sample q = s.trail.peekLast();
+                float sp = q == null ? 0 : (float) (q.p.distanceTo(p) * 6);
+                s.trail.addLast(new Sample(clock + k, g, p, sp));
+            }
+            while (!s.trail.isEmpty() && clock - s.trail.peekFirst().at > 7) s.trail.pollFirst();
+        }
+
+        @SubscribeEvent
+        public static void onTick(ClientTickEvent.Post e) {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.level == null) { LIVE.clear(); SHAKES.clear(); BOSSES.clear(); titleAt = -9999; return; }
+            if (mc.isPaused()) return;
+            clock++;
+            LIVE.removeIf(l -> clock - l.born > (l.f.kind == BEAM ? l.f.dur & 255 : l.f.dur));
+            SHAKES.removeIf(s -> s[0] <= clock);
+            BOSSES.keySet().removeIf(m -> m.isRemoved() || m.level() != mc.level);
+        }
+
+        @SubscribeEvent
+        public static void onCamera(ViewportEvent.ComputeCameraAngles e) {
+            if (SHAKES.isEmpty()) return;
+            double t = clock + e.getPartialTick(), p = 0;
+            for (double[] s : SHAKES) p = Math.max(p, s[2] * Mth.clamp((s[0] - t) / s[1], 0, 1));
+            p *= effects();
+            if (p <= 0) return;
+            e.setYaw(e.getYaw() + (float) (Math.sin(t * 2.9) * p * 0.9));
+            e.setPitch(e.getPitch() + (float) (Math.sin(t * 3.7 + 1) * p * 0.9));
+            e.setRoll(e.getRoll() + (float) (Math.sin(t * 2.3 + 2) * p * 1.3));
+        }
+
+        // ------------------------------------------------------------------ dessin 3D (triangles additifs, sans texture)
+        @SubscribeEvent
+        public static void onGeometry(SubmitCustomGeometryEvent e) {
+            boolean trails = false;
+            for (Seen s : BOSSES.values()) trails |= s.trail.size() > 1;
+            if (LIVE.isEmpty() && !trails) return;
+            Vec3 cam = e.getLevelRenderState().cameraRenderState.pos;
+            double now = clock + part();
+            List<Live> live = new ArrayList<>(LIVE);
+            List<Seen> seen = new ArrayList<>();
+            List<Integer> cols = new ArrayList<>();
+            for (Map.Entry<Mob, Seen> x : BOSSES.entrySet()) { seen.add(x.getValue()); cols.add(phase(x.getKey()) >= 2 ? ORANGE : GREEN); }
+            e.getSubmitNodeCollector().submitCustomGeometry(e.getPoseStack(), RenderTypes.dragonRays(), (pose, vc) -> {
+                Pen pen = new Pen(pose, vc, cam);
+                for (Live l : live) draw(pen, l, now);
+                for (int i = 0; i < seen.size(); i++) trail(pen, seen.get(i), cols.get(i), now);
+            });
+        }
+
+        record Pen(PoseStack.Pose pose, VertexConsumer vc, Vec3 cam) {
+            void v(Vec3 p, int c) { vc.addVertex(pose, (float) (p.x - cam.x), (float) (p.y - cam.y), (float) (p.z - cam.z)).setColor(c); }
+
+            void tri(Vec3 a, Vec3 b, Vec3 c, int ca, int cb, int cc) {
+                v(a, ca); v(b, cb); v(c, cc);
+                v(a, ca); v(c, cc); v(b, cb);
+            }
+
+            /** a-b en bas, d-c en haut. */
+            void quad(Vec3 a, Vec3 b, Vec3 c, Vec3 d, int ca, int cb, int cc, int cd) {
+                tri(a, b, c, ca, cb, cc);
+                tri(a, c, d, ca, cc, cd);
+            }
+
+            /** Trait lumineux toujours tourne vers la camera. */
+            void line(Vec3 a, Vec3 b, double w, int ca, int cb) {
+                Vec3 s = b.subtract(a).cross(a.subtract(cam));
+                if (s.lengthSqr() < 1e-8) return;
+                s = s.normalize().scale(w);
+                quad(a.add(s), b.add(s), b, a, ca & 0xFFFFFF, cb & 0xFFFFFF, cb, ca);
+                quad(a.subtract(s), b.subtract(s), b, a, ca & 0xFFFFFF, cb & 0xFFFFFF, cb, ca);
+            }
+        }
+
+        static int col(int rgb, double a) { return ((int) (Mth.clamp(a, 0, 1) * 255) << 24) | (rgb & 0xFFFFFF); }
+
+        static int mix(int a, int b, double k) {
+            int r = (int) Mth.lerp(k, a >> 16 & 255, b >> 16 & 255), g = (int) Mth.lerp(k, a >> 8 & 255, b >> 8 & 255), bl = (int) Mth.lerp(k, a & 255, b & 255);
+            return r << 16 | g << 8 | bl;
+        }
+
+        static Vec3 polar(Vec3 c, double r, double a, double y) { return new Vec3(c.x + Math.cos(a) * r, c.y + y, c.z + Math.sin(a) * r); }
+
+        /** Bande plate au sol entre deux rayons. */
+        static void band(Pen p, Vec3 c, double r0, double r1, int c0, int c1, int n, double y) {
+            for (int i = 0; i < n; i++) {
+                double a = Math.PI * 2 * i / n, b = Math.PI * 2 * (i + 1) / n;
+                p.quad(polar(c, r0, a, y), polar(c, r0, b, y), polar(c, r1, b, y), polar(c, r1, a, y), c0, c0, c1, c1);
+            }
+        }
+
+        static void draw(Pen p, Live l, double now) {
+            Fx f = l.f;
+            Vec3 c = new Vec3(f.x, f.y, f.z);
+            int dur = f.kind == BEAM ? f.dur & 255 : f.dur;
+            double age = now - l.born, k = Mth.clamp(age / Math.max(1, dur), 0, 1), out = 1 - k;
+            int rgb = f.color;
+            Random r = new Random(l.seed);
+            switch (f.kind) {
+                case RING -> {
+                    double rad = f.a + (f.b - f.a) * k, h = f.c * (0.35 + 0.65 * Math.min(1, out * 2)), al = Math.min(1, out * 3);
+                    int n = 56;
+                    for (int i = 0; i < n; i++) {
+                        double a = Math.PI * 2 * i / n, b = Math.PI * 2 * (i + 1) / n;
+                        double ha = h * (0.75 + 0.25 * Math.sin(a * 9 + age)), hb = h * (0.75 + 0.25 * Math.sin(b * 9 + age));
+                        p.quad(polar(c, rad, a, 0), polar(c, rad, b, 0), polar(c, rad + 0.25, b, hb), polar(c, rad + 0.25, a, ha), col(mix(rgb, 0xFFFFFF, 0.35), al * 0.9), col(mix(rgb, 0xFFFFFF, 0.35), al * 0.9), col(rgb, 0), col(rgb, 0));
+                    }
+                    band(p, c, Math.max(0, rad - 1.6), rad, col(rgb, 0), col(rgb, al * 0.6), n, 0.07);
+                }
+                case CIRCLE -> {
+                    double in = Math.min(1, age / 3), al = in * Math.min(1, out * 6), pulse = 0.75 + 0.25 * Math.sin(age * (0.5 + k));
+                    int n = f.a > 5 ? 64 : 36;
+                    band(p, c, f.a - 0.14, f.a, col(rgb, al * pulse), col(rgb, al * pulse), n, 0.06);
+                    band(p, c, f.a - 0.9, f.a - 0.14, col(rgb, 0), col(rgb, al * 0.35), n, 0.06);
+                    band(p, c, 0, f.a * k, col(rgb, al * 0.12), col(rgb, al * 0.38), n, 0.065); // se remplit : plein = impact
+                }
+                case LINE -> {
+                    double al = Math.min(1, age / 3) * Math.min(1, out * 5);
+                    Vec3 d = dir(f.a), s = new Vec3(-d.z, 0, d.x), o = c.add(0, 0.07, 0);
+                    double len = f.b, w = f.c;
+                    Vec3 e = o.add(d.scale(len)), m = o.add(d.scale(len * k));
+                    for (int i = -1; i <= 1; i += 2) {
+                        Vec3 a = o.add(s.scale(w * i)), b = e.add(s.scale(w * i)), sa = s.scale(-0.12 * i);
+                        p.quad(a, b, b.add(sa), a.add(sa), col(rgb, al), col(rgb, 0), col(rgb, 0), col(rgb, al));
+                    }
+                    p.quad(o.add(s.scale(w)), m.add(s.scale(w)), m.subtract(s.scale(w)), o.subtract(s.scale(w)), col(rgb, al * 0.12), col(rgb, al * 0.4), col(rgb, al * 0.4), col(rgb, al * 0.12));
+                }
+                case PILLAR -> {
+                    double near = Math.hypot(p.cam.x - c.x, p.cam.z - c.z), dim = Mth.clamp((near - f.a) / (f.a + 1.5), 0.12, 1);
+                    double grow = Math.min(1, age / 3), al = Math.min(1, out * 2.2) * dim, w = f.a * (0.5 + 0.5 * out), h = f.b * grow;
+                    int n = 10;
+                    for (int s = 0; s < 2; s++) {
+                        double rr = s == 0 ? w : w * 0.45;
+                        int cc = s == 0 ? col(rgb, al * 0.45) : col(mix(rgb, 0xFFFFFF, 0.7), al * 0.8);
+                        for (int i = 0; i < n; i++) {
+                            double a = Math.PI * 2 * i / n, b = Math.PI * 2 * (i + 1) / n;
+                            p.quad(polar(c, rr, a, 0), polar(c, rr, b, 0), polar(c, rr * 0.7, b, h), polar(c, rr * 0.7, a, h), cc, cc, cc & 0xFFFFFF, cc & 0xFFFFFF);
+                        }
+                    }
+                    band(p, c, 0, f.a * 2.2, col(rgb, al * 0.6), col(rgb, 0), 20, 0.08);
+                }
+                case BEAM -> {
+                    double w = (f.dur >> 8) / 100.0, fl = 0.85 + 0.15 * Math.sin(now * 5);
+                    Vec3 e = c.add(f.a, f.b, f.c);
+                    if (w < 0.1) { p.line(c, e, 0.05, col(rgb, 0.75), col(rgb, 0.5)); return; }
+                    p.line(c, e, w * 1.9 * fl, col(rgb, 0.45), col(rgb, 0.45));
+                    p.line(c, e, w * 0.95 * fl, col(mix(rgb, 0xFFFFFF, 0.45), 0.85), col(mix(rgb, 0xFFFFFF, 0.45), 0.85));
+                    p.line(c, e, w * 0.4, 0xF0FFFFFF, 0xF0FFFFFF);
+                    Vec3 d = e.subtract(c), u = d.normalize(), s = u.cross(new Vec3(0, 1, 0)).normalize(), v = u.cross(s);
+                    double len = d.length();
+                    for (int h = 0; h < 2; h++) { // deux helices autour du rayon
+                        Vec3 prev = null;
+                        for (double q = 0; q <= len; q += 0.5) {
+                            double an = q * 1.6 - now * 1.3 + h * Math.PI;
+                            Vec3 z = c.add(u.scale(q)).add(s.scale(Math.cos(an) * w * 1.7)).add(v.scale(Math.sin(an) * w * 1.7));
+                            if (prev != null) p.line(prev, z, 0.07, col(h == 0 ? GREEN : BLUE, 0.9), col(h == 0 ? GREEN : BLUE, 0.9));
+                            prev = z;
+                        }
+                    }
+                }
+                case SPHERE -> {
+                    double e = 1 - Math.pow(1 - k, 2.2), rad = f.a + (f.b - f.a) * e;
+                    int hi = col(mix(rgb, 0xFFFFFF, 0.4 * out), out * 0.55), lo = col(rgb, out * 0.28);
+                    int la = 10, lo2 = 20;
+                    for (int i = 0; i < la; i++) for (int j = 0; j < lo2; j++) {
+                        double a0 = Math.PI * i / la, a1 = Math.PI * (i + 1) / la, b0 = Math.PI * 2 * j / lo2, b1 = Math.PI * 2 * (j + 1) / lo2;
+                        int q = (i + j) % 2 == 0 ? hi : lo;
+                        p.quad(sph(c, rad, a1, b0), sph(c, rad, a1, b1), sph(c, rad, a0, b1), sph(c, rad, a0, b0), q, lo, q, lo);
+                    }
+                }
+                case RAYS -> {
+                    double al = Math.min(1, age / 4) * Math.min(1, out * 3), len = f.a * (0.4 + 0.6 * k);
+                    int n = (int) Math.min(34, 10 + k * 26);
+                    for (int i = 0; i < n; i++) {
+                        double a = r.nextDouble() * Math.PI, b = r.nextDouble() * Math.PI * 2 + age * 0.03 * (r.nextBoolean() ? 1 : -1), L = len * (0.5 + r.nextDouble() * 0.6), w = L * 0.07;
+                        Vec3 d = sph(Vec3.ZERO, 1, a, b), s = d.cross(new Vec3(0.3, 1, 0.2)).normalize().scale(w), u = d.cross(s).normalize().scale(w), e = c.add(d.scale(L));
+                        int c0 = col(mix(rgb, 0xFFFFFF, 0.7), al * 0.8), c1 = col(rgb, 0);
+                        p.tri(c, e.add(s), e.subtract(s), c0, c1, c1);
+                        p.tri(c, e.add(u), e.subtract(u), c0, c1, c1);
+                    }
+                }
+                case IMPLODE -> {
+                    double al = Math.min(1, age / 6) * Math.min(1, out * 6);
+                    for (int i = 0; i < 46; i++) {
+                        double sp = 10 + r.nextInt(10), ph = ((age + r.nextInt(20)) % sp) / sp, q = 1 - ph * ph;
+                        Vec3 d = sph(Vec3.ZERO, 1, 0.25 + r.nextDouble() * 1.9, r.nextDouble() * Math.PI * 2 + ph * 0.8);
+                        double r0 = f.a * q, r1 = f.a * Math.min(1, q + 0.12 + 0.12 * ph);
+                        p.line(c.add(d.scale(r0)), c.add(d.scale(r1)), 0.06 + f.a * 0.004, col(mix(rgb, 0xFFFFFF, 0.5), al * ph), col(rgb, 0));
+                    }
+                    double w = 0.3 + 0.9 * k + 0.1 * Math.sin(age);
+                    for (int i = 0; i < 6; i++) for (int j = 0; j < 10; j++) {
+                        double a0 = Math.PI * i / 6, a1 = Math.PI * (i + 1) / 6, b0 = Math.PI * 2 * j / 10, b1 = Math.PI * 2 * (j + 1) / 10;
+                        int q = col(mix(rgb, 0xFFFFFF, 0.6 * k), al * (0.25 + 0.5 * k));
+                        p.quad(sph(c, w, a1, b0), sph(c, w, a1, b1), sph(c, w, a0, b1), sph(c, w, a0, b0), q, q, q, q);
+                    }
+                }
+                default -> { }
+            }
+        }
+
+        static Vec3 sph(Vec3 c, double r, double a, double b) { return new Vec3(c.x + Math.sin(a) * Math.cos(b) * r, c.y + Math.cos(a) * r, c.z + Math.sin(a) * Math.sin(b) * r); }
+
+        static void trail(Pen p, Seen s, int rgb, double now) {
+            Sample q = null;
+            for (Sample x : new ArrayList<>(s.trail)) {
+                if (x.at > now) break;
+                if (q != null && x.at - q.at < 0.5) {
+                    double f0 = Mth.clamp(1 - (now - q.at) / 5, 0, 1) * Mth.clamp((q.v - 0.8) / 2.2, 0, 1), f1 = Mth.clamp(1 - (now - x.at) / 5, 0, 1) * Mth.clamp((x.v - 0.8) / 2.2, 0, 1);
+                    if (f0 > 0 || f1 > 0) {
+                        Vec3 a = q.g.lerp(q.p, 0.35), b = x.g.lerp(x.p, 0.35), a2 = q.g.lerp(q.p, 0.88), b2 = x.g.lerp(x.p, 0.88);
+                        int w = mix(rgb, 0xFFFFFF, 0.55);
+                        p.quad(a, b, b2, a2, col(rgb, 0), col(rgb, 0), col(rgb, f1 * 0.6), col(rgb, f0 * 0.6));
+                        p.quad(a2, b2, x.p, q.p, col(rgb, f0 * 0.6), col(rgb, f1 * 0.6), col(w, f1), col(w, f0));
+                    }
+                }
+                q = x;
+            }
+        }
+
+        // ------------------------------------------------------------------ interface
+        static Mob named(Component name) {
+            Mob best = null;
+            Player pl = Minecraft.getInstance().player;
+            for (Mob m : BOSSES.keySet()) if (m.getDisplayName().getString().equals(name.getString()) && (best == null || pl != null && m.distanceTo(pl) < best.distanceTo(pl))) best = m;
+            return best;
+        }
+
+        @SubscribeEvent
+        public static void onVanillaBar(CustomizeGuiOverlayEvent.BossEventProgress e) {
+            // Meme emplacement que l'Ender Dragon et le Wither (l'evenement donne la position) ; on dessine notre barre a la place.
+            Mob m = named(e.getBossEvent().getName());
+            if (m == null) return;
+            e.setCanceled(true);
+            e.setIncrement(bar(e.getGuiGraphics(), Minecraft.getInstance().font, m, BOSSES.get(m), e.getX(), e.getY() + 3) ? 30 : 0);
+        }
+
+        @SubscribeEvent
+        public static void layers(RegisterGuiLayersEvent e) { e.registerAboveAll(Identifier.fromNamespaceAndPath(MODID, "boss_hud"), Client::hud); }
+
+        static void hud(GuiGraphicsExtractor g, DeltaTracker dt) {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.level == null || mc.player == null || mc.options.hideGui) return;
+            int w = g.guiWidth(), h = g.guiHeight();
+            double now = clock + part();
+            double fl = (now - flashAt) / flashDur;
+            if (fl >= 0 && fl < 1) {
+                int a = (int) (flashPower * (1 - fl) * (1 - fl) * 255 * effects());
+                if (a > 3) g.fill(0, 0, w, h, a << 24 | flashColor);
+            }
+            title(g, mc.font, w, h, now);
+        }
+
+        static final Identifier BAR = Identifier.fromNamespaceAndPath(MODID, "textures/screens/uranium_boss_bar.png");
+        // Lignes de la texture uranium_boss_bar.png (256x64) : remplissages de 182x5.
+        static final int V_GREEN = 16, V_ORANGE = 22, V_BLUE = 28, V_GOLD = 34, V_HURT = 40;
+
+        static void strip(GuiGraphicsExtractor g, int x, int y, int v, int w, float a) {
+            if (w > 0 && a > 0.02f) g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, BAR, x, y, 0f, v, w, 5, w, 5, 256, 64, (int) (Mth.clamp(a, 0, 1) * 255) << 24 | 0xFFFFFF);
+        }
+
+        /** Barre du boss : x, y = coin de la barre vanilla (182x5). Verte, puis orange (Vaelkor) ou bleue (Thorium) en phase 2, or quand il est etourdi. */
+        static boolean bar(GuiGraphicsExtractor g, Font f, Mob m, Seen s, int x, int y) {
+            boolean knight = m instanceof VaelkorEntity, dying = s.atk == (knight ? DEATH : T_DEATH);
+            if (dying && s.since > 40) return false;
+            double now = clock + part();
+            boolean two = phase(m) >= 2, stun = s.atk == (knight ? STAGGER : T_STAGGER);
+            if (two && s.twoAt < 0) s.twoAt = clock;
+            if (!two) s.twoAt = -1;
+            float k = two ? (float) Mth.clamp((now - s.twoAt) / 20, 0, 1) : 0; // la couleur change en une seconde
+            float max = Math.max(1, m.getMaxHealth()), hp = dying ? 0 : Mth.clamp(s.hp / max, 0, 1), gh = Mth.clamp(s.ghost / max, 0, 1);
+            int full = (int) Math.ceil(182 * hp), ghost = (int) Math.ceil(182 * gh);
+            g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, BAR, x - 12, y - 4, 0f, 0f, 206, 13, 206, 13, 256, 64, 0xFFFFFFFF);
+            strip(g, x, y, V_HURT, ghost, 0.9f);
+            strip(g, x, y, V_GREEN, full, 1);
+            strip(g, x, y, knight ? V_ORANGE : V_BLUE, full, k);
+            if (stun) strip(g, x, y, V_GOLD, full, 0.65f + 0.35f * (float) Math.sin(now * 0.8));
+
+            // reflet qui parcourt le crayon, et eclair blanc a chaque coup
+            int sx = (int) (now * 2.4 % 300) - 30;
+            for (int i = 0; i < 14; i++) {
+                int px = sx + i;
+                if (px >= 0 && px < full) g.fill(x + px, y, x + px + 1, y + 4, (int) (90 * (1 - Math.abs(i - 7) / 7f)) << 24 | 0xFFFFFF);
+            }
+            double hit = 1 - (now - s.sumAt) / 5;
+            if (hit > 0 && hit <= 1 && full > 0) g.fill(x, y, x + full, y + 5, (int) (110 * hit) << 24 | 0xFFFFFF);
+            // posture : trait dore sous la barre, qui se remplit depuis le centre
+            int pw = stun ? 91 : (int) (91 * Mth.clamp(poise(m) / 100f, 0, 1));
+            if (pw > 0) g.fill(x + 91 - pw, y + 10, x + 91 + pw, y + 12, stun ? (clock / 3 % 2 == 0 ? 0xFFFFF3B0 : 0xFFE8B030) : poise(m) > 75 ? 0xFFFFD35A : 0xFFC0902C);
+            Component name = m.getDisplayName();
+            g.text(f, name, x + 91 - f.width(name) / 2, y - 13, 0xFF000000 | mix(0xC9FFA0, knight ? 0xFFC27A : 0xA8DCFF, k), true);
+            if (clock - s.sumAt < 45 && s.sum >= 0.5f) {
+                String d = "-" + Math.round(s.sum);
+                g.text(f, d, x + 198, y - 1, 0xFFFFE08A, true);
+            }
+            return true;
+        }
+
+        static final String[][] TITLES = {
+            {"", ""},
+            {"VAELKOR", "The Meltdown Knight"},
+            {"MELTDOWN", "Containment has failed"},
+            {"CRITICALITY", "Break its core, or get behind a wall"},
+            {"MELTDOWN CONTAINED", "Vaelkor has fallen"},
+            {"THORIUM-URANIUM LINK", "The unfinished reaction"},
+            {"OVERLOAD", "Both cores are awake"},
+            {"LINK SEVERED", "The reaction has stopped"}
+        };
+
+        static void title(GuiGraphicsExtractor g, Font f, int w, int h, double now) {
+            double age = now - titleAt;
+            if (age < 0 || age >= titleDur || title <= 0 || title >= TITLES.length) return;
+            double al = Math.min(1, age / 10) * Math.min(1, (titleDur - age) / 18);
+            int a = (int) (al * 255);
+            if (a < 8) return;
+            boolean win = title == 4 || title == 7, small = title == 3;
+            int cy = small ? h / 4 : win ? h / 2 - 20 : h / 3, bh = small ? 20 : 34;
+            int dark = (int) (al * 190) << 24;
+            g.fillGradient(0, cy - bh, w, cy, 0, dark);
+            g.fillGradient(0, cy, w, cy + bh, dark, 0);
+            String t = TITLES[title][0], s = TITLES[title][1];
+            float sc = Math.min(small ? 2f : 3.2f, (w - 30f) / Math.max(1, f.width(t)));
+            sc *= (float) (1 + age / titleDur * 0.06);
+            g.pose().pushMatrix();
+            g.pose().translate(w / 2f, cy - 4.5f * sc - 3);
+            g.pose().scale(sc, sc);
+            g.text(f, t, -f.width(t) / 2, 0, a << 24 | (titleColor & 0xFFFFFF), true);
+            g.pose().popMatrix();
+            int line = (int) (Math.min(1, age / 16) * Math.min(150, w / 3));
+            int ly = cy + (int) (4.5f * sc) - 2;
+            g.fill(w / 2 - line, ly, w / 2 + line, ly + 1, (int) (al * 150) << 24 | (titleColor & 0xFFFFFF));
+            g.centeredText(f, s, w / 2, ly + 5, a << 24 | 0xEDE6D2);
+        }
+    }
+}

@@ -2,7 +2,7 @@
   "_fv": 89,
   "_type": "livingentity",
   "definition": {
-    "mobName": "Thoriumboss",
+    "mobName": "Reactodon",
     "mobLabel": "",
     "mobModelName": "ModelLienThoriumUranium",
     "mobModelTexture": "lien_thorium_uranium.png",
@@ -21,7 +21,15 @@
     "boundingBoxScale": {
       "fixedValue": 1.0
     },
-    "modelLayers": [],
+    "modelLayers": [
+      {
+        "model": "Default",
+        "texture": "lien_thorium_uranium_glow.png",
+        "disableHurtOverlay": true,
+        "glow": true,
+        "condition": "ThoriumbossGlow"
+      }
+    ],
     "animations": [
       {
         "animation": "CUSTOM:LienThoriumUraniumAnimation.death_sequence",
@@ -42,10 +50,59 @@
         "speed": 1.0,
         "walking": true,
         "amplitude": 2.0
+      },
+      {
+        "animation": "CUSTOM:LienThoriumUraniumAnimation.attack_slam",
+        "speed": 1.0,
+        "condition": "ThoriumbossAttackSlam",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:LienThoriumUraniumAnimation.attack_beam_cannon",
+        "speed": 1.0,
+        "condition": "ThoriumbossAttackBeam",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:LienThoriumUraniumAnimation.attack_particle_burst",
+        "speed": 1.0,
+        "condition": "ThoriumbossAttackBurst",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:LienThoriumCombatAnimation.tail_sweep",
+        "speed": 1.0,
+        "condition": "ThoriumbossAttackTail",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:LienThoriumCombatAnimation.charge",
+        "speed": 1.0,
+        "condition": "ThoriumbossAttackCharge",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:LienThoriumCombatAnimation.roar",
+        "speed": 1.0,
+        "condition": "ThoriumbossRoar",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:LienThoriumCombatAnimation.stagger",
+        "speed": 1.0,
+        "condition": "ThoriumbossStagger",
+        "walking": false,
+        "amplitude": 1.0
       }
     ],
-    "modelWidth": 3.0,
-    "modelHeight": 5.0,
+    "modelWidth": 2.6,
+    "modelHeight": 4.6,
     "modelShadowSize": 1.0,
     "mountedYOffset": 0.0,
     "hasSpawnEgg": true,
@@ -72,22 +129,22 @@
     "equipmentBoots": "",
     "mobBehaviourType": "Mob",
     "mobCreatureType": "UNDEFINED",
-    "attackStrength": 3,
+    "attackStrength": 10,
     "attackKnockback": 0.0,
-    "knockbackResistance": 0.0,
-    "movementSpeed": 0.3,
-    "stepHeight": 0.6,
+    "knockbackResistance": 1.0,
+    "movementSpeed": 0.28,
+    "stepHeight": 1.25,
     "armorBaseValue": 0.0,
-    "trackingRange": 64,
-    "followRange": 16,
-    "health": 10,
+    "trackingRange": 96,
+    "followRange": 64,
+    "health": 400,
     "xpAmount": 0,
     "waterMob": false,
     "breatheUnderwater": {
-      "fixedValue": false
+      "fixedValue": true
     },
     "pushedByFluids": {
-      "fixedValue": true
+      "fixedValue": false
     },
     "flyingMob": false,
     "inventorySize": 9,
@@ -96,22 +153,22 @@
     "ridable": false,
     "canControlForward": false,
     "canControlStrafe": false,
-    "immuneToFire": false,
+    "immuneToFire": true,
     "immuneToArrows": false,
-    "immuneToFallDamage": false,
-    "immuneToCactus": false,
-    "immuneToDrowning": false,
-    "immuneToLightning": false,
+    "immuneToFallDamage": true,
+    "immuneToCactus": true,
+    "immuneToDrowning": true,
+    "immuneToLightning": true,
     "immuneToPotions": false,
     "immuneToPlayer": false,
     "immuneToExplosion": false,
     "immuneToTrident": false,
     "immuneToAnvil": false,
-    "immuneToWither": false,
+    "immuneToWither": true,
     "immuneToDragonBreath": false,
     "mobDrop": "",
     "livingSound": "",
-    "hurtSound": "entity.generic.hurt",
+    "hurtSound": "entity.iron_golem.damage",
     "deathSound": "entity.generic.death",
     "stepSound": "",
     "raidCelebrationSound": "",
@@ -127,13 +184,34 @@
         "name": "mort",
         "type": "logic",
         "value": false
+      },
+      {
+        "min": -2147483648,
+        "max": 2147483647,
+        "name": "attack",
+        "type": "integer",
+        "value": 0
+      },
+      {
+        "min": -2147483648,
+        "max": 2147483647,
+        "name": "phase",
+        "type": "integer",
+        "value": 0
+      },
+      {
+        "min": -2147483648,
+        "max": 2147483647,
+        "name": "poise",
+        "type": "integer",
+        "value": 0
       }
     ],
     "whenMobIsHurt": "ThoriumbossQuandLentiteEstBlessee",
     "onMobTickUpdate": "ThoriumbossChaqueMiseAJourDeTickDeLentite",
     "hasAI": true,
     "aiBase": "(none)",
-    "aixml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"aitasks_container\" deletable=\"false\" x=\"40\" y=\"40\"><next><block type=\"attack_on_collide\"><field name=\"speed\">1.2</field><field name=\"longmemory\">FALSE</field><field name=\"condition\">null,null</field><next><block type=\"wander\"><field name=\"speed\">1</field><field name=\"condition\">null,null</field><next><block type=\"attack_action\"><field name=\"callhelp\">FALSE</field><field name=\"condition\">null,null</field><next><block type=\"look_around\"><field name=\"condition\">null,null</field><next><block type=\"swim_in_water\"><field name=\"condition\">null,null</field></block></next></block></next></block></next></block></next></block></next></block></xml>",
+    "aixml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"aitasks_container\" deletable=\"false\" x=\"40\" y=\"40\"></block></xml>",
     "breedable": false,
     "tameable": false,
     "breedTriggerItems": [],
@@ -143,7 +221,7 @@
     "rangedAttackInterval": 20,
     "rangedAttackRadius": 10.0,
     "spawnThisMob": false,
-    "doesDespawnWhenIdle": true,
+    "doesDespawnWhenIdle": false,
     "spawningProbability": 20,
     "mobSpawningType": "monster",
     "minNumberOfMobsPerGroup": 4,

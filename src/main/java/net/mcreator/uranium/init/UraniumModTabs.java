@@ -132,6 +132,10 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.CAPACITOR.get());
 				tabData.accept(UraniumModItems.MACHINE_CASING.get());
 				tabData.accept(UraniumModItems.HYDRAULIC_PISTON.get());
+				tabData.accept(UraniumModItems.VAELKOR_SPAWN_EGG.get());
+				tabData.accept(UraniumModItems.VAELKOR_GREATSWORD.get());
+				tabData.accept(UraniumModItems.FUSION_BEACON.get());
+				tabData.accept(UraniumModItems.MELTDOWN_SIGIL.get());
 			}).withTabsBefore(RADIUMCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> POLONIUM = REGISTRY.register("polonium",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.polonium")).icon(() -> new ItemStack(UraniumModItems.PLUTONIUMCORE.get())).displayItems((parameters, tabData) -> {

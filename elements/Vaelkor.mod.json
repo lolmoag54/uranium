@@ -1,0 +1,287 @@
+{
+  "_fv": 89,
+  "_type": "livingentity",
+  "definition": {
+    "mobName": "Vaelkor, the Meltdown Knight",
+    "mobLabel": "",
+    "mobModelName": "ModelVaelkor",
+    "mobModelTexture": "vaelkor.png",
+    "transparentModelCondition": {
+      "fixedValue": false
+    },
+    "isShakingCondition": {
+      "fixedValue": false
+    },
+    "solidBoundingBox": {
+      "fixedValue": false
+    },
+    "visualScale": {
+      "fixedValue": 1.0
+    },
+    "boundingBoxScale": {
+      "fixedValue": 1.0
+    },
+    "modelLayers": [
+      {
+        "model": "Default",
+        "texture": "vaelkor_glow.png",
+        "disableHurtOverlay": true,
+        "glow": true,
+        "condition": "VaelkorPhaseOne"
+      },
+      {
+        "model": "Default",
+        "texture": "vaelkor_glow_meltdown.png",
+        "disableHurtOverlay": true,
+        "glow": true,
+        "condition": "VaelkorPhaseTwo"
+      }
+    ],
+    "animations": [
+      {
+        "animation": "CUSTOM:VaelkorAnimation.aura",
+        "speed": 1.0,
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VaelkorAnimation.meltdown_aura",
+        "speed": 1.0,
+        "condition": "VaelkorPhaseTwo",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VaelkorAnimation.idle",
+        "speed": 1.0,
+        "condition": "VaelkorIdle",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VaelkorAnimation.walk",
+        "speed": 1.0,
+        "walking": true,
+        "amplitude": 1.6
+      },
+      {
+        "animation": "CUSTOM:VaelkorAnimation.attack_combo",
+        "speed": 1.0,
+        "condition": "VaelkorAttackCombo",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VaelkorAnimation.attack_thrust",
+        "speed": 1.0,
+        "condition": "VaelkorAttackThrust",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VaelkorAnimation.attack_leap",
+        "speed": 1.0,
+        "condition": "VaelkorAttackLeap",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VaelkorAnimation.attack_wave",
+        "speed": 1.0,
+        "condition": "VaelkorAttackWave",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VaelkorAnimation.attack_rain",
+        "speed": 1.0,
+        "condition": "VaelkorAttackRain",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VaelkorAnimation.attack_criticality",
+        "speed": 1.0,
+        "condition": "VaelkorAttackCriticality",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VaelkorAnimation.attack_spin",
+        "speed": 1.0,
+        "condition": "VaelkorAttackSpin",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VaelkorAnimation.attack_claw",
+        "speed": 1.0,
+        "condition": "VaelkorAttackClaw",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VaelkorAnimation.quickstep",
+        "speed": 1.0,
+        "condition": "VaelkorQuickstep",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VaelkorAnimation.phase_two",
+        "speed": 1.0,
+        "condition": "VaelkorPhaseChange",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VaelkorAnimation.stagger",
+        "speed": 1.0,
+        "condition": "VaelkorStagger",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VaelkorAnimation.intro",
+        "speed": 1.0,
+        "condition": "VaelkorIntro",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VaelkorAnimation.death",
+        "speed": 1.0,
+        "condition": "VaelkorDeath",
+        "walking": false,
+        "amplitude": 1.0
+      }
+    ],
+    "modelWidth": 1.7,
+    "modelHeight": 4.0,
+    "modelShadowSize": 1.3,
+    "mountedYOffset": 0.0,
+    "hasSpawnEgg": true,
+    "spawnEggBaseColor": {
+      "value": -1,
+      "falpha": 0.0
+    },
+    "spawnEggDotColor": {
+      "value": -1,
+      "falpha": 0.0
+    },
+    "spawnEggTexture": "vaelkor_spawn_egg",
+    "creativeTabs": [
+      "CUSTOM:Uraniumcreativetab"
+    ],
+    "isBoss": true,
+    "bossBarColor": "YELLOW",
+    "bossBarType": "PROGRESS",
+    "equipmentMainHand": "",
+    "equipmentOffHand": "",
+    "equipmentHelmet": "",
+    "equipmentBody": "",
+    "equipmentLeggings": "",
+    "equipmentBoots": "",
+    "mobBehaviourType": "Mob",
+    "mobCreatureType": "UNDEFINED",
+    "attackStrength": 14,
+    "attackKnockback": 0.0,
+    "knockbackResistance": 1.0,
+    "movementSpeed": 0.32,
+    "stepHeight": 1.25,
+    "armorBaseValue": 0.0,
+    "trackingRange": 96,
+    "followRange": 64,
+    "health": 800,
+    "xpAmount": 0,
+    "waterMob": false,
+    "breatheUnderwater": {
+      "fixedValue": true
+    },
+    "pushedByFluids": {
+      "fixedValue": false
+    },
+    "flyingMob": false,
+    "inventorySize": 9,
+    "inventoryStackSize": 99,
+    "disableCollisions": false,
+    "ridable": false,
+    "canControlForward": false,
+    "canControlStrafe": false,
+    "immuneToFire": true,
+    "immuneToArrows": false,
+    "immuneToFallDamage": true,
+    "immuneToCactus": true,
+    "immuneToDrowning": true,
+    "immuneToLightning": true,
+    "immuneToPotions": false,
+    "immuneToPlayer": false,
+    "immuneToExplosion": false,
+    "immuneToTrident": false,
+    "immuneToAnvil": false,
+    "immuneToWither": true,
+    "immuneToDragonBreath": false,
+    "mobDrop": "",
+    "livingSound": "",
+    "hurtSound": "entity.iron_golem.damage",
+    "deathSound": "entity.generic.death",
+    "stepSound": "entity.iron_golem.step",
+    "raidCelebrationSound": "",
+    "entityDataEntries": [
+      {
+        "min": -2147483648,
+        "max": 2147483647,
+        "name": "attack",
+        "type": "integer",
+        "value": 0
+      },
+      {
+        "min": -2147483648,
+        "max": 2147483647,
+        "name": "phase",
+        "type": "integer",
+        "value": 0
+      },
+      {
+        "min": -2147483648,
+        "max": 2147483647,
+        "name": "poise",
+        "type": "integer",
+        "value": 0
+      }
+    ],
+    "hasAI": true,
+    "aiBase": "(none)",
+    "aixml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"aitasks_container\" deletable=\"false\" x=\"40\" y=\"40\"></block></xml>",
+    "breedable": false,
+    "tameable": false,
+    "breedTriggerItems": [],
+    "ranged": false,
+    "rangedAttackItem": "",
+    "rangedItemType": "Default item",
+    "rangedAttackInterval": 20,
+    "rangedAttackRadius": 10.0,
+    "spawnThisMob": false,
+    "doesDespawnWhenIdle": false,
+    "spawningProbability": 20,
+    "mobSpawningType": "monster",
+    "minNumberOfMobsPerGroup": 4,
+    "maxNumberOfMobsPerGroup": 4,
+    "restrictionBiomes": [],
+    "spawnInDungeons": false,
+    "raidSpawnsCount": [
+      4,
+      3,
+      3,
+      4,
+      4,
+      4,
+      2
+    ],
+    "sensitiveToVibration": false,
+    "vibrationalEvents": [],
+    "vibrationSensitivityRadius": {
+      "fixedValue": 7.0
+    }
+  }
+}
