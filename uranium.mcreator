@@ -11264,16 +11264,16 @@
       "category": "music"
     },
     {
-      "name": "thorium_phase1",
+      "name": "thorium_phase2",
       "files": [
-        "thorium_phase1"
+        "thorium_phase2"
       ],
       "category": "music"
     },
     {
-      "name": "thorium_phase2",
+      "name": "thorium_phase1",
       "files": [
-        "thorium_phase2"
+        "thorium_phase1"
       ],
       "category": "music"
     }
@@ -12034,58 +12034,41 @@
       "item.uranium.blank_pattern": "Blank Pattern",
       "gui.uranium.shapergui.label_title": "SHAPER",
       "gui.uranium.shapergui.label_fe": "FE",
-      "entity.uranium.vaelkor": "Vaelkor, the Meltdown Knight",
-      "item.uranium.vaelkor_spawn_egg": "Vaelkor, the Meltdown Knight Spawn Egg",
-      "item.uranium.meltdown_sigil": "Meltdown Sigil",
-      "item.uranium.meltdown_sigil.description_0": "Use on the ground, in the open, to call Vaelkor.",
-      "item.uranium.meltdown_sigil.description_1": "Bring armor, food and room to dodge.",
-      "item.uranium.fusion_beacon": "Fusion Beacon",
-      "item.uranium.fusion_beacon.description_0": "Use on the ground, in the open, to call the Thorium-Uranium Link.",
-      "item.uranium.vaelkor_greatsword": "Vaelkor\u0027s Greatsword",
-      "item.uranium.vaelkor_greatsword.description_0": "Right click: corium wave (4 s cooldown)",
-      "advancements.adv_fusion_beacon.title": "Something Is Answering",
-      "advancements.adv_fusion_beacon.descr": "Craft a fusion beacon",
-      "advancements.adv_meltdown_sigil.title": "Bad Idea",
-      "advancements.adv_meltdown_sigil.descr": "Craft a meltdown sigil",
-      "advancements.adv_vaelkor.title": "Meltdown Contained",
-      "advancements.adv_vaelkor.descr": "Defeat Vaelkor and take his greatsword",
-      "item.uranium.steel_gear": "Steel Gear",
-      "item.uranium.electric_motor": "Electric Motor",
+      "item.uranium.steel_gear": "SteelGear",
+      "item.uranium.electric_motor": "ElectricMotor",
       "key.uranium.techtreekey": "Techtree key",
-      "item.uranium.steel_plate": "Steel Plate",
-      "item.uranium.copper_coil": "Copper Coil",
-      "item.uranium.circuit_board": "Circuit Board",
-      "item.uranium.control_unit": "Control Unit",
-      "item.uranium.radiation_shield": "Radiation Shield",
-      "item.uranium.lead_plate": "Lead Plate",
-      "item.uranium.heat_sink": "Heat Sink",
+      "item.uranium.steel_plate": "SteelPlate",
+      "item.uranium.copper_coil": "CopperCoil",
+      "item.uranium.circuit_board": "CircuitBoard",
+      "item.uranium.control_unit": "ControlUnit",
+      "item.uranium.radiation_shield": "RadiationShield",
+      "item.uranium.lead_plate": "LeadPlate",
+      "item.uranium.heat_sink": "HeatSink",
       "item.uranium.capacitor": "Capacitor",
-      "item.uranium.machine_casing": "Machine Casing",
-      "item.uranium.hydraulic_piston": "Hydraulic Piston"
+      "item.uranium.machine_casing": "MachineCasing",
+      "item.uranium.hydraulic_piston": "HydraulicPiston"
     }
   },
   "metadata": {
     "files": [
-      "src/main/java/net/mcreator/uranium/init/UraniumModFluidTypes.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModFluids.java",
-      "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModFluidTypes.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModMenus.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModScreens.java",
+      "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModKeyMappings.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlocks.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlockEntities.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModItems.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntityRenderers.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntities.java",
-      "src/main/java/net/mcreator/uranium/init/UraniumModSounds.java",
-      "src/main/resources/META-INF/accesstransformer.cfg",
-      "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
       "src/main/resources/META-INF/neoforge.mods.toml",
-      "src/main/resources/assets/uranium/sounds.json",
-      "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
       "src/main/resources/pack.mcmeta",
-      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java",
-      "src/main/java/net/mcreator/uranium/UraniumMod.java"
+      "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
+      "src/main/java/net/mcreator/uranium/UraniumMod.java",
+      "src/main/resources/META-INF/accesstransformer.cfg",
+      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java"
     ]
   },
   "foldersRoot": {

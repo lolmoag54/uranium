@@ -1,8 +1,6 @@
 package net.mcreator.uranium.procedures;
 
-import net.minecraft.world.entity.Entity;
-
-import net.mcreator.uranium.entity.VaelkorEntity;
+import net.neoforged.bus.api.Event;
 
 public class VaelkorPhaseTwoProcedure {
 	public static boolean execute(Entity entity) {
