@@ -164,7 +164,7 @@ public final class UraniumTechTree {
             add("ta_boots", "thorium_armor_boots", "Thorium boots", "Thorium armor: between iron and diamond.", 9, 8, EQUIPEMENT, SYS_THORIUM, "th_ingot");
 
             // Boss Thorium-Uranium : bonus, invoque avec la balise de fusion (2026-12-22, moteur : UraniumBosses).
-            bonus("fusion_beacon", "fusion_beacon", "Fusion beacon", "Use it on the ground, in the open, to call the Thorium-Uranium link. You get it back if the boss leaves.", 8, 2, NUCLEAIRE, SYS_THORIUM, "th_ingot");
+            bonus("fusion_beacon", "fusion_beacon", "Fusion beacon", "Use it to leave for the Thorium-Uranium link's chamber. Everyone in the circle comes along. You get it back if you lose.", 8, 2, NUCLEAIRE, SYS_THORIUM, "th_ingot");
             bonusKill("thorium_boss", "thoriumboss_spawn_egg", "Thorium-Uranium link", "Optional boss, called with a fusion beacon. Jump over the shockwaves, and lure its charge into a wall to stun it.", 8, 1, NUCLEAIRE, SYS_THORIUM, "thoriumboss", "fusion_beacon");
 
             // Branche Radium : Pechblende -> Poudre -> Séparateur -> Concentré -> Unité -> Cristalliseur
@@ -199,7 +199,7 @@ public final class UraniumTechTree {
             // Fin de la branche Radium : minerai de radium brut, puis chasse pour passer au Polonium (UM-7)
             add("pitch_ore", "rawradiumore", "Raw radium ore", "Radioactive ore.", 13, 2, MINERAI, SYS_RADIUM, "valid_capsule");
             // Boss de fin du systeme Radium (2026-12-23) : Orlogar remplace le cerf cristallin. L'id du noeud ne change pas : la progression des joueurs est gardee.
-            bonus("winding_key", "winding_key", "Winding key", "Use it on the ground, in the open, to wind up Orlogar. You get it back if he leaves.", 13, 4, NUCLEAIRE, SYS_RADIUM, "pitch_ore");
+            bonus("winding_key", "winding_key", "Winding key", "Use it to leave for Orlogar's clock. Everyone in the circle comes along. You get it back if you lose.", 13, 4, NUCLEAIRE, SYS_RADIUM, "pitch_ore");
             kill("gate_radium", "orlogar_spawn_egg", "Orlogar", "The Radium Clockmaker, boss of this tier. Call him with a winding key and defeat him to unlock the polonium tier.", 14, 2, NUCLEAIRE, SYS_RADIUM, "orlogar", "winding_key");
             bonus("minute_hand", "minute_hand", "Orlogar's minute hand", "Dropped by Orlogar, one per player. Right click: stops time around you.", 14, 0, EQUIPEMENT, SYS_RADIUM, "gate_radium");
             bonus("stopped_watch", "stopped_watch", "Stopped watch", "Dropped by Orlogar, one per player. Carry it: it undoes your death once every 5 minutes.", 14, 4, EQUIPEMENT, SYS_RADIUM, "gate_radium");
@@ -281,7 +281,7 @@ public final class UraniumTechTree {
             add("spent", "spentfuelrod", "Spent fuel rod", "Waste from the reactor. Inside, uranium 238 caught neutrons, became U-239, then Np-239, then plutonium 239.", 11, 11, NUCLEAIRE, SYS_URANIUM, "reactor");
 
             // Boss de fin du systeme Uranium (2026-12-22) : Vaelkor remplace le poisson-chat. L'id du noeud ne change pas : la progression des joueurs est gardee.
-            bonus("meltdown_sigil", "meltdown_sigil", "Meltdown sigil", "Use it on the ground, in the open, to call Vaelkor. You get it back if he leaves.", 11, 13, NUCLEAIRE, SYS_URANIUM, "spent");
+            bonus("meltdown_sigil", "meltdown_sigil", "Meltdown sigil", "Use it to leave for Vaelkor's vault. Everyone in the circle comes along. You get it back if you lose.", 11, 13, NUCLEAIRE, SYS_URANIUM, "spent");
             kill("gate_uranium", "vaelkor_spawn_egg", "Vaelkor, the Meltdown Knight", "Boss. Call him with a meltdown sigil and defeat him to unlock the plastics tier.", 12, 11, NUCLEAIRE, SYS_URANIUM, "vaelkor", "meltdown_sigil");
             bonus("vaelkor_sword", "vaelkor_greatsword", "Vaelkor's greatsword", "Dropped by Vaelkor, one per player. Right click: corium wave.", 12, 9, EQUIPEMENT, SYS_URANIUM, "gate_uranium");
 

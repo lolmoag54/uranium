@@ -43,7 +43,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
@@ -101,6 +100,7 @@ import net.minecraft.world.phys.Vec3;
  * Fonctionnement :
  *  - Les donnees d'entite MCreator « attack », « phase », « poise » sont synchronisees au client. Chaque animation MCreator
  *    a une procedure de condition « attack == N » : changer « attack » ici lance donc l'animation.
+ *  - Invocation : l'objet emmene le joueur et ses voisins dans une salle generee, voir UraniumArenas (Rufus : UraniumGroundZero).
  *  - Fight = le cerveau cote serveur (un par boss) : choix de l'attaque, minutage en ticks, degats, effets.
  *  - Les coups d'epee touchent la ou la lame passe vraiment : Blade contient la position de la garde et de la pointe
  *    a chaque tick, calculee depuis les animations (si on change une animation d'epee, il faut regenerer la table).
@@ -402,6 +402,7 @@ public final class UraniumBosses {
             data(b, 0, a);
             b.getNavigation().stop();
             b.setNoGravity(false);
+            UraniumCinematics.onAttack(this, a);
         }
 
         void end(int cd) {
@@ -503,7 +504,7 @@ public final class UraniumBosses {
         void giveUp() {
             fx(l, IMPLODE, pos().add(0, 2, 0), 5, 0, 0, 20, color());
             sound(l, pos(), "entity.enderman.teleport", 2, 0.5f);
-            if (b.entityTags().contains(SUMMONED)) l.addFreshEntity(new ItemEntity(l, b.getX(), b.getY() + 0.5, b.getZ(), new ItemStack(item(b instanceof VaelkorEntity ? SIGIL : b instanceof OrlogarEntity ? UraniumOrlogar.KEY : BEACON))));
+            if (b.entityTags().contains(SUMMONED)) UraniumArenas.refund(b, new ItemStack(item(b instanceof VaelkorEntity ? SIGIL : b instanceof OrlogarEntity ? UraniumOrlogar.KEY : BEACON)));
             b.discard();
         }
 
@@ -1351,56 +1352,7 @@ public final class UraniumBosses {
         if (e.loadedFromDisk() && e.getEntity().entityTags().contains(FX_TAG)) e.setCanceled(true);
     }
 
-    // ------------------------------------------------------------------ invocation et competence de l'epee
-    @SubscribeEvent
-    public static void onUseBlock(PlayerInteractEvent.RightClickBlock e) {
-        String boss = holds(e.getItemStack(), SIGIL) ? "vaelkor" : holds(e.getItemStack(), BEACON) ? "thoriumboss" : holds(e.getItemStack(), UraniumOrlogar.KEY) ? "orlogar" : null;
-        if (boss == null) return;
-        e.setCanceled(true);
-        e.setCancellationResult(InteractionResult.SUCCESS);
-        if (!(e.getLevel() instanceof ServerLevel l) || !(e.getEntity() instanceof ServerPlayer sp)) return;
-        BlockPos at = e.getFace() == Direction.UP ? e.getPos().above() : e.getPos().relative(e.getFace() == null ? Direction.UP : e.getFace());
-        Vec3 p = Vec3.atBottomCenterOf(at);
-        String why = null;
-        if (l.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) why = "The boss will not come in peaceful difficulty.";
-        else if (!l.noCollision(new AABB(p.x - 1.4, p.y + 0.1, p.z - 1.4, p.x + 1.4, p.y + 4.6, p.z + 1.4))) why = "It needs an open space (3 x 5 x 3) here.";
-        else if (!l.getEntitiesOfClass(Mob.class, new AABB(p, p).inflate(80), UraniumBosses::isBoss).isEmpty()) why = "A boss is already awake nearby.";
-        if (why != null) {
-            sp.sendOverlayMessage(Component.literal(why).withStyle(net.minecraft.ChatFormatting.RED));
-            return;
-        }
-        if (!sp.isCreative()) e.getItemStack().shrink(1);
-        ritual(l, p, boss);
-    }
-
-    static void ritual(ServerLevel l, Vec3 p, String boss) {
-        int c = boss.equals("vaelkor") ? GREEN : boss.equals("orlogar") ? UraniumOrlogar.RADIUM : BLUE;
-        fx(l, CIRCLE, p, 6, 0, 0, 70, c);
-        fx(l, PILLAR, p, 0.7, 60, 0, 90, c);
-        fx(l, IMPLODE, p.add(0, 1.5, 0), 10, 0, 0, 66, c);
-        sound(l, p, "block.respawn_anchor.charge", 3, 0.5f);
-        for (int i = 1; i <= 6; i++) {
-            int k = i;
-            later(i * 11, () -> {
-                sound(l, p, "entity.warden.heartbeat", 4, 0.5f + k * 0.12f);
-                fx(l, RING, p, 6, 0.5, 0.6, 10, c);
-                fx(l, SHAKE, p, 0.15 * k, 0, 0, 8, 0);
-            });
-        }
-        later(74, () -> {
-            EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.fromNamespaceAndPath(MODID, boss));
-            Entity b = type.create(l, EntitySpawnReason.TRIGGERED);
-            if (!(b instanceof Mob m)) return;
-            m.snapTo(p.x, p.y, p.z, l.getRandom().nextFloat() * 360, 0);
-            m.addTag(SUMMONED);
-            l.addFreshEntity(m);
-            fx(l, FLASH, p, 0.6, 0, 0, 12, PALE);
-            fx(l, SPHERE, p.add(0, 1.5, 0), 0.5, 6, 0, 12, c);
-            sound(l, p, "entity.lightning_bolt.thunder", 4, 0.8f);
-            sound(l, p, "entity.lightning_bolt.impact", 3, 0.6f);
-        });
-    }
-
+    // ------------------------------------------------------------------ competence de l'epee (l'invocation et les salles sont dans UraniumArenas)
     /** Epee de Vaelkor : clic droit = vague de corium (4 s de recharge). */
     @SubscribeEvent
     public static void onUseItem(PlayerInteractEvent.RightClickItem e) {
@@ -1601,14 +1553,18 @@ public final class UraniumBosses {
 
         @SubscribeEvent
         public static void onCamera(ViewportEvent.ComputeCameraAngles e) {
-            if (SHAKES.isEmpty()) return;
-            double t = clock + e.getPartialTick(), p = 0;
+            float[] s = shake(e.getPartialTick());
+            e.setYaw(e.getYaw() + s[0]);
+            e.setPitch(e.getPitch() + s[1]);
+            e.setRoll(e.getRoll() + s[2]);
+        }
+
+        /** Tremblement du moment : cap, hauteur, inclinaison (sert aussi aux cinematiques). */
+        static float[] shake(double partial) {
+            double t = clock + partial, p = 0;
             for (double[] s : SHAKES) p = Math.max(p, s[2] * Mth.clamp((s[0] - t) / s[1], 0, 1));
             p *= effects();
-            if (p <= 0) return;
-            e.setYaw(e.getYaw() + (float) (Math.sin(t * 2.9) * p * 0.9));
-            e.setPitch(e.getPitch() + (float) (Math.sin(t * 3.7 + 1) * p * 0.9));
-            e.setRoll(e.getRoll() + (float) (Math.sin(t * 2.3 + 2) * p * 1.3));
+            return new float[]{(float) (Math.sin(t * 2.9) * p * 0.9), (float) (Math.sin(t * 3.7 + 1) * p * 0.9), (float) (Math.sin(t * 2.3 + 2) * p * 1.3)};
         }
 
         // ------------------------------------------------------------------ dessin 3D (triangles additifs, sans texture)
@@ -1996,7 +1952,10 @@ public final class UraniumBosses {
             {"ORLOGAR", "The Radium Clockmaker"},
             {"MIDNIGHT", "Every hand points at you"},
             {"TWELVE STROKES", "Stand in a lit hour, or break his spring"},
-            {"OUT OF TIME", "Orlogar has stopped"}
+            {"OUT OF TIME", "Orlogar has stopped"},
+            {"THE MELTED VAULT", "Containment, level zero"},
+            {"THE UNFINISHED TORUS", "Two halves of one reaction"},
+            {"THE STOPPED CLOCK", "It has been this late for years"}
         };
 
         static void title(GuiGraphicsExtractor g, Font f, int w, int h, double now) {
