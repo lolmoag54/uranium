@@ -1,0 +1,38 @@
+{
+  "_fv": 89,
+  "_type": "tool",
+  "definition": {
+    "toolType": "Sword",
+    "renderType": 1,
+    "blockingRenderType": 0,
+    "texture": "minute_hand",
+    "customModelName": "minute_hand:default",
+    "blockingModelName": "Normal blocking",
+    "guiTexture": "",
+    "name": "Orlogar's Minute Hand",
+    "rarity": "EPIC",
+    "specialInformation": {
+      "fixedValue": [
+        "Right click: stops time around you (12 s cooldown)"
+      ]
+    },
+    "creativeTabs": [
+      "CUSTOM:Radiumcreativetab"
+    ],
+    "efficiency": 22.0,
+    "attackSpeed": 1.4,
+    "enchantability": 38,
+    "damageVsEntity": 22.0,
+    "usageCount": 5500,
+    "glowCondition": {
+      "fixedValue": false
+    },
+    "repairItems": [],
+    "immuneToFire": true,
+    "blockDropsTier": "NETHERITE",
+    "blocksAffected": [],
+    "attributeModifiers": [],
+    "stayInGridWhenCrafting": false,
+    "damageOnCrafting": false
+  }
+}

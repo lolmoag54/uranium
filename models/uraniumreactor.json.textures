@@ -3,8 +3,8 @@
     "default": {
       "name": "default",
       "map": {
-        "missing": "nuclear_machines_worn",
-        "nuclear_machines_worn": "nuclear_machines_worn"
+        "0": "uraniumreactor",
+        "1": "uranium_core_glow"
       }
     }
   }

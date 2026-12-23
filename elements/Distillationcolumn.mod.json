@@ -2,7 +2,7 @@
   "_fv": 89,
   "_type": "block",
   "definition": {
-    "texture": "plastic_machines",
+    "texture": "distillation_column",
     "textureTop": "",
     "textureLeft": "",
     "textureFront": "",
@@ -17,7 +17,7 @@
     "states": [],
     "animations": [],
     "itemTexture": "",
-    "particleTexture": "plastic_machines",
+    "particleTexture": "distillation_column",
     "blockSetType": "OAK",
     "leavesParticleChance": 0.0,
     "tintType": "No tint",

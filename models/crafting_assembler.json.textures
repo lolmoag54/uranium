@@ -3,7 +3,7 @@
     "default": {
       "name": "default",
       "map": {
-        "1": "crafting_assembler"
+        "0": "crafting_assembler"
       }
     }
   }

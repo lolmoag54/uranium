@@ -3,13 +3,12 @@
   "category": "misc",
   "pattern": [
     " a ",
-    "bcb",
+    "bbb",
     " a "
   ],
   "key": {
     "a": "uranium:zicronium",
-    "b": "uranium:plutoniumdioxide",
-    "c": "uranium:depleteduranium"
+    "b": "uranium:moxpellet"
   },
   "result": {
     "id": "uranium:moxfuelrod",

@@ -70,5 +70,21 @@
         "stream": true
       }
     ]
+  },
+  "orlogar_phase1": {
+    "sounds": [
+      {
+        "name": "uranium:orlogar_phase1",
+        "stream": true
+      }
+    ]
+  },
+  "orlogar_phase2": {
+    "sounds": [
+      {
+        "name": "uranium:orlogar_phase2",
+        "stream": true
+      }
+    ]
   }
 }

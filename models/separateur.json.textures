@@ -3,7 +3,7 @@
     "default": {
       "name": "default",
       "map": {
-        "0": "separateur_usee"
+        "0": "separateur"
       }
     }
   }

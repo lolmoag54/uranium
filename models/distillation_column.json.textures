@@ -3,7 +3,8 @@
     "default": {
       "name": "default",
       "map": {
-        "0": "plastic_machines"
+        "0": "distillation_column",
+        "1": "plastic_liquid"
       }
     }
   }

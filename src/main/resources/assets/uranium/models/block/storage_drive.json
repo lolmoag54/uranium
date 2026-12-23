@@ -3,6 +3,6 @@
   "textures": {
     "all": "uranium:block/storage_drive",
     "particle": "uranium:block/storage_drive",
-    "1": "uranium:block/storage_drive"
+    "0": "uranium:block/storage_drive"
   }
 }

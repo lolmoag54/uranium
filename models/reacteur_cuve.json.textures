@@ -3,7 +3,7 @@
     "default": {
       "name": "default",
       "map": {
-        "0": "reacteur_inox_use"
+        "0": "reacteur_cuve"
       }
     }
   }

@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "plutonium_machines",
+        "1": "plutonium_liquid"
+      }
+    }
+  }
+}

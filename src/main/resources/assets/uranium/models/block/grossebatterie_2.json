@@ -3,7 +3,6 @@
   "textures": {
     "all": "uranium:block/battery_3",
     "particle": "uranium:block/battery_0",
-    "missing": "uranium:block/battery_3",
-    "battery_worn": "uranium:block/battery_3"
+    "0": "uranium:block/battery_3"
   }
 }

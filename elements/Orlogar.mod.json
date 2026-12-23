@@ -1,0 +1,287 @@
+{
+  "_fv": 89,
+  "_type": "livingentity",
+  "definition": {
+    "mobName": "Orlogar, the Radium Clockmaker",
+    "mobLabel": "",
+    "mobModelName": "ModelOrlogar",
+    "mobModelTexture": "orlogar.png",
+    "transparentModelCondition": {
+      "fixedValue": false
+    },
+    "isShakingCondition": {
+      "fixedValue": false
+    },
+    "solidBoundingBox": {
+      "fixedValue": false
+    },
+    "visualScale": {
+      "fixedValue": 1.0
+    },
+    "boundingBoxScale": {
+      "fixedValue": 1.0
+    },
+    "modelLayers": [
+      {
+        "model": "Default",
+        "texture": "orlogar_glow.png",
+        "disableHurtOverlay": true,
+        "glow": true,
+        "condition": "OrlogarPhaseOne"
+      },
+      {
+        "model": "Default",
+        "texture": "orlogar_glow_midnight.png",
+        "disableHurtOverlay": true,
+        "glow": true,
+        "condition": "OrlogarPhaseTwo"
+      }
+    ],
+    "animations": [
+      {
+        "animation": "CUSTOM:OrlogarAnimation.aura",
+        "speed": 1.0,
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:OrlogarAnimation.midnight_aura",
+        "speed": 1.0,
+        "condition": "OrlogarPhaseTwo",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:OrlogarAnimation.idle",
+        "speed": 1.0,
+        "condition": "OrlogarIdle",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:OrlogarAnimation.walk",
+        "speed": 1.0,
+        "walking": true,
+        "amplitude": 1.6
+      },
+      {
+        "animation": "CUSTOM:OrlogarBladeAnimation.attack_combo",
+        "speed": 1.0,
+        "condition": "OrlogarAttackCombo",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:OrlogarBladeAnimation.attack_thrust",
+        "speed": 1.0,
+        "condition": "OrlogarAttackThrust",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:OrlogarTimeAnimation.attack_pendulum",
+        "speed": 1.0,
+        "condition": "OrlogarAttackPendulum",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:OrlogarAnimation.attack_gears",
+        "speed": 1.0,
+        "condition": "OrlogarAttackGears",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:OrlogarTimeAnimation.attack_hands",
+        "speed": 1.0,
+        "condition": "OrlogarAttackHands",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:OrlogarTimeAnimation.attack_chimes",
+        "speed": 1.0,
+        "condition": "OrlogarAttackChimes",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:OrlogarAnimation.attack_echo",
+        "speed": 1.0,
+        "condition": "OrlogarAttackEcho",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:OrlogarTimeAnimation.attack_midnight",
+        "speed": 1.0,
+        "condition": "OrlogarAttackMidnight",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:OrlogarAnimation.time_skip",
+        "speed": 1.0,
+        "condition": "OrlogarTimeSkip",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:OrlogarSceneAnimation.phase_midnight",
+        "speed": 1.0,
+        "condition": "OrlogarPhaseChange",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:OrlogarSceneAnimation.stagger",
+        "speed": 1.0,
+        "condition": "OrlogarStagger",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:OrlogarSceneAnimation.intro",
+        "speed": 1.0,
+        "condition": "OrlogarIntro",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:OrlogarSceneAnimation.death",
+        "speed": 1.0,
+        "condition": "OrlogarDeath",
+        "walking": false,
+        "amplitude": 1.0
+      }
+    ],
+    "modelWidth": 1.8,
+    "modelHeight": 4.4,
+    "modelShadowSize": 1.4,
+    "mountedYOffset": 0.0,
+    "hasSpawnEgg": true,
+    "spawnEggBaseColor": {
+      "value": -1,
+      "falpha": 0.0
+    },
+    "spawnEggDotColor": {
+      "value": -1,
+      "falpha": 0.0
+    },
+    "spawnEggTexture": "orlogar_spawn_egg",
+    "creativeTabs": [
+      "CUSTOM:Radiumcreativetab"
+    ],
+    "isBoss": true,
+    "bossBarColor": "GREEN",
+    "bossBarType": "PROGRESS",
+    "equipmentMainHand": "",
+    "equipmentOffHand": "",
+    "equipmentHelmet": "",
+    "equipmentBody": "",
+    "equipmentLeggings": "",
+    "equipmentBoots": "",
+    "mobBehaviourType": "Mob",
+    "mobCreatureType": "UNDEFINED",
+    "attackStrength": 15,
+    "attackKnockback": 0.0,
+    "knockbackResistance": 1.0,
+    "movementSpeed": 0.3,
+    "stepHeight": 1.25,
+    "armorBaseValue": 0.0,
+    "trackingRange": 96,
+    "followRange": 64,
+    "health": 900,
+    "xpAmount": 0,
+    "waterMob": false,
+    "breatheUnderwater": {
+      "fixedValue": true
+    },
+    "pushedByFluids": {
+      "fixedValue": false
+    },
+    "flyingMob": false,
+    "inventorySize": 9,
+    "inventoryStackSize": 99,
+    "disableCollisions": false,
+    "ridable": false,
+    "canControlForward": false,
+    "canControlStrafe": false,
+    "immuneToFire": true,
+    "immuneToArrows": false,
+    "immuneToFallDamage": true,
+    "immuneToCactus": true,
+    "immuneToDrowning": true,
+    "immuneToLightning": true,
+    "immuneToPotions": false,
+    "immuneToPlayer": false,
+    "immuneToExplosion": false,
+    "immuneToTrident": false,
+    "immuneToAnvil": false,
+    "immuneToWither": true,
+    "immuneToDragonBreath": false,
+    "mobDrop": "",
+    "livingSound": "",
+    "hurtSound": "entity.iron_golem.damage",
+    "deathSound": "entity.generic.death",
+    "stepSound": "entity.iron_golem.step",
+    "raidCelebrationSound": "",
+    "entityDataEntries": [
+      {
+        "min": -2147483648,
+        "max": 2147483647,
+        "name": "attack",
+        "type": "integer",
+        "value": 0
+      },
+      {
+        "min": -2147483648,
+        "max": 2147483647,
+        "name": "phase",
+        "type": "integer",
+        "value": 0
+      },
+      {
+        "min": -2147483648,
+        "max": 2147483647,
+        "name": "poise",
+        "type": "integer",
+        "value": 0
+      }
+    ],
+    "hasAI": true,
+    "aiBase": "(none)",
+    "aixml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"aitasks_container\" deletable=\"false\" x=\"40\" y=\"40\"></block></xml>",
+    "breedable": false,
+    "tameable": false,
+    "breedTriggerItems": [],
+    "ranged": false,
+    "rangedAttackItem": "",
+    "rangedItemType": "Default item",
+    "rangedAttackInterval": 20,
+    "rangedAttackRadius": 10.0,
+    "spawnThisMob": false,
+    "doesDespawnWhenIdle": false,
+    "spawningProbability": 20,
+    "mobSpawningType": "monster",
+    "minNumberOfMobsPerGroup": 4,
+    "maxNumberOfMobsPerGroup": 4,
+    "restrictionBiomes": [],
+    "spawnInDungeons": false,
+    "raidSpawnsCount": [
+      4,
+      3,
+      3,
+      4,
+      4,
+      4,
+      2
+    ],
+    "sensitiveToVibration": false,
+    "vibrationalEvents": [],
+    "vibrationSensitivityRadius": {
+      "fixedValue": 7.0
+    }
+  }
+}

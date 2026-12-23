@@ -2,7 +2,7 @@
   "_fv": 89,
   "_type": "block",
   "definition": {
-    "texture": "nuclear_machines_worn",
+    "texture": "calcinationfurnace",
     "textureTop": "plutonium_calc_top",
     "textureLeft": "plutonium_calc_side",
     "textureFront": "plutonium_calc_front",

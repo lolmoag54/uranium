@@ -3,6 +3,6 @@
   "textures": {
     "all": "uranium:block/terminal",
     "particle": "uranium:block/terminal",
-    "1": "uranium:block/terminal"
+    "0": "uranium:block/terminal"
   }
 }

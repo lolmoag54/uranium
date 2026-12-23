@@ -1,9 +1,9 @@
 {
   "parent": "uranium:custom/hot_water_extractor",
   "textures": {
-    "all": "uranium:block/plastic_machines",
-    "particle": "uranium:block/plastic_machines",
-    "0": "uranium:block/plastic_machines",
-    "1": "uranium:block/plastic_drum"
+    "all": "uranium:block/hot_water_extractor",
+    "particle": "uranium:block/hot_water_extractor",
+    "0": "uranium:block/hot_water_extractor",
+    "1": "uranium:block/bitumen_froth"
   }
 }

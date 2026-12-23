@@ -6,7 +6,7 @@
       "type": "minecraft:multi_noise",
       "biomes": [
         {
-          "biome": "uranium:deleted_mod_element",
+          "biome": "uranium:ashen_plain",
           "parameters": {
             "temperature": 0,
             "humidity": 0,
@@ -417,7 +417,7 @@
             "if_true": {
               "type": "minecraft:biome",
               "biome_is": [
-                "uranium:deleted_mod_element"
+                "uranium:ashen_plain"
               ]
             },
             "then_run": {

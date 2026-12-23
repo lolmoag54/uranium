@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/mox_fabricator",
+  "textures": {
+    "all": "uranium:block/mox_fabricator",
+    "particle": "uranium:block/mox_fabricator",
+    "0": "uranium:block/mox_fabricator"
+  }
+}

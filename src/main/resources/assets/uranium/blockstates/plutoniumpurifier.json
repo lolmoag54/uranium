@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "uranium:block/plutoniumpurifier"
+    },
+    "facing=east": {
+      "model": "uranium:block/plutoniumpurifier",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "uranium:block/plutoniumpurifier",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "uranium:block/plutoniumpurifier",
+      "y": 270
+    }
+  }
+}

@@ -75,7 +75,7 @@
         "type": "inputslot",
         "data": {
           "inputLimit": {
-            "value": "CUSTOM:Plutoniumnitrate"
+            "value": "CUSTOM:Purifiedplutonium"
           },
           "disablePlacement": {
             "fixedValue": false
@@ -95,7 +95,7 @@
         "data": {
           "name": "label_in0",
           "text": {
-            "fixedValue": "Nitrate"
+            "fixedValue": "Pure Pu"
           },
           "color": {
             "value": -3550246,

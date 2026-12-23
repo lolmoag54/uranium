@@ -26,6 +26,19 @@ import java.util.function.Function;
 @EventBusSubscriber
 public class UraniumModItems {
 	public static final DeferredRegister.Items REGISTRY = DeferredRegister.createItems(UraniumMod.MODID);
+	public static final DeferredItem<Item> PURIFIEDPLUTONIUM;
+	public static final DeferredItem<Item> URANIUMDIOXIDE;
+	public static final DeferredItem<Item> MOXPELLET;
+	public static final DeferredItem<Item> PLUTONIUMCOMPONENT;
+	public static final DeferredItem<Item> PLUTONIUMINGOT;
+	public static final DeferredItem<Item> PLUTONIUMBLOCK;
+	public static final DeferredItem<Item> PLUTONIUMPURIFIER;
+	public static final DeferredItem<Item> MOXFABRICATOR;
+	public static final DeferredItem<Item> PLUTONIUMFOUNDRY;
+	public static final DeferredItem<Item> ORLOGAR_SPAWN_EGG;
+	public static final DeferredItem<Item> WINDING_KEY;
+	public static final DeferredItem<Item> STOPPED_WATCH;
+	public static final DeferredItem<Item> MINUTE_HAND;
 	public static final DeferredItem<Item> DEMON_CORE_SPAWN_EGG;
 	public static final DeferredItem<Item> SLOTIN_SCREWDRIVER;
 	public static final DeferredItem<Item> SLEEPING_CORE;
@@ -262,6 +275,19 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> RADIUMINGOT;
 	public static final DeferredItem<Item> ISOLATEDRADIUMINGOT;
 	static {
+		PURIFIEDPLUTONIUM = register("purifiedplutonium", PurifiedplutoniumItem::new);
+		URANIUMDIOXIDE = register("uraniumdioxide", UraniumdioxideItem::new);
+		MOXPELLET = register("moxpellet", MoxpelletItem::new);
+		PLUTONIUMCOMPONENT = register("plutoniumcomponent", PlutoniumcomponentItem::new);
+		PLUTONIUMINGOT = register("plutoniumingot", PlutoniumingotItem::new);
+		PLUTONIUMBLOCK = block(UraniumModBlocks.PLUTONIUMBLOCK);
+		PLUTONIUMPURIFIER = block(UraniumModBlocks.PLUTONIUMPURIFIER);
+		MOXFABRICATOR = block(UraniumModBlocks.MOXFABRICATOR);
+		PLUTONIUMFOUNDRY = block(UraniumModBlocks.PLUTONIUMFOUNDRY);
+		ORLOGAR_SPAWN_EGG = register("orlogar_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(UraniumModEntities.ORLOGAR.get())));
+		WINDING_KEY = register("winding_key", WindingKeyItem::new);
+		STOPPED_WATCH = register("stopped_watch", StoppedWatchItem::new);
+		MINUTE_HAND = register("minute_hand", MinuteHandItem::new);
 		DEMON_CORE_SPAWN_EGG = register("demon_core_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(UraniumModEntities.DEMON_CORE.get())));
 		SLOTIN_SCREWDRIVER = register("slotin_screwdriver", SlotinScrewdriverItem::new);
 		SLEEPING_CORE = register("sleeping_core", SleepingCoreItem::new);

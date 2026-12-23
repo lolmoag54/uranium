@@ -34,10 +34,10 @@ public class WirelessAccessPointBlock extends Block implements EntityBlock {
 	private Function<BlockState, VoxelShape> makeShapes() {
 		return this.getShapeForEachState(state -> {
 			return switch (state.getValue(FACING)) {
-				case NORTH -> Shapes.or(box(3, 0, 3, 13, 6, 13), box(6.5, 6, 6.5, 9.5, 15, 9.5));
-				case EAST -> Shapes.or(box(3, 0, 3, 13, 6, 13), box(6.5, 6, 6.5, 9.5, 15, 9.5));
-				case WEST -> Shapes.or(box(3, 0, 3, 13, 6, 13), box(6.5, 6, 6.5, 9.5, 15, 9.5));
-				default -> Shapes.or(box(3, 0, 3, 13, 6, 13), box(6.5, 6, 6.5, 9.5, 15, 9.5));
+				case NORTH -> Shapes.or(box(2, 0, 2, 14, 6, 14), box(4, 6, 4, 12, 16, 12));
+				case EAST -> Shapes.or(box(2, 0, 2, 14, 6, 14), box(4, 6, 4, 12, 16, 12));
+				case WEST -> Shapes.or(box(2, 0, 2, 14, 6, 14), box(4, 6, 4, 12, 16, 12));
+				default -> Shapes.or(box(2, 0, 2, 14, 6, 14), box(4, 6, 4, 12, 16, 12));
 			};
 		});
 	}

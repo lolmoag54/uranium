@@ -3,7 +3,7 @@
     "default": {
       "name": "default",
       "map": {
-        "0": "plastic_machines",
+        "0": "polymerization_reactor",
         "1": "plastic_liquid"
       }
     }

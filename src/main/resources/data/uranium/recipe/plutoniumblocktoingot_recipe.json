@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "uranium:plutoniumblock"
+  ],
+  "result": {
+    "id": "uranium:plutoniumingot",
+    "count": 9
+  }
+}

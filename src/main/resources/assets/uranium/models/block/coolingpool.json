@@ -1,9 +1,9 @@
 {
   "parent": "uranium:custom/coolingpool",
   "textures": {
-    "all": "uranium:block/nuclear_machines_worn",
-    "particle": "uranium:block/nuclear_machines_worn",
-    "missing": "uranium:block/nuclear_machines_worn",
-    "nuclear_machines_worn": "uranium:block/nuclear_machines_worn"
+    "all": "uranium:block/coolingpool",
+    "particle": "uranium:block/coolingpool",
+    "0": "uranium:block/coolingpool",
+    "1": "uranium:block/cherenkov_pool"
   }
 }

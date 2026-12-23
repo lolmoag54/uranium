@@ -17,17 +17,17 @@
     "creativeTabs": [
       "TOOLS"
     ],
-    "efficiency": 9.0,
+    "efficiency": 18.0,
     "attackSpeed": 1.0,
-    "enchantability": 15,
-    "damageVsEntity": 6.5,
-    "usageCount": 2000,
+    "enchantability": 30,
+    "damageVsEntity": 13.0,
+    "usageCount": 4200,
     "glowCondition": {
       "fixedValue": false
     },
     "repairItems": [],
     "immuneToFire": false,
-    "blockDropsTier": "DIAMOND",
+    "blockDropsTier": "NETHERITE",
     "blocksAffected": [],
     "attributeModifiers": [],
     "stayInGridWhenCrafting": false,

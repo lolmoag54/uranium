@@ -23,4 +23,6 @@ public class UraniumModSounds {
 	public static final DeferredHolder<SoundEvent, SoundEvent> RUFUS_PHASE3 = REGISTRY.register("rufus_phase3", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "rufus_phase3")));
 	public static final DeferredHolder<SoundEvent, SoundEvent> RUFUS_REQUIEM = REGISTRY.register("rufus_requiem", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "rufus_requiem")));
 	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_ZERO = REGISTRY.register("ground_zero", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "ground_zero")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> ORLOGAR_PHASE1 = REGISTRY.register("orlogar_phase1", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "orlogar_phase1")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> ORLOGAR_PHASE2 = REGISTRY.register("orlogar_phase2", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "orlogar_phase2")));
 }

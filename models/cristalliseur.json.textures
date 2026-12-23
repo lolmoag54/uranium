@@ -3,7 +3,8 @@
     "default": {
       "name": "default",
       "map": {
-        "0": "cristalliseur_use"
+        "0": "cristalliseur",
+        "1": "uranium_solution"
       }
     }
   }

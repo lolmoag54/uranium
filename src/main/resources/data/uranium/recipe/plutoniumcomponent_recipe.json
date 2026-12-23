@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aba"
+  ],
+  "key": {
+    "a": "uranium:thoriumingot",
+    "b": "uranium:steel_plate",
+    "c": "uranium:plutoniumdioxide",
+    "d": "uranium:poloniumingot"
+  },
+  "result": {
+    "id": "uranium:plutoniumcomponent",
+    "count": 1
+  }
+}
