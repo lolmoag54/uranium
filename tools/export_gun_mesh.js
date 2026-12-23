@@ -25,7 +25,7 @@ function open(tree, p, n) { const u = norm(cross(Math.abs(n[1]) < .9 ? [0, 1, 0]
 
 const out = {}, scene = {};
 for (const [file, texture] of [['glock17.bbmodel', 'glock17_hd.png'], ['glock17_attachments.bbmodel', 'gun_attachments.png']]) {
-	const j = JSON.parse(fs.readFileSync(path.join(root, file), 'utf8')), tex = decode(Buffer.from(j.textures[0].source.split(',')[1], 'base64')), parts = {}, els = new Map(j.elements.map(e => [e.uuid, e])), groups = new Map(j.groups.map(g => [g.uuid, g.name]));
+	const j = JSON.parse(fs.readFileSync(path.join(root, 'blockbench', file), 'utf8')), tex = decode(Buffer.from(j.textures[0].source.split(',')[1], 'base64')), parts = {}, els = new Map(j.elements.map(e => [e.uuid, e])), groups = new Map(j.groups.map(g => [g.uuid, g.name]));
 	const walk = (n, g) => { if (typeof n !== 'string') { const name = groups.get(n.uuid) || n.name; if (!name.startsWith('arm_')) n.children.forEach(c => walk(c, name)); return; }
 		const e = els.get(n), part = e.name in BONE ? e.name : g; if (e.type !== 'mesh') return; if ((e.rotation || []).some(x => x)) throw new Error('Rotation non prise en charge : ' + e.name);
 		const faces = Object.values(e.faces).filter(f => f.vertices.length > 2).map(f => { const p = f.vertices.map(k => e.vertices[k].map((x, i) => x + e.origin[i])); let nn = [0, 0, 0]; for (let i = 1; i + 1 < p.length; i++) { const c = cross(sub(p[i], p[0]), sub(p[i + 1], p[0])); nn = nn.map((x, i) => x + c[i]); } return { k: f.vertices, p, uv: f.vertices.map(k => f.uv[k]), area: nn, n: norm(nn) }; });

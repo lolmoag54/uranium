@@ -22,6 +22,7 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 
 /**
  * Munitions, accessoires et sons des armes.
+ * Sons : enregistrements reels CC0 (opengameart.org : the-free-firearm-sound-library, Walther PPQ ; handgun-reload-sound-effect).
  * Enregistres ici, et non dans les fichiers « init », car MCreator regenere ceux-ci. Noms et sons : assets/uranium_guns.
  */
 @EventBusSubscriber
