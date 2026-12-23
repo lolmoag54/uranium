@@ -219,7 +219,6 @@ public final class ShaperLogic {
         add(list, "uranium:coolantpipe", 6, 20, 5, ".aCa.", "AIAIA", "CARAC", "AIAIA", ".aCa.");
         add(list, "uranium:storage_cable", 8, 32, 5, "..P..", ".PCP.", "PCiCP", ".PCP.", "..P..");
         add(list, "uranium:grossebatterie", 1, 40, 2, "ACPCA", "CAPAC", "PnbnP", "CAPAC", "ACPCA");
-        add(list, "uranium:leadcraftingtable", 1, 40, 2, "PAPAP", "AlAlA", "PAMAP", "AlAlA", "PAPAP");
         add(list, "uranium:solarpanel", 1, 40, 2, "ACACA", "CGGGC", "AqiqA", "CAnAC", "ACACA");
         add(list, "uranium:waterpump", 1, 40, 2, "ACACA", "CIxIC", "AAYAA", "CIRIC", "ACACA");
         add(list, "uranium:windturbine", 1, 40, 2, "ACACA", "CoAoC", "AAxAA", "C.T.C", "ACACA");

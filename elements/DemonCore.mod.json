@@ -1,0 +1,437 @@
+{
+  "_fv": 89,
+  "_type": "livingentity",
+  "definition": {
+    "mobName": "Rufus, the Demon Core",
+    "mobLabel": "",
+    "mobModelName": "ModelDemonCore",
+    "mobModelTexture": "demon_core.png",
+    "transparentModelCondition": {
+      "fixedValue": false,
+      "name": "DemonCoreShade"
+    },
+    "isShakingCondition": {
+      "fixedValue": false
+    },
+    "solidBoundingBox": {
+      "fixedValue": false
+    },
+    "visualScale": {
+      "fixedValue": 1.0
+    },
+    "boundingBoxScale": {
+      "fixedValue": 1.0
+    },
+    "modelLayers": [
+      {
+        "model": "Default",
+        "texture": "demon_core_glow.png",
+        "disableHurtOverlay": true,
+        "glow": true,
+        "condition": "DemonCorePhaseOne"
+      },
+      {
+        "model": "Default",
+        "texture": "demon_core_glow_critical.png",
+        "disableHurtOverlay": true,
+        "glow": true,
+        "condition": "DemonCorePhaseTwoAura"
+      },
+      {
+        "model": "Default",
+        "texture": "demon_core_glow_supercritical.png",
+        "disableHurtOverlay": true,
+        "glow": true,
+        "condition": "DemonCorePhaseThreeAura"
+      }
+    ],
+    "animations": [
+      {
+        "animation": "CUSTOM:DemonCoreIdleAnimation.aura_one",
+        "speed": 1.0,
+        "condition": "DemonCoreUnarmed",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreIdleAnimation.aura_two",
+        "speed": 1.0,
+        "condition": "DemonCorePhaseTwoAura",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreIdleAnimation.aura_three",
+        "speed": 1.0,
+        "condition": "DemonCorePhaseThreeAura",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreIdleAnimation.idle",
+        "speed": 1.0,
+        "condition": "DemonCoreIdle",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreIdleAnimation.dormant",
+        "speed": 1.0,
+        "condition": "DemonCoreDormant",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreIdleAnimation.walk",
+        "speed": 1.0,
+        "condition": "DemonCoreIdle",
+        "walking": true,
+        "amplitude": 2.6
+      },
+      {
+        "animation": "CUSTOM:DemonCoreGripAnimation.idle_grip",
+        "speed": 1.0,
+        "condition": "DemonCoreIdleGrip",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreFistsAnimation.combo",
+        "speed": 1.0,
+        "condition": "DemonCoreCombo",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreFistsAnimation.stomp",
+        "speed": 1.0,
+        "condition": "DemonCoreStomp",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreLeapAnimation.leap",
+        "speed": 1.0,
+        "condition": "DemonCoreLeap",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreLeapAnimation.guard",
+        "speed": 1.0,
+        "condition": "DemonCoreGuard",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreGuardAnimation.counter",
+        "speed": 1.0,
+        "condition": "DemonCoreCounter",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreGuardAnimation.beam",
+        "speed": 1.0,
+        "condition": "DemonCoreBeam",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreBricksAnimation.meteors",
+        "speed": 1.0,
+        "condition": "DemonCoreMeteors",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreBricksAnimation.bricks",
+        "speed": 1.0,
+        "condition": "DemonCoreBricks",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreLanceAnimation.lance",
+        "speed": 1.0,
+        "condition": "DemonCoreLance",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreGroundAnimation.impale",
+        "speed": 1.0,
+        "condition": "DemonCoreImpale",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreGroundAnimation.collapse",
+        "speed": 1.0,
+        "condition": "DemonCoreCollapse",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreGravityAnimation.gravity",
+        "speed": 1.0,
+        "condition": "DemonCoreGravity",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreGravityAnimation.shadows",
+        "speed": 1.0,
+        "condition": "DemonCoreShadows",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreNovaAnimation.nova",
+        "speed": 1.0,
+        "condition": "DemonCoreNova",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreGuardAnimation.cross",
+        "speed": 1.0,
+        "condition": "DemonCoreCross",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreLanceAnimation.blink",
+        "speed": 1.0,
+        "condition": "DemonCoreBlink",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCorePhaseTwoAnimation.phase_two",
+        "speed": 1.0,
+        "condition": "DemonCoreToPhaseTwo",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCorePhaseThreeAnimation.phase_three",
+        "speed": 1.0,
+        "condition": "DemonCoreToPhaseThree",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCorePhaseTwoAnimation.stagger",
+        "speed": 1.0,
+        "condition": "DemonCoreStagger",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreIntroAnimation.intro",
+        "speed": 1.0,
+        "condition": "DemonCoreIntro",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreDeathAnimation.death",
+        "speed": 1.0,
+        "condition": "DemonCoreDeath",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreGripAnimation.combo_grip",
+        "speed": 1.0,
+        "condition": "DemonCoreComboGrip",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreGripAnimation.stomp_grip",
+        "speed": 1.0,
+        "condition": "DemonCoreStompGrip",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreGripAnimation.leap_grip",
+        "speed": 1.0,
+        "condition": "DemonCoreLeapGrip",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreGripAnimation.guard_grip",
+        "speed": 1.0,
+        "condition": "DemonCoreGuardGrip",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreGripAnimation.counter_grip",
+        "speed": 1.0,
+        "condition": "DemonCoreCounterGrip",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreGripAnimation.beam_grip",
+        "speed": 1.0,
+        "condition": "DemonCoreBeamGrip",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreGripAnimation.meteors_grip",
+        "speed": 1.0,
+        "condition": "DemonCoreMeteorsGrip",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreGripAnimation.bricks_grip",
+        "speed": 1.0,
+        "condition": "DemonCoreBricksGrip",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:DemonCoreGripAnimation.stagger_grip",
+        "speed": 1.0,
+        "condition": "DemonCoreStaggerGrip",
+        "walking": false,
+        "amplitude": 1.0
+      }
+    ],
+    "modelWidth": 3.4,
+    "modelHeight": 7.6,
+    "modelShadowSize": 2.6,
+    "mountedYOffset": 0.0,
+    "hasSpawnEgg": true,
+    "spawnEggBaseColor": {
+      "value": -1,
+      "falpha": 0.0
+    },
+    "spawnEggDotColor": {
+      "value": -1,
+      "falpha": 0.0
+    },
+    "spawnEggTexture": "demon_core_spawn_egg",
+    "creativeTabs": [
+      "CUSTOM:Uraniumcreativetab"
+    ],
+    "isBoss": true,
+    "bossBarColor": "BLUE",
+    "bossBarType": "PROGRESS",
+    "equipmentMainHand": "",
+    "equipmentOffHand": "",
+    "equipmentHelmet": "",
+    "equipmentBody": "",
+    "equipmentLeggings": "",
+    "equipmentBoots": "",
+    "mobBehaviourType": "Mob",
+    "mobCreatureType": "UNDEFINED",
+    "attackStrength": 20,
+    "attackKnockback": 0.0,
+    "knockbackResistance": 1.0,
+    "movementSpeed": 0.3,
+    "stepHeight": 1.5,
+    "armorBaseValue": 0.0,
+    "trackingRange": 128,
+    "followRange": 64,
+    "health": 1024,
+    "xpAmount": 0,
+    "waterMob": false,
+    "breatheUnderwater": {
+      "fixedValue": true
+    },
+    "pushedByFluids": {
+      "fixedValue": false
+    },
+    "flyingMob": false,
+    "inventorySize": 9,
+    "inventoryStackSize": 99,
+    "disableCollisions": false,
+    "ridable": false,
+    "canControlForward": false,
+    "canControlStrafe": false,
+    "immuneToFire": true,
+    "immuneToArrows": false,
+    "immuneToFallDamage": true,
+    "immuneToCactus": true,
+    "immuneToDrowning": true,
+    "immuneToLightning": true,
+    "immuneToPotions": false,
+    "immuneToPlayer": false,
+    "immuneToExplosion": false,
+    "immuneToTrident": false,
+    "immuneToAnvil": false,
+    "immuneToWither": true,
+    "immuneToDragonBreath": false,
+    "mobDrop": "",
+    "livingSound": "",
+    "hurtSound": "entity.iron_golem.damage",
+    "deathSound": "entity.generic.death",
+    "stepSound": "entity.iron_golem.step",
+    "raidCelebrationSound": "",
+    "entityDataEntries": [
+      {
+        "min": -2147483648,
+        "max": 2147483647,
+        "name": "attack",
+        "type": "integer",
+        "value": 0
+      },
+      {
+        "min": -2147483648,
+        "max": 2147483647,
+        "name": "phase",
+        "type": "integer",
+        "value": 0
+      },
+      {
+        "min": -2147483648,
+        "max": 2147483647,
+        "name": "poise",
+        "type": "integer",
+        "value": 0
+      }
+    ],
+    "hasAI": true,
+    "aiBase": "(none)",
+    "aixml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"aitasks_container\" deletable=\"false\" x=\"40\" y=\"40\"></block></xml>",
+    "breedable": false,
+    "tameable": false,
+    "breedTriggerItems": [],
+    "ranged": false,
+    "rangedAttackItem": "",
+    "rangedItemType": "Default item",
+    "rangedAttackInterval": 20,
+    "rangedAttackRadius": 10.0,
+    "spawnThisMob": false,
+    "doesDespawnWhenIdle": false,
+    "spawningProbability": 20,
+    "mobSpawningType": "monster",
+    "minNumberOfMobsPerGroup": 4,
+    "maxNumberOfMobsPerGroup": 4,
+    "restrictionBiomes": [],
+    "spawnInDungeons": false,
+    "raidSpawnsCount": [
+      4,
+      3,
+      3,
+      4,
+      4,
+      4,
+      2
+    ],
+    "sensitiveToVibration": false,
+    "vibrationalEvents": [],
+    "vibrationSensitivityRadius": {
+      "fixedValue": 7.0
+    }
+  }
+}

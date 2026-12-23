@@ -1,0 +1,39 @@
+{
+  "_fv": 89,
+  "_type": "tool",
+  "definition": {
+    "toolType": "Sword",
+    "renderType": 1,
+    "blockingRenderType": 0,
+    "texture": "slotin_screwdriver",
+    "customModelName": "slotin_screwdriver:default",
+    "blockingModelName": "Normal blocking",
+    "guiTexture": "",
+    "name": "Slotin's Screwdriver",
+    "rarity": "EPIC",
+    "specialInformation": {
+      "fixedValue": [
+        "Right click: Cherenkov beam (4 s cooldown)",
+        "Sneak + right click: blink"
+      ]
+    },
+    "creativeTabs": [
+      "CUSTOM:Uraniumcreativetab"
+    ],
+    "efficiency": 18.0,
+    "attackSpeed": 1.5,
+    "enchantability": 84,
+    "damageVsEntity": 38.0,
+    "usageCount": 8192,
+    "glowCondition": {
+      "fixedValue": false
+    },
+    "repairItems": [],
+    "immuneToFire": true,
+    "blockDropsTier": "DIAMOND",
+    "blocksAffected": [],
+    "attributeModifiers": [],
+    "stayInGridWhenCrafting": false,
+    "damageOnCrafting": false
+  }
+}

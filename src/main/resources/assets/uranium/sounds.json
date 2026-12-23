@@ -30,5 +30,45 @@
         "stream": true
       }
     ]
+  },
+  "ground_zero": {
+    "sounds": [
+      {
+        "name": "uranium:ground_zero",
+        "stream": true
+      }
+    ]
+  },
+  "rufus_requiem": {
+    "sounds": [
+      {
+        "name": "uranium:rufus_requiem",
+        "stream": true
+      }
+    ]
+  },
+  "rufus_phase1": {
+    "sounds": [
+      {
+        "name": "uranium:rufus_phase1",
+        "stream": true
+      }
+    ]
+  },
+  "rufus_phase2": {
+    "sounds": [
+      {
+        "name": "uranium:rufus_phase2",
+        "stream": true
+      }
+    ]
+  },
+  "rufus_phase3": {
+    "sounds": [
+      {
+        "name": "uranium:rufus_phase3",
+        "stream": true
+      }
+    ]
   }
 }

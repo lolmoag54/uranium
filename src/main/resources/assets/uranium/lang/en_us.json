@@ -65,8 +65,6 @@
   "advancements.weneeareactornow.title": "We need a reactor now ?",
   "advancements.weneeareactornow.descr": "craft a reactor",
   "item.uranium.reinforcedconcrete": "Reinforced concrete",
-  "gui.uranium.leadcraftingtable_gui.label_lead_crafting_table": "lead crafting table",
-  "item.uranium.leadcraftingtable": "Lead crafting table",
   "item.uranium.leadore": "Leadore",
   "item.uranium.uranium_pickaxe": "Uranium Pickaxe",
   "item.uranium.uranium_axe": "Uranium Axe",
@@ -513,6 +511,5 @@
   "item.uranium.meltdown_sigil": "Meltdown Sigil",
   "item.uranium.meltdown_sigil.description_1": "Bring armor, food and room to dodge.",
   "item.uranium.meltdown_sigil.description_0": "Use on the ground, in the open, to call Vaelkor.",
-  "item.uranium.radiumingot": "Radiumingot",
-  "item.uranium.isolatedradiumingot": "Isolatedradiumingot"
+  "block.uranium.critical_assembly": "Critical Assembly"
 }

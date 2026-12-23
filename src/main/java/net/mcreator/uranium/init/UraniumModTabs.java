@@ -79,7 +79,6 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.ZICRON.get());
 				tabData.accept(UraniumModBlocks.ZICRON_ORE.get().asItem());
 				tabData.accept(UraniumModBlocks.REINFORCEDCONCRETE.get().asItem());
-				tabData.accept(UraniumModBlocks.LEADCRAFTINGTABLE.get().asItem());
 				tabData.accept(UraniumModBlocks.LEADORE.get().asItem());
 				tabData.accept(UraniumModItems.URANIUM_ARMOR_HELMET.get());
 				tabData.accept(UraniumModItems.URANIUM_ARMOR_CHESTPLATE.get());
@@ -138,6 +137,10 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.VAELKOR_GREATSWORD.get());
 				tabData.accept(UraniumModItems.FUSION_BEACON.get());
 				tabData.accept(UraniumModItems.MELTDOWN_SIGIL.get());
+				tabData.accept(UraniumModItems.SLEEPING_CORE.get());
+				tabData.accept(UraniumModBlocks.CRITICAL_ASSEMBLY.get().asItem());
+				tabData.accept(UraniumModItems.DEMON_CORE_SPAWN_EGG.get());
+				tabData.accept(UraniumModItems.SLOTIN_SCREWDRIVER.get());
 			}).withTabsBefore(RADIUMCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> POLONIUM = REGISTRY.register("polonium",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.polonium")).icon(() -> new ItemStack(UraniumModItems.PLUTONIUMCORE.get())).displayItems((parameters, tabData) -> {

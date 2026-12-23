@@ -28,7 +28,6 @@ public class UraniumModMenus {
 	public static final DeferredHolder<MenuType<?>, MenuType<XRFanalyserguiMenu>> XR_FANALYSERGUI = REGISTRY.register("xr_fanalysergui", () -> IMenuTypeExtension.create(XRFanalyserguiMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<CentrifugeguiMenu>> CENTRIFUGEGUI = REGISTRY.register("centrifugegui", () -> IMenuTypeExtension.create(CentrifugeguiMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<CrusherguiMenu>> CRUSHERGUI = REGISTRY.register("crushergui", () -> IMenuTypeExtension.create(CrusherguiMenu::new));
-	public static final DeferredHolder<MenuType<?>, MenuType<LeadcraftingtableGuiMenu>> LEADCRAFTINGTABLE_GUI = REGISTRY.register("leadcraftingtable_gui", () -> IMenuTypeExtension.create(LeadcraftingtableGuiMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<ReactorcontrolguiMenu>> REACTORCONTROLGUI = REGISTRY.register("reactorcontrolgui", () -> IMenuTypeExtension.create(ReactorcontrolguiMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<CoolingpoolguiMenu>> COOLINGPOOLGUI = REGISTRY.register("coolingpoolgui", () -> IMenuTypeExtension.create(CoolingpoolguiMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<ReprocessingplantguiMenu>> REPROCESSINGPLANTGUI = REGISTRY.register("reprocessingplantgui", () -> IMenuTypeExtension.create(ReprocessingplantguiMenu::new));

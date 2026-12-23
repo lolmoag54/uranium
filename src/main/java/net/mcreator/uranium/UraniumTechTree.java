@@ -47,13 +47,13 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.inventory.Slot;
+import net.mcreator.uranium.init.UraniumModKeyMappings;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -72,7 +72,7 @@ import org.joml.Vector3f;
 
 /**
  * ARBRE TECHNOLOGIQUE URANIUM — UN SEUL FICHIER (MC 26.1 / NeoForge 26.1).
- * Place dans src/main/java/net/mcreator/uranium/. Touche K en jeu + bouton ☢ dans l'inventaire.
+ * Place dans src/main/java/net/mcreator/uranium/. Touche configurable (Techtree key, K par defaut) + bouton ☢ dans l'inventaire.
  * Aucune modification de la classe principale MCreator.
  * Inspiré de SQ-Nuclear (MIT, (c) 2026 SideQuestChris).
  */
@@ -254,7 +254,6 @@ public final class UraniumTechTree {
             add("lead", "lingotdeplomb", "Lead ingot", "Smelted lead.", 2, 0, METAL, SYS_METALS, "leadore");
             add("nugget", "pepitedeplomb", "Lead nugget", "Small piece of lead.", 3, 0, METAL, SYS_METALS, "lead");
             add("lead_block", "blockdeplomb", "Lead block", "Compact block of lead ingots.", 3, 1, METAL, SYS_METALS, "lead");
-            add("lead_table", "leadcraftingtable", "Lead crafting table", "Crafting station with its own recipes.", 3, 2, MACHINE, SYS_METALS, "lead");
             add("concrete", "reinforcedconcrete", "Reinforced concrete", "Reactor shielding.", 4, 13, METAL, SYS_URANIUM, "lead");
 
             add("coolantpipe", "coolantpipe", "Coolant pipe", "Carries coolant to the reactor.", 2, 15, MACHINE, SYS_URANIUM, "steel");
@@ -373,17 +372,17 @@ public final class UraniumTechTree {
             add("dioxide", "plutoniumdioxide", "Plutonium dioxide", "PuO2 powder. For MOX fuel or cores.", 17, 11, NUCLEAIRE, SYS_PLUTONIUM, "calcination");
             add("mox", "moxfuelrod", "MOX fuel rod", "Reactor fuel: +50% power, runs hotter.", 18, 12, NUCLEAIRE, SYS_PLUTONIUM, "dioxide", "fuelrod");
             add("core", "plutoniumcore", "Plutonium core", "Fissile core.", 18, 10, NUCLEAIRE, SYS_PLUTONIUM, "dioxide");
+            // Boss final (2026-12-22) : Rufus, the Demon Core (moteur : UraniumRufus, dimension : UraniumGroundZero).
+            bonus("critical_assembly", "critical_assembly", "Critical assembly", "Place it, right click with a Plutonium core to arm it, then again to leave for Ground Zero. You can come back for free until Rufus falls.", 19, 10, NUCLEAIRE, SYS_PLUTONIUM, "core");
+            bonusKill("rufus", "demon_core_spawn_egg", "Rufus, the Demon Core", "Final boss, in Ground Zero. Three phases. Hide behind the lead monoliths when it says so, and stand in a blue circle when gravity turns.", 20, 10, NUCLEAIRE, SYS_PLUTONIUM, "demon_core", "critical_assembly");
+            bonus("slotin_screwdriver", "slotin_screwdriver", "Slotin's screwdriver", "Dropped by Rufus. Right click: Cherenkov beam. Sneak + right click: blink.", 21, 9, EQUIPEMENT, SYS_PLUTONIUM, "rufus");
+            bonus("sleeping_core", "sleeping_core", "Sleeping core", "Dropped by Rufus. Whoever carries it is immune to radiation.", 21, 11, NUCLEAIRE, SYS_PLUTONIUM, "rufus");
 
             // --- Procédés des machines ---
             addManual("th_raw", new Recipe("Mining", "minecraft:stone_pickaxe", List.of(ing("thoriumore", 1)), 1, 0,
                     "Thorium ore: stone, Y -16 to 80. Stone pickaxe or better.", 0, 0, List.of()));
             addManual("th_raw", new Recipe("Mining", "minecraft:stone_pickaxe", List.of(ing("thoriumore_deepslate", 1)), 1, 0,
                     "Deepslate thorium ore: below Y 0.", 0, 0, List.of()));
-            // Table de plomb : seule recette, codee dans la procedure Reactorcraftingrecipe.
-            String rb = "uranium:reinforcedconcrete", rw = "minecraft:water_bucket", ru = "uranium:enricheduranium", rp = "uranium:lingotdeplomb";
-            addManual("reactor", new Recipe("Lead crafting table", "uranium:leadcraftingtable",
-                    List.of(new Ing(rb, 8), new Ing(rw, 4), new Ing(ru, 2), new Ing(rp, 2)), 1, 0, "Exact pattern. The water buckets are used up.", 4, 4,
-                    List.of(rb, rb, rb, rb, rw, ru, rp, rw, rw, rp, ru, rw, rb, rb, rb, rb)));
             process("th_conc", "th_grinder", 1, "5 seconds per item. No energy needed.", ing("rawthorium", 1));
             process("th_conc", "th_grinder", 1, "Monazite sand works too (5 seconds).", ing("monazitesand", 1));
             process("th_solution", "th_vat", 1, "8 seconds. No energy needed.", ing("thoriumconcentrate", 1), ing("leachingreagent", 1));
@@ -436,6 +435,8 @@ public final class UraniumTechTree {
                     drop("vaelkor_greatsword", 1, 1, 100), drop("enricheduranium", 8, 8, 100), drop("fuelrod", 2, 2, 100));
             mob("thoriumboss", "Thorium-Uranium link", "thoriumboss_spawn_egg", "Boss. Called with a fusion beacon.",
                     drop("enricheduranium", 4, 4, 100));
+            mob("demon_core", "Rufus, the Demon Core", "demon_core_spawn_egg", "Final boss. Sleeps in Ground Zero, reached with a critical assembly.",
+                    drop("slotin_screwdriver", 1, 1, 100), drop("sleeping_core", 1, 1, 100), drop("plutoniumcore", 4, 4, 100), drop("enricheduranium", 24, 24, 100));
         }
 
         private static int off(TechSystem s) {
@@ -636,7 +637,7 @@ public final class UraniumTechTree {
             "enricheduraniumrecipe", "fuelrodrecipe", "nuggettoingot_lead",
             "ingottoblock_lead", "yellowcakerecipe", "fluorrecipe",
             "zicroniumrecipe", "uranium_pellet_recipe", "reinforcedconcreterecipe",
-            "leadcraftingtablerecipe", "uranium_pickaxe_recipe", "uranium_axe_recipe",
+            "uranium_pickaxe_recipe", "uranium_axe_recipe",
             "uranium_sword_recipe", "uranium_shovel_recipe", "uranium_hoe_recipe",
             "uranium_armor_helmet_recipe", "uranium_armor_chestplate_recipe",
             "uranium_armor_leggings_recipe", "uranium_armor_boots_recipe",
@@ -669,7 +670,7 @@ public final class UraniumTechTree {
             "bismuth_target_recipe", "poloniumingottoblock_recipe", "poloniumblocktoingot_recipe",
             "polonium_armor_helmet_recipe", "polonium_armor_body_recipe", "polonium_armor_leggings_recipe", "polonium_armor_boots_recipe",
             "polonium_pickaxe_recipe", "polonium_axe_recipe", "polonium_sword_recipe", "polonium_shovel_recipe", "polonium_hoe_recipe",
-            "meltdown_sigil_recipe", "fusion_beacon_recipe", // 2026-12-22 : objets d'invocation des boss
+            "meltdown_sigil_recipe", "fusion_beacon_recipe", "critical_assembly_recipe", // 2026-12-22 : objets d'invocation des boss
             "irradiationchannel_recipe", "poloniumdissolver_recipe", "depositioncell_recipe", "sublimationfurnace_recipe",
             // 2026-12-14 : plastique (UM-8)
             "asphalt_recipe", "plasticblock_recipe", "plasticblocktosheet_recipe", "polymerizationcatalyst_recipe", "geigercounter_recipe",
@@ -1151,7 +1152,7 @@ public final class UraniumTechTree {
             public static void onKill(LivingDeathEvent e) {
                 String type = BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType()).toString();
                 // Boss : tous les joueurs du combat sont credites, pas seulement celui qui donne le dernier coup.
-                if (TechTree.full("thoriumboss").equals(type) || TechTree.full("vaelkor").equals(type)) {
+                if (TechTree.full("thoriumboss").equals(type) || TechTree.full("vaelkor").equals(type) || TechTree.full("demon_core").equals(type)) {
                     for (ServerPlayer pl : e.getEntity().level().getEntitiesOfClass(ServerPlayer.class, e.getEntity().getBoundingBox().inflate(48.0))) if (!pl.isSpectator()) credit(pl, type);
                 } else if (e.getSource().getEntity() instanceof ServerPlayer p) credit(p, type);
             }
@@ -1220,8 +1221,8 @@ public final class UraniumTechTree {
     }
 
     public static final class TechTreeClient {
-        static final KeyMapping KEY = new KeyMapping("key." + TechTree.MODID + ".tech_tree",
-                InputConstants.KEY_K, KeyMapping.Category.MISC);
+        // Touche configurable dans MCreator : element Techtreekey (categorie Inventaire, K par defaut).
+        static final KeyMapping KEY = UraniumModKeyMappings.TECHTREEKEY;
 
         private static Button invButton;
         private static Screen invOwner;
@@ -1248,12 +1249,6 @@ public final class UraniumTechTree {
                 }
             }
             return new int[] { (s.width - 176) / 2 + 130, ry - 1 };
-        }
-
-        @EventBusSubscriber(modid = TechTree.MODID, value = Dist.CLIENT)
-        public static final class ModBus {
-            @SubscribeEvent
-            public static void keys(RegisterKeyMappingsEvent e) { e.register(KEY); }
         }
 
         @EventBusSubscriber(modid = TechTree.MODID, value = Dist.CLIENT)
@@ -2161,7 +2156,7 @@ public final class UraniumTechTree {
             if (k == InputConstants.KEY_B) { replayBuild(); return true; }
             if (k == InputConstants.KEY_N) { guideNext(); return true; }
             if (k == InputConstants.KEY_M) { openAlmanac(null); return true; }
-            if (k == InputConstants.KEY_K || k == InputConstants.KEY_E || TechTreeClient.KEY.matches(e)) { onClose(); return true; }
+            if (k == InputConstants.KEY_E || TechTreeClient.KEY.matches(e)) { onClose(); return true; }
             if (k == InputConstants.KEY_F) { searchFocused = true; searchQuery = ""; skipChar = true; return true; }
             if (k == InputConstants.KEY_O) { toggleOverview(); return true; }
             if (k == InputConstants.KEY_BACKSPACE && selected != null) { back(); return true; }
@@ -3607,7 +3602,7 @@ public final class UraniumTechTree {
                 Draw.round(g, dx, top, dx + dw, bottom, Draw.alpha(TechTreeScreen.PANEL_LINE, open));
                 Draw.round(g, dx + 1, top + 1, dx + dw - 1, bottom - 1, Draw.alpha(TechTreeScreen.PANEL, 0.97f * open));
                 int cx = dx + 12 + slide, cy = top + 12;
-                boolean boss = mob.id().equals("thoriumboss") || mob.id().equals("vaelkor");
+                boolean boss = mob.id().equals("thoriumboss") || mob.id().equals("vaelkor") || mob.id().equals("demon_core");
                 boolean big = dw >= 232 && bottom - cy >= 140;
                 int pw = big ? Math.min(106, Math.max(76, dw / 3)) : 40;
                 int ph = big ? Math.min(112, Math.max(84, bottom - cy - 92)) : 40;
@@ -3749,7 +3744,7 @@ public final class UraniumTechTree {
         @Override public boolean keyPressed(KeyEvent e) {
             int k = e.key();
             k = Draw.letter(e);
-            if (k == InputConstants.KEY_M || k == InputConstants.KEY_K || k == InputConstants.KEY_E) { onClose(); return true; }
+            if (k == InputConstants.KEY_M || k == InputConstants.KEY_E || TechTreeClient.KEY.matches(e)) { onClose(); return true; }
             if (k == InputConstants.KEY_UP) { select(sel - 1); return true; }
             if (k == InputConstants.KEY_DOWN) { select(sel + 1); return true; }
             return super.keyPressed(e);
@@ -4165,7 +4160,7 @@ public final class UraniumTechTree {
         @Override public boolean keyPressed(KeyEvent e) {
             int k = Draw.letter(e);
             if (k == InputConstants.KEY_BACKSPACE) { back(); return true; }
-            if (k == InputConstants.KEY_C || k == InputConstants.KEY_K || k == InputConstants.KEY_E) { onClose(); return true; }
+            if (k == InputConstants.KEY_C || k == InputConstants.KEY_E || TechTreeClient.KEY.matches(e)) { onClose(); return true; }
             if (k == InputConstants.KEY_LEFT) { pick(idx - 1); return true; }
             if (k == InputConstants.KEY_RIGHT) { pick(idx + 1); return true; }
             if (k == InputConstants.KEY_UP) { change(1); return true; }
@@ -5738,7 +5733,7 @@ public final class UraniumTechTree {
         @Override public boolean keyPressed(KeyEvent e) {
             int k = Draw.letter(e);
             if (closing) return true;
-            if (k == InputConstants.KEY_P || k == InputConstants.KEY_K) { onClose(); return true; }
+            if (k == InputConstants.KEY_P || TechTreeClient.KEY.matches(e)) { onClose(); return true; }
             if (k == InputConstants.KEY_C) { openRecipe(); return true; }
             if (k == InputConstants.KEY_PAGEDOWN) { cycleGuide(1); return true; }
             if (k == InputConstants.KEY_PAGEUP) { cycleGuide(-1); return true; }

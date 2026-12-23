@@ -9,9 +9,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.core.registries.Registries;
 
 public class UraniumAxeItem extends AxeItem {
-	private static final ToolMaterial TOOL_MATERIAL = new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 3072, 18f, 0, 84, TagKey.create(Registries.ITEM, Identifier.parse("uranium:uranium_axe_repair_items")));
+	private static final ToolMaterial TOOL_MATERIAL = new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 2000, 9f, 0, 15, TagKey.create(Registries.ITEM, Identifier.parse("uranium:uranium_axe_repair_items")));
 
 	public UraniumAxeItem(Item.Properties properties) {
-		super(TOOL_MATERIAL, 23f, 14f, properties);
+		super(TOOL_MATERIAL, 9f, -3f, properties);
 	}
 }

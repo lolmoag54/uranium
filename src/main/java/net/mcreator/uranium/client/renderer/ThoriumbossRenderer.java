@@ -21,6 +21,7 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.animation.AnimationDefinition;
 
+import net.mcreator.uranium.procedures.ThoriumbossShadeProcedure;
 import net.mcreator.uranium.procedures.ThoriumbossGlowProcedure;
 import net.mcreator.uranium.entity.ThoriumbossEntity;
 import net.mcreator.uranium.client.model.animations.LienThoriumUraniumAnimation;
@@ -67,6 +68,16 @@ public class ThoriumbossRenderer extends MobRenderer<ThoriumbossEntity, LivingEn
 	@Override
 	public Identifier getTextureLocation(LivingEntityRenderState state) {
 		return entityTexture;
+	}
+
+	@Override
+	protected boolean isBodyVisible(LivingEntityRenderState state) {
+		Entity entity = state.getRenderData(ENTITY_KEY);
+		Level world = entity.level();
+		double x = entity.getX();
+		double y = entity.getY();
+		double z = entity.getZ();
+		return !ThoriumbossShadeProcedure.execute(entity);
 	}
 
 	private static final class AnimatedModel extends ModelLienThoriumUranium {

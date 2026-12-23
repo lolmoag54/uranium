@@ -21,6 +21,7 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.animation.AnimationDefinition;
 
+import net.mcreator.uranium.procedures.VaelkorShadeProcedure;
 import net.mcreator.uranium.procedures.VaelkorPhaseTwoProcedure;
 import net.mcreator.uranium.procedures.VaelkorPhaseOneProcedure;
 import net.mcreator.uranium.entity.VaelkorEntity;
@@ -83,6 +84,16 @@ public class VaelkorRenderer extends MobRenderer<VaelkorEntity, LivingEntityRend
 	@Override
 	public Identifier getTextureLocation(LivingEntityRenderState state) {
 		return entityTexture;
+	}
+
+	@Override
+	protected boolean isBodyVisible(LivingEntityRenderState state) {
+		Entity entity = state.getRenderData(ENTITY_KEY);
+		Level world = entity.level();
+		double x = entity.getX();
+		double y = entity.getY();
+		double z = entity.getZ();
+		return !VaelkorShadeProcedure.execute(entity);
 	}
 
 	private static final class AnimatedModel extends ModelVaelkor {

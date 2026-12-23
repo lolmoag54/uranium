@@ -20,6 +20,7 @@ import net.minecraft.core.registries.Registries;
 import net.mcreator.uranium.entity.VaelkorEntity;
 import net.mcreator.uranium.entity.ThoriumbossEntity;
 import net.mcreator.uranium.entity.PoissonchatteEntity;
+import net.mcreator.uranium.entity.DemonCoreEntity;
 import net.mcreator.uranium.entity.CrystalstagEntity;
 import net.mcreator.uranium.UraniumMod;
 
@@ -42,6 +43,10 @@ public class UraniumModEntities {
 			EntityType.Builder.<VaelkorEntity>of(VaelkorEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(96).setUpdateInterval(3).fireImmune()
 
 					.notInPeaceful().sized(1.7f, 4f));
+	public static final DeferredHolder<EntityType<?>, EntityType<DemonCoreEntity>> DEMON_CORE = register("demon_core",
+			EntityType.Builder.<DemonCoreEntity>of(DemonCoreEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(3).fireImmune()
+
+					.notInPeaceful().sized(3.4f, 7.6f));
 
 	// Start of user code block custom entities
 	// End of user code block custom entities
@@ -55,6 +60,7 @@ public class UraniumModEntities {
 		CrystalstagEntity.init(event);
 		ThoriumbossEntity.init(event);
 		VaelkorEntity.init(event);
+		DemonCoreEntity.init(event);
 	}
 
 	@SubscribeEvent
@@ -63,5 +69,6 @@ public class UraniumModEntities {
 		event.put(CRYSTALSTAG.get(), CrystalstagEntity.createAttributes().build());
 		event.put(THORIUMBOSS.get(), ThoriumbossEntity.createAttributes().build());
 		event.put(VAELKOR.get(), VaelkorEntity.createAttributes().build());
+		event.put(DEMON_CORE.get(), DemonCoreEntity.createAttributes().build());
 	}
 }

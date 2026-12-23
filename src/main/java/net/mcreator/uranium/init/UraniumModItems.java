@@ -18,6 +18,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.BlockItem;
 
 import net.mcreator.uranium.item.*;
+import net.mcreator.uranium.block.CriticalAssemblyBlock;
 import net.mcreator.uranium.UraniumMod;
 
 import java.util.function.Function;
@@ -74,7 +75,6 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> ZICRON;
 	public static final DeferredItem<Item> ZICRON_ORE;
 	public static final DeferredItem<Item> REINFORCEDCONCRETE;
-	public static final DeferredItem<Item> LEADCRAFTINGTABLE;
 	public static final DeferredItem<Item> LEADORE;
 	public static final DeferredItem<Item> URANIUM_PICKAXE;
 	public static final DeferredItem<Item> URANIUM_AXE;
@@ -257,6 +257,10 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> MELTDOWN_SIGIL;
 	public static final DeferredItem<Item> RADIUMINGOT;
 	public static final DeferredItem<Item> ISOLATEDRADIUMINGOT;
+	public static final DeferredItem<Item> SLEEPING_CORE;
+	public static final DeferredItem<Item> CRITICAL_ASSEMBLY;
+	public static final DeferredItem<Item> DEMON_CORE_SPAWN_EGG;
+	public static final DeferredItem<Item> SLOTIN_SCREWDRIVER;
 	static {
 		INVALIDRADIFEROUSCAPSULE = register("invalidradiferouscapsule", InvalidradiferouscapsuleItem::new);
 		STEEL = register("steel", SteelItem::new);
@@ -307,7 +311,6 @@ public class UraniumModItems {
 		ZICRON = register("zicron", ZicronItem::new);
 		ZICRON_ORE = block(UraniumModBlocks.ZICRON_ORE);
 		REINFORCEDCONCRETE = block(UraniumModBlocks.REINFORCEDCONCRETE);
-		LEADCRAFTINGTABLE = block(UraniumModBlocks.LEADCRAFTINGTABLE);
 		LEADORE = block(UraniumModBlocks.LEADORE);
 		URANIUM_PICKAXE = register("uranium_pickaxe", UraniumPickaxeItem::new);
 		URANIUM_AXE = register("uranium_axe", UraniumAxeItem::new);
@@ -490,6 +493,10 @@ public class UraniumModItems {
 		MELTDOWN_SIGIL = register("meltdown_sigil", MeltdownSigilItem::new);
 		RADIUMINGOT = register("radiumingot", RadiumingotItem::new);
 		ISOLATEDRADIUMINGOT = register("isolatedradiumingot", IsolatedradiumingotItem::new);
+		SLEEPING_CORE = register("sleeping_core", SleepingCoreItem::new);
+		CRITICAL_ASSEMBLY = register("critical_assembly", properties -> new CriticalAssemblyBlock.Item(properties.fireResistant()));
+		DEMON_CORE_SPAWN_EGG = register("demon_core_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(UraniumModEntities.DEMON_CORE.get())));
+		SLOTIN_SCREWDRIVER = register("slotin_screwdriver", SlotinScrewdriverItem::new);
 	}
 
 	// Start of user code block custom items

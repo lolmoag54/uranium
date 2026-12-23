@@ -18,4 +18,9 @@ public class UraniumModSounds {
 	public static final DeferredHolder<SoundEvent, SoundEvent> VAELKOR_PHASE2 = REGISTRY.register("vaelkor_phase2", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "vaelkor_phase2")));
 	public static final DeferredHolder<SoundEvent, SoundEvent> THORIUM_PHASE2 = REGISTRY.register("thorium_phase2", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "thorium_phase2")));
 	public static final DeferredHolder<SoundEvent, SoundEvent> THORIUM_PHASE1 = REGISTRY.register("thorium_phase1", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "thorium_phase1")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> GROUND_ZERO = REGISTRY.register("ground_zero", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "ground_zero")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> RUFUS_REQUIEM = REGISTRY.register("rufus_requiem", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "rufus_requiem")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> RUFUS_PHASE1 = REGISTRY.register("rufus_phase1", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "rufus_phase1")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> RUFUS_PHASE2 = REGISTRY.register("rufus_phase2", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "rufus_phase2")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> RUFUS_PHASE3 = REGISTRY.register("rufus_phase3", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "rufus_phase3")));
 }
