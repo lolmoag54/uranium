@@ -259,6 +259,8 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> CAPACITOR;
 	public static final DeferredItem<Item> MACHINE_CASING;
 	public static final DeferredItem<Item> HYDRAULIC_PISTON;
+	public static final DeferredItem<Item> RADIUMINGOT;
+	public static final DeferredItem<Item> ISOLATEDRADIUMINGOT;
 	static {
 		DEMON_CORE_SPAWN_EGG = register("demon_core_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(UraniumModEntities.DEMON_CORE.get())));
 		SLOTIN_SCREWDRIVER = register("slotin_screwdriver", SlotinScrewdriverItem::new);
@@ -493,6 +495,8 @@ public class UraniumModItems {
 		CAPACITOR = register("capacitor", CapacitorItem::new);
 		MACHINE_CASING = register("machine_casing", MachineCasingItem::new);
 		HYDRAULIC_PISTON = register("hydraulic_piston", HydraulicPistonItem::new);
+		RADIUMINGOT = register("radiumingot", RadiumingotItem::new);
+		ISOLATEDRADIUMINGOT = register("isolatedradiumingot", IsolatedradiumingotItem::new);
 	}
 
 	// Start of user code block custom items

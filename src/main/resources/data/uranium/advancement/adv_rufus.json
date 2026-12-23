@@ -33,5 +33,5 @@
   "rewards": {
     "experience": 500
   },
-  "parent": "uranium:adv_critical_assembly"
+  "parent": "uranium:deleted_mod_element"
 }

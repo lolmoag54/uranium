@@ -11981,6 +11981,36 @@
         ]
       },
       "path": "~/computing"
+    },
+    {
+      "name": "Radiumingot",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radiumingot",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/radiumingot.json",
+          "src/main/java/net/mcreator/uranium/item/RadiumingotItem.java",
+          "src/main/resources/assets/uranium/items/radiumingot.json"
+        ]
+      },
+      "path": "~/minerais/Radium"
+    },
+    {
+      "name": "Isolatedradiumingot",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "isolatedradiumingot",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/IsolatedradiumingotItem.java",
+          "src/main/resources/assets/uranium/models/item/isolatedradiumingot.json",
+          "src/main/resources/assets/uranium/items/isolatedradiumingot.json"
+        ]
+      },
+      "path": "~/minerais/Radium"
     }
   ],
   "variable_elements": [
@@ -12116,8 +12146,9 @@
       "~SlotinScrewdriver@CUSTOM:SlotinScrewdriver"
     ],
     "BLOCKS:minecraft:mineable/pickaxe": [
-      "~PatternEncoder@CUSTOM:PatternEncoder",
       "~Shaper@CUSTOM:Shaper",
+      "~CriticalAssembly@CUSTOM:CriticalAssembly",
+      "~PatternEncoder@CUSTOM:PatternEncoder",
       "~CraftingAssembler@CUSTOM:CraftingAssembler",
       "~Bismuthiniteore@CUSTOM:Bismuthiniteore",
       "~Poloniumblock@CUSTOM:Poloniumblock",
@@ -12215,8 +12246,7 @@
       "~Grossebatterie@CUSTOM:Grossebatterie",
       "~Blockdeplomb@CUSTOM:Blockdeplomb",
       "~Rawuranium@CUSTOM:Rawuranium",
-      "~Centrifuge@CUSTOM:Centrifuge",
-      "~CriticalAssembly@CUSTOM:CriticalAssembly"
+      "~Centrifuge@CUSTOM:Centrifuge"
     ],
     "BLOCKS:minecraft:overworld_carver_replaceables": [
       "~Radioactivewasteland@Blocks.DIRT#0",
@@ -12841,23 +12871,15 @@
       "advancements.adv_meltdown_sigil.descr": "Craft a meltdown sigil",
       "advancements.adv_vaelkor.title": "Meltdown Contained",
       "advancements.adv_vaelkor.descr": "Defeat Vaelkor and take his greatsword",
-      "entity.uranium.demon_core": "Rufus, the Demon Core",
-      "item.uranium.demon_core_spawn_egg": "Rufus, the Demon Core Spawn Egg",
-      "item.uranium.slotin_screwdriver": "Slotin\u0027s Screwdriver",
-      "item.uranium.slotin_screwdriver.description_0": "Right click: Cherenkov beam (4 s cooldown)",
-      "item.uranium.slotin_screwdriver.description_1": "Sneak + right click: blink",
-      "item.uranium.sleeping_core": "Sleeping Core",
-      "item.uranium.sleeping_core.description_0": "Rufus, asleep. It drinks radiation:",
-      "item.uranium.sleeping_core.description_1": "whoever carries it is immune.",
       "block.uranium.critical_assembly": "Critical Assembly",
+      "item.uranium.critical_assembly": "Critical Assembly",
       "block.uranium.critical_assembly.description_0": "Right click with a Plutonium core to arm it, then again to leave for Ground Zero.",
       "block.uranium.critical_assembly.description_1": "Free to retry until Rufus falls.",
-      "advancements.adv_critical_assembly.title": "Tickling the Dragon\u0027s Tail",
-      "advancements.adv_critical_assembly.descr": "Build a critical assembly, and mind the screwdriver",
-      "advancements.adv_rufus.title": "The Core Sleeps",
-      "advancements.adv_rufus.descr": "Defeat Rufus, the Demon Core",
-      "biome.uranium.ashen_plain": "Ashen Plain",
-      "item.uranium.critical_assembly": "Critical Assembly"
+      "entity.uranium.demon_core": "Rufus, the Demon Core",
+      "item.uranium.demon_core_spawn_egg": "Rufus, the Demon Core Spawn Egg",
+      "item.uranium.sleeping_core.description_0": "Rufus, asleep. It drinks radiation:",
+      "item.uranium.sleeping_core.description_1": "whoever carries it is immune.",
+      "item.uranium.sleeping_core": "Sleeping Core"
     }
   },
   "metadata": {
@@ -12892,6 +12914,10 @@
         "children": [
           {
             "name": "coolant",
+            "children": []
+          },
+          {
+            "name": "Hot_Water_Extractor",
             "children": []
           },
           {
@@ -12930,7 +12956,15 @@
             "children": []
           },
           {
+            "name": "irradiation_chanmber",
+            "children": []
+          },
+          {
             "name": "plastique",
+            "children": []
+          },
+          {
+            "name": "polymerizaion",
             "children": []
           },
           {
@@ -12939,6 +12973,10 @@
           },
           {
             "name": "splitter",
+            "children": []
+          },
+          {
+            "name": "Steamcraker",
             "children": []
           },
           {
@@ -12958,11 +12996,23 @@
             "children": []
           },
           {
+            "name": "poloniumdisolver",
+            "children": []
+          },
+          {
+            "name": "distillation",
+            "children": []
+          },
+          {
             "name": "centrifuge",
             "children": []
           },
           {
             "name": "polonium",
+            "children": []
+          },
+          {
+            "name": "sublimation furnace",
             "children": []
           },
           {
@@ -12978,35 +13028,7 @@
             "children": []
           },
           {
-            "name": "Hot_Water_Extractor",
-            "children": []
-          },
-          {
-            "name": "sublimation furnace",
-            "children": []
-          },
-          {
-            "name": "poloniumdisolver",
-            "children": []
-          },
-          {
-            "name": "irradiation_chanmber",
-            "children": []
-          },
-          {
             "name": "deposition_cell",
-            "children": []
-          },
-          {
-            "name": "Steamcraker",
-            "children": []
-          },
-          {
-            "name": "distillation",
-            "children": []
-          },
-          {
-            "name": "polymerizaion",
             "children": []
           }
         ]
@@ -13044,6 +13066,10 @@
       {
         "name": "minerais",
         "children": [
+          {
+            "name": "plastic",
+            "children": []
+          },
           {
             "name": "Zicronium",
             "children": []
@@ -13107,10 +13133,6 @@
           {
             "name": "polonium",
             "children": []
-          },
-          {
-            "name": "plastic",
-            "children": []
           }
         ]
       },
@@ -13130,15 +13152,15 @@
             "children": []
           },
           {
+            "name": "demon_core",
+            "children": []
+          },
+          {
             "name": "thorium_boss",
             "children": []
           },
           {
             "name": "vaelkor",
-            "children": []
-          },
-          {
-            "name": "demon_core",
             "children": []
           }
         ]
