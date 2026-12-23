@@ -1,84 +1,494 @@
 {
-  "format_version": "26.3",
-  "credit": "Made with Blockbench",
-  "texture_size": [
-    32,
-    32
-  ],
+  "format_version": "1.21.11",
+  "credit": "Radioteam",
   "elements": [
     {
-      "name": "joint",
+      "name": "raccord",
       "from": [
-        4.5,
-        1,
+        4.95,
+        4.95,
+        4.95
+      ],
+      "to": [
+        11.05,
+        11.05,
+        11.05
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8.0,
+          8.0,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            13.5,
+            2.1,
+            14.725,
+            3.325
+          ],
+          "texture": "#pipe_worn"
+        },
+        "south": {
+          "uv": [
+            14.75,
+            2.1,
+            15.975,
+            3.325
+          ],
+          "texture": "#pipe_worn"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            3.6,
+            1.225,
+            4.825
+          ],
+          "texture": "#pipe_worn"
+        },
+        "east": {
+          "uv": [
+            1.25,
+            3.6,
+            2.475,
+            4.825
+          ],
+          "texture": "#pipe_worn"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            3.6,
+            3.725,
+            4.825
+          ],
+          "texture": "#pipe_worn"
+        },
+        "down": {
+          "uv": [
+            3.75,
+            3.6,
+            4.975,
+            4.825
+          ],
+          "texture": "#pipe_worn"
+        }
+      }
+    },
+    {
+      "name": "raccord",
+      "from": [
+        5.4,
+        5.4,
         4.5
       ],
       "to": [
-        11.5,
-        8,
+        10.6,
+        10.6,
+        4.95
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8.0,
+          8.0,
+          4.725
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            2.075,
+            2.075
+          ],
+          "texture": "#pipe_worn"
+        },
+        "west": {
+          "uv": [
+            7.0,
+            6.05,
+            7.1,
+            7.1
+          ],
+          "texture": "#pipe_worn"
+        },
+        "east": {
+          "uv": [
+            7.125,
+            6.05,
+            7.225,
+            7.1
+          ],
+          "texture": "#pipe_worn"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            11.7,
+            2.55,
+            11.8
+          ],
+          "texture": "#pipe_worn"
+        },
+        "down": {
+          "uv": [
+            2.575,
+            11.7,
+            3.625,
+            11.8
+          ],
+          "texture": "#pipe_worn"
+        }
+      }
+    },
+    {
+      "name": "raccord",
+      "from": [
+        5.4,
+        5.4,
+        11.05
+      ],
+      "to": [
+        10.6,
+        10.6,
         11.5
       ],
       "rotation": {
         "angle": 0,
         "axis": "y",
         "origin": [
-          8,
-          4.5,
-          8
+          8.0,
+          8.0,
+          11.275
         ]
       },
       "faces": {
-        "north": {
-          "uv": [
-            8.5,
-            3,
-            12,
-            6.5
-          ],
-          "texture": "#pipe_worn"
-        },
-        "east": {
-          "uv": [
-            10,
-            1.5,
-            13.5,
-            5
-          ],
-          "texture": "#pipe_worn"
-        },
         "south": {
           "uv": [
-            10.5,
-            2,
-            14,
-            5.5
+            2.1,
+            0.0,
+            4.175,
+            2.075
           ],
           "texture": "#pipe_worn"
         },
         "west": {
           "uv": [
-            12.5,
-            3,
-            16,
-            6.5
+            7.25,
+            6.05,
+            7.35,
+            7.1
+          ],
+          "texture": "#pipe_worn"
+        },
+        "east": {
+          "uv": [
+            7.375,
+            6.05,
+            7.475,
+            7.1
           ],
           "texture": "#pipe_worn"
         },
         "up": {
           "uv": [
-            9.5,
-            1,
-            13,
-            4.5
+            3.65,
+            11.7,
+            4.7,
+            11.8
           ],
           "texture": "#pipe_worn"
         },
         "down": {
           "uv": [
-            12.5,
-            0,
-            16,
-            3.5
+            4.725,
+            11.7,
+            5.775,
+            11.8
+          ],
+          "texture": "#pipe_worn"
+        }
+      }
+    },
+    {
+      "name": "raccord",
+      "from": [
+        11.05,
+        5.4,
+        5.4
+      ],
+      "to": [
+        11.5,
+        10.6,
+        10.6
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          11.275,
+          8.0,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            6.05,
+            7.6,
+            7.1
+          ],
+          "texture": "#pipe_worn"
+        },
+        "south": {
+          "uv": [
+            7.625,
+            6.05,
+            7.725,
+            7.1
+          ],
+          "texture": "#pipe_worn"
+        },
+        "east": {
+          "uv": [
+            4.2,
+            0.0,
+            6.275,
+            2.075
+          ],
+          "texture": "#pipe_worn"
+        },
+        "up": {
+          "uv": [
+            7.75,
+            6.05,
+            7.85,
+            7.1
+          ],
+          "texture": "#pipe_worn"
+        },
+        "down": {
+          "uv": [
+            7.875,
+            6.05,
+            7.975,
+            7.1
+          ],
+          "texture": "#pipe_worn"
+        }
+      }
+    },
+    {
+      "name": "raccord",
+      "from": [
+        4.5,
+        5.4,
+        5.4
+      ],
+      "to": [
+        4.95,
+        10.6,
+        10.6
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          4.725,
+          8.0,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            6.05,
+            8.1,
+            7.1
+          ],
+          "texture": "#pipe_worn"
+        },
+        "south": {
+          "uv": [
+            8.125,
+            6.05,
+            8.225,
+            7.1
+          ],
+          "texture": "#pipe_worn"
+        },
+        "west": {
+          "uv": [
+            6.3,
+            0.0,
+            8.375,
+            2.075
+          ],
+          "texture": "#pipe_worn"
+        },
+        "up": {
+          "uv": [
+            8.25,
+            6.05,
+            8.35,
+            7.1
+          ],
+          "texture": "#pipe_worn"
+        },
+        "down": {
+          "uv": [
+            8.375,
+            6.05,
+            8.475,
+            7.1
+          ],
+          "texture": "#pipe_worn"
+        }
+      }
+    },
+    {
+      "name": "raccord",
+      "from": [
+        5.4,
+        11.05,
+        5.4
+      ],
+      "to": [
+        10.6,
+        11.5,
+        10.6
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8.0,
+          11.275,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            5.8,
+            11.7,
+            6.85,
+            11.8
+          ],
+          "texture": "#pipe_worn"
+        },
+        "south": {
+          "uv": [
+            6.875,
+            11.7,
+            7.925,
+            11.8
+          ],
+          "texture": "#pipe_worn"
+        },
+        "west": {
+          "uv": [
+            7.95,
+            11.7,
+            9.0,
+            11.8
+          ],
+          "texture": "#pipe_worn"
+        },
+        "east": {
+          "uv": [
+            9.025,
+            11.7,
+            10.075,
+            11.8
+          ],
+          "texture": "#pipe_worn"
+        },
+        "up": {
+          "uv": [
+            8.4,
+            0.0,
+            10.475,
+            2.075
+          ],
+          "texture": "#pipe_worn"
+        }
+      }
+    },
+    {
+      "name": "raccord",
+      "from": [
+        5.4,
+        4.5,
+        5.4
+      ],
+      "to": [
+        10.6,
+        4.95,
+        10.6
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8.0,
+          4.725,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            10.1,
+            11.7,
+            11.15,
+            11.8
+          ],
+          "texture": "#pipe_worn"
+        },
+        "south": {
+          "uv": [
+            11.175,
+            11.7,
+            12.225,
+            11.8
+          ],
+          "texture": "#pipe_worn"
+        },
+        "west": {
+          "uv": [
+            12.25,
+            11.7,
+            13.3,
+            11.8
+          ],
+          "texture": "#pipe_worn"
+        },
+        "east": {
+          "uv": [
+            13.325,
+            11.7,
+            14.375,
+            11.8
+          ],
+          "texture": "#pipe_worn"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            0.0,
+            12.575,
+            2.075
           ],
           "texture": "#pipe_worn"
         }
@@ -178,16 +588,21 @@
   },
   "groups": [
     {
-      "name": "joint",
+      "name": "raccord",
       "origin": [
         8,
         8,
         8
       ],
-      "scope": 0,
       "color": 0,
       "children": [
-        0
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
       ]
     }
   ]

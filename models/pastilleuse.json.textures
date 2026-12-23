@@ -3,7 +3,7 @@
     "default": {
       "name": "default",
       "map": {
-        "1": "pastilleuse"
+        "0": "pastilleuse"
       }
     }
   }

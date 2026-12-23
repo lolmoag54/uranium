@@ -45,6 +45,10 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.RAWRADIUMORE.get());
 				tabData.accept(UraniumModItems.RADIUMINGOT.get());
 				tabData.accept(UraniumModItems.ISOLATEDRADIUMINGOT.get());
+				tabData.accept(UraniumModItems.MINUTE_HAND.get());
+				tabData.accept(UraniumModItems.STOPPED_WATCH.get());
+				tabData.accept(UraniumModItems.WINDING_KEY.get());
+				tabData.accept(UraniumModItems.ORLOGAR_SPAWN_EGG.get());
 			}).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> URANIUMCREATIVETAB = REGISTRY.register("uraniumcreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.uraniumcreativetab")).icon(() -> new ItemStack(UraniumModItems.ENRICHEDURANIUM.get())).displayItems((parameters, tabData) -> {
@@ -157,6 +161,15 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModBlocks.COOLINGPOOL.get().asItem());
 				tabData.accept(UraniumModBlocks.REPROCESSINGPLANT.get().asItem());
 				tabData.accept(UraniumModBlocks.CALCINATIONFURNACE.get().asItem());
+				tabData.accept(UraniumModBlocks.PLUTONIUMBLOCK.get().asItem());
+				tabData.accept(UraniumModItems.PURIFIEDPLUTONIUM.get());
+				tabData.accept(UraniumModBlocks.PLUTONIUMPURIFIER.get().asItem());
+				tabData.accept(UraniumModItems.MOXPELLET.get());
+				tabData.accept(UraniumModBlocks.MOXFABRICATOR.get().asItem());
+				tabData.accept(UraniumModItems.PLUTONIUMCOMPONENT.get());
+				tabData.accept(UraniumModItems.PLUTONIUMINGOT.get());
+				tabData.accept(UraniumModItems.URANIUMDIOXIDE.get());
+				tabData.accept(UraniumModBlocks.PLUTONIUMFOUNDRY.get().asItem());
 			}).withTabsBefore(URANIUMCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> URANIUMSTORAGE = REGISTRY.register("uraniumstorage",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.uraniumstorage")).icon(() -> new ItemStack(UraniumModBlocks.STORAGE_TERMINAL.get())).displayItems((parameters, tabData) -> {

@@ -41,10 +41,10 @@ public class GrossebatterieBlock extends Block implements EntityBlock {
 	private Function<BlockState, VoxelShape> makeShapes() {
 		return this.getShapeForEachState(state -> {
 			return switch (state.getValue(FACING)) {
-				case NORTH -> Shapes.or(box(0, 0, 0, 16, 2, 16), box(0, 11, 0, 16, 13, 16), box(1, 2, 0, 15, 11, 16), box(12, 14, 7, 14, 16, 9), box(2, 14, 7, 4, 16, 9), box(1, 13, 6, 5, 14, 10), box(11, 13, 6, 15, 14, 10));
-				case EAST -> Shapes.or(box(0, 0, 0, 16, 2, 16), box(0, 11, 0, 16, 13, 16), box(0, 2, 1, 16, 11, 15), box(7, 14, 12, 9, 16, 14), box(7, 14, 2, 9, 16, 4), box(6, 13, 1, 10, 14, 5), box(6, 13, 11, 10, 14, 15));
-				case WEST -> Shapes.or(box(0, 0, 0, 16, 2, 16), box(0, 11, 0, 16, 13, 16), box(0, 2, 1, 16, 11, 15), box(7, 14, 2, 9, 16, 4), box(7, 14, 12, 9, 16, 14), box(6, 13, 11, 10, 14, 15), box(6, 13, 1, 10, 14, 5));
-				default -> Shapes.or(box(0, 0, 0, 16, 2, 16), box(0, 11, 0, 16, 13, 16), box(1, 2, 0, 15, 11, 16), box(2, 14, 7, 4, 16, 9), box(12, 14, 7, 14, 16, 9), box(11, 13, 6, 15, 14, 10), box(1, 13, 6, 5, 14, 10));
+				case NORTH -> box(0, 0, 0, 16, 13, 16);
+				case EAST -> box(0, 0, 0, 16, 13, 16);
+				case WEST -> box(0, 0, 0, 16, 13, 16);
+				default -> box(0, 0, 0, 16, 13, 16);
 			};
 		});
 	}

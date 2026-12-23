@@ -17,11 +17,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.core.registries.Registries;
 
-import net.mcreator.uranium.entity.VaelkorEntity;
-import net.mcreator.uranium.entity.ThoriumbossEntity;
-import net.mcreator.uranium.entity.PoissonchatteEntity;
-import net.mcreator.uranium.entity.DemonCoreEntity;
-import net.mcreator.uranium.entity.CrystalstagEntity;
+import net.mcreator.uranium.entity.*;
 import net.mcreator.uranium.UraniumMod;
 
 @EventBusSubscriber
@@ -47,6 +43,10 @@ public class UraniumModEntities {
 			EntityType.Builder.<DemonCoreEntity>of(DemonCoreEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(3).fireImmune()
 
 					.notInPeaceful().sized(3.4f, 7.6f));
+	public static final DeferredHolder<EntityType<?>, EntityType<OrlogarEntity>> ORLOGAR = register("orlogar",
+			EntityType.Builder.<OrlogarEntity>of(OrlogarEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(96).setUpdateInterval(3).fireImmune()
+
+					.notInPeaceful().sized(1.8f, 4.4f));
 
 	// Start of user code block custom entities
 	// End of user code block custom entities
@@ -61,6 +61,7 @@ public class UraniumModEntities {
 		ThoriumbossEntity.init(event);
 		VaelkorEntity.init(event);
 		DemonCoreEntity.init(event);
+		OrlogarEntity.init(event);
 	}
 
 	@SubscribeEvent
@@ -70,5 +71,6 @@ public class UraniumModEntities {
 		event.put(THORIUMBOSS.get(), ThoriumbossEntity.createAttributes().build());
 		event.put(VAELKOR.get(), VaelkorEntity.createAttributes().build());
 		event.put(DEMON_CORE.get(), DemonCoreEntity.createAttributes().build());
+		event.put(ORLOGAR.get(), OrlogarEntity.createAttributes().build());
 	}
 }

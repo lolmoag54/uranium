@@ -3,8 +3,7 @@
   "textures": {
     "all": "uranium:block/teleporteur",
     "particle": "uranium:block/teleporteur",
-    "2": "uranium:block/teleporteur",
-    "3": "uranium:block/teleporteur",
-    "4": "uranium:block/teleporteur_portail"
+    "0": "uranium:block/teleporteur",
+    "1": "uranium:block/teleporteur_portail"
   }
 }

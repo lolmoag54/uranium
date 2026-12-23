@@ -3,8 +3,8 @@
     "default": {
       "name": "default",
       "map": {
-        "0": "polonium_machines",
-        "1": "polonium_drum"
+        "0": "irradiation_channel",
+        "1": "polonium_furnace_glow"
       }
     }
   }

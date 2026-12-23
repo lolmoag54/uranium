@@ -3,9 +3,7 @@
     "default": {
       "name": "default",
       "map": {
-        "0": "bus_export",
-        "1": "bus_casing",
-        "2": "storage_cable"
+        "0": "storage_cable"
       }
     }
   }

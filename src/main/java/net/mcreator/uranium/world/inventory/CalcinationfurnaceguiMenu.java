@@ -101,7 +101,7 @@ public class CalcinationfurnaceguiMenu extends AbstractContainerMenu implements 
 
 			@Override
 			public boolean mayPlace(ItemStack stack) {
-				return UraniumModItems.PLUTONIUMNITRATE.get() == stack.getItem();
+				return UraniumModItems.PURIFIEDPLUTONIUM.get() == stack.getItem();
 			}
 		}));
 		this.customSlots.put(1, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 1, 34, 53) {

@@ -1,8 +1,9 @@
 {
   "parent": "uranium:custom/cristalliseur",
   "textures": {
-    "all": "uranium:block/cristalliseur_use",
-    "particle": "uranium:block/cristalliseur_use",
-    "0": "uranium:block/cristalliseur_use"
+    "all": "uranium:block/cristalliseur",
+    "particle": "uranium:block/cristalliseur",
+    "0": "uranium:block/cristalliseur",
+    "1": "uranium:block/uranium_solution"
   }
 }

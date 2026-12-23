@@ -1,0 +1,29 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:Steel",
+      "CUSTOM:Radiferouscrystal",
+      "CUSTOM:Steel",
+      "CUSTOM:Radiferouscrystal",
+      "Items.CLOCK",
+      "CUSTOM:Radiferouscrystal",
+      "CUSTOM:Steel",
+      "CUSTOM:Radiferouscapsuleanalysed",
+      "CUSTOM:Steel"
+    ],
+    "recipeReturnStack": "CUSTOM:WindingKey",
+    "name": "winding_key_recipe",
+    "namespace": "mod"
+  }
+}

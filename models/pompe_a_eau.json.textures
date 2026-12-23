@@ -3,7 +3,7 @@
     "default": {
       "name": "default",
       "map": {
-        "0": "pompe_usee"
+        "0": "pompe_a_eau"
       }
     }
   }

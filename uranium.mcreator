@@ -22,8 +22,8 @@
       "registry_name": "xr_fanalysergui",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/client/gui/XRFanalyserguiScreen.java",
-          "src/main/java/net/mcreator/uranium/world/inventory/XRFanalyserguiMenu.java"
+          "src/main/java/net/mcreator/uranium/world/inventory/XRFanalyserguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/XRFanalyserguiScreen.java"
         ]
       },
       "path": "~/machines/XRF analyser"
@@ -450,9 +450,9 @@
       "registry_name": "lingotdeplomb",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/LingotdeplombItem.java",
           "src/main/resources/assets/uranium/items/lingotdeplomb.json",
-          "src/main/resources/assets/uranium/models/item/lingotdeplomb.json"
+          "src/main/resources/assets/uranium/models/item/lingotdeplomb.json",
+          "src/main/java/net/mcreator/uranium/item/LingotdeplombItem.java"
         ]
       },
       "path": "~/minerais/plomb"
@@ -2758,8 +2758,8 @@
       "registry_name": "uranium_armor_leggings_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/advancement/recipes/uranium_armor_leggings_recipe.json",
-          "src/main/resources/data/uranium/recipe/uranium_armor_leggings_recipe.json"
+          "src/main/resources/data/uranium/recipe/uranium_armor_leggings_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/uranium_armor_leggings_recipe.json"
         ]
       },
       "path": "~/minerais/Uranium/armor"
@@ -5190,8 +5190,8 @@
       "registry_name": "reprocessingplantgui",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/world/inventory/ReprocessingplantguiMenu.java",
-          "src/main/java/net/mcreator/uranium/client/gui/ReprocessingplantguiScreen.java"
+          "src/main/java/net/mcreator/uranium/client/gui/ReprocessingplantguiScreen.java",
+          "src/main/java/net/mcreator/uranium/world/inventory/ReprocessingplantguiMenu.java"
         ]
       },
       "path": "~/machines/reprossesingplant"
@@ -5204,8 +5204,8 @@
       "registry_name": "calcinationfurnacegui",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/client/gui/CalcinationfurnaceguiScreen.java",
-          "src/main/java/net/mcreator/uranium/world/inventory/CalcinationfurnaceguiMenu.java"
+          "src/main/java/net/mcreator/uranium/world/inventory/CalcinationfurnaceguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/CalcinationfurnaceguiScreen.java"
         ]
       },
       "path": "~/machines/calcination_furnace"
@@ -5975,9 +5975,9 @@
       "registry_name": "silicon",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/models/item/silicon.json",
           "src/main/resources/assets/uranium/items/silicon.json",
-          "src/main/java/net/mcreator/uranium/item/SiliconItem.java",
-          "src/main/resources/assets/uranium/models/item/silicon.json"
+          "src/main/java/net/mcreator/uranium/item/SiliconItem.java"
         ]
       },
       "path": "~/computing"
@@ -11171,7 +11171,7 @@
     {
       "name": "CriticalAssembly",
       "type": "block",
-      "compiles": true,
+      "compiles": false,
       "locked_code": false,
       "registry_name": "critical_assembly",
       "metadata": {
@@ -11269,7 +11269,7 @@
     {
       "name": "DemonCore",
       "type": "livingentity",
-      "compiles": true,
+      "compiles": false,
       "locked_code": false,
       "registry_name": "demon_core",
       "metadata": {
@@ -11932,6 +11932,1002 @@
           "src/main/resources/assets/uranium/items/glock17.json"
         ]
       }
+    },
+    {
+      "name": "OrlogarAttackPendulum",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "orlogar_attack_pendulum",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/OrlogarAttackPendulumProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/orlogar"
+    },
+    {
+      "name": "MinuteHand",
+      "type": "tool",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "minute_hand",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/MinuteHandItem.java",
+          "src/main/resources/assets/uranium/models/item/minute_hand.json",
+          "src/main/resources/assets/uranium/items/minute_hand.json"
+        ]
+      },
+      "path": "~/mob/orlogar"
+    },
+    {
+      "name": "UraniumOrlogar",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_orlogar",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumOrlogar.java"
+        ]
+      },
+      "path": "~/mob/orlogar"
+    },
+    {
+      "name": "OrlogarAttackChimes",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "orlogar_attack_chimes",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/OrlogarAttackChimesProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/orlogar"
+    },
+    {
+      "name": "OrlogarAttackHands",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "orlogar_attack_hands",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/OrlogarAttackHandsProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/orlogar"
+    },
+    {
+      "name": "Plutoniumblock",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutoniumblock",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/block/plutoniumblock.json",
+          "src/main/resources/assets/uranium/models/item/plutoniumblock.json",
+          "src/main/resources/assets/uranium/blockstates/plutoniumblock.json",
+          "src/main/resources/data/uranium/loot_table/blocks/plutoniumblock.json",
+          "src/main/java/net/mcreator/uranium/block/PlutoniumblockBlock.java",
+          "src/main/resources/assets/uranium/items/plutoniumblock.json"
+        ]
+      },
+      "path": "~/minerais/plutonium"
+    },
+    {
+      "name": "Plutoniumfoundrygui",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutoniumfoundrygui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/world/inventory/PlutoniumfoundryguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/PlutoniumfoundryguiScreen.java"
+        ]
+      },
+      "path": "~/machines/plutonium_foundry"
+    },
+    {
+      "name": "OrlogarAttackThrust",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "orlogar_attack_thrust",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/OrlogarAttackThrustProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/orlogar"
+    },
+    {
+      "name": "Purifiedplutonium",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "purifiedplutonium",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/purifiedplutonium.json",
+          "src/main/resources/assets/uranium/models/item/purifiedplutonium.json",
+          "src/main/java/net/mcreator/uranium/item/PurifiedplutoniumItem.java"
+        ]
+      },
+      "path": "~/minerais/plutonium"
+    },
+    {
+      "name": "Plutoniumpurifier",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutoniumpurifier",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/plutoniumpurifier.json",
+          "src/main/resources/assets/uranium/items/plutoniumpurifier.json",
+          "src/main/resources/assets/uranium/models/block/plutoniumpurifier.json",
+          "src/main/java/net/mcreator/uranium/block/PlutoniumpurifierBlock.java",
+          "src/main/resources/assets/uranium/models/item/plutoniumpurifier.json",
+          "src/main/java/net/mcreator/uranium/block/entity/PlutoniumpurifierBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/plutoniumpurifier.json"
+        ]
+      },
+      "path": "~/machines/plutonium_purifier"
+    },
+    {
+      "name": "PlutoniumingottoblockRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutoniumingottoblock_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutoniumingottoblock_recipe.json"
+        ]
+      },
+      "path": "~/minerais/plutonium"
+    },
+    {
+      "name": "OrlogarAttackGears",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "orlogar_attack_gears",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/OrlogarAttackGearsProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/orlogar"
+    },
+    {
+      "name": "Moxpellet",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "moxpellet",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/moxpellet.json",
+          "src/main/resources/assets/uranium/models/item/moxpellet.json",
+          "src/main/java/net/mcreator/uranium/item/MoxpelletItem.java"
+        ]
+      },
+      "path": "~/minerais/plutonium"
+    },
+    {
+      "name": "OrlogarPhaseChange",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "orlogar_phase_change",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/OrlogarPhaseChangeProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/orlogar"
+    },
+    {
+      "name": "OrlogarIdle",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "orlogar_idle",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/OrlogarIdleProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/orlogar"
+    },
+    {
+      "name": "Moxfabricatortick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "moxfabricatortick",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/MoxfabricatortickProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ]
+      },
+      "path": "~/machines/mox_fabricator"
+    },
+    {
+      "name": "ChainReaction",
+      "type": "enchantment",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "chain_reaction",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/enchantment/chain_reaction.json"
+        ]
+      },
+      "path": "~/enchantements"
+    },
+    {
+      "name": "OrlogarAttackEcho",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "orlogar_attack_echo",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/OrlogarAttackEchoProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/orlogar"
+    },
+    {
+      "name": "AdvPlutoniumingot",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_plutoniumingot",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_plutoniumingot.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "GammaEdge",
+      "type": "enchantment",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "gamma_edge",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/enchantment/gamma_edge.json"
+        ]
+      },
+      "path": "~/enchantements"
+    },
+    {
+      "name": "WindingKeyRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "winding_key_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/winding_key_recipe.json"
+        ]
+      },
+      "path": "~/mob/orlogar"
+    },
+    {
+      "name": "Moxfabricator",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "moxfabricator",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/block/moxfabricator.json",
+          "src/main/java/net/mcreator/uranium/block/entity/MoxfabricatorBlockEntity.java",
+          "src/main/resources/assets/uranium/items/moxfabricator.json",
+          "src/main/resources/assets/uranium/models/item/moxfabricator.json",
+          "src/main/resources/assets/uranium/blockstates/moxfabricator.json",
+          "src/main/java/net/mcreator/uranium/block/MoxfabricatorBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/moxfabricator.json"
+        ]
+      },
+      "path": "~/machines/mox_fabricator"
+    },
+    {
+      "name": "Plutoniumfoundrytick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutoniumfoundrytick",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/PlutoniumfoundrytickProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ]
+      },
+      "path": "~/machines/plutonium_foundry"
+    },
+    {
+      "name": "AdvWindingKey",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_winding_key",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_winding_key.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "PlutoniumcomponentRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutoniumcomponent_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutoniumcomponent_recipe.json"
+        ]
+      },
+      "path": "~/minerais/plutonium"
+    },
+    {
+      "name": "Plutoniumcomponent",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutoniumcomponent",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/PlutoniumcomponentItem.java",
+          "src/main/resources/assets/uranium/models/item/plutoniumcomponent.json",
+          "src/main/resources/assets/uranium/items/plutoniumcomponent.json"
+        ]
+      },
+      "path": "~/minerais/plutonium"
+    },
+    {
+      "name": "Plutoniumpurifiergui",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutoniumpurifiergui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/client/gui/PlutoniumpurifierguiScreen.java",
+          "src/main/java/net/mcreator/uranium/world/inventory/PlutoniumpurifierguiMenu.java"
+        ]
+      },
+      "path": "~/machines/plutonium_purifier"
+    },
+    {
+      "name": "Plutoniumingot",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutoniumingot",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/plutoniumingot.json",
+          "src/main/java/net/mcreator/uranium/item/PlutoniumingotItem.java",
+          "src/main/resources/assets/uranium/items/plutoniumingot.json"
+        ]
+      },
+      "path": "~/minerais/plutonium"
+    },
+    {
+      "name": "OrlogarAttackMidnight",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "orlogar_attack_midnight",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/OrlogarAttackMidnightProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/orlogar"
+    },
+    {
+      "name": "Plutoniumpurifierprogress",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutoniumpurifierprogress",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/PlutoniumpurifierprogressProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "number"
+      },
+      "path": "~/machines/plutonium_purifier"
+    },
+    {
+      "name": "AdvOrlogar",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_orlogar",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_orlogar.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "Plutoniumfoundryprogress",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutoniumfoundryprogress",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/PlutoniumfoundryprogressProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "number"
+      },
+      "path": "~/machines/plutonium_foundry"
+    },
+    {
+      "name": "OrlogarStagger",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "orlogar_stagger",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/OrlogarStaggerProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/orlogar"
+    },
+    {
+      "name": "Uraniumdioxide",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uraniumdioxide",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/uraniumdioxide.json",
+          "src/main/resources/assets/uranium/items/uraniumdioxide.json",
+          "src/main/java/net/mcreator/uranium/item/UraniumdioxideItem.java"
+        ]
+      },
+      "path": "~/minerais/plutonium"
+    },
+    {
+      "name": "IodineWeave",
+      "type": "enchantment",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "iodine_weave",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/enchantment/iodine_weave.json"
+        ]
+      },
+      "path": "~/enchantements"
+    },
+    {
+      "name": "OrlogarPhaseTwo",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "orlogar_phase_two",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/OrlogarPhaseTwoProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/orlogar"
+    },
+    {
+      "name": "Moxfabricatorgui",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "moxfabricatorgui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/client/gui/MoxfabricatorguiScreen.java",
+          "src/main/java/net/mcreator/uranium/world/inventory/MoxfabricatorguiMenu.java"
+        ]
+      },
+      "path": "~/machines/mox_fabricator"
+    },
+    {
+      "name": "Moxfabricatorprogress",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "moxfabricatorprogress",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/MoxfabricatorprogressProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "number"
+      },
+      "path": "~/machines/mox_fabricator"
+    },
+    {
+      "name": "GeigerSense",
+      "type": "enchantment",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "geiger_sense",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/enchantment/geiger_sense.json"
+        ]
+      },
+      "path": "~/enchantements"
+    },
+    {
+      "name": "OrlogarPhaseOne",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "orlogar_phase_one",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/OrlogarPhaseOneProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/orlogar"
+    },
+    {
+      "name": "StoppedWatch",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "stopped_watch",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/stopped_watch.json",
+          "src/main/java/net/mcreator/uranium/item/StoppedWatchItem.java",
+          "src/main/resources/assets/uranium/models/item/stopped_watch.json"
+        ]
+      },
+      "path": "~/mob/orlogar"
+    },
+    {
+      "name": "OrlogarIntro",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "orlogar_intro",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/OrlogarIntroProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/orlogar"
+    },
+    {
+      "name": "OrlogarDeath",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "orlogar_death",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/OrlogarDeathProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/orlogar"
+    },
+    {
+      "name": "CherenkovStride",
+      "type": "enchantment",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "cherenkov_stride",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/enchantment/cherenkov_stride.json"
+        ]
+      },
+      "path": "~/enchantements"
+    },
+    {
+      "name": "UraniumEnchantments",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_enchantments",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumEnchantments.java"
+        ]
+      },
+      "path": "~/enchantements"
+    },
+    {
+      "name": "WindingKey",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "winding_key",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/winding_key.json",
+          "src/main/java/net/mcreator/uranium/item/WindingKeyItem.java",
+          "src/main/resources/assets/uranium/items/winding_key.json"
+        ]
+      },
+      "path": "~/mob/orlogar"
+    },
+    {
+      "name": "PlutoniumblocktoingotRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutoniumblocktoingot_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutoniumblocktoingot_recipe.json"
+        ]
+      },
+      "path": "~/minerais/plutonium"
+    },
+    {
+      "name": "Orlogar",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "orlogar",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/orlogar_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/OrlogarEntity.java",
+          "src/main/resources/assets/uranium/items/orlogar_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/OrlogarRenderer.java"
+        ]
+      },
+      "path": "~/mob/orlogar"
+    },
+    {
+      "name": "Contamination",
+      "type": "enchantment",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "contamination",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/enchantment/contamination.json"
+        ]
+      },
+      "path": "~/enchantements"
+    },
+    {
+      "name": "OrlogarAttackCombo",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "orlogar_attack_combo",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/OrlogarAttackComboProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/orlogar"
+    },
+    {
+      "name": "ThermalCore",
+      "type": "enchantment",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thermal_core",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/enchantment/thermal_core.json"
+        ]
+      },
+      "path": "~/enchantements"
+    },
+    {
+      "name": "Plutoniumpurifiertick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutoniumpurifiertick",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/PlutoniumpurifiertickProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ]
+      },
+      "path": "~/machines/plutonium_purifier"
+    },
+    {
+      "name": "LeadLining",
+      "type": "enchantment",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "lead_lining",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/enchantment/lead_lining.json"
+        ]
+      },
+      "path": "~/enchantements"
+    },
+    {
+      "name": "UraniumdioxideSmelting",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uraniumdioxide_smelting",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/uraniumdioxide_smelting.json"
+        ]
+      },
+      "path": "~/minerais/plutonium"
+    },
+    {
+      "name": "OrlogarTimeSkip",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "orlogar_time_skip",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/OrlogarTimeSkipProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/orlogar"
+    },
+    {
+      "name": "Plutoniumfoundry",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutoniumfoundry",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/plutoniumfoundry.json",
+          "src/main/resources/assets/uranium/blockstates/plutoniumfoundry.json",
+          "src/main/java/net/mcreator/uranium/block/PlutoniumfoundryBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/PlutoniumfoundryBlockEntity.java",
+          "src/main/resources/assets/uranium/items/plutoniumfoundry.json",
+          "src/main/resources/data/uranium/loot_table/blocks/plutoniumfoundry.json",
+          "src/main/resources/assets/uranium/models/block/plutoniumfoundry.json"
+        ]
+      },
+      "path": "~/machines/plutonium_foundry"
     }
   ],
   "variable_elements": [
@@ -12005,6 +13001,20 @@
         "rufus_phase3"
       ],
       "category": "music"
+    },
+    {
+      "name": "orlogar_phase2",
+      "files": [
+        "orlogar_phase2"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "orlogar_phase1",
+      "files": [
+        "orlogar_phase1"
+      ],
+      "category": "music"
     }
   ],
   "tag_elements": {
@@ -12036,6 +13046,204 @@
     "ITEMS:uranium:enriched_uranium_armor_armor_repair_items": [
       "~Enriched_uranium_armorArmor@CUSTOM:Enricheduranium"
     ],
+    "BLOCKS:minecraft:mineable/pickaxe": [
+      "~CriticalAssembly@CUSTOM:CriticalAssembly",
+      "~Plutoniumfoundry@CUSTOM:Plutoniumfoundry",
+      "~Moxfabricator@CUSTOM:Moxfabricator",
+      "~Plutoniumpurifier@CUSTOM:Plutoniumpurifier",
+      "~Plutoniumblock@CUSTOM:Plutoniumblock",
+      "~Crusher@CUSTOM:Crusher",
+      "~Splitter@CUSTOM:Splitter",
+      "~Leadore@CUSTOM:Leadore",
+      "~Bismuthiniteore@CUSTOM:Bismuthiniteore",
+      "~CableTXCC@CUSTOM:CableTXCC",
+      "~Poloniumblock@CUSTOM:Poloniumblock",
+      "~CoolantpipeI@CUSTOM:CoolantpipeI",
+      "~Distillationcolumn@CUSTOM:Distillationcolumn",
+      "~CoolantpipeTXC@CUSTOM:CoolantpipeTXC",
+      "~CoolantpipeE@CUSTOM:CoolantpipeE",
+      "~CoolantpipeF@CUSTOM:CoolantpipeF",
+      "~Hotwaterextractor@CUSTOM:Hotwaterextractor",
+      "~Precipitationdryer@CUSTOM:Precipitationdryer",
+      "~StorageCableNED@CUSTOM:StorageCableNED",
+      "~StorageCableSEWUD@CUSTOM:StorageCableSEWUD",
+      "~Cable@CUSTOM:Cable",
+      "~StorageCableNSEWUD@CUSTOM:StorageCableNSEWUD",
+      "~StorageCableWU@CUSTOM:StorageCableWU",
+      "~Steamcracker@CUSTOM:Steamcracker",
+      "~CoolantpipeS@CUSTOM:CoolantpipeS",
+      "~CoolantpipeL@CUSTOM:CoolantpipeL",
+      "~CoolantpipeX@CUSTOM:CoolantpipeX",
+      "~CoolantpipeT@CUSTOM:CoolantpipeT",
+      "~Centrifuge@CUSTOM:Centrifuge",
+      "~Closedindustrialprocessingunit@CUSTOM:Closedindustrialprocessingunit",
+      "~Solarpanel@CUSTOM:Solarpanel",
+      "~Irradiationchannel@CUSTOM:Irradiationchannel",
+      "~CoolantpipeLC@CUSTOM:CoolantpipeLC",
+      "~CoolantpipeLT@CUSTOM:CoolantpipeLT",
+      "~Reinforcedconcrete@CUSTOM:Reinforcedconcrete",
+      "~CableTXC@CUSTOM:CableTXC",
+      "~Depositioncell@CUSTOM:Depositioncell",
+      "~Rawuranium@CUSTOM:Rawuranium",
+      "~Plasticblock@CUSTOM:Plasticblock",
+      "~Blockdeplomb@CUSTOM:Blockdeplomb",
+      "~StorageBus@CUSTOM:StorageBus",
+      "~BismuthiniteoreDeepslate@CUSTOM:BismuthiniteoreDeepslate",
+      "~ImportBus@CUSTOM:ImportBus",
+      "~StorageController@CUSTOM:StorageController",
+      "~Coolantpipe@CUSTOM:Coolantpipe",
+      "~CraftingAssembler@CUSTOM:CraftingAssembler",
+      "~CoolantpipeTC@CUSTOM:CoolantpipeTC",
+      "~Waterpump@CUSTOM:Waterpump",
+      "~StorageCableNS@CUSTOM:StorageCableNS",
+      "~WirelessAccessPoint@CUSTOM:WirelessAccessPoint",
+      "~Thoriumblock@CUSTOM:Thoriumblock",
+      "~RawuraniumDeepslate@CUSTOM:RawuraniumDeepslate",
+      "~Leachingvat@CUSTOM:Leachingvat",
+      "~PatternEncoder@CUSTOM:PatternEncoder",
+      "~CableLT@CUSTOM:CableLT",
+      "~CellWorkbench@CUSTOM:CellWorkbench",
+      "~XRFanalyser@CUSTOM:XRFanalyser",
+      "~StorageCable@CUSTOM:StorageCable",
+      "~Coolingpool@CUSTOM:Coolingpool",
+      "~CableLC@CUSTOM:CableLC",
+      "~Windturbine@CUSTOM:Windturbine",
+      "~Polymerizationreactor@CUSTOM:Polymerizationreactor",
+      "~CableLTC@CUSTOM:CableLTC",
+      "~CableLCC@CUSTOM:CableLCC",
+      "~CoolantpipeXC@CUSTOM:CoolantpipeXC",
+      "~Thoriumgrinder@CUSTOM:Thoriumgrinder",
+      "~StorageCableSWU@CUSTOM:StorageCableSWU",
+      "~StorageTerminal@CUSTOM:StorageTerminal",
+      "~Shaper@CUSTOM:Shaper",
+      "~CableXC@CUSTOM:CableXC",
+      "~ExportBus@CUSTOM:ExportBus",
+      "~Asphalt@CUSTOM:Asphalt",
+      "~Calcinationfurnace@CUSTOM:Calcinationfurnace",
+      "~StorageCableEWUD@CUSTOM:StorageCableEWUD",
+      "~CoolantpipeTX@CUSTOM:CoolantpipeTX",
+      "~StorageCableED@CUSTOM:StorageCableED",
+      "~Thoriumore@CUSTOM:Thoriumore",
+      "~Grossebatterie@CUSTOM:Grossebatterie",
+      "~Poloniumdissolver@CUSTOM:Poloniumdissolver",
+      "~CoolantpipeLTC@CUSTOM:CoolantpipeLTC",
+      "~Metallurgicalfurnace@CUSTOM:Metallurgicalfurnace",
+      "~Encapsulatingunit@CUSTOM:Encapsulatingunit",
+      "~CoolantpipeLCC@CUSTOM:CoolantpipeLCC",
+      "~Sublimationfurnace@CUSTOM:Sublimationfurnace",
+      "~Leadcraftingtable@CUSTOM:Leadcraftingtable",
+      "~CableTX@CUSTOM:CableTX",
+      "~IoPort@CUSTOM:IoPort",
+      "~StorageCableSEW@CUSTOM:StorageCableSEW",
+      "~CoolantpipeTXCC@CUSTOM:CoolantpipeTXCC",
+      "~StorageDrive@CUSTOM:StorageDrive",
+      "~Reprocessingplant@CUSTOM:Reprocessingplant",
+      "~Reactor@CUSTOM:Reactor",
+      "~CableL@CUSTOM:CableL",
+      "~CableI@CUSTOM:CableI",
+      "~CableTC@CUSTOM:CableTC",
+      "~ThoriumoreDeepslate@CUSTOM:ThoriumoreDeepslate",
+      "~CableE@CUSTOM:CableE",
+      "~StorageCableNSWD@CUSTOM:StorageCableNSWD",
+      "~CableF@CUSTOM:CableF",
+      "~CableS@CUSTOM:CableS",
+      "~ZicronOre@CUSTOM:ZicronOre",
+      "~CableT@CUSTOM:CableT",
+      "~StorageCableSUD@CUSTOM:StorageCableSUD",
+      "~CableX@CUSTOM:CableX",
+      "~StorageCableS@CUSTOM:StorageCableS",
+      "~StorageCableNSEU@CUSTOM:StorageCableNSEU"
+    ],
+    "BLOCKS:minecraft:needs_iron_tool": [
+      "~Plutoniumfoundry@CUSTOM:Plutoniumfoundry",
+      "~Moxfabricator@CUSTOM:Moxfabricator",
+      "~Plutoniumpurifier@CUSTOM:Plutoniumpurifier",
+      "~Plutoniumblock@CUSTOM:Plutoniumblock",
+      "~Crusher@CUSTOM:Crusher",
+      "~Splitter@CUSTOM:Splitter",
+      "~Leadore@CUSTOM:Leadore",
+      "~Bismuthiniteore@CUSTOM:Bismuthiniteore",
+      "~Poloniumblock@CUSTOM:Poloniumblock",
+      "~Distillationcolumn@CUSTOM:Distillationcolumn",
+      "~Hotwaterextractor@CUSTOM:Hotwaterextractor",
+      "~Steamcracker@CUSTOM:Steamcracker",
+      "~Centrifuge@CUSTOM:Centrifuge",
+      "~Closedindustrialprocessingunit@CUSTOM:Closedindustrialprocessingunit",
+      "~Irradiationchannel@CUSTOM:Irradiationchannel",
+      "~Depositioncell@CUSTOM:Depositioncell",
+      "~BismuthiniteoreDeepslate@CUSTOM:BismuthiniteoreDeepslate",
+      "~Coolingpool@CUSTOM:Coolingpool",
+      "~Polymerizationreactor@CUSTOM:Polymerizationreactor",
+      "~Shaper@CUSTOM:Shaper",
+      "~Calcinationfurnace@CUSTOM:Calcinationfurnace",
+      "~Poloniumdissolver@CUSTOM:Poloniumdissolver",
+      "~Encapsulatingunit@CUSTOM:Encapsulatingunit",
+      "~Sublimationfurnace@CUSTOM:Sublimationfurnace",
+      "~Leadcraftingtable@CUSTOM:Leadcraftingtable",
+      "~Reprocessingplant@CUSTOM:Reprocessingplant",
+      "~Reactor@CUSTOM:Reactor",
+      "~ZicronOre@CUSTOM:ZicronOre"
+    ],
+    "ITEMS:minecraft:pickaxes": [
+      "~PoloniumPickaxe@CUSTOM:PoloniumPickaxe",
+      "~UraniumPickaxe@CUSTOM:UraniumPickaxe"
+    ],
+    "ITEMS:minecraft:axes": [
+      "~PoloniumAxe@CUSTOM:PoloniumAxe",
+      "~UraniumAxe@CUSTOM:UraniumAxe"
+    ],
+    "ITEMS:minecraft:swords": [
+      "~MinuteHand@CUSTOM:MinuteHand",
+      "~SlotinScrewdriver@CUSTOM:SlotinScrewdriver",
+      "~VaelkorGreatsword@CUSTOM:VaelkorGreatsword",
+      "~PoloniumSword@CUSTOM:PoloniumSword",
+      "~UraniumSword@CUSTOM:UraniumSword"
+    ],
+    "ITEMS:minecraft:shovels": [
+      "~UraniumShovel@CUSTOM:UraniumShovel",
+      "~PoloniumShovel@CUSTOM:PoloniumShovel"
+    ],
+    "ITEMS:minecraft:hoes": [
+      "~UraniumHoe@CUSTOM:UraniumHoe",
+      "~PoloniumHoe@CUSTOM:PoloniumHoe"
+    ],
+    "ITEMS:minecraft:head_armor": [
+      "~UraniumArmor@CUSTOM:UraniumArmor.helmet",
+      "~HazmatSuit@CUSTOM:HazmatSuit.helmet",
+      "~PoloniumArmor@CUSTOM:PoloniumArmor.helmet",
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.helmet",
+      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.helmet"
+    ],
+    "ITEMS:minecraft:chest_armor": [
+      "~UraniumArmor@CUSTOM:UraniumArmor.body",
+      "~HazmatSuit@CUSTOM:HazmatSuit.body",
+      "~PoloniumArmor@CUSTOM:PoloniumArmor.body",
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.body",
+      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.body"
+    ],
+    "ITEMS:minecraft:leg_armor": [
+      "~UraniumArmor@CUSTOM:UraniumArmor.legs",
+      "~HazmatSuit@CUSTOM:HazmatSuit.legs",
+      "~PoloniumArmor@CUSTOM:PoloniumArmor.legs",
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.legs",
+      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.legs"
+    ],
+    "ITEMS:minecraft:foot_armor": [
+      "~UraniumArmor@CUSTOM:UraniumArmor.boots",
+      "~HazmatSuit@CUSTOM:HazmatSuit.boots",
+      "~PoloniumArmor@CUSTOM:PoloniumArmor.boots",
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.boots",
+      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.boots"
+    ],
+    "BLOCKS:minecraft:needs_stone_tool": [
+      "~Precipitationdryer@CUSTOM:Precipitationdryer",
+      "~Thoriumblock@CUSTOM:Thoriumblock",
+      "~Leachingvat@CUSTOM:Leachingvat",
+      "~Thoriumgrinder@CUSTOM:Thoriumgrinder",
+      "~Thoriumore@CUSTOM:Thoriumore",
+      "~Metallurgicalfurnace@CUSTOM:Metallurgicalfurnace",
+      "~ThoriumoreDeepslate@CUSTOM:ThoriumoreDeepslate"
+    ],
     "ITEMS:uranium:thorium_armor_repair_items": [
       "~ThoriumArmor@CUSTOM:Thoriumingot"
     ],
@@ -12060,136 +13268,19 @@
     "ITEMS:uranium:polonium_armor_repair_items": [
       "~PoloniumArmor@CUSTOM:Poloniumingot"
     ],
-    "BLOCKS:minecraft:mineable/pickaxe": [
-      "~CriticalAssembly@CUSTOM:CriticalAssembly",
-      "~PatternEncoder@CUSTOM:PatternEncoder",
-      "~Shaper@CUSTOM:Shaper",
-      "~CraftingAssembler@CUSTOM:CraftingAssembler",
-      "~Bismuthiniteore@CUSTOM:Bismuthiniteore",
-      "~Poloniumblock@CUSTOM:Poloniumblock",
-      "~Distillationcolumn@CUSTOM:Distillationcolumn",
-      "~Hotwaterextractor@CUSTOM:Hotwaterextractor",
-      "~Steamcracker@CUSTOM:Steamcracker",
-      "~Irradiationchannel@CUSTOM:Irradiationchannel",
-      "~Asphalt@CUSTOM:Asphalt",
-      "~Depositioncell@CUSTOM:Depositioncell",
-      "~Plasticblock@CUSTOM:Plasticblock",
-      "~BismuthiniteoreDeepslate@CUSTOM:BismuthiniteoreDeepslate",
-      "~Poloniumdissolver@CUSTOM:Poloniumdissolver",
-      "~Sublimationfurnace@CUSTOM:Sublimationfurnace",
-      "~Polymerizationreactor@CUSTOM:Polymerizationreactor",
-      "~StorageCableS@CUSTOM:StorageCableS",
-      "~Thoriumgrinder@CUSTOM:Thoriumgrinder",
-      "~Precipitationdryer@CUSTOM:Precipitationdryer",
-      "~StorageCableSWU@CUSTOM:StorageCableSWU",
-      "~StorageTerminal@CUSTOM:StorageTerminal",
-      "~StorageCableNED@CUSTOM:StorageCableNED",
-      "~StorageCableSEWUD@CUSTOM:StorageCableSEWUD",
-      "~StorageCableNSEWUD@CUSTOM:StorageCableNSEWUD",
-      "~StorageCableWU@CUSTOM:StorageCableWU",
-      "~ExportBus@CUSTOM:ExportBus",
-      "~StorageCableEWUD@CUSTOM:StorageCableEWUD",
-      "~StorageBus@CUSTOM:StorageBus",
-      "~StorageCableED@CUSTOM:StorageCableED",
-      "~ImportBus@CUSTOM:ImportBus",
-      "~StorageController@CUSTOM:StorageController",
-      "~Thoriumore@CUSTOM:Thoriumore",
-      "~StorageCableNS@CUSTOM:StorageCableNS",
-      "~WirelessAccessPoint@CUSTOM:WirelessAccessPoint",
-      "~Thoriumblock@CUSTOM:Thoriumblock",
-      "~Metallurgicalfurnace@CUSTOM:Metallurgicalfurnace",
-      "~Leachingvat@CUSTOM:Leachingvat",
-      "~StorageCableNSEU@CUSTOM:StorageCableNSEU",
-      "~IoPort@CUSTOM:IoPort",
-      "~CellWorkbench@CUSTOM:CellWorkbench",
-      "~StorageCableSEW@CUSTOM:StorageCableSEW",
-      "~StorageDrive@CUSTOM:StorageDrive",
-      "~StorageCable@CUSTOM:StorageCable",
-      "~ThoriumoreDeepslate@CUSTOM:ThoriumoreDeepslate",
-      "~StorageCableNSWD@CUSTOM:StorageCableNSWD",
-      "~StorageCableSUD@CUSTOM:StorageCableSUD",
-      "~XRFanalyser@CUSTOM:XRFanalyser",
-      "~Encapsulatingunit@CUSTOM:Encapsulatingunit",
-      "~Closedindustrialprocessingunit@CUSTOM:Closedindustrialprocessingunit",
-      "~Splitter@CUSTOM:Splitter",
-      "~Calcinationfurnace@CUSTOM:Calcinationfurnace",
-      "~Reprocessingplant@CUSTOM:Reprocessingplant",
-      "~Coolingpool@CUSTOM:Coolingpool",
-      "~Waterpump@CUSTOM:Waterpump",
-      "~CoolantpipeS@CUSTOM:CoolantpipeS",
-      "~CoolantpipeF@CUSTOM:CoolantpipeF",
-      "~CoolantpipeXC@CUSTOM:CoolantpipeXC",
-      "~CoolantpipeX@CUSTOM:CoolantpipeX",
-      "~CoolantpipeTXCC@CUSTOM:CoolantpipeTXCC",
-      "~CoolantpipeTXC@CUSTOM:CoolantpipeTXC",
-      "~CoolantpipeTX@CUSTOM:CoolantpipeTX",
-      "~CoolantpipeTC@CUSTOM:CoolantpipeTC",
-      "~CoolantpipeT@CUSTOM:CoolantpipeT",
-      "~CoolantpipeLTC@CUSTOM:CoolantpipeLTC",
-      "~CoolantpipeLT@CUSTOM:CoolantpipeLT",
-      "~CoolantpipeLCC@CUSTOM:CoolantpipeLCC",
-      "~CoolantpipeLC@CUSTOM:CoolantpipeLC",
-      "~CoolantpipeL@CUSTOM:CoolantpipeL",
-      "~CoolantpipeI@CUSTOM:CoolantpipeI",
-      "~CoolantpipeE@CUSTOM:CoolantpipeE",
-      "~Coolantpipe@CUSTOM:Coolantpipe",
-      "~Windturbine@CUSTOM:Windturbine",
-      "~Leadore@CUSTOM:Leadore",
-      "~Reinforcedconcrete@CUSTOM:Reinforcedconcrete",
-      "~ZicronOre@CUSTOM:ZicronOre",
-      "~Reactor@CUSTOM:Reactor",
-      "~Crusher@CUSTOM:Crusher",
-      "~RawuraniumDeepslate@CUSTOM:RawuraniumDeepslate",
-      "~CableS@CUSTOM:CableS",
-      "~CableF@CUSTOM:CableF",
-      "~CableXC@CUSTOM:CableXC",
-      "~CableX@CUSTOM:CableX",
-      "~CableTXCC@CUSTOM:CableTXCC",
-      "~CableTXC@CUSTOM:CableTXC",
-      "~CableTX@CUSTOM:CableTX",
-      "~CableTC@CUSTOM:CableTC",
-      "~CableT@CUSTOM:CableT",
-      "~CableLTC@CUSTOM:CableLTC",
-      "~CableLT@CUSTOM:CableLT",
-      "~CableLCC@CUSTOM:CableLCC",
-      "~CableLC@CUSTOM:CableLC",
-      "~CableL@CUSTOM:CableL",
-      "~CableI@CUSTOM:CableI",
-      "~CableE@CUSTOM:CableE",
-      "~Cable@CUSTOM:Cable",
-      "~Solarpanel@CUSTOM:Solarpanel",
-      "~Grossebatterie@CUSTOM:Grossebatterie",
-      "~Blockdeplomb@CUSTOM:Blockdeplomb",
-      "~Rawuranium@CUSTOM:Rawuranium",
-      "~Centrifuge@CUSTOM:Centrifuge"
+    "ITEMS:minecraft:enchantable/durability": [
+      "~SteelHammer@CUSTOM:SteelHammer"
     ],
-    "BLOCKS:minecraft:needs_iron_tool": [
-      "~Shaper@CUSTOM:Shaper",
-      "~Bismuthiniteore@CUSTOM:Bismuthiniteore",
-      "~Poloniumblock@CUSTOM:Poloniumblock",
-      "~Distillationcolumn@CUSTOM:Distillationcolumn",
-      "~Hotwaterextractor@CUSTOM:Hotwaterextractor",
-      "~Steamcracker@CUSTOM:Steamcracker",
-      "~Irradiationchannel@CUSTOM:Irradiationchannel",
-      "~Depositioncell@CUSTOM:Depositioncell",
-      "~BismuthiniteoreDeepslate@CUSTOM:BismuthiniteoreDeepslate",
-      "~Poloniumdissolver@CUSTOM:Poloniumdissolver",
-      "~Sublimationfurnace@CUSTOM:Sublimationfurnace",
-      "~Polymerizationreactor@CUSTOM:Polymerizationreactor",
-      "~Encapsulatingunit@CUSTOM:Encapsulatingunit",
-      "~Closedindustrialprocessingunit@CUSTOM:Closedindustrialprocessingunit",
-      "~Splitter@CUSTOM:Splitter",
-      "~Calcinationfurnace@CUSTOM:Calcinationfurnace",
-      "~Reprocessingplant@CUSTOM:Reprocessingplant",
-      "~Coolingpool@CUSTOM:Coolingpool",
-      "~Leadore@CUSTOM:Leadore",
-      "~ZicronOre@CUSTOM:ZicronOre",
-      "~Reactor@CUSTOM:Reactor",
-      "~Crusher@CUSTOM:Crusher",
-      "~Centrifuge@CUSTOM:Centrifuge"
+    "BLOCKS:minecraft:mineable/shovel": [
+      "~Oilsand@CUSTOM:Oilsand",
+      "~Monazitesand@CUSTOM:Monazitesand"
     ],
-    "BLOCKS:minecraft:replaceable": [
-      "~Sulfuricacid@CUSTOM:Sulfuricacid"
+    "BLOCKS:minecraft:overworld_carver_replaceables": [
+      "~GroundZero@Blocks.GRAVEL",
+      "~GroundZero@Blocks.AIR",
+      "~GroundZero@Blocks.STONE#0",
+      "~Radioactivewasteland@Blocks.DIRT#0",
+      "~Radioactivewasteland@Blocks.GRASS"
     ],
     "ENTITIES:minecraft:aquatic": [
       "~Poissonchatte@CUSTOM:Poissonchatte"
@@ -12203,78 +13294,42 @@
     "BIOMES:minecraft:has_structure/nether_fossil": [
       "~Sulfuricwasteland@CUSTOM:Sulfuricwasteland"
     ],
-    "BLOCKS:minecraft:overworld_carver_replaceables": [
-      "~GroundZero@Blocks.GRAVEL",
-      "~GroundZero@Blocks.AIR",
-      "~GroundZero@Blocks.STONE#0",
-      "~Radioactivewasteland@Blocks.DIRT#0",
-      "~Radioactivewasteland@Blocks.GRASS"
+    "BLOCKS:minecraft:replaceable": [
+      "~Sulfuricacid@CUSTOM:Sulfuricacid"
     ],
-    "ITEMS:minecraft:enchantable/durability": [
-      "~SteelHammer@CUSTOM:SteelHammer"
+    "ENCHANTMENTS:minecraft:tradeable": [
+      "~LeadLining@CUSTOM:LeadLining",
+      "~ThermalCore@CUSTOM:ThermalCore",
+      "~CherenkovStride@CUSTOM:CherenkovStride",
+      "~GeigerSense@CUSTOM:GeigerSense",
+      "~IodineWeave@CUSTOM:IodineWeave",
+      "~GammaEdge@CUSTOM:GammaEdge",
+      "~ChainReaction@CUSTOM:ChainReaction"
     ],
-    "ITEMS:minecraft:pickaxes": [
-      "~PoloniumPickaxe@CUSTOM:PoloniumPickaxe",
-      "~UraniumPickaxe@CUSTOM:UraniumPickaxe"
+    "ENCHANTMENTS:minecraft:on_random_loot": [
+      "~LeadLining@CUSTOM:LeadLining",
+      "~ThermalCore@CUSTOM:ThermalCore",
+      "~Contamination@CUSTOM:Contamination",
+      "~CherenkovStride@CUSTOM:CherenkovStride",
+      "~GeigerSense@CUSTOM:GeigerSense",
+      "~IodineWeave@CUSTOM:IodineWeave",
+      "~GammaEdge@CUSTOM:GammaEdge",
+      "~ChainReaction@CUSTOM:ChainReaction"
     ],
-    "ITEMS:minecraft:axes": [
-      "~PoloniumAxe@CUSTOM:PoloniumAxe",
-      "~UraniumAxe@CUSTOM:UraniumAxe"
+    "ENCHANTMENTS:minecraft:non_treasure": [
+      "~LeadLining@CUSTOM:LeadLining",
+      "~ThermalCore@CUSTOM:ThermalCore",
+      "~CherenkovStride@CUSTOM:CherenkovStride",
+      "~GeigerSense@CUSTOM:GeigerSense",
+      "~IodineWeave@CUSTOM:IodineWeave",
+      "~GammaEdge@CUSTOM:GammaEdge",
+      "~ChainReaction@CUSTOM:ChainReaction"
     ],
-    "ITEMS:minecraft:swords": [
-      "~SlotinScrewdriver@CUSTOM:SlotinScrewdriver",
-      "~VaelkorGreatsword@CUSTOM:VaelkorGreatsword",
-      "~PoloniumSword@CUSTOM:PoloniumSword",
-      "~UraniumSword@CUSTOM:UraniumSword"
+    "ENCHANTMENTS:minecraft:curse": [
+      "~Contamination@CUSTOM:Contamination"
     ],
-    "ITEMS:minecraft:shovels": [
-      "~PoloniumShovel@CUSTOM:PoloniumShovel",
-      "~UraniumShovel@CUSTOM:UraniumShovel"
-    ],
-    "ITEMS:minecraft:hoes": [
-      "~PoloniumHoe@CUSTOM:PoloniumHoe",
-      "~UraniumHoe@CUSTOM:UraniumHoe"
-    ],
-    "ITEMS:minecraft:head_armor": [
-      "~PoloniumArmor@CUSTOM:PoloniumArmor.helmet",
-      "~HazmatSuit@CUSTOM:HazmatSuit.helmet",
-      "~ThoriumArmor@CUSTOM:ThoriumArmor.helmet",
-      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.helmet",
-      "~UraniumArmor@CUSTOM:UraniumArmor.helmet"
-    ],
-    "ITEMS:minecraft:chest_armor": [
-      "~PoloniumArmor@CUSTOM:PoloniumArmor.body",
-      "~HazmatSuit@CUSTOM:HazmatSuit.body",
-      "~ThoriumArmor@CUSTOM:ThoriumArmor.body",
-      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.body",
-      "~UraniumArmor@CUSTOM:UraniumArmor.body"
-    ],
-    "ITEMS:minecraft:leg_armor": [
-      "~PoloniumArmor@CUSTOM:PoloniumArmor.legs",
-      "~HazmatSuit@CUSTOM:HazmatSuit.legs",
-      "~ThoriumArmor@CUSTOM:ThoriumArmor.legs",
-      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.legs",
-      "~UraniumArmor@CUSTOM:UraniumArmor.legs"
-    ],
-    "ITEMS:minecraft:foot_armor": [
-      "~PoloniumArmor@CUSTOM:PoloniumArmor.boots",
-      "~HazmatSuit@CUSTOM:HazmatSuit.boots",
-      "~ThoriumArmor@CUSTOM:ThoriumArmor.boots",
-      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.boots",
-      "~UraniumArmor@CUSTOM:UraniumArmor.boots"
-    ],
-    "BLOCKS:minecraft:needs_stone_tool": [
-      "~Thoriumgrinder@CUSTOM:Thoriumgrinder",
-      "~Precipitationdryer@CUSTOM:Precipitationdryer",
-      "~Thoriumore@CUSTOM:Thoriumore",
-      "~Thoriumblock@CUSTOM:Thoriumblock",
-      "~Metallurgicalfurnace@CUSTOM:Metallurgicalfurnace",
-      "~Leachingvat@CUSTOM:Leachingvat",
-      "~ThoriumoreDeepslate@CUSTOM:ThoriumoreDeepslate"
-    ],
-    "BLOCKS:minecraft:mineable/shovel": [
-      "~Oilsand@CUSTOM:Oilsand",
-      "~Monazitesand@CUSTOM:Monazitesand"
+    "ENCHANTMENTS:minecraft:treasure": [
+      "~Contamination@CUSTOM:Contamination"
     ]
   },
   "tab_element_order": {},
@@ -12849,10 +13904,6 @@
             "children": []
           },
           {
-            "name": "Hot_Water_Extractor",
-            "children": []
-          },
-          {
             "name": "crystalizer",
             "children": []
           },
@@ -12884,35 +13935,7 @@
             ]
           },
           {
-            "name": "Shaper",
-            "children": []
-          },
-          {
-            "name": "irradiation_chanmber",
-            "children": []
-          },
-          {
-            "name": "plastique",
-            "children": []
-          },
-          {
-            "name": "polymerizaion",
-            "children": []
-          },
-          {
-            "name": "encapsulating unit",
-            "children": []
-          },
-          {
-            "name": "splitter",
-            "children": []
-          },
-          {
-            "name": "Steamcraker",
-            "children": []
-          },
-          {
-            "name": "thorium",
+            "name": "plutonium_foundry",
             "children": []
           },
           {
@@ -12920,15 +13943,7 @@
             "children": []
           },
           {
-            "name": "crusher",
-            "children": []
-          },
-          {
             "name": "XRF analyser",
-            "children": []
-          },
-          {
-            "name": "poloniumdisolver",
             "children": []
           },
           {
@@ -12956,11 +13971,59 @@
             "children": []
           },
           {
-            "name": "cipu",
+            "name": "deposition_cell",
             "children": []
           },
           {
-            "name": "deposition_cell",
+            "name": "Hot_Water_Extractor",
+            "children": []
+          },
+          {
+            "name": "Shaper",
+            "children": []
+          },
+          {
+            "name": "plutonium_purifier",
+            "children": []
+          },
+          {
+            "name": "irradiation_chanmber",
+            "children": []
+          },
+          {
+            "name": "mox_fabricator",
+            "children": []
+          },
+          {
+            "name": "polymerizaion",
+            "children": []
+          },
+          {
+            "name": "encapsulating unit",
+            "children": []
+          },
+          {
+            "name": "splitter",
+            "children": []
+          },
+          {
+            "name": "Steamcraker",
+            "children": []
+          },
+          {
+            "name": "thorium",
+            "children": []
+          },
+          {
+            "name": "crusher",
+            "children": []
+          },
+          {
+            "name": "poloniumdisolver",
+            "children": []
+          },
+          {
+            "name": "cipu",
             "children": []
           }
         ]
@@ -13007,15 +14070,6 @@
             "children": []
           },
           {
-            "name": "Polonium",
-            "children": [
-              {
-                "name": "armor",
-                "children": []
-              }
-            ]
-          },
-          {
             "name": "Uranium",
             "children": [
               {
@@ -13031,15 +14085,6 @@
           {
             "name": "Radium",
             "children": []
-          },
-          {
-            "name": "Plastique",
-            "children": [
-              {
-                "name": "combinaison",
-                "children": []
-              }
-            ]
           },
           {
             "name": "plutonium",
@@ -13073,6 +14118,10 @@
         "children": []
       },
       {
+        "name": "enchantements",
+        "children": []
+      },
+      {
         "name": "mob",
         "children": [
           {
@@ -13089,6 +14138,10 @@
           },
           {
             "name": "thorium_boss",
+            "children": []
+          },
+          {
+            "name": "orlogar",
             "children": []
           },
           {

@@ -2,7 +2,7 @@
   "_fv": 89,
   "_type": "block",
   "definition": {
-    "texture": "nuclear_machines_worn",
+    "texture": "reprocessingplant",
     "textureTop": "plutonium_rep_top",
     "textureLeft": "plutonium_rep_side",
     "textureFront": "plutonium_rep_front",

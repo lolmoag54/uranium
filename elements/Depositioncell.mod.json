@@ -2,7 +2,7 @@
   "_fv": 89,
   "_type": "block",
   "definition": {
-    "texture": "polonium_machines",
+    "texture": "deposition_cell",
     "textureTop": "",
     "textureLeft": "",
     "textureFront": "",
@@ -17,7 +17,7 @@
     "states": [],
     "animations": [],
     "itemTexture": "",
-    "particleTexture": "polonium_machines",
+    "particleTexture": "deposition_cell",
     "blockSetType": "OAK",
     "leavesParticleChance": 0.0,
     "tintType": "No tint",

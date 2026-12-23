@@ -53,19 +53,21 @@ public final class UraniumRadiation {
         // minerais et premieres etapes : faibles
         src(0.02, "rawuranium", "rawuranium_deepslate");
         src(0.03, "cruched_rawuranium", "penchblende", "powderedfertilizedsoil");
-        src(0.05, "yellowcake", "depleteduranium", "uraniumhexafluoride");
+        src(0.05, "yellowcake", "uraniumdioxide", "depleteduranium", "uraniumhexafluoride");
         src(0.10, "pitchblendeconcentrate", "rdiderouscapsule", "radiferouscapsuleanalysed", "invalidradiferouscapsule");
         // uranium enrichi et combustible
         src(0.30, "enricheduranium", "radiferousconcentrate", "liquified_radiferouscencentrate", "rawradiumore");
         src(0.20, "uraniumpellet");
         src(1.00, "fuelrod", "irradiatedtarget");
-        src(1.50, "moxfuelrod", "cooledspentfuelrod", "plutoniumnitrate");
+        src(0.70, "moxpellet");
+        src(1.50, "moxfuelrod", "purifiedplutonium", "cooledspentfuelrod", "plutoniumnitrate");
         src(0.80, "radiferouscrystal", "poloniumnitrate");
         src(0.50, "poloniumplatedcopper", "poloniumingot");
-        src(2.00, "plutoniumdioxide");
+        src(2.00, "plutoniumdioxide", "plutoniumcomponent", "plutoniumingot");
         src(3.00, "fissionwaste", "plutoniumcore");
         src(4.00, "spentfuelrod");
         src(4.50, "poloniumblock");
+        src(6.00, "plutoniumblock");
     }
     static final double REACTOR_NEARBY = 2.0;      // reacteur en marche a moins de 4 blocs
     static final double WASTELAND = 1.5;           // dimension radioactive
@@ -135,30 +137,33 @@ public final class UraniumRadiation {
         double raw = inventoryRate(sp);
         if (reactorNearby(level, sp.blockPosition())) raw += REACTOR_NEARBY;
         if (level.dimension().toString().contains("radioactivewasteland")) raw += WASTELAND;
+        raw += UraniumEnchantments.contamination(sp);
         int pieces = suitPieces(sp);
-        double rate = raw * (1.0 - 0.25 * pieces);
+        double rate = raw * (1.0 - 0.25 * pieces) * (1.0 - UraniumEnchantments.lining(sp));
+        if (raw > 0.001) UraniumEnchantments.stride(sp);
         LAST.put(sp.getUUID(), new double[] { raw, rate, pieces });
 
         boolean exempt = sp.isCreative() || sp.isSpectator();
         double dose = sp.getData(DOSE);
         double before = dose;
         if (!exempt) {
-            dose = rate > 0.001 ? Math.min(MAX_DOSE, dose + rate) : Math.max(0, dose - DECAY);
+            dose = rate > 0.001 ? Math.min(MAX_DOSE, dose + rate) : Math.max(0, dose - DECAY - UraniumEnchantments.extraDecay(sp));
             if (dose != before) sp.setData(DOSE, dose);
             if (dose >= HUNGER) sp.addEffect(new MobEffectInstance(MobEffects.HUNGER, 60, 0, false, true));
             if (dose >= WEAKNESS) sp.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0, false, true));
             if (dose >= NAUSEA) sp.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 120, 0, false, true));
             if (dose >= POISON) sp.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0, false, true));
             if (dose >= WITHER) sp.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0, false, true));
-            if (before < HUNGER && dose >= HUNGER && !holdsGeiger(sp))
+            if (before < HUNGER && dose >= HUNGER && !holdsGeiger(sp) && !UraniumEnchantments.geigerSense(sp))
                 sp.sendOverlayMessage(Component.literal("§eYou feel sick: radiation exposure (☢ " + (int) dose + ")"));
         }
 
-        if (holdsGeiger(sp)) {
+        boolean counter = holdsGeiger(sp);
+        if (counter || (UraniumEnchantments.geigerSense(sp) && (rate > 0.001 || dose > 0))) {
             String col = rate <= 0.001 ? "§a" : rate < 1 ? "§e" : rate < 3 ? "§6" : "§c";
             sp.sendOverlayMessage(Component.literal(col + "☢ " + String.format("%.2f", rate) + " rad/s §7| dose §f" + (int) dose + "§7/1000"
                     + (pieces > 0 ? " §7| suit §f" + (pieces * 25) + "%" : "")));
-            int clicks = rate <= 0.001 ? 0 : (int) Math.min(4, Math.ceil(rate));
+            int clicks = !counter || rate <= 0.001 ? 0 : (int) Math.min(4, Math.ceil(rate));
             for (int i = 0; i < clicks; i++)
                 level.playSound(null, sp.blockPosition(), SoundEvents.NOTE_BLOCK_HAT.value(), SoundSource.PLAYERS, 0.35f, 1.6f + 0.2f * i);
         }

@@ -20,17 +20,17 @@
     "creativeTabs": [
       "CUSTOM:Uraniumcreativetab"
     ],
-    "efficiency": 18.0,
+    "efficiency": 36.0,
     "attackSpeed": 1.5,
     "enchantability": 84,
-    "damageVsEntity": 38.0,
+    "damageVsEntity": 40.0,
     "usageCount": 8192,
     "glowCondition": {
       "fixedValue": false
     },
     "repairItems": [],
     "immuneToFire": true,
-    "blockDropsTier": "DIAMOND",
+    "blockDropsTier": "NETHERITE",
     "blocksAffected": [],
     "attributeModifiers": [],
     "stayInGridWhenCrafting": false,

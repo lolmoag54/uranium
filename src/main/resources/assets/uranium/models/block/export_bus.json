@@ -3,8 +3,6 @@
   "textures": {
     "all": "uranium:block/bus_export",
     "particle": "uranium:block/bus_export",
-    "0": "uranium:block/bus_export",
-    "1": "uranium:block/bus_casing",
-    "2": "uranium:block/storage_cable"
+    "0": "uranium:block/storage_cable"
   }
 }

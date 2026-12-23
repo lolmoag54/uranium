@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "uranium:minute_hand"
+    },
+    "title": {
+      "translate": "advancements.adv_orlogar.title"
+    },
+    "description": {
+      "translate": "advancements.adv_orlogar.descr"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "adv_orlogar_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "uranium:minute_hand",
+            "count": {
+              "min": 1,
+              "max": 64
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 180
+  },
+  "parent": "uranium:deleted_mod_element"
+}

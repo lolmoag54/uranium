@@ -2,7 +2,7 @@
   "_fv": 89,
   "_type": "block",
   "definition": {
-    "texture": "nuclear_machines_worn",
+    "texture": "coolingpool",
     "textureTop": "plutonium_pool_top",
     "textureLeft": "plutonium_pool_side",
     "textureFront": "plutonium_pool_front",
