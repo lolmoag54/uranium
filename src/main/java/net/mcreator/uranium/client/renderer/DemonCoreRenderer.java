@@ -1,5 +1,39 @@
 package net.mcreator.uranium.client.renderer;
 
+import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.api.distmarker.Dist;
+
+import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.util.context.ContextKey;
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.animation.KeyframeAnimation;
+import net.minecraft.client.animation.AnimationDefinition;
+
+import net.mcreator.uranium.procedures.DemonCoreShadeProcedure;
+import net.mcreator.uranium.procedures.DemonCorePhaseTwoAuraProcedure;
+import net.mcreator.uranium.procedures.DemonCorePhaseThreeAuraProcedure;
+import net.mcreator.uranium.procedures.DemonCorePhaseOneProcedure;
+import net.mcreator.uranium.procedures.DemonCoreIdleProcedure;
+import net.mcreator.uranium.entity.DemonCoreEntity;
+import net.mcreator.uranium.client.model.animations.*;
+import net.mcreator.uranium.client.model.ModelDemonCore;
+
+import java.util.Map;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+
 public class DemonCoreRenderer extends MobRenderer<DemonCoreEntity, LivingEntityRenderState, ModelDemonCore> {
 	private final Identifier entityTexture = Identifier.parse("uranium:textures/entities/demon_core.png");
 
@@ -11,7 +45,14 @@ public class DemonCoreRenderer extends MobRenderer<DemonCoreEntity, LivingEntity
 
 			@Override
 			public void submit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int light, LivingEntityRenderState state, float headYaw, float headPitch) {
-				submitNodeCollector.submitModel(this.getParentModel(), state, poseStack, RENDER_TYPE, light, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+				Entity entity = state.getRenderData(ENTITY_KEY);
+				Level world = entity.level();
+				double x = entity.getX();
+				double y = entity.getY();
+				double z = entity.getZ();
+				if (DemonCorePhaseOneProcedure.execute(entity)) {
+					submitNodeCollector.submitModel(this.getParentModel(), state, poseStack, RENDER_TYPE, light, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+				}
 			}
 		});
 		this.addLayer(new RenderLayer<>(this) {
@@ -20,7 +61,14 @@ public class DemonCoreRenderer extends MobRenderer<DemonCoreEntity, LivingEntity
 
 			@Override
 			public void submit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int light, LivingEntityRenderState state, float headYaw, float headPitch) {
-				submitNodeCollector.submitModel(this.getParentModel(), state, poseStack, RENDER_TYPE, light, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+				Entity entity = state.getRenderData(ENTITY_KEY);
+				Level world = entity.level();
+				double x = entity.getX();
+				double y = entity.getY();
+				double z = entity.getZ();
+				if (DemonCorePhaseTwoAuraProcedure.execute(entity)) {
+					submitNodeCollector.submitModel(this.getParentModel(), state, poseStack, RENDER_TYPE, light, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+				}
 			}
 		});
 		this.addLayer(new RenderLayer<>(this) {
@@ -29,7 +77,14 @@ public class DemonCoreRenderer extends MobRenderer<DemonCoreEntity, LivingEntity
 
 			@Override
 			public void submit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int light, LivingEntityRenderState state, float headYaw, float headPitch) {
-				submitNodeCollector.submitModel(this.getParentModel(), state, poseStack, RENDER_TYPE, light, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+				Entity entity = state.getRenderData(ENTITY_KEY);
+				Level world = entity.level();
+				double x = entity.getX();
+				double y = entity.getY();
+				double z = entity.getZ();
+				if (DemonCorePhaseThreeAuraProcedure.execute(entity)) {
+					submitNodeCollector.submitModel(this.getParentModel(), state, poseStack, RENDER_TYPE, light, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+				}
 			}
 		});
 	}
@@ -47,6 +102,16 @@ public class DemonCoreRenderer extends MobRenderer<DemonCoreEntity, LivingEntity
 	@Override
 	public Identifier getTextureLocation(LivingEntityRenderState state) {
 		return entityTexture;
+	}
+
+	@Override
+	protected boolean isBodyVisible(LivingEntityRenderState state) {
+		Entity entity = state.getRenderData(ENTITY_KEY);
+		Level world = entity.level();
+		double x = entity.getX();
+		double y = entity.getY();
+		double z = entity.getZ();
+		return !DemonCoreShadeProcedure.execute(entity);
 	}
 
 	private static final class AnimatedModel extends ModelDemonCore {
@@ -146,7 +211,8 @@ public class DemonCoreRenderer extends MobRenderer<DemonCoreEntity, LivingEntity
 			this.keyframeAnimation2.apply(entity.animationState2, state.ageInTicks, 1f);
 			this.keyframeAnimation3.apply(entity.animationState3, state.ageInTicks, 1f);
 			this.keyframeAnimation4.apply(entity.animationState4, state.ageInTicks, 1f);
-			this.keyframeAnimation5.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, 1f, 2.6f);
+			if (DemonCoreIdleProcedure.execute(entity))
+				this.keyframeAnimation5.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, 1f, 2.6f);
 			this.keyframeAnimation6.apply(entity.animationState6, state.ageInTicks, 1f);
 			this.keyframeAnimation7.apply(entity.animationState7, state.ageInTicks, 1f);
 			this.keyframeAnimation8.apply(entity.animationState8, state.ageInTicks, 1f);

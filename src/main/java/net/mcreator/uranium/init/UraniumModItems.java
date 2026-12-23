@@ -261,6 +261,7 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> CRITICAL_ASSEMBLY;
 	public static final DeferredItem<Item> DEMON_CORE_SPAWN_EGG;
 	public static final DeferredItem<Item> SLOTIN_SCREWDRIVER;
+	public static final DeferredItem<Item> GLOCK17;
 	static {
 		INVALIDRADIFEROUSCAPSULE = register("invalidradiferouscapsule", InvalidradiferouscapsuleItem::new);
 		STEEL = register("steel", SteelItem::new);
@@ -497,6 +498,7 @@ public class UraniumModItems {
 		CRITICAL_ASSEMBLY = register("critical_assembly", properties -> new CriticalAssemblyBlock.Item(properties.fireResistant()));
 		DEMON_CORE_SPAWN_EGG = register("demon_core_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(UraniumModEntities.DEMON_CORE.get())));
 		SLOTIN_SCREWDRIVER = register("slotin_screwdriver", SlotinScrewdriverItem::new);
+		GLOCK17 = register("glock17", Glock17Item::new);
 	}
 
 	// Start of user code block custom items
