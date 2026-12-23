@@ -768,9 +768,9 @@
       "registry_name": "demon_core",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/demon_core_spawn_egg.json",
           "src/main/java/net/mcreator/uranium/entity/DemonCoreEntity.java",
           "src/main/resources/assets/uranium/models/item/demon_core_spawn_egg.json",
+          "src/main/resources/assets/uranium/items/demon_core_spawn_egg.json",
           "src/main/java/net/mcreator/uranium/client/renderer/DemonCoreRenderer.java"
         ]
       },
@@ -840,8 +840,8 @@
       "metadata": {
         "files": [
           "src/main/java/net/mcreator/uranium/item/SleepingCoreItem.java",
-          "src/main/resources/assets/uranium/items/sleeping_core.json",
-          "src/main/resources/assets/uranium/models/item/sleeping_core.json"
+          "src/main/resources/assets/uranium/models/item/sleeping_core.json",
+          "src/main/resources/assets/uranium/items/sleeping_core.json"
         ]
       },
       "path": "~/mob/demon_core"
@@ -854,12 +854,12 @@
       "registry_name": "critical_assembly",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/CriticalAssemblyBlock.java",
-          "src/main/resources/assets/uranium/items/critical_assembly.json",
           "src/main/resources/assets/uranium/models/item/critical_assembly.json",
-          "src/main/resources/data/uranium/loot_table/blocks/critical_assembly.json",
           "src/main/resources/assets/uranium/blockstates/critical_assembly.json",
-          "src/main/resources/assets/uranium/models/block/critical_assembly.json"
+          "src/main/resources/data/uranium/loot_table/blocks/critical_assembly.json",
+          "src/main/java/net/mcreator/uranium/block/CriticalAssemblyBlock.java",
+          "src/main/resources/assets/uranium/models/block/critical_assembly.json",
+          "src/main/resources/assets/uranium/items/critical_assembly.json"
         ]
       },
       "path": "~/mob/demon_core"
@@ -11714,13 +11714,13 @@
       "registry_name": "shaper",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/loot_table/blocks/shaper.json",
-          "src/main/resources/assets/uranium/models/item/shaper.json",
           "src/main/java/net/mcreator/uranium/block/entity/ShaperBlockEntity.java",
-          "src/main/resources/assets/uranium/models/block/shaper.json",
-          "src/main/resources/assets/uranium/blockstates/shaper.json",
+          "src/main/resources/assets/uranium/models/item/shaper.json",
           "src/main/resources/assets/uranium/items/shaper.json",
-          "src/main/java/net/mcreator/uranium/block/ShaperBlock.java"
+          "src/main/resources/assets/uranium/blockstates/shaper.json",
+          "src/main/resources/assets/uranium/models/block/shaper.json",
+          "src/main/java/net/mcreator/uranium/block/ShaperBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/shaper.json"
         ]
       },
       "path": "~/machines/Shaper"
