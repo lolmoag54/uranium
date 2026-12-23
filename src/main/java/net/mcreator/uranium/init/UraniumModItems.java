@@ -255,6 +255,8 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> VAELKOR_GREATSWORD;
 	public static final DeferredItem<Item> FUSION_BEACON;
 	public static final DeferredItem<Item> MELTDOWN_SIGIL;
+	public static final DeferredItem<Item> RADIUMINGOT;
+	public static final DeferredItem<Item> ISOLATEDRADIUMINGOT;
 	static {
 		INVALIDRADIFEROUSCAPSULE = register("invalidradiferouscapsule", InvalidradiferouscapsuleItem::new);
 		STEEL = register("steel", SteelItem::new);
@@ -486,6 +488,8 @@ public class UraniumModItems {
 		VAELKOR_GREATSWORD = register("vaelkor_greatsword", VaelkorGreatswordItem::new);
 		FUSION_BEACON = register("fusion_beacon", FusionBeaconItem::new);
 		MELTDOWN_SIGIL = register("meltdown_sigil", MeltdownSigilItem::new);
+		RADIUMINGOT = register("radiumingot", RadiumingotItem::new);
+		ISOLATEDRADIUMINGOT = register("isolatedradiumingot", IsolatedradiumingotItem::new);
 	}
 
 	// Start of user code block custom items

@@ -512,5 +512,7 @@
   "advancements.adv_meltdown_sigil.descr": "Craft a meltdown sigil",
   "item.uranium.meltdown_sigil": "Meltdown Sigil",
   "item.uranium.meltdown_sigil.description_1": "Bring armor, food and room to dodge.",
-  "item.uranium.meltdown_sigil.description_0": "Use on the ground, in the open, to call Vaelkor."
+  "item.uranium.meltdown_sigil.description_0": "Use on the ground, in the open, to call Vaelkor.",
+  "item.uranium.radiumingot": "Radiumingot",
+  "item.uranium.isolatedradiumingot": "Isolatedradiumingot"
 }
