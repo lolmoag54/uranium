@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "NN",
-    "GG",
-    "CC"
+    "aa",
+    "bb",
+    "cc"
   ],
   "key": {
-    "N": "uranium:pepitedeplomb",
-    "G": "minecraft:gunpowder",
-    "C": "minecraft:copper_ingot"
+    "a": "uranium:pepitedeplomb",
+    "b": "minecraft:gunpowder",
+    "c": "minecraft:copper_ingot"
   },
   "result": {
     "id": "uranium:ammo_762",

@@ -212,9 +212,9 @@ public final class UraniumFury {
             fx(f, UraniumBosses.TITLE, f.pos(), title, 0, 0, big ? 110 : 84, col);
             fx(f, UraniumBosses.FLASH, f.pos(), 0.9, 0, 0, 20, pale(col));
             fx(f, UraniumBosses.SPHERE, f.pos().add(0, h, 0), 1, 12 * k, 0, 16, col);
-            fx(f, UraniumBosses.SPHERE, f.pos().add(0, h, 0), 0.5, 7 * k, 0, 22, WHITE);
-            fx(f, UraniumBosses.PILLAR, f.pos(), 2.8 * k, 60, 0, 46, col);
-            fx(f, UraniumBosses.RAYS, f.pos().add(0, h, 0), 11 * k, 0, 0, 48, WHITE);
+            fx(f, UraniumBosses.SPHERE, f.pos().add(0, h, 0), 0.5, 6 * k, 0, 12, WHITE);
+            fx(f, UraniumBosses.PILLAR, f.pos(), 1.5 * k, 60, 0, 24, col);
+            fx(f, UraniumBosses.RAYS, f.pos().add(0, h, 0), 9 * k, 0, 0, 22, WHITE);
             f.shock(f.pos(), 2, 22 * k, 0.8, 8, col);
             UraniumBosses.rocks(f.l, f.pos(), 5 * k, 20, 24, f.rnd);
             for (int i = 0; i < 8; i++) UraniumBosses.bolt(f.l, f.pos().add(0, h, 0), f.pos().add(UraniumBosses.dir(i * 45).scale(10 * k)).add(0, 0.3, 0), 14, i % 2 == 0 ? WHITE : col);
@@ -470,7 +470,8 @@ public final class UraniumFury {
             for (int j = 0; j < n; j++) {
                 float a = m.yaw + j * 180;
                 Vec3 tip = m.c.add(UraniumBosses.dir(a).scale(21)).add(0, 0.45, 0);
-                UraniumBosses.bolt(f.l, m.c.add(0, 0.45, 0), tip, 3, j == 0 ? WHITE : hue(f));
+                fx(f, UraniumBosses.BEAM, m.c.add(0, 0.45, 0), tip.x - m.c.x, 0, tip.z - m.c.z, 2 + 26 * 256, j == 0 ? WHITE : hue(f));
+                if (t % 6 == j) UraniumBosses.bolt(f.l, m.c.add(0, 0.45, 0), tip, 4, hue(f));
                 if (t % 2 == 0) fx(f, UraniumBosses.LINE, m.c, a, 21, 0.55, 3, hue(f));
                 for (LivingEntity e : foes(f, m.c, 22)) {
                     if (!inLane(e, m.c, a, 21, 0.75) || m.burned.getOrDefault(e, -99) > t - 12) continue;

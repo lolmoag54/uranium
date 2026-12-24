@@ -455,7 +455,7 @@ public final class UraniumGroundZero {
         for (net.minecraft.world.entity.LivingEntity t : l.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new AABB(from, to).inflate(1.2))) {
             if (t == p || t instanceof Player || !t.isAlive()) continue;
             AABB bb = t.getBoundingBox().inflate(0.5);
-            if (bb.contains(from) || bb.clip(from, to).isPresent()) UraniumBosses.hurt(l, p, t, 26, new Vec3(dir.x * 0.6, 0.15, dir.z * 0.6), 0);
+            if (bb.contains(from) || bb.clip(from, to).isPresent()) UraniumBosses.hurt(l, p, t, 13, new Vec3(dir.x * 0.6, 0.15, dir.z * 0.6), 0);
         }
     }
 

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aaa",
+    "bcb",
+    " d "
+  ],
+  "key": {
+    "a": "uranium:steel_plate",
+    "b": "uranium:steel_gear",
+    "c": "uranium:ak47",
+    "d": "uranium:circuit_board"
+  },
+  "result": {
+    "id": "uranium:fallout_carbine",
+    "count": 1
+  }
+}

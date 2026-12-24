@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "bcb",
+    " d "
+  ],
+  "key": {
+    "a": "uranium:corium_crust",
+    "b": "uranium:pepitedeplomb",
+    "c": "minecraft:gunpowder",
+    "d": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "uranium:corium_shell",
+    "count": 4
+  }
+}

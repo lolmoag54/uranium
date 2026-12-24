@@ -40,4 +40,15 @@ public class UraniumModSounds {
 	public static final DeferredHolder<SoundEvent, SoundEvent> URIEL_PHASE2 = REGISTRY.register("uriel_phase2", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "uriel_phase2")));
 	public static final DeferredHolder<SoundEvent, SoundEvent> URIEL_TO3 = REGISTRY.register("uriel_to3", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "uriel_to3")));
 	public static final DeferredHolder<SoundEvent, SoundEvent> URIEL_JUDGMENT = REGISTRY.register("uriel_judgment", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "uriel_judgment")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> ORLOGAR_PHASE3 = REGISTRY.register("orlogar_phase3", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "orlogar_phase3")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> RUFUS_PHASE4 = REGISTRY.register("rufus_phase4", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "rufus_phase4")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> THORIUM_PHASE3 = REGISTRY.register("thorium_phase3", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "thorium_phase3")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> VAELKOR_PHASE3 = REGISTRY.register("vaelkor_phase3", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "vaelkor_phase3")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> VESPER_PHASE3 = REGISTRY.register("vesper_phase3", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "vesper_phase3")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> DISC_DONAR = REGISTRY.register("disc_donar", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "disc_donar")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> DISC_ORLOGAR = REGISTRY.register("disc_orlogar", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "disc_orlogar")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> DISC_RUFUS = REGISTRY.register("disc_rufus", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "disc_rufus")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> DISC_URIEL = REGISTRY.register("disc_uriel", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "disc_uriel")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> DISC_VAELKOR = REGISTRY.register("disc_vaelkor", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "disc_vaelkor")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> DISC_VESPER = REGISTRY.register("disc_vesper", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "disc_vesper")));
 }

@@ -1,0 +1,8 @@
+{
+  "comparator_output": 12,
+  "description": {
+    "translate": "item.uranium.disc_donar.desc"
+  },
+  "length_in_seconds": 313.1,
+  "sound_event": "uranium:disc_donar"
+}

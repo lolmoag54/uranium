@@ -727,7 +727,7 @@ final class UraniumDonar extends UraniumBosses.Fight {
         for (LivingEntity x : l.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(3.4, 3, 3.4))) {
             if (x instanceof Player || !x.isAlive() || x instanceof net.minecraft.world.entity.TamableAnimal a && a.isTame()) continue;
             Vec3 k = x.position().subtract(c).multiply(1, 0, 1).normalize().scale(0.4);
-            UraniumBosses.hurt(l, p, x, 14, new Vec3(k.x, 0.4, k.z), 0);
+            UraniumBosses.hurt(l, p, x, 9, new Vec3(k.x, 0.4, k.z), 0);
         }
     }
 }

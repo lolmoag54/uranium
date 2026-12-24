@@ -18,7 +18,7 @@ public class VesperNeedleItem extends Item {
 	private static final ToolMaterial TOOL_MATERIAL = new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 6000, 24f, 0, 40, TagKey.create(Registries.ITEM, Identifier.parse("uranium:vesper_needle_repair_items")));
 
 	public VesperNeedleItem(Item.Properties properties) {
-		super(properties.sword(TOOL_MATERIAL, 19f, -1.8f).rarity(Rarity.EPIC).fireResistant());
+		super(properties.sword(TOOL_MATERIAL, 8f, -1.8f).rarity(Rarity.EPIC).fireResistant());
 	}
 
 	@Override

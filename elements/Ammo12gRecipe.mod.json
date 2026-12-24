@@ -9,7 +9,7 @@
       "Items.GUNPOWDER"
     ],
     "cookingBookCategory": "MISC",
-    "xpReward": 0,
+    "xpReward": 0.0,
     "cookingTime": 200,
     "craftingBookCategory": "MISC",
     "recipeShapeless": false,

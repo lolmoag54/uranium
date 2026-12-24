@@ -12,6 +12,6 @@ public class UraniumHoeItem extends HoeItem {
 	private static final ToolMaterial TOOL_MATERIAL = new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 4200, 18f, 0, 30, TagKey.create(Registries.ITEM, Identifier.parse("uranium:uranium_hoe_repair_items")));
 
 	public UraniumHoeItem(Item.Properties properties) {
-		super(TOOL_MATERIAL, 1f, 0f, properties);
+		super(TOOL_MATERIAL, 0f, 0f, properties);
 	}
 }

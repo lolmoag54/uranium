@@ -1,0 +1,51 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "fixed",
+          "ground"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "uranium:item/cherenkov_rifle_icon"
+        }
+      },
+      {
+        "when": "firstperson_righthand",
+        "model": {
+          "type": "minecraft:special",
+          "base": "uranium:item/cherenkov_rifle",
+          "model": {
+            "type": "uranium:glock17",
+            "display": "firstperson_righthand",
+            "gun": "CHERENKOV_RIFLE"
+          }
+        }
+      },
+      {
+        "when": "firstperson_lefthand",
+        "model": {
+          "type": "minecraft:special",
+          "base": "uranium:item/cherenkov_rifle",
+          "model": {
+            "type": "uranium:glock17",
+            "display": "firstperson_lefthand",
+            "gun": "CHERENKOV_RIFLE"
+          }
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "uranium:item/cherenkov_rifle",
+      "model": {
+        "type": "uranium:glock17",
+        "gun": "CHERENKOV_RIFLE"
+      }
+    }
+  }
+}

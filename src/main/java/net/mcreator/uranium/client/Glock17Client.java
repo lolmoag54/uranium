@@ -9,12 +9,15 @@ import net.mcreator.uranium.item.GunContent.Attachment;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.CalculatePlayerTurnEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
@@ -28,7 +31,8 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 public class Glock17Client {
 	private static final KeyMapping RELOAD = new KeyMapping("Reload weapon", GLFW.GLFW_KEY_R, KeyMapping.Category.GAMEPLAY);
 	static final KeyMapping MENU = new KeyMapping("Weapon attachments", GLFW.GLFW_KEY_V, KeyMapping.Category.GAMEPLAY);
-	private static final float ZOOM = 0.75f, ZOOM_SIGHT = 0.55f, AIM_SPEED = 0.25f;
+	private static final float ZOOM = 0.75f, ZOOM_SIGHT = 0.55f, ZOOM_SCOPE = 0.16f, AIM_SPEED = 0.25f;
+	private static final Identifier SCOPE = Identifier.fromNamespaceAndPath("uranium", "textures/gui/gun_scope.png");
 	private static int cooldown;
 	private static float aim, aimOld, menu, menuOld;
 
@@ -47,7 +51,12 @@ public class Glock17Client {
 	}
 
 	static float zoom(ItemStack gun) {
-		return Attachment.SIGHT.on(gun) ? ZOOM_SIGHT : ZOOM;
+		return Gun.of(gun).scope() ? ZOOM_SCOPE : Attachment.SIGHT.on(gun) ? ZOOM_SIGHT : ZOOM;
+	}
+
+	/** L'oeil est dans la lunette : l'arme n'est plus dessinee, le reticule plein ecran la remplace. */
+	public static boolean scoped(ItemStack gun, float partial) {
+		return gun != null && Gun.of(gun).scope() && aim(partial) > 0.85f;
 	}
 
 	static ItemStack gun(LocalPlayer player) {
@@ -76,6 +85,11 @@ public class Glock17Client {
 			}
 			return;
 		}
+		// Iris prend aussi R pour « recharger les shaders » : arme en main, cette touche ne sert qu'a l'arme (sinon le jeu se fige a chaque rechargement).
+		KeyMapping iris = KeyMapping.get("iris.keybind.reload");
+		if (iris != null && iris.getKey().equals(RELOAD.getKey()))
+			while (iris.consumeClick()) {
+			}
 		if (mc.screen != null || mc.player.isSpectator())
 			return;
 		while (RELOAD.consumeClick())
@@ -105,6 +119,13 @@ public class Glock17Client {
 		}
 	}
 
+	/** Souris ralentie dans la lunette. */
+	@SubscribeEvent
+	public static void onTurn(CalculatePlayerTurnEvent event) {
+		if (aim > 0.5f && gun(Minecraft.getInstance().player) != null && Gun.of(gun(Minecraft.getInstance().player)).scope())
+			event.setMouseSensitivity(event.getMouseSensitivity() * 0.35);
+	}
+
 	@SubscribeEvent
 	public static void onFov(ComputeFovModifierEvent event) {
 		LocalPlayer player = Minecraft.getInstance().player;
@@ -121,6 +142,12 @@ public class Glock17Client {
 		if (event.getName().equals(VanillaGuiLayers.CROSSHAIR)) {
 			if ((aim > 0.5f || mc.screen instanceof GunMenu) && mc.options.getCameraType().isFirstPerson())
 				event.setCanceled(true);
+			if (mc.options.getCameraType().isFirstPerson() && scoped(gun, event.getPartialTick().getGameTimeDeltaPartialTick(false))) {
+				int w = event.getGuiGraphics().guiWidth(), h = event.getGuiGraphics().guiHeight(), x = (w - h) / 2;
+				event.getGuiGraphics().blit(RenderPipelines.GUI_TEXTURED, SCOPE, x, 0, 0, 0, h, h, h, h);
+				event.getGuiGraphics().fill(0, 0, x, h, 0xFF000000);
+				event.getGuiGraphics().fill(x + h, 0, w, h, 0xFF000000);
+			}
 		} else if (event.getName().equals(VanillaGuiLayers.HOTBAR) && !mc.player.isSpectator()) {
 			int ammo = Glock17Item.ammo(gun);
 			String text = ammo + " / " + (mc.player.hasInfiniteMaterials() ? "∞" : Glock17Item.reserve(mc.player, Gun.of(gun)));

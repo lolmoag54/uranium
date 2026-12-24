@@ -2,11 +2,13 @@ package net.mcreator.uranium.item;
 
 import java.util.function.Consumer;
 
+import net.mcreator.uranium.UraniumGuns;
+import net.mcreator.uranium.UraniumMod;
 import net.mcreator.uranium.item.GunContent.Attachment;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.particles.BlockParticleOption;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.locale.Language;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -27,19 +29,13 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.component.UseEffects;
-import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.phys.Vec3;
 
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -112,7 +108,7 @@ public class Glock17Item extends Item {
 	}
 
 	/** Degats d'un projectile. */
-	public static int damage(ItemStack stack) {
+	public static float damage(ItemStack stack) {
 		return Gun.of(stack).damage - (Attachment.SILENCER.on(stack) ? 1 : 0);
 	}
 
@@ -204,34 +200,24 @@ public class Glock17Item extends Item {
 			sound(level, player, GunContent.EMPTY, 0.6f, 1);
 			return;
 		}
-		play(stack, level, FIRE, ammo - 1, 0);
+		shot(level, player, stack);
+		for (int i = 1; i < gun.burst(); i++)
+			UraniumMod.queueServerWork(2 * i, () -> {
+				if (player.isAlive() && player.level() == level && player.getMainHandItem() == stack && ammo(stack) > 0 && !isReloading(stack, level))
+					shot(level, player, stack);
+			});
+	}
+
+	private static void shot(ServerLevel level, ServerPlayer player, ItemStack stack) {
+		Gun gun = Gun.of(stack);
+		play(stack, level, FIRE, ammo(stack) - 1, 0);
 		boolean silenced = Attachment.SILENCER.on(stack);
 		// Au-dela de 1, le volume augmente la portee du son : 4 = 64 blocs, contre 16 avec le silencieux.
 		sound(level, player, silenced ? GunContent.FIRE_SILENCED : gun.fire, silenced ? 0.6f : 4, 0.96f + player.getRandom().nextFloat() * 0.08f);
 
 		double spread = !player.isUsingItem() ? gun.spreadHip : Attachment.SIGHT.on(stack) ? gun.spreadSight : gun.spreadAim;
 		for (int i = 0; i < gun.pellets; i++)
-			shoot(level, player, spread, gun.range, damage(stack));
-	}
-
-	private static void shoot(ServerLevel level, ServerPlayer player, double spread, double range, int damage) {
-		Vec3 from = player.getEyePosition();
-		Vec3 look = player.getLookAngle().add(player.getRandom().nextGaussian() * spread / 2, player.getRandom().nextGaussian() * spread / 2, player.getRandom().nextGaussian() * spread / 2).normalize();
-		Vec3 to = from.add(look.scale(range));
-		BlockHitResult block = level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
-		if (block.getType() != HitResult.Type.MISS)
-			to = block.getLocation();
-		EntityHitResult hit = ProjectileUtil.getEntityHitResult(level, player, from, to, player.getBoundingBox().expandTowards(to.subtract(from)).inflate(1), e -> !e.isSpectator() && e.isPickable() && !player.isPassengerOfSameVehicle(e), 0.1f);
-		if (hit != null) {
-			Entity target = hit.getEntity();
-			// Sinon les balles rapprochees sont annulees par la demi-seconde d'invulnerabilite.
-			target.invulnerableTime = 0;
-			target.hurtServer(level, level.damageSources().playerAttack(player), damage);
-			Vec3 p = hit.getLocation();
-			level.sendParticles(ParticleTypes.CRIT, p.x, p.y, p.z, 6, 0.1, 0.1, 0.1, 0.1);
-		} else if (block.getType() != HitResult.Type.MISS) {
-			level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(block.getBlockPos())), to.x, to.y, to.z, 8, 0.05, 0.05, 0.05, 0.05);
-		}
+			UraniumGuns.shoot(level, player, spread, gun.range, damage(stack), gun.effect(), gun.color(), player.isUsingItem());
 	}
 
 	/** « chained » : cartouche suivante d'un rechargement une par une ; l'arme est deja inclinee, alors que « reload_empty » part du repos. */
@@ -338,7 +324,12 @@ public class Glock17Item extends Item {
 	@Override
 	public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> lines, TooltipFlag flag) {
 		super.appendHoverText(stack, context, display, lines, flag);
+		Gun type = Gun.of(stack);
+		String damage = damage(stack) == (int) damage(stack) ? "" + (int) damage(stack) : "" + damage(stack);
+		lines.accept(Component.literal("Damage: " + damage + (type.pellets * type.burst() > 1 ? " x" + type.pellets * type.burst() : "")));
 		lines.accept(Component.literal("Ammo: " + ammo(stack) + " / " + capacity(stack)));
+		for (int i = 0; Language.getInstance().has(getDescriptionId() + ".description_" + i); i++)
+			lines.accept(Component.translatable(getDescriptionId() + ".description_" + i).withStyle(ChatFormatting.GRAY));
 		for (Attachment attachment : Attachment.values())
 			if (attachment.on(stack))
 				lines.accept(Component.literal("+ ").append(new ItemStack(attachment.item()).getHoverName()));

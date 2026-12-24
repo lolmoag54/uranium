@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "aba"
+  ],
+  "key": {
+    "a": "minecraft:copper_ingot",
+    "b": "minecraft:redstone",
+    "c": "uranium:uraniumpellet"
+  },
+  "result": {
+    "id": "uranium:energy_cell",
+    "count": 16
+  }
+}

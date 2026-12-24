@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:Geigercounter"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "EQUIPMENT",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:SteelPlate",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:Geigercounter",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:SteelGear",
+      "CUSTOM:SteelPlate",
+      "",
+      "CUSTOM:SteelPlate",
+      ""
+    ],
+    "recipeReturnStack": "CUSTOM:NeutronSmg",
+    "name": "neutron_smg_recipe",
+    "namespace": "mod"
+  }
+}

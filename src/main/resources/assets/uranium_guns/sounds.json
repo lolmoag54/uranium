@@ -58,5 +58,165 @@
     "sounds": [
       "uranium_guns:shotgun_reload"
     ]
+  },
+  "neutron_smg_fire": {
+    "sounds": [
+      "uranium_guns:neutron_smg_fire1",
+      "uranium_guns:neutron_smg_fire2",
+      "uranium_guns:neutron_smg_fire3"
+    ]
+  },
+  "neutron_smg_reload": {
+    "sounds": [
+      "uranium_guns:neutron_smg_reload"
+    ]
+  },
+  "neutron_smg_reload_empty": {
+    "sounds": [
+      "uranium_guns:neutron_smg_reload_empty"
+    ]
+  },
+  "half_life_revolver_fire": {
+    "sounds": [
+      "uranium_guns:half_life_revolver_fire1",
+      "uranium_guns:half_life_revolver_fire2"
+    ]
+  },
+  "half_life_revolver_reload": {
+    "sounds": [
+      "uranium_guns:half_life_revolver_reload"
+    ]
+  },
+  "half_life_revolver_reload_empty": {
+    "sounds": [
+      "uranium_guns:half_life_revolver_reload_empty"
+    ]
+  },
+  "twin_rod_fire": {
+    "sounds": [
+      "uranium_guns:twin_rod_fire1",
+      "uranium_guns:twin_rod_fire2"
+    ]
+  },
+  "twin_rod_reload": {
+    "sounds": [
+      "uranium_guns:twin_rod_reload"
+    ]
+  },
+  "twin_rod_reload_empty": {
+    "sounds": [
+      "uranium_guns:twin_rod_reload_empty"
+    ]
+  },
+  "fallout_carbine_fire": {
+    "sounds": [
+      "uranium_guns:fallout_carbine_fire1",
+      "uranium_guns:fallout_carbine_fire2",
+      "uranium_guns:fallout_carbine_fire3"
+    ]
+  },
+  "fallout_carbine_reload": {
+    "sounds": [
+      "uranium_guns:fallout_carbine_reload"
+    ]
+  },
+  "fallout_carbine_reload_empty": {
+    "sounds": [
+      "uranium_guns:fallout_carbine_reload_empty"
+    ]
+  },
+  "cherenkov_rifle_fire": {
+    "sounds": [
+      "uranium_guns:cherenkov_rifle_fire1",
+      "uranium_guns:cherenkov_rifle_fire2"
+    ]
+  },
+  "cherenkov_rifle_reload": {
+    "sounds": [
+      "uranium_guns:cherenkov_rifle_reload"
+    ]
+  },
+  "cherenkov_rifle_reload_empty": {
+    "sounds": [
+      "uranium_guns:cherenkov_rifle_reload_empty"
+    ]
+  },
+  "centrifuge_minigun_fire": {
+    "sounds": [
+      "uranium_guns:centrifuge_minigun_fire1",
+      "uranium_guns:centrifuge_minigun_fire2",
+      "uranium_guns:centrifuge_minigun_fire3"
+    ]
+  },
+  "centrifuge_minigun_reload": {
+    "sounds": [
+      "uranium_guns:centrifuge_minigun_reload"
+    ]
+  },
+  "centrifuge_minigun_reload_empty": {
+    "sounds": [
+      "uranium_guns:centrifuge_minigun_reload_empty"
+    ]
+  },
+  "thorium_coil_gun_reload": {
+    "sounds": [
+      "uranium_guns:thorium_coil_gun_reload"
+    ]
+  },
+  "thorium_coil_gun_reload_empty": {
+    "sounds": [
+      "uranium_guns:thorium_coil_gun_reload_empty"
+    ]
+  },
+  "polonium_railgun_reload": {
+    "sounds": [
+      "uranium_guns:polonium_railgun_reload"
+    ]
+  },
+  "polonium_railgun_reload_empty": {
+    "sounds": [
+      "uranium_guns:polonium_railgun_reload_empty"
+    ]
+  },
+  "radium_plasma_pistol_reload": {
+    "sounds": [
+      "uranium_guns:radium_plasma_pistol_reload"
+    ]
+  },
+  "radium_plasma_pistol_reload_empty": {
+    "sounds": [
+      "uranium_guns:radium_plasma_pistol_reload_empty"
+    ]
+  },
+  "thorium_coil_gun_fire": {
+    "sounds": [
+      "uranium_guns:thorium_coil_gun_fire1",
+      "uranium_guns:thorium_coil_gun_fire2",
+      "uranium_guns:thorium_coil_gun_fire3"
+    ]
+  },
+  "radium_plasma_pistol_fire": {
+    "sounds": [
+      "uranium_guns:radium_plasma_pistol_fire1",
+      "uranium_guns:radium_plasma_pistol_fire2",
+      "uranium_guns:radium_plasma_pistol_fire3"
+    ]
+  },
+  "polonium_railgun_fire": {
+    "sounds": [
+      "uranium_guns:polonium_railgun_fire1",
+      "uranium_guns:polonium_railgun_fire2"
+    ]
+  },
+  "corium_launcher_fire": {
+    "sounds": [
+      "uranium_guns:corium_launcher_fire1",
+      "uranium_guns:corium_launcher_fire2"
+    ]
+  },
+  "corium_launcher_reload": {
+    "sounds": [
+      "uranium_guns:corium_launcher_reload"
+    ]
   }
 }

@@ -794,7 +794,7 @@ final class UraniumOrlogar extends UraniumBosses.Fight {
             UraniumBosses.fx(l, UraniumBosses.RAYS, m.position().add(0, m.getBbHeight() * 0.5, 0), 1.6, 0, 0, 7, RADIUM);
             UraniumBosses.sound(l, m.position(), "block.note_block.bell", 1, 1.4f);
             m.invulnerableTime = 0;
-            if (f.by.isAlive() && f.by.level() == l) UraniumBosses.hurt(l, f.by, m, 14, Vec3.ZERO, 0); // le temps la rattrape
+            if (f.by.isAlive() && f.by.level() == l) UraniumBosses.hurt(l, f.by, m, 8, Vec3.ZERO, 0); // le temps la rattrape
             return;
         }
         if (m.invulnerableTime > 0) m.invulnerableTime--; // on peut la frapper normalement

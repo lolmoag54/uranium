@@ -1,6 +1,564 @@
 {
   "mod_elements": [
     {
+      "name": "UraniumForge",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_forge",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumForge.java"
+        ]
+      },
+      "path": "~/mob"
+    },
+    {
+      "name": "UraniumForgeClient",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_forge_client",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumForgeClient.java"
+        ]
+      },
+      "path": "~/mob"
+    },
+    {
+      "name": "UraniumFury",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_fury",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumFury.java"
+        ]
+      },
+      "path": "~/mob"
+    },
+    {
+      "name": "UraniumStage",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_stage",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumStage.java"
+        ]
+      },
+      "path": "~/mob"
+    },
+    {
+      "name": "UraniumDiscs",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_discs",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumDiscs.java"
+        ]
+      },
+      "path": "~/mob"
+    },
+    {
+      "name": "UraniumShade",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_shade",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumShade.java"
+        ]
+      },
+      "path": "~/mob"
+    },
+    {
+      "name": "UraniumNight",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_night",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumNight.java"
+        ]
+      },
+      "path": "~/mob"
+    },
+    {
+      "name": "UraniumGuns",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_guns",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumGuns.java"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "NeutronSmg",
+      "type": "item",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "neutron_smg",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/NeutronSmgItem.java",
+          "src/main/resources/assets/uranium/models/item/neutron_smg.json",
+          "src/main/resources/assets/uranium/items/neutron_smg.json",
+          "src/main/resources/assets/uranium/models/item/neutron_smg_icon.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "NeutronSmgRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "neutron_smg_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/neutron_smg_recipe.json",
+          "src/main/resources/data/uranium/recipe/neutron_smg_recipe.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "HalfLifeRevolver",
+      "type": "item",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "half_life_revolver",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/HalfLifeRevolverItem.java",
+          "src/main/resources/assets/uranium/models/item/half_life_revolver.json",
+          "src/main/resources/assets/uranium/items/half_life_revolver.json",
+          "src/main/resources/assets/uranium/models/item/half_life_revolver_icon.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "HalfLifeRevolverRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "half_life_revolver_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/half_life_revolver_recipe.json",
+          "src/main/resources/data/uranium/recipe/half_life_revolver_recipe.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "TwinRod",
+      "type": "item",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "twin_rod",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/TwinRodItem.java",
+          "src/main/resources/assets/uranium/models/item/twin_rod.json",
+          "src/main/resources/assets/uranium/items/twin_rod.json",
+          "src/main/resources/assets/uranium/models/item/twin_rod_icon.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "TwinRodRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "twin_rod_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/twin_rod_recipe.json",
+          "src/main/resources/data/uranium/recipe/twin_rod_recipe.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "FalloutCarbine",
+      "type": "item",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "fallout_carbine",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/FalloutCarbineItem.java",
+          "src/main/resources/assets/uranium/models/item/fallout_carbine.json",
+          "src/main/resources/assets/uranium/items/fallout_carbine.json",
+          "src/main/resources/assets/uranium/models/item/fallout_carbine_icon.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "FalloutCarbineRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "fallout_carbine_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/fallout_carbine_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/fallout_carbine_recipe.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "CherenkovRifle",
+      "type": "item",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "cherenkov_rifle",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/CherenkovRifleItem.java",
+          "src/main/resources/assets/uranium/models/item/cherenkov_rifle.json",
+          "src/main/resources/assets/uranium/items/cherenkov_rifle.json",
+          "src/main/resources/assets/uranium/models/item/cherenkov_rifle_icon.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "CherenkovRifleRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "cherenkov_rifle_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/cherenkov_rifle_recipe.json",
+          "src/main/resources/data/uranium/recipe/cherenkov_rifle_recipe.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "CentrifugeMinigun",
+      "type": "item",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "centrifuge_minigun",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/CentrifugeMinigunItem.java",
+          "src/main/resources/assets/uranium/models/item/centrifuge_minigun.json",
+          "src/main/resources/assets/uranium/items/centrifuge_minigun.json",
+          "src/main/resources/assets/uranium/models/item/centrifuge_minigun_icon.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "CentrifugeMinigunRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "centrifuge_minigun_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/centrifuge_minigun_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/centrifuge_minigun_recipe.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "ThoriumCoilGun",
+      "type": "item",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "thorium_coil_gun",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/ThoriumCoilGunItem.java",
+          "src/main/resources/assets/uranium/models/item/thorium_coil_gun.json",
+          "src/main/resources/assets/uranium/items/thorium_coil_gun.json",
+          "src/main/resources/assets/uranium/models/item/thorium_coil_gun_icon.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "ThoriumCoilGunRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_coil_gun_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/thorium_coil_gun_recipe.json",
+          "src/main/resources/data/uranium/recipe/thorium_coil_gun_recipe.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "CoriumLauncher",
+      "type": "item",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "corium_launcher",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/CoriumLauncherItem.java",
+          "src/main/resources/assets/uranium/models/item/corium_launcher.json",
+          "src/main/resources/assets/uranium/items/corium_launcher.json",
+          "src/main/resources/assets/uranium/models/item/corium_launcher_icon.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "CoriumLauncherRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "corium_launcher_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/corium_launcher_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/corium_launcher_recipe.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "RadiumPlasmaPistol",
+      "type": "item",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "radium_plasma_pistol",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/RadiumPlasmaPistolItem.java",
+          "src/main/resources/assets/uranium/models/item/radium_plasma_pistol.json",
+          "src/main/resources/assets/uranium/items/radium_plasma_pistol.json",
+          "src/main/resources/assets/uranium/models/item/radium_plasma_pistol_icon.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "RadiumPlasmaPistolRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_plasma_pistol_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/radium_plasma_pistol_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/radium_plasma_pistol_recipe.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "PoloniumRailgun",
+      "type": "item",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "polonium_railgun",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/PoloniumRailgunItem.java",
+          "src/main/resources/assets/uranium/models/item/polonium_railgun.json",
+          "src/main/resources/assets/uranium/items/polonium_railgun.json",
+          "src/main/resources/assets/uranium/models/item/polonium_railgun_icon.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "PoloniumRailgunRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_railgun_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polonium_railgun_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/polonium_railgun_recipe.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "EnergyCell",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "energy_cell",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/EnergyCellItem.java",
+          "src/main/resources/assets/uranium/models/item/energy_cell.json",
+          "src/main/resources/assets/uranium/items/energy_cell.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "EnergyCellRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "energy_cell_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/energy_cell_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/energy_cell_recipe.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "CoriumShell",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "corium_shell",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/CoriumShellItem.java",
+          "src/main/resources/assets/uranium/items/corium_shell.json",
+          "src/main/resources/assets/uranium/models/item/corium_shell.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "CoriumShellRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "corium_shell_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/corium_shell_recipe.json",
+          "src/main/resources/data/uranium/recipe/corium_shell_recipe.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "DiscVaelkor",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "disc_vaelkor",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/disc_vaelkor.json",
+          "src/main/resources/assets/uranium/items/disc_vaelkor.json",
+          "src/main/java/net/mcreator/uranium/item/DiscVaelkorItem.java",
+          "src/main/resources/data/uranium/jukebox_song/disc_vaelkor.json"
+        ]
+      },
+      "path": "~/mob/disques"
+    },
+    {
+      "name": "DiscDonar",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "disc_donar",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/disc_donar.json",
+          "src/main/resources/assets/uranium/items/disc_donar.json",
+          "src/main/java/net/mcreator/uranium/item/DiscDonarItem.java",
+          "src/main/resources/data/uranium/jukebox_song/disc_donar.json"
+        ]
+      },
+      "path": "~/mob/disques"
+    },
+    {
+      "name": "DiscOrlogar",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "disc_orlogar",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/disc_orlogar.json",
+          "src/main/resources/assets/uranium/models/item/disc_orlogar.json",
+          "src/main/resources/data/uranium/jukebox_song/disc_orlogar.json",
+          "src/main/java/net/mcreator/uranium/item/DiscOrlogarItem.java"
+        ]
+      },
+      "path": "~/mob/disques"
+    },
+    {
+      "name": "DiscVesper",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "disc_vesper",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/disc_vesper.json",
+          "src/main/resources/data/uranium/jukebox_song/disc_vesper.json",
+          "src/main/java/net/mcreator/uranium/item/DiscVesperItem.java",
+          "src/main/resources/assets/uranium/items/disc_vesper.json"
+        ]
+      },
+      "path": "~/mob/disques"
+    },
+    {
+      "name": "DiscRufus",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "disc_rufus",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/DiscRufusItem.java",
+          "src/main/resources/assets/uranium/models/item/disc_rufus.json",
+          "src/main/resources/assets/uranium/items/disc_rufus.json",
+          "src/main/resources/data/uranium/jukebox_song/disc_rufus.json"
+        ]
+      },
+      "path": "~/mob/disques"
+    },
+    {
+      "name": "DiscUriel",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "disc_uriel",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/DiscUrielItem.java",
+          "src/main/resources/data/uranium/jukebox_song/disc_uriel.json",
+          "src/main/resources/assets/uranium/items/disc_uriel.json",
+          "src/main/resources/assets/uranium/models/item/disc_uriel.json"
+        ]
+      },
+      "path": "~/mob/disques"
+    },
+    {
       "name": "Encapsulatingunitgui",
       "type": "gui",
       "compiles": true,
@@ -11962,7 +12520,7 @@
       "name": "GroundZero",
       "type": "dimension",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "ground_zero",
       "metadata": {
         "files": [
@@ -12080,9 +12638,9 @@
       "registry_name": "ammo_9mm",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/Ammo9mmItem.java",
           "src/main/resources/assets/uranium/models/item/ammo_9mm.json",
-          "src/main/resources/assets/uranium/items/ammo_9mm.json"
+          "src/main/resources/assets/uranium/items/ammo_9mm.json",
+          "src/main/java/net/mcreator/uranium/item/Ammo9mmItem.java"
         ]
       },
       "path": "~/armes"
@@ -12096,8 +12654,8 @@
       "metadata": {
         "files": [
           "src/main/java/net/mcreator/uranium/item/Ammo762Item.java",
-          "src/main/resources/assets/uranium/models/item/ammo_762.json",
-          "src/main/resources/assets/uranium/items/ammo_762.json"
+          "src/main/resources/assets/uranium/items/ammo_762.json",
+          "src/main/resources/assets/uranium/models/item/ammo_762.json"
         ]
       },
       "path": "~/armes"
@@ -12110,9 +12668,9 @@
       "registry_name": "ammo_12g",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/items/ammo_12g.json",
           "src/main/java/net/mcreator/uranium/item/Ammo12gItem.java",
-          "src/main/resources/assets/uranium/models/item/ammo_12g.json",
-          "src/main/resources/assets/uranium/items/ammo_12g.json"
+          "src/main/resources/assets/uranium/models/item/ammo_12g.json"
         ]
       },
       "path": "~/armes"
@@ -12125,9 +12683,9 @@
       "registry_name": "red_dot_sight",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/RedDotSightItem.java",
+          "src/main/resources/assets/uranium/items/red_dot_sight.json",
           "src/main/resources/assets/uranium/models/item/red_dot_sight.json",
-          "src/main/resources/assets/uranium/items/red_dot_sight.json"
+          "src/main/java/net/mcreator/uranium/item/RedDotSightItem.java"
         ]
       },
       "path": "~/armes"
@@ -12140,9 +12698,9 @@
       "registry_name": "silencer_9mm",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/Silencer9mmItem.java",
           "src/main/resources/assets/uranium/models/item/silencer_9mm.json",
-          "src/main/resources/assets/uranium/items/silencer_9mm.json"
+          "src/main/resources/assets/uranium/items/silencer_9mm.json",
+          "src/main/java/net/mcreator/uranium/item/Silencer9mmItem.java"
         ]
       },
       "path": "~/armes"
@@ -12170,8 +12728,8 @@
       "registry_name": "glock17_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/advancement/recipes/glock17_recipe.json",
-          "src/main/resources/data/uranium/recipe/glock17_recipe.json"
+          "src/main/resources/data/uranium/recipe/glock17_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/glock17_recipe.json"
         ]
       },
       "path": "~/armes"
@@ -12212,8 +12770,8 @@
       "registry_name": "ammo_9mm_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/advancement/recipes/ammo_9mm_recipe.json",
-          "src/main/resources/data/uranium/recipe/ammo_9mm_recipe.json"
+          "src/main/resources/data/uranium/recipe/ammo_9mm_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/ammo_9mm_recipe.json"
         ]
       },
       "path": "~/armes"
@@ -12240,8 +12798,8 @@
       "registry_name": "ammo_12g_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/advancement/recipes/ammo_12g_recipe.json",
-          "src/main/resources/data/uranium/recipe/ammo_12g_recipe.json"
+          "src/main/resources/data/uranium/recipe/ammo_12g_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/ammo_12g_recipe.json"
         ]
       },
       "path": "~/armes"
@@ -12254,8 +12812,8 @@
       "registry_name": "red_dot_sight_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/advancement/recipes/red_dot_sight_recipe.json",
-          "src/main/resources/data/uranium/recipe/red_dot_sight_recipe.json"
+          "src/main/resources/data/uranium/recipe/red_dot_sight_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/red_dot_sight_recipe.json"
         ]
       },
       "path": "~/armes"
@@ -12282,8 +12840,8 @@
       "registry_name": "extended_magazine_9mm_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/advancement/recipes/extended_magazine_9mm_recipe.json",
-          "src/main/resources/data/uranium/recipe/extended_magazine_9mm_recipe.json"
+          "src/main/resources/data/uranium/recipe/extended_magazine_9mm_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/extended_magazine_9mm_recipe.json"
         ]
       },
       "path": "~/armes"
@@ -17428,7 +17986,7 @@
       "name": "Empyrean",
       "type": "dimension",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "empyrean",
       "metadata": {
         "files": [
@@ -17851,6 +18409,83 @@
         "uriel_judgment"
       ],
       "category": "music"
+    },
+    {
+      "name": "orlogar_phase3",
+      "files": [
+        "orlogar_phase3"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "rufus_phase4",
+      "files": [
+        "rufus_phase4"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "thorium_phase3",
+      "files": [
+        "thorium_phase3"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "vaelkor_phase3",
+      "files": [
+        "vaelkor_phase3"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "vesper_phase3",
+      "files": [
+        "vesper_phase3"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "disc_donar",
+      "files": [
+        "disc_donar"
+      ],
+      "category": "record"
+    },
+    {
+      "name": "disc_orlogar",
+      "files": [
+        "disc_orlogar"
+      ],
+      "category": "record"
+    },
+    {
+      "name": "disc_rufus",
+      "files": [
+        "disc_rufus"
+      ],
+      "category": "record"
+    },
+    {
+      "name": "disc_uriel",
+      "files": [
+        "disc_uriel"
+      ],
+      "category": "record"
+    },
+    {
+      "name": "disc_vaelkor",
+      "files": [
+        "disc_vaelkor"
+      ],
+      "category": "record"
+    },
+    {
+      "name": "disc_vesper",
+      "files": [
+        "disc_vesper"
+      ],
+      "category": "record"
     }
   ],
   "tag_elements": {
@@ -17905,6 +18540,57 @@
     ],
     "ITEMS:uranium:polonium_armor_repair_items": [
       "~PoloniumArmor@CUSTOM:Poloniumingot"
+    ],
+    "BLOCKS:minecraft:supports_vegetation": [
+      "CUSTOM:MutantMycelium",
+      "CUSTOM:ContaminatedDirt",
+      "CUSTOM:YellowcakeDustBlock",
+      "CUSTOM:FalloutAsh",
+      "CUSTOM:ScorchedSand"
+    ],
+    "BLOCKS:minecraft:supports_dry_vegetation": [
+      "CUSTOM:MutantMycelium",
+      "CUSTOM:ContaminatedDirt",
+      "CUSTOM:YellowcakeDustBlock",
+      "CUSTOM:FalloutAsh",
+      "CUSTOM:ScorchedSand",
+      "CUSTOM:Trinitite"
+    ],
+    "BLOCKS:minecraft:spruce_logs": [
+      "CUSTOM:IrradiatedPineLog"
+    ],
+    "BLOCKS:minecraft:dirt": [
+      "CUSTOM:ContaminatedDirt"
+    ],
+    "ITEMS:minecraft:spruce_logs": [
+      "CUSTOM:IrradiatedPineLog"
+    ],
+    "BLOCKS:minecraft:overworld_carver_replaceables": [
+      "~Radioactivewasteland@CUSTOM:ContaminatedDirt",
+      "~Radioactivewasteland@Blocks.GRAVEL",
+      "~Radioactivewasteland@Blocks.BASALT",
+      "~Radioactivewasteland@CUSTOM:YellowcakeDustBlock",
+      "~Radioactivewasteland@Blocks.TUFF",
+      "~Radioactivewasteland@Blocks.SANDSTONE#0",
+      "~Radioactivewasteland@CUSTOM:ScorchedSand",
+      "~Radioactivewasteland@Blocks.MUD",
+      "~Radioactivewasteland@CUSTOM:MutantMycelium",
+      "~Radioactivewasteland@Blocks.BLACKSTONE",
+      "~Radioactivewasteland@Blocks.STONE#0",
+      "~Radioactivewasteland@Blocks.DIRT#1",
+      "~Radioactivewasteland@CUSTOM:FalloutAsh",
+      "~Radioactivewasteland@Blocks.DIRT#0",
+      "~Radioactivewasteland@Blocks.GRASS",
+      "~Radioactivewasteland@Blocks.DIRT#2",
+      "~GroundZero@Blocks.AIR"
+    ],
+    "ITEMS:minecraft:music_discs": [
+      "~DiscUriel@CUSTOM:DiscUriel",
+      "~DiscRufus@CUSTOM:DiscRufus",
+      "~DiscVesper@CUSTOM:DiscVesper",
+      "~DiscOrlogar@CUSTOM:DiscOrlogar",
+      "~DiscDonar@CUSTOM:DiscDonar",
+      "~DiscVaelkor@CUSTOM:DiscVaelkor"
     ],
     "BLOCKS:minecraft:mineable/pickaxe": [
       "~Trinitite@CUSTOM:Trinitite",
@@ -18071,6 +18757,9 @@
     "BLOCKS:minecraft:replaceable": [
       "~Sulfuricacid@CUSTOM:Sulfuricacid"
     ],
+    "ENTITIES:minecraft:aquatic": [
+      "~Poissonchatte@CUSTOM:Poissonchatte"
+    ],
     "BIOMES:minecraft:has_structure/mineshaft": [
       "~DeadCity@CUSTOM:DeadCity",
       "~NuclearWinter@CUSTOM:NuclearWinter",
@@ -18088,25 +18777,6 @@
     ],
     "BIOMES:minecraft:has_structure/nether_fossil": [
       "~Sulfuricwasteland@CUSTOM:Sulfuricwasteland"
-    ],
-    "BLOCKS:minecraft:overworld_carver_replaceables": [
-      "~GroundZero@Blocks.AIR",
-      "~Radioactivewasteland@CUSTOM:ContaminatedDirt",
-      "~Radioactivewasteland@Blocks.GRAVEL",
-      "~Radioactivewasteland@Blocks.BASALT",
-      "~Radioactivewasteland@CUSTOM:YellowcakeDustBlock",
-      "~Radioactivewasteland@Blocks.TUFF",
-      "~Radioactivewasteland@Blocks.SANDSTONE#0",
-      "~Radioactivewasteland@CUSTOM:ScorchedSand",
-      "~Radioactivewasteland@Blocks.MUD",
-      "~Radioactivewasteland@CUSTOM:MutantMycelium",
-      "~Radioactivewasteland@Blocks.BLACKSTONE",
-      "~Radioactivewasteland@Blocks.STONE#0",
-      "~Radioactivewasteland@Blocks.DIRT#1",
-      "~Radioactivewasteland@CUSTOM:FalloutAsh",
-      "~Radioactivewasteland@Blocks.DIRT#0",
-      "~Radioactivewasteland@Blocks.GRASS",
-      "~Radioactivewasteland@Blocks.DIRT#2"
     ],
     "ITEMS:minecraft:enchantable/durability": [
       "~SteelHammer@CUSTOM:SteelHammer"
@@ -18224,33 +18894,6 @@
     ],
     "BLOCKS:minecraft:mineable/hoe": [
       "~RedPineNeedles@CUSTOM:RedPineNeedles"
-    ],
-    "BLOCKS:minecraft:supports_vegetation": [
-      "CUSTOM:MutantMycelium",
-      "CUSTOM:ContaminatedDirt",
-      "CUSTOM:YellowcakeDustBlock",
-      "CUSTOM:FalloutAsh",
-      "CUSTOM:ScorchedSand"
-    ],
-    "BLOCKS:minecraft:supports_dry_vegetation": [
-      "CUSTOM:MutantMycelium",
-      "CUSTOM:ContaminatedDirt",
-      "CUSTOM:YellowcakeDustBlock",
-      "CUSTOM:FalloutAsh",
-      "CUSTOM:ScorchedSand",
-      "CUSTOM:Trinitite"
-    ],
-    "BLOCKS:minecraft:spruce_logs": [
-      "CUSTOM:IrradiatedPineLog"
-    ],
-    "BLOCKS:minecraft:dirt": [
-      "CUSTOM:ContaminatedDirt"
-    ],
-    "ITEMS:minecraft:spruce_logs": [
-      "CUSTOM:IrradiatedPineLog"
-    ],
-    "ENTITIES:minecraft:aquatic": [
-      "~Poissonchatte@CUSTOM:Poissonchatte"
     ]
   },
   "tab_element_order": {},
@@ -19056,7 +19699,45 @@
       "advancements.adv_uriel.title": "The Last Light",
       "item.uranium.wings_of_uriel": "Wings of Uriel",
       "item.uranium.wings_of_uriel.description_1": "You can fly.",
-      "item.uranium.wings_of_uriel.description_0": "Worn in place of the chestplate."
+      "item.uranium.wings_of_uriel.description_0": "Worn in place of the chestplate.",
+      "item.uranium.neutron_smg": "Neutron SMG",
+      "item.uranium.neutron_smg.description_0": "Very fast 9mm fire at short range",
+      "item.uranium.half_life_revolver": "Half-Life Revolver",
+      "item.uranium.half_life_revolver.description_0": "Six heavy, accurate shots",
+      "item.uranium.twin_rod": "Twin Rod",
+      "item.uranium.twin_rod.description_0": "Double barrel: two shells, devastating up close",
+      "item.uranium.fallout_carbine": "Fallout Carbine",
+      "item.uranium.fallout_carbine.description_0": "Fires three accurate rounds per click",
+      "item.uranium.cherenkov_rifle": "Cherenkov Rifle",
+      "item.uranium.cherenkov_rifle.description_0": "Built-in scope. The shot goes through",
+      "item.uranium.cherenkov_rifle.description_1": "up to 4 targets, losing a little each time",
+      "item.uranium.centrifuge_minigun": "Centrifuge Minigun",
+      "item.uranium.centrifuge_minigun.description_0": "150 rounds, twenty shots per second",
+      "item.uranium.thorium_coil_gun": "Thorium Coil Gun",
+      "item.uranium.thorium_coil_gun.description_0": "Lightning that jumps to 3 nearby targets",
+      "item.uranium.corium_launcher": "Corium Launcher",
+      "item.uranium.corium_launcher.description_0": "Molten shells: large explosion and fire,",
+      "item.uranium.corium_launcher.description_1": "but no block is ever broken",
+      "item.uranium.radium_plasma_pistol": "Radium Plasma Pistol",
+      "item.uranium.radium_plasma_pistol.description_0": "Sets targets on fire and makes them glow",
+      "item.uranium.polonium_railgun": "Polonium Railgun",
+      "item.uranium.polonium_railgun.description_0": "Goes through everything in its path",
+      "item.uranium.energy_cell": "Energy Cell",
+      "item.uranium.energy_cell.description_0": "For the coil gun, the plasma pistol and the railgun",
+      "item.uranium.corium_shell": "Corium Shell",
+      "item.uranium.corium_shell.description_0": "For the corium launcher",
+      "item.uranium.disc_vaelkor": "Music Disc",
+      "item.uranium.disc_vaelkor.desc": "Uranium - Vaelkor, the Meltdown",
+      "item.uranium.disc_donar": "Music Disc",
+      "item.uranium.disc_donar.desc": "Uranium - Donar, God of Thunder",
+      "item.uranium.disc_orlogar": "Music Disc",
+      "item.uranium.disc_orlogar.desc": "Uranium - Orlogar, the Last Hour",
+      "item.uranium.disc_vesper": "Music Disc",
+      "item.uranium.disc_vesper.desc": "Uranium - Vesper, the Last Waltz",
+      "item.uranium.disc_rufus": "Music Disc",
+      "item.uranium.disc_rufus.desc": "Uranium - Rufus, the Demon Core",
+      "item.uranium.disc_uriel": "Music Disc",
+      "item.uranium.disc_uriel.desc": "Uranium - Uriel, the Trinity"
     }
   },
   "metadata": {
@@ -19545,6 +20226,10 @@
           },
           {
             "name": "uriel",
+            "children": []
+          },
+          {
+            "name": "disques",
             "children": []
           }
         ]

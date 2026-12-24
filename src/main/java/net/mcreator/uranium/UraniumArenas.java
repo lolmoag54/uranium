@@ -535,6 +535,12 @@ public final class UraniumArenas {
     @SubscribeEvent
     public static void onPlace(BlockEvent.EntityPlaceEvent e) { if (e.getLevel() instanceof Level l && locked(l, e.getEntity())) e.setCanceled(true); }
 
+    /** Aucune creature n'apparait d'elle-meme pendant un combat de boss (des poissons-chats tombaient dans les salles). */
+    @SubscribeEvent
+    public static void onSpawn(net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent e) {
+        if (e.getSpawnType() == EntitySpawnReason.NATURAL && (in(e.getLevel().getLevel()) || UraniumGroundZero.in(e.getLevel().getLevel()))) e.setSpawnCancelled(true);
+    }
+
     @SubscribeEvent
     public static void onExplosion(ExplosionEvent.Detonate e) { if (in(e.getLevel())) e.getAffectedBlocks().clear(); }
 

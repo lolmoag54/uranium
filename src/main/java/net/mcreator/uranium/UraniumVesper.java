@@ -870,7 +870,7 @@ final class UraniumVesper extends UraniumBosses.Fight {
         if (e.getEntity() instanceof Player p && e.getEffectInstance() != null && (e.getEffectInstance().is(MobEffects.POISON) || e.getEffectInstance().is(MobEffects.WITHER)) && carries(p)) e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
     }
 
-    /** Aiguille de Vesper : clic droit = disparaitre 4 s ; le premier coup porte pendant ce temps fait x2,5 et empoisonne. */
+    /** Aiguille de Vesper : clic droit = disparaitre 4 s ; le premier coup porte pendant ce temps fait x2 et empoisonne. */
     static final Map<UUID, Long> HIDDEN = new HashMap<>();
     static final int HIDE = 80, HIDE_COOLDOWN = 300;
 
@@ -901,7 +901,7 @@ final class UraniumVesper extends UraniumBosses.Fight {
         if (until == null || p.level().getGameTime() > until) return;
         ServerLevel l = (ServerLevel) p.level();
         LivingEntity x = e.getEntity();
-        e.setAmount(e.getAmount() * 2.5f);
+        e.setAmount(e.getAmount() * 2);
         x.addEffect(new MobEffectInstance(MobEffects.POISON, 120, 2));
         p.removeEffect(MobEffects.INVISIBILITY);
         UraniumBosses.fx(l, UraniumBosses.RAYS, x.position().add(0, x.getBbHeight() * 0.6, 0), 2.6, 0, 0, 8, ROSE);

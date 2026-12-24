@@ -206,5 +206,93 @@
         "stream": true
       }
     ]
+  },
+  "orlogar_phase3": {
+    "sounds": [
+      {
+        "name": "uranium:orlogar_phase3",
+        "stream": true
+      }
+    ]
+  },
+  "rufus_phase4": {
+    "sounds": [
+      {
+        "name": "uranium:rufus_phase4",
+        "stream": true
+      }
+    ]
+  },
+  "thorium_phase3": {
+    "sounds": [
+      {
+        "name": "uranium:thorium_phase3",
+        "stream": true
+      }
+    ]
+  },
+  "vaelkor_phase3": {
+    "sounds": [
+      {
+        "name": "uranium:vaelkor_phase3",
+        "stream": true
+      }
+    ]
+  },
+  "vesper_phase3": {
+    "sounds": [
+      {
+        "name": "uranium:vesper_phase3",
+        "stream": true
+      }
+    ]
+  },
+  "disc_donar": {
+    "sounds": [
+      {
+        "name": "uranium:disc_donar",
+        "stream": true
+      }
+    ]
+  },
+  "disc_orlogar": {
+    "sounds": [
+      {
+        "name": "uranium:disc_orlogar",
+        "stream": true
+      }
+    ]
+  },
+  "disc_rufus": {
+    "sounds": [
+      {
+        "name": "uranium:disc_rufus",
+        "stream": true
+      }
+    ]
+  },
+  "disc_uriel": {
+    "sounds": [
+      {
+        "name": "uranium:disc_uriel",
+        "stream": true
+      }
+    ]
+  },
+  "disc_vaelkor": {
+    "sounds": [
+      {
+        "name": "uranium:disc_vaelkor",
+        "stream": true
+      }
+    ]
+  },
+  "disc_vesper": {
+    "sounds": [
+      {
+        "name": "uranium:disc_vesper",
+        "stream": true
+      }
+    ]
   }
 }

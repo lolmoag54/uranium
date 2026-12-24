@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "pattern": [
-    "SSS",
-    "PEP",
-    "  P"
+    "aaa",
+    "bcb",
+    "  b"
   ],
   "key": {
-    "S": "uranium:steel_plate",
-    "P": "uranium:plasticsheet",
-    "E": "uranium:steel_gear"
+    "a": "uranium:steel_plate",
+    "b": "uranium:plasticsheet",
+    "c": "uranium:steel_gear"
   },
   "result": {
     "id": "uranium:shotgun",

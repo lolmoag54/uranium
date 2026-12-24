@@ -11,6 +11,6 @@ public class UraniumSwordItem extends Item {
 	private static final ToolMaterial TOOL_MATERIAL = new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 4200, 18f, 0, 30, TagKey.create(Registries.ITEM, Identifier.parse("uranium:uranium_sword_repair_items")));
 
 	public UraniumSwordItem(Item.Properties properties) {
-		super(properties.sword(TOOL_MATERIAL, 15f, -2.4f));
+		super(properties.sword(TOOL_MATERIAL, 8f, -2.4f));
 	}
 }

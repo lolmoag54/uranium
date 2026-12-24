@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "pattern": [
-    "SSS",
-    "WEW",
-    "S W"
+    "aaa",
+    "bcb",
+    "a b"
   ],
   "key": {
-    "S": "uranium:steel_plate",
-    "W": "#minecraft:planks",
-    "E": "uranium:steel_gear"
+    "a": "uranium:steel_plate",
+    "b": "#planks",
+    "c": "uranium:steel_gear"
   },
   "result": {
     "id": "uranium:ak47",

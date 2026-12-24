@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aba",
+    "cdc",
+    "ebe"
+  ],
+  "key": {
+    "a": "uranium:copper_coil",
+    "b": "uranium:poloniumingot",
+    "c": "uranium:capacitor",
+    "d": "uranium:motherboard",
+    "e": "uranium:steel_plate"
+  },
+  "result": {
+    "id": "uranium:polonium_railgun",
+    "count": 1
+  }
+}

@@ -881,11 +881,11 @@ public final class UraniumCinema {
             if (boss() == null) return;
             var c = e.getSubmitNodeCollector();
             cast(e, cam, t);
-            c.submitCustomGeometry(e.getPoseStack(), UraniumRigClient.PAINT, (pose, vc) -> paint(new Ink(pose, vc, cam), t));
-            c.submitCustomGeometry(e.getPoseStack(), UraniumRigClient.LIGHT, (pose, vc) -> light(new Ink(pose, vc, cam), t));
+            UraniumShade.put(c, e.getPoseStack(), UraniumRigClient.PAINT, (pose, vc) -> paint(new Ink(pose, vc, cam), t));
+            UraniumShade.put(c, e.getPoseStack(), UraniumRigClient.LIGHT, (pose, vc) -> light(new Ink(pose, vc, cam), t));
             if (cur.name.equals("juge2")) {
-                c.submitCustomGeometry(e.getPoseStack(), UraniumRigClient.matter(4), (pose, vc) -> swords(pose, vc, cam, t, false));
-                c.submitCustomGeometry(e.getPoseStack(), UraniumRigClient.shine(4), (pose, vc) -> swords(pose, vc, cam, t, true));
+                UraniumShade.put(c, e.getPoseStack(), UraniumRigClient.matter(4), (pose, vc) -> swords(pose, vc, cam, t, false));
+                UraniumShade.put(c, e.getPoseStack(), UraniumRigClient.shine(4), (pose, vc) -> swords(pose, vc, cam, t, true));
             }
         }
     }

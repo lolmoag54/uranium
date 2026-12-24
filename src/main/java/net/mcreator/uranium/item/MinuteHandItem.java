@@ -18,7 +18,7 @@ public class MinuteHandItem extends Item {
 	private static final ToolMaterial TOOL_MATERIAL = new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 5500, 22f, 0, 38, TagKey.create(Registries.ITEM, Identifier.parse("uranium:minute_hand_repair_items")));
 
 	public MinuteHandItem(Item.Properties properties) {
-		super(properties.sword(TOOL_MATERIAL, 21f, -2.6f).rarity(Rarity.EPIC).fireResistant());
+		super(properties.sword(TOOL_MATERIAL, 11f, -2.6f).rarity(Rarity.EPIC).fireResistant());
 	}
 
 	@Override

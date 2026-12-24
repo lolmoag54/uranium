@@ -25,9 +25,18 @@
       "argument": 0
     },
     "minecraft:gameplay/can_start_raid": false,
-    "minecraft:gameplay/respawn_anchor_works": false
+    "minecraft:gameplay/respawn_anchor_works": false,
+    "minecraft:visual/sun_angle": 195.0,
+    "minecraft:visual/moon_angle": 15.0,
+    "minecraft:visual/star_angle": 195.0,
+    "minecraft:visual/star_brightness": 0.5,
+    "minecraft:visual/moon_phase": "full_moon",
+    "minecraft:visual/sky_light_color": "#7a7aff",
+    "minecraft:visual/sky_light_factor": 0.0,
+    "minecraft:gameplay/sky_light_level": 0.0,
+    "minecraft:gameplay/monsters_burn": false
   },
-  "has_skylight": false,
+  "has_skylight": true,
   "has_ceiling": false,
   "has_ender_dragon_fight": false,
   "coordinate_scale": 1,
@@ -38,5 +47,6 @@
   "logical_height": 384,
   "monster_spawn_light_level": 0,
   "monster_spawn_block_light_limit": 0,
-  "skybox": "none"
+  "skybox": "none",
+  "default_clock": "uranium:boss_night"
 }

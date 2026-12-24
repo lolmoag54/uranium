@@ -291,7 +291,7 @@ public final class UraniumCinematics {
             }
             if (to <= 0 && to > -22) { // apres le choc : la couleur envahit l'image et se retire
                 double f = 1 + to / 22;
-                g.fill(0, 0, w, h, (int) (105 * f * f * k) << 24 | scene.color & 0xFFFFFF);
+                g.fill(0, 0, w, h, (int) (58 * f * f * k) << 24 | scene.color & 0xFFFFFF);
             }
         }
 
@@ -437,13 +437,32 @@ public final class UraniumCinematics {
                 fit(s, o, size);
             }
             double e = ease(s.ease, Mth.clamp(q / s.len, 0, 1));
-            Vec3 at = cam(s, e, o, size, turn, scale), d = look(s, e, o, size).subtract(at);
+            Vec3 at = cam(s, e, o, size, turn, scale), look = look(s, e, o, size), head = close(i) ? head(b, o, t) : null;
+            if (head != null) {
+                double up = (Mth.lerp(e, s.c0[2], s.c1[2]) - Mth.lerp(e, s.l0[2], s.l1[2])) * size;
+                at = head.add(at.subtract(look).multiply(1, 0, 1)).add(0, up, 0);
+                look = head;
+            }
+            Vec3 d = look.subtract(at);
             // la camera respire : un leger flottement, comme tenue a la main
             double sway = 0.5;
             View out = new View(at, yawTo(d) + (float) (Math.sin(t * 0.045) * sway), pitchTo(d) + (float) (Math.sin(t * 0.061 + 1) * sway * 0.7), (float) (Mth.lerp(e, s.r0, s.r1) + Math.sin(t * 0.037 + 2) * sway * 0.6), Mth.lerp(e, s.f0, s.f1));
             if (first != null && i == 0 && t < 12) { double k = Mth.clamp(t / 12, 0, 1); out = mix(first, out, k * k * (3 - 2 * k)); } // on quitte les yeux du joueur en douceur
             last = out;
             return out;
+        }
+
+        /** Ce plan est-il un gros plan du visage ? */
+        static boolean close(int i) {
+            if (scene.kind == LAST) return i == 0;
+            int w = scene.kind == INTRO ? who(scene) : -1;
+            return i == 1 && (w == 0 || w == 1 || w == 3);
+        }
+
+        /** Tete du boss dans le monde, a l'instant t de son animation. */
+        static Vec3 head(Entity b, Vec3 o, double t) {
+            UraniumForge.Kind k = b instanceof Mob ? UraniumForge.of(b) : null;
+            return k == null ? null : k.socket(UraniumBosses.attack(b), t, "head", 0, 4, 0, o, ((Mob) b).yBodyRot);
         }
 
         static double lastSize = 1;

@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "SFS",
-    "SFS",
-    "SPS"
+    "aba",
+    "aba",
+    "aca"
   ],
   "key": {
-    "S": "uranium:steel_plate",
-    "F": "minecraft:iron_ingot",
-    "P": "uranium:plasticsheet"
+    "a": "uranium:steel_plate",
+    "b": "minecraft:iron_ingot",
+    "c": "uranium:plasticsheet"
   },
   "result": {
     "id": "uranium:extended_magazine_9mm",

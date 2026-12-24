@@ -624,11 +624,13 @@ public final class UraniumBosses {
 
         // --- degats recus
         float incoming(float amount, Entity src) {
+            boolean bullet = UraniumGuns.shooting();
+            if (bullet) amount *= UraniumGuns.BOSS_DAMAGE;
             float eff = amount <= SOFT_CAP ? amount : SOFT_CAP + (amount - SOFT_CAP) * OVER;
             boolean open = atk == staggerId();
             if (open) eff *= STAGGER_BONUS;
             else if (!shielded()) {
-                poise += (POISE_BASE + eff * POISE_PER_DMG) * poiseFactor();
+                poise += (POISE_BASE * (bullet ? UraniumGuns.BOSS_POISE : 1) + eff * POISE_PER_DMG) * poiseFactor();
                 sinceHit = 0;
                 if (poise >= 100) breakPosture();
             }
@@ -1184,7 +1186,7 @@ public final class UraniumBosses {
         e.setCancellationResult(InteractionResult.SUCCESS);
         if (!(e.getLevel() instanceof ServerLevel l)) return;
         e.getItemStack().hurtAndBreak(3, p, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
-        fissure(l, p, p.position(), p.getYRot(), 13, 18, GREEN);
+        fissure(l, p, p.position(), p.getYRot(), 13, 10, GREEN);
         fx(l, RING, p.position(), 0.5, 3, 0.8, 7, GREEN);
         fx(l, SHAKE, p.position(), 0.35, 0, 0, 10, 0);
         sound(l, p.position(), "entity.player.attack.sweep", 1.5f, 0.6f);
@@ -1412,8 +1414,8 @@ public final class UraniumBosses {
                 seen.add(x.getValue());
                 cols.add(tint(x.getKey()));
             }
-            if (gz) e.getSubmitNodeCollector().submitCustomGeometry(e.getPoseStack(), UraniumGroundZero.Client.SKY, (pose, vc) -> UraniumGroundZero.Client.sky(new Pen(pose, vc, cam), now));
-            e.getSubmitNodeCollector().submitCustomGeometry(e.getPoseStack(), RenderTypes.dragonRays(), (pose, vc) -> {
+            if (gz) UraniumShade.put(e.getSubmitNodeCollector(), e.getPoseStack(), UraniumGroundZero.Client.SKY, (pose, vc) -> UraniumGroundZero.Client.sky(new Pen(pose, vc, cam), now));
+            UraniumShade.put(e.getSubmitNodeCollector(), e.getPoseStack(), RenderTypes.dragonRays(), (pose, vc) -> {
                 Pen pen = new Pen(pose, vc, cam);
                 if (gz) {
                     UraniumGroundZero.Client.rift(pen, now);

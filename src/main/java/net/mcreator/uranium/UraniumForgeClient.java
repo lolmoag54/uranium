@@ -612,18 +612,18 @@ public final class UraniumForgeClient {
             float mt = melt;
             mesh.need(ph);
             if (shade) { // ombre invoquee par Rufus : une silhouette de lumiere violette
-                c.submitCustomGeometry(ps, mesh.ghost[ph], (pose, vc) -> mesh.emit(pose, vc, vp, vn, v, 2, 0, 0, 0, 0xFF5A3090, 0, false));
+                UraniumShade.put(c, ps, mesh.ghost[ph], (pose, vc) -> mesh.emit(pose, vc, vp, vn, v, 2, 0, 0, 0, 0xFF5A3090, 0, false));
                 return;
             }
             if (hidden) { // Vesper disparait : il ne reste que ses yeux, ses fioles et ses lames
-                c.submitCustomGeometry(ps, mesh.glow[ph], (pose, vc) -> { mesh.emit(pose, vc, vp, vn, v, 2, 0, 0, 0, 0xFF8A8A8A, 0, false); mesh.emit(pose, vc, vp, vn, v, 1, 0, 0, 0, 0xFF909090, 0, false); });
+                UraniumShade.put(c, ps, mesh.glow[ph], (pose, vc) -> { mesh.emit(pose, vc, vp, vn, v, 2, 0, 0, 0, 0xFF8A8A8A, 0, false); mesh.emit(pose, vc, vp, vn, v, 1, 0, 0, 0, 0xFF909090, 0, false); });
                 return;
             }
             int cl = tint < 1 ? 0xFFFFB8B8 : 0xFFFFFFFF;
-            c.submitCustomGeometry(ps, mesh.matter[ph], (pose, vc) -> mesh.emit(pose, vc, vp, vn, v, 0, ex, ey, ez, cl, mt, flat));
+            UraniumShade.put(c, ps, mesh.matter[ph], (pose, vc) -> mesh.emit(pose, vc, vp, vn, v, 0, ex, ey, ez, cl, mt, flat));
             double now = UraniumBosses.Client.clock + UraniumBosses.Client.part();
             int b = (int) (255 * (0.80 + 0.14 * Math.sin(now * 0.45) + 0.06 * Math.sin(now * 1.7)) * (1 - mt));
-            c.submitCustomGeometry(ps, mesh.glow[ph], (pose, vc) -> mesh.emit(pose, vc, vp, vn, v, 1, 0, 0, 0, 0xFF000000 | b << 16 | b << 8 | b, mt, false));
+            UraniumShade.put(c, ps, mesh.glow[ph], (pose, vc) -> mesh.emit(pose, vc, vp, vn, v, 1, 0, 0, 0, 0xFF000000 | b << 16 | b << 8 | b, mt, false));
             for (Ghost g : ghosts) {
                 double k = 1 - (now - g.born) / 9;
                 if (k <= 0 || g.phase != ph) continue;
@@ -631,7 +631,7 @@ public final class UraniumForgeClient {
                 int rgb = 0xFF000000 | (t >> 16 & 255) * q / 255 << 16 | (t >> 8 & 255) * q / 255 << 8 | (t & 255) * q / 255;
                 ps.pushPose();
                 ps.translate(g.at.x - at.x, g.at.y - at.y, g.at.z - at.z);
-                c.submitCustomGeometry(ps, mesh.ghost[ph], (pose, vc) -> mesh.emit(pose, vc, g.p, null, g.vis, 2, 0, 0, 0, rgb, 0, false));
+                UraniumShade.put(c, ps, mesh.ghost[ph], (pose, vc) -> mesh.emit(pose, vc, g.p, null, g.vis, 2, 0, 0, 0, rgb, 0, false));
                 ps.popPose();
             }
         }

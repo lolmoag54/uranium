@@ -348,7 +348,7 @@ public final class UraniumEmpyrean {
                 Vec3 c = from.add(d.scale(1.5 + k * 1.9));
                 Vec3 side = d.cross(new Vec3(0, 1, 0)).normalize(), a = c.add(side.scale(1.9)), b = c.subtract(side.scale(1.9)), v = b.subtract(a);
                 UraniumBosses.fx(l, UraniumBosses.BEAM, a, v.x, v.y, v.z, 14 << 8 | 5, 0xFFE9A8);
-                for (LivingEntity t : foes(l, p, new AABB(a, b).inflate(1.1))) if (done.add(t)) UraniumBosses.hurt(l, p, t, 15, new Vec3(d.x * 0.5, 0.15, d.z * 0.5), 0);
+                for (LivingEntity t : foes(l, p, new AABB(a, b).inflate(1.1))) if (done.add(t)) UraniumBosses.hurt(l, p, t, 9, new Vec3(d.x * 0.5, 0.15, d.z * 0.5), 0);
             });
         }
     }
@@ -367,7 +367,7 @@ public final class UraniumEmpyrean {
                 UraniumBosses.fx(l, UraniumBosses.PILLAR, g, 1.7, 22, 0, 12, 0xFFF3D0);
                 UraniumBosses.fx(l, UraniumBosses.SHAKE, g, 0.3, 0, 0, 8, 0);
                 UraniumBosses.sound(l, g, "entity.lightning_bolt.impact", 1.5f, 1.3f);
-                for (LivingEntity t : foes(l, p, new AABB(g.x - 2.2, g.y - 1, g.z - 2.2, g.x + 2.2, g.y + 6, g.z + 2.2))) UraniumBosses.hurt(l, p, t, 22, new Vec3(0, 0.5, 0), 0);
+                for (LivingEntity t : foes(l, p, new AABB(g.x - 2.2, g.y - 1, g.z - 2.2, g.x + 2.2, g.y + 6, g.z + 2.2))) UraniumBosses.hurt(l, p, t, 12, new Vec3(0, 0.5, 0), 0);
             });
         }
     }
@@ -697,22 +697,22 @@ public final class UraniumEmpyrean {
                 double r = film && !UraniumCinema.Client.judging() ? 9 : 150;
                 decor(e, cam, 0, now, film && !night && r > 9 ? tc : -1, film ? tc : -1, 0);
                 if (night) return;
-                c.submitCustomGeometry(ps, UraniumRigClient.PAINT, (pose, vc) -> ball(new UraniumCinema.Client.Ink(pose, vc, cam), cam, r));
+                UraniumShade.put(c, ps, UraniumRigClient.PAINT, (pose, vc) -> ball(new UraniumCinema.Client.Ink(pose, vc, cam), cam, r));
                 return;
             }
             double dim = film ? UraniumCinema.Client.line(UraniumCinema.Client.cur.dim, tc, 1) : 1, dw = Mth.lerp(part, dawnO, dawn);
             int g = (int) (255 * dim), cl = 0xFF000000 | g << 16 | g << 8 | g;
             double[] L = LIMIT[p];
-            c.submitCustomGeometry(ps, sky(p == 4 && dw >= 0.999 ? 5 : p), (pose, vc) -> dome(pose, vc, cam, L[0], L[1], cl));
+            UraniumShade.put(c, ps, sky(p == 4 && dw >= 0.999 ? 5 : p), (pose, vc) -> dome(pose, vc, cam, L[0], L[1], cl));
             if (p == 4 && dw > 0.001 && dw < 0.999) {
                 if (dawnSky == null) dawnSky = UraniumRigClient.FADE.apply(Identifier.fromNamespaceAndPath(UraniumBosses.MODID, "textures/environment/empyrean_5.png"));
                 int a = (int) (dw * 255) << 24 | 0xFFFFFF;
-                c.order(-1).submitCustomGeometry(ps, dawnSky, (pose, vc) -> dome(pose, vc, cam, L[0], L[1], a));
+                UraniumShade.put(-1, c.order(-1), ps, dawnSky, (pose, vc) -> dome(pose, vc, cam, L[0], L[1], a));
             }
             Vec3 o = origin(p);
             double fr = Mth.lerp(part, fireO, fire);
             decor(e, cam, p, now, film ? tc : -1, film ? tc : -1, fr);
-            c.submitCustomGeometry(ps, UraniumRigClient.PAINT, (pose, vc) -> {
+            UraniumShade.put(c, ps, UraniumRigClient.PAINT, (pose, vc) -> {
                 UraniumCinema.Client.Ink k = new UraniumCinema.Client.Ink(pose, vc, cam);
                 if (p == 1 || p == 2) UraniumCinema.Client.feathers(k, o.add(0, 9, 0), 13, 0xFFF4DC, now % 660 + 60, 40, 700);
                 if (p == 2) grid(k, cloudA, cloudB, part, o, 0);
@@ -724,7 +724,7 @@ public final class UraniumEmpyrean {
                     grid(k, plain, plain, 0, o, dw * 0.8);
                 }
             });
-            c.submitCustomGeometry(ps, UraniumRigClient.LIGHT, (pose, vc) -> {
+            UraniumShade.put(c, ps, UraniumRigClient.LIGHT, (pose, vc) -> {
                 UraniumCinema.Client.Ink k = new UraniumCinema.Client.Ink(pose, vc, cam);
                 if (p == 1) {
                     if (!film) UraniumCinema.Client.cone(k, o.add(0, -0.2, 0), o.add(0, 61, 0), 3.6, 8, 0xFFDC9A, 0.05, 0.02, 20);
@@ -766,8 +766,8 @@ public final class UraniumEmpyrean {
             var c = e.getSubmitNodeCollector();
             var ps = e.getPoseStack();
             for (int i = 0; i < k.tn.length; i++) if (k.tn[i] > 0) { int j = i; c.submitCustomGeometry(ps, stone(i), (pose, vc) -> tiles(pose, vc, k.tp[j], k.tc[j], k.tn[j])); }
-            if (k.n > 0) c.submitCustomGeometry(ps, UraniumRigClient.PAINT, (pose, vc) -> flush(pose, vc, k.p, k.c, k.n));
-            if (k.m > 0) c.submitCustomGeometry(ps, UraniumRigClient.LIGHT, (pose, vc) -> flush(pose, vc, k.l, k.k, k.m));
+            if (k.n > 0) UraniumShade.put(c, ps, UraniumRigClient.PAINT, (pose, vc) -> flush(pose, vc, k.p, k.c, k.n));
+            if (k.m > 0) UraniumShade.put(c, ps, UraniumRigClient.LIGHT, (pose, vc) -> flush(pose, vc, k.l, k.k, k.m));
         }
 
         private static final RenderType[] STONE = new RenderType[UraniumDecor.TILES.length];

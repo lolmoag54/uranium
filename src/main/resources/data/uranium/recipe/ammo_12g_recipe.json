@@ -2,15 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "NNN",
-    "PGP",
-    " C "
+    "aaa",
+    "bcb",
+    " d "
   ],
   "key": {
-    "N": "uranium:pepitedeplomb",
-    "P": "uranium:plasticsheet",
-    "G": "minecraft:gunpowder",
-    "C": "minecraft:copper_ingot"
+    "a": "uranium:pepitedeplomb",
+    "b": "uranium:plasticsheet",
+    "c": "minecraft:gunpowder",
+    "d": "minecraft:copper_ingot"
   },
   "result": {
     "id": "uranium:ammo_12g",

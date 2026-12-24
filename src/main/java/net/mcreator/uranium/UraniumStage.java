@@ -125,7 +125,6 @@ public final class UraniumStage {
         if (s == null) return null;
         switch (k) {
             case VAULT -> {
-                if (s.is(Blocks.ORANGE_STAINED_GLASS)) return st(Blocks.YELLOW_STAINED_GLASS);
                 if (s.is(Blocks.IRON_BLOCK) && h > 0) return st(q < 0.55 ? Blocks.SHROOMLIGHT : Blocks.MAGMA_BLOCK);
                 if (s.is(Blocks.DEEPSLATE_TILES) || s.is(Blocks.POLISHED_BLACKSTONE_BRICKS)) return n > 0.6 && h != -1 ? st(q < 0.35 ? Blocks.MAGMA_BLOCK : Blocks.NETHER_WART_BLOCK) : n > 0.5 ? st(Blocks.RED_NETHER_BRICKS) : s;
             }
@@ -191,7 +190,7 @@ public final class UraniumStage {
             if (show <= 0 && showOld <= 0 || room < 0) return;
             Vec3 cam = e.getLevelRenderState().cameraRenderState.pos;
             double p = UraniumBosses.Client.part(), now = UraniumBosses.Client.clock + p, k = Mth.lerp(p, showOld, show), s = k * k * (3 - 2 * k);
-            e.getSubmitNodeCollector().submitCustomGeometry(e.getPoseStack(), UraniumGroundZero.Client.SKY, (pose, vc) -> {
+            UraniumShade.put(e.getSubmitNodeCollector(), e.getPoseStack(), UraniumGroundZero.Client.SKY, (pose, vc) -> {
                 UraniumBosses.Client.Pen pen = new UraniumBosses.Client.Pen(pose, vc, cam);
                 switch (room) {
                     case 0 -> star(pen, now, s);
@@ -324,7 +323,8 @@ public final class UraniumStage {
             int red = 0xFF2C4A, rose = 0xFF9AB4, dark = 0x7A0A26;
             double y = 58;
             Vec3 o = new Vec3(c.x, c.y + y, c.z);
-            for (int i = 0; i < 8; i++) { double r0 = 17.0 * i / 8, r1 = 17.0 * (i + 1) / 8, f = 0.75 + 0.25 * Math.sin(i * 1.9); disc(p, o, r0, r1, col(mix(red, rose, f * 0.35), 0.85 * k * f), col(mix(red, rose, 0.2), 0.8 * k * f), 56); }
+            for (int i = 0; i < 8; i++) { double r0 = 17.0 * i / 8, r1 = 17.0 * (i + 1) / 8, a0 = 0.72 - 0.03 * i, a1 = 0.72 - 0.03 * (i + 1); disc(p, o, r0, r1, col(mix(red, dark, i / 14.0), a0 * k), col(mix(red, dark, (i + 1) / 14.0), a1 * k), 56); }
+            for (int i = 0; i < 9; i++) { double a = i * 2.4, rr = 3 + (i * 5) % 11, R = 1.2 + i % 4; disc(p, o.add(Math.cos(a) * rr, -0.3, Math.sin(a) * rr), 0, R, col(rose, 0.16 * k), col(rose, 0.02 * k), 24); } // mers claires
             disc(p, o, 17, 18, col(rose, k), col(rose, 0.4 * k), 56);
             disc(p, o, 18, 42, col(red, 0.34 * k), col(dark, 0), 56);
             for (int i = 0; i < 12; i++) { // fils de soie qui descendent de la lune

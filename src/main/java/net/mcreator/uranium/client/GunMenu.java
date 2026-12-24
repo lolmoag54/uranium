@@ -96,9 +96,9 @@ public class GunMenu extends Screen {
 			g.text(font, NAMES[i], x + 28, TOP + 4, WHITE);
 			g.text(font, on ? "Equipped" : owned ? "Available" : Gun.of(gun).fits(a) ? "Not owned" : "Incompatible", x + 28, TOP + 14, color);
 		}
-		int y = height - 74, pellets = Gun.of(gun).pellets;
+		int y = height - 74, pellets = Gun.of(gun).pellets * Gun.of(gun).burst();
 		ItemStack base = new ItemStack(gun.getItem());
-		y = stat(g, y, "Damage", Glock17Item.damage(gun) * pellets, Glock17Item.damage(base) * pellets, true, "");
+		y = stat(g, y, "Damage", Math.round(Glock17Item.damage(gun) * pellets), Math.round(Glock17Item.damage(base) * pellets), true, "");
 		y = stat(g, y, "Magazine", Glock17Item.capacity(gun), Glock17Item.capacity(base), true, "");
 		y = stat(g, y, "Noise", Glock17Item.noise(gun), Glock17Item.noise(base), false, "m");
 		stat(g, y, "Zoom", Math.round(100 / Glock17Client.zoom(gun)), Math.round(100 / Glock17Client.zoom(base)), true, "%");

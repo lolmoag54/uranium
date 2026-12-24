@@ -820,13 +820,13 @@ public final class UraniumRigClient {
             Mesh m = Mesh.get();
             int bit = 1 << phase - 1, gl = 16 << phase - 1, lit = grey(1 - dark), cl = tint < 1 ? 0xFFFFB8B8 : lit;
             long arms = steel < 0 ? 0 : (1L << m.group("epee") | 1L << m.group("epe2")) & groups, most = groups & ~arms;
-            c.submitCustomGeometry(ps, matter(phase), (pose, vc) -> m.emit(pose, vc, vp, vn, most, bit, ex, ey, ez, cl, melt, flat));
-            c.submitCustomGeometry(ps, shine(phase), (pose, vc) -> m.emit(pose, vc, vp, vn, most, gl, ex, ey, ez, lit, melt, flat));
-            if (dark * ember > 0.004f) { int gc = grey(dark * ember); c.submitCustomGeometry(ps, shine(phase), (pose, vc) -> m.echo(pose, vc, vp, most, bit, gc, ex, ey, ez)); }
+            UraniumShade.put(c, ps, matter(phase), (pose, vc) -> m.emit(pose, vc, vp, vn, most, bit, ex, ey, ez, cl, melt, flat));
+            UraniumShade.put(c, ps, shine(phase), (pose, vc) -> m.emit(pose, vc, vp, vn, most, gl, ex, ey, ez, lit, melt, flat));
+            if (dark * ember > 0.004f) { int gc = grey(dark * ember); UraniumShade.put(c, ps, shine(phase), (pose, vc) -> m.echo(pose, vc, vp, most, bit, gc, ex, ey, ez)); }
             if (arms != 0) { // lames eteintes, puis embrasees
                 float k = 0.07f + 0.93f * Math.min(1, steel), more = Math.max(0, steel - k) + (steel < 1 ? 0.35f * steel : 0);
-                c.submitCustomGeometry(ps, matter(phase), (pose, vc) -> m.emit(pose, vc, vp, vn, arms, bit, ex, ey, ez, grey(k), melt, flat));
-                if (more > 0.004f) c.submitCustomGeometry(ps, shine(phase), (pose, vc) -> m.echo(pose, vc, vp, arms, bit, grey(more), ex, ey, ez));
+                UraniumShade.put(c, ps, matter(phase), (pose, vc) -> m.emit(pose, vc, vp, vn, arms, bit, ex, ey, ez, grey(k), melt, flat));
+                if (more > 0.004f) UraniumShade.put(c, ps, shine(phase), (pose, vc) -> m.echo(pose, vc, vp, arms, bit, grey(more), ex, ey, ez));
             }
             for (Ghost g : ghosts) {
                 float k = (float) Mth.clamp(1 - (UraniumBosses.Client.clock + UraniumBosses.Client.part() - g.born) / 9, 0, 1) * 0.47f;
@@ -834,7 +834,7 @@ public final class UraniumRigClient {
                 Vec3 d = g.at.subtract(at);
                 ps.pushPose();
                 ps.translate(d.x, d.y, d.z);
-                c.submitCustomGeometry(ps, GHOST.apply(tex(phase, false)), (pose, vc) -> m.echo(pose, vc, g.p, g.groups, bit, gc, 0, 0, 0));
+                UraniumShade.put(c, ps, GHOST.apply(tex(phase, false)), (pose, vc) -> m.echo(pose, vc, g.p, g.groups, bit, gc, 0, 0, 0));
                 ps.popPose();
             }
         }
@@ -951,7 +951,7 @@ public final class UraniumRigClient {
         if (live.isEmpty() && swords.isEmpty() && giants.isEmpty()) return;
         Vec3 cam = e.getLevelRenderState().cameraRenderState.pos;
         var c = e.getSubmitNodeCollector();
-        c.submitCustomGeometry(e.getPoseStack(), LIGHT, (pose, vc) -> {
+        UraniumShade.put(c, e.getPoseStack(), LIGHT, (pose, vc) -> {
             UraniumCinema.Client.Ink p = new UraniumCinema.Client.Ink(pose, vc, cam);
             for (UraniumBosses.Client.Live l : live) effect(p, l, now);
             for (UraniumBosses.Client.Live l : swords) { double[] s = flight(l, now); if (s != null) UraniumCinema.Client.disc(p, new Vec3(s[0], s[1], s[2]), 1.3 * s[6], l.f().color(), 0.45, 10); }
@@ -965,7 +965,7 @@ public final class UraniumRigClient {
         UraniumRig rig = UraniumRig.get();
         int b = rig.bone("swL"), gr = Mesh.get().group("epe2");
         float[] piv = {rig.piv[b * 3], rig.piv[b * 3 + 1], rig.piv[b * 3 + 2]};
-        for (boolean glow : new boolean[]{false, true}) c.submitCustomGeometry(e.getPoseStack(), glow ? shine(4) : matter(4), (pose, vc) -> {
+        for (boolean glow : new boolean[]{false, true}) UraniumShade.put(c, e.getPoseStack(), glow ? shine(4) : matter(4), (pose, vc) -> {
             for (UraniumBosses.Client.Live l : swords) {
                 double[] s = flight(l, now);
                 if (s != null) UraniumCinema.Client.blade(pose, vc, cam, new Vec3(s[0], s[1], s[2]), new Vec3(-s[3], -s[4], -s[5]), 0, 0.72 * s[6], gr, piv, glow, 4);
@@ -1058,7 +1058,7 @@ public final class UraniumRigClient {
         float[] vp = new float[m.u * 3], vn = new float[m.u * 3];
         m.skin(b.pose.m, gs, null, 1, 0, vp, vn);
         org.joml.Vector3f o = ps.last().pose().invert(new org.joml.Matrix4f()).transformPosition(new org.joml.Vector3f()); // la camera, vue par les ailes
-        e.getSubmitNodeCollector().submitCustomGeometry(ps, matter(2), (pose, vc) -> m.emit(pose, vc, vp, vn, gs, 2, o.x, o.y, o.z, 0xFFFFFFFF, 0, false));
+        UraniumShade.put(e.getSubmitNodeCollector(), ps, matter(2), (pose, vc) -> m.emit(pose, vc, vp, vn, gs, 2, o.x, o.y, o.z, 0xFFFFFFFF, 0, false));
         ps.popPose();
     }
     static final Map<net.minecraft.world.entity.player.Player, float[]> SPREAD = new WeakHashMap<>();
