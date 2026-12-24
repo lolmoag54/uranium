@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "uranium:fiat_lux"
+    },
+    "title": {
+      "translate": "advancements.adv_uriel.title"
+    },
+    "description": {
+      "translate": "advancements.adv_uriel.descr"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "adv_uriel_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "uranium:fiat_lux",
+            "count": {
+              "min": 1,
+              "max": 64
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 1000
+  },
+  "parent": "uranium:adv_halo_of_trinity"
+}

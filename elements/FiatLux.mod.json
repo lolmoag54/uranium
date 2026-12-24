@@ -1,0 +1,39 @@
+{
+  "_fv": 89,
+  "_type": "tool",
+  "definition": {
+    "toolType": "Sword",
+    "renderType": 1,
+    "blockingRenderType": 0,
+    "texture": "fiat_lux",
+    "customModelName": "fiat_lux:default",
+    "blockingModelName": "Normal blocking",
+    "guiTexture": "",
+    "name": "Fiat Lux",
+    "rarity": "EPIC",
+    "specialInformation": {
+      "fixedValue": [
+        "Right click: crescent of light",
+        "Sneak + right click: judgment (10 s cooldown)"
+      ]
+    },
+    "creativeTabs": [
+      "CUSTOM:Uraniumcreativetab"
+    ],
+    "efficiency": 18.0,
+    "attackSpeed": 1.6,
+    "enchantability": 84,
+    "damageVsEntity": 46.0,
+    "usageCount": 9999,
+    "glowCondition": {
+      "fixedValue": false
+    },
+    "repairItems": [],
+    "immuneToFire": true,
+    "blockDropsTier": "DIAMOND",
+    "blocksAffected": [],
+    "attributeModifiers": [],
+    "stayInGridWhenCrafting": false,
+    "damageOnCrafting": false
+  }
+}

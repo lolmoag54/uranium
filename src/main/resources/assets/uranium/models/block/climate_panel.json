@@ -1,0 +1,9 @@
+{
+  "parent": "uranium:custom/climate_panel",
+  "textures": {
+    "all": "uranium:block/climate_panel",
+    "particle": "uranium:block/climate_panel",
+    "0": "uranium:block/climate_panel",
+    "1": "uranium:block/climate_screen"
+  }
+}

@@ -660,16 +660,7 @@ record TeleporteurListPayload(List<TeleporteurEntry> entries, BlockPos sourcePos
     public CustomPacketPayload.Type<? extends CustomPacketPayload> type() { return TYPE; }
 
     public static void handleClient(TeleporteurListPayload payload, IPayloadContext context) {
-        context.enqueueWork(() -> {
-            Minecraft mc = Minecraft.getInstance();
-            if (mc.screen instanceof TeleporteurScreen ts
-                    && Objects.equals(ts.getSourcePos(), payload.sourcePos())) {
-                ts.updateData(payload.entries(), payload.sourceName(), payload.sourceEnergy());
-            } else {
-                mc.setScreen(new TeleporteurScreen(payload.entries(), payload.sourcePos(),
-                        payload.sourceDim(), payload.sourceName(), payload.sourceEnergy()));
-            }
-        });
+        context.enqueueWork(() -> TeleporteurScreen.open(payload)); // le corps est dans l'ecran : un serveur dedie n'a pas les classes client
     }
 }
 
@@ -736,6 +727,17 @@ record TeleporteurRenamePayload(BlockPos pos, Identifier dim, String newName) im
 //      ÉCRAN HOLOGRAPHIQUE FUTURISTE — (inchangé par rapport à la dernière version)
 // ═══════════════════════════════════════════════════════════════════
 class TeleporteurScreen extends Screen {
+    static void open(TeleporteurListPayload payload) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.screen instanceof TeleporteurScreen ts
+                && Objects.equals(ts.getSourcePos(), payload.sourcePos())) {
+            ts.updateData(payload.entries(), payload.sourceName(), payload.sourceEnergy());
+        } else {
+            mc.setScreen(new TeleporteurScreen(payload.entries(), payload.sourcePos(),
+                    payload.sourceDim(), payload.sourceName(), payload.sourceEnergy()));
+        }
+    }
+
 
     private static final int SCRIM          = 0x80000000;
     private static final int PANEL          = 0xFF0E1015;

@@ -1,0 +1,161 @@
+{
+  "_fv": 89,
+  "_type": "biome",
+  "definition": {
+    "name": "Coolant Marsh",
+    "groundBlock": "Blocks.MUD",
+    "undergroundBlock": "Blocks.DIRT#0",
+    "underwaterBlock": "CUSTOM:ContaminatedDirt",
+    "airColor": {
+      "value": -9459536,
+      "falpha": 0.0
+    },
+    "fogColor": {
+      "value": -9457496,
+      "falpha": 0.0
+    },
+    "grassColor": {
+      "value": -11563144,
+      "falpha": 0.0
+    },
+    "foliageColor": {
+      "value": -11892112,
+      "falpha": 0.0
+    },
+    "waterColor": {
+      "value": -14622480,
+      "falpha": 0.0
+    },
+    "waterFogColor": {
+      "value": -15163216,
+      "falpha": 0.0
+    },
+    "ambientSound": "",
+    "additionsSound": "",
+    "music": "",
+    "moodSound": "",
+    "moodSoundDelay": 6000,
+    "spawnParticles": true,
+    "particleToSpawn": "GLOW",
+    "particlesProbability": 0.08,
+    "rainingPossibility": 0.0,
+    "temperature": 0.8,
+    "spawnBiome": false,
+    "spawnInCaves": false,
+    "spawnBiomeNether": false,
+    "genTemperature": {
+      "min": -2.0,
+      "max": 2.0
+    },
+    "genHumidity": {
+      "min": -2.0,
+      "max": 2.0
+    },
+    "genContinentalness": {
+      "min": -0.19,
+      "max": -0.1
+    },
+    "genErosion": {
+      "min": -2.0,
+      "max": 2.0
+    },
+    "genWeirdness": {
+      "min": -2.0,
+      "max": 2.0
+    },
+    "genDepth": {
+      "min": 0.2,
+      "max": 0.9
+    },
+    "treesPerChunk": 0,
+    "vanillaTreeType": "Big trees",
+    "treeType": 0,
+    "minHeight": 7,
+    "treeStem": "",
+    "treeBranch": "",
+    "treeVines": "",
+    "treeFruits": "",
+    "defaultFeatures": [
+      "Caves",
+      "Ores"
+    ],
+    "spawnStronghold": false,
+    "spawnMineshaft": true,
+    "spawnMineshaftMesa": false,
+    "spawnPillagerOutpost": false,
+    "villageType": "none",
+    "spawnWoodlandMansion": false,
+    "spawnJungleTemple": false,
+    "spawnDesertPyramid": false,
+    "spawnSwampHut": false,
+    "spawnIgloo": false,
+    "spawnOceanMonument": false,
+    "spawnShipwreck": false,
+    "spawnShipwreckBeached": false,
+    "spawnBuriedTreasure": false,
+    "oceanRuinType": "NONE",
+    "spawnNetherBridge": false,
+    "spawnNetherFossil": false,
+    "spawnBastionRemnant": false,
+    "spawnEndCity": false,
+    "spawnRuinedPortal": "NONE",
+    "spawnEntries": [
+      {
+        "entity": "CUSTOM:CesiumToad",
+        "minGroup": 1,
+        "maxGroup": 3,
+        "weight": 20,
+        "spawnType": "monster"
+      },
+      {
+        "entity": "CUSTOM:PlasmaMosquito",
+        "minGroup": 2,
+        "maxGroup": 4,
+        "weight": 16,
+        "spawnType": "monster"
+      },
+      {
+        "entity": "CUSTOM:CherenkovJelly",
+        "minGroup": 2,
+        "maxGroup": 4,
+        "weight": 16,
+        "spawnType": "ambient"
+      },
+      {
+        "entity": "CUSTOM:CoolantEel",
+        "minGroup": 1,
+        "maxGroup": 2,
+        "weight": 16,
+        "spawnType": "waterCreature"
+      },
+      {
+        "entity": "CUSTOM:TowerStrider",
+        "minGroup": 1,
+        "maxGroup": 1,
+        "weight": 4,
+        "spawnType": "monster"
+      },
+      {
+        "entity": "CUSTOM:DrumCrab",
+        "minGroup": 1,
+        "maxGroup": 2,
+        "weight": 12,
+        "spawnType": "monster"
+      },
+      {
+        "entity": "CUSTOM:SporePuffer",
+        "minGroup": 1,
+        "maxGroup": 2,
+        "weight": 6,
+        "spawnType": "monster"
+      },
+      {
+        "entity": "CUSTOM:TritiumFirefly",
+        "minGroup": 3,
+        "maxGroup": 6,
+        "weight": 8,
+        "spawnType": "ambient"
+      }
+    ]
+  }
+}

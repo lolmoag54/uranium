@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "uranium:sulfuricwasteland",
+  "spawners": {
+    "type": "uranium:cesium_toad",
+    "weight": 10,
+    "minCount": 1,
+    "maxCount": 3
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "uranium:block/corium_crust",
+    "up": "uranium:block/corium_crust",
+    "north": "uranium:block/corium_crust",
+    "east": "uranium:block/corium_crust",
+    "south": "uranium:block/corium_crust",
+    "west": "uranium:block/corium_crust",
+    "particle": "uranium:block/corium_crust"
+  }
+}

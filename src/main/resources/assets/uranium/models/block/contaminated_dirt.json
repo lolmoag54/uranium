@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "uranium:block/contaminated_dirt",
+    "up": "uranium:block/contaminated_dirt",
+    "north": "uranium:block/contaminated_dirt",
+    "east": "uranium:block/contaminated_dirt",
+    "south": "uranium:block/contaminated_dirt",
+    "west": "uranium:block/contaminated_dirt",
+    "particle": "uranium:block/contaminated_dirt"
+  }
+}

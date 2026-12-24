@@ -6,6 +6,7 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -26,6 +27,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.BlockPos;
 
 import net.mcreator.uranium.procedures.*;
 
@@ -37,13 +39,20 @@ public class ThoriumbossEntity extends Monster {
 	public static final EntityDataAccessor<Integer> DATA_poise = SynchedEntityData.defineId(ThoriumbossEntity.class, EntityDataSerializers.INT);
 	public final AnimationState animationState0 = new AnimationState();
 	public final AnimationState animationState1 = new AnimationState();
-	public final AnimationState animationState3 = new AnimationState();
+	public final AnimationState animationState2 = new AnimationState();
 	public final AnimationState animationState4 = new AnimationState();
 	public final AnimationState animationState5 = new AnimationState();
 	public final AnimationState animationState6 = new AnimationState();
 	public final AnimationState animationState7 = new AnimationState();
 	public final AnimationState animationState8 = new AnimationState();
 	public final AnimationState animationState9 = new AnimationState();
+	public final AnimationState animationState10 = new AnimationState();
+	public final AnimationState animationState11 = new AnimationState();
+	public final AnimationState animationState12 = new AnimationState();
+	public final AnimationState animationState13 = new AnimationState();
+	public final AnimationState animationState14 = new AnimationState();
+	public final AnimationState animationState15 = new AnimationState();
+	public final AnimationState animationState16 = new AnimationState();
 	private final ServerBossEvent bossInfo = new ServerBossEvent(Mth.createInsecureUUID(this.random), this.getDisplayName(), ServerBossEvent.BossBarColor.GREEN, ServerBossEvent.BossBarOverlay.PROGRESS);
 
 	public ThoriumbossEntity(EntityType<ThoriumbossEntity> type, Level world) {
@@ -75,6 +84,11 @@ public class ThoriumbossEntity extends Monster {
 	}
 
 	@Override
+	public void playStepSound(BlockPos pos, BlockState blockIn) {
+		this.playSound(BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("intentionally_empty")), 0.15f, 1);
+	}
+
+	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
 		return BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("entity.iron_golem.damage"));
 	}
@@ -86,15 +100,6 @@ public class ThoriumbossEntity extends Monster {
 
 	@Override
 	public boolean hurtServer(ServerLevel level, DamageSource damagesource, float amount) {
-		double x = this.getX();
-		double y = this.getY();
-		double z = this.getZ();
-		Level world = this.level();
-		Entity entity = this;
-		Entity sourceentity = damagesource.getEntity();
-		Entity immediatesourceentity = damagesource.getDirectEntity();
-
-		ThoriumbossQuandLentiteEstBlesseeProcedure.execute(entity);
 		if (damagesource.is(DamageTypes.IN_FIRE))
 			return false;
 		if (damagesource.is(DamageTypes.FALL))
@@ -134,22 +139,23 @@ public class ThoriumbossEntity extends Monster {
 	public void tick() {
 		super.tick();
 		if (this.level().isClientSide()) {
-			this.animationState0.animateWhen(ThoriumbossConditionDeLecture_deathProcedure.execute(this), this.tickCount);
-			this.animationState1.animateWhen(ThoriumbossConditionDeLectureProcedure.execute(this), this.tickCount);
-			this.animationState3.animateWhen(ThoriumbossAttackSlamProcedure.execute(this), this.tickCount);
-			this.animationState4.animateWhen(ThoriumbossAttackBeamProcedure.execute(this), this.tickCount);
-			this.animationState5.animateWhen(ThoriumbossAttackBurstProcedure.execute(this), this.tickCount);
-			this.animationState6.animateWhen(ThoriumbossAttackTailProcedure.execute(this), this.tickCount);
-			this.animationState7.animateWhen(ThoriumbossAttackChargeProcedure.execute(this), this.tickCount);
-			this.animationState8.animateWhen(ThoriumbossRoarProcedure.execute(this), this.tickCount);
-			this.animationState9.animateWhen(ThoriumbossStaggerProcedure.execute(this), this.tickCount);
+			this.animationState0.animateWhen(true, this.tickCount);
+			this.animationState1.animateWhen(DonarPhaseTwoProcedure.execute(this), this.tickCount);
+			this.animationState2.animateWhen(DonarIdleProcedure.execute(this), this.tickCount);
+			this.animationState4.animateWhen(DonarAttackComboProcedure.execute(this), this.tickCount);
+			this.animationState5.animateWhen(DonarAttackThrowProcedure.execute(this), this.tickCount);
+			this.animationState6.animateWhen(DonarAttackLeapProcedure.execute(this), this.tickCount);
+			this.animationState7.animateWhen(DonarAttackBoltsProcedure.execute(this), this.tickCount);
+			this.animationState8.animateWhen(DonarAttackRodsProcedure.execute(this), this.tickCount);
+			this.animationState9.animateWhen(DonarAttackSpinProcedure.execute(this), this.tickCount);
+			this.animationState10.animateWhen(DonarAttackStormProcedure.execute(this), this.tickCount);
+			this.animationState11.animateWhen(DonarAttackClapProcedure.execute(this), this.tickCount);
+			this.animationState12.animateWhen(DonarDashProcedure.execute(this), this.tickCount);
+			this.animationState13.animateWhen(DonarPhaseChangeProcedure.execute(this), this.tickCount);
+			this.animationState14.animateWhen(DonarStaggerProcedure.execute(this), this.tickCount);
+			this.animationState15.animateWhen(DonarIntroProcedure.execute(this), this.tickCount);
+			this.animationState16.animateWhen(DonarDeathProcedure.execute(this), this.tickCount);
 		}
-	}
-
-	@Override
-	public void baseTick() {
-		super.baseTick();
-		ThoriumbossChaqueMiseAJourDeTickDeLentiteProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
 	}
 
 	@Override
@@ -200,10 +206,10 @@ public class ThoriumbossEntity extends Monster {
 
 	public static AttributeSupplier.Builder createAttributes() {
 		AttributeSupplier.Builder builder = Mob.createMobAttributes();
-		builder = builder.add(Attributes.MOVEMENT_SPEED, 0.28);
-		builder = builder.add(Attributes.MAX_HEALTH, 400);
+		builder = builder.add(Attributes.MOVEMENT_SPEED, 0.29);
+		builder = builder.add(Attributes.MAX_HEALTH, 450);
 		builder = builder.add(Attributes.ARMOR, 0);
-		builder = builder.add(Attributes.ATTACK_DAMAGE, 10);
+		builder = builder.add(Attributes.ATTACK_DAMAGE, 12);
 		builder = builder.add(Attributes.FOLLOW_RANGE, 64);
 		builder = builder.add(Attributes.STEP_HEIGHT, 1.25);
 		builder = builder.add(Attributes.KNOCKBACK_RESISTANCE, 1);

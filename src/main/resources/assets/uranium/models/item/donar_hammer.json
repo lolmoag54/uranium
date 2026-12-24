@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/donar_hammer",
+  "textures": {
+    "layer0": "uranium:block/donar_hammer",
+    "particle": "uranium:item/donar_hammer"
+  }
+}

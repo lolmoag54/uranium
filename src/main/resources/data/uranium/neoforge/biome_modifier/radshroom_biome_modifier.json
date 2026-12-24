@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "uranium:sulfuricwasteland",
+  "spawners": {
+    "type": "uranium:radshroom",
+    "weight": 14,
+    "minCount": 2,
+    "maxCount": 3
+  }
+}

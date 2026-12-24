@@ -1,6 +1,15 @@
 {
   "replace": false,
   "values": [
-    "uranium:sulfuricwasteland"
+    "uranium:trinitite_desert",
+    "uranium:coolant_marsh",
+    "uranium:sulfuricwasteland",
+    "uranium:dead_city",
+    "uranium:red_forest",
+    "uranium:nuclear_winter",
+    "uranium:mutant_grove",
+    "uranium:yellowcake_flats",
+    "uranium:waste_caverns",
+    "uranium:corium_badlands"
   ]
 }

@@ -1099,7 +1099,7 @@ final class UraniumRufus extends UraniumBosses.Fight {
             for (int i = 0; i < n; i++) {
                 double a = a0 + i * 6.283 / n;
                 Vec3 at = onFloor(mid.add(Math.cos(a) * 17, 0, Math.sin(a) * 17));
-                int d = 8 + i * 16, move = own ? (i % 2 == 0 ? LANCE : LEAP) : i % 2 == 0 ? UraniumBosses.LEAP : UraniumBosses.T_CHARGE;
+                int d = 8 + i * 16, move = own ? (i % 2 == 0 ? LANCE : LEAP) : i % 2 == 0 ? UraniumBosses.LEAP : UraniumDonar.LEAP;
                 String id = own ? "demon_core" : i % 2 == 0 ? "vaelkor" : "thoriumboss";
                 UraniumBosses.later(d, () -> { if (b.isAlive() && phase() > 0 && atk != DEATH) spawnShade(at, id, move); });
             }
@@ -1313,6 +1313,7 @@ final class UraniumRufus extends UraniumBosses.Fight {
             int n = 0;
             for (ServerPlayer p : l.players()) if (p.distanceToSqr(b) < 80 * 80 && !p.isSpectator()) n++;
             for (int i = 0; i < Math.max(1, n); i++) { loot("slotin_screwdriver", 1); loot("sleeping_core", 1); }
+            loot("trinitite", 8 * Math.max(1, n));
             loot("plutoniumcore", 4);
             loot("enricheduranium", 24);
             ExperienceOrb.award(l, o, 3000);

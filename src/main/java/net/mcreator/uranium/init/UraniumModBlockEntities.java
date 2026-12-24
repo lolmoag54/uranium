@@ -99,6 +99,10 @@ public class UraniumModBlockEntities {
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PlutoniumpurifierBlockEntity>> PLUTONIUMPURIFIER = register("plutoniumpurifier", UraniumModBlocks.PLUTONIUMPURIFIER, PlutoniumpurifierBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MoxfabricatorBlockEntity>> MOXFABRICATOR = register("moxfabricator", UraniumModBlocks.MOXFABRICATOR, MoxfabricatorBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PlutoniumfoundryBlockEntity>> PLUTONIUMFOUNDRY = register("plutoniumfoundry", UraniumModBlocks.PLUTONIUMFOUNDRY, PlutoniumfoundryBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ClimatePanelBlockEntity>> CLIMATE_PANEL = register("climate_panel", UraniumModBlocks.CLIMATE_PANEL, ClimatePanelBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ClimateIndoorUnitBlockEntity>> CLIMATE_INDOOR_UNIT = register("climate_indoor_unit", UraniumModBlocks.CLIMATE_INDOOR_UNIT, ClimateIndoorUnitBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ClimateOutdoorUnitBlockEntity>> CLIMATE_OUTDOOR_UNIT = register("climate_outdoor_unit", UraniumModBlocks.CLIMATE_OUTDOOR_UNIT, ClimateOutdoorUnitBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ServerRackBlockEntity>> SERVER_RACK = register("server_rack", UraniumModBlocks.SERVER_RACK, ServerRackBlockEntity::new);
 
 	// Start of user code block custom block entities
 	// End of user code block custom block entities
@@ -228,5 +232,11 @@ public class UraniumModBlockEntities {
 		event.registerBlockEntity(Capabilities.Energy.BLOCK, MOXFABRICATOR.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, PLUTONIUMFOUNDRY.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Energy.BLOCK, PLUTONIUMFOUNDRY.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Item.BLOCK, CLIMATE_PANEL.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, CLIMATE_INDOOR_UNIT.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, CLIMATE_OUTDOOR_UNIT.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CLIMATE_OUTDOOR_UNIT.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Item.BLOCK, SERVER_RACK.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, SERVER_RACK.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 	}
 }

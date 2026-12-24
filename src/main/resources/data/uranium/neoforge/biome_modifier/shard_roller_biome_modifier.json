@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "uranium:sulfuricwasteland",
+  "spawners": {
+    "type": "uranium:shard_roller",
+    "weight": 9,
+    "minCount": 2,
+    "maxCount": 3
+  }
+}

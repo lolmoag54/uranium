@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "uranium:dead_city_ruins",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 20,
+    "separation": 14,
+    "salt": 1408747852
+  }
+}

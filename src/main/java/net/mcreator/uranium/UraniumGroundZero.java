@@ -363,7 +363,7 @@ public final class UraniumGroundZero {
     /** Le tournevis glisse : eclair bleu, et tous les joueurs proches partent. */
     static void depart(ServerLevel l, Vec3 c) {
         UraniumBosses.fx(l, UraniumBosses.IMPLODE, c, 7, 0, 0, 58, UraniumRufus.BLUE);
-        UraniumBosses.fx(l, UraniumBosses.CIRCLE, c.add(0, -0.45, 0), 5, 0, 0, 60, UraniumRufus.BLUE);
+        UraniumBosses.fx(l, UraniumBosses.CIRCLE, c.add(0, -0.45, 0), UraniumArenas.PARTY, 0, 0, 60, UraniumRufus.BLUE);
         UraniumBosses.fx(l, UraniumBosses.RAYS, c, 4, 0, 0, 60, UraniumRufus.BLUE);
         UraniumBosses.sound(l, c, "block.respawn_anchor.charge", 3, 0.5f);
         for (int i = 1; i <= 5; i++) {
@@ -381,7 +381,7 @@ public final class UraniumGroundZero {
             if (gz == null) return;
             int n = 0;
             for (ServerPlayer p : new ArrayList<>(l.players())) {
-                if (p.position().distanceTo(c) > 6 || p.isSpectator()) continue;
+                if (p.position().distanceTo(c) > UraniumArenas.PARTY || p.isSpectator()) continue; // meme cercle que les autres boss
                 CompoundTag t = new CompoundTag();
                 t.putString("dim", l.dimension().identifier().toString());
                 t.putDouble("x", p.getX());
@@ -389,6 +389,7 @@ public final class UraniumGroundZero {
                 t.putDouble("z", p.getZ());
                 p.getPersistentData().put(HOME, t);
                 p.teleport(new TeleportTransition(gz, ENTRY.add(((n % 5) - 2) * 1.3, 0, n / 5), Vec3.ZERO, 180, 0, TeleportTransition.DO_NOTHING));
+                UraniumCinematics.send(p, new UraniumCinematics.Scene(UraniumCinematics.ARRIVE_ZERO, CENTER.x, CENTER.y, CENTER.z, -1, 170, 0, 0x7FE0FF));
                 n++;
                 UraniumBosses.later(30, () -> {
                     if (p.level() == gz) UraniumBosses.toPlayer(p, UraniumBosses.TITLE, p.position(), 13, 0, 0, 100, 0x9FDFFF);

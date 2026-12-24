@@ -1,0 +1,288 @@
+{
+  "_fv": 89,
+  "_type": "livingentity",
+  "definition": {
+    "mobName": "Vesper, the Silent Dose",
+    "mobLabel": "",
+    "mobModelName": "ModelVesper",
+    "mobModelTexture": "vesper.png",
+    "transparentModelCondition": {
+      "fixedValue": false,
+      "name": "VesperShade"
+    },
+    "isShakingCondition": {
+      "fixedValue": false
+    },
+    "solidBoundingBox": {
+      "fixedValue": false
+    },
+    "visualScale": {
+      "fixedValue": 1.0
+    },
+    "boundingBoxScale": {
+      "fixedValue": 1.0
+    },
+    "modelLayers": [
+      {
+        "model": "Default",
+        "texture": "vesper_glow.png",
+        "disableHurtOverlay": true,
+        "glow": true,
+        "condition": "VesperPhaseOne"
+      },
+      {
+        "model": "Default",
+        "texture": "vesper_glow_lethal.png",
+        "disableHurtOverlay": true,
+        "glow": true,
+        "condition": "VesperPhaseTwo"
+      }
+    ],
+    "animations": [
+      {
+        "animation": "CUSTOM:VesperAnimation.aura",
+        "speed": 1.0,
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VesperAnimation.lethal_aura",
+        "speed": 1.0,
+        "condition": "VesperPhaseTwo",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VesperAnimation.idle",
+        "speed": 1.0,
+        "condition": "VesperIdle",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VesperAnimation.walk",
+        "speed": 1.0,
+        "walking": true,
+        "amplitude": 1.5
+      },
+      {
+        "animation": "CUSTOM:VesperBladesAnimation.attack_flurry",
+        "speed": 1.0,
+        "condition": "VesperAttackFlurry",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VesperDashAnimation.attack_dashes",
+        "speed": 1.0,
+        "condition": "VesperAttackDashes",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VesperBladesAnimation.attack_fan",
+        "speed": 1.0,
+        "condition": "VesperAttackFan",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VesperDanceAnimation.attack_vials",
+        "speed": 1.0,
+        "condition": "VesperAttackVials",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VesperDanceAnimation.attack_vanish",
+        "speed": 1.0,
+        "condition": "VesperAttackVanish",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VesperDanceAnimation.attack_waltz",
+        "speed": 1.0,
+        "condition": "VesperAttackWaltz",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VesperDanceAnimation.attack_doubles",
+        "speed": 1.0,
+        "condition": "VesperAttackDoubles",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VesperFinaleAnimation.attack_finale",
+        "speed": 1.0,
+        "condition": "VesperAttackFinale",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VesperBladesAnimation.step",
+        "speed": 1.0,
+        "condition": "VesperStep",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VesperFinaleAnimation.phase_lethal",
+        "speed": 1.0,
+        "condition": "VesperPhaseChange",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VesperSceneAnimation.stagger",
+        "speed": 1.0,
+        "condition": "VesperStagger",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VesperSceneAnimation.intro",
+        "speed": 1.0,
+        "condition": "VesperIntro",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:VesperSceneAnimation.death",
+        "speed": 1.0,
+        "condition": "VesperDeath",
+        "walking": false,
+        "amplitude": 1.0
+      }
+    ],
+    "modelWidth": 1.1,
+    "modelHeight": 3.4,
+    "modelShadowSize": 0.8,
+    "mountedYOffset": 0.0,
+    "hasSpawnEgg": true,
+    "spawnEggBaseColor": {
+      "value": -1,
+      "falpha": 0.0
+    },
+    "spawnEggDotColor": {
+      "value": -1,
+      "falpha": 0.0
+    },
+    "spawnEggTexture": "vesper_spawn_egg",
+    "creativeTabs": [
+      "CUSTOM:Poloniumcreativetab"
+    ],
+    "isBoss": true,
+    "bossBarColor": "PURPLE",
+    "bossBarType": "PROGRESS",
+    "equipmentMainHand": "",
+    "equipmentOffHand": "",
+    "equipmentHelmet": "",
+    "equipmentBody": "",
+    "equipmentLeggings": "",
+    "equipmentBoots": "",
+    "mobBehaviourType": "Mob",
+    "mobCreatureType": "UNDEFINED",
+    "attackStrength": 14,
+    "attackKnockback": 0.0,
+    "knockbackResistance": 1.0,
+    "movementSpeed": 0.36,
+    "stepHeight": 1.25,
+    "armorBaseValue": 0.0,
+    "trackingRange": 96,
+    "followRange": 64,
+    "health": 950,
+    "xpAmount": 0,
+    "waterMob": false,
+    "breatheUnderwater": {
+      "fixedValue": true
+    },
+    "pushedByFluids": {
+      "fixedValue": false
+    },
+    "flyingMob": false,
+    "inventorySize": 9,
+    "inventoryStackSize": 99,
+    "disableCollisions": false,
+    "ridable": false,
+    "canControlForward": false,
+    "canControlStrafe": false,
+    "immuneToFire": true,
+    "immuneToArrows": false,
+    "immuneToFallDamage": true,
+    "immuneToCactus": true,
+    "immuneToDrowning": true,
+    "immuneToLightning": true,
+    "immuneToPotions": false,
+    "immuneToPlayer": false,
+    "immuneToExplosion": false,
+    "immuneToTrident": false,
+    "immuneToAnvil": false,
+    "immuneToWither": true,
+    "immuneToDragonBreath": false,
+    "mobDrop": "",
+    "livingSound": "",
+    "hurtSound": "entity.player.hurt",
+    "deathSound": "entity.generic.death",
+    "stepSound": "",
+    "raidCelebrationSound": "",
+    "entityDataEntries": [
+      {
+        "min": -2147483648,
+        "max": 2147483647,
+        "name": "attack",
+        "type": "integer",
+        "value": 0
+      },
+      {
+        "min": -2147483648,
+        "max": 2147483647,
+        "name": "phase",
+        "type": "integer",
+        "value": 0
+      },
+      {
+        "min": -2147483648,
+        "max": 2147483647,
+        "name": "poise",
+        "type": "integer",
+        "value": 0
+      }
+    ],
+    "hasAI": true,
+    "aiBase": "(none)",
+    "aixml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"aitasks_container\" deletable=\"false\" x=\"40\" y=\"40\"></block></xml>",
+    "breedable": false,
+    "tameable": false,
+    "breedTriggerItems": [],
+    "ranged": false,
+    "rangedAttackItem": "",
+    "rangedItemType": "Default item",
+    "rangedAttackInterval": 20,
+    "rangedAttackRadius": 10.0,
+    "spawnThisMob": false,
+    "doesDespawnWhenIdle": false,
+    "spawningProbability": 20,
+    "mobSpawningType": "monster",
+    "minNumberOfMobsPerGroup": 4,
+    "maxNumberOfMobsPerGroup": 4,
+    "restrictionBiomes": [],
+    "spawnInDungeons": false,
+    "raidSpawnsCount": [
+      4,
+      3,
+      3,
+      4,
+      4,
+      4,
+      2
+    ],
+    "sensitiveToVibration": false,
+    "vibrationalEvents": [],
+    "vibrationSensitivityRadius": {
+      "fixedValue": 7.0
+    }
+  }
+}

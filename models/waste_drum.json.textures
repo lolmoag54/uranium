@@ -1,0 +1,12 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "side": "waste_drum_side",
+        "top": "waste_drum_top",
+        "particle": "waste_drum_side"
+      }
+    }
+  }
+}

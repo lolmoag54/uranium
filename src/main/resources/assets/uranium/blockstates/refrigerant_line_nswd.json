@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "uranium:block/refrigerant_line_nswd"
+    },
+    "facing=east": {
+      "model": "uranium:block/refrigerant_line_nswd",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "uranium:block/refrigerant_line_nswd",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "uranium:block/refrigerant_line_nswd",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "uranium:block/refrigerant_line_nswd",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "uranium:block/refrigerant_line_nswd",
+      "x": 90
+    }
+  }
+}

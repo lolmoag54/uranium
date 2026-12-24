@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "uranium:block/control_panel_side",
+    "up": "uranium:block/control_panel_side",
+    "north": "uranium:block/control_panel_front",
+    "east": "uranium:block/control_panel_side",
+    "south": "uranium:block/control_panel_side",
+    "west": "uranium:block/control_panel_side",
+    "particle": "uranium:block/control_panel_side"
+  }
+}

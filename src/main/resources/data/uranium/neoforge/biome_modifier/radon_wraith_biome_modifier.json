@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "uranium:sulfuricwasteland",
+  "spawners": {
+    "type": "uranium:radon_wraith",
+    "weight": 8,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

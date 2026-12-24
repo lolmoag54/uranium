@@ -1,10 +1,24 @@
 {
   "replace": false,
   "values": [
+    "minecraft:podzol",
     "minecraft:grass_block",
     "minecraft:dirt",
+    "uranium:fallout_ash",
+    "minecraft:coarse_dirt",
+    "minecraft:blackstone",
     "minecraft:stone",
+    "uranium:mutant_mycelium",
+    "uranium:trinitite",
+    "minecraft:mud",
+    "minecraft:sandstone",
+    "uranium:scorched_sand",
+    "minecraft:tuff",
+    "uranium:yellowcake_dust_block",
     "minecraft:air",
-    "minecraft:gravel"
+    "minecraft:basalt",
+    "minecraft:gravel",
+    "uranium:corium_crust",
+    "uranium:contaminated_dirt"
   ]
 }

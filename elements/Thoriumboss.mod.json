@@ -2,10 +2,10 @@
   "_fv": 89,
   "_type": "livingentity",
   "definition": {
-    "mobName": "Reactodon",
+    "mobName": "Donar, the Thorium Thunderer",
     "mobLabel": "",
-    "mobModelName": "ModelLienThoriumUranium",
-    "mobModelTexture": "lien_thorium_uranium.png",
+    "mobModelName": "ModelThunderer",
+    "mobModelTexture": "thunderer.png",
     "transparentModelCondition": {
       "fixedValue": false,
       "name": "ThoriumbossShade"
@@ -25,86 +25,141 @@
     "modelLayers": [
       {
         "model": "Default",
-        "texture": "lien_thorium_uranium_glow.png",
+        "texture": "thunderer_glow.png",
         "disableHurtOverlay": true,
         "glow": true,
-        "condition": "ThoriumbossGlow"
+        "condition": "DonarPhaseOne"
+      },
+      {
+        "model": "Default",
+        "texture": "thunderer_glow_storm.png",
+        "disableHurtOverlay": true,
+        "glow": true,
+        "condition": "DonarPhaseTwo"
       }
     ],
     "animations": [
       {
-        "animation": "CUSTOM:LienThoriumUraniumAnimation.death_sequence",
+        "animation": "CUSTOM:ThundererAnimation.aura",
         "speed": 1.0,
-        "condition": "ThoriumbossConditionDeLecture_death",
         "walking": false,
         "amplitude": 1.0
       },
       {
-        "animation": "CUSTOM:LienThoriumUraniumAnimation.idle",
+        "animation": "CUSTOM:ThundererAnimation.storm_aura",
         "speed": 1.0,
-        "condition": "ThoriumbossConditionDeLecture",
+        "condition": "DonarPhaseTwo",
         "walking": false,
         "amplitude": 1.0
       },
       {
-        "animation": "CUSTOM:LienThoriumUraniumAnimation.walk",
+        "animation": "CUSTOM:ThundererAnimation.idle",
+        "speed": 1.0,
+        "condition": "DonarIdle",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:ThundererAnimation.walk",
         "speed": 1.0,
         "walking": true,
-        "amplitude": 2.0
+        "amplitude": 1.6
       },
       {
-        "animation": "CUSTOM:LienThoriumUraniumAnimation.attack_slam",
+        "animation": "CUSTOM:ThundererHammerAnimation.attack_combo",
         "speed": 1.0,
-        "condition": "ThoriumbossAttackSlam",
+        "condition": "DonarAttackCombo",
         "walking": false,
         "amplitude": 1.0
       },
       {
-        "animation": "CUSTOM:LienThoriumUraniumAnimation.attack_beam_cannon",
+        "animation": "CUSTOM:ThundererHammerAnimation.attack_throw",
         "speed": 1.0,
-        "condition": "ThoriumbossAttackBeam",
+        "condition": "DonarAttackThrow",
         "walking": false,
         "amplitude": 1.0
       },
       {
-        "animation": "CUSTOM:LienThoriumUraniumAnimation.attack_particle_burst",
+        "animation": "CUSTOM:ThundererHammerAnimation.attack_leap",
         "speed": 1.0,
-        "condition": "ThoriumbossAttackBurst",
+        "condition": "DonarAttackLeap",
         "walking": false,
         "amplitude": 1.0
       },
       {
-        "animation": "CUSTOM:LienThoriumCombatAnimation.tail_sweep",
+        "animation": "CUSTOM:ThundererStormAnimation.attack_bolts",
         "speed": 1.0,
-        "condition": "ThoriumbossAttackTail",
+        "condition": "DonarAttackBolts",
         "walking": false,
         "amplitude": 1.0
       },
       {
-        "animation": "CUSTOM:LienThoriumCombatAnimation.charge",
+        "animation": "CUSTOM:ThundererSkyAnimation.attack_rods",
         "speed": 1.0,
-        "condition": "ThoriumbossAttackCharge",
+        "condition": "DonarAttackRods",
         "walking": false,
         "amplitude": 1.0
       },
       {
-        "animation": "CUSTOM:LienThoriumCombatAnimation.roar",
+        "animation": "CUSTOM:ThundererStormAnimation.attack_spin",
         "speed": 1.0,
-        "condition": "ThoriumbossRoar",
+        "condition": "DonarAttackSpin",
         "walking": false,
         "amplitude": 1.0
       },
       {
-        "animation": "CUSTOM:LienThoriumCombatAnimation.stagger",
+        "animation": "CUSTOM:ThundererSkyAnimation.attack_storm",
         "speed": 1.0,
-        "condition": "ThoriumbossStagger",
+        "condition": "DonarAttackStorm",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:ThundererHammerAnimation.attack_clap",
+        "speed": 1.0,
+        "condition": "DonarAttackClap",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:ThundererHammerAnimation.dash",
+        "speed": 1.0,
+        "condition": "DonarDash",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:ThundererSceneAnimation.phase_storm",
+        "speed": 1.0,
+        "condition": "DonarPhaseChange",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:ThundererSceneAnimation.stagger",
+        "speed": 1.0,
+        "condition": "DonarStagger",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:ThundererSceneAnimation.intro",
+        "speed": 1.0,
+        "condition": "DonarIntro",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:ThundererSceneAnimation.death",
+        "speed": 1.0,
+        "condition": "DonarDeath",
         "walking": false,
         "amplitude": 1.0
       }
     ],
-    "modelWidth": 2.6,
+    "modelWidth": 2.0,
     "modelHeight": 4.6,
-    "modelShadowSize": 1.0,
+    "modelShadowSize": 1.5,
     "mountedYOffset": 0.0,
     "hasSpawnEgg": true,
     "spawnEggBaseColor": {
@@ -115,7 +170,7 @@
       "value": -1,
       "falpha": 0.0
     },
-    "spawnEggTexture": "",
+    "spawnEggTexture": "donar_spawn_egg",
     "creativeTabs": [
       "CUSTOM:Uraniumcreativetab"
     ],
@@ -130,15 +185,15 @@
     "equipmentBoots": "",
     "mobBehaviourType": "Mob",
     "mobCreatureType": "UNDEFINED",
-    "attackStrength": 10,
+    "attackStrength": 12,
     "attackKnockback": 0.0,
     "knockbackResistance": 1.0,
-    "movementSpeed": 0.28,
+    "movementSpeed": 0.29,
     "stepHeight": 1.25,
     "armorBaseValue": 0.0,
     "trackingRange": 96,
     "followRange": 64,
-    "health": 400,
+    "health": 450,
     "xpAmount": 0,
     "waterMob": false,
     "breatheUnderwater": {
@@ -171,7 +226,7 @@
     "livingSound": "",
     "hurtSound": "entity.iron_golem.damage",
     "deathSound": "entity.generic.death",
-    "stepSound": "",
+    "stepSound": "entity.iron_golem.step",
     "raidCelebrationSound": "",
     "entityDataEntries": [
       {
@@ -208,8 +263,6 @@
         "value": 0
       }
     ],
-    "whenMobIsHurt": "ThoriumbossQuandLentiteEstBlessee",
-    "onMobTickUpdate": "ThoriumbossChaqueMiseAJourDeTickDeLentite",
     "hasAI": true,
     "aiBase": "(none)",
     "aixml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"aitasks_container\" deletable=\"false\" x=\"40\" y=\"40\"></block></xml>",

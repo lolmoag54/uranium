@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "uranium:sulfuricwasteland",
+  "spawners": {
+    "type": "uranium:roof_rover",
+    "weight": 5,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

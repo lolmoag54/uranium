@@ -2501,6 +2501,7 @@ public final class UraniumStorage {
 
     // Petite boite a outils de dessin facon interface vanilla (panneaux gris biseautes, emplacements).
     static final class Ui {
+        static int bw(net.minecraft.client.gui.Font f, String s, int min) { return Math.max(min, f.width(s) + 10); }
         static void panel(GuiGraphicsExtractor g, int x, int y, int w, int h) {
             g.fill(x, y, x + w, y + h, 0xFF000000);
             g.fill(x + 1, y + 1, x + w - 1, y + h - 1, 0xFFC6C6C6);
@@ -2860,7 +2861,6 @@ public final class UraniumStorage {
     }
 
     // Bouton dont la largeur suit son texte (2026-12-17 : certains boutons coupaient leur texte).
-    static int bw(net.minecraft.client.gui.Font f, String s, int min) { return Math.max(min, f.width(s) + 10); }
 
     public static final class BusScreen extends AbstractContainerScreen<BusMenu> {
         Button modeBtn;
@@ -2872,10 +2872,10 @@ public final class UraniumStorage {
         @Override
         protected void init() {
             super.init();
-            int w = bw(font, "Blacklist", 56);
+            int w = Ui.bw(font, "Blacklist", 56);
             modeBtn = addRenderableWidget(Button.builder(Component.literal("Whitelist"), b -> press(0)).bounds(leftPos + 8, topPos + 58, w, 14)
                     .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Whitelist: only the filter items. Blacklist: everything except them."))).build());
-            int cw = bw(font, "Clear", 36);
+            int cw = Ui.bw(font, "Clear", 36);
             addRenderableWidget(Button.builder(Component.literal("Clear"), b -> press(3)).bounds(leftPos + 10 + w, topPos + 58, cw, 14)
                     .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Empty the filter"))).build());
             addRenderableWidget(Button.builder(Component.literal("-"), b -> press(1)).bounds(leftPos + 116, topPos + 58, 14, 14)
@@ -2919,7 +2919,7 @@ public final class UraniumStorage {
                     "Overflow card: destroys extra items of the partition when the cell is full. Uses a card from your inventory." };
             int total = 0;
             int[] w = new int[4];
-            for (int i = 0; i < 4; i++) { w[i] = bw(font, labels[i], 24); total += w[i]; }
+            for (int i = 0; i < 4; i++) { w[i] = Ui.bw(font, labels[i], 24); total += w[i]; }
             int gap = Math.max(1, (160 - total) / 3), x = leftPos + 8;
             for (int i = 0; i < 4; i++) {
                 final int id = i;
@@ -2957,7 +2957,7 @@ public final class UraniumStorage {
         @Override
         protected void init() {
             super.init();
-            int w = bw(font, "Mode", 36);
+            int w = Ui.bw(font, "Mode", 36);
             addRenderableWidget(Button.builder(Component.literal("Mode"), b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 0))
                     .bounds(leftPos + 88 - w / 2, topPos + 58, w, 14)
                     .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Switch between emptying and filling the cell"))).build());

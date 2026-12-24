@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "uranium:sulfuricwasteland",
+  "spawners": {
+    "type": "uranium:plasma_mosquito",
+    "weight": 9,
+    "minCount": 2,
+    "maxCount": 4
+  }
+}

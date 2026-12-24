@@ -260,6 +260,13 @@ public final class ShaperLogic {
         add(list, "uranium:teleporteur", 1, 128, 1, "AdzdA", "dAeAd", "AeueA", "dArAd", "AdndA");
         add(list, "uranium:crafting_assembler", 1, 128, 1, ".....", ".AGA.", ".zMz.", ".AcA.", ".....");  // recette d'origine (3x3) centree
         add(list, "uranium:pattern_encoder", 1, 80, 1, ".....", ".AMA.", ".pzp.", ".AcA.", ".....");  // recette d'origine (3x3) centree
+        // 2026-12-23 : climatisation des salles informatiques
+        add(list, "uranium:refrigerant_line", 6, 20, 5, ".CCC.", "CoooC", "CCCCC", "CoooC", ".CCC.");
+        add(list, "uranium:climate_outdoor_unit", 1, 128, 1, "AgxgA", "AsssA", "AoyoA", "AnznA", "AAfAA");
+        add(list, "uranium:climate_indoor_unit", 1, 80, 1, "AsgsA", "AoxoA", "AsCsA", "AiziA", "AAfAA");
+        add(list, "uranium:climate_panel", 1, 80, 1, "AgggA", "AgXgA", "AiziA", "AcCcA", "AAfAA");
+        add(list, "uranium:climate_remote", 1, 64, 1, ".....", ".gXg.", ".pip.", ".pRp.", ".....");
+        add(list, "uranium:server_rack", 1, 128, 1, "AiiiA", "AuXuA", "AdmdA", "AxsxA", "ACfCA");
     }
 
     private static void add(List<Recipe> list, String outputId, int count, int fePerTick, int progressPerTick, String... rows) {
