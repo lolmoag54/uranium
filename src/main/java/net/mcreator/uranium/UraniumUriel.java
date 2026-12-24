@@ -929,10 +929,12 @@ final class UraniumUriel extends UraniumBosses.Fight {
         if (t == 36) { fx(UraniumBosses.LINE, floor(pos()), yaw(), 12, 1.2, 8, 0xFF6040); snd("item.trident.riptide_1", 3, 0.6); }
         if (t == 42) { snd("entity.breeze.shoot", 4, 0.5); snd("item.trident.riptide_2", 3, 0.7); }
         if (t >= 43 && t <= 51 && victim == null) {
-            Vec3 h = joint("haL", 0, -6, 0), a = floor(pos()).add(0, 1, 0), z = new Vec3(h.x, a.y, h.z);
+            // tout ce que le corps et le bras ont balaye depuis le tick d'avant : quelqu'un de tres pres est pris aussi
+            Vec3 h = joint("haL", 0, -6, 0), a = new Vec3(b.xo, 0, b.zo), z = new Vec3(h.x, 0, h.z), d = z.subtract(a);
             for (ServerPlayer p : foes()) {
-                AABB q = p.getBoundingBox().inflate(0.7, 0.6, 0.7);
-                if (p.getY() > O().y + 2.4 || !q.contains(z) && q.clip(a, z).isEmpty()) continue;
+                Vec3 q = new Vec3(p.getX(), 0, p.getZ());
+                double k = Mth.clamp(q.subtract(a).dot(d) / Math.max(1e-6, d.lengthSqr()), 0, 1);
+                if (p.getY() > O().y + 2.4 || q.distanceTo(a.add(d.scale(k))) > 1.25) continue;
                 victim = p;
                 break;
             }

@@ -176,6 +176,7 @@ public final class UraniumEmpyrean {
     static void check(ServerLevel l) {
         if (cleaned == l) return;
         cleaned = l;
+        load();
         TODO.clear();
         try { if (java.nio.file.Files.exists(mark(l)) && java.nio.file.Files.readString(mark(l)).trim().equals(String.valueOf(version()))) return; } catch (java.io.IOException x) { return; }
         int r = 0;
