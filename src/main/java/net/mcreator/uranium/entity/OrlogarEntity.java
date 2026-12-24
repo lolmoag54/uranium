@@ -1,14 +1,40 @@
 package net.mcreator.uranium.entity;
 
-import net.minecraft.nbt.Tag;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.neoforged.neoforge.common.NeoForgeMod;
+
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.AnimationState;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.util.Mth;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.resources.Identifier;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.BlockPos;
+
+import net.mcreator.uranium.procedures.*;
 
 public class OrlogarEntity extends Monster {
-
 	public static final EntityDataAccessor<Integer> DATA_attack = SynchedEntityData.defineId(OrlogarEntity.class, EntityDataSerializers.INT);
 	public static final EntityDataAccessor<Integer> DATA_phase = SynchedEntityData.defineId(OrlogarEntity.class, EntityDataSerializers.INT);
 	public static final EntityDataAccessor<Integer> DATA_poise = SynchedEntityData.defineId(OrlogarEntity.class, EntityDataSerializers.INT);
-
 	public final AnimationState animationState0 = new AnimationState();
 	public final AnimationState animationState1 = new AnimationState();
 	public final AnimationState animationState2 = new AnimationState();
@@ -25,16 +51,13 @@ public class OrlogarEntity extends Monster {
 	public final AnimationState animationState14 = new AnimationState();
 	public final AnimationState animationState15 = new AnimationState();
 	public final AnimationState animationState16 = new AnimationState();
-
 	private final ServerBossEvent bossInfo = new ServerBossEvent(Mth.createInsecureUUID(this.random), this.getDisplayName(), ServerBossEvent.BossBarColor.GREEN, ServerBossEvent.BossBarOverlay.PROGRESS);
 
 	public OrlogarEntity(EntityType<OrlogarEntity> type, Level world) {
 		super(type, world);
 		xpReward = 0;
 		setNoAi(false);
-
 		setPersistenceRequired();
-
 	}
 
 	@Override
@@ -107,12 +130,11 @@ public class OrlogarEntity extends Monster {
 	@Override
 	public void tick() {
 		super.tick();
-
 		if (this.level().isClientSide()) {
 			this.animationState0.animateWhen(true, this.tickCount);
 			this.animationState1.animateWhen(OrlogarPhaseTwoProcedure.execute(this), this.tickCount);
 			this.animationState2.animateWhen(OrlogarIdleProcedure.execute(this), this.tickCount);
-			this.animationState4.animateWhen(true, this.tickCount);
+			this.animationState4.animateWhen(OrlogarAttackComboProcedure.execute(this), this.tickCount);
 			this.animationState5.animateWhen(OrlogarAttackThrustProcedure.execute(this), this.tickCount);
 			this.animationState6.animateWhen(OrlogarAttackPendulumProcedure.execute(this), this.tickCount);
 			this.animationState7.animateWhen(OrlogarAttackGearsProcedure.execute(this), this.tickCount);
@@ -120,7 +142,7 @@ public class OrlogarEntity extends Monster {
 			this.animationState9.animateWhen(OrlogarAttackChimesProcedure.execute(this), this.tickCount);
 			this.animationState10.animateWhen(OrlogarAttackEchoProcedure.execute(this), this.tickCount);
 			this.animationState11.animateWhen(OrlogarAttackMidnightProcedure.execute(this), this.tickCount);
-			this.animationState12.animateWhen(true, this.tickCount);
+			this.animationState12.animateWhen(OrlogarTimeSkipProcedure.execute(this), this.tickCount);
 			this.animationState13.animateWhen(OrlogarPhaseChangeProcedure.execute(this), this.tickCount);
 			this.animationState14.animateWhen(OrlogarStaggerProcedure.execute(this), this.tickCount);
 			this.animationState15.animateWhen(OrlogarIntroProcedure.execute(this), this.tickCount);
@@ -181,12 +203,8 @@ public class OrlogarEntity extends Monster {
 		builder = builder.add(Attributes.ARMOR, 0);
 		builder = builder.add(Attributes.ATTACK_DAMAGE, 15);
 		builder = builder.add(Attributes.FOLLOW_RANGE, 64);
-
 		builder = builder.add(Attributes.STEP_HEIGHT, 1.25);
-
 		builder = builder.add(Attributes.KNOCKBACK_RESISTANCE, 1);
-
 		return builder;
 	}
-
 }

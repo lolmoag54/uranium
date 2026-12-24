@@ -16,7 +16,6 @@ import java.util.function.Function;
 
 public class UraniumModBlocks {
 	public static final DeferredRegister.Blocks REGISTRY = DeferredRegister.createBlocks(UraniumMod.MODID);
-	public static final DeferredBlock<Block> CRITICAL_ASSEMBLY;
 	public static final DeferredBlock<Block> CENTRIFUGE;
 	public static final DeferredBlock<Block> SULFURICACID;
 	public static final DeferredBlock<Block> RAWURANIUM;
@@ -125,12 +124,12 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> CRAFTING_ASSEMBLER;
 	public static final DeferredBlock<Block> SHAPER;
 	public static final DeferredBlock<Block> PATTERN_ENCODER;
+	public static final DeferredBlock<Block> CRITICAL_ASSEMBLY;
 	public static final DeferredBlock<Block> PLUTONIUMBLOCK;
 	public static final DeferredBlock<Block> PLUTONIUMPURIFIER;
 	public static final DeferredBlock<Block> MOXFABRICATOR;
 	public static final DeferredBlock<Block> PLUTONIUMFOUNDRY;
 	static {
-		CRITICAL_ASSEMBLY = register("critical_assembly", CriticalAssemblyBlock::new);
 		CENTRIFUGE = register("centrifuge", CentrifugeBlock::new);
 		SULFURICACID = register("sulfuricacid", SulfuricacidBlock::new);
 		RAWURANIUM = register("rawuranium", RawuraniumBlock::new);
@@ -239,6 +238,7 @@ public class UraniumModBlocks {
 		CRAFTING_ASSEMBLER = register("crafting_assembler", CraftingAssemblerBlock::new);
 		SHAPER = register("shaper", ShaperBlock::new);
 		PATTERN_ENCODER = register("pattern_encoder", PatternEncoderBlock::new);
+		CRITICAL_ASSEMBLY = register("critical_assembly", CriticalAssemblyBlock::new);
 		PLUTONIUMBLOCK = register("plutoniumblock", PlutoniumblockBlock::new);
 		PLUTONIUMPURIFIER = register("plutoniumpurifier", PlutoniumpurifierBlock::new);
 		MOXFABRICATOR = register("moxfabricator", MoxfabricatorBlock::new);

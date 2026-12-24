@@ -14,12 +14,12 @@ import net.mcreator.uranium.client.renderer.*;
 public class UraniumModEntityRenderers {
 	@SubscribeEvent
 	public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-		event.registerEntityRenderer(UraniumModEntities.DEMON_CORE.get(), DemonCoreRenderer::new);
-		event.registerEntityRenderer(UraniumModEntities.VAELKOR.get(), VaelkorRenderer::new);
 		event.registerEntityRenderer(UraniumModEntities.POISSONCHATTE.get(), PoissonchatteRenderer::new);
 		event.registerEntityRenderer(UraniumModEntities.CRYSTALSTAG.get(), CrystalstagRenderer::new);
 		event.registerEntityRenderer(UraniumModEntities.THORIUMBOSS.get(), ThoriumbossRenderer::new);
-		event.registerEntityRenderer(UraniumModEntities.URIEL.get(), UrielRenderer::new);
+		event.registerEntityRenderer(UraniumModEntities.VAELKOR.get(), VaelkorRenderer::new);
+		event.registerEntityRenderer(UraniumModEntities.DEMON_CORE.get(), DemonCoreRenderer::new);
 		event.registerEntityRenderer(UraniumModEntities.ORLOGAR.get(), OrlogarRenderer::new);
+		event.registerEntityRenderer(UraniumModEntities.URIEL.get(), UrielRenderer::new);
 	}
 }

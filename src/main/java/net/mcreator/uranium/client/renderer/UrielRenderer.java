@@ -1,5 +1,16 @@
 package net.mcreator.uranium.client.renderer;
 
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
+import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.ArmorModelSet;
+import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.model.HumanoidModel;
+
+import net.mcreator.uranium.entity.UrielEntity;
+
 public class UrielRenderer extends HumanoidMobRenderer<UrielEntity, HumanoidRenderState, HumanoidModel<HumanoidRenderState>> {
 	private final Identifier entityTexture = Identifier.parse("uranium:textures/entities/uriel_1.png");
 
