@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "uranium:donar_hammer"
+      "id": "uranium:deleted_mod_element"
     },
     "title": {
       "translate": "advancements.adv_donar.title"
@@ -20,7 +20,7 @@
       "conditions": {
         "items": [
           {
-            "items": "uranium:donar_hammer",
+            "items": "uranium:deleted_mod_element",
             "count": {
               "min": 1,
               "max": 64

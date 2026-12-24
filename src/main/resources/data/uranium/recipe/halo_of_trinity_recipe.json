@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "aba"
+  ],
+  "key": {
+    "a": "uranium:deleted_mod_element",
+    "b": "minecraft:gold_ingot",
+    "c": "uranium:plutoniumcore"
+  },
+  "result": {
+    "id": "uranium:halo_of_trinity",
+    "count": 1
+  }
+}

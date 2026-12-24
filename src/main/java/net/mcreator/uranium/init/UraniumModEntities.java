@@ -23,170 +23,6 @@ import net.mcreator.uranium.UraniumMod;
 @EventBusSubscriber
 public class UraniumModEntities {
 	public static final DeferredRegister<EntityType<?>> REGISTRY = DeferredRegister.create(Registries.ENTITY_TYPE, UraniumMod.MODID);
-	public static final DeferredHolder<EntityType<?>, EntityType<IsotopeHoundEntity>> ISOTOPE_HOUND = register("isotope_hound",
-			EntityType.Builder.<IsotopeHoundEntity>of(IsotopeHoundEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(0.9f, 1.15f));
-	public static final DeferredHolder<EntityType<?>, EntityType<WasteRoachEntity>> WASTE_ROACH = register("waste_roach",
-			EntityType.Builder.<WasteRoachEntity>of(WasteRoachEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(0.8f, 0.5f));
-	public static final DeferredHolder<EntityType<?>, EntityType<DrumCrabEntity>> DRUM_CRAB = register("drum_crab",
-			EntityType.Builder.<DrumCrabEntity>of(DrumCrabEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(1.1f, 1.3f));
-	public static final DeferredHolder<EntityType<?>, EntityType<LostLiquidatorEntity>> LOST_LIQUIDATOR = register("lost_liquidator",
-			EntityType.Builder.<LostLiquidatorEntity>of(LostLiquidatorEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(0.7f, 1.95f));
-	public static final DeferredHolder<EntityType<?>, EntityType<TwinVultureEntity>> TWIN_VULTURE = register("twin_vulture",
-			EntityType.Builder.<TwinVultureEntity>of(TwinVultureEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(1f, 0.9f));
-	public static final DeferredHolder<EntityType<?>, EntityType<ElephantFootEntity>> ELEPHANT_FOOT = register("elephant_foot",
-			EntityType.Builder.<ElephantFootEntity>of(ElephantFootEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).fireImmune()
-
-					.notInPeaceful().sized(1.5f, 1.7f));
-	public static final DeferredHolder<EntityType<?>, EntityType<CherenkovJellyEntity>> CHERENKOV_JELLY = register("cherenkov_jelly",
-			EntityType.Builder.<CherenkovJellyEntity>of(CherenkovJellyEntity::new, MobCategory.AMBIENT).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.sized(0.9f, 1.6f));
-	public static final DeferredHolder<EntityType<?>, EntityType<RadshroomEntity>> RADSHROOM = register("radshroom",
-			EntityType.Builder.<RadshroomEntity>of(RadshroomEntity::new, MobCategory.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.sized(0.8f, 1.3f));
-	public static final DeferredHolder<EntityType<?>, EntityType<RodScorpionEntity>> ROD_SCORPION = register("rod_scorpion",
-			EntityType.Builder.<RodScorpionEntity>of(RodScorpionEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(1.8f, 1.3f));
-	public static final DeferredHolder<EntityType<?>, EntityType<UnstableNucleusEntity>> UNSTABLE_NUCLEUS = register("unstable_nucleus",
-			EntityType.Builder.<UnstableNucleusEntity>of(UnstableNucleusEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(0.9f, 1.3f));
-	public static final DeferredHolder<EntityType<?>, EntityType<CesiumToadEntity>> CESIUM_TOAD = register("cesium_toad",
-			EntityType.Builder.<CesiumToadEntity>of(CesiumToadEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(1f, 0.8f));
-	public static final DeferredHolder<EntityType<?>, EntityType<RadonWraithEntity>> RADON_WRAITH = register("radon_wraith",
-			EntityType.Builder.<RadonWraithEntity>of(RadonWraithEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(0.8f, 1.9f));
-	public static final DeferredHolder<EntityType<?>, EntityType<BoneSeekerEntity>> BONE_SEEKER = register("bone_seeker",
-			EntityType.Builder.<BoneSeekerEntity>of(BoneSeekerEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(0.6f, 1.95f));
-	public static final DeferredHolder<EntityType<?>, EntityType<TritiumFireflyEntity>> TRITIUM_FIREFLY = register("tritium_firefly",
-			EntityType.Builder.<TritiumFireflyEntity>of(TritiumFireflyEntity::new, MobCategory.AMBIENT).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.sized(0.4f, 0.4f));
-	public static final DeferredHolder<EntityType<?>, EntityType<SunflowerSentinelEntity>> SUNFLOWER_SENTINEL = register("sunflower_sentinel",
-			EntityType.Builder.<SunflowerSentinelEntity>of(SunflowerSentinelEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(0.8f, 2f));
-	public static final DeferredHolder<EntityType<?>, EntityType<RedPineEntity>> RED_PINE = register("red_pine",
-			EntityType.Builder.<RedPineEntity>of(RedPineEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(1.3f, 3.9f));
-	public static final DeferredHolder<EntityType<?>, EntityType<CoolantEelEntity>> COOLANT_EEL = register("coolant_eel",
-			EntityType.Builder.<CoolantEelEntity>of(CoolantEelEntity::new, MobCategory.WATER_CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(0.8f, 0.6f));
-	public static final DeferredHolder<EntityType<?>, EntityType<WormwoodBoarEntity>> WORMWOOD_BOAR = register("wormwood_boar",
-			EntityType.Builder.<WormwoodBoarEntity>of(WormwoodBoarEntity::new, MobCategory.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.sized(1f, 1.1f));
-	public static final DeferredHolder<EntityType<?>, EntityType<AshmaneEntity>> ASHMANE = register("ashmane",
-			EntityType.Builder.<AshmaneEntity>of(AshmaneEntity::new, MobCategory.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.sized(1.3f, 1.75f));
-	public static final DeferredHolder<EntityType<?>, EntityType<ControlSpiderEntity>> CONTROL_SPIDER = register("control_spider",
-			EntityType.Builder.<ControlSpiderEntity>of(ControlSpiderEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(1.5f, 1.6f));
-	public static final DeferredHolder<EntityType<?>, EntityType<SlagMoleEntity>> SLAG_MOLE = register("slag_mole",
-			EntityType.Builder.<SlagMoleEntity>of(SlagMoleEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(1f, 0.85f));
-	public static final DeferredHolder<EntityType<?>, EntityType<TrenchWormEntity>> TRENCH_WORM = register("trench_worm",
-			EntityType.Builder.<TrenchWormEntity>of(TrenchWormEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(0.9f, 3.2f));
-	public static final DeferredHolder<EntityType<?>, EntityType<AshBearEntity>> ASH_BEAR = register("ash_bear",
-			EntityType.Builder.<AshBearEntity>of(AshBearEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(1.6f, 1.7f));
-	public static final DeferredHolder<EntityType<?>, EntityType<LampMothEntity>> LAMP_MOTH = register("lamp_moth",
-			EntityType.Builder.<LampMothEntity>of(LampMothEntity::new, MobCategory.AMBIENT).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.sized(0.7f, 0.6f));
-	public static final DeferredHolder<EntityType<?>, EntityType<SumpRatEntity>> SUMP_RAT = register("sump_rat",
-			EntityType.Builder.<SumpRatEntity>of(SumpRatEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(0.6f, 0.6f));
-	public static final DeferredHolder<EntityType<?>, EntityType<CableCentipedeEntity>> CABLE_CENTIPEDE = register("cable_centipede",
-			EntityType.Builder.<CableCentipedeEntity>of(CableCentipedeEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(1.1f, 0.7f));
-	public static final DeferredHolder<EntityType<?>, EntityType<SurveyDroneEntity>> SURVEY_DRONE = register("survey_drone",
-			EntityType.Builder.<SurveyDroneEntity>of(SurveyDroneEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(0.9f, 0.8f));
-	public static final DeferredHolder<EntityType<?>, EntityType<RoofRoverEntity>> ROOF_ROVER = register("roof_rover",
-			EntityType.Builder.<RoofRoverEntity>of(RoofRoverEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(1.6f, 1.3f));
-	public static final DeferredHolder<EntityType<?>, EntityType<LeadGolemEntity>> LEAD_GOLEM = register("lead_golem",
-			EntityType.Builder.<LeadGolemEntity>of(LeadGolemEntity::new, MobCategory.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.sized(1.3f, 2.35f));
-	public static final DeferredHolder<EntityType<?>, EntityType<GlassSnailEntity>> GLASS_SNAIL = register("glass_snail",
-			EntityType.Builder.<GlassSnailEntity>of(GlassSnailEntity::new, MobCategory.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.sized(0.8f, 0.85f));
-	public static final DeferredHolder<EntityType<?>, EntityType<SarcophagusTortoiseEntity>> SARCOPHAGUS_TORTOISE = register("sarcophagus_tortoise",
-			EntityType.Builder.<SarcophagusTortoiseEntity>of(SarcophagusTortoiseEntity::new, MobCategory.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.sized(1.9f, 1.55f));
-	public static final DeferredHolder<EntityType<?>, EntityType<PlasmaMosquitoEntity>> PLASMA_MOSQUITO = register("plasma_mosquito",
-			EntityType.Builder.<PlasmaMosquitoEntity>of(PlasmaMosquitoEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(0.6f, 0.7f));
-	public static final DeferredHolder<EntityType<?>, EntityType<SporePufferEntity>> SPORE_PUFFER = register("spore_puffer",
-			EntityType.Builder.<SporePufferEntity>of(SporePufferEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(0.8f, 0.85f));
-	public static final DeferredHolder<EntityType<?>, EntityType<TripodHenEntity>> TRIPOD_HEN = register("tripod_hen",
-			EntityType.Builder.<TripodHenEntity>of(TripodHenEntity::new, MobCategory.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.sized(0.5f, 0.95f));
-	public static final DeferredHolder<EntityType<?>, EntityType<IodineGoatEntity>> IODINE_GOAT = register("iodine_goat",
-			EntityType.Builder.<IodineGoatEntity>of(IodineGoatEntity::new, MobCategory.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.sized(0.9f, 1.3f));
-	public static final DeferredHolder<EntityType<?>, EntityType<YellowcakeSlimeEntity>> YELLOWCAKE_SLIME = register("yellowcake_slime",
-			EntityType.Builder.<YellowcakeSlimeEntity>of(YellowcakeSlimeEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(0.95f, 0.85f));
-	public static final DeferredHolder<EntityType<?>, EntityType<ScalpelMantisEntity>> SCALPEL_MANTIS = register("scalpel_mantis",
-			EntityType.Builder.<ScalpelMantisEntity>of(ScalpelMantisEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(0.8f, 1.5f));
-	public static final DeferredHolder<EntityType<?>, EntityType<ShardRollerEntity>> SHARD_ROLLER = register("shard_roller",
-			EntityType.Builder.<ShardRollerEntity>of(ShardRollerEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(0.75f, 0.8f));
-	public static final DeferredHolder<EntityType<?>, EntityType<HauntedGloveboxEntity>> HAUNTED_GLOVEBOX = register("haunted_glovebox",
-			EntityType.Builder.<HauntedGloveboxEntity>of(HauntedGloveboxEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(1.1f, 1.25f));
-	public static final DeferredHolder<EntityType<?>, EntityType<TowerStriderEntity>> TOWER_STRIDER = register("tower_strider",
-			EntityType.Builder.<TowerStriderEntity>of(TowerStriderEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-
-					.notInPeaceful().sized(2.4f, 5.2f));
-	public static final DeferredHolder<EntityType<?>, EntityType<VesperEntity>> VESPER = register("vesper",
-			EntityType.Builder.<VesperEntity>of(VesperEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(96).setUpdateInterval(3).fireImmune()
-
-					.notInPeaceful().sized(1.1f, 3.4f));
 	public static final DeferredHolder<EntityType<?>, EntityType<PoissonchatteEntity>> POISSONCHATTE = register("poissonchatte",
 			EntityType.Builder.<PoissonchatteEntity>of(PoissonchatteEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).fireImmune()
 
@@ -211,6 +47,172 @@ public class UraniumModEntities {
 			EntityType.Builder.<OrlogarEntity>of(OrlogarEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(96).setUpdateInterval(3).fireImmune()
 
 					.notInPeaceful().sized(1.8f, 4.4f));
+	public static final DeferredHolder<EntityType<?>, EntityType<ElephantFootEntity>> ELEPHANT_FOOT = register("elephant_foot",
+			EntityType.Builder.<ElephantFootEntity>of(ElephantFootEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).fireImmune()
+
+					.notInPeaceful().sized(1.5f, 1.7f));
+	public static final DeferredHolder<EntityType<?>, EntityType<UnstableNucleusEntity>> UNSTABLE_NUCLEUS = register("unstable_nucleus",
+			EntityType.Builder.<UnstableNucleusEntity>of(UnstableNucleusEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(0.9f, 1.3f));
+	public static final DeferredHolder<EntityType<?>, EntityType<CableCentipedeEntity>> CABLE_CENTIPEDE = register("cable_centipede",
+			EntityType.Builder.<CableCentipedeEntity>of(CableCentipedeEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(1.1f, 0.7f));
+	public static final DeferredHolder<EntityType<?>, EntityType<WasteRoachEntity>> WASTE_ROACH = register("waste_roach",
+			EntityType.Builder.<WasteRoachEntity>of(WasteRoachEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(0.8f, 0.5f));
+	public static final DeferredHolder<EntityType<?>, EntityType<YellowcakeSlimeEntity>> YELLOWCAKE_SLIME = register("yellowcake_slime",
+			EntityType.Builder.<YellowcakeSlimeEntity>of(YellowcakeSlimeEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(0.95f, 0.85f));
+	public static final DeferredHolder<EntityType<?>, EntityType<LeadGolemEntity>> LEAD_GOLEM = register("lead_golem",
+			EntityType.Builder.<LeadGolemEntity>of(LeadGolemEntity::new, MobCategory.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.sized(1.3f, 2.35f));
+	public static final DeferredHolder<EntityType<?>, EntityType<RedPineEntity>> RED_PINE = register("red_pine",
+			EntityType.Builder.<RedPineEntity>of(RedPineEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(1.3f, 3.9f));
+	public static final DeferredHolder<EntityType<?>, EntityType<TwinVultureEntity>> TWIN_VULTURE = register("twin_vulture",
+			EntityType.Builder.<TwinVultureEntity>of(TwinVultureEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(1f, 0.9f));
+	public static final DeferredHolder<EntityType<?>, EntityType<CesiumToadEntity>> CESIUM_TOAD = register("cesium_toad",
+			EntityType.Builder.<CesiumToadEntity>of(CesiumToadEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(1f, 0.8f));
+	public static final DeferredHolder<EntityType<?>, EntityType<TowerStriderEntity>> TOWER_STRIDER = register("tower_strider",
+			EntityType.Builder.<TowerStriderEntity>of(TowerStriderEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(2.4f, 5.2f));
+	public static final DeferredHolder<EntityType<?>, EntityType<SurveyDroneEntity>> SURVEY_DRONE = register("survey_drone",
+			EntityType.Builder.<SurveyDroneEntity>of(SurveyDroneEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(0.9f, 0.8f));
+	public static final DeferredHolder<EntityType<?>, EntityType<RoofRoverEntity>> ROOF_ROVER = register("roof_rover",
+			EntityType.Builder.<RoofRoverEntity>of(RoofRoverEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(1.6f, 1.3f));
+	public static final DeferredHolder<EntityType<?>, EntityType<ControlSpiderEntity>> CONTROL_SPIDER = register("control_spider",
+			EntityType.Builder.<ControlSpiderEntity>of(ControlSpiderEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(1.5f, 1.6f));
+	public static final DeferredHolder<EntityType<?>, EntityType<CherenkovJellyEntity>> CHERENKOV_JELLY = register("cherenkov_jelly",
+			EntityType.Builder.<CherenkovJellyEntity>of(CherenkovJellyEntity::new, MobCategory.AMBIENT).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.sized(0.9f, 1.6f));
+	public static final DeferredHolder<EntityType<?>, EntityType<SporePufferEntity>> SPORE_PUFFER = register("spore_puffer",
+			EntityType.Builder.<SporePufferEntity>of(SporePufferEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(0.8f, 0.85f));
+	public static final DeferredHolder<EntityType<?>, EntityType<BoneSeekerEntity>> BONE_SEEKER = register("bone_seeker",
+			EntityType.Builder.<BoneSeekerEntity>of(BoneSeekerEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(0.6f, 1.95f));
+	public static final DeferredHolder<EntityType<?>, EntityType<RadshroomEntity>> RADSHROOM = register("radshroom",
+			EntityType.Builder.<RadshroomEntity>of(RadshroomEntity::new, MobCategory.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.sized(0.8f, 1.3f));
+	public static final DeferredHolder<EntityType<?>, EntityType<SumpRatEntity>> SUMP_RAT = register("sump_rat",
+			EntityType.Builder.<SumpRatEntity>of(SumpRatEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(0.6f, 0.6f));
+	public static final DeferredHolder<EntityType<?>, EntityType<IsotopeHoundEntity>> ISOTOPE_HOUND = register("isotope_hound",
+			EntityType.Builder.<IsotopeHoundEntity>of(IsotopeHoundEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(0.9f, 1.15f));
+	public static final DeferredHolder<EntityType<?>, EntityType<GlassSnailEntity>> GLASS_SNAIL = register("glass_snail",
+			EntityType.Builder.<GlassSnailEntity>of(GlassSnailEntity::new, MobCategory.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.sized(0.8f, 0.85f));
+	public static final DeferredHolder<EntityType<?>, EntityType<TritiumFireflyEntity>> TRITIUM_FIREFLY = register("tritium_firefly",
+			EntityType.Builder.<TritiumFireflyEntity>of(TritiumFireflyEntity::new, MobCategory.AMBIENT).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.sized(0.4f, 0.4f));
+	public static final DeferredHolder<EntityType<?>, EntityType<ShardRollerEntity>> SHARD_ROLLER = register("shard_roller",
+			EntityType.Builder.<ShardRollerEntity>of(ShardRollerEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(0.75f, 0.8f));
+	public static final DeferredHolder<EntityType<?>, EntityType<IodineGoatEntity>> IODINE_GOAT = register("iodine_goat",
+			EntityType.Builder.<IodineGoatEntity>of(IodineGoatEntity::new, MobCategory.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.sized(0.9f, 1.3f));
+	public static final DeferredHolder<EntityType<?>, EntityType<PlasmaMosquitoEntity>> PLASMA_MOSQUITO = register("plasma_mosquito",
+			EntityType.Builder.<PlasmaMosquitoEntity>of(PlasmaMosquitoEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(0.6f, 0.7f));
+	public static final DeferredHolder<EntityType<?>, EntityType<AshmaneEntity>> ASHMANE = register("ashmane",
+			EntityType.Builder.<AshmaneEntity>of(AshmaneEntity::new, MobCategory.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.sized(1.3f, 1.75f));
+	public static final DeferredHolder<EntityType<?>, EntityType<TripodHenEntity>> TRIPOD_HEN = register("tripod_hen",
+			EntityType.Builder.<TripodHenEntity>of(TripodHenEntity::new, MobCategory.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.sized(0.5f, 0.95f));
+	public static final DeferredHolder<EntityType<?>, EntityType<WormwoodBoarEntity>> WORMWOOD_BOAR = register("wormwood_boar",
+			EntityType.Builder.<WormwoodBoarEntity>of(WormwoodBoarEntity::new, MobCategory.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.sized(1f, 1.1f));
+	public static final DeferredHolder<EntityType<?>, EntityType<SunflowerSentinelEntity>> SUNFLOWER_SENTINEL = register("sunflower_sentinel",
+			EntityType.Builder.<SunflowerSentinelEntity>of(SunflowerSentinelEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(0.8f, 2f));
+	public static final DeferredHolder<EntityType<?>, EntityType<ScalpelMantisEntity>> SCALPEL_MANTIS = register("scalpel_mantis",
+			EntityType.Builder.<ScalpelMantisEntity>of(ScalpelMantisEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(0.8f, 1.5f));
+	public static final DeferredHolder<EntityType<?>, EntityType<CoolantEelEntity>> COOLANT_EEL = register("coolant_eel",
+			EntityType.Builder.<CoolantEelEntity>of(CoolantEelEntity::new, MobCategory.WATER_CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(0.8f, 0.6f));
+	public static final DeferredHolder<EntityType<?>, EntityType<LostLiquidatorEntity>> LOST_LIQUIDATOR = register("lost_liquidator",
+			EntityType.Builder.<LostLiquidatorEntity>of(LostLiquidatorEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(0.7f, 1.95f));
+	public static final DeferredHolder<EntityType<?>, EntityType<VesperEntity>> VESPER = register("vesper",
+			EntityType.Builder.<VesperEntity>of(VesperEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(96).setUpdateInterval(3).fireImmune()
+
+					.notInPeaceful().sized(1.1f, 3.4f));
+	public static final DeferredHolder<EntityType<?>, EntityType<AshBearEntity>> ASH_BEAR = register("ash_bear",
+			EntityType.Builder.<AshBearEntity>of(AshBearEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(1.6f, 1.7f));
+	public static final DeferredHolder<EntityType<?>, EntityType<DrumCrabEntity>> DRUM_CRAB = register("drum_crab",
+			EntityType.Builder.<DrumCrabEntity>of(DrumCrabEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(1.1f, 1.3f));
+	public static final DeferredHolder<EntityType<?>, EntityType<HauntedGloveboxEntity>> HAUNTED_GLOVEBOX = register("haunted_glovebox",
+			EntityType.Builder.<HauntedGloveboxEntity>of(HauntedGloveboxEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(1.1f, 1.25f));
+	public static final DeferredHolder<EntityType<?>, EntityType<TrenchWormEntity>> TRENCH_WORM = register("trench_worm",
+			EntityType.Builder.<TrenchWormEntity>of(TrenchWormEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(0.9f, 3.2f));
+	public static final DeferredHolder<EntityType<?>, EntityType<LampMothEntity>> LAMP_MOTH = register("lamp_moth",
+			EntityType.Builder.<LampMothEntity>of(LampMothEntity::new, MobCategory.AMBIENT).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.sized(0.7f, 0.6f));
+	public static final DeferredHolder<EntityType<?>, EntityType<RodScorpionEntity>> ROD_SCORPION = register("rod_scorpion",
+			EntityType.Builder.<RodScorpionEntity>of(RodScorpionEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(1.8f, 1.3f));
+	public static final DeferredHolder<EntityType<?>, EntityType<SarcophagusTortoiseEntity>> SARCOPHAGUS_TORTOISE = register("sarcophagus_tortoise",
+			EntityType.Builder.<SarcophagusTortoiseEntity>of(SarcophagusTortoiseEntity::new, MobCategory.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.sized(1.9f, 1.55f));
+	public static final DeferredHolder<EntityType<?>, EntityType<RadonWraithEntity>> RADON_WRAITH = register("radon_wraith",
+			EntityType.Builder.<RadonWraithEntity>of(RadonWraithEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(0.8f, 1.9f));
+	public static final DeferredHolder<EntityType<?>, EntityType<SlagMoleEntity>> SLAG_MOLE = register("slag_mole",
+			EntityType.Builder.<SlagMoleEntity>of(SlagMoleEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(1f, 0.85f));
+	public static final DeferredHolder<EntityType<?>, EntityType<UrielEntity>> URIEL = register("uriel",
+			EntityType.Builder.<UrielEntity>of(UrielEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(3).fireImmune().ridingOffset(-0.6f).notInPeaceful().sized(2.2f, 6.2f));
 
 	// Start of user code block custom entities
 	// End of user code block custom entities
@@ -220,103 +222,105 @@ public class UraniumModEntities {
 
 	@SubscribeEvent
 	public static void init(RegisterSpawnPlacementsEvent event) {
-		IsotopeHoundEntity.init(event);
-		WasteRoachEntity.init(event);
-		DrumCrabEntity.init(event);
-		LostLiquidatorEntity.init(event);
-		TwinVultureEntity.init(event);
-		ElephantFootEntity.init(event);
-		CherenkovJellyEntity.init(event);
-		RadshroomEntity.init(event);
-		RodScorpionEntity.init(event);
-		UnstableNucleusEntity.init(event);
-		CesiumToadEntity.init(event);
-		RadonWraithEntity.init(event);
-		BoneSeekerEntity.init(event);
-		TritiumFireflyEntity.init(event);
-		SunflowerSentinelEntity.init(event);
-		RedPineEntity.init(event);
-		CoolantEelEntity.init(event);
-		WormwoodBoarEntity.init(event);
-		AshmaneEntity.init(event);
-		ControlSpiderEntity.init(event);
-		SlagMoleEntity.init(event);
-		TrenchWormEntity.init(event);
-		AshBearEntity.init(event);
-		LampMothEntity.init(event);
-		SumpRatEntity.init(event);
-		CableCentipedeEntity.init(event);
-		SurveyDroneEntity.init(event);
-		RoofRoverEntity.init(event);
-		LeadGolemEntity.init(event);
-		GlassSnailEntity.init(event);
-		SarcophagusTortoiseEntity.init(event);
-		PlasmaMosquitoEntity.init(event);
-		SporePufferEntity.init(event);
-		TripodHenEntity.init(event);
-		IodineGoatEntity.init(event);
-		YellowcakeSlimeEntity.init(event);
-		ScalpelMantisEntity.init(event);
-		ShardRollerEntity.init(event);
-		HauntedGloveboxEntity.init(event);
-		TowerStriderEntity.init(event);
-		VesperEntity.init(event);
 		PoissonchatteEntity.init(event);
 		CrystalstagEntity.init(event);
 		ThoriumbossEntity.init(event);
 		VaelkorEntity.init(event);
 		DemonCoreEntity.init(event);
 		OrlogarEntity.init(event);
+		ElephantFootEntity.init(event);
+		UnstableNucleusEntity.init(event);
+		CableCentipedeEntity.init(event);
+		WasteRoachEntity.init(event);
+		YellowcakeSlimeEntity.init(event);
+		LeadGolemEntity.init(event);
+		RedPineEntity.init(event);
+		TwinVultureEntity.init(event);
+		CesiumToadEntity.init(event);
+		TowerStriderEntity.init(event);
+		SurveyDroneEntity.init(event);
+		RoofRoverEntity.init(event);
+		ControlSpiderEntity.init(event);
+		CherenkovJellyEntity.init(event);
+		SporePufferEntity.init(event);
+		BoneSeekerEntity.init(event);
+		RadshroomEntity.init(event);
+		SumpRatEntity.init(event);
+		IsotopeHoundEntity.init(event);
+		GlassSnailEntity.init(event);
+		TritiumFireflyEntity.init(event);
+		ShardRollerEntity.init(event);
+		IodineGoatEntity.init(event);
+		PlasmaMosquitoEntity.init(event);
+		AshmaneEntity.init(event);
+		TripodHenEntity.init(event);
+		WormwoodBoarEntity.init(event);
+		SunflowerSentinelEntity.init(event);
+		ScalpelMantisEntity.init(event);
+		CoolantEelEntity.init(event);
+		LostLiquidatorEntity.init(event);
+		VesperEntity.init(event);
+		AshBearEntity.init(event);
+		DrumCrabEntity.init(event);
+		HauntedGloveboxEntity.init(event);
+		TrenchWormEntity.init(event);
+		LampMothEntity.init(event);
+		RodScorpionEntity.init(event);
+		SarcophagusTortoiseEntity.init(event);
+		RadonWraithEntity.init(event);
+		SlagMoleEntity.init(event);
+		UrielEntity.init(event);
 	}
 
 	@SubscribeEvent
 	public static void registerAttributes(EntityAttributeCreationEvent event) {
-		event.put(ISOTOPE_HOUND.get(), IsotopeHoundEntity.createAttributes().build());
-		event.put(WASTE_ROACH.get(), WasteRoachEntity.createAttributes().build());
-		event.put(DRUM_CRAB.get(), DrumCrabEntity.createAttributes().build());
-		event.put(LOST_LIQUIDATOR.get(), LostLiquidatorEntity.createAttributes().build());
-		event.put(TWIN_VULTURE.get(), TwinVultureEntity.createAttributes().build());
-		event.put(ELEPHANT_FOOT.get(), ElephantFootEntity.createAttributes().build());
-		event.put(CHERENKOV_JELLY.get(), CherenkovJellyEntity.createAttributes().build());
-		event.put(RADSHROOM.get(), RadshroomEntity.createAttributes().build());
-		event.put(ROD_SCORPION.get(), RodScorpionEntity.createAttributes().build());
-		event.put(UNSTABLE_NUCLEUS.get(), UnstableNucleusEntity.createAttributes().build());
-		event.put(CESIUM_TOAD.get(), CesiumToadEntity.createAttributes().build());
-		event.put(RADON_WRAITH.get(), RadonWraithEntity.createAttributes().build());
-		event.put(BONE_SEEKER.get(), BoneSeekerEntity.createAttributes().build());
-		event.put(TRITIUM_FIREFLY.get(), TritiumFireflyEntity.createAttributes().build());
-		event.put(SUNFLOWER_SENTINEL.get(), SunflowerSentinelEntity.createAttributes().build());
-		event.put(RED_PINE.get(), RedPineEntity.createAttributes().build());
-		event.put(COOLANT_EEL.get(), CoolantEelEntity.createAttributes().build());
-		event.put(WORMWOOD_BOAR.get(), WormwoodBoarEntity.createAttributes().build());
-		event.put(ASHMANE.get(), AshmaneEntity.createAttributes().build());
-		event.put(CONTROL_SPIDER.get(), ControlSpiderEntity.createAttributes().build());
-		event.put(SLAG_MOLE.get(), SlagMoleEntity.createAttributes().build());
-		event.put(TRENCH_WORM.get(), TrenchWormEntity.createAttributes().build());
-		event.put(ASH_BEAR.get(), AshBearEntity.createAttributes().build());
-		event.put(LAMP_MOTH.get(), LampMothEntity.createAttributes().build());
-		event.put(SUMP_RAT.get(), SumpRatEntity.createAttributes().build());
-		event.put(CABLE_CENTIPEDE.get(), CableCentipedeEntity.createAttributes().build());
-		event.put(SURVEY_DRONE.get(), SurveyDroneEntity.createAttributes().build());
-		event.put(ROOF_ROVER.get(), RoofRoverEntity.createAttributes().build());
-		event.put(LEAD_GOLEM.get(), LeadGolemEntity.createAttributes().build());
-		event.put(GLASS_SNAIL.get(), GlassSnailEntity.createAttributes().build());
-		event.put(SARCOPHAGUS_TORTOISE.get(), SarcophagusTortoiseEntity.createAttributes().build());
-		event.put(PLASMA_MOSQUITO.get(), PlasmaMosquitoEntity.createAttributes().build());
-		event.put(SPORE_PUFFER.get(), SporePufferEntity.createAttributes().build());
-		event.put(TRIPOD_HEN.get(), TripodHenEntity.createAttributes().build());
-		event.put(IODINE_GOAT.get(), IodineGoatEntity.createAttributes().build());
-		event.put(YELLOWCAKE_SLIME.get(), YellowcakeSlimeEntity.createAttributes().build());
-		event.put(SCALPEL_MANTIS.get(), ScalpelMantisEntity.createAttributes().build());
-		event.put(SHARD_ROLLER.get(), ShardRollerEntity.createAttributes().build());
-		event.put(HAUNTED_GLOVEBOX.get(), HauntedGloveboxEntity.createAttributes().build());
-		event.put(TOWER_STRIDER.get(), TowerStriderEntity.createAttributes().build());
-		event.put(VESPER.get(), VesperEntity.createAttributes().build());
 		event.put(POISSONCHATTE.get(), PoissonchatteEntity.createAttributes().build());
 		event.put(CRYSTALSTAG.get(), CrystalstagEntity.createAttributes().build());
 		event.put(THORIUMBOSS.get(), ThoriumbossEntity.createAttributes().build());
 		event.put(VAELKOR.get(), VaelkorEntity.createAttributes().build());
 		event.put(DEMON_CORE.get(), DemonCoreEntity.createAttributes().build());
 		event.put(ORLOGAR.get(), OrlogarEntity.createAttributes().build());
+		event.put(ELEPHANT_FOOT.get(), ElephantFootEntity.createAttributes().build());
+		event.put(UNSTABLE_NUCLEUS.get(), UnstableNucleusEntity.createAttributes().build());
+		event.put(CABLE_CENTIPEDE.get(), CableCentipedeEntity.createAttributes().build());
+		event.put(WASTE_ROACH.get(), WasteRoachEntity.createAttributes().build());
+		event.put(YELLOWCAKE_SLIME.get(), YellowcakeSlimeEntity.createAttributes().build());
+		event.put(LEAD_GOLEM.get(), LeadGolemEntity.createAttributes().build());
+		event.put(RED_PINE.get(), RedPineEntity.createAttributes().build());
+		event.put(TWIN_VULTURE.get(), TwinVultureEntity.createAttributes().build());
+		event.put(CESIUM_TOAD.get(), CesiumToadEntity.createAttributes().build());
+		event.put(TOWER_STRIDER.get(), TowerStriderEntity.createAttributes().build());
+		event.put(SURVEY_DRONE.get(), SurveyDroneEntity.createAttributes().build());
+		event.put(ROOF_ROVER.get(), RoofRoverEntity.createAttributes().build());
+		event.put(CONTROL_SPIDER.get(), ControlSpiderEntity.createAttributes().build());
+		event.put(CHERENKOV_JELLY.get(), CherenkovJellyEntity.createAttributes().build());
+		event.put(SPORE_PUFFER.get(), SporePufferEntity.createAttributes().build());
+		event.put(BONE_SEEKER.get(), BoneSeekerEntity.createAttributes().build());
+		event.put(RADSHROOM.get(), RadshroomEntity.createAttributes().build());
+		event.put(SUMP_RAT.get(), SumpRatEntity.createAttributes().build());
+		event.put(ISOTOPE_HOUND.get(), IsotopeHoundEntity.createAttributes().build());
+		event.put(GLASS_SNAIL.get(), GlassSnailEntity.createAttributes().build());
+		event.put(TRITIUM_FIREFLY.get(), TritiumFireflyEntity.createAttributes().build());
+		event.put(SHARD_ROLLER.get(), ShardRollerEntity.createAttributes().build());
+		event.put(IODINE_GOAT.get(), IodineGoatEntity.createAttributes().build());
+		event.put(PLASMA_MOSQUITO.get(), PlasmaMosquitoEntity.createAttributes().build());
+		event.put(ASHMANE.get(), AshmaneEntity.createAttributes().build());
+		event.put(TRIPOD_HEN.get(), TripodHenEntity.createAttributes().build());
+		event.put(WORMWOOD_BOAR.get(), WormwoodBoarEntity.createAttributes().build());
+		event.put(SUNFLOWER_SENTINEL.get(), SunflowerSentinelEntity.createAttributes().build());
+		event.put(SCALPEL_MANTIS.get(), ScalpelMantisEntity.createAttributes().build());
+		event.put(COOLANT_EEL.get(), CoolantEelEntity.createAttributes().build());
+		event.put(LOST_LIQUIDATOR.get(), LostLiquidatorEntity.createAttributes().build());
+		event.put(VESPER.get(), VesperEntity.createAttributes().build());
+		event.put(ASH_BEAR.get(), AshBearEntity.createAttributes().build());
+		event.put(DRUM_CRAB.get(), DrumCrabEntity.createAttributes().build());
+		event.put(HAUNTED_GLOVEBOX.get(), HauntedGloveboxEntity.createAttributes().build());
+		event.put(TRENCH_WORM.get(), TrenchWormEntity.createAttributes().build());
+		event.put(LAMP_MOTH.get(), LampMothEntity.createAttributes().build());
+		event.put(ROD_SCORPION.get(), RodScorpionEntity.createAttributes().build());
+		event.put(SARCOPHAGUS_TORTOISE.get(), SarcophagusTortoiseEntity.createAttributes().build());
+		event.put(RADON_WRAITH.get(), RadonWraithEntity.createAttributes().build());
+		event.put(SLAG_MOLE.get(), SlagMoleEntity.createAttributes().build());
+		event.put(URIEL.get(), UrielEntity.createAttributes().build());
 	}
 }

@@ -15,6 +15,6 @@
       "absolute": 10
     }
   },
-  "biomes": "uranium:waste_caverns",
+  "biomes": [],
   "use_expansion_hack": false
 }

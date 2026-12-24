@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/fiat_lux",
+  "textures": {
+    "layer0": "uranium:block/fiat_lux",
+    "particle": "uranium:item/fiat_lux"
+  }
+}

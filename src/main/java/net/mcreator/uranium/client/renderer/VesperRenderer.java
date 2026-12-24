@@ -1,37 +1,5 @@
 package net.mcreator.uranium.client.renderer;
 
-import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.api.distmarker.Dist;
-
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.util.context.ContextKey;
-import net.minecraft.resources.Identifier;
-import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.animation.KeyframeAnimation;
-import net.minecraft.client.animation.AnimationDefinition;
-
-import net.mcreator.uranium.procedures.VesperShadeProcedure;
-import net.mcreator.uranium.procedures.VesperPhaseTwoProcedure;
-import net.mcreator.uranium.procedures.VesperPhaseOneProcedure;
-import net.mcreator.uranium.entity.VesperEntity;
-import net.mcreator.uranium.client.model.animations.*;
-import net.mcreator.uranium.client.model.ModelVesper;
-
-import java.util.Map;
-
-import com.mojang.blaze3d.vertex.PoseStack;
-
 public class VesperRenderer extends MobRenderer<VesperEntity, LivingEntityRenderState, ModelVesper> {
 	private final Identifier entityTexture = Identifier.parse("uranium:textures/entities/vesper.png");
 
@@ -84,16 +52,6 @@ public class VesperRenderer extends MobRenderer<VesperEntity, LivingEntityRender
 	@Override
 	public Identifier getTextureLocation(LivingEntityRenderState state) {
 		return entityTexture;
-	}
-
-	@Override
-	protected boolean isBodyVisible(LivingEntityRenderState state) {
-		Entity entity = state.getRenderData(ENTITY_KEY);
-		Level world = entity.level();
-		double x = entity.getX();
-		double y = entity.getY();
-		double z = entity.getZ();
-		return !VesperShadeProcedure.execute(entity);
 	}
 
 	private static final class AnimatedModel extends ModelVesper {

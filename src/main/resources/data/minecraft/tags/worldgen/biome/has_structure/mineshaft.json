@@ -2,8 +2,8 @@
   "replace": false,
   "values": [
     "uranium:trinitite_desert",
-    "uranium:sulfuricwasteland",
     "uranium:coolant_marsh",
+    "uranium:sulfuricwasteland",
     "uranium:dead_city",
     "uranium:red_forest",
     "uranium:nuclear_winter",

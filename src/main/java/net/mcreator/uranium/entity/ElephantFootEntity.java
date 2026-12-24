@@ -1,42 +1,12 @@
 package net.mcreator.uranium.entity;
 
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
-import net.neoforged.neoforge.common.NeoForgeMod;
-
-import net.minecraft.world.level.storage.ValueOutput;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.Difficulty;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.resources.Identifier;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.core.registries.BuiltInRegistries;
-
-import net.mcreator.uranium.procedures.ElephantFootSpitProcedure;
-import net.mcreator.uranium.procedures.ElephantFootAttackSlamProcedure;
-import net.mcreator.uranium.init.UraniumModEntities;
 
 public class ElephantFootEntity extends Monster {
+
 	public static final EntityDataAccessor<Integer> DATA_attack = SynchedEntityData.defineId(ElephantFootEntity.class, EntityDataSerializers.INT);
+
 	public final AnimationState animationState0 = new AnimationState();
 	public final AnimationState animationState2 = new AnimationState();
 	public final AnimationState animationState3 = new AnimationState();
@@ -45,6 +15,7 @@ public class ElephantFootEntity extends Monster {
 		super(type, world);
 		xpReward = 16;
 		setNoAi(false);
+
 	}
 
 	@Override
@@ -56,17 +27,21 @@ public class ElephantFootEntity extends Monster {
 	@Override
 	protected void registerGoals() {
 		super.registerGoals();
+
 		this.goalSelector.addGoal(1, new FloatGoal(this));
 		this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0, true) {
+
 			@Override
 			protected boolean canPerformAttack(LivingEntity entity) {
 				return this.isTimeToAttack() && this.mob.distanceToSqr(entity) < (this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth()) && this.mob.getSensing().hasLineOfSight(entity);
 			}
+
 		});
 		this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
 		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, Player.class, true, false));
 		this.goalSelector.addGoal(5, new RandomStrollGoal(this, 0.8));
 		this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
+
 	}
 
 	@Override
@@ -112,10 +87,11 @@ public class ElephantFootEntity extends Monster {
 	@Override
 	public void tick() {
 		super.tick();
+
 		if (this.level().isClientSide()) {
 			this.animationState0.animateWhen(true, this.tickCount);
-			this.animationState2.animateWhen(ElephantFootAttackSlamProcedure.execute(this), this.tickCount);
-			this.animationState3.animateWhen(ElephantFootSpitProcedure.execute(this), this.tickCount);
+			this.animationState2.animateWhen(true, this.tickCount);
+			this.animationState3.animateWhen(true, this.tickCount);
 		}
 	}
 
@@ -161,8 +137,12 @@ public class ElephantFootEntity extends Monster {
 		builder = builder.add(Attributes.ARMOR, 6);
 		builder = builder.add(Attributes.ATTACK_DAMAGE, 10);
 		builder = builder.add(Attributes.FOLLOW_RANGE, 20);
+
 		builder = builder.add(Attributes.STEP_HEIGHT, 1);
+
 		builder = builder.add(Attributes.KNOCKBACK_RESISTANCE, 1);
+
 		return builder;
 	}
+
 }
