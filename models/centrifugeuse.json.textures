@@ -3,22 +3,19 @@
     "default": {
       "name": "default",
       "map": {
-        "2": "",
-        "3": ""
+        "0": "centrifugeuse"
       }
     },
     "off": {
       "name": "off",
       "map": {
-        "2": "centrifugeuse_off",
-        "3": "centrifugeuse_off"
+        "0": "centrifugeuse_off"
       }
     },
     "on": {
       "name": "on",
       "map": {
-        "2": "centrifugeuse",
-        "3": "centrifugeuse"
+        "0": "centrifugeuse"
       }
     }
   }

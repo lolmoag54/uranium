@@ -22,11 +22,6 @@ public class UraniumModTabs {
 	public static final DeferredRegister<CreativeModeTab> REGISTRY = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, UraniumMod.MODID);
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> URANIUMCREATIVETAB = REGISTRY.register("uraniumcreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.uraniumcreativetab")).icon(() -> new ItemStack(UraniumModItems.ENRICHEDURANIUM.get())).displayItems((parameters, tabData) -> {
-				tabData.accept(UraniumModItems.URIEL_SPAWN_EGG.get());
-				tabData.accept(UraniumModItems.TRINITITE.get());
-				tabData.accept(UraniumModItems.HALO_OF_TRINITY.get());
-				tabData.accept(UraniumModItems.WINGS_OF_URIEL.get());
-				tabData.accept(UraniumModItems.FIAT_LUX.get());
 				tabData.accept(UraniumModItems.DEMON_CORE_SPAWN_EGG.get());
 				tabData.accept(UraniumModItems.SLOTIN_SCREWDRIVER.get());
 				tabData.accept(UraniumModItems.SLEEPING_CORE.get());
@@ -120,6 +115,12 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.CAPACITOR.get());
 				tabData.accept(UraniumModItems.MACHINE_CASING.get());
 				tabData.accept(UraniumModItems.HYDRAULIC_PISTON.get());
+				tabData.accept(UraniumModItems.URIEL_SPAWN_EGG.get());
+				tabData.accept(UraniumModItems.FIAT_LUX.get());
+				tabData.accept(UraniumModItems.TRINITITE.get());
+				tabData.accept(UraniumModItems.HALO_OF_TRINITY.get());
+				tabData.accept(UraniumModItems.WINGS_OF_URIEL.get());
+				tabData.accept(UraniumModItems.GLOCK17.get());
 			}).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> RADIUMCREATIVETAB = REGISTRY.register("radiumcreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.radiumcreativetab")).icon(() -> new ItemStack(UraniumModItems.PENCHBLENDE.get())).displayItems((parameters, tabData) -> {
@@ -144,6 +145,12 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModBlocks.ENCAPSULATINGUNIT.get().asItem());
 				tabData.accept(UraniumModBlocks.XR_FANALYSER.get().asItem());
 				tabData.accept(UraniumModItems.RAWRADIUMORE.get());
+				tabData.accept(UraniumModItems.MINUTE_HAND.get());
+				tabData.accept(UraniumModItems.ISOLATEDRADIUMINGOT.get());
+				tabData.accept(UraniumModItems.STOPPED_WATCH.get());
+				tabData.accept(UraniumModItems.WINDING_KEY.get());
+				tabData.accept(UraniumModItems.ORLOGAR_SPAWN_EGG.get());
+				tabData.accept(UraniumModItems.RADIUMINGOT.get());
 			}).withTabsBefore(URANIUMCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> POLONIUM = REGISTRY.register("polonium",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.polonium")).icon(() -> new ItemStack(UraniumModItems.PLUTONIUMCORE.get())).displayItems((parameters, tabData) -> {
@@ -159,6 +166,15 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModBlocks.COOLINGPOOL.get().asItem());
 				tabData.accept(UraniumModBlocks.REPROCESSINGPLANT.get().asItem());
 				tabData.accept(UraniumModBlocks.CALCINATIONFURNACE.get().asItem());
+				tabData.accept(UraniumModBlocks.PLUTONIUMBLOCK.get().asItem());
+				tabData.accept(UraniumModItems.PURIFIEDPLUTONIUM.get());
+				tabData.accept(UraniumModBlocks.PLUTONIUMPURIFIER.get().asItem());
+				tabData.accept(UraniumModItems.MOXPELLET.get());
+				tabData.accept(UraniumModBlocks.MOXFABRICATOR.get().asItem());
+				tabData.accept(UraniumModItems.PLUTONIUMCOMPONENT.get());
+				tabData.accept(UraniumModItems.PLUTONIUMINGOT.get());
+				tabData.accept(UraniumModItems.URANIUMDIOXIDE.get());
+				tabData.accept(UraniumModBlocks.PLUTONIUMFOUNDRY.get().asItem());
 			}).withTabsBefore(RADIUMCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> URANIUMSTORAGE = REGISTRY.register("uraniumstorage",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.uraniumstorage")).icon(() -> new ItemStack(UraniumModBlocks.STORAGE_TERMINAL.get())).displayItems((parameters, tabData) -> {

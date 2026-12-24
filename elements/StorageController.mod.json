@@ -16,14 +16,14 @@
     "displayFluidOverlay": false,
     "states": [
       {
-        "texture": "storage_controller",
+        "texture": "storage_controller_on",
         "textureTop": "",
         "textureLeft": "",
         "textureFront": "",
         "textureRight": "",
         "textureBack": "",
         "renderType": 2,
-        "customModelName": "storage_controller:default",
+        "customModelName": "storage_controller:on",
         "particleTexture": "",
         "hasCustomBoundingBox": false,
         "boundingBoxes": [

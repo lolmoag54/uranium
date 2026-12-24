@@ -38,6 +38,9 @@ public class UraniumModScreens {
 		event.register(UraniumModMenus.DEPOSITIONCELLGUI.get(), DepositioncellguiScreen::new);
 		event.register(UraniumModMenus.POLYMERIZATIONREACTORGUI.get(), PolymerizationreactorguiScreen::new);
 		event.register(UraniumModMenus.SHAPERGUI.get(), ShaperguiScreen::new);
+		event.register(UraniumModMenus.PLUTONIUMFOUNDRYGUI.get(), PlutoniumfoundryguiScreen::new);
+		event.register(UraniumModMenus.PLUTONIUMPURIFIERGUI.get(), PlutoniumpurifierguiScreen::new);
+		event.register(UraniumModMenus.MOXFABRICATORGUI.get(), MoxfabricatorguiScreen::new);
 	}
 
 	public interface ScreenAccessor {

@@ -1,9 +1,9 @@
 {
   "parent": "uranium:custom/uraniumreactor",
   "textures": {
-    "all": "uranium:block/nuclear_machines_worn",
-    "particle": "uranium:block/nuclear_machines_worn",
-    "missing": "uranium:block/nuclear_machines_worn",
-    "nuclear_machines_worn": "uranium:block/nuclear_machines_worn"
+    "all": "uranium:block/uraniumreactor",
+    "particle": "uranium:block/uraniumreactor",
+    "0": "uranium:block/uraniumreactor",
+    "1": "uranium:block/uranium_core_glow"
   }
 }

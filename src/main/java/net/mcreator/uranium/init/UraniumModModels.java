@@ -17,6 +17,8 @@ public class UraniumModModels {
 		event.registerLayerDefinition(Modelcerf_cristallin.LAYER_LOCATION, Modelcerf_cristallin::createBodyLayer);
 		event.registerLayerDefinition(Modelpoisson_chat.LAYER_LOCATION, Modelpoisson_chat::createBodyLayer);
 		event.registerLayerDefinition(Modeleolienne.LAYER_LOCATION, Modeleolienne::createBodyLayer);
+		event.registerLayerDefinition(Modelglock17.LAYER_LOCATION, Modelglock17::createBodyLayer);
+		event.registerLayerDefinition(ModelOrlogar.LAYER_LOCATION, ModelOrlogar::createBodyLayer);
 		event.registerLayerDefinition(ModelLienThoriumUranium.LAYER_LOCATION, ModelLienThoriumUranium::createBodyLayer);
 		event.registerLayerDefinition(ModelDemonCore.LAYER_LOCATION, ModelDemonCore::createBodyLayer);
 		event.registerLayerDefinition(ModelVaelkor.LAYER_LOCATION, ModelVaelkor::createBodyLayer);

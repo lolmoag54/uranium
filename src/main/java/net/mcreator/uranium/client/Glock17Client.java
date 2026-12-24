@@ -1,0 +1,121 @@
+package net.mcreator.uranium.client;
+
+import org.lwjgl.glfw.GLFW;
+
+import net.mcreator.uranium.item.Glock17Item;
+import net.mcreator.uranium.item.GunContent.Attachment;
+
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.util.Mth;
+import net.minecraft.world.item.ItemStack;
+
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+
+/** Commandes, visee et compteur de balles du Glock 17. Code personnalise verrouille (element MCreator Glock17). */
+@EventBusSubscriber(Dist.CLIENT)
+public class Glock17Client {
+	private static final KeyMapping RELOAD = new KeyMapping("Reload weapon", GLFW.GLFW_KEY_R, KeyMapping.Category.GAMEPLAY);
+	static final KeyMapping MENU = new KeyMapping("Weapon attachments", GLFW.GLFW_KEY_V, KeyMapping.Category.GAMEPLAY);
+	private static final float ZOOM = 0.75f, ZOOM_SIGHT = 0.55f, AIM_SPEED = 0.25f, RECOIL = 1.5f;
+	private static float aim, aimOld, menu, menuOld;
+
+	/** Avancement de la visee : 0 = a la hanche, 1 = dans les organes de visee. */
+	public static float aim(float partial) {
+		return smooth(Mth.lerp(partial, aimOld, aim));
+	}
+
+	/** Avancement de l'ouverture du menu des accessoires, de 0 a 1. */
+	public static float menu(float partial) {
+		return smooth(Mth.lerp(partial, menuOld, menu));
+	}
+
+	private static float smooth(float t) {
+		return t * t * (3 - 2 * t);
+	}
+
+	static float zoom(ItemStack gun) {
+		return Attachment.SIGHT.on(gun) ? ZOOM_SIGHT : ZOOM;
+	}
+
+	static ItemStack gun(LocalPlayer player) {
+		return player != null && player.getMainHandItem().getItem() instanceof Glock17Item ? player.getMainHandItem() : null;
+	}
+
+	@SubscribeEvent
+	public static void registerKeys(RegisterKeyMappingsEvent event) {
+		event.register(RELOAD);
+		event.register(MENU);
+	}
+
+	/** Avant Minecraft, qui ignore le clic gauche pendant qu'un objet est utilise (donc pendant la visee). */
+	@SubscribeEvent
+	public static void onTick(ClientTickEvent.Pre event) {
+		Minecraft mc = Minecraft.getInstance();
+		ItemStack gun = gun(mc.player);
+		boolean reloading = gun != null && Glock17Item.isReloading(gun, mc.player.level());
+		aimOld = aim;
+		aim = Mth.clamp(aim + (gun != null && mc.player.isUsingItem() && !reloading ? AIM_SPEED : -AIM_SPEED), 0, 1);
+		menuOld = menu;
+		menu = Mth.clamp(menu + (mc.screen instanceof GunMenu ? AIM_SPEED : -AIM_SPEED), 0, 1);
+		if (gun == null) {
+			while (RELOAD.consumeClick() || MENU.consumeClick()) {
+			}
+			return;
+		}
+		if (mc.screen != null || mc.player.isSpectator())
+			return;
+		while (RELOAD.consumeClick())
+			ClientPacketDistributor.sendToServer(new Glock17Item.Action(Glock17Item.Action.RELOAD));
+		while (MENU.consumeClick())
+			if (!reloading && mc.screen == null)
+				mc.setScreen(new GunMenu());
+		while (mc.options.keyAttack.consumeClick()) {
+			ClientPacketDistributor.sendToServer(new Glock17Item.Action(Glock17Item.Action.FIRE));
+			if (!reloading && Glock17Item.ammo(gun) > 0)
+				mc.player.setXRot(Mth.clamp(mc.player.getXRot() - RECOIL, -90, 90));
+		}
+	}
+
+	/** Le clic gauche ne casse pas de bloc avec l'arme en main. */
+	@SubscribeEvent
+	public static void onClick(InputEvent.InteractionKeyMappingTriggered event) {
+		if (event.isAttack() && gun(Minecraft.getInstance().player) != null) {
+			event.setSwingHand(false);
+			event.setCanceled(true);
+		}
+	}
+
+	@SubscribeEvent
+	public static void onFov(ComputeFovModifierEvent event) {
+		LocalPlayer player = Minecraft.getInstance().player;
+		if (event.getPlayer() == player && gun(player) != null)
+			event.setNewFovModifier(event.getNewFovModifier() * Mth.lerp(aim, 1, zoom(gun(player))));
+	}
+
+	@SubscribeEvent
+	public static void onGui(RenderGuiLayerEvent.Pre event) {
+		Minecraft mc = Minecraft.getInstance();
+		ItemStack gun = gun(mc.player);
+		if (gun == null)
+			return;
+		if (event.getName().equals(VanillaGuiLayers.CROSSHAIR)) {
+			if ((aim > 0.5f || mc.screen instanceof GunMenu) && mc.options.getCameraType().isFirstPerson())
+				event.setCanceled(true);
+		} else if (event.getName().equals(VanillaGuiLayers.HOTBAR) && !mc.player.isSpectator()) {
+			int ammo = Glock17Item.ammo(gun);
+			String text = ammo + " / " + (mc.player.hasInfiniteMaterials() ? "∞" : Glock17Item.reserve(mc.player));
+			event.getGuiGraphics().text(mc.font, text, event.getGuiGraphics().guiWidth() - mc.font.width(text) - 10, event.getGuiGraphics().guiHeight() - 20, ammo == 0 ? 0xFFFF5555 : 0xFFFFFFFF);
+		}
+	}
+}

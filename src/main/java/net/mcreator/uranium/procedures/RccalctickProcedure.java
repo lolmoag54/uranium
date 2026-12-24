@@ -25,7 +25,7 @@ import net.mcreator.uranium.init.UraniumModItems;
 public class RccalctickProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z) {
 		if (!world.isClientSide()) {
-			if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).copy()).getItem() == UraniumModItems.PLUTONIUMNITRATE.get()
+			if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).copy()).getItem() == UraniumModItems.PURIFIEDPLUTONIUM.get()
 					&& (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).copy()).getItem() == UraniumModItems.OXALICACID.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() <= 63
 					&& ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == Blocks.AIR.asItem()
 							|| (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == UraniumModItems.PLUTONIUMDIOXIDE.get())

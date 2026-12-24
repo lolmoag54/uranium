@@ -125,6 +125,10 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> CRAFTING_ASSEMBLER;
 	public static final DeferredBlock<Block> SHAPER;
 	public static final DeferredBlock<Block> PATTERN_ENCODER;
+	public static final DeferredBlock<Block> PLUTONIUMBLOCK;
+	public static final DeferredBlock<Block> PLUTONIUMPURIFIER;
+	public static final DeferredBlock<Block> MOXFABRICATOR;
+	public static final DeferredBlock<Block> PLUTONIUMFOUNDRY;
 	static {
 		CRITICAL_ASSEMBLY = register("critical_assembly", CriticalAssemblyBlock::new);
 		CENTRIFUGE = register("centrifuge", CentrifugeBlock::new);
@@ -235,6 +239,10 @@ public class UraniumModBlocks {
 		CRAFTING_ASSEMBLER = register("crafting_assembler", CraftingAssemblerBlock::new);
 		SHAPER = register("shaper", ShaperBlock::new);
 		PATTERN_ENCODER = register("pattern_encoder", PatternEncoderBlock::new);
+		PLUTONIUMBLOCK = register("plutoniumblock", PlutoniumblockBlock::new);
+		PLUTONIUMPURIFIER = register("plutoniumpurifier", PlutoniumpurifierBlock::new);
+		MOXFABRICATOR = register("moxfabricator", MoxfabricatorBlock::new);
+		PLUTONIUMFOUNDRY = register("plutoniumfoundry", PlutoniumfoundryBlock::new);
 	}
 
 	// Start of user code block custom blocks

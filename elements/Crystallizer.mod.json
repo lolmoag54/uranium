@@ -2,7 +2,7 @@
   "_fv": 89,
   "_type": "block",
   "definition": {
-    "texture": "cristalliseur_use",
+    "texture": "cristalliseur",
     "textureTop": "",
     "textureLeft": "",
     "textureFront": "",
@@ -24,7 +24,7 @@
     "isItemTinted": false,
     "hasTransparency": true,
     "connectedSides": false,
-    "transparencyType": "SOLID",
+    "transparencyType": "CUTOUT",
     "disableOffset": false,
     "boundingBoxes": [
       {

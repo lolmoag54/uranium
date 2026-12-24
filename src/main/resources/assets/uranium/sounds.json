@@ -71,82 +71,10 @@
       }
     ]
   },
-  "uriel_phase1": {
+  "uriel_judgment4": {
     "sounds": [
       {
-        "name": "uranium:uriel_phase1",
-        "stream": true
-      }
-    ]
-  },
-  "uriel_phase2": {
-    "sounds": [
-      {
-        "name": "uranium:uriel_phase2",
-        "stream": true
-      }
-    ]
-  },
-  "uriel_phase3": {
-    "sounds": [
-      {
-        "name": "uranium:uriel_phase3",
-        "stream": true
-      }
-    ]
-  },
-  "uriel_phase4": {
-    "sounds": [
-      {
-        "name": "uranium:uriel_phase4",
-        "stream": true
-      }
-    ]
-  },
-  "uriel_intro": {
-    "sounds": [
-      {
-        "name": "uranium:uriel_intro",
-        "stream": true
-      }
-    ]
-  },
-  "uriel_to2": {
-    "sounds": [
-      {
-        "name": "uranium:uriel_to2",
-        "stream": true
-      }
-    ]
-  },
-  "uriel_to3": {
-    "sounds": [
-      {
-        "name": "uranium:uriel_to3",
-        "stream": true
-      }
-    ]
-  },
-  "uriel_to4": {
-    "sounds": [
-      {
-        "name": "uranium:uriel_to4",
-        "stream": true
-      }
-    ]
-  },
-  "uriel_judgment": {
-    "sounds": [
-      {
-        "name": "uranium:uriel_judgment",
-        "stream": true
-      }
-    ]
-  },
-  "uriel_requiem": {
-    "sounds": [
-      {
-        "name": "uranium:uriel_requiem",
+        "name": "uranium:uriel_judgment4",
         "stream": true
       }
     ]
@@ -167,10 +95,98 @@
       }
     ]
   },
-  "uriel_judgment4": {
+  "uriel_requiem": {
     "sounds": [
       {
-        "name": "uranium:uriel_judgment4",
+        "name": "uranium:uriel_requiem",
+        "stream": true
+      }
+    ]
+  },
+  "uriel_phase3": {
+    "sounds": [
+      {
+        "name": "uranium:uriel_phase3",
+        "stream": true
+      }
+    ]
+  },
+  "uriel_to2": {
+    "sounds": [
+      {
+        "name": "uranium:uriel_to2",
+        "stream": true
+      }
+    ]
+  },
+  "uriel_phase4": {
+    "sounds": [
+      {
+        "name": "uranium:uriel_phase4",
+        "stream": true
+      }
+    ]
+  },
+  "uriel_intro": {
+    "sounds": [
+      {
+        "name": "uranium:uriel_intro",
+        "stream": true
+      }
+    ]
+  },
+  "uriel_phase1": {
+    "sounds": [
+      {
+        "name": "uranium:uriel_phase1",
+        "stream": true
+      }
+    ]
+  },
+  "uriel_to4": {
+    "sounds": [
+      {
+        "name": "uranium:uriel_to4",
+        "stream": true
+      }
+    ]
+  },
+  "uriel_phase2": {
+    "sounds": [
+      {
+        "name": "uranium:uriel_phase2",
+        "stream": true
+      }
+    ]
+  },
+  "uriel_to3": {
+    "sounds": [
+      {
+        "name": "uranium:uriel_to3",
+        "stream": true
+      }
+    ]
+  },
+  "uriel_judgment": {
+    "sounds": [
+      {
+        "name": "uranium:uriel_judgment",
+        "stream": true
+      }
+    ]
+  },
+  "orlogar_phase2": {
+    "sounds": [
+      {
+        "name": "uranium:orlogar_phase2",
+        "stream": true
+      }
+    ]
+  },
+  "orlogar_phase1": {
+    "sounds": [
+      {
+        "name": "uranium:orlogar_phase1",
         "stream": true
       }
     ]

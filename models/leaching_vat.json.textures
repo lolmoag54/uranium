@@ -3,7 +3,7 @@
     "default": {
       "name": "default",
       "map": {
-        "0": "analyseur_xrf",
+        "0": "leaching_vat",
         "1": "thorium_liquid"
       }
     }

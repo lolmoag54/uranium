@@ -3,7 +3,6 @@
   "textures": {
     "all": "uranium:block/centrifugeuse_off",
     "particle": "uranium:block/centrifugeuse_off",
-    "2": "uranium:block/centrifugeuse_off",
-    "3": "uranium:block/centrifugeuse_off"
+    "0": "uranium:block/centrifugeuse_off"
   }
 }

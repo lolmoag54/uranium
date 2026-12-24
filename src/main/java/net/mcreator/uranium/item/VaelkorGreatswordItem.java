@@ -15,10 +15,10 @@ import net.minecraft.core.registries.Registries;
 import java.util.function.Consumer;
 
 public class VaelkorGreatswordItem extends Item {
-	private static final ToolMaterial TOOL_MATERIAL = new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 4096, 12f, 0, 20, TagKey.create(Registries.ITEM, Identifier.parse("uranium:vaelkor_greatsword_repair_items")));
+	private static final ToolMaterial TOOL_MATERIAL = new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 5000, 20f, 0, 35, TagKey.create(Registries.ITEM, Identifier.parse("uranium:vaelkor_greatsword_repair_items")));
 
 	public VaelkorGreatswordItem(Item.Properties properties) {
-		super(properties.sword(TOOL_MATERIAL, 15f, -2.7f).rarity(Rarity.EPIC).fireResistant());
+		super(properties.sword(TOOL_MATERIAL, 19f, -2.7f).rarity(Rarity.EPIC).fireResistant());
 	}
 
 	@Override

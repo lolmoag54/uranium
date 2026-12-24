@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "plutonium_foundry",
+        "1": "plutonium_furnace_glow"
+      }
+    }
+  }
+}

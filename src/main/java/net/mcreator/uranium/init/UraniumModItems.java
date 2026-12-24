@@ -26,11 +26,6 @@ import java.util.function.Function;
 @EventBusSubscriber
 public class UraniumModItems {
 	public static final DeferredRegister.Items REGISTRY = DeferredRegister.createItems(UraniumMod.MODID);
-	public static final DeferredItem<Item> URIEL_SPAWN_EGG;
-	public static final DeferredItem<Item> TRINITITE;
-	public static final DeferredItem<Item> HALO_OF_TRINITY;
-	public static final DeferredItem<Item> WINGS_OF_URIEL;
-	public static final DeferredItem<Item> FIAT_LUX;
 	public static final DeferredItem<Item> DEMON_CORE_SPAWN_EGG;
 	public static final DeferredItem<Item> SLOTIN_SCREWDRIVER;
 	public static final DeferredItem<Item> SLEEPING_CORE;
@@ -264,12 +259,28 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> CAPACITOR;
 	public static final DeferredItem<Item> MACHINE_CASING;
 	public static final DeferredItem<Item> HYDRAULIC_PISTON;
+	public static final DeferredItem<Item> URIEL_SPAWN_EGG;
+	public static final DeferredItem<Item> FIAT_LUX;
+	public static final DeferredItem<Item> TRINITITE;
+	public static final DeferredItem<Item> HALO_OF_TRINITY;
+	public static final DeferredItem<Item> WINGS_OF_URIEL;
+	public static final DeferredItem<Item> MINUTE_HAND;
+	public static final DeferredItem<Item> PLUTONIUMBLOCK;
+	public static final DeferredItem<Item> PURIFIEDPLUTONIUM;
+	public static final DeferredItem<Item> PLUTONIUMPURIFIER;
+	public static final DeferredItem<Item> ISOLATEDRADIUMINGOT;
+	public static final DeferredItem<Item> MOXPELLET;
+	public static final DeferredItem<Item> MOXFABRICATOR;
+	public static final DeferredItem<Item> PLUTONIUMCOMPONENT;
+	public static final DeferredItem<Item> PLUTONIUMINGOT;
+	public static final DeferredItem<Item> URANIUMDIOXIDE;
+	public static final DeferredItem<Item> STOPPED_WATCH;
+	public static final DeferredItem<Item> WINDING_KEY;
+	public static final DeferredItem<Item> GLOCK17;
+	public static final DeferredItem<Item> ORLOGAR_SPAWN_EGG;
+	public static final DeferredItem<Item> RADIUMINGOT;
+	public static final DeferredItem<Item> PLUTONIUMFOUNDRY;
 	static {
-		URIEL_SPAWN_EGG = register("uriel_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(UraniumModEntities.URIEL.get())));
-		TRINITITE = register("trinitite", TrinititeItem::new);
-		HALO_OF_TRINITY = register("halo_of_trinity", HaloOfTrinityItem::new);
-		WINGS_OF_URIEL = register("wings_of_uriel", WingsOfUrielItem::new);
-		FIAT_LUX = register("fiat_lux", FiatLuxItem::new);
 		DEMON_CORE_SPAWN_EGG = register("demon_core_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(UraniumModEntities.DEMON_CORE.get())));
 		SLOTIN_SCREWDRIVER = register("slotin_screwdriver", SlotinScrewdriverItem::new);
 		SLEEPING_CORE = register("sleeping_core", SleepingCoreItem::new);
@@ -503,6 +514,27 @@ public class UraniumModItems {
 		CAPACITOR = register("capacitor", CapacitorItem::new);
 		MACHINE_CASING = register("machine_casing", MachineCasingItem::new);
 		HYDRAULIC_PISTON = register("hydraulic_piston", HydraulicPistonItem::new);
+		URIEL_SPAWN_EGG = register("uriel_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(UraniumModEntities.URIEL.get())));
+		FIAT_LUX = register("fiat_lux", FiatLuxItem::new);
+		TRINITITE = register("trinitite", TrinititeItem::new);
+		HALO_OF_TRINITY = register("halo_of_trinity", HaloOfTrinityItem::new);
+		WINGS_OF_URIEL = register("wings_of_uriel", WingsOfUrielItem::new);
+		MINUTE_HAND = register("minute_hand", MinuteHandItem::new);
+		PLUTONIUMBLOCK = block(UraniumModBlocks.PLUTONIUMBLOCK);
+		PURIFIEDPLUTONIUM = register("purifiedplutonium", PurifiedplutoniumItem::new);
+		PLUTONIUMPURIFIER = block(UraniumModBlocks.PLUTONIUMPURIFIER);
+		ISOLATEDRADIUMINGOT = register("isolatedradiumingot", IsolatedradiumingotItem::new);
+		MOXPELLET = register("moxpellet", MoxpelletItem::new);
+		MOXFABRICATOR = block(UraniumModBlocks.MOXFABRICATOR);
+		PLUTONIUMCOMPONENT = register("plutoniumcomponent", PlutoniumcomponentItem::new);
+		PLUTONIUMINGOT = register("plutoniumingot", PlutoniumingotItem::new);
+		URANIUMDIOXIDE = register("uraniumdioxide", UraniumdioxideItem::new);
+		STOPPED_WATCH = register("stopped_watch", StoppedWatchItem::new);
+		WINDING_KEY = register("winding_key", WindingKeyItem::new);
+		GLOCK17 = register("glock17", Glock17Item::new);
+		ORLOGAR_SPAWN_EGG = register("orlogar_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(UraniumModEntities.ORLOGAR.get())));
+		RADIUMINGOT = register("radiumingot", RadiumingotItem::new);
+		PLUTONIUMFOUNDRY = block(UraniumModBlocks.PLUTONIUMFOUNDRY);
 	}
 
 	// Start of user code block custom items

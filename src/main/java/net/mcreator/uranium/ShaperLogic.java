@@ -253,6 +253,9 @@ public final class ShaperLogic {
         add(list, "uranium:xr_fanalyser", 1, 80, 1, "ACtCA", "CAGAC", "APzPA", "CAiAC", "ACACA");
         add(list, "uranium:reactor", 1, 128, 1, "BAzAB", "ABtBA", "BPZPB", "ABYBA", "BAtAB");
         add(list, "uranium:reprocessingplant", 1, 128, 1, "AlAlA", "PAtAP", "AZVZA", "PAzAP", "APAPA");
+        add(list, "uranium:plutoniumpurifier", 1, 128, 1, "AlAlA", "PAtAP", "AWGWA", "PAzAP", "AsAsA");
+        add(list, "uranium:moxfabricator", 1, 128, 1, "ABtBA", "BAyAB", "AZzZA", "BAxAB", "ABfBA");
+        add(list, "uranium:plutoniumfoundry", 1, 128, 1, "BABAB", "AsTsA", "BtHtB", "AszsA", "BAfAB");
         add(list, "uranium:storage_controller", 1, 128, 1, "ACACA", "CAzAC", "AmumA", "CAzAC", "ACfCA");
         add(list, "uranium:teleporteur", 1, 128, 1, "AdzdA", "dAeAd", "AeueA", "dArAd", "AdndA");
         add(list, "uranium:crafting_assembler", 1, 128, 1, ".....", ".AGA.", ".zMz.", ".AcA.", ".....");  // recette d'origine (3x3) centree

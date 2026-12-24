@@ -1,9 +1,9 @@
 {
   "parent": "uranium:custom/sublimation_furnace",
   "textures": {
-    "all": "uranium:block/polonium_machines",
-    "particle": "uranium:block/polonium_machines",
-    "0": "uranium:block/polonium_machines",
+    "all": "uranium:block/sublimation_furnace",
+    "particle": "uranium:block/sublimation_furnace",
+    "0": "uranium:block/sublimation_furnace",
     "1": "uranium:block/polonium_furnace_glow"
   }
 }

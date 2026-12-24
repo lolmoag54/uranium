@@ -3,7 +3,7 @@
     "default": {
       "name": "default",
       "map": {
-        "0": "analyseur_xrf",
+        "0": "metallurgical_furnace",
         "1": "thorium_furnace_glow"
       }
     }

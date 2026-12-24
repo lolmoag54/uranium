@@ -3,8 +3,8 @@
     "default": {
       "name": "default",
       "map": {
-        "missing": "nuclear_machines_worn",
-        "nuclear_machines_worn": "nuclear_machines_worn"
+        "0": "calcinationfurnace",
+        "1": "thorium_furnace_glow"
       }
     }
   }

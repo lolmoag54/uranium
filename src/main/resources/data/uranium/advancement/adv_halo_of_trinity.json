@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "uranium:halo_of_trinity"
+      "id": "uranium:deleted_mod_element"
     },
     "title": {
       "translate": "advancements.adv_halo_of_trinity.title"
@@ -20,7 +20,7 @@
       "conditions": {
         "items": [
           {
-            "items": "uranium:halo_of_trinity",
+            "items": "uranium:deleted_mod_element",
             "count": {
               "min": 1,
               "max": 64
