@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "uranium:sulfuricwasteland",
+  "spawners": {
+    "type": "uranium:tower_strider",
+    "weight": 2,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

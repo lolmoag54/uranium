@@ -1,6 +1,4138 @@
 {
   "mod_elements": [
     {
+      "name": "ScorchedSand",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "scorched_sand",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/scorched_sand.json",
+          "src/main/resources/assets/uranium/models/block/scorched_sand.json",
+          "src/main/java/net/mcreator/uranium/block/ScorchedSandBlock.java",
+          "src/main/resources/assets/uranium/items/scorched_sand.json",
+          "src/main/resources/data/uranium/loot_table/blocks/scorched_sand.json",
+          "src/main/resources/assets/uranium/blockstates/scorched_sand.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/blocks"
+    },
+    {
+      "name": "Trinitite",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "trinitite",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/trinitite.json",
+          "src/main/resources/assets/uranium/items/trinitite.json",
+          "src/main/java/net/mcreator/uranium/block/TrinititeBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/trinitite.json",
+          "src/main/resources/assets/uranium/models/block/trinitite.json",
+          "src/main/resources/assets/uranium/blockstates/trinitite.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/blocks"
+    },
+    {
+      "name": "FalloutAsh",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "fallout_ash",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/FalloutAshBlock.java",
+          "src/main/resources/assets/uranium/blockstates/fallout_ash.json",
+          "src/main/resources/assets/uranium/models/block/fallout_ash.json",
+          "src/main/resources/data/uranium/loot_table/blocks/fallout_ash.json",
+          "src/main/resources/assets/uranium/models/item/fallout_ash.json",
+          "src/main/resources/assets/uranium/items/fallout_ash.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/blocks"
+    },
+    {
+      "name": "YellowcakeDustBlock",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "yellowcake_dust_block",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/block/yellowcake_dust_block.json",
+          "src/main/resources/data/uranium/loot_table/blocks/yellowcake_dust_block.json",
+          "src/main/resources/assets/uranium/blockstates/yellowcake_dust_block.json",
+          "src/main/resources/assets/uranium/models/item/yellowcake_dust_block.json",
+          "src/main/java/net/mcreator/uranium/block/YellowcakeDustBlockBlock.java",
+          "src/main/resources/assets/uranium/items/yellowcake_dust_block.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/blocks"
+    },
+    {
+      "name": "CoriumCrust",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "corium_crust",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/corium_crust.json",
+          "src/main/resources/assets/uranium/blockstates/corium_crust.json",
+          "src/main/resources/assets/uranium/items/corium_crust.json",
+          "src/main/resources/assets/uranium/models/item/corium_crust.json",
+          "src/main/resources/assets/uranium/models/block/corium_crust.json",
+          "src/main/java/net/mcreator/uranium/block/CoriumCrustBlock.java"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/blocks"
+    },
+    {
+      "name": "ContaminatedDirt",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "contaminated_dirt",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/ContaminatedDirtBlock.java",
+          "src/main/resources/assets/uranium/blockstates/contaminated_dirt.json",
+          "src/main/resources/data/uranium/loot_table/blocks/contaminated_dirt.json",
+          "src/main/resources/assets/uranium/items/contaminated_dirt.json",
+          "src/main/resources/assets/uranium/models/item/contaminated_dirt.json",
+          "src/main/resources/assets/uranium/models/block/contaminated_dirt.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/blocks"
+    },
+    {
+      "name": "MutantMycelium",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "mutant_mycelium",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/block/mutant_mycelium.json",
+          "src/main/java/net/mcreator/uranium/block/MutantMyceliumBlock.java",
+          "src/main/resources/assets/uranium/items/mutant_mycelium.json",
+          "src/main/resources/assets/uranium/blockstates/mutant_mycelium.json",
+          "src/main/resources/assets/uranium/models/item/mutant_mycelium.json",
+          "src/main/resources/data/uranium/loot_table/blocks/mutant_mycelium.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/blocks"
+    },
+    {
+      "name": "MutantMushroomCap",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "mutant_mushroom_cap",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/mutant_mushroom_cap.json",
+          "src/main/resources/assets/uranium/blockstates/mutant_mushroom_cap.json",
+          "src/main/resources/assets/uranium/items/mutant_mushroom_cap.json",
+          "src/main/java/net/mcreator/uranium/block/MutantMushroomCapBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/mutant_mushroom_cap.json",
+          "src/main/resources/assets/uranium/models/block/mutant_mushroom_cap.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/blocks"
+    },
+    {
+      "name": "VioletMushroomCap",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "violet_mushroom_cap",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/VioletMushroomCapBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/violet_mushroom_cap.json",
+          "src/main/resources/assets/uranium/blockstates/violet_mushroom_cap.json",
+          "src/main/resources/assets/uranium/models/block/violet_mushroom_cap.json",
+          "src/main/resources/assets/uranium/models/item/violet_mushroom_cap.json",
+          "src/main/resources/assets/uranium/items/violet_mushroom_cap.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/blocks"
+    },
+    {
+      "name": "WeatheredConcrete",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "weathered_concrete",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/weathered_concrete.json",
+          "src/main/resources/assets/uranium/models/block/weathered_concrete.json",
+          "src/main/resources/assets/uranium/blockstates/weathered_concrete.json",
+          "src/main/resources/assets/uranium/models/item/weathered_concrete.json",
+          "src/main/resources/assets/uranium/items/weathered_concrete.json",
+          "src/main/java/net/mcreator/uranium/block/WeatheredConcreteBlock.java"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/blocks"
+    },
+    {
+      "name": "HazardConcrete",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hazard_concrete",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/hazard_concrete.json",
+          "src/main/resources/assets/uranium/models/block/hazard_concrete.json",
+          "src/main/resources/assets/uranium/blockstates/hazard_concrete.json",
+          "src/main/resources/assets/uranium/items/hazard_concrete.json",
+          "src/main/java/net/mcreator/uranium/block/HazardConcreteBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/hazard_concrete.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/blocks"
+    },
+    {
+      "name": "RustedMetal",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "rusted_metal",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/rusted_metal.json",
+          "src/main/resources/assets/uranium/blockstates/rusted_metal.json",
+          "src/main/resources/assets/uranium/items/rusted_metal.json",
+          "src/main/java/net/mcreator/uranium/block/RustedMetalBlock.java",
+          "src/main/resources/assets/uranium/models/item/rusted_metal.json",
+          "src/main/resources/assets/uranium/models/block/rusted_metal.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/blocks"
+    },
+    {
+      "name": "WasteDrum",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "waste_drum",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/blockstates/waste_drum.json",
+          "src/main/resources/data/uranium/loot_table/blocks/waste_drum.json",
+          "src/main/resources/assets/uranium/models/item/waste_drum.json",
+          "src/main/resources/assets/uranium/models/block/waste_drum.json",
+          "src/main/java/net/mcreator/uranium/block/WasteDrumBlock.java",
+          "src/main/resources/assets/uranium/items/waste_drum.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/blocks"
+    },
+    {
+      "name": "ControlPanel",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "control_panel",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/control_panel.json",
+          "src/main/resources/assets/uranium/models/block/control_panel.json",
+          "src/main/java/net/mcreator/uranium/block/ControlPanelBlock.java",
+          "src/main/resources/assets/uranium/blockstates/control_panel.json",
+          "src/main/resources/assets/uranium/models/item/control_panel.json",
+          "src/main/resources/assets/uranium/items/control_panel.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/blocks"
+    },
+    {
+      "name": "WarningLight",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "warning_light",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/warning_light.json",
+          "src/main/resources/assets/uranium/blockstates/warning_light.json",
+          "src/main/java/net/mcreator/uranium/block/WarningLightBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/warning_light.json",
+          "src/main/resources/assets/uranium/models/block/warning_light.json",
+          "src/main/resources/assets/uranium/items/warning_light.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/blocks"
+    },
+    {
+      "name": "RedPineNeedles",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "red_pine_needles",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/red_pine_needles.json",
+          "src/main/resources/data/uranium/loot_table/blocks/red_pine_needles.json",
+          "src/main/resources/assets/uranium/models/block/red_pine_needles.json",
+          "src/main/resources/assets/uranium/items/red_pine_needles.json",
+          "src/main/resources/assets/uranium/blockstates/red_pine_needles.json",
+          "src/main/java/net/mcreator/uranium/block/RedPineNeedlesBlock.java"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/blocks"
+    },
+    {
+      "name": "IrradiatedPineLog",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "irradiated_pine_log",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/block/irradiated_pine_log.json",
+          "src/main/resources/data/uranium/loot_table/blocks/irradiated_pine_log.json",
+          "src/main/resources/assets/uranium/items/irradiated_pine_log.json",
+          "src/main/resources/assets/uranium/models/item/irradiated_pine_log.json",
+          "src/main/resources/assets/uranium/blockstates/irradiated_pine_log.json",
+          "src/main/java/net/mcreator/uranium/block/IrradiatedPineLogBlock.java"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/blocks"
+    },
+    {
+      "name": "GlowSprout",
+      "type": "plant",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "glow_sprout",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/blockstates/glow_sprout.json",
+          "src/main/resources/data/uranium/loot_table/blocks/glow_sprout.json",
+          "src/main/resources/assets/uranium/items/glow_sprout.json",
+          "src/main/java/net/mcreator/uranium/block/GlowSproutBlock.java",
+          "src/main/resources/assets/uranium/models/block/glow_sprout.json",
+          "src/main/resources/assets/uranium/models/item/glow_sprout.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/blocks"
+    },
+    {
+      "name": "CoolantReed",
+      "type": "plant",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "coolant_reed",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/coolant_reed.json",
+          "src/main/resources/assets/uranium/models/item/coolant_reed.json",
+          "src/main/resources/assets/uranium/models/block/coolant_reed.json",
+          "src/main/resources/data/uranium/loot_table/blocks/coolant_reed.json",
+          "src/main/java/net/mcreator/uranium/block/CoolantReedBlock.java",
+          "src/main/resources/assets/uranium/blockstates/coolant_reed.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/blocks"
+    },
+    {
+      "name": "AshShrub",
+      "type": "plant",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "ash_shrub",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/block/ash_shrub.json",
+          "src/main/resources/assets/uranium/items/ash_shrub.json",
+          "src/main/resources/assets/uranium/blockstates/ash_shrub.json",
+          "src/main/java/net/mcreator/uranium/block/AshShrubBlock.java",
+          "src/main/resources/assets/uranium/models/item/ash_shrub.json",
+          "src/main/resources/data/uranium/loot_table/blocks/ash_shrub.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/blocks"
+    },
+    {
+      "name": "RedForest",
+      "type": "biome",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "red_forest",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/biome/red_forest.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/biomes"
+    },
+    {
+      "name": "TrinititeDesert",
+      "type": "biome",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "trinitite_desert",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/biome/trinitite_desert.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/biomes"
+    },
+    {
+      "name": "YellowcakeFlats",
+      "type": "biome",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "yellowcake_flats",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/biome/yellowcake_flats.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/biomes"
+    },
+    {
+      "name": "MutantGrove",
+      "type": "biome",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "mutant_grove",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/biome/mutant_grove.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/biomes"
+    },
+    {
+      "name": "NuclearWinter",
+      "type": "biome",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "nuclear_winter",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/biome/nuclear_winter.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/biomes"
+    },
+    {
+      "name": "CoriumBadlands",
+      "type": "biome",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "corium_badlands",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/biome/corium_badlands.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/biomes"
+    },
+    {
+      "name": "DeadCity",
+      "type": "biome",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "dead_city",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/biome/dead_city.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/biomes"
+    },
+    {
+      "name": "CoolantMarsh",
+      "type": "biome",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "coolant_marsh",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/biome/coolant_marsh.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/biomes"
+    },
+    {
+      "name": "CoolantSea",
+      "type": "biome",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "coolant_sea",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/biome/coolant_sea.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/biomes"
+    },
+    {
+      "name": "WasteCaverns",
+      "type": "biome",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "waste_caverns",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/biome/waste_caverns.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/biomes"
+    },
+    {
+      "name": "ForestCabin",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "forest_cabin",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/template_pool/forest_cabin.json",
+          "src/main/resources/data/uranium/worldgen/structure/forest_cabin.json",
+          "src/main/resources/data/uranium/worldgen/structure_set/forest_cabin.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/structures"
+    },
+    {
+      "name": "CrashedHelicopter",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "crashed_helicopter",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/structure_set/crashed_helicopter.json",
+          "src/main/resources/data/uranium/worldgen/template_pool/crashed_helicopter.json",
+          "src/main/resources/data/uranium/worldgen/structure/crashed_helicopter.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/structures"
+    },
+    {
+      "name": "TestTower",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "test_tower",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/structure/test_tower.json",
+          "src/main/resources/data/uranium/worldgen/structure_set/test_tower.json",
+          "src/main/resources/data/uranium/worldgen/template_pool/test_tower.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/structures"
+    },
+    {
+      "name": "DoomTownHouse",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "doom_town_house",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/template_pool/doom_town_house.json",
+          "src/main/resources/data/uranium/worldgen/structure_set/doom_town_house.json",
+          "src/main/resources/data/uranium/worldgen/structure/doom_town_house.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/structures"
+    },
+    {
+      "name": "UraniumMine",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_mine",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/structure_set/uranium_mine.json",
+          "src/main/resources/data/uranium/worldgen/structure/uranium_mine.json",
+          "src/main/resources/data/uranium/worldgen/template_pool/uranium_mine.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/structures"
+    },
+    {
+      "name": "CoolingTower",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "cooling_tower",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/structure_set/cooling_tower.json",
+          "src/main/resources/data/uranium/worldgen/structure/cooling_tower.json",
+          "src/main/resources/data/uranium/worldgen/template_pool/cooling_tower.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/structures"
+    },
+    {
+      "name": "SunkenSubmarine",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "sunken_submarine",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/structure_set/sunken_submarine.json",
+          "src/main/resources/data/uranium/worldgen/structure/sunken_submarine.json",
+          "src/main/resources/data/uranium/worldgen/template_pool/sunken_submarine.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/structures"
+    },
+    {
+      "name": "RadarArray",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radar_array",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/structure/radar_array.json",
+          "src/main/resources/data/uranium/worldgen/structure_set/radar_array.json",
+          "src/main/resources/data/uranium/worldgen/template_pool/radar_array.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/structures"
+    },
+    {
+      "name": "FalloutShelter",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "fallout_shelter",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/structure_set/fallout_shelter.json",
+          "src/main/resources/data/uranium/worldgen/structure/fallout_shelter.json",
+          "src/main/resources/data/uranium/worldgen/template_pool/fallout_shelter.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/structures"
+    },
+    {
+      "name": "DeadCityRuins",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "dead_city_ruins",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/structure/dead_city_ruins.json",
+          "src/main/resources/data/uranium/worldgen/template_pool/dead_city_ruins.json",
+          "src/main/resources/data/uranium/worldgen/template_pool/dead_city_ruins_streets.json",
+          "src/main/resources/data/uranium/worldgen/template_pool/dead_city_ruins_buildings.json",
+          "src/main/resources/data/uranium/worldgen/structure_set/dead_city_ruins.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/structures"
+    },
+    {
+      "name": "MeltedReactor",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "melted_reactor",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/structure_set/melted_reactor.json",
+          "src/main/resources/data/uranium/worldgen/structure/melted_reactor.json",
+          "src/main/resources/data/uranium/worldgen/template_pool/melted_reactor.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/structures"
+    },
+    {
+      "name": "OvergrownLab",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "overgrown_lab",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/template_pool/overgrown_lab.json",
+          "src/main/resources/data/uranium/worldgen/structure/overgrown_lab.json",
+          "src/main/resources/data/uranium/worldgen/structure_set/overgrown_lab.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/structures"
+    },
+    {
+      "name": "WasteRepository",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "waste_repository",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/structure_set/waste_repository.json",
+          "src/main/resources/data/uranium/worldgen/structure/waste_repository.json",
+          "src/main/resources/data/uranium/worldgen/template_pool/waste_repository.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/structures"
+    },
+    {
+      "name": "MilitaryCheckpoint",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "military_checkpoint",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/template_pool/military_checkpoint.json",
+          "src/main/resources/data/uranium/worldgen/structure_set/military_checkpoint.json",
+          "src/main/resources/data/uranium/worldgen/structure/military_checkpoint.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/structures"
+    },
+    {
+      "name": "WasteDump",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "waste_dump",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/template_pool/waste_dump.json",
+          "src/main/resources/data/uranium/worldgen/structure_set/waste_dump.json",
+          "src/main/resources/data/uranium/worldgen/structure/waste_dump.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/structures"
+    },
+    {
+      "name": "UraniumBiomes",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_biomes",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumBiomes.java"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland"
+    },
+    {
+      "name": "IsotopeHoundAttackBite",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "isotope_hound_attack_bite",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/IsotopeHoundAttackBiteProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/isotope_hound"
+    },
+    {
+      "name": "IsotopeHoundHowl",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "isotope_hound_howl",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/IsotopeHoundHowlProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/isotope_hound"
+    },
+    {
+      "name": "IsotopeHoundPounce",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "isotope_hound_pounce",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/IsotopeHoundPounceProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/isotope_hound"
+    },
+    {
+      "name": "IsotopeHound",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "isotope_hound",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/neoforge/biome_modifier/isotope_hound_biome_modifier.json",
+          "src/main/java/net/mcreator/uranium/entity/IsotopeHoundEntity.java",
+          "src/main/resources/assets/uranium/models/item/isotope_hound_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/IsotopeHoundRenderer.java",
+          "src/main/resources/assets/uranium/items/isotope_hound_spawn_egg.json"
+        ]
+      },
+      "path": "~/mob/wasteland/isotope_hound"
+    },
+    {
+      "name": "WasteRoachAttackBite",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "waste_roach_attack_bite",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/WasteRoachAttackBiteProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/waste_roach"
+    },
+    {
+      "name": "WasteRoachHeadless",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "waste_roach_headless",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/WasteRoachHeadlessProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/waste_roach"
+    },
+    {
+      "name": "WasteRoach",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "waste_roach",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/entity/WasteRoachEntity.java",
+          "src/main/resources/assets/uranium/models/item/waste_roach_spawn_egg.json",
+          "src/main/resources/assets/uranium/items/waste_roach_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/WasteRoachRenderer.java",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/waste_roach_biome_modifier.json"
+        ]
+      },
+      "path": "~/mob/wasteland/waste_roach"
+    },
+    {
+      "name": "DrumCrabAttackSnap",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "drum_crab_attack_snap",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DrumCrabAttackSnapProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/drum_crab"
+    },
+    {
+      "name": "DrumCrabHide",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "drum_crab_hide",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DrumCrabHideProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/drum_crab"
+    },
+    {
+      "name": "DrumCrabBurst",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "drum_crab_burst",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DrumCrabBurstProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/drum_crab"
+    },
+    {
+      "name": "DrumCrab",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "drum_crab",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/entity/DrumCrabEntity.java",
+          "src/main/resources/assets/uranium/items/drum_crab_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/drum_crab_biome_modifier.json",
+          "src/main/resources/assets/uranium/models/item/drum_crab_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/DrumCrabRenderer.java"
+        ]
+      },
+      "path": "~/mob/wasteland/drum_crab"
+    },
+    {
+      "name": "LostLiquidatorAttackShovel",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "lost_liquidator_attack_shovel",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/LostLiquidatorAttackShovelProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/lost_liquidator"
+    },
+    {
+      "name": "LostLiquidatorVent",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "lost_liquidator_vent",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/LostLiquidatorVentProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/lost_liquidator"
+    },
+    {
+      "name": "LostLiquidator",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "lost_liquidator",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/neoforge/biome_modifier/lost_liquidator_biome_modifier.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/LostLiquidatorRenderer.java",
+          "src/main/resources/assets/uranium/models/item/lost_liquidator_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/LostLiquidatorEntity.java",
+          "src/main/resources/assets/uranium/items/lost_liquidator_spawn_egg.json"
+        ]
+      },
+      "path": "~/mob/wasteland/lost_liquidator"
+    },
+    {
+      "name": "TwinVultureAttackPeck",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "twin_vulture_attack_peck",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/TwinVultureAttackPeckProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/twin_vulture"
+    },
+    {
+      "name": "TwinVultureDive",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "twin_vulture_dive",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/TwinVultureDiveProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/twin_vulture"
+    },
+    {
+      "name": "TwinVulture",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "twin_vulture",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/twin_vulture_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/TwinVultureRenderer.java",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/twin_vulture_biome_modifier.json",
+          "src/main/resources/assets/uranium/items/twin_vulture_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/TwinVultureEntity.java"
+        ]
+      },
+      "path": "~/mob/wasteland/twin_vulture"
+    },
+    {
+      "name": "ElephantFootAttackSlam",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "elephant_foot_attack_slam",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ElephantFootAttackSlamProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/elephant_foot"
+    },
+    {
+      "name": "ElephantFootSpit",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "elephant_foot_spit",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ElephantFootSpitProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/elephant_foot"
+    },
+    {
+      "name": "ElephantFoot",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "elephant_foot",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/entity/ElephantFootEntity.java",
+          "src/main/resources/assets/uranium/models/item/elephant_foot_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/ElephantFootRenderer.java",
+          "src/main/resources/assets/uranium/items/elephant_foot_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/elephant_foot_biome_modifier.json"
+        ]
+      },
+      "path": "~/mob/wasteland/elephant_foot"
+    },
+    {
+      "name": "CherenkovJellyFlare",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "cherenkov_jelly_flare",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/CherenkovJellyFlareProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/cherenkov_jelly"
+    },
+    {
+      "name": "CherenkovJelly",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "cherenkov_jelly",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/entity/CherenkovJellyEntity.java",
+          "src/main/java/net/mcreator/uranium/client/renderer/CherenkovJellyRenderer.java",
+          "src/main/resources/assets/uranium/items/cherenkov_jelly_spawn_egg.json",
+          "src/main/resources/assets/uranium/models/item/cherenkov_jelly_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/cherenkov_jelly_biome_modifier.json"
+        ]
+      },
+      "path": "~/mob/wasteland/cherenkov_jelly"
+    },
+    {
+      "name": "RadshroomEat",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radshroom_eat",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/RadshroomEatProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/radshroom"
+    },
+    {
+      "name": "RadshroomDance",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radshroom_dance",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/RadshroomDanceProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/radshroom"
+    },
+    {
+      "name": "Radshroom",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radshroom",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/radshroom_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/RadshroomEntity.java",
+          "src/main/java/net/mcreator/uranium/client/renderer/RadshroomRenderer.java",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/radshroom_biome_modifier.json",
+          "src/main/resources/assets/uranium/models/item/radshroom_spawn_egg.json"
+        ]
+      },
+      "path": "~/mob/wasteland/radshroom"
+    },
+    {
+      "name": "RodScorpionAttackClaws",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "rod_scorpion_attack_claws",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/RodScorpionAttackClawsProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/rod_scorpion"
+    },
+    {
+      "name": "RodScorpionAttackSting",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "rod_scorpion_attack_sting",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/RodScorpionAttackStingProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/rod_scorpion"
+    },
+    {
+      "name": "RodScorpionAttackShoot",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "rod_scorpion_attack_shoot",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/RodScorpionAttackShootProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/rod_scorpion"
+    },
+    {
+      "name": "RodScorpion",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "rod_scorpion",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/entity/RodScorpionEntity.java",
+          "src/main/resources/assets/uranium/items/rod_scorpion_spawn_egg.json",
+          "src/main/resources/assets/uranium/models/item/rod_scorpion_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/rod_scorpion_biome_modifier.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/RodScorpionRenderer.java"
+        ]
+      },
+      "path": "~/mob/wasteland/rod_scorpion"
+    },
+    {
+      "name": "UnstableNucleusFission",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "unstable_nucleus_fission",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/UnstableNucleusFissionProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/unstable_nucleus"
+    },
+    {
+      "name": "UnstableNucleus",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "unstable_nucleus",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/unstable_nucleus_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/UnstableNucleusEntity.java",
+          "src/main/java/net/mcreator/uranium/client/renderer/UnstableNucleusRenderer.java",
+          "src/main/resources/assets/uranium/models/item/unstable_nucleus_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/unstable_nucleus_biome_modifier.json"
+        ]
+      },
+      "path": "~/mob/wasteland/unstable_nucleus"
+    },
+    {
+      "name": "CesiumToadAttackTongue",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "cesium_toad_attack_tongue",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/CesiumToadAttackTongueProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/cesium_toad"
+    },
+    {
+      "name": "CesiumToadLeap",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "cesium_toad_leap",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/CesiumToadLeapProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/cesium_toad"
+    },
+    {
+      "name": "CesiumToad",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "cesium_toad",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/entity/CesiumToadEntity.java",
+          "src/main/resources/assets/uranium/items/cesium_toad_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/cesium_toad_biome_modifier.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/CesiumToadRenderer.java",
+          "src/main/resources/assets/uranium/models/item/cesium_toad_spawn_egg.json"
+        ]
+      },
+      "path": "~/mob/wasteland/cesium_toad"
+    },
+    {
+      "name": "RadonWraithAttackClaw",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radon_wraith_attack_claw",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/RadonWraithAttackClawProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/radon_wraith"
+    },
+    {
+      "name": "RadonWraithBreath",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radon_wraith_breath",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/RadonWraithBreathProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/radon_wraith"
+    },
+    {
+      "name": "RadonWraith",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radon_wraith",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/client/renderer/RadonWraithRenderer.java",
+          "src/main/resources/assets/uranium/items/radon_wraith_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/RadonWraithEntity.java",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/radon_wraith_biome_modifier.json",
+          "src/main/resources/assets/uranium/models/item/radon_wraith_spawn_egg.json"
+        ]
+      },
+      "path": "~/mob/wasteland/radon_wraith"
+    },
+    {
+      "name": "BoneSeekerAttackClaw",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "bone_seeker_attack_claw",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/BoneSeekerAttackClawProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/bone_seeker"
+    },
+    {
+      "name": "BoneSeekerThrow",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "bone_seeker_throw",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/BoneSeekerThrowProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/bone_seeker"
+    },
+    {
+      "name": "BoneSeeker",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "bone_seeker",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/client/renderer/BoneSeekerRenderer.java",
+          "src/main/resources/assets/uranium/items/bone_seeker_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/bone_seeker_biome_modifier.json",
+          "src/main/resources/assets/uranium/models/item/bone_seeker_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/BoneSeekerEntity.java"
+        ]
+      },
+      "path": "~/mob/wasteland/bone_seeker"
+    },
+    {
+      "name": "TritiumFirefly",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "tritium_firefly",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/tritium_firefly_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/TritiumFireflyEntity.java",
+          "src/main/resources/assets/uranium/items/tritium_firefly_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/tritium_firefly_biome_modifier.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/TritiumFireflyRenderer.java"
+        ]
+      },
+      "path": "~/mob/wasteland/tritium_firefly"
+    },
+    {
+      "name": "SunflowerSentinelAttackSeeds",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "sunflower_sentinel_attack_seeds",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/SunflowerSentinelAttackSeedsProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/sunflower_sentinel"
+    },
+    {
+      "name": "SunflowerSentinelSleep",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "sunflower_sentinel_sleep",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/SunflowerSentinelSleepProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/sunflower_sentinel"
+    },
+    {
+      "name": "SunflowerSentinel",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "sunflower_sentinel",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/neoforge/biome_modifier/sunflower_sentinel_biome_modifier.json",
+          "src/main/resources/assets/uranium/models/item/sunflower_sentinel_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/SunflowerSentinelRenderer.java",
+          "src/main/java/net/mcreator/uranium/entity/SunflowerSentinelEntity.java",
+          "src/main/resources/assets/uranium/items/sunflower_sentinel_spawn_egg.json"
+        ]
+      },
+      "path": "~/mob/wasteland/sunflower_sentinel"
+    },
+    {
+      "name": "RedPineAttackSweep",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "red_pine_attack_sweep",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/RedPineAttackSweepProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/red_pine"
+    },
+    {
+      "name": "RedPineRoots",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "red_pine_roots",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/RedPineRootsProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/red_pine"
+    },
+    {
+      "name": "RedPine",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "red_pine",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/red_pine_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/RedPineEntity.java",
+          "src/main/java/net/mcreator/uranium/client/renderer/RedPineRenderer.java",
+          "src/main/resources/assets/uranium/items/red_pine_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/red_pine_biome_modifier.json"
+        ]
+      },
+      "path": "~/mob/wasteland/red_pine"
+    },
+    {
+      "name": "CoolantEelAttackBite",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "coolant_eel_attack_bite",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/CoolantEelAttackBiteProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/coolant_eel"
+    },
+    {
+      "name": "CoolantEelShock",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "coolant_eel_shock",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/CoolantEelShockProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/coolant_eel"
+    },
+    {
+      "name": "CoolantEel",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "coolant_eel",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/entity/CoolantEelEntity.java",
+          "src/main/java/net/mcreator/uranium/client/renderer/CoolantEelRenderer.java",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/coolant_eel_biome_modifier.json",
+          "src/main/resources/assets/uranium/items/coolant_eel_spawn_egg.json",
+          "src/main/resources/assets/uranium/models/item/coolant_eel_spawn_egg.json"
+        ]
+      },
+      "path": "~/mob/wasteland/coolant_eel"
+    },
+    {
+      "name": "WormwoodBoarAttackGore",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "wormwood_boar_attack_gore",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/WormwoodBoarAttackGoreProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/wormwood_boar"
+    },
+    {
+      "name": "WormwoodBoarCharge",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "wormwood_boar_charge",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/WormwoodBoarChargeProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/wormwood_boar"
+    },
+    {
+      "name": "WormwoodBoar",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "wormwood_boar",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/entity/WormwoodBoarEntity.java",
+          "src/main/java/net/mcreator/uranium/client/renderer/WormwoodBoarRenderer.java",
+          "src/main/resources/assets/uranium/items/wormwood_boar_spawn_egg.json",
+          "src/main/resources/assets/uranium/models/item/wormwood_boar_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/wormwood_boar_biome_modifier.json"
+        ]
+      },
+      "path": "~/mob/wasteland/wormwood_boar"
+    },
+    {
+      "name": "AshmaneRear",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "ashmane_rear",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/AshmaneRearProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/ashmane"
+    },
+    {
+      "name": "Ashmane",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "ashmane",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/entity/AshmaneEntity.java",
+          "src/main/java/net/mcreator/uranium/client/renderer/AshmaneRenderer.java",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/ashmane_biome_modifier.json",
+          "src/main/resources/assets/uranium/models/item/ashmane_spawn_egg.json",
+          "src/main/resources/assets/uranium/items/ashmane_spawn_egg.json"
+        ]
+      },
+      "path": "~/mob/wasteland/ashmane"
+    },
+    {
+      "name": "ControlSpiderAttackBite",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "control_spider_attack_bite",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ControlSpiderAttackBiteProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/control_spider"
+    },
+    {
+      "name": "ControlSpiderWeb",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "control_spider_web",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ControlSpiderWebProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/control_spider"
+    },
+    {
+      "name": "ControlSpider",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "control_spider",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/control_spider_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/control_spider_biome_modifier.json",
+          "src/main/java/net/mcreator/uranium/entity/ControlSpiderEntity.java",
+          "src/main/java/net/mcreator/uranium/client/renderer/ControlSpiderRenderer.java",
+          "src/main/resources/assets/uranium/items/control_spider_spawn_egg.json"
+        ]
+      },
+      "path": "~/mob/wasteland/control_spider"
+    },
+    {
+      "name": "SlagMoleAttackClaw",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "slag_mole_attack_claw",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/SlagMoleAttackClawProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/slag_mole"
+    },
+    {
+      "name": "SlagMoleDig",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "slag_mole_dig",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/SlagMoleDigProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/slag_mole"
+    },
+    {
+      "name": "SlagMoleEmerge",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "slag_mole_emerge",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/SlagMoleEmergeProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/slag_mole"
+    },
+    {
+      "name": "SlagMole",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "slag_mole",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/entity/SlagMoleEntity.java",
+          "src/main/resources/assets/uranium/models/item/slag_mole_spawn_egg.json",
+          "src/main/resources/assets/uranium/items/slag_mole_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/slag_mole_biome_modifier.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/SlagMoleRenderer.java"
+        ]
+      },
+      "path": "~/mob/wasteland/slag_mole"
+    },
+    {
+      "name": "TrenchWormAttackLunge",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "trench_worm_attack_lunge",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/TrenchWormAttackLungeProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/trench_worm"
+    },
+    {
+      "name": "TrenchWormBurrow",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "trench_worm_burrow",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/TrenchWormBurrowProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/trench_worm"
+    },
+    {
+      "name": "TrenchWormRise",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "trench_worm_rise",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/TrenchWormRiseProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/trench_worm"
+    },
+    {
+      "name": "TrenchWormSpit",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "trench_worm_spit",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/TrenchWormSpitProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/trench_worm"
+    },
+    {
+      "name": "TrenchWorm",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "trench_worm",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/entity/TrenchWormEntity.java",
+          "src/main/java/net/mcreator/uranium/client/renderer/TrenchWormRenderer.java",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/trench_worm_biome_modifier.json",
+          "src/main/resources/assets/uranium/items/trench_worm_spawn_egg.json",
+          "src/main/resources/assets/uranium/models/item/trench_worm_spawn_egg.json"
+        ]
+      },
+      "path": "~/mob/wasteland/trench_worm"
+    },
+    {
+      "name": "AshBearAttackSwipe",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "ash_bear_attack_swipe",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/AshBearAttackSwipeProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/ash_bear"
+    },
+    {
+      "name": "AshBearRoar",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "ash_bear_roar",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/AshBearRoarProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/ash_bear"
+    },
+    {
+      "name": "AshBear",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "ash_bear",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/client/renderer/AshBearRenderer.java",
+          "src/main/resources/assets/uranium/items/ash_bear_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/AshBearEntity.java",
+          "src/main/resources/assets/uranium/models/item/ash_bear_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/ash_bear_biome_modifier.json"
+        ]
+      },
+      "path": "~/mob/wasteland/ash_bear"
+    },
+    {
+      "name": "LampMothDust",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "lamp_moth_dust",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/LampMothDustProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/lamp_moth"
+    },
+    {
+      "name": "LampMoth",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "lamp_moth",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/entity/LampMothEntity.java",
+          "src/main/java/net/mcreator/uranium/client/renderer/LampMothRenderer.java",
+          "src/main/resources/assets/uranium/items/lamp_moth_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/lamp_moth_biome_modifier.json",
+          "src/main/resources/assets/uranium/models/item/lamp_moth_spawn_egg.json"
+        ]
+      },
+      "path": "~/mob/wasteland/lamp_moth"
+    },
+    {
+      "name": "SumpRatAttackBite",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "sump_rat_attack_bite",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/SumpRatAttackBiteProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/sump_rat"
+    },
+    {
+      "name": "SumpRatLoot",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "sump_rat_loot",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/SumpRatLootProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/sump_rat"
+    },
+    {
+      "name": "SumpRat",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "sump_rat",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/client/renderer/SumpRatRenderer.java",
+          "src/main/resources/assets/uranium/models/item/sump_rat_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/SumpRatEntity.java",
+          "src/main/resources/assets/uranium/items/sump_rat_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/sump_rat_biome_modifier.json"
+        ]
+      },
+      "path": "~/mob/wasteland/sump_rat"
+    },
+    {
+      "name": "CableCentipedeAttackBite",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "cable_centipede_attack_bite",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/CableCentipedeAttackBiteProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/cable_centipede"
+    },
+    {
+      "name": "CableCentipedeArc",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "cable_centipede_arc",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/CableCentipedeArcProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/cable_centipede"
+    },
+    {
+      "name": "CableCentipede",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "cable_centipede",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/cable_centipede_spawn_egg.json",
+          "src/main/resources/assets/uranium/models/item/cable_centipede_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/CableCentipedeRenderer.java",
+          "src/main/java/net/mcreator/uranium/entity/CableCentipedeEntity.java",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/cable_centipede_biome_modifier.json"
+        ]
+      },
+      "path": "~/mob/wasteland/cable_centipede"
+    },
+    {
+      "name": "SurveyDroneScan",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "survey_drone_scan",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/SurveyDroneScanProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/survey_drone"
+    },
+    {
+      "name": "SurveyDroneAlarm",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "survey_drone_alarm",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/SurveyDroneAlarmProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/survey_drone"
+    },
+    {
+      "name": "SurveyDrone",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "survey_drone",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/entity/SurveyDroneEntity.java",
+          "src/main/resources/assets/uranium/models/item/survey_drone_spawn_egg.json",
+          "src/main/resources/assets/uranium/items/survey_drone_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/survey_drone_biome_modifier.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/SurveyDroneRenderer.java"
+        ]
+      },
+      "path": "~/mob/wasteland/survey_drone"
+    },
+    {
+      "name": "RoofRoverAttackRam",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "roof_rover_attack_ram",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/RoofRoverAttackRamProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/roof_rover"
+    },
+    {
+      "name": "RoofRoverPlow",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "roof_rover_plow",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/RoofRoverPlowProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/roof_rover"
+    },
+    {
+      "name": "RoofRoverOverheat",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "roof_rover_overheat",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/RoofRoverOverheatProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/roof_rover"
+    },
+    {
+      "name": "RoofRover",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "roof_rover",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/neoforge/biome_modifier/roof_rover_biome_modifier.json",
+          "src/main/resources/assets/uranium/items/roof_rover_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/RoofRoverRenderer.java",
+          "src/main/resources/assets/uranium/models/item/roof_rover_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/RoofRoverEntity.java"
+        ]
+      },
+      "path": "~/mob/wasteland/roof_rover"
+    },
+    {
+      "name": "LeadGolemAttackPunch",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "lead_golem_attack_punch",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/LeadGolemAttackPunchProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/lead_golem"
+    },
+    {
+      "name": "LeadGolemBow",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "lead_golem_bow",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/LeadGolemBowProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/lead_golem"
+    },
+    {
+      "name": "LeadGolem",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "lead_golem",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/lead_golem_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/LeadGolemRenderer.java",
+          "src/main/java/net/mcreator/uranium/entity/LeadGolemEntity.java",
+          "src/main/resources/assets/uranium/items/lead_golem_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/lead_golem_biome_modifier.json"
+        ]
+      },
+      "path": "~/mob/wasteland/lead_golem"
+    },
+    {
+      "name": "GlassSnailHide",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "glass_snail_hide",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/GlassSnailHideProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/glass_snail"
+    },
+    {
+      "name": "GlassSnail",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "glass_snail",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/entity/GlassSnailEntity.java",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/glass_snail_biome_modifier.json",
+          "src/main/resources/assets/uranium/models/item/glass_snail_spawn_egg.json",
+          "src/main/resources/assets/uranium/items/glass_snail_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/GlassSnailRenderer.java"
+        ]
+      },
+      "path": "~/mob/wasteland/glass_snail"
+    },
+    {
+      "name": "SarcophagusTortoiseAttackStomp",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "sarcophagus_tortoise_attack_stomp",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/SarcophagusTortoiseAttackStompProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/sarcophagus_tortoise"
+    },
+    {
+      "name": "SarcophagusTortoiseTuck",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "sarcophagus_tortoise_tuck",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/SarcophagusTortoiseTuckProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/sarcophagus_tortoise"
+    },
+    {
+      "name": "SarcophagusTortoise",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "sarcophagus_tortoise",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/client/renderer/SarcophagusTortoiseRenderer.java",
+          "src/main/resources/assets/uranium/items/sarcophagus_tortoise_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/SarcophagusTortoiseEntity.java",
+          "src/main/resources/assets/uranium/models/item/sarcophagus_tortoise_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/sarcophagus_tortoise_biome_modifier.json"
+        ]
+      },
+      "path": "~/mob/wasteland/sarcophagus_tortoise"
+    },
+    {
+      "name": "PlasmaMosquitoAttackDrain",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plasma_mosquito_attack_drain",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/PlasmaMosquitoAttackDrainProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/plasma_mosquito"
+    },
+    {
+      "name": "PlasmaMosquito",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plasma_mosquito",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/neoforge/biome_modifier/plasma_mosquito_biome_modifier.json",
+          "src/main/java/net/mcreator/uranium/entity/PlasmaMosquitoEntity.java",
+          "src/main/resources/assets/uranium/models/item/plasma_mosquito_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/PlasmaMosquitoRenderer.java",
+          "src/main/resources/assets/uranium/items/plasma_mosquito_spawn_egg.json"
+        ]
+      },
+      "path": "~/mob/wasteland/plasma_mosquito"
+    },
+    {
+      "name": "SporePufferSwell",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "spore_puffer_swell",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/SporePufferSwellProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/spore_puffer"
+    },
+    {
+      "name": "SporePuffer",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "spore_puffer",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/entity/SporePufferEntity.java",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/spore_puffer_biome_modifier.json",
+          "src/main/resources/assets/uranium/items/spore_puffer_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/SporePufferRenderer.java",
+          "src/main/resources/assets/uranium/models/item/spore_puffer_spawn_egg.json"
+        ]
+      },
+      "path": "~/mob/wasteland/spore_puffer"
+    },
+    {
+      "name": "TripodHenLay",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "tripod_hen_lay",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/TripodHenLayProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/tripod_hen"
+    },
+    {
+      "name": "TripodHen",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "tripod_hen",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/tripod_hen_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/TripodHenEntity.java",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/tripod_hen_biome_modifier.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/TripodHenRenderer.java",
+          "src/main/resources/assets/uranium/models/item/tripod_hen_spawn_egg.json"
+        ]
+      },
+      "path": "~/mob/wasteland/tripod_hen"
+    },
+    {
+      "name": "IodineGoatAttackButt",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "iodine_goat_attack_butt",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/IodineGoatAttackButtProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/iodine_goat"
+    },
+    {
+      "name": "IodineGoatRam",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "iodine_goat_ram",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/IodineGoatRamProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/iodine_goat"
+    },
+    {
+      "name": "IodineGoat",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "iodine_goat",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/entity/IodineGoatEntity.java",
+          "src/main/java/net/mcreator/uranium/client/renderer/IodineGoatRenderer.java",
+          "src/main/resources/assets/uranium/items/iodine_goat_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/iodine_goat_biome_modifier.json",
+          "src/main/resources/assets/uranium/models/item/iodine_goat_spawn_egg.json"
+        ]
+      },
+      "path": "~/mob/wasteland/iodine_goat"
+    },
+    {
+      "name": "YellowcakeSlimeAttackSlam",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "yellowcake_slime_attack_slam",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/YellowcakeSlimeAttackSlamProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/yellowcake_slime"
+    },
+    {
+      "name": "YellowcakeSlime",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "yellowcake_slime",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/entity/YellowcakeSlimeEntity.java",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/yellowcake_slime_biome_modifier.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/YellowcakeSlimeRenderer.java",
+          "src/main/resources/assets/uranium/models/item/yellowcake_slime_spawn_egg.json",
+          "src/main/resources/assets/uranium/items/yellowcake_slime_spawn_egg.json"
+        ]
+      },
+      "path": "~/mob/wasteland/yellowcake_slime"
+    },
+    {
+      "name": "ScalpelMantisAttackSlash",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "scalpel_mantis_attack_slash",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ScalpelMantisAttackSlashProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/scalpel_mantis"
+    },
+    {
+      "name": "ScalpelMantisDash",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "scalpel_mantis_dash",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ScalpelMantisDashProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/scalpel_mantis"
+    },
+    {
+      "name": "ScalpelMantis",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "scalpel_mantis",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/scalpel_mantis_spawn_egg.json",
+          "src/main/resources/assets/uranium/models/item/scalpel_mantis_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/ScalpelMantisEntity.java",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/scalpel_mantis_biome_modifier.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/ScalpelMantisRenderer.java"
+        ]
+      },
+      "path": "~/mob/wasteland/scalpel_mantis"
+    },
+    {
+      "name": "ShardRollerAttackBurst",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "shard_roller_attack_burst",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ShardRollerAttackBurstProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/shard_roller"
+    },
+    {
+      "name": "ShardRollerSpin",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "shard_roller_spin",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/ShardRollerSpinProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/shard_roller"
+    },
+    {
+      "name": "ShardRoller",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "shard_roller",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/shard_roller_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/ShardRollerEntity.java",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/shard_roller_biome_modifier.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/ShardRollerRenderer.java",
+          "src/main/resources/assets/uranium/models/item/shard_roller_spawn_egg.json"
+        ]
+      },
+      "path": "~/mob/wasteland/shard_roller"
+    },
+    {
+      "name": "HauntedGloveboxAttackSlap",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "haunted_glovebox_attack_slap",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/HauntedGloveboxAttackSlapProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/haunted_glovebox"
+    },
+    {
+      "name": "HauntedGloveboxGrab",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "haunted_glovebox_grab",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/HauntedGloveboxGrabProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/haunted_glovebox"
+    },
+    {
+      "name": "HauntedGlovebox",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "haunted_glovebox",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/haunted_glovebox_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/HauntedGloveboxEntity.java",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/haunted_glovebox_biome_modifier.json",
+          "src/main/resources/assets/uranium/items/haunted_glovebox_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/HauntedGloveboxRenderer.java"
+        ]
+      },
+      "path": "~/mob/wasteland/haunted_glovebox"
+    },
+    {
+      "name": "TowerStriderAttackStomp",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "tower_strider_attack_stomp",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/TowerStriderAttackStompProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/tower_strider"
+    },
+    {
+      "name": "TowerStriderVent",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "tower_strider_vent",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/TowerStriderVentProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/tower_strider"
+    },
+    {
+      "name": "TowerStrider",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "tower_strider",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/entity/TowerStriderEntity.java",
+          "src/main/java/net/mcreator/uranium/client/renderer/TowerStriderRenderer.java",
+          "src/main/resources/assets/uranium/models/item/tower_strider_spawn_egg.json",
+          "src/main/resources/assets/uranium/items/tower_strider_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/tower_strider_biome_modifier.json"
+        ]
+      },
+      "path": "~/mob/wasteland/tower_strider"
+    },
+    {
+      "name": "UraniumWasteland",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_wasteland",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumWasteland.java"
+        ]
+      },
+      "path": "~/mob/wasteland"
+    },
+    {
+      "name": "UraniumWastelandMore",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_wasteland_more",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumWastelandMore.java"
+        ]
+      },
+      "path": "~/mob/wasteland"
+    },
+    {
+      "name": "ServerRack",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "server_rack",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/blockstates/server_rack.json",
+          "src/main/resources/data/uranium/loot_table/blocks/server_rack.json",
+          "src/main/resources/assets/uranium/models/item/server_rack.json",
+          "src/main/resources/assets/uranium/models/block/server_rack_0.json",
+          "src/main/java/net/mcreator/uranium/block/ServerRackBlock.java",
+          "src/main/resources/assets/uranium/items/server_rack.json",
+          "src/main/resources/assets/uranium/models/block/server_rack_1.json",
+          "src/main/resources/assets/uranium/models/block/server_rack.json",
+          "src/main/java/net/mcreator/uranium/block/entity/ServerRackBlockEntity.java"
+        ]
+      },
+      "path": "~/computing/climatisation"
+    },
+    {
+      "name": "ClimateIndoorUnit",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "climate_indoor_unit",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/climate_indoor_unit.json",
+          "src/main/java/net/mcreator/uranium/block/entity/ClimateIndoorUnitBlockEntity.java",
+          "src/main/java/net/mcreator/uranium/block/ClimateIndoorUnitBlock.java",
+          "src/main/resources/assets/uranium/blockstates/climate_indoor_unit.json",
+          "src/main/resources/assets/uranium/models/item/climate_indoor_unit.json",
+          "src/main/resources/assets/uranium/models/block/climate_indoor_unit_0.json",
+          "src/main/resources/data/uranium/loot_table/blocks/climate_indoor_unit.json",
+          "src/main/resources/assets/uranium/models/block/climate_indoor_unit.json",
+          "src/main/resources/assets/uranium/models/block/climate_indoor_unit_1.json"
+        ]
+      },
+      "path": "~/computing/climatisation"
+    },
+    {
+      "name": "ClimateOutdoorUnit",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "climate_outdoor_unit",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/ClimateOutdoorUnitBlock.java",
+          "src/main/resources/assets/uranium/blockstates/climate_outdoor_unit.json",
+          "src/main/resources/assets/uranium/models/block/climate_outdoor_unit_0.json",
+          "src/main/resources/data/uranium/loot_table/blocks/climate_outdoor_unit.json",
+          "src/main/resources/assets/uranium/models/block/climate_outdoor_unit_1.json",
+          "src/main/java/net/mcreator/uranium/block/entity/ClimateOutdoorUnitBlockEntity.java",
+          "src/main/resources/assets/uranium/items/climate_outdoor_unit.json",
+          "src/main/resources/assets/uranium/models/item/climate_outdoor_unit.json",
+          "src/main/resources/assets/uranium/models/block/climate_outdoor_unit.json"
+        ]
+      },
+      "path": "~/computing/climatisation"
+    },
+    {
+      "name": "ClimatePanel",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "climate_panel",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/climate_panel.json",
+          "src/main/java/net/mcreator/uranium/block/entity/ClimatePanelBlockEntity.java",
+          "src/main/resources/assets/uranium/models/item/climate_panel.json",
+          "src/main/resources/assets/uranium/models/block/climate_panel.json",
+          "src/main/resources/assets/uranium/items/climate_panel.json",
+          "src/main/resources/assets/uranium/blockstates/climate_panel.json",
+          "src/main/java/net/mcreator/uranium/block/ClimatePanelBlock.java"
+        ]
+      },
+      "path": "~/computing/climatisation"
+    },
+    {
+      "name": "RefrigerantLine",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "refrigerant_line",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/block/refrigerant_line.json",
+          "src/main/resources/data/uranium/loot_table/blocks/refrigerant_line.json",
+          "src/main/resources/assets/uranium/models/item/refrigerant_line.json",
+          "src/main/resources/assets/uranium/items/refrigerant_line.json",
+          "src/main/resources/assets/uranium/blockstates/refrigerant_line.json",
+          "src/main/java/net/mcreator/uranium/block/RefrigerantLineBlock.java"
+        ]
+      },
+      "path": "~/computing/climatisation/liaison"
+    },
+    {
+      "name": "RefrigerantLineS",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "refrigerant_line_s",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/RefrigerantLineSBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/refrigerant_line_s.json",
+          "src/main/resources/assets/uranium/blockstates/refrigerant_line_s.json",
+          "src/main/resources/assets/uranium/models/block/refrigerant_line_s.json"
+        ]
+      },
+      "path": "~/computing/climatisation/liaison"
+    },
+    {
+      "name": "RefrigerantLineNS",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "refrigerant_line_ns",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/blockstates/refrigerant_line_ns.json",
+          "src/main/resources/assets/uranium/models/block/refrigerant_line_ns.json",
+          "src/main/resources/data/uranium/loot_table/blocks/refrigerant_line_ns.json",
+          "src/main/java/net/mcreator/uranium/block/RefrigerantLineNSBlock.java"
+        ]
+      },
+      "path": "~/computing/climatisation/liaison"
+    },
+    {
+      "name": "RefrigerantLineED",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "refrigerant_line_ed",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/refrigerant_line_ed.json",
+          "src/main/java/net/mcreator/uranium/block/RefrigerantLineEDBlock.java",
+          "src/main/resources/assets/uranium/blockstates/refrigerant_line_ed.json",
+          "src/main/resources/assets/uranium/models/block/refrigerant_line_ed.json"
+        ]
+      },
+      "path": "~/computing/climatisation/liaison"
+    },
+    {
+      "name": "RefrigerantLineWU",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "refrigerant_line_wu",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/block/refrigerant_line_wu.json",
+          "src/main/resources/data/uranium/loot_table/blocks/refrigerant_line_wu.json",
+          "src/main/resources/assets/uranium/blockstates/refrigerant_line_wu.json",
+          "src/main/java/net/mcreator/uranium/block/RefrigerantLineWUBlock.java"
+        ]
+      },
+      "path": "~/computing/climatisation/liaison"
+    },
+    {
+      "name": "RefrigerantLineNED",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "refrigerant_line_ned",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/refrigerant_line_ned.json",
+          "src/main/resources/assets/uranium/blockstates/refrigerant_line_ned.json",
+          "src/main/java/net/mcreator/uranium/block/RefrigerantLineNEDBlock.java",
+          "src/main/resources/assets/uranium/models/block/refrigerant_line_ned.json"
+        ]
+      },
+      "path": "~/computing/climatisation/liaison"
+    },
+    {
+      "name": "RefrigerantLineSEW",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "refrigerant_line_sew",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/refrigerant_line_sew.json",
+          "src/main/java/net/mcreator/uranium/block/RefrigerantLineSEWBlock.java",
+          "src/main/resources/assets/uranium/models/block/refrigerant_line_sew.json",
+          "src/main/resources/assets/uranium/blockstates/refrigerant_line_sew.json"
+        ]
+      },
+      "path": "~/computing/climatisation/liaison"
+    },
+    {
+      "name": "RefrigerantLineSWU",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "refrigerant_line_swu",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/RefrigerantLineSWUBlock.java",
+          "src/main/resources/assets/uranium/blockstates/refrigerant_line_swu.json",
+          "src/main/resources/assets/uranium/models/block/refrigerant_line_swu.json",
+          "src/main/resources/data/uranium/loot_table/blocks/refrigerant_line_swu.json"
+        ]
+      },
+      "path": "~/computing/climatisation/liaison"
+    },
+    {
+      "name": "RefrigerantLineSUD",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "refrigerant_line_sud",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/blockstates/refrigerant_line_sud.json",
+          "src/main/resources/assets/uranium/models/block/refrigerant_line_sud.json",
+          "src/main/resources/data/uranium/loot_table/blocks/refrigerant_line_sud.json",
+          "src/main/java/net/mcreator/uranium/block/RefrigerantLineSUDBlock.java"
+        ]
+      },
+      "path": "~/computing/climatisation/liaison"
+    },
+    {
+      "name": "RefrigerantLineNSEU",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "refrigerant_line_nseu",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/blockstates/refrigerant_line_nseu.json",
+          "src/main/resources/data/uranium/loot_table/blocks/refrigerant_line_nseu.json",
+          "src/main/java/net/mcreator/uranium/block/RefrigerantLineNSEUBlock.java",
+          "src/main/resources/assets/uranium/models/block/refrigerant_line_nseu.json"
+        ]
+      },
+      "path": "~/computing/climatisation/liaison"
+    },
+    {
+      "name": "RefrigerantLineNSWD",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "refrigerant_line_nswd",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/refrigerant_line_nswd.json",
+          "src/main/java/net/mcreator/uranium/block/RefrigerantLineNSWDBlock.java",
+          "src/main/resources/assets/uranium/blockstates/refrigerant_line_nswd.json",
+          "src/main/resources/assets/uranium/models/block/refrigerant_line_nswd.json"
+        ]
+      },
+      "path": "~/computing/climatisation/liaison"
+    },
+    {
+      "name": "RefrigerantLineEWUD",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "refrigerant_line_ewud",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/refrigerant_line_ewud.json",
+          "src/main/java/net/mcreator/uranium/block/RefrigerantLineEWUDBlock.java",
+          "src/main/resources/assets/uranium/blockstates/refrigerant_line_ewud.json",
+          "src/main/resources/assets/uranium/models/block/refrigerant_line_ewud.json"
+        ]
+      },
+      "path": "~/computing/climatisation/liaison"
+    },
+    {
+      "name": "RefrigerantLineSEWUD",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "refrigerant_line_sewud",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/RefrigerantLineSEWUDBlock.java",
+          "src/main/resources/assets/uranium/models/block/refrigerant_line_sewud.json",
+          "src/main/resources/data/uranium/loot_table/blocks/refrigerant_line_sewud.json",
+          "src/main/resources/assets/uranium/blockstates/refrigerant_line_sewud.json"
+        ]
+      },
+      "path": "~/computing/climatisation/liaison"
+    },
+    {
+      "name": "RefrigerantLineNSEWUD",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "refrigerant_line_nsewud",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/blockstates/refrigerant_line_nsewud.json",
+          "src/main/resources/data/uranium/loot_table/blocks/refrigerant_line_nsewud.json",
+          "src/main/resources/assets/uranium/models/block/refrigerant_line_nsewud.json",
+          "src/main/java/net/mcreator/uranium/block/RefrigerantLineNSEWUDBlock.java"
+        ]
+      },
+      "path": "~/computing/climatisation/liaison"
+    },
+    {
+      "name": "ClimateRemote",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "climate_remote",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/climate_remote.json",
+          "src/main/resources/assets/uranium/items/climate_remote.json",
+          "src/main/java/net/mcreator/uranium/item/ClimateRemoteItem.java"
+        ]
+      },
+      "path": "~/computing/climatisation"
+    },
+    {
+      "name": "UraniumClimate",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_climate",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumClimate.java"
+        ]
+      },
+      "path": "~/computing/climatisation"
+    },
+    {
+      "name": "UraniumClimateR32",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_climate_r32",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumClimateR32.java"
+        ]
+      },
+      "path": "~/computing/climatisation"
+    },
+    {
+      "name": "UraniumClimateClient",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_climate_client",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumClimateClient.java"
+        ]
+      },
+      "path": "~/computing/climatisation"
+    },
+    {
+      "name": "DonarIdle",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "donar_idle",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DonarIdleProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "DonarPhaseOne",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "donar_phase_one",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DonarPhaseOneProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "DonarPhaseTwo",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "donar_phase_two",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DonarPhaseTwoProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "DonarAttackCombo",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "donar_attack_combo",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DonarAttackComboProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "DonarAttackThrow",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "donar_attack_throw",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DonarAttackThrowProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "DonarAttackLeap",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "donar_attack_leap",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DonarAttackLeapProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "DonarAttackBolts",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "donar_attack_bolts",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DonarAttackBoltsProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "DonarAttackRods",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "donar_attack_rods",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DonarAttackRodsProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "DonarAttackSpin",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "donar_attack_spin",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DonarAttackSpinProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "DonarAttackStorm",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "donar_attack_storm",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DonarAttackStormProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "DonarAttackClap",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "donar_attack_clap",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DonarAttackClapProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "DonarDash",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "donar_dash",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DonarDashProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "DonarPhaseChange",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "donar_phase_change",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DonarPhaseChangeProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "DonarStagger",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "donar_stagger",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DonarStaggerProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "DonarIntro",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "donar_intro",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DonarIntroProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "DonarDeath",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "donar_death",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DonarDeathProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "VesperIdle",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vesper_idle",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/VesperIdleProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/vesper"
+    },
+    {
+      "name": "VesperPhaseOne",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vesper_phase_one",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/VesperPhaseOneProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/vesper"
+    },
+    {
+      "name": "VesperPhaseTwo",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vesper_phase_two",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/VesperPhaseTwoProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/vesper"
+    },
+    {
+      "name": "VesperShade",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vesper_shade",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/VesperShadeProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/vesper"
+    },
+    {
+      "name": "VesperAttackFlurry",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vesper_attack_flurry",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/VesperAttackFlurryProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/vesper"
+    },
+    {
+      "name": "VesperAttackDashes",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vesper_attack_dashes",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/VesperAttackDashesProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/vesper"
+    },
+    {
+      "name": "VesperAttackFan",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vesper_attack_fan",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/VesperAttackFanProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/vesper"
+    },
+    {
+      "name": "VesperAttackVials",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vesper_attack_vials",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/VesperAttackVialsProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/vesper"
+    },
+    {
+      "name": "VesperAttackVanish",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vesper_attack_vanish",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/VesperAttackVanishProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/vesper"
+    },
+    {
+      "name": "VesperAttackWaltz",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vesper_attack_waltz",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/VesperAttackWaltzProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/vesper"
+    },
+    {
+      "name": "VesperAttackDoubles",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vesper_attack_doubles",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/VesperAttackDoublesProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/vesper"
+    },
+    {
+      "name": "VesperAttackFinale",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vesper_attack_finale",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/VesperAttackFinaleProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/vesper"
+    },
+    {
+      "name": "VesperStep",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vesper_step",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/VesperStepProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/vesper"
+    },
+    {
+      "name": "VesperPhaseChange",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vesper_phase_change",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/VesperPhaseChangeProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/vesper"
+    },
+    {
+      "name": "VesperStagger",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vesper_stagger",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/VesperStaggerProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/vesper"
+    },
+    {
+      "name": "VesperIntro",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vesper_intro",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/VesperIntroProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/vesper"
+    },
+    {
+      "name": "VesperDeath",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vesper_death",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/VesperDeathProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/vesper"
+    },
+    {
+      "name": "Vesper",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vesper",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/vesper_spawn_egg.json",
+          "src/main/resources/assets/uranium/models/item/vesper_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/VesperEntity.java",
+          "src/main/java/net/mcreator/uranium/client/renderer/VesperRenderer.java"
+        ]
+      },
+      "path": "~/mob/vesper"
+    },
+    {
+      "name": "MaskedInvitation",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "masked_invitation",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/MaskedInvitationItem.java",
+          "src/main/resources/assets/uranium/items/masked_invitation.json",
+          "src/main/resources/assets/uranium/models/item/masked_invitation.json"
+        ]
+      },
+      "path": "~/mob/vesper"
+    },
+    {
+      "name": "AntidoteCharm",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "antidote_charm",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/antidote_charm.json",
+          "src/main/resources/assets/uranium/models/item/antidote_charm.json",
+          "src/main/java/net/mcreator/uranium/item/AntidoteCharmItem.java"
+        ]
+      },
+      "path": "~/mob/vesper"
+    },
+    {
+      "name": "VesperNeedle",
+      "type": "tool",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vesper_needle",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/VesperNeedleItem.java",
+          "src/main/resources/assets/uranium/items/vesper_needle.json",
+          "src/main/resources/assets/uranium/models/item/vesper_needle.json"
+        ]
+      },
+      "path": "~/mob/vesper"
+    },
+    {
+      "name": "DonarHammer",
+      "type": "tool",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "donar_hammer",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/donar_hammer.json",
+          "src/main/java/net/mcreator/uranium/item/DonarHammerItem.java",
+          "src/main/resources/assets/uranium/items/donar_hammer.json"
+        ]
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "MaskedInvitationRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "masked_invitation_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/masked_invitation_recipe.json"
+        ]
+      },
+      "path": "~/mob/vesper"
+    },
+    {
+      "name": "AdvDonar",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_donar",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_donar.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvMaskedInvitation",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_masked_invitation",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_masked_invitation.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvVesper",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_vesper",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_vesper.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "UraniumDonar",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_donar",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumDonar.java"
+        ]
+      },
+      "path": "~/mob/thorium_boss"
+    },
+    {
+      "name": "UraniumVesper",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_vesper",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumVesper.java"
+        ]
+      },
+      "path": "~/mob/vesper"
+    },
+    {
       "name": "Encapsulatingunitgui",
       "type": "gui",
       "compiles": true,
@@ -13137,6 +17269,20 @@
         "orlogar_phase1"
       ],
       "category": "music"
+    },
+    {
+      "name": "vesper_phase1",
+      "files": [
+        "vesper_phase1"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "vesper_phase2",
+      "files": [
+        "vesper_phase2"
+      ],
+      "category": "music"
     }
   ],
   "tag_elements": {
@@ -13191,6 +17337,60 @@
     ],
     "ITEMS:uranium:polonium_armor_repair_items": [
       "~PoloniumArmor@CUSTOM:Poloniumingot"
+    ],
+    "BLOCKS:minecraft:overworld_carver_replaceables": [
+      "~GroundZero@Blocks.AIR",
+      "~Radioactivewasteland@Blocks.GRAVEL",
+      "~Radioactivewasteland@Blocks.BASALT",
+      "~Radioactivewasteland@Blocks.TUFF",
+      "~Radioactivewasteland@Blocks.SANDSTONE#0",
+      "~Radioactivewasteland@Blocks.MUD",
+      "~Radioactivewasteland@Blocks.BLACKSTONE",
+      "~Radioactivewasteland@Blocks.STONE#0",
+      "~Radioactivewasteland@Blocks.DIRT#1",
+      "~Radioactivewasteland@Blocks.DIRT#0",
+      "~Radioactivewasteland@Blocks.GRASS",
+      "~Radioactivewasteland@Blocks.DIRT#2",
+      "CUSTOM:MutantMycelium",
+      "CUSTOM:ContaminatedDirt",
+      "CUSTOM:YellowcakeDustBlock",
+      "CUSTOM:FalloutAsh",
+      "CUSTOM:ScorchedSand",
+      "CUSTOM:Trinitite",
+      "CUSTOM:CoriumCrust"
+    ],
+    "BLOCKS:minecraft:supports_vegetation": [
+      "CUSTOM:MutantMycelium",
+      "CUSTOM:ContaminatedDirt",
+      "CUSTOM:YellowcakeDustBlock",
+      "CUSTOM:FalloutAsh",
+      "CUSTOM:ScorchedSand"
+    ],
+    "BLOCKS:minecraft:supports_dry_vegetation": [
+      "CUSTOM:MutantMycelium",
+      "CUSTOM:ContaminatedDirt",
+      "CUSTOM:YellowcakeDustBlock",
+      "CUSTOM:FalloutAsh",
+      "CUSTOM:ScorchedSand",
+      "CUSTOM:Trinitite"
+    ],
+    "BLOCKS:minecraft:spruce_logs": [
+      "CUSTOM:IrradiatedPineLog"
+    ],
+    "BLOCKS:minecraft:dirt": [
+      "CUSTOM:ContaminatedDirt"
+    ],
+    "ITEMS:minecraft:spruce_logs": [
+      "CUSTOM:IrradiatedPineLog"
+    ],
+    "BLOCKS:minecraft:mineable/shovel": [
+      "~Oilsand@CUSTOM:Oilsand",
+      "~Monazitesand@CUSTOM:Monazitesand",
+      "~MutantMycelium@CUSTOM:MutantMycelium",
+      "~ContaminatedDirt@CUSTOM:ContaminatedDirt",
+      "~YellowcakeDustBlock@CUSTOM:YellowcakeDustBlock",
+      "~FalloutAsh@CUSTOM:FalloutAsh",
+      "~ScorchedSand@CUSTOM:ScorchedSand"
     ],
     "BLOCKS:minecraft:mineable/pickaxe": [
       "~Plutoniumfoundry@CUSTOM:Plutoniumfoundry",
@@ -13297,7 +17497,62 @@
       "~Grossebatterie@CUSTOM:Grossebatterie",
       "~Blockdeplomb@CUSTOM:Blockdeplomb",
       "~Rawuranium@CUSTOM:Rawuranium",
-      "~Centrifuge@CUSTOM:Centrifuge"
+      "~Centrifuge@CUSTOM:Centrifuge",
+      "~RefrigerantLineNSEWUD@CUSTOM:RefrigerantLineNSEWUD",
+      "~RefrigerantLineSEWUD@CUSTOM:RefrigerantLineSEWUD",
+      "~RefrigerantLineEWUD@CUSTOM:RefrigerantLineEWUD",
+      "~RefrigerantLineNSWD@CUSTOM:RefrigerantLineNSWD",
+      "~RefrigerantLineNSEU@CUSTOM:RefrigerantLineNSEU",
+      "~RefrigerantLineSUD@CUSTOM:RefrigerantLineSUD",
+      "~RefrigerantLineSWU@CUSTOM:RefrigerantLineSWU",
+      "~RefrigerantLineSEW@CUSTOM:RefrigerantLineSEW",
+      "~RefrigerantLineNED@CUSTOM:RefrigerantLineNED",
+      "~RefrigerantLineWU@CUSTOM:RefrigerantLineWU",
+      "~RefrigerantLineED@CUSTOM:RefrigerantLineED",
+      "~RefrigerantLineNS@CUSTOM:RefrigerantLineNS",
+      "~RefrigerantLineS@CUSTOM:RefrigerantLineS",
+      "~RefrigerantLine@CUSTOM:RefrigerantLine",
+      "~ClimatePanel@CUSTOM:ClimatePanel",
+      "~ClimateOutdoorUnit@CUSTOM:ClimateOutdoorUnit",
+      "~ClimateIndoorUnit@CUSTOM:ClimateIndoorUnit",
+      "~ServerRack@CUSTOM:ServerRack",
+      "~WarningLight@CUSTOM:WarningLight",
+      "~ControlPanel@CUSTOM:ControlPanel",
+      "~WasteDrum@CUSTOM:WasteDrum",
+      "~RustedMetal@CUSTOM:RustedMetal",
+      "~HazardConcrete@CUSTOM:HazardConcrete",
+      "~WeatheredConcrete@CUSTOM:WeatheredConcrete",
+      "~CoriumCrust@CUSTOM:CoriumCrust",
+      "~Trinitite@CUSTOM:Trinitite"
+    ],
+    "BLOCKS:minecraft:mineable/axe": [
+      "~IrradiatedPineLog@CUSTOM:IrradiatedPineLog",
+      "~VioletMushroomCap@CUSTOM:VioletMushroomCap",
+      "~MutantMushroomCap@CUSTOM:MutantMushroomCap"
+    ],
+    "BLOCKS:minecraft:mineable/hoe": [
+      "~RedPineNeedles@CUSTOM:RedPineNeedles"
+    ],
+    "BIOMES:minecraft:has_structure/mineshaft": [
+      "~Sulfuricwasteland@CUSTOM:Sulfuricwasteland",
+      "~WasteCaverns@CUSTOM:WasteCaverns",
+      "~CoolantMarsh@CUSTOM:CoolantMarsh",
+      "~DeadCity@CUSTOM:DeadCity",
+      "~CoriumBadlands@CUSTOM:CoriumBadlands",
+      "~NuclearWinter@CUSTOM:NuclearWinter",
+      "~MutantGrove@CUSTOM:MutantGrove",
+      "~YellowcakeFlats@CUSTOM:YellowcakeFlats",
+      "~TrinititeDesert@CUSTOM:TrinititeDesert",
+      "~RedForest@CUSTOM:RedForest"
+    ],
+    "ITEMS:minecraft:swords": [
+      "~MinuteHand@CUSTOM:MinuteHand",
+      "~SlotinScrewdriver@CUSTOM:SlotinScrewdriver",
+      "~VaelkorGreatsword@CUSTOM:VaelkorGreatsword",
+      "~PoloniumSword@CUSTOM:PoloniumSword",
+      "~UraniumSword@CUSTOM:UraniumSword",
+      "~DonarHammer@CUSTOM:DonarHammer",
+      "~VesperNeedle@CUSTOM:VesperNeedle"
     ],
     "BLOCKS:minecraft:needs_iron_tool": [
       "~Plutoniumfoundry@CUSTOM:Plutoniumfoundry",
@@ -13334,21 +17589,11 @@
     "ENTITIES:minecraft:aquatic": [
       "~Poissonchatte@CUSTOM:Poissonchatte"
     ],
-    "BIOMES:minecraft:has_structure/mineshaft": [
-      "~Sulfuricwasteland@CUSTOM:Sulfuricwasteland"
-    ],
     "BIOMES:minecraft:has_structure/mineshaft_mesa": [
       "~Sulfuricwasteland@CUSTOM:Sulfuricwasteland"
     ],
     "BIOMES:minecraft:has_structure/nether_fossil": [
       "~Sulfuricwasteland@CUSTOM:Sulfuricwasteland"
-    ],
-    "BLOCKS:minecraft:overworld_carver_replaceables": [
-      "~GroundZero@Blocks.GRAVEL",
-      "~GroundZero@Blocks.AIR",
-      "~GroundZero@Blocks.STONE#0",
-      "~Radioactivewasteland@Blocks.DIRT#0",
-      "~Radioactivewasteland@Blocks.GRASS"
     ],
     "ITEMS:minecraft:enchantable/durability": [
       "~SteelHammer@CUSTOM:SteelHammer"
@@ -13360,13 +17605,6 @@
     "ITEMS:minecraft:axes": [
       "~PoloniumAxe@CUSTOM:PoloniumAxe",
       "~UraniumAxe@CUSTOM:UraniumAxe"
-    ],
-    "ITEMS:minecraft:swords": [
-      "~MinuteHand@CUSTOM:MinuteHand",
-      "~SlotinScrewdriver@CUSTOM:SlotinScrewdriver",
-      "~VaelkorGreatsword@CUSTOM:VaelkorGreatsword",
-      "~PoloniumSword@CUSTOM:PoloniumSword",
-      "~UraniumSword@CUSTOM:UraniumSword"
     ],
     "ITEMS:minecraft:shovels": [
       "~PoloniumShovel@CUSTOM:PoloniumShovel",
@@ -13412,10 +17650,6 @@
       "~Metallurgicalfurnace@CUSTOM:Metallurgicalfurnace",
       "~Leachingvat@CUSTOM:Leachingvat",
       "~ThoriumoreDeepslate@CUSTOM:ThoriumoreDeepslate"
-    ],
-    "BLOCKS:minecraft:mineable/shovel": [
-      "~Oilsand@CUSTOM:Oilsand",
-      "~Monazitesand@CUSTOM:Monazitesand"
     ],
     "ENCHANTMENTS:minecraft:tradeable": [
       "~LeadLining@CUSTOM:LeadLining",
@@ -13673,8 +17907,8 @@
       "item.uranium.invalidradiferouscapsule": "Invalid radiferous capsule",
       "item.uranium.rawradiumore": "Raw radium ore",
       "entity.uranium.crystalstag": "Crystal stag",
-      "item.uranium.thoriumboss_spawn_egg": "Reactodon Spawn Egg",
-      "entity.uranium.thoriumboss": "Reactodon",
+      "item.uranium.thoriumboss_spawn_egg": "Donar, the Thorium Thunderer Spawn Egg",
+      "entity.uranium.thoriumboss": "Donar, the Thorium Thunderer",
       "item.uranium.crystalstag_spawn_egg": "Crystal stag Spawn Egg",
       "item.uranium.motherboard": "Motherboard",
       "item.uranium.centralunit": "Central unit",
@@ -13960,7 +18194,7 @@
       "item.uranium.vaelkor_greatsword": "Vaelkor\u0027s Greatsword",
       "item.uranium.vaelkor_greatsword.description_0": "Right click: corium wave (4 s cooldown)",
       "item.uranium.fusion_beacon": "Fusion Beacon",
-      "item.uranium.fusion_beacon.description_0": "Use to leave for the Thorium-Uranium Link\u0027s chamber, with everyone in the circle.",
+      "item.uranium.fusion_beacon.description_0": "Use to leave for Donar\u0027s torus, with everyone in the circle.",
       "advancements.adv_vaelkor.title": "Meltdown Contained",
       "advancements.adv_vaelkor.descr": "Defeat Vaelkor and take his greatsword",
       "advancements.adv_meltdown_sigil.title": "Bad Idea",
@@ -14038,7 +18272,192 @@
       "enchantment.uranium.contamination": "Curse of Contamination",
       "enchantment.uranium.thermal_core": "Thermal Core",
       "enchantment.uranium.lead_lining": "Lead Lining",
-      "item.uranium.plutoniumfoundry": "Plutonium Foundry"
+      "item.uranium.plutoniumfoundry": "Plutonium Foundry",
+      "item.uranium.masked_invitation": "Masked Invitation",
+      "item.uranium.masked_invitation.description_0": "Use to leave for Vesper\u0027s salon, with everyone in the circle.",
+      "item.uranium.masked_invitation.description_1": "Bring armor and food. Do not drink anything.",
+      "item.uranium.antidote_charm": "Antidote Charm",
+      "item.uranium.antidote_charm.description_0": "Carry it: no poison, no wither,",
+      "item.uranium.antidote_charm.description_1": "and radiation slowly leaves you.",
+      "item.uranium.vesper_needle": "Vesper\u0027s Needle",
+      "item.uranium.vesper_needle.description_0": "Right click: vanish for 4 s, your next hit is a backstab (15 s cooldown)",
+      "item.uranium.donar_hammer": "Donar\u0027s Hammer",
+      "item.uranium.donar_hammer.description_0": "Right click: calls lightning where you look (5 s cooldown)",
+      "advancements.adv_donar.title": "Grounded",
+      "advancements.adv_donar.descr": "Defeat Donar and take his hammer",
+      "advancements.adv_masked_invitation.title": "You Were Expected",
+      "advancements.adv_masked_invitation.descr": "Craft a masked invitation",
+      "advancements.adv_vesper.title": "Antidote",
+      "advancements.adv_vesper.descr": "Defeat Vesper and take her needle",
+      "entity.uranium.vesper": "Vesper, the Silent Dose",
+      "item.uranium.vesper_spawn_egg": "Vesper, the Silent Dose Spawn Egg",
+      "block.uranium.server_rack": "Compute Rack",
+      "item.uranium.server_rack": "Compute Rack",
+      "block.uranium.climate_indoor_unit": "Indoor Cooling Unit",
+      "item.uranium.climate_indoor_unit": "Indoor Cooling Unit",
+      "block.uranium.climate_outdoor_unit": "Outdoor Condensing Unit",
+      "item.uranium.climate_outdoor_unit": "Outdoor Condensing Unit",
+      "block.uranium.climate_panel": "Climate Control Panel",
+      "item.uranium.climate_panel": "Climate Control Panel",
+      "block.uranium.refrigerant_line": "Refrigerant Line",
+      "item.uranium.refrigerant_line": "Refrigerant Line",
+      "block.uranium.refrigerant_line_s": "Refrigerant Line",
+      "item.uranium.refrigerant_line_s": "Refrigerant Line",
+      "block.uranium.refrigerant_line_ns": "Refrigerant Line",
+      "item.uranium.refrigerant_line_ns": "Refrigerant Line",
+      "block.uranium.refrigerant_line_ed": "Refrigerant Line",
+      "item.uranium.refrigerant_line_ed": "Refrigerant Line",
+      "block.uranium.refrigerant_line_wu": "Refrigerant Line",
+      "item.uranium.refrigerant_line_wu": "Refrigerant Line",
+      "block.uranium.refrigerant_line_ned": "Refrigerant Line",
+      "item.uranium.refrigerant_line_ned": "Refrigerant Line",
+      "block.uranium.refrigerant_line_sew": "Refrigerant Line",
+      "item.uranium.refrigerant_line_sew": "Refrigerant Line",
+      "block.uranium.refrigerant_line_swu": "Refrigerant Line",
+      "item.uranium.refrigerant_line_swu": "Refrigerant Line",
+      "block.uranium.refrigerant_line_sud": "Refrigerant Line",
+      "item.uranium.refrigerant_line_sud": "Refrigerant Line",
+      "block.uranium.refrigerant_line_nseu": "Refrigerant Line",
+      "item.uranium.refrigerant_line_nseu": "Refrigerant Line",
+      "block.uranium.refrigerant_line_nswd": "Refrigerant Line",
+      "item.uranium.refrigerant_line_nswd": "Refrigerant Line",
+      "block.uranium.refrigerant_line_ewud": "Refrigerant Line",
+      "item.uranium.refrigerant_line_ewud": "Refrigerant Line",
+      "block.uranium.refrigerant_line_sewud": "Refrigerant Line",
+      "item.uranium.refrigerant_line_sewud": "Refrigerant Line",
+      "block.uranium.refrigerant_line_nsewud": "Refrigerant Line",
+      "item.uranium.refrigerant_line_nsewud": "Refrigerant Line",
+      "item.uranium.climate_remote": "Climate Remote",
+      "entity.uranium.isotope_hound": "Isotope Hound",
+      "item.uranium.isotope_hound_spawn_egg": "Isotope Hound Spawn Egg",
+      "entity.uranium.waste_roach": "Waste Roach",
+      "item.uranium.waste_roach_spawn_egg": "Waste Roach Spawn Egg",
+      "entity.uranium.drum_crab": "Drum Crab",
+      "item.uranium.drum_crab_spawn_egg": "Drum Crab Spawn Egg",
+      "entity.uranium.lost_liquidator": "Lost Liquidator",
+      "item.uranium.lost_liquidator_spawn_egg": "Lost Liquidator Spawn Egg",
+      "entity.uranium.twin_vulture": "Twin Vulture",
+      "item.uranium.twin_vulture_spawn_egg": "Twin Vulture Spawn Egg",
+      "entity.uranium.elephant_foot": "Elephant\u0027s Foot",
+      "item.uranium.elephant_foot_spawn_egg": "Elephant\u0027s Foot Spawn Egg",
+      "entity.uranium.cherenkov_jelly": "Cherenkov Jelly",
+      "item.uranium.cherenkov_jelly_spawn_egg": "Cherenkov Jelly Spawn Egg",
+      "entity.uranium.radshroom": "Radshroom",
+      "item.uranium.radshroom_spawn_egg": "Radshroom Spawn Egg",
+      "entity.uranium.rod_scorpion": "Rod Scorpion",
+      "item.uranium.rod_scorpion_spawn_egg": "Rod Scorpion Spawn Egg",
+      "entity.uranium.unstable_nucleus": "Unstable Nucleus",
+      "item.uranium.unstable_nucleus_spawn_egg": "Unstable Nucleus Spawn Egg",
+      "entity.uranium.cesium_toad": "Cesium Toad",
+      "item.uranium.cesium_toad_spawn_egg": "Cesium Toad Spawn Egg",
+      "entity.uranium.radon_wraith": "Radon Wraith",
+      "item.uranium.radon_wraith_spawn_egg": "Radon Wraith Spawn Egg",
+      "entity.uranium.bone_seeker": "Bone Seeker",
+      "item.uranium.bone_seeker_spawn_egg": "Bone Seeker Spawn Egg",
+      "entity.uranium.tritium_firefly": "Tritium Firefly",
+      "item.uranium.tritium_firefly_spawn_egg": "Tritium Firefly Spawn Egg",
+      "entity.uranium.sunflower_sentinel": "Sunflower Sentinel",
+      "item.uranium.sunflower_sentinel_spawn_egg": "Sunflower Sentinel Spawn Egg",
+      "entity.uranium.red_pine": "Red Pine",
+      "item.uranium.red_pine_spawn_egg": "Red Pine Spawn Egg",
+      "entity.uranium.coolant_eel": "Coolant Eel",
+      "item.uranium.coolant_eel_spawn_egg": "Coolant Eel Spawn Egg",
+      "entity.uranium.wormwood_boar": "Wormwood Boar",
+      "item.uranium.wormwood_boar_spawn_egg": "Wormwood Boar Spawn Egg",
+      "entity.uranium.ashmane": "Ashmane",
+      "item.uranium.ashmane_spawn_egg": "Ashmane Spawn Egg",
+      "entity.uranium.control_spider": "Control Spider",
+      "item.uranium.control_spider_spawn_egg": "Control Spider Spawn Egg",
+      "entity.uranium.slag_mole": "Slag Mole",
+      "item.uranium.slag_mole_spawn_egg": "Slag Mole Spawn Egg",
+      "entity.uranium.trench_worm": "Trench Worm",
+      "item.uranium.trench_worm_spawn_egg": "Trench Worm Spawn Egg",
+      "entity.uranium.ash_bear": "Ash Bear",
+      "item.uranium.ash_bear_spawn_egg": "Ash Bear Spawn Egg",
+      "entity.uranium.lamp_moth": "Lamp Moth",
+      "item.uranium.lamp_moth_spawn_egg": "Lamp Moth Spawn Egg",
+      "entity.uranium.sump_rat": "Sump Rat",
+      "item.uranium.sump_rat_spawn_egg": "Sump Rat Spawn Egg",
+      "entity.uranium.cable_centipede": "Cable Centipede",
+      "item.uranium.cable_centipede_spawn_egg": "Cable Centipede Spawn Egg",
+      "entity.uranium.survey_drone": "Survey Drone",
+      "item.uranium.survey_drone_spawn_egg": "Survey Drone Spawn Egg",
+      "entity.uranium.roof_rover": "Roof Rover",
+      "item.uranium.roof_rover_spawn_egg": "Roof Rover Spawn Egg",
+      "entity.uranium.lead_golem": "Lead Golem",
+      "item.uranium.lead_golem_spawn_egg": "Lead Golem Spawn Egg",
+      "entity.uranium.glass_snail": "Glass Snail",
+      "item.uranium.glass_snail_spawn_egg": "Glass Snail Spawn Egg",
+      "entity.uranium.sarcophagus_tortoise": "Sarcophagus Tortoise",
+      "item.uranium.sarcophagus_tortoise_spawn_egg": "Sarcophagus Tortoise Spawn Egg",
+      "entity.uranium.plasma_mosquito": "Plasma Mosquito",
+      "item.uranium.plasma_mosquito_spawn_egg": "Plasma Mosquito Spawn Egg",
+      "entity.uranium.spore_puffer": "Spore Puffer",
+      "item.uranium.spore_puffer_spawn_egg": "Spore Puffer Spawn Egg",
+      "entity.uranium.tripod_hen": "Tripod Hen",
+      "item.uranium.tripod_hen_spawn_egg": "Tripod Hen Spawn Egg",
+      "entity.uranium.iodine_goat": "Iodine Goat",
+      "item.uranium.iodine_goat_spawn_egg": "Iodine Goat Spawn Egg",
+      "entity.uranium.yellowcake_slime": "Yellowcake Slime",
+      "item.uranium.yellowcake_slime_spawn_egg": "Yellowcake Slime Spawn Egg",
+      "entity.uranium.scalpel_mantis": "Scalpel Mantis",
+      "item.uranium.scalpel_mantis_spawn_egg": "Scalpel Mantis Spawn Egg",
+      "entity.uranium.shard_roller": "Shard Roller",
+      "item.uranium.shard_roller_spawn_egg": "Shard Roller Spawn Egg",
+      "entity.uranium.haunted_glovebox": "Haunted Glovebox",
+      "item.uranium.haunted_glovebox_spawn_egg": "Haunted Glovebox Spawn Egg",
+      "entity.uranium.tower_strider": "Tower Strider",
+      "item.uranium.tower_strider_spawn_egg": "Tower Strider Spawn Egg",
+      "block.uranium.scorched_sand": "Scorched Sand",
+      "block.uranium.trinitite": "Trinitite",
+      "block.uranium.fallout_ash": "Fallout Ash",
+      "block.uranium.yellowcake_dust_block": "Yellowcake Dust",
+      "block.uranium.corium_crust": "Corium Crust",
+      "block.uranium.contaminated_dirt": "Contaminated Dirt",
+      "block.uranium.mutant_mycelium": "Mutant Mycelium",
+      "block.uranium.mutant_mushroom_cap": "Mutant Mushroom Cap",
+      "block.uranium.violet_mushroom_cap": "Violet Mushroom Cap",
+      "block.uranium.weathered_concrete": "Weathered Concrete",
+      "block.uranium.hazard_concrete": "Hazard Concrete",
+      "block.uranium.rusted_metal": "Rusted Metal",
+      "block.uranium.waste_drum": "Waste Drum",
+      "block.uranium.control_panel": "Control Panel",
+      "block.uranium.warning_light": "Warning Light",
+      "block.uranium.red_pine_needles": "Red Pine Needles",
+      "block.uranium.irradiated_pine_log": "Irradiated Pine Log",
+      "block.uranium.glow_sprout": "Glow Sprout",
+      "block.uranium.coolant_reed": "Coolant Reed",
+      "block.uranium.ash_shrub": "Ash Shrub",
+      "biome.uranium.red_forest": "The Red Forest",
+      "biome.uranium.trinitite_desert": "Trinitite Desert",
+      "biome.uranium.yellowcake_flats": "Yellowcake Flats",
+      "biome.uranium.mutant_grove": "Mutant Grove",
+      "biome.uranium.nuclear_winter": "Nuclear Winter",
+      "biome.uranium.corium_badlands": "Corium Badlands",
+      "biome.uranium.dead_city": "Dead City",
+      "biome.uranium.coolant_marsh": "Coolant Marsh",
+      "biome.uranium.coolant_sea": "Coolant Sea",
+      "biome.uranium.waste_caverns": "Waste Caverns",
+      "item.uranium.scorched_sand": "Scorched Sand",
+      "item.uranium.trinitite": "Trinitite",
+      "item.uranium.fallout_ash": "Fallout Ash",
+      "item.uranium.yellowcake_dust_block": "Yellowcake Dust",
+      "item.uranium.corium_crust": "Corium Crust",
+      "item.uranium.contaminated_dirt": "Contaminated Dirt",
+      "item.uranium.mutant_mycelium": "Mutant Mycelium",
+      "item.uranium.mutant_mushroom_cap": "Mutant Mushroom Cap",
+      "item.uranium.violet_mushroom_cap": "Violet Mushroom Cap",
+      "item.uranium.weathered_concrete": "Weathered Concrete",
+      "item.uranium.hazard_concrete": "Hazard Concrete",
+      "item.uranium.rusted_metal": "Rusted Metal",
+      "item.uranium.waste_drum": "Waste Drum",
+      "item.uranium.control_panel": "Control Panel",
+      "item.uranium.warning_light": "Warning Light",
+      "item.uranium.red_pine_needles": "Red Pine Needles",
+      "item.uranium.irradiated_pine_log": "Irradiated Pine Log",
+      "item.uranium.glow_sprout": "Glow Sprout",
+      "item.uranium.coolant_reed": "Coolant Reed",
+      "item.uranium.ash_shrub": "Ash Shrub"
     }
   },
   "metadata": {
@@ -14202,7 +18621,25 @@
       },
       {
         "name": "dimension_biome",
-        "children": []
+        "children": [
+          {
+            "name": "wasteland",
+            "children": [
+              {
+                "name": "biomes",
+                "children": []
+              },
+              {
+                "name": "structures",
+                "children": []
+              },
+              {
+                "name": "blocks",
+                "children": []
+              }
+            ]
+          }
+        ]
       },
       {
         "name": "computing",
@@ -14227,6 +18664,15 @@
           {
             "name": "teleporteur",
             "children": []
+          },
+          {
+            "name": "climatisation",
+            "children": [
+              {
+                "name": "liaison",
+                "children": []
+              }
+            ]
           }
         ]
       },
@@ -14328,6 +18774,175 @@
           {
             "name": "vaelkor",
             "children": []
+          },
+          {
+            "name": "vesper",
+            "children": []
+          },
+          {
+            "name": "wasteland",
+            "children": [
+              {
+                "name": "isotope_hound",
+                "children": []
+              },
+              {
+                "name": "waste_roach",
+                "children": []
+              },
+              {
+                "name": "drum_crab",
+                "children": []
+              },
+              {
+                "name": "lost_liquidator",
+                "children": []
+              },
+              {
+                "name": "twin_vulture",
+                "children": []
+              },
+              {
+                "name": "elephant_foot",
+                "children": []
+              },
+              {
+                "name": "cherenkov_jelly",
+                "children": []
+              },
+              {
+                "name": "radshroom",
+                "children": []
+              },
+              {
+                "name": "rod_scorpion",
+                "children": []
+              },
+              {
+                "name": "unstable_nucleus",
+                "children": []
+              },
+              {
+                "name": "cesium_toad",
+                "children": []
+              },
+              {
+                "name": "radon_wraith",
+                "children": []
+              },
+              {
+                "name": "bone_seeker",
+                "children": []
+              },
+              {
+                "name": "tritium_firefly",
+                "children": []
+              },
+              {
+                "name": "sunflower_sentinel",
+                "children": []
+              },
+              {
+                "name": "red_pine",
+                "children": []
+              },
+              {
+                "name": "coolant_eel",
+                "children": []
+              },
+              {
+                "name": "wormwood_boar",
+                "children": []
+              },
+              {
+                "name": "ashmane",
+                "children": []
+              },
+              {
+                "name": "control_spider",
+                "children": []
+              },
+              {
+                "name": "slag_mole",
+                "children": []
+              },
+              {
+                "name": "trench_worm",
+                "children": []
+              },
+              {
+                "name": "ash_bear",
+                "children": []
+              },
+              {
+                "name": "lamp_moth",
+                "children": []
+              },
+              {
+                "name": "sump_rat",
+                "children": []
+              },
+              {
+                "name": "cable_centipede",
+                "children": []
+              },
+              {
+                "name": "survey_drone",
+                "children": []
+              },
+              {
+                "name": "roof_rover",
+                "children": []
+              },
+              {
+                "name": "lead_golem",
+                "children": []
+              },
+              {
+                "name": "glass_snail",
+                "children": []
+              },
+              {
+                "name": "sarcophagus_tortoise",
+                "children": []
+              },
+              {
+                "name": "plasma_mosquito",
+                "children": []
+              },
+              {
+                "name": "spore_puffer",
+                "children": []
+              },
+              {
+                "name": "tripod_hen",
+                "children": []
+              },
+              {
+                "name": "iodine_goat",
+                "children": []
+              },
+              {
+                "name": "yellowcake_slime",
+                "children": []
+              },
+              {
+                "name": "scalpel_mantis",
+                "children": []
+              },
+              {
+                "name": "shard_roller",
+                "children": []
+              },
+              {
+                "name": "haunted_glovebox",
+                "children": []
+              },
+              {
+                "name": "tower_strider",
+                "children": []
+              }
+            ]
           }
         ]
       },

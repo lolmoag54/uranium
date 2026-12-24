@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "uranium:sulfuricwasteland",
+  "spawners": {
+    "type": "uranium:cable_centipede",
+    "weight": 8,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

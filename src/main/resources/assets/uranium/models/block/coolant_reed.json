@@ -1,0 +1,7 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "uranium:block/coolant_reed",
+    "particle": "uranium:block/coolant_reed"
+  }
+}

@@ -163,9 +163,10 @@ public final class UraniumTechTree {
             add("ta_leggings", "thorium_armor_leggings", "Thorium leggings", "Thorium armor: between iron and diamond.", 9, 7, EQUIPEMENT, SYS_THORIUM, "th_ingot");
             add("ta_boots", "thorium_armor_boots", "Thorium boots", "Thorium armor: between iron and diamond.", 9, 8, EQUIPEMENT, SYS_THORIUM, "th_ingot");
 
-            // Boss Thorium-Uranium : bonus, invoque avec la balise de fusion (2026-12-22, moteur : UraniumBosses).
-            bonus("fusion_beacon", "fusion_beacon", "Fusion beacon", "Use it to leave for the Thorium-Uranium link's chamber. Everyone in the circle comes along. You get it back if you lose.", 8, 2, NUCLEAIRE, SYS_THORIUM, "th_ingot");
-            bonusKill("thorium_boss", "thoriumboss_spawn_egg", "Thorium-Uranium link", "Optional boss, called with a fusion beacon. Jump over the shockwaves, and lure its charge into a wall to stun it.", 8, 1, NUCLEAIRE, SYS_THORIUM, "thoriumboss", "fusion_beacon");
+            // Boss du thorium : bonus, invoque avec la balise de fusion. Donar remplace le lien Thorium-Uranium (2026-12-23, moteur : UraniumDonar).
+            bonus("fusion_beacon", "fusion_beacon", "Fusion beacon", "Use it to leave for Donar's torus. Everyone in the circle comes along. You get it back if you lose.", 8, 2, NUCLEAIRE, SYS_THORIUM, "th_ingot");
+            bonusKill("thorium_boss", "thoriumboss_spawn_egg", "Donar", "The Thorium Thunderer, optional boss. Called with a fusion beacon. Stand in front of a magnet when he throws his hammer: it sticks, and he pays for it.", 8, 1, NUCLEAIRE, SYS_THORIUM, "thoriumboss", "fusion_beacon");
+            bonus("donar_hammer", "donar_hammer", "Donar's hammer", "Dropped by Donar, one per player. Right click: calls lightning where you look.", 7, 1, EQUIPEMENT, SYS_THORIUM, "thorium_boss");
 
             // Branche Radium : Pechblende -> Poudre -> Séparateur -> Concentré -> Unité -> Cristalliseur
             
@@ -220,6 +221,14 @@ public final class UraniumTechTree {
             bonus("st_pattern", "blank_pattern", "Crafting patterns", "Blank patterns hold one crafting recipe once encoded.", 13, 6, MATIERE, SYS_RADIUM, "st_terminal");
             bonus("st_encoder", "pattern_encoder", "Pattern encoder", "Ghost 3x3 grid: press Encode to write the recipe on a blank pattern.", 14, 6, MACHINE, SYS_RADIUM, "st_pattern");
             bonus("st_assembler", "crafting_assembler", "Crafting assembler", "Holds 9 patterns. Ctrl+click a craftable item in the terminal to autocraft it (sub-crafts included).", 14, 7, MACHINE, SYS_RADIUM, "st_pattern");
+
+            // Climatisation des salles informatiques (2026-12-23, moteur : UraniumClimate) : branche bonus sous le reseau de stockage.
+            bonus("cl_outdoor", "climate_outdoor_unit", "Outdoor condensing unit", "Compressor, condenser and fans of an R32 circuit. Place it outside and feed it FE: it powers the whole circuit.", 10, 8, MACHINE, SYS_RADIUM, "st_controller");
+            bonus("cl_line", "refrigerant_line", "Refrigerant line", "Carries R32 between outdoor and indoor units. It can go through walls without opening the room.", 11, 9, MATIERE, SYS_RADIUM, "cl_outdoor");
+            bonus("cl_indoor", "climate_indoor_unit", "Indoor cooling unit", "Cools a closed room to its set point: evaporator, expansion valve, fan and probe. Right click for its remote.", 11, 8, MACHINE, SYS_RADIUM, "cl_outdoor");
+            bonus("cl_panel", "climate_panel", "Climate control panel", "Rooms, R32 circuits, power, temperature history and alarms. Also in the storage terminal.", 12, 8, MACHINE, SYS_RADIUM, "cl_indoor");
+            bonus("cl_remote", "climate_remote", "Climate remote", "Right click an indoor unit to pair it, then control that unit from 48 blocks away.", 12, 9, EQUIPEMENT, SYS_RADIUM, "cl_indoor");
+            bonus("cl_rack", "server_rack", "Compute rack", "CPU and GPU servers: each one speeds up the autocrafting of its room, up to 3. They get hot: cool the room.", 13, 8, MACHINE, SYS_RADIUM, "cl_indoor");
 
             // Portail Wasteland
             add("portal", "radioactivewasteland", "Wasteland portal igniter", "Opens the portal to the radioactive wasteland.", 1, 4, NUCLEAIRE, SYS_RADIUM, "pl_sheet");
@@ -358,6 +367,11 @@ public final class UraniumTechTree {
             bonus("pt_sword", "polonium_sword", "Polonium sword", "Polonium sword.", 11, 10, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
             bonus("pt_shovel", "polonium_shovel", "Polonium shovel", "Polonium shovel.", 11, 11, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
             bonus("pt_hoe", "polonium_hoe", "Polonium hoe", "Polonium hoe.", 11, 12, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            // Boss du Polonium (2026-12-23) : Vesper, bonus. Pour la rendre obligatoire : bonusKill -> kill, et bonus -> add pour l'invitation.
+            bonus("masked_invitation", "masked_invitation", "Masked invitation", "Use it to leave for Vesper's salon. Everyone in the circle comes along. You get it back if you lose.", 9, 6, NUCLEAIRE, SYS_POLONIUM, "po_ingot");
+            bonusKill("vesper", "vesper_spawn_egg", "Vesper", "The Silent Dose, optional boss. Called with a masked invitation. Watch your dose, and step into the green circles to drink the antidote.", 9, 8, NUCLEAIRE, SYS_POLONIUM, "vesper", "masked_invitation");
+            bonus("vesper_needle", "vesper_needle", "Vesper's needle", "Dropped by Vesper, one per player. Right click: vanish; your next hit is a backstab.", 8, 10, EQUIPEMENT, SYS_POLONIUM, "vesper");
+            bonus("antidote_charm", "antidote_charm", "Antidote charm", "Dropped by Vesper, one per player. Carry it: no poison, no wither, and radiation slowly leaves you.", 10, 10, EQUIPEMENT, SYS_POLONIUM, "vesper");
 
             // =========================================================================
             // 5. SYSTÈME PLUTONIUM (colonnes 12..23, rangées 7..14)
@@ -450,12 +464,95 @@ public final class UraniumTechTree {
                     drop("minecraft:cod", 1, 2, 100), drop("fissionwaste", 1, 1, 30));
             mob("crystalstag", "Crystal stag", "crystalstag_spawn_egg", "Rideable; tempted by raw radium ore.",
                     drop("radiferouscrystal", 1, 2, 50));
+            // creatures de la dimension nucleaire (UraniumWasteland)
+            mob("isotope_hound", "Isotope Hound", "isotope_hound_spawn_egg", "Hunts in packs. When it crouches, it is about to pounce: step aside.",
+                    drop("minecraft:bone", 1, 2, 100), drop("rawuranium", 1, 1, 40));
+            mob("waste_roach", "Waste Roach", "waste_roach_spawn_egg", "Often keeps running for a few seconds without its head. Hit it again.",
+                    drop("cruched_rawuranium", 1, 1, 20));
+            mob("drum_crab", "Drum Crab", "drum_crab_spawn_egg", "Looks like an old waste drum until you come close. Hides in it when hurt.",
+                    drop("minecraft:iron_nugget", 3, 7, 100), drop("lingotdeplomb", 1, 1, 50), drop("fissionwaste", 1, 1, 35));
+            mob("lost_liquidator", "Lost Liquidator", "lost_liquidator_spawn_egg", "Its Geiger counter clicks faster as it gets closer. Leaves gas behind when it dies.",
+                    drop("pepitedeplomb", 1, 4, 100), drop("geigercounter", 1, 1, 4), drop("hazmat_suit_helmet", 1, 1, 2), drop("hazmat_suit_chestplate", 1, 1, 2), drop("hazmat_suit_leggings", 1, 1, 2), drop("hazmat_suit_boots", 1, 1, 2));
+            mob("twin_vulture", "Twin Vulture", "twin_vulture_spawn_egg", "Circles above you, then dives. Shoot it, or hit it when it lands on you.",
+                    drop("minecraft:feather", 1, 3, 100), drop("minecraft:phantom_membrane", 1, 1, 20));
+            mob("elephant_foot", "Elephant's Foot", "elephant_foot_spawn_egg", "Living corium. Do not stay close, do not walk on its trail. Weak in water.",
+                    drop("fissionwaste", 1, 2, 100), drop("depleteduranium", 1, 3, 60), drop("minecraft:magma_cream", 1, 2, 40));
+            mob("cherenkov_jelly", "Cherenkov Jelly", "cherenkov_jelly_spawn_egg", "Peaceful, but it stings when touched and blinds you when hit.",
+                    drop("minecraft:prismarine_crystals", 1, 3, 100), drop("minecraft:glow_ink_sac", 1, 1, 40));
+            mob("radshroom", "Radshroom", "radshroom_spawn_egg", "Friendly. It eats radiation: stay near it, or feed it fission waste to be cured.",
+                    drop("minecraft:red_mushroom", 1, 2, 50), drop("minecraft:brown_mushroom", 1, 2, 50));
+            mob("rod_scorpion", "Rod Scorpion", "rod_scorpion_spawn_egg", "Claws, stinger up close, fuel needles from afar. The red circle is the stinger.",
+                    drop("uraniumpellet", 1, 3, 100), drop("fuelrod", 1, 1, 50));
+            mob("unstable_nucleus", "Unstable Nucleus", "unstable_nucleus_spawn_egg", "Kill it before it splits: the blast sets off the other nuclei around.",
+                    drop("enricheduranium", 1, 1, 60), drop("uraniumpellet", 1, 2, 50));
+            mob("cesium_toad", "Cesium Toad", "cesium_toad_spawn_egg", "Its tongue pulls you in. Cesium hates water: a bucket is enough to blow it up.",
+                    drop("minecraft:slime_ball", 1, 2, 100), drop("fissionwaste", 1, 1, 15));
+            mob("radon_wraith", "Radon Wraith", "radon_wraith_spawn_egg", "Goes through walls and chokes you. Fades in daylight. Arrows barely touch it.",
+                    drop("minecraft:amethyst_shard", 1, 2, 70), drop("minecraft:ghast_tear", 1, 1, 10));
+            mob("bone_seeker", "Bone Seeker", "bone_seeker_spawn_egg", "Skeleton full of strontium 90. Throws its own ribs, and they weaken you.",
+                    drop("minecraft:bone", 1, 3, 100), drop("minecraft:bone_meal", 1, 2, 50));
+            mob("tritium_firefly", "Tritium Firefly", "tritium_firefly_spawn_egg", "Peaceful. Catch it with a glass bottle: 2 minutes of night vision.",
+                    drop("minecraft:glowstone_dust", 1, 1, 100));
+            mob("sunflower_sentinel", "Sunflower Sentinel", "sunflower_sentinel_spawn_egg", "Shoots seeds by day, sleeps at night. It never moves.",
+                    drop("minecraft:sunflower", 1, 1, 100), drop("cruched_rawuranium", 1, 1, 40));
+            mob("red_pine", "Red Pine", "red_pine_spawn_egg", "Walking tree of the Red Forest. Leave the orange circle or its roots hold you. Burns well.",
+                    drop("minecraft:spruce_log", 2, 5, 100), drop("minecraft:resin_clump", 1, 3, 60));
+            mob("coolant_eel", "Coolant Eel", "coolant_eel_spawn_egg", "Lives in water and shocks everything around it. Get out of the water.",
+                    drop("minecraft:prismarine_shard", 1, 2, 100), drop("minecraft:copper_ingot", 1, 1, 40));
+            mob("wormwood_boar", "Wormwood Boar", "wormwood_boar_spawn_egg", "Leaves you alone unless you stay too close or hit it. Lure it into a wall.",
+                    drop("minecraft:porkchop", 1, 3, 100), drop("minecraft:leather", 1, 1, 50));
+            mob("ashmane", "Ashmane", "ashmane_spawn_egg", "Fast horse, right click to ride. Riding it slowly lowers your radiation.",
+                    drop("minecraft:leather", 1, 2, 100), drop("radiferouscrystal", 1, 1, 15));
+            mob("control_spider", "Control Spider", "control_spider_spawn_egg", "Shoots control rods that slow you down, then comes to bite.",
+                    drop("minecraft:string", 1, 3, 100), drop("pepitedeplomb", 1, 2, 100), drop("minecraft:spider_eye", 1, 1, 30));
+            mob("slag_mole", "Slag Mole", "slag_mole_spawn_egg", "Digs under you. When the ground moves, run: the circle shows where it comes out.",
+                    drop("minecraft:raw_iron", 1, 2, 100), drop("minecraft:raw_copper", 1, 3, 60), drop("rawthorium", 1, 1, 30));
+            mob("trench_worm", "Trench Worm", "trench_worm_spawn_egg", "Hides in the ground and bursts out next to you. Its acid leaves puddles.",
+                    drop("rawuranium", 1, 3, 100), drop("minecraft:clay_ball", 1, 3, 100));
+            mob("ash_bear", "Ash Bear", "ash_bear_spawn_egg", "Two heavy swipes. Its roar slows you and makes it faster.",
+                    drop("minecraft:beef", 1, 3, 100), drop("minecraft:leather", 1, 2, 100));
+            mob("lamp_moth", "Lamp Moth", "lamp_moth_spawn_egg", "Harmless until you hold a torch in the dark. Its dust makes you sick.",
+                    drop("minecraft:string", 1, 1, 100), drop("minecraft:blaze_powder", 1, 1, 40));
+            mob("sump_rat", "Sump Rat", "sump_rat_spawn_egg", "Steals a stack from your bag and runs. Kill it to get everything back.",
+                    drop("minecraft:rotten_flesh", 1, 1, 60));
+            mob("cable_centipede", "Cable Centipede", "cable_centipede_spawn_egg", "Its electric arc jumps from one player to the next. Spread out.",
+                    drop("minecraft:copper_ingot", 1, 3, 100), drop("copper_coil", 1, 1, 20));
+            mob("survey_drone", "Survey Drone", "survey_drone_spawn_egg", "Scans you, then calls every monster nearby. Break the red beam: hide.",
+                    drop("minecraft:redstone", 1, 3, 100), drop("circuit_board", 1, 1, 20), drop("electric_motor", 1, 1, 15));
+            mob("roof_rover", "Roof Rover", "roof_rover_spawn_egg", "Pushes you around with its blade. After a charge it overheats: double damage.",
+                    drop("minecraft:iron_ingot", 1, 3, 100), drop("steel", 1, 2, 50), drop("electric_motor", 1, 1, 25));
+            mob("lead_golem", "Lead Golem", "lead_golem_spawn_egg", "Protects players from monsters and radiation. Lead ingot: heals it, and it follows you.",
+                    drop("lingotdeplomb", 2, 4, 100));
+            mob("glass_snail", "Glass Snail", "glass_snail_spawn_egg", "Peaceful. Its glass shell sends arrows back to you.",
+                    drop("minecraft:glass", 1, 2, 100), drop("minecraft:slime_ball", 1, 1, 50));
+            mob("sarcophagus_tortoise", "Sarcophagus Tortoise", "sarcophagus_tortoise_spawn_egg", "Peaceful if you are. You can stand on its back. Stomps when it is hit.",
+                    drop("reinforcedconcrete", 2, 4, 100), drop("minecraft:turtle_scute", 1, 1, 40));
+            mob("plasma_mosquito", "Plasma Mosquito", "plasma_mosquito_spawn_egg", "Holds on to you and drinks. Any hit makes it let go.",
+                    drop("minecraft:redstone", 1, 1, 60));
+            mob("spore_puffer", "Spore Puffer", "spore_puffer_spawn_egg", "Swells and bursts into a poison cloud. Kill it from a distance.",
+                    drop("minecraft:gunpowder", 1, 2, 100), drop("yellowcake", 1, 1, 25));
+            mob("tripod_hen", "Tripod Hen", "tripod_hen_spawn_egg", "Peaceful. Lays raw uranium from time to time. Wheat seeds make it faster.",
+                    drop("minecraft:chicken", 1, 1, 100), drop("minecraft:feather", 1, 2, 70));
+            mob("iodine_goat", "Iodine Goat", "iodine_goat_spawn_egg", "Leave it alone or it charges. Milk it with a bucket: -150 radiation dose.",
+                    drop("minecraft:mutton", 1, 2, 100), drop("minecraft:amethyst_shard", 1, 1, 30));
+            mob("yellowcake_slime", "Yellowcake Slime", "yellowcake_slime_spawn_egg", "Jumps to crush you, then splits into three.",
+                    drop("yellowcake", 1, 2, 70), drop("minecraft:slime_ball", 1, 1, 100));
+            mob("scalpel_mantis", "Scalpel Mantis", "scalpel_mantis_spawn_egg", "Dashes straight through you. The green line shows where.",
+                    drop("minecraft:iron_nugget", 2, 5, 100), drop("steel", 1, 1, 40));
+            mob("shard_roller", "Shard Roller", "shard_roller_spawn_egg", "Rolls, bounces off walls, and breaks into needles when it dies.",
+                    drop("rawuranium", 1, 1, 60), drop("minecraft:amethyst_shard", 1, 1, 40));
+            mob("haunted_glovebox", "Haunted Glovebox", "haunted_glovebox_spawn_egg", "Its gloves grab and shake you. Hit it to break free.",
+                    drop("plasticsheet", 1, 2, 60), drop("minecraft:glass_pane", 1, 3, 100));
+            mob("tower_strider", "Tower Strider", "tower_strider_spawn_egg", "The biggest creature here, and rare. Stay out of its steam.",
+                    drop("reinforcedconcrete", 3, 6, 100), drop("uraniumpellet", 2, 4, 100), drop("fuelrod", 1, 1, 100));
             mob("vaelkor", "Vaelkor", "vaelkor_spawn_egg", "Boss. Called with a meltdown sigil.",
                     drop("vaelkor_greatsword", 1, 1, 100), drop("enricheduranium", 8, 8, 100), drop("fuelrod", 2, 2, 100));
-            mob("thoriumboss", "Thorium-Uranium link", "thoriumboss_spawn_egg", "Boss. Called with a fusion beacon.",
-                    drop("enricheduranium", 4, 4, 100));
+            mob("thoriumboss", "Donar", "thoriumboss_spawn_egg", "Boss. Called with a fusion beacon.",
+                    drop("donar_hammer", 1, 1, 100), drop("enricheduranium", 4, 4, 100));
             mob("orlogar", "Orlogar", "orlogar_spawn_egg", "Boss. Called with a winding key.",
                     drop("minute_hand", 1, 1, 100), drop("stopped_watch", 1, 1, 100));
+            mob("vesper", "Vesper", "vesper_spawn_egg", "Boss. Called with a masked invitation.",
+                    drop("vesper_needle", 1, 1, 100), drop("antidote_charm", 1, 1, 100), drop("poloniumingot", 6, 6, 100));
             mob("demon_core", "Rufus, the Demon Core", "demon_core_spawn_egg", "Final boss. Sleeps in Ground Zero, reached with a critical assembly.",
                     drop("slotin_screwdriver", 1, 1, 100), drop("sleeping_core", 1, 1, 100), drop("plutoniumcore", 4, 4, 100), drop("enricheduranium", 24, 24, 100));
         }
@@ -691,7 +788,7 @@ public final class UraniumTechTree {
             "bismuth_target_recipe", "poloniumingottoblock_recipe", "poloniumblocktoingot_recipe",
             "polonium_armor_helmet_recipe", "polonium_armor_body_recipe", "polonium_armor_leggings_recipe", "polonium_armor_boots_recipe",
             "polonium_pickaxe_recipe", "polonium_axe_recipe", "polonium_sword_recipe", "polonium_shovel_recipe", "polonium_hoe_recipe",
-            "meltdown_sigil_recipe", "fusion_beacon_recipe", "critical_assembly_recipe", "winding_key_recipe", // 2026-12-22 : objets d'invocation des boss
+            "meltdown_sigil_recipe", "fusion_beacon_recipe", "critical_assembly_recipe", "winding_key_recipe", "masked_invitation_recipe", // 2026-12-22 : objets d'invocation des boss
             "irradiationchannel_recipe", "poloniumdissolver_recipe", "depositioncell_recipe", "sublimationfurnace_recipe",
             // 2026-12-14 : plastique (UM-8)
             "asphalt_recipe", "plasticblock_recipe", "plasticblocktosheet_recipe", "polymerizationcatalyst_recipe", "geigercounter_recipe",
@@ -1175,7 +1272,7 @@ public final class UraniumTechTree {
             public static void onKill(LivingDeathEvent e) {
                 String type = BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType()).toString();
                 // Boss : tous les joueurs du combat sont credites, pas seulement celui qui donne le dernier coup.
-                if (TechTree.full("thoriumboss").equals(type) || TechTree.full("vaelkor").equals(type) || TechTree.full("demon_core").equals(type) || TechTree.full("orlogar").equals(type)) {
+                if (TechTree.full("thoriumboss").equals(type) || TechTree.full("vaelkor").equals(type) || TechTree.full("demon_core").equals(type) || TechTree.full("orlogar").equals(type) || TechTree.full("vesper").equals(type)) {
                     for (ServerPlayer pl : e.getEntity().level().getEntitiesOfClass(ServerPlayer.class, e.getEntity().getBoundingBox().inflate(48.0))) if (!pl.isSpectator()) credit(pl, type);
                 } else if (e.getSource().getEntity() instanceof ServerPlayer p) credit(p, type);
             }
@@ -1195,23 +1292,6 @@ public final class UraniumTechTree {
                     sp.setData(UNLOCKED, have);
                     sync(sp);
                 }
-            }
-
-            // Butin du boss Thorium : sa mort scenarisee (procedure Thoriumbossmort) supprime tous les objets
-            // au sol dans 40 blocs pendant quelques ticks, donc on fait tomber le butin 3 s (60 ticks) plus tard.
-            // Garder en phase avec drop(...) de l'almanach (mob "thoriumboss").
-            @SubscribeEvent
-            public static void bossLoot(LivingDeathEvent e) {
-                if (!(e.getEntity().level() instanceof net.minecraft.server.level.ServerLevel sl)) return;
-                String type = BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType()).toString();
-                if (!TechTree.full("thoriumboss").equals(type)) return;
-                double x = e.getEntity().getX(), y = e.getEntity().getY() + 0.5, z = e.getEntity().getZ();
-                Item loot = BuiltInRegistries.ITEM.getValue(Identifier.parse(TechTree.full("enricheduranium")));
-                net.mcreator.uranium.UraniumMod.queueServerWork(60, () -> {
-                    net.minecraft.world.entity.item.ItemEntity drop = new net.minecraft.world.entity.item.ItemEntity(sl, x, y, z, new ItemStack(loot, 4));
-                    drop.setDefaultPickUpDelay();
-                    sl.addFreshEntity(drop);
-                });
             }
 
             @SubscribeEvent
@@ -3625,7 +3705,7 @@ public final class UraniumTechTree {
                 Draw.round(g, dx, top, dx + dw, bottom, Draw.alpha(TechTreeScreen.PANEL_LINE, open));
                 Draw.round(g, dx + 1, top + 1, dx + dw - 1, bottom - 1, Draw.alpha(TechTreeScreen.PANEL, 0.97f * open));
                 int cx = dx + 12 + slide, cy = top + 12;
-                boolean boss = mob.id().equals("thoriumboss") || mob.id().equals("vaelkor") || mob.id().equals("demon_core") || mob.id().equals("orlogar");
+                boolean boss = mob.id().equals("thoriumboss") || mob.id().equals("vaelkor") || mob.id().equals("demon_core") || mob.id().equals("orlogar") || mob.id().equals("vesper");
                 boolean big = dw >= 232 && bottom - cy >= 140;
                 int pw = big ? Math.min(106, Math.max(76, dw / 3)) : 40;
                 int ph = big ? Math.min(112, Math.max(84, bottom - cy - 92)) : 40;

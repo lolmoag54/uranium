@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "uranium:block/scorched_sand",
+    "up": "uranium:block/scorched_sand",
+    "north": "uranium:block/scorched_sand",
+    "east": "uranium:block/scorched_sand",
+    "south": "uranium:block/scorched_sand",
+    "west": "uranium:block/scorched_sand",
+    "particle": "uranium:block/scorched_sand"
+  }
+}

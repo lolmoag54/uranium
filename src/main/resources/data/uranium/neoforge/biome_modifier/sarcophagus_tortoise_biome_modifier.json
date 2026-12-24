@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "uranium:sulfuricwasteland",
+  "spawners": {
+    "type": "uranium:sarcophagus_tortoise",
+    "weight": 4,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

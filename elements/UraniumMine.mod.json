@@ -1,0 +1,24 @@
+{
+  "_fv": 89,
+  "_type": "structure",
+  "definition": {
+    "structure": "uranium_mine",
+    "projection": "rigid",
+    "ignoredBlocks": [],
+    "spacing": 14,
+    "separation": 6,
+    "restrictionBiomes": [
+      "CUSTOM:YellowcakeFlats"
+    ],
+    "terrainAdaptation": "none",
+    "generationStep": "SURFACE_STRUCTURES",
+    "surfaceDetectionType": "WORLD_SURFACE_WG",
+    "useStartHeight": false,
+    "startHeightProviderType": "UNIFORM",
+    "startHeightMin": 0,
+    "startHeightMax": 128,
+    "size": 1,
+    "maxDistanceFromCenter": 80,
+    "jigsawPools": []
+  }
+}

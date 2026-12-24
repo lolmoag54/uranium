@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "uranium:sulfuricwasteland",
+  "spawners": {
+    "type": "uranium:isotope_hound",
+    "weight": 22,
+    "minCount": 2,
+    "maxCount": 4
+  }
+}

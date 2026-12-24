@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "uranium:block/mutant_mushroom_cap",
+    "up": "uranium:block/mutant_mushroom_cap",
+    "north": "uranium:block/mutant_mushroom_cap",
+    "east": "uranium:block/mutant_mushroom_cap",
+    "south": "uranium:block/mutant_mushroom_cap",
+    "west": "uranium:block/mutant_mushroom_cap",
+    "particle": "uranium:block/mutant_mushroom_cap"
+  }
+}

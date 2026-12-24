@@ -3,8 +3,10 @@
   "values": [
     "uranium:uranium_sword",
     "uranium:polonium_sword",
+    "uranium:donar_hammer",
     "uranium:slotin_screwdriver",
     "uranium:minute_hand",
-    "uranium:vaelkor_greatsword"
+    "uranium:vaelkor_greatsword",
+    "uranium:vesper_needle"
   ]
 }

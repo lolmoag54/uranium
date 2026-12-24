@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "uranium:fallout_ash",
+    "uranium:yellowcake_dust_block",
+    "uranium:mutant_mycelium",
+    "uranium:trinitite",
+    "uranium:contaminated_dirt",
+    "uranium:scorched_sand"
+  ]
+}

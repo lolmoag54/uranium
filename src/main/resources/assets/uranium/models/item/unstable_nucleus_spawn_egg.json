@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "uranium:item/unstable_nucleus_spawn_egg"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "uranium:block/weathered_concrete",
+    "up": "uranium:block/weathered_concrete",
+    "north": "uranium:block/weathered_concrete",
+    "east": "uranium:block/weathered_concrete",
+    "south": "uranium:block/weathered_concrete",
+    "west": "uranium:block/weathered_concrete",
+    "particle": "uranium:block/weathered_concrete"
+  }
+}

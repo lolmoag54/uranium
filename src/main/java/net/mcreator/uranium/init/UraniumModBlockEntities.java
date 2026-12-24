@@ -22,6 +22,10 @@ import net.mcreator.uranium.UraniumMod;
 @EventBusSubscriber
 public class UraniumModBlockEntities {
 	public static final DeferredRegister<BlockEntityType<?>> REGISTRY = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, UraniumMod.MODID);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ServerRackBlockEntity>> SERVER_RACK = register("server_rack", UraniumModBlocks.SERVER_RACK, ServerRackBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ClimateIndoorUnitBlockEntity>> CLIMATE_INDOOR_UNIT = register("climate_indoor_unit", UraniumModBlocks.CLIMATE_INDOOR_UNIT, ClimateIndoorUnitBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ClimateOutdoorUnitBlockEntity>> CLIMATE_OUTDOOR_UNIT = register("climate_outdoor_unit", UraniumModBlocks.CLIMATE_OUTDOOR_UNIT, ClimateOutdoorUnitBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ClimatePanelBlockEntity>> CLIMATE_PANEL = register("climate_panel", UraniumModBlocks.CLIMATE_PANEL, ClimatePanelBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CentrifugeBlockEntity>> CENTRIFUGE = register("centrifuge", UraniumModBlocks.CENTRIFUGE, CentrifugeBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GrossebatterieBlockEntity>> GROSSEBATTERIE = register("grossebatterie", UraniumModBlocks.GROSSEBATTERIE, GrossebatterieBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarpanelBlockEntity>> SOLARPANEL = register("solarpanel", UraniumModBlocks.SOLARPANEL, SolarpanelBlockEntity::new);
@@ -108,6 +112,12 @@ public class UraniumModBlockEntities {
 
 	@SubscribeEvent
 	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+		event.registerBlockEntity(Capabilities.Item.BLOCK, SERVER_RACK.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, SERVER_RACK.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Item.BLOCK, CLIMATE_INDOOR_UNIT.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, CLIMATE_OUTDOOR_UNIT.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, CLIMATE_OUTDOOR_UNIT.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Item.BLOCK, CLIMATE_PANEL.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CENTRIFUGE.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Energy.BLOCK, CENTRIFUGE.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, GROSSEBATTERIE.get(), WorldlyContainerWrapper::new);

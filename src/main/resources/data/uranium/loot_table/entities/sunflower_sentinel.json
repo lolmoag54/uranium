@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:entity",
+  "random_sequence": "uranium:entities/sunflower_sentinel",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:sunflower"
+        }
+      ]
+    },
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "uranium:cruched_rawuranium"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance_with_enchanted_bonus",
+          "enchantment": "minecraft:looting",
+          "unenchanted_chance": 0.4,
+          "enchanted_chance": {
+            "type": "minecraft:linear",
+            "base": 0.45,
+            "per_level_above_first": 0.05
+          }
+        }
+      ]
+    }
+  ]
+}

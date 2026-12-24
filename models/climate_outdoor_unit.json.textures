@@ -1,0 +1,28 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "climate_outdoor_unit",
+        "1": "climate_fan_off",
+        "2": "climate_led_off"
+      }
+    },
+    "on": {
+      "name": "on",
+      "map": {
+        "0": "climate_outdoor_unit",
+        "1": "climate_fan",
+        "2": "climate_led_on"
+      }
+    },
+    "fault": {
+      "name": "fault",
+      "map": {
+        "0": "climate_outdoor_unit",
+        "1": "climate_fan_off",
+        "2": "climate_led_fault"
+      }
+    }
+  }
+}

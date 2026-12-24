@@ -1,0 +1,9 @@
+{
+  "parent": "uranium:custom/waste_drum",
+  "textures": {
+    "all": "uranium:block/waste_drum_side",
+    "particle": "uranium:block/waste_drum_side",
+    "side": "uranium:block/waste_drum_side",
+    "top": "uranium:block/waste_drum_top"
+  }
+}

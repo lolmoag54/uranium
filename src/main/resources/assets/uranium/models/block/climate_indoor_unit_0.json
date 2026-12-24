@@ -1,0 +1,10 @@
+{
+  "parent": "uranium:custom/climate_indoor_unit",
+  "textures": {
+    "all": "uranium:block/climate_indoor_unit",
+    "particle": "uranium:block/climate_indoor_unit",
+    "0": "uranium:block/climate_indoor_unit",
+    "1": "uranium:block/climate_fan",
+    "2": "uranium:block/climate_led_on"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "_fv": 89,
+  "_type": "tool",
+  "definition": {
+    "toolType": "Sword",
+    "renderType": 1,
+    "blockingRenderType": 0,
+    "texture": "donar_hammer",
+    "customModelName": "donar_hammer:default",
+    "blockingModelName": "Normal blocking",
+    "guiTexture": "",
+    "name": "Donar's Hammer",
+    "rarity": "EPIC",
+    "specialInformation": {
+      "fixedValue": [
+        "Right click: calls lightning where you look (5 s cooldown)"
+      ]
+    },
+    "creativeTabs": [
+      "CUSTOM:Uraniumcreativetab"
+    ],
+    "efficiency": 9.0,
+    "attackSpeed": 1.0,
+    "enchantability": 18,
+    "damageVsEntity": 14.0,
+    "usageCount": 2400,
+    "glowCondition": {
+      "fixedValue": false
+    },
+    "repairItems": [],
+    "immuneToFire": true,
+    "blockDropsTier": "NETHERITE",
+    "blocksAffected": [],
+    "attributeModifiers": [],
+    "stayInGridWhenCrafting": false,
+    "damageOnCrafting": false
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "uranium:sulfuricwasteland",
+  "spawners": {
+    "type": "uranium:waste_roach",
+    "weight": 24,
+    "minCount": 3,
+    "maxCount": 6
+  }
+}

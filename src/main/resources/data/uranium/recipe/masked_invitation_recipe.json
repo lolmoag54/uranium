@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aba"
+  ],
+  "key": {
+    "a": "minecraft:glass_bottle",
+    "b": "uranium:poloniumingot",
+    "c": "minecraft:diamond",
+    "d": "uranium:poloniumnitrate"
+  },
+  "result": {
+    "id": "uranium:masked_invitation",
+    "count": 1
+  }
+}

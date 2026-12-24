@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "uranium:block/contaminated_dirt",
+    "up": "uranium:block/mutant_mycelium_top",
+    "north": "uranium:block/mutant_mycelium_side",
+    "east": "uranium:block/mutant_mycelium_side",
+    "south": "uranium:block/mutant_mycelium_side",
+    "west": "uranium:block/mutant_mycelium_side",
+    "particle": "uranium:block/contaminated_dirt"
+  }
+}

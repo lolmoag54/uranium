@@ -1,0 +1,24 @@
+{
+  "_fv": 89,
+  "_type": "structure",
+  "definition": {
+    "structure": "radar_array",
+    "projection": "rigid",
+    "ignoredBlocks": [],
+    "spacing": 18,
+    "separation": 8,
+    "restrictionBiomes": [
+      "CUSTOM:NuclearWinter"
+    ],
+    "terrainAdaptation": "beard_thin",
+    "generationStep": "SURFACE_STRUCTURES",
+    "surfaceDetectionType": "WORLD_SURFACE_WG",
+    "useStartHeight": false,
+    "startHeightProviderType": "UNIFORM",
+    "startHeightMin": 0,
+    "startHeightMax": 128,
+    "size": 1,
+    "maxDistanceFromCenter": 80,
+    "jigsawPools": []
+  }
+}

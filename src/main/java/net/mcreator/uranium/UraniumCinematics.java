@@ -8,7 +8,6 @@ import java.util.UUID;
 
 import net.mcreator.uranium.entity.DemonCoreEntity;
 import net.mcreator.uranium.entity.OrlogarEntity;
-import net.mcreator.uranium.entity.ThoriumbossEntity;
 import net.mcreator.uranium.entity.VaelkorEntity;
 
 import net.neoforged.api.distmarker.Dist;
@@ -106,18 +105,18 @@ public final class UraniumCinematics {
     /** Une attaque commence : si c'est une entree, un changement de phase ou la mort, tout le monde regarde. */
     static void onAttack(UraniumBosses.Fight f, int a) {
         if (f.l == null || UraniumBosses.poise(f.b) < 0) return;
-        boolean rufus = f.b instanceof DemonCoreEntity, link = f.b instanceof ThoriumbossEntity;
+        boolean rufus = f.b instanceof DemonCoreEntity;
         int kind, len, mark;
         if (a == f.deathId()) {
             kind = DEATH;
-            mark = rufus ? 196 : link ? 89 : f.b instanceof OrlogarEntity ? 118 : 116;
+            mark = rufus ? 196 : f.b instanceof VaelkorEntity ? 116 : 118;
             len = mark + (rufus ? 74 : 56);
         } else if (rufus && a == UraniumRufus.PHASE_THREE) { kind = PHASE; mark = 80; len = f.length(a) - 6; }
-        else if (a == f.phaseId() && (!link || f.b.getHealth() <= f.b.getMaxHealth() * 0.5f)) {
+        else if (a == f.phaseId()) {
             kind = PHASE;
-            mark = rufus ? 60 : link ? 18 : f.b instanceof OrlogarEntity ? 51 : 47;
+            mark = rufus ? 60 : f.b instanceof OrlogarEntity ? 51 : 47;
             len = f.length(a) - 2;
-        } else if (a == f.introId()) { kind = INTRO; mark = rufus ? 92 : link ? 18 : 40; len = f.length(a) - 2; }
+        } else if (a == f.introId()) { kind = INTRO; mark = rufus ? 92 : 40; len = f.length(a) - 2; }
         else return;
         double range = rufus ? 90 : 60;
         Scene s = new Scene(kind, f.b.getX(), f.b.getY(), f.b.getZ(), f.b.getId(), len, mark, f.color());
@@ -194,7 +193,7 @@ public final class UraniumCinematics {
                     shot(len - roar, OUT, v(-16, 5, 0.5), v(12, 8.8, 1.2), v(0, 0, 2.6), v(0, 0, 2.3), 86, 64, -4, 0));
             return List.of(
                     // des pieds a la tete
-                    shot(24, SOFT, v(16, 3.6, 0.5), v(-4, 3.3, 3.1), v(0, 0, 0.7), v(0, 0, 3.4), 56, 48, 4, 0),
+                    shot(24, SOFT, v(16, 4.2, 0.5), v(-4, 4.1, 3.0), v(0, 0, 0.7), v(0, 0, 3.4), 56, 48, 4, 0),
                     // de dos, vers les joueurs
                     shot(roar - 24, DRIFT, v(152, 5.4, 1.5), v(118, 4.8, 1.9), v(0, 0, 2.6), v(0, 0, 2.7), 54, 48, -3, 0),
                     // le rugissement
@@ -205,7 +204,7 @@ public final class UraniumCinematics {
         static List<Shot> phase(int len, int burst) {
             List<Shot> l = new ArrayList<>();
             int calm = burst > 40 ? burst / 2 : burst;
-            l.add(shot(calm, SOFT, v(32, 6, 2.2), v(14, 3.4, 2.7), v(0, 0, 2.4), v(0, 0, 2.7), 62, 44, 0, -6));
+            l.add(shot(calm, SOFT, v(32, 6.6, 2.2), v(14, 4.6, 2.7), v(0, 0, 2.4), v(0, 0, 2.6), 62, 48, 0, -6));
             if (burst > 40) l.add(shot(burst - calm, IN, v(196, 5.4, 6.6), v(262, 3.6, 5.6), v(0, 0, 2.2), v(0, 0, 2.4), 64, 42, 8, -4));
             int out = Math.min(38, (len - burst) * 3 / 5);
             l.add(shot(out, OUT, v(4, 3.6, 0.5), v(16, 13, 2.4), v(0, 0, 2.5), v(0, 0, 2.6), 104, 70, -5, 0));
@@ -218,7 +217,7 @@ public final class UraniumCinematics {
             int a = Math.min(30, boom / 4), b = Math.min(34, boom / 4), wide = 12;
             return List.of(
                     shot(a, OUT, v(-38, 7.6, 1.2), v(-20, 5, 1.0), v(0, 0, 2.6), v(0, 0, 1.8), 70, 54, 7, 1),
-                    shot(b, DRIFT, v(14, 3.5, 1.5), v(-10, 3.1, 1.9), v(0, 0, 2.1), v(0, 0, 2.1), 50, 42, -2, 2),
+                    shot(b, DRIFT, v(20, 5.4, 1.5), v(-12, 4.7, 1.9), v(0, 0, 2.0), v(0, 0, 2.0), 54, 46, -2, 2),
                     shot(boom - a - b - wide, DRIFT, v(52, 6.8, 1.0), v(196, 9, 6.2), v(0, 0, 1.9), v(0, 0, 1.7), 58, 54, -4, 3),
                     shot(wide + 20, OUT, v(8, 9, 1.1), v(16, 15, 3.4), v(0, 0, 2), v(0, 0, 2.4), 60, 84, 0, 0),
                     shot(len - boom - 20, SOFT, v(24, 10, 2), v(74, 9.5, 8.5), v(0, 0, 0.8), v(0, 0, 0.4), 62, 52, 0, -3));
@@ -416,7 +415,7 @@ public final class UraniumCinematics {
                 SET_ROTATION.invoke(e.getCamera(), v.yaw + s[0], Mth.clamp(v.pitch + s[1], -89.5f, 89.5f), v.roll + s[2]);
                 SET_POSITION.invoke(e.getCamera(), v.pos);
                 // on voit son personnage, sauf quand la camera rentre dans sa tete
-                DETACHED.setBoolean(e.getCamera(), v.pos.distanceTo(mc.player.getEyePosition((float) e.getPartialTick())) > 1.1);
+                DETACHED.setBoolean(e.getCamera(), v.pos.distanceTo(mc.player.getEyePosition((float) e.getPartialTick())) > (now(e.getPartialTick()) >= (skipAt >= 0 ? skipAt : total) ? 2.6 : 1.1));
             } catch (ReflectiveOperationException x) {
                 broken = true;
                 UraniumMod.LOGGER.error("Boss scenes: camera not available", x);
@@ -447,14 +446,20 @@ public final class UraniumCinematics {
         @SubscribeEvent
         public static void layers(RegisterGuiLayersEvent e) { e.registerBelowAll(BARS, Client::draw); }
 
+        /** 0 = jeu normal, 1 = bandes noires en place. Les titres s'en servent pour se faire petits, sous l'image. */
+        static double cinema(double part) {
+            boolean on = active() && skipAt < 0 && age < total;
+            double k = Mth.clamp((bars + (on ? part : -part)) / 12.0, 0, 1);
+            return k * k * (3 - 2 * k);
+        }
+
         static void draw(GuiGraphicsExtractor g, DeltaTracker dt) {
             if (bars <= 0 && !active()) return;
             Minecraft mc = Minecraft.getInstance();
             int w = g.guiWidth(), h = g.guiHeight();
             double part = mc.isPaused() ? 0 : UraniumBosses.Client.part(), t = active() ? now(part) : 0;
             boolean on = active() && skipAt < 0 && age < total;
-            double k = Mth.clamp((bars + (on ? part : -part)) / 12.0, 0, 1);
-            k = k * k * (3 - 2 * k);
+            double k = cinema(part);
             // voile sombre en haut et en bas, puis les bandes de cinema
             int bh = (int) Math.round(h * 0.115 * k), veil = (int) (120 * k) << 24;
             g.fillGradient(0, bh, w, bh + h / 6, veil, 0);

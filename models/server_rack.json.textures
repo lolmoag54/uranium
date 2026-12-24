@@ -1,0 +1,25 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "server_rack",
+        "1": "server_rack_leds_off"
+      }
+    },
+    "on": {
+      "name": "on",
+      "map": {
+        "0": "server_rack",
+        "1": "server_rack_leds"
+      }
+    },
+    "fault": {
+      "name": "fault",
+      "map": {
+        "0": "server_rack",
+        "1": "server_rack_leds_fault"
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "_fv": 89,
+  "_type": "structure",
+  "definition": {
+    "structure": "doom_town_house",
+    "projection": "rigid",
+    "ignoredBlocks": [],
+    "spacing": 9,
+    "separation": 4,
+    "restrictionBiomes": [
+      "CUSTOM:TrinititeDesert"
+    ],
+    "terrainAdaptation": "beard_thin",
+    "generationStep": "SURFACE_STRUCTURES",
+    "surfaceDetectionType": "WORLD_SURFACE_WG",
+    "useStartHeight": false,
+    "startHeightProviderType": "UNIFORM",
+    "startHeightMin": 0,
+    "startHeightMax": 128,
+    "size": 1,
+    "maxDistanceFromCenter": 80,
+    "jigsawPools": []
+  }
+}

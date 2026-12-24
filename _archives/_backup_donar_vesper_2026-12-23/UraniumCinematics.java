@@ -1,0 +1,485 @@
+package net.mcreator.uranium;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+import net.mcreator.uranium.entity.DemonCoreEntity;
+import net.mcreator.uranium.entity.OrlogarEntity;
+import net.mcreator.uranium.entity.ThoriumbossEntity;
+import net.mcreator.uranium.entity.VaelkorEntity;
+
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.util.ObfuscationReflectionHelper;
+import net.neoforged.neoforge.client.event.CalculatePlayerTurnEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.ExtractBlockOutlineRenderStateEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.event.RenderHandEvent;
+import net.neoforged.neoforge.client.event.ViewportEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+
+import net.minecraft.client.Camera;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.LevelLoadingScreen;
+import net.minecraft.client.player.ClientInput;
+import net.minecraft.client.player.KeyboardInput;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Cinematiques des boss (2026-12-23, demande de Paul : « des cinematiques magnifiques pour les phases des boss, quand ils meurent
+ * et quand on rentre dans la salle »). Code personnalise verrouille.
+ *
+ *  - Serveur : play() envoie la scene a tous les joueurs proches et les protege des degats jusqu'a la fin (SAFE).
+ *    Les scenes de boss partent de Fight.set (onAttack) ; l'arrivee part de UraniumArenas et de UraniumGroundZero.
+ *  - Client : une scene = une liste de plans (Shot). La camera est placee par ComputeFov, juste apres le calcul du jeu : le joueur reste
+ *    l'entite suivie, donc on voit son personnage. Bandes noires, interface cachee, commandes bloquees. Touche de saut = passer.
+ *  - Un plan est donne en coordonnees autour du sujet : angle (0 = devant lui, sens des aiguilles), distance, hauteur.
+ *    Pour un boss, distances et hauteurs sont pour un boss de 4 blocs : elles grandissent avec lui. Si un mur gene, le plan essaie
+ *    d'autres angles, puis se rapproche (Client.fit).
+ * Pour changer une scene : arrival / intro / phase / death dans Client.
+ */
+@EventBusSubscriber(modid = UraniumBosses.MODID)
+public final class UraniumCinematics {
+    static final int ARRIVE = 0, ARRIVE_ZERO = 1, INTRO = 2, PHASE = 3, DEATH = 4;
+    /** Duree du retour a la vue du joueur. */
+    static final int BACK = 24;
+
+    /** a : tick du moment fort (explosion, rugissement). */
+    public record Scene(int kind, double x, double y, double z, int entity, int dur, int a, int color) implements CustomPacketPayload {
+        public static final Type<Scene> TYPE = new Type<>(Identifier.fromNamespaceAndPath(UraniumBosses.MODID, "boss_scene"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Scene> CODEC = StreamCodec.of((buf, v) -> {
+            buf.writeByte(v.kind);
+            buf.writeDouble(v.x);
+            buf.writeDouble(v.y);
+            buf.writeDouble(v.z);
+            buf.writeVarInt(v.entity);
+            buf.writeVarInt(v.dur);
+            buf.writeVarInt(v.a);
+            buf.writeInt(v.color);
+        }, buf -> new Scene(buf.readByte(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readInt()));
+
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    @SubscribeEvent
+    public static void payloads(RegisterPayloadHandlersEvent e) {
+        e.registrar("scenes1").playToClient(Scene.TYPE, Scene.CODEC, (p, ctx) -> ctx.enqueueWork(() -> Client.accept(p)));
+    }
+
+    // ================================================================== serveur
+    /** Joueurs en pleine cinematique : tick du serveur jusqu'auquel rien ne les blesse. */
+    static final Map<UUID, Integer> SAFE = new HashMap<>();
+
+    static void send(ServerPlayer p, Scene s) {
+        int until = p.level().getServer().getTickCount() + s.dur + BACK + 16;
+        SAFE.merge(p.getUUID(), until, Math::max);
+        p.stopUsingItem();
+        PacketDistributor.sendToPlayer(p, s);
+    }
+
+    /** Une attaque commence : si c'est une entree, un changement de phase ou la mort, tout le monde regarde. */
+    static void onAttack(UraniumBosses.Fight f, int a) {
+        if (f.l == null || UraniumBosses.poise(f.b) < 0) return;
+        boolean rufus = f.b instanceof DemonCoreEntity, link = f.b instanceof ThoriumbossEntity;
+        int kind, len, mark;
+        if (a == f.deathId()) {
+            kind = DEATH;
+            mark = rufus ? 196 : link ? 89 : f.b instanceof OrlogarEntity ? 118 : 116;
+            len = mark + (rufus ? 74 : 56);
+        } else if (rufus && a == UraniumRufus.PHASE_THREE) { kind = PHASE; mark = 80; len = f.length(a) - 6; }
+        else if (a == f.phaseId() && (!link || f.b.getHealth() <= f.b.getMaxHealth() * 0.5f)) {
+            kind = PHASE;
+            mark = rufus ? 60 : link ? 18 : f.b instanceof OrlogarEntity ? 51 : 47;
+            len = f.length(a) - 2;
+        } else if (a == f.introId()) { kind = INTRO; mark = rufus ? 92 : link ? 18 : 40; len = f.length(a) - 2; }
+        else return;
+        double range = rufus ? 90 : 60;
+        Scene s = new Scene(kind, f.b.getX(), f.b.getY(), f.b.getZ(), f.b.getId(), len, mark, f.color());
+        for (ServerPlayer p : f.l.players()) if (p.isAlive() && !p.isSpectator() && p.distanceToSqr(f.b) < range * range) send(p, s);
+    }
+
+    static boolean safe(ServerPlayer p) {
+        Integer until = SAFE.get(p.getUUID());
+        if (until == null) return false;
+        if (p.level().getServer().getTickCount() <= until) return true;
+        SAFE.remove(p.getUUID());
+        return false;
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onHurt(LivingIncomingDamageEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && !e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY) && safe(p)) e.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void onStopped(ServerStoppedEvent e) { SAFE.clear(); }
+
+    // ================================================================== client
+    @EventBusSubscriber(modid = UraniumBosses.MODID, value = Dist.CLIENT)
+    public static final class Client {
+        static final int DRIFT = 0, SOFT = 1, OUT = 2, IN = 3;
+
+        /** Un plan : camera de (a, d, h) a (a, d, h), regard de (avant, droite, haut) a (avant, droite, haut), champ, inclinaison. */
+        record Shot(int len, int ease, double[] c0, double[] c1, double[] l0, double[] l1, double f0, double f1, double r0, double r1) {}
+
+        /** Position, cap, hauteur du regard, inclinaison, champ. */
+        record View(Vec3 pos, float yaw, float pitch, float roll, double fov) {}
+
+        static Scene scene;
+        static List<Shot> shots = List.of();
+        static int total, held, skipAt = -1, current = -1, bars;
+        static double age;                 // en ticks, avance avec le jeu
+        static double turn, scale = 1;     // choix de fit pour le plan en cours
+        static float frame;                // cap du sujet au debut du plan
+        static Vec3 focus = Vec3.ZERO, focusOld = Vec3.ZERO;
+        static View last;
+        static boolean locked, loading, fresh;
+
+        static double[] v(double... x) { return x; }
+        static Shot shot(int len, int ease, double[] c0, double[] c1, double[] l0, double[] l1, double f0, double f1, double r0, double r1) { return new Shot(Math.max(1, len), ease, c0, c1, l0, l1, f0, f1, r0, r1); }
+
+        // -------------------------------------------------------------- les scenes
+        /** Arrivee dans une salle. Repere : centre de la salle, 0 = l'entree (les joueurs sont a 21 blocs). */
+        static List<Shot> arrival() {
+            return List.of(
+                    // la salle entiere, vue d'en haut, les piliers defilent devant
+                    shot(58, DRIFT, v(158, 21.5, 12.5), v(78, 21.5, 7), v(0, 0, 4), v(0, 0, 3), 82, 68, 7, 0),
+                    // le groupe, vu d'en bas
+                    shot(32, DRIFT, v(-7, 15.6, 0.7), v(5, 16.8, 1.0), v(21, 0, 1.5), v(21, 0, 1.5), 62, 54, -4, 2),
+                    // derriere eux, face a la lumiere
+                    shot(60, DRIFT, v(4, 24.9, 3.6), v(0, 23.6, 2.3), v(0, 0, 4.5), v(0, 0, 2.6), 72, 58, 0, 0));
+        }
+
+        /** Arrivee a Ground Zero. Repere : centre de l'arene, 0 = la place d'arrivee (les joueurs sont a 57 blocs). */
+        static List<Shot> arrivalZero() {
+            return List.of(
+                    shot(66, DRIFT, v(24, 92, 44), v(6, 72, 27), v(0, 0, 14), v(0, 0, 9), 78, 64, -6, 0),
+                    shot(44, DRIFT, v(38, 17, 1.6), v(-8, 14, 2.6), v(0, 0, 3.2), v(0, 0, 4), 62, 52, 3, -2),
+                    shot(60, DRIFT, v(2, 63.5, 3.6), v(0, 60.6, 2.4), v(0, 0, 13), v(0, 0, 8), 74, 60, 0, 0));
+        }
+
+        static List<Shot> intro(int len, int roar) {
+            if (len > 120) return List.of( // Rufus se releve
+                    shot(34, DRIFT, v(26, 5.2, 0.7), v(8, 4.2, 1.1), v(0.3, 0, 1.2), v(0.3, 0, 1.6), 58, 46, 5, 0),
+                    shot(roar - 34, DRIFT, v(150, 5.6, 0.9), v(58, 6.6, 1.6), v(0, 0, 1.5), v(0, 0, 2.9), 60, 56, -3, 3),
+                    shot(len - roar, OUT, v(-9, 5.2, 0.35), v(6, 9.5, 0.8), v(0, 0, 2.7), v(0, 0, 2.5), 88, 66, 4, 0));
+            if (roar < 25) return List.of(
+                    shot(roar, DRIFT, v(24, 4.6, 0.5), v(12, 3.9, 1.1), v(0, 0, 1.4), v(0, 0, 2.8), 60, 50, 5, 1),
+                    shot(len - roar, OUT, v(-16, 5, 0.5), v(12, 8.8, 1.2), v(0, 0, 2.6), v(0, 0, 2.3), 86, 64, -4, 0));
+            return List.of(
+                    // des pieds a la tete
+                    shot(24, SOFT, v(16, 3.6, 0.5), v(-4, 3.3, 3.1), v(0, 0, 0.7), v(0, 0, 3.4), 56, 48, 4, 0),
+                    // de dos, vers les joueurs
+                    shot(roar - 24, DRIFT, v(152, 5.4, 1.5), v(118, 4.8, 1.9), v(0, 0, 2.6), v(0, 0, 2.7), 54, 48, -3, 0),
+                    // le rugissement
+                    shot(len - roar, OUT, v(-16, 4.6, 0.45), v(12, 9, 1.1), v(0, 0, 2.7), v(0, 0, 2.3), 90, 64, 5, 0));
+        }
+
+        /** Changement de phase : on se rapproche, tout se tait, puis l'explosion repousse la camera. */
+        static List<Shot> phase(int len, int burst) {
+            List<Shot> l = new ArrayList<>();
+            int calm = burst > 40 ? burst / 2 : burst;
+            l.add(shot(calm, SOFT, v(32, 6, 2.2), v(14, 3.4, 2.7), v(0, 0, 2.4), v(0, 0, 2.7), 62, 44, 0, -6));
+            if (burst > 40) l.add(shot(burst - calm, IN, v(196, 5.4, 6.6), v(262, 3.6, 5.6), v(0, 0, 2.2), v(0, 0, 2.4), 64, 42, 8, -4));
+            int out = Math.min(38, (len - burst) * 3 / 5);
+            l.add(shot(out, OUT, v(4, 3.6, 0.5), v(16, 13, 2.4), v(0, 0, 2.5), v(0, 0, 2.6), 104, 70, -5, 0));
+            l.add(shot(len - burst - out, DRIFT, v(-62, 7.4, 0.9), v(-24, 6.2, 1.5), v(0, 0, 2.7), v(0, 0, 2.6), 56, 50, 4, 0));
+            return l;
+        }
+
+        /** Mort : la chute, le coeur qui s'emballe, un long tour, l'explosion, puis le silence. */
+        static List<Shot> death(int len, int boom) {
+            int a = Math.min(30, boom / 4), b = Math.min(34, boom / 4), wide = 12;
+            return List.of(
+                    shot(a, OUT, v(-38, 7.6, 1.2), v(-20, 5, 1.0), v(0, 0, 2.6), v(0, 0, 1.8), 70, 54, 7, 1),
+                    shot(b, DRIFT, v(14, 3.5, 1.5), v(-10, 3.1, 1.9), v(0, 0, 2.1), v(0, 0, 2.1), 50, 42, -2, 2),
+                    shot(boom - a - b - wide, DRIFT, v(52, 6.8, 1.0), v(196, 9, 6.2), v(0, 0, 1.9), v(0, 0, 1.7), 58, 54, -4, 3),
+                    shot(wide + 20, OUT, v(8, 9, 1.1), v(16, 15, 3.4), v(0, 0, 2), v(0, 0, 2.4), 60, 84, 0, 0),
+                    shot(len - boom - 20, SOFT, v(24, 10, 2), v(74, 9.5, 8.5), v(0, 0, 0.8), v(0, 0, 0.4), 62, 52, 0, -3));
+        }
+
+        static List<Shot> shots(Scene s) {
+            return switch (s.kind) {
+                case ARRIVE -> arrival();
+                case ARRIVE_ZERO -> arrivalZero();
+                case INTRO -> intro(s.dur, s.a);
+                case PHASE -> phase(s.dur, s.a);
+                default -> death(s.dur, s.a);
+            };
+        }
+
+        // -------------------------------------------------------------- deroulement
+        static boolean room() { return scene.kind == ARRIVE || scene.kind == ARRIVE_ZERO; }
+        static boolean active() { return scene != null; }
+        static double now(double partial) { return age + (Minecraft.getInstance().isPaused() || loading ? 0 : partial); }
+
+        static void accept(Scene s) {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.player == null || mc.player.isDeadOrDying() || mc.player.isSpectator()) return;
+            boolean chained = scene != null && skipAt < 0;
+            if (!chained && scene == null) last = null;
+            scene = s;
+            shots = shots(s);
+            total = 0;
+            for (Shot x : shots) total += x.len;
+            total = Math.min(total, s.dur);
+            age = 0;
+            held = 0;
+            skipAt = -1;
+            current = -1;
+            fresh = true;
+            focus = focusOld = new Vec3(s.x, s.y, s.z);
+            if (mc.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>) mc.player.closeContainer();
+            lock(mc, true);
+        }
+
+        static void lock(Minecraft mc, boolean on) {
+            if (mc.player == null) return;
+            if (on) { mc.player.input = new ClientInput(); mc.player.setSprinting(false); }
+            else if (locked) mc.player.input = new KeyboardInput(mc.options);
+            locked = on;
+        }
+
+        static void stop(Minecraft mc) {
+            scene = null;
+            shots = List.of();
+            last = null;
+            lock(mc, false);
+        }
+
+        static Entity subject() { return Minecraft.getInstance().level == null || room() ? null : Minecraft.getInstance().level.getEntity(scene.entity); }
+
+        @SubscribeEvent
+        public static void onTick(ClientTickEvent.Post e) {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.level == null || mc.player == null) { if (scene != null) { scene = null; shots = List.of(); last = null; } locked = false; bars = 0; return; }
+            if (mc.isPaused()) return;
+            boolean on = active() && skipAt < 0 && age < total;
+            bars = Mth.clamp(bars + (on ? 1 : -1), 0, 12);
+            if (!active()) return;
+            if (mc.player.isDeadOrDying() || mc.player.isSpectator()) { stop(mc); return; }
+            // l'ecran de chargement cache le debut : la scene l'attend (3 s au plus)
+            loading = mc.screen instanceof LevelLoadingScreen && held < 60;
+            if (loading) { held++; return; }
+            if (!locked || mc.player.input instanceof KeyboardInput) lock(mc, true);
+            Entity s = subject();
+            focusOld = focus;
+            if (s != null) focus = s.position();
+            age++;
+            boolean jump = false;
+            while (mc.options.keyJump.consumeClick()) jump = true;
+            if (jump && skipAt < 0 && age > 12 && age < total) skipAt = (int) age;
+            double end = skipAt >= 0 ? skipAt : total;
+            if (age >= end + (skipAt >= 0 ? 12 : BACK)) stop(mc);
+        }
+
+        static double ease(int kind, double k) {
+            return switch (kind) {
+                case SOFT -> k * k * (3 - 2 * k);
+                case OUT -> 1 - Math.pow(1 - k, 4);
+                case IN -> k * k;
+                default -> k + 0.12 * Math.sin(Math.PI * 2 * k) / (Math.PI * 2) * -1; // presque constant, departs et arrets a peine adoucis
+            };
+        }
+
+        /** Un point du plan dans le monde. size : taille du sujet. */
+        static Vec3 cam(Shot s, double e, Vec3 o, double size, double turn, double k) {
+            double a = Mth.lerp(e, s.c0[0], s.c1[0]) + turn, d = Mth.lerp(e, s.c0[1], s.c1[1]) * size, h = Mth.lerp(e, s.c0[2], s.c1[2]) * size;
+            Vec3 f = UraniumBosses.dir((float) (frame + a)), p = o.add(f.x * d, h, f.z * d);
+            return k >= 1 ? p : look(s, e, o, size).lerp(p, k);
+        }
+
+        static Vec3 look(Shot s, double e, Vec3 o, double size) {
+            return UraniumBosses.local(o, frame, Mth.lerp(e, s.l0[0], s.l1[0]) * (room() ? 1 : size), Mth.lerp(e, s.l0[1], s.l1[1]), Mth.lerp(e, s.l0[2], s.l1[2]) * size);
+        }
+
+        /** Part du trajet regard-camera qui est libre (1 = rien ne gene), au pire moment du plan. */
+        static double clear(Shot s, Vec3 o, double size, double turn) {
+            Minecraft mc = Minecraft.getInstance();
+            double worst = 1;
+            for (int i = 0; i <= 8; i++) {
+                Vec3 l = look(s, i / 8.0, o, size), c = cam(s, i / 8.0, o, size, turn, 1);
+                HitResult h = mc.level.clip(new ClipContext(l, c, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, mc.player));
+                if (h.getType() == HitResult.Type.MISS) continue;
+                double d = c.distanceTo(l);
+                worst = Math.min(worst, Math.max(0.12, (h.getLocation().distanceTo(l) - 0.5) / d));
+            }
+            return worst;
+        }
+
+        /** Choisit le meilleur angle pour ce plan : celui de la scene, sinon un autre autour du sujet. */
+        static void fit(Shot s, Vec3 o, double size) {
+            turn = 0;
+            scale = 1;
+            if (room()) return;
+            double best = -1;
+            for (double t : new double[]{0, 35, -35, 70, -70, 110, -110, 180}) {
+                double k = clear(s, o, size, t), score = k - Math.abs(t) / 900;
+                if (score > best) { best = score; turn = t; scale = k; }
+                if (t == 0 && k > 0.93) break;
+            }
+        }
+
+        static float yawTo(Vec3 d) { return (float) Math.toDegrees(Math.atan2(-d.x, d.z)); }
+        static float pitchTo(Vec3 d) { return (float) -Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z))); }
+
+        /** Ce que la camera doit montrer a cet instant, ou null pour laisser le jeu faire. */
+        static View view(double partial, double fov) {
+            Minecraft mc = Minecraft.getInstance();
+            LocalPlayer me = mc.player;
+            if (!active() || me == null) return null;
+            double t = now(partial), end = skipAt >= 0 ? skipAt : total;
+            float p = (float) partial;
+            View mine = new View(me.getEyePosition(p), me.getViewYRot(p), me.getViewXRot(p), 0, fov);
+            if (t >= end && last != null) { // retour dans les yeux du joueur
+                double k = Mth.clamp((t - end) / (skipAt >= 0 ? 12.0 : BACK), 0, 1);
+                return mix(last, mine, k * k * k * (k * (6 * k - 15) + 10));
+            }
+            Entity b = subject();
+            Vec3 o = b != null ? b.getPosition(p) : focusOld.lerp(focus, partial);
+            double size = b != null ? b.getBbHeight() / 4 : room() ? 1 : lastSize;
+            if (b != null) lastSize = size;
+            int i = 0;
+            double q = t;
+            while (i < shots.size() - 1 && q >= shots.get(i).len) q -= shots.get(i++).len;
+            Shot s = shots.get(i);
+            if (i != current) {
+                current = i;
+                if (room()) frame = 0; // l'entree est au sud
+                else if (b != null) frame = b instanceof Mob m ? m.yBodyRot : b.getYRot();
+                fit(s, o, size);
+            }
+            double e = ease(s.ease, Mth.clamp(q / s.len, 0, 1));
+            Vec3 at = cam(s, e, o, size, turn, scale), d = look(s, e, o, size).subtract(at);
+            // la camera respire : un leger flottement, comme tenue a la main
+            double sway = 0.5;
+            View out = new View(at, yawTo(d) + (float) (Math.sin(t * 0.045) * sway), pitchTo(d) + (float) (Math.sin(t * 0.061 + 1) * sway * 0.7), (float) (Mth.lerp(e, s.r0, s.r1) + Math.sin(t * 0.037 + 2) * sway * 0.6), Mth.lerp(e, s.f0, s.f1));
+            if (first != null && i == 0 && t < 12) { double k = Mth.clamp(t / 12, 0, 1); out = mix(first, out, k * k * (3 - 2 * k)); } // on quitte les yeux du joueur en douceur
+            last = out;
+            return out;
+        }
+
+        static double lastSize = 1;
+        /** Vue du joueur au debut d'une scene de combat (null : on commence par une coupe). */
+        static View first;
+
+        static View mix(View a, View b, double k) {
+            return new View(a.pos.lerp(b.pos, k), Mth.rotLerp((float) k, a.yaw, b.yaw), (float) Mth.lerp(k, a.pitch, b.pitch), (float) Mth.lerp(k, a.roll, b.roll), Mth.lerp(k, a.fov, b.fov));
+        }
+
+        // -------------------------------------------------------------- camera
+        static final java.lang.reflect.Method SET_POSITION = ObfuscationReflectionHelper.findMethod(Camera.class, "setPosition", Vec3.class);
+        static final java.lang.reflect.Method SET_ROTATION = ObfuscationReflectionHelper.findMethod(Camera.class, "setRotation", float.class, float.class, float.class);
+        static final java.lang.reflect.Field DETACHED = ObfuscationReflectionHelper.findField(Camera.class, "detached");
+        static boolean broken;
+
+        @SubscribeEvent(priority = EventPriority.LOWEST)
+        public static void onFov(ViewportEvent.ComputeFov e) {
+            if (!active() || broken || !e.usedConfiguredFov()) return;
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.player == null || e.getCamera().entity() != mc.player) return;
+            if (fresh) { // premiere image : d'ou l'on part
+                fresh = false;
+                Vec3 p = e.getCamera().position();
+                first = room() || last != null ? null : new View(p, e.getCamera().yRot(), e.getCamera().xRot(), 0, e.getFOV());
+            }
+            View v = view(e.getPartialTick(), e.getFOV());
+            if (v == null) return;
+            float[] s = UraniumBosses.Client.shake(e.getPartialTick());
+            try {
+                SET_ROTATION.invoke(e.getCamera(), v.yaw + s[0], Mth.clamp(v.pitch + s[1], -89.5f, 89.5f), v.roll + s[2]);
+                SET_POSITION.invoke(e.getCamera(), v.pos);
+                // on voit son personnage, sauf quand la camera rentre dans sa tete
+                DETACHED.setBoolean(e.getCamera(), v.pos.distanceTo(mc.player.getEyePosition((float) e.getPartialTick())) > 1.1);
+            } catch (ReflectiveOperationException x) {
+                broken = true;
+                UraniumMod.LOGGER.error("Boss scenes: camera not available", x);
+                stop(mc);
+                return;
+            }
+            e.setFOV((float) v.fov);
+        }
+
+        // -------------------------------------------------------------- commandes et interface
+        @SubscribeEvent
+        public static void onMouse(CalculatePlayerTurnEvent e) { if (active()) e.setMouseSensitivity(-1 / 3.0); } // = immobile
+
+        @SubscribeEvent
+        public static void onClick(InputEvent.InteractionKeyMappingTriggered e) { if (active()) { e.setSwingHand(false); e.setCanceled(true); } }
+
+        @SubscribeEvent
+        public static void onHand(RenderHandEvent e) { if (active()) e.setCanceled(true); }
+
+        @SubscribeEvent
+        public static void onOutline(ExtractBlockOutlineRenderStateEvent e) { if (active()) e.setCanceled(true); }
+
+        static final Identifier BARS = Identifier.fromNamespaceAndPath(UraniumBosses.MODID, "boss_scene"), HUD = Identifier.fromNamespaceAndPath(UraniumBosses.MODID, "boss_hud");
+
+        @SubscribeEvent
+        public static void onLayer(RenderGuiLayerEvent.Pre e) { if (active() && !e.getName().equals(BARS) && !e.getName().equals(HUD)) e.setCanceled(true); }
+
+        @SubscribeEvent
+        public static void layers(RegisterGuiLayersEvent e) { e.registerBelowAll(BARS, Client::draw); }
+
+        static void draw(GuiGraphicsExtractor g, DeltaTracker dt) {
+            if (bars <= 0 && !active()) return;
+            Minecraft mc = Minecraft.getInstance();
+            int w = g.guiWidth(), h = g.guiHeight();
+            double part = mc.isPaused() ? 0 : UraniumBosses.Client.part(), t = active() ? now(part) : 0;
+            boolean on = active() && skipAt < 0 && age < total;
+            double k = Mth.clamp((bars + (on ? part : -part)) / 12.0, 0, 1);
+            k = k * k * (3 - 2 * k);
+            // voile sombre en haut et en bas, puis les bandes de cinema
+            int bh = (int) Math.round(h * 0.115 * k), veil = (int) (120 * k) << 24;
+            g.fillGradient(0, bh, w, bh + h / 6, veil, 0);
+            g.fillGradient(0, h - bh - h / 5, w, h - bh, 0, veil);
+            if (active() && room()) { // on sort du noir
+                double black = loading || age <= 0 ? 1 : Mth.clamp(1 - (t - 4) / 22, 0, 1);
+                if (black > 0.01) g.fill(0, 0, w, h, (int) (255 * black) << 24);
+            }
+            if (active() && skipAt < 0 && current > 0 && t < total) { // coupe : un battement tres court entre deux plans
+                double q = t;
+                for (int i = 0; i < current; i++) q -= shots.get(i).len;
+                double cut = 1 - q / 5;
+                if (cut > 0 && cut <= 1) g.fill(0, 0, w, h, (int) (110 * cut * cut) << 24);
+            }
+            g.fill(0, 0, w, bh, 0xFF000000);
+            g.fill(0, h - bh, w, h, 0xFF000000);
+            if (bh > 0 && active()) { // filet de la couleur du boss
+                int c = (int) (70 * k) << 24 | scene.color & 0xFFFFFF;
+                g.fill(0, bh, w, bh + 1, c);
+                g.fill(0, h - bh - 1, w, h - bh, c);
+            }
+            if (on && age > 20 && bh > 12) {
+                String s = "[" + mc.options.keyJump.getTranslatedKeyMessage().getString() + "] Skip";
+                g.text(mc.font, s, w - mc.font.width(s) - 8, h - bh / 2 - 4, 0x90FFFFFF, false);
+            }
+        }
+    }
+}

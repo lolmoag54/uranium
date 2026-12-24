@@ -1,0 +1,168 @@
+{
+  "_fv": 89,
+  "_type": "biome",
+  "definition": {
+    "name": "Dead City",
+    "groundBlock": "Blocks.GRASS",
+    "undergroundBlock": "Blocks.DIRT#0",
+    "underwaterBlock": "Blocks.GRAVEL",
+    "airColor": {
+      "value": -7365996,
+      "falpha": 0.0
+    },
+    "fogColor": {
+      "value": -6642790,
+      "falpha": 0.0
+    },
+    "grassColor": {
+      "value": -8092326,
+      "falpha": 0.0
+    },
+    "foliageColor": {
+      "value": -8750518,
+      "falpha": 0.0
+    },
+    "waterColor": {
+      "value": -11575478,
+      "falpha": 0.0
+    },
+    "waterFogColor": {
+      "value": -12628934,
+      "falpha": 0.0
+    },
+    "ambientSound": "",
+    "additionsSound": "",
+    "music": "",
+    "moodSound": "",
+    "moodSoundDelay": 6000,
+    "spawnParticles": true,
+    "particleToSpawn": "ASH",
+    "particlesProbability": 0.3,
+    "rainingPossibility": 0.0,
+    "temperature": 0.8,
+    "spawnBiome": false,
+    "spawnInCaves": false,
+    "spawnBiomeNether": false,
+    "genTemperature": {
+      "min": -2.0,
+      "max": 2.0
+    },
+    "genHumidity": {
+      "min": -2.0,
+      "max": 2.0
+    },
+    "genContinentalness": {
+      "min": -0.1,
+      "max": 2.0
+    },
+    "genErosion": {
+      "min": 0.3,
+      "max": 2.0
+    },
+    "genWeirdness": {
+      "min": -2.0,
+      "max": 2.0
+    },
+    "genDepth": {
+      "min": 0.2,
+      "max": 0.9
+    },
+    "treesPerChunk": 0,
+    "vanillaTreeType": "Big trees",
+    "treeType": 0,
+    "minHeight": 7,
+    "treeStem": "",
+    "treeBranch": "",
+    "treeVines": "",
+    "treeFruits": "",
+    "defaultFeatures": [
+      "Caves",
+      "Ores"
+    ],
+    "spawnStronghold": false,
+    "spawnMineshaft": true,
+    "spawnMineshaftMesa": false,
+    "spawnPillagerOutpost": false,
+    "villageType": "none",
+    "spawnWoodlandMansion": false,
+    "spawnJungleTemple": false,
+    "spawnDesertPyramid": false,
+    "spawnSwampHut": false,
+    "spawnIgloo": false,
+    "spawnOceanMonument": false,
+    "spawnShipwreck": false,
+    "spawnShipwreckBeached": false,
+    "spawnBuriedTreasure": false,
+    "oceanRuinType": "NONE",
+    "spawnNetherBridge": false,
+    "spawnNetherFossil": false,
+    "spawnBastionRemnant": false,
+    "spawnEndCity": false,
+    "spawnRuinedPortal": "NONE",
+    "spawnEntries": [
+      {
+        "entity": "CUSTOM:LostLiquidator",
+        "minGroup": 1,
+        "maxGroup": 3,
+        "weight": 20,
+        "spawnType": "monster"
+      },
+      {
+        "entity": "CUSTOM:WasteRoach",
+        "minGroup": 3,
+        "maxGroup": 6,
+        "weight": 16,
+        "spawnType": "monster"
+      },
+      {
+        "entity": "CUSTOM:SumpRat",
+        "minGroup": 1,
+        "maxGroup": 3,
+        "weight": 16,
+        "spawnType": "monster"
+      },
+      {
+        "entity": "CUSTOM:SurveyDrone",
+        "minGroup": 1,
+        "maxGroup": 1,
+        "weight": 9,
+        "spawnType": "monster"
+      },
+      {
+        "entity": "CUSTOM:RoofRover",
+        "minGroup": 1,
+        "maxGroup": 1,
+        "weight": 9,
+        "spawnType": "monster"
+      },
+      {
+        "entity": "CUSTOM:CableCentipede",
+        "minGroup": 1,
+        "maxGroup": 1,
+        "weight": 7,
+        "spawnType": "monster"
+      },
+      {
+        "entity": "CUSTOM:HauntedGlovebox",
+        "minGroup": 1,
+        "maxGroup": 1,
+        "weight": 6,
+        "spawnType": "monster"
+      },
+      {
+        "entity": "CUSTOM:LeadGolem",
+        "minGroup": 1,
+        "maxGroup": 1,
+        "weight": 3,
+        "spawnType": "creature"
+      },
+      {
+        "entity": "CUSTOM:PlasmaMosquito",
+        "minGroup": 2,
+        "maxGroup": 4,
+        "weight": 5,
+        "spawnType": "monster"
+      }
+    ]
+  }
+}

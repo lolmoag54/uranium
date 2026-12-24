@@ -56,7 +56,7 @@ import net.minecraft.world.phys.Vec3;
  * l'utilise et ses potes dans une salle generee pour se battre »). Code personnalise verrouille.
  *
  *  - L'objet d'invocation (sceau, balise, cle) dessine un cercle de PARTY blocs. Au bout de 4 s, le porteur et tous les joueurs
- *    dans le cercle partent ensemble. Chaque boss a sa salle : Room.VAULT (Vaelkor), Room.TOKAMAK (Lien), Room.CLOCK (Orlogar).
+ *    dans le cercle partent ensemble. Chaque boss a sa salle : Room.VAULT (Vaelkor), Room.TOKAMAK (Donar), Room.CLOCK (Orlogar), Room.SALON (Vesper).
  *  - Les salles sont dans la dimension vide « uranium:boss_arena » (2 fichiers JSON hors MCreator : dimension et dimension_type).
  *    Elles sont reconstruites a neuf a chaque combat, couche par couche, pendant les 4 s du rituel. Plusieurs groupes peuvent
  *    se battre en meme temps : chacun a son emplacement (SLOTS), a 256 blocs des autres.
@@ -79,7 +79,8 @@ public final class UraniumArenas {
     enum Room {
         VAULT("vaelkor", UraniumBosses.SIGIL, 19, UraniumBosses.ORANGE),
         TOKAMAK("thoriumboss", UraniumBosses.BEACON, 20, UraniumBosses.BLUE),
-        CLOCK("orlogar", UraniumOrlogar.KEY, 21, UraniumOrlogar.RADIUM);
+        CLOCK("orlogar", UraniumOrlogar.KEY, 21, UraniumOrlogar.RADIUM),
+        SALON("vesper", UraniumVesper.KEY, 27, UraniumVesper.VIOLET);
 
         final String boss, item;
         final int title, color;
@@ -137,6 +138,9 @@ public final class UraniumArenas {
     static final List<Session> SESSIONS = new ArrayList<>();
 
     static Vec3 center(int slot) { return new Vec3((slot % 4) * SPACING + 0.5, FLOOR, (slot / 4) * SPACING + 0.5); }
+
+    /** Centre de la salle la plus proche (pour les attaques qui se calent sur le decor). */
+    static Vec3 nearest(Vec3 p) { return new Vec3(Math.round((p.x - 0.5) / SPACING) * (double) SPACING + 0.5, FLOOR, Math.round((p.z - 0.5) / SPACING) * (double) SPACING + 0.5); }
 
     static boolean near(Vec3 c, Entity e) { return Math.abs(e.getX() - c.x) < SPACING / 2.0 && Math.abs(e.getZ() - c.z) < SPACING / 2.0; }
 
@@ -243,15 +247,16 @@ public final class UraniumArenas {
             mood = to;
             wave = 0;
             if (to == 0) return;
-            UraniumBosses.fx(a, UraniumBosses.LIFT, c, R - 1, 1, 0, 90, room.color);
-            int n = room == Room.VAULT ? 6 : 4;
-            double first = room == Room.VAULT ? 30 : 45, dist = room == Room.VAULT ? 18 : room == Room.TOKAMAK ? 16 : 17;
+            int hue = room == Room.CLOCK ? UraniumOrlogar.NIGHT : room == Room.SALON ? UraniumVesper.ROSE : room.color;
+            UraniumBosses.fx(a, UraniumBosses.LIFT, c, R - 1, 1, 0, 90, hue);
+            int n = room == Room.VAULT || room == Room.SALON ? 6 : 4;
+            double first = room == Room.VAULT || room == Room.SALON ? 30 : 45, dist = room == Room.VAULT || room == Room.SALON ? 18 : room == Room.TOKAMAK ? 16 : 17;
             for (int i = 0; i < n; i++) { // les piliers s'allument l'un apres l'autre
                 double w = Math.toRadians(first + 360.0 * i / n);
                 Vec3 p = c.add(Math.sin(w) * dist, 0, -Math.cos(w) * dist);
                 UraniumBosses.later(8 + i * 4, () -> {
-                    UraniumBosses.fx(a, UraniumBosses.PILLAR, p, 2.4, 24, 0, 26, mood == 1 && room == Room.CLOCK ? UraniumOrlogar.NIGHT : room.color);
-                    UraniumBosses.fx(a, UraniumBosses.RING, p, 1.5, 7, 1.2, 14, room.color);
+                    UraniumBosses.fx(a, UraniumBosses.PILLAR, p, 2.4, 24, 0, 26, hue);
+                    UraniumBosses.fx(a, UraniumBosses.RING, p, 1.5, 7, 1.2, 14, hue);
                     UraniumBosses.sound(a, p, "block.respawn_anchor.charge", 2, 0.6f);
                 });
             }
@@ -542,6 +547,7 @@ public final class UraniumArenas {
             case VAULT -> vault(x, h, z, r, deg, seed, mood > 0);
             case TOKAMAK -> tokamak(x, h, z, r, deg, seed, mood > 0);
             case CLOCK -> clock(x, h, z, r, deg, seed, mood > 0);
+            case SALON -> salon(x, h, z, r, deg, seed, mood > 0);
         };
         return s == null ? air() : s;
     }
@@ -618,7 +624,7 @@ public final class UraniumArenas {
         return h < 3 ? brick : tile;
     }
 
-    // ------------------------------------------------------------------ Lien Thorium-Uranium : le tore de fusion
+    // ------------------------------------------------------------------ Donar : le tore de fusion (ses aimants attrapent le marteau lance)
     static BlockState tokamak(int x, int h, int z, double r, double deg, int seed, boolean over) {
         double q = hash(x * 7 + h, z * 3 + h, seed);
         boolean th = x < 0 && !over; // moitie thorium (verte), moitie uranium (bleue) ; en surcharge, tout est bleu
@@ -655,7 +661,7 @@ public final class UraniumArenas {
         }
         // solenoide central, suspendu au-dessus du combat
         if (r < 2.6 && h >= 11) return st(h == 11 ? glow : r < 1.5 ? glow : h % 2 == 0 ? Blocks.WAXED_COPPER_BLOCK : Blocks.WAXED_CUT_COPPER);
-        // quatre aimants : sa charge s'ecrase dessus
+        // quatre aimants : le marteau de Donar y reste colle
         int p = pillar(x, z, 4, 16, 45);
         if (p >= 0) {
             if (h == 0 || h == 16) return st(Blocks.IRON_BLOCK);
@@ -740,5 +746,91 @@ public final class UraniumArenas {
             return st(q < 0.12 ? Blocks.CRACKED_DEEPSLATE_BRICKS : Blocks.DEEPSLATE_BRICKS);
         }
         return st(Blocks.DEEPSLATE_BRICKS);
+    }
+
+    // ------------------------------------------------------------------ Vesper : le dernier salon
+    /** Rose dessinee au sol et dans la rosace : 0 = dehors, 1 = coeur, 2 = petale, 3 = bord d'un petale. */
+    static int rose(double u, double v, double rad) {
+        double d = Math.sqrt(u * u + v * v) / rad;
+        if (d > 1) return 0;
+        if (d < 0.16) return 1;
+        double a = Math.atan2(v, u);
+        for (int k = 0; k < 3; k++) { // trois couronnes de petales, decalees
+            double out = 0.44 + k * 0.28, in = out - 0.30, w = out - 0.13 * Math.abs(Math.sin(a * (2.5 + k * 0.5) + k * 0.9));
+            if (d <= w && d > in - 0.02) return d > w - 0.075 ? 3 : 2;
+        }
+        return 0;
+    }
+
+    static BlockState salon(int x, int h, int z, double r, double deg, int seed, boolean lethal) {
+        double q = hash(x * 11 + h, z * 5 - h, seed);
+        Block lum = Blocks.PEARLESCENT_FROGLIGHT, pane = lethal ? Blocks.PINK_STAINED_GLASS : Blocks.PURPLE_STAINED_GLASS, pane2 = lethal ? Blocks.RED_STAINED_GLASS : Blocks.MAGENTA_STAINED_GLASS;
+        Block drape = lethal ? Blocks.RED_WOOL : Blocks.PURPLE_WOOL, drape2 = lethal ? Blocks.CRIMSON_HYPHAE : Blocks.BLACK_WOOL;
+        int petal = rose(x, z, 10.6);
+        boolean ring = r > 14.4 && r < 15.6;
+        if (h == LOW) return st(Blocks.POLISHED_BLACKSTONE);
+        if (h == -2) return st(petal > 0 && petal < 3 || ring ? lum : Blocks.POLISHED_BLACKSTONE);
+        if (h == -1) {
+            if (petal == 1) return st(Blocks.GOLD_BLOCK);
+            if (petal == 2) return st((((int) (r * 2.3)) & 1) == 0 ? pane : pane2);
+            if (petal == 3) return st(Blocks.POLISHED_BLACKSTONE);
+            if (r < 11.6) return st(r > 10.7 ? Blocks.GOLD_BLOCK : Blocks.POLISHED_BLACKSTONE);
+            if (ring) return st(rib(deg, 9, r) < 0.6 ? Blocks.GOLD_BLOCK : pane);
+            if (r > 24.6) return st(r < 25.6 ? Blocks.GOLD_BLOCK : Blocks.DARK_OAK_PLANKS);
+            boolean chk = (Math.floorDiv(x, 2) + Math.floorDiv(z, 2) & 1) == 0; // parquet en damier
+            return st(chk ? (q < 0.12 ? Blocks.DEEPSLATE_TILES : Blocks.POLISHED_DEEPSLATE) : q < 0.1 ? Blocks.CHISELED_POLISHED_BLACKSTONE : Blocks.POLISHED_BLACKSTONE);
+        }
+        double top = 14 + 8 * Math.sqrt(Math.max(0, 1 - r * r / ((R + 0.6) * (R + 0.6)))); // coupole
+        if (r < R) {
+            if (h > top + 2) return st(Blocks.POLISHED_BLACKSTONE);
+            if (h >= top) { // ciel peint : nervures dorees et etoiles
+                if (r < 3.2) return st(Blocks.GOLD_BLOCK);
+                if (rib(deg, 45, r) < 0.75) return st(Blocks.GOLD_BLOCK);
+                if (Math.abs(r - 12) < 0.7 || Math.abs(r - 21) < 0.7) return st(Blocks.GOLD_BLOCK);
+                return st(q < 0.045 ? lum : q < 0.4 ? Blocks.BLUE_TERRACOTTA : lethal ? Blocks.CRIMSON_HYPHAE : Blocks.PURPLE_TERRACOTTA);
+            }
+            // lustre : trois couronnes suspendues
+            if (r < 0.8 && h > 11) return st(h > 17 ? Blocks.IRON_CHAIN : Blocks.GOLD_BLOCK);
+            if (h == 12 && r > 5.2 && r < 6.3 || h == 14 && r > 3.2 && r < 4.3 || h == 16 && r > 1.3 && r < 2.3) return st(Blocks.GOLD_BLOCK);
+            if (h == 13 && r > 5.2 && r < 6.3 && rib(deg, 30, r) < 0.55 || h == 15 && r > 3.2 && r < 4.3 && rib(deg, 45, r) < 0.55) return st(lum);
+            if (h == 12 && r < 5.3 && rib(deg, 90, r) < 0.5 || h == 14 && r < 3.3 && rib(deg + 45, 90, r) < 0.5) return st(Blocks.GOLD_BLOCK);
+            // six colonnes
+            int p = pillar(x, z, 6, 18, 30);
+            if (p >= 0) {
+                boolean c = corner(x, z, 6, 18, 30, p);
+                if (h == 0 || h == 10 || h == 11) return st(h == 10 ? Blocks.GOLD_BLOCK : Blocks.CHISELED_QUARTZ_BLOCK);
+                if (c) return h == 1 || h == 9 ? st(Blocks.SMOOTH_QUARTZ) : null; // fut plus mince que la base
+                return st(h == 5 ? Blocks.GOLD_BLOCK : Blocks.QUARTZ_PILLAR);
+            }
+            // balcon tout autour, porte par la corniche
+            if (h == 9 && r > 23.4) return st(r < 24.4 ? Blocks.GOLD_BLOCK : Blocks.DARK_OAK_PLANKS);
+            if (h == 10 && r > 23.4 && r < 24.4) return st(rib(deg, 7.5, r) < 0.5 ? Blocks.GOLD_BLOCK : Blocks.IRON_BARS);
+            // rideaux qui descendent devant le mur, ouverts devant les fenetres
+            double w = rib(deg + 22.5, 45, r);
+            if (r > 25.7 && h > 0 && h < 9 && w < 3.4 - 1.6 * Math.sin(Math.PI * h / 9.0) + (h > 6 ? 1.2 : 0)) return st((((int) Math.floor(deg * 0.9)) & 1) == 0 ? drape : drape2);
+            return null;
+        }
+        // mur
+        if (h > 16) return st(Blocks.POLISHED_BLACKSTONE);
+        double u = Mth.wrapDegrees(deg) * Math.PI / 180 * (R + 0.5), v = h - 8.5;
+        if (r < R + 1.6 && Math.sqrt(u * u + v * v) < 7.6) { // grande rosace au nord, face a l'entree
+            double d = Math.sqrt(u * u + v * v);
+            if (d > 6.7) return st(Blocks.GOLD_BLOCK);
+            int k = rose(u, v, 6.7);
+            return st(k == 1 ? lum : k == 2 ? (d < 3.4 ? pane2 : pane) : Blocks.POLISHED_BLACKSTONE);
+        }
+        if (Math.sqrt(u * u + v * v) < 7.6) return st(lum); // elle est eclairee par derriere
+        double m = rib(deg, 45, r), arch = 2.6 * Math.sqrt(Math.max(0, 1 - Math.pow(Math.max(0, h - 5) / 3.4, 2)));
+        if (m < arch && h > 0 && h < 9) { // fenetres en ogive
+            if (r < R + 1) return st(m < 0.4 || h == 4 ? Blocks.POLISHED_BLACKSTONE : (h & 1) == 0 ? pane : pane2);
+            return st(lum);
+        }
+        if (r < R + 1) {
+            if (h == 9 || h == 14) return st(Blocks.GOLD_BLOCK);
+            if (h == 0) return st(Blocks.CHISELED_POLISHED_BLACKSTONE);
+            if (h > 9) return st(rib(deg, 15, r) < 0.6 ? Blocks.QUARTZ_PILLAR : h == 12 && rib(deg + 7.5, 15, r) < 0.6 ? lum : Blocks.BLUE_TERRACOTTA);
+            return st(q < 0.1 ? Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS : Blocks.POLISHED_BLACKSTONE_BRICKS);
+        }
+        return st(Blocks.POLISHED_BLACKSTONE);
     }
 }
