@@ -17189,7 +17189,8 @@
         "files": [
           "src/main/java/net/mcreator/uranium/UraniumRigClient.java"
         ]
-      }
+      },
+      "path": "~/Procedures_utiles"
     },
     {
       "name": "UraniumEmpyrean",
@@ -17201,7 +17202,8 @@
         "files": [
           "src/main/java/net/mcreator/uranium/UraniumEmpyrean.java"
         ]
-      }
+      },
+      "path": "~/mob/uriel"
     },
     {
       "name": "UraniumCinema",
@@ -17213,7 +17215,8 @@
         "files": [
           "src/main/java/net/mcreator/uranium/UraniumCinema.java"
         ]
-      }
+      },
+      "path": "~/Procedures_utiles"
     },
     {
       "name": "Uriel",
@@ -17228,7 +17231,8 @@
           "src/main/java/net/mcreator/uranium/client/renderer/UrielRenderer.java",
           "src/main/resources/assets/uranium/models/item/uriel_spawn_egg.json"
         ]
-      }
+      },
+      "path": "~/mob/uriel"
     },
     {
       "name": "UraniumRig",
@@ -17240,7 +17244,8 @@
         "files": [
           "src/main/java/net/mcreator/uranium/UraniumRig.java"
         ]
-      }
+      },
+      "path": "~/Procedures_utiles"
     },
     {
       "name": "FiatLux",
@@ -17254,7 +17259,8 @@
           "src/main/java/net/mcreator/uranium/item/FiatLuxItem.java",
           "src/main/resources/assets/uranium/items/fiat_lux.json"
         ]
-      }
+      },
+      "path": "~/mob/uriel"
     },
     {
       "name": "EmpyreanVoid",
@@ -17279,7 +17285,8 @@
         "files": [
           "src/main/java/net/mcreator/uranium/UraniumActor.java"
         ]
-      }
+      },
+      "path": "~/mob/uriel"
     },
     {
       "name": "AdvHaloOfTrinity",
@@ -17306,7 +17313,8 @@
           "src/main/resources/assets/uranium/items/halo_of_trinity.json",
           "src/main/java/net/mcreator/uranium/item/HaloOfTrinityItem.java"
         ]
-      }
+      },
+      "path": "~/mob/uriel"
     },
     {
       "name": "AdvUriel",
@@ -17331,7 +17339,8 @@
         "files": [
           "src/main/java/net/mcreator/uranium/UraniumUriel.java"
         ]
-      }
+      },
+      "path": "~/mob/uriel"
     },
     {
       "name": "WingsOfUriel",
@@ -17345,7 +17354,8 @@
           "src/main/resources/assets/uranium/items/wings_of_uriel.json",
           "src/main/resources/assets/uranium/models/item/wings_of_uriel.json"
         ]
-      }
+      },
+      "path": "~/mob/uriel"
     },
     {
       "name": "HaloOfTrinityRecipe",
@@ -17357,7 +17367,8 @@
         "files": [
           "src/main/resources/data/uranium/recipe/halo_of_trinity_recipe.json"
         ]
-      }
+      },
+      "path": "~/mob/uriel"
     },
     {
       "name": "UraniumDecor",
@@ -17369,7 +17380,8 @@
         "files": [
           "src/main/java/net/mcreator/uranium/UraniumDecor.java"
         ]
-      }
+      },
+      "path": "~/mob/uriel"
     },
     {
       "name": "Trinitite",
@@ -17800,9 +17812,6 @@
     "BLOCKS:minecraft:replaceable": [
       "~Sulfuricacid@CUSTOM:Sulfuricacid"
     ],
-    "ENTITIES:minecraft:aquatic": [
-      "~Poissonchatte@CUSTOM:Poissonchatte"
-    ],
     "BIOMES:minecraft:has_structure/mineshaft": [
       "~DeadCity@CUSTOM:DeadCity",
       "~NuclearWinter@CUSTOM:NuclearWinter",
@@ -17822,11 +17831,23 @@
       "~Sulfuricwasteland@CUSTOM:Sulfuricwasteland"
     ],
     "BLOCKS:minecraft:overworld_carver_replaceables": [
-      "~GroundZero@Blocks.GRAVEL",
       "~GroundZero@Blocks.AIR",
-      "~GroundZero@Blocks.STONE#0",
+      "~Radioactivewasteland@CUSTOM:ContaminatedDirt",
+      "~Radioactivewasteland@Blocks.GRAVEL",
+      "~Radioactivewasteland@Blocks.BASALT",
+      "~Radioactivewasteland@CUSTOM:YellowcakeDustBlock",
+      "~Radioactivewasteland@Blocks.TUFF",
+      "~Radioactivewasteland@Blocks.SANDSTONE#0",
+      "~Radioactivewasteland@CUSTOM:ScorchedSand",
+      "~Radioactivewasteland@Blocks.MUD",
+      "~Radioactivewasteland@CUSTOM:MutantMycelium",
+      "~Radioactivewasteland@Blocks.BLACKSTONE",
+      "~Radioactivewasteland@Blocks.STONE#0",
+      "~Radioactivewasteland@Blocks.DIRT#1",
+      "~Radioactivewasteland@CUSTOM:FalloutAsh",
       "~Radioactivewasteland@Blocks.DIRT#0",
-      "~Radioactivewasteland@Blocks.GRASS"
+      "~Radioactivewasteland@Blocks.GRASS",
+      "~Radioactivewasteland@Blocks.DIRT#2"
     ],
     "ITEMS:minecraft:enchantable/durability": [
       "~SteelHammer@CUSTOM:SteelHammer"
@@ -17944,6 +17965,9 @@
     ],
     "BLOCKS:minecraft:mineable/hoe": [
       "~RedPineNeedles@CUSTOM:RedPineNeedles"
+    ],
+    "ENTITIES:minecraft:aquatic": [
+      "~Poissonchatte@CUSTOM:Poissonchatte"
     ]
   },
   "tab_element_order": {},
@@ -18717,7 +18741,24 @@
       "item.uranium.irradiated_pine_log": "Irradiated Pine Log",
       "item.uranium.glow_sprout": "Glow Sprout",
       "item.uranium.coolant_reed": "Coolant Reed",
-      "item.uranium.ash_shrub": "Ash Shrub"
+      "item.uranium.ash_shrub": "Ash Shrub",
+      "item.uranium.uriel_spawn_egg": "Uriel, the First Light Spawn Egg",
+      "entity.uranium.uriel": "Uriel, the First Light",
+      "item.uranium.fiat_lux.description_0": "Right click: crescent of light",
+      "item.uranium.fiat_lux": "Fiat Lux",
+      "item.uranium.fiat_lux.description_1": "Sneak + right click: judgment (10 s cooldown)",
+      "biome.uranium.empyrean_void": "Empyrean Void",
+      "advancements.adv_halo_of_trinity.descr": "Forge the Halo of Trinity",
+      "advancements.adv_halo_of_trinity.title": "Batter My Heart",
+      "item.uranium.halo_of_trinity.description_1": "with everyone standing around you.",
+      "item.uranium.halo_of_trinity.description_2": "Right click again to come back.",
+      "item.uranium.halo_of_trinity": "Halo of Trinity",
+      "item.uranium.halo_of_trinity.description_0": "Right click: rise to the Empyrean,",
+      "advancements.adv_uriel.descr": "Defeat Uriel, the First Light",
+      "advancements.adv_uriel.title": "The Last Light",
+      "item.uranium.wings_of_uriel": "Wings of Uriel",
+      "item.uranium.wings_of_uriel.description_1": "You can fly.",
+      "item.uranium.wings_of_uriel.description_0": "Worn in place of the chestplate."
     }
   },
   "metadata": {
@@ -19203,6 +19244,10 @@
                 "children": []
               }
             ]
+          },
+          {
+            "name": "uriel",
+            "children": []
           }
         ]
       },
@@ -19244,7 +19289,7 @@
   "workspaceSettings": {
     "modid": "uranium",
     "modName": "uranium",
-    "version": "0.0.1",
+    "version": "0.1.1",
     "author": "moddeurs",
     "websiteURL": "https://mcreator.net",
     "license": "Not specified",

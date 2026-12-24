@@ -1,12 +1,43 @@
 package net.mcreator.uranium.entity;
 
-import net.minecraft.nbt.Tag;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.neoforged.neoforge.common.NeoForgeMod;
+
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.control.FlyingMoveControl;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.Difficulty;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.resources.Identifier;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.BlockPos;
+
+import net.mcreator.uranium.procedures.RadonWraithBreathProcedure;
+import net.mcreator.uranium.procedures.RadonWraithAttackClawProcedure;
+import net.mcreator.uranium.init.UraniumModEntities;
 
 public class RadonWraithEntity extends Monster {
-
 	public static final EntityDataAccessor<Integer> DATA_attack = SynchedEntityData.defineId(RadonWraithEntity.class, EntityDataSerializers.INT);
-
 	public final AnimationState animationState0 = new AnimationState();
 	public final AnimationState animationState1 = new AnimationState();
 	public final AnimationState animationState2 = new AnimationState();
@@ -15,9 +46,7 @@ public class RadonWraithEntity extends Monster {
 		super(type, world);
 		xpReward = 8;
 		setNoAi(false);
-
 		this.moveControl = new FlyingMoveControl(this, 10, true);
-
 	}
 
 	@Override
@@ -34,10 +63,8 @@ public class RadonWraithEntity extends Monster {
 	@Override
 	protected void registerGoals() {
 		super.registerGoals();
-
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
 		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, true, false));
-
 	}
 
 	@Override
@@ -57,7 +84,6 @@ public class RadonWraithEntity extends Monster {
 
 	@Override
 	public boolean causeFallDamage(double l, float d, DamageSource source) {
-
 		return false;
 	}
 
@@ -89,7 +115,6 @@ public class RadonWraithEntity extends Monster {
 	@Override
 	public void tick() {
 		super.tick();
-
 		if (this.level().isClientSide()) {
 			this.animationState0.animateWhen(true, this.tickCount);
 			this.animationState1.animateWhen(RadonWraithAttackClawProcedure.execute(this), this.tickCount);
@@ -159,12 +184,8 @@ public class RadonWraithEntity extends Monster {
 		builder = builder.add(Attributes.ARMOR, 0);
 		builder = builder.add(Attributes.ATTACK_DAMAGE, 6);
 		builder = builder.add(Attributes.FOLLOW_RANGE, 26);
-
 		builder = builder.add(Attributes.STEP_HEIGHT, 1);
-
 		builder = builder.add(Attributes.FLYING_SPEED, 0.25);
-
 		return builder;
 	}
-
 }

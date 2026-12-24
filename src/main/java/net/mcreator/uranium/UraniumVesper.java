@@ -104,7 +104,7 @@ final class UraniumVesper extends UraniumBosses.Fight {
     @Override int staggerId() { return STAGGER; }
     @Override int deathId() { return DEATH; }
     @Override boolean untouchable() { return atk == INTRO || atk == PHASE || atk == DEATH || atk == FINALE && t > 26 && t < 138; }
-    @Override int color() { return two || UraniumBosses.phase(b) >= 2 ? ROSE : VIOLET; }
+    @Override int color() { return UraniumFury.hue(this); }
     @Override float poiseFactor() { return atk == VANISH && t < 47 ? 2.4f : 1; } // la surprendre pendant qu'elle est invisible
 
     @Override float incoming(float amount, Entity src) {
@@ -399,7 +399,7 @@ final class UraniumVesper extends UraniumBosses.Fight {
             for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, new AABB(k.p, q).inflate(0.6))) if (UraniumBosses.valid(e) && !e.getBoundingBox().inflate(0.3).clip(k.p, q).isEmpty()) { got = e; break; }
             k.p = q;
             if (got != null) {
-                if (atk != FAN || !hit.contains(got)) { hit.add(got); cut(got, DMG_KNIFE, DOSE_CUT, k.v.scale(0.25).add(0, 0.12, 0)); }
+                if (atk == 14 || atk != FAN || !hit.contains(got)) { hit.add(got); cut(got, DMG_KNIFE, DOSE_CUT, k.v.scale(0.25).add(0, 0.12, 0)); }
                 k.e.discard();
                 it.remove();
                 continue;

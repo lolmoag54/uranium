@@ -10,6 +10,6 @@
     "absolute": 0
   },
   "project_start_to_heightmap": "OCEAN_FLOOR_WG",
-  "biomes": [],
+  "biomes": "uranium:coolant_sea",
   "use_expansion_hack": false
 }

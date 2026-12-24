@@ -1,6 +1,8 @@
 package net.mcreator.uranium.procedures;
 
-import net.neoforged.bus.api.Event;
+import net.minecraft.world.entity.Entity;
+
+import net.mcreator.uranium.entity.TrenchWormEntity;
 
 public class TrenchWormSpitProcedure {
 	public static boolean execute(Entity entity) {

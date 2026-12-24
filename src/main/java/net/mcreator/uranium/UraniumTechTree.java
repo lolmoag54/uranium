@@ -165,7 +165,7 @@ public final class UraniumTechTree {
 
             // Boss du thorium : bonus, invoque avec la balise de fusion. Donar remplace le lien Thorium-Uranium (2026-12-23, moteur : UraniumDonar).
             bonus("fusion_beacon", "fusion_beacon", "Fusion beacon", "Use it to leave for Donar's torus. Everyone in the circle comes along. You get it back if you lose.", 8, 2, NUCLEAIRE, SYS_THORIUM, "th_ingot");
-            bonusKill("thorium_boss", "thoriumboss_spawn_egg", "Donar", "The Thorium Thunderer, optional boss. Called with a fusion beacon. Stand in front of a magnet when he throws his hammer: it sticks, and he pays for it.", 8, 1, NUCLEAIRE, SYS_THORIUM, "thoriumboss", "fusion_beacon");
+            bonusKill("thorium_boss", "thoriumboss_spawn_egg", "Donar", "The Thorium Thunderer, optional boss. Called with a fusion beacon. Stand in front of a magnet when he throws his hammer: it sticks, and he pays for it. Three forms: the ceiling opens for the last one.", 8, 1, NUCLEAIRE, SYS_THORIUM, "thoriumboss", "fusion_beacon");
             bonus("donar_hammer", "donar_hammer", "Donar's hammer", "Dropped by Donar, one per player. Right click: calls lightning where you look.", 7, 1, EQUIPEMENT, SYS_THORIUM, "thorium_boss");
 
             // Branche Radium : Pechblende -> Poudre -> Séparateur -> Concentré -> Unité -> Cristalliseur
@@ -201,7 +201,7 @@ public final class UraniumTechTree {
             add("pitch_ore", "rawradiumore", "Raw radium ore", "Radioactive ore.", 13, 2, MINERAI, SYS_RADIUM, "valid_capsule");
             // Boss de fin du systeme Radium (2026-12-23) : Orlogar remplace le cerf cristallin. L'id du noeud ne change pas : la progression des joueurs est gardee.
             bonus("winding_key", "winding_key", "Winding key", "Use it to leave for Orlogar's clock. Everyone in the circle comes along. You get it back if you lose.", 13, 4, NUCLEAIRE, SYS_RADIUM, "pitch_ore");
-            kill("gate_radium", "orlogar_spawn_egg", "Orlogar", "The Radium Clockmaker, boss of this tier. Call him with a winding key and defeat him to unlock the polonium tier.", 14, 2, NUCLEAIRE, SYS_RADIUM, "orlogar", "winding_key");
+            kill("gate_radium", "orlogar_spawn_egg", "Orlogar", "The Radium Clockmaker, boss of this tier. Call him with a winding key and defeat him to unlock the polonium tier. Three forms: the ceiling opens for the last one.", 14, 2, NUCLEAIRE, SYS_RADIUM, "orlogar", "winding_key");
             bonus("minute_hand", "minute_hand", "Orlogar's minute hand", "Dropped by Orlogar, one per player. Right click: stops time around you.", 14, 0, EQUIPEMENT, SYS_RADIUM, "gate_radium");
             bonus("stopped_watch", "stopped_watch", "Stopped watch", "Dropped by Orlogar, one per player. Carry it: it undoes your death once every 5 minutes.", 14, 4, EQUIPEMENT, SYS_RADIUM, "gate_radium");
 
@@ -291,7 +291,7 @@ public final class UraniumTechTree {
 
             // Boss de fin du systeme Uranium (2026-12-22) : Vaelkor remplace le poisson-chat. L'id du noeud ne change pas : la progression des joueurs est gardee.
             bonus("meltdown_sigil", "meltdown_sigil", "Meltdown sigil", "Use it to leave for Vaelkor's vault. Everyone in the circle comes along. You get it back if you lose.", 11, 13, NUCLEAIRE, SYS_URANIUM, "spent");
-            kill("gate_uranium", "vaelkor_spawn_egg", "Vaelkor, the Meltdown Knight", "Boss. Call him with a meltdown sigil and defeat him to unlock the plastics tier.", 12, 11, NUCLEAIRE, SYS_URANIUM, "vaelkor", "meltdown_sigil");
+            kill("gate_uranium", "vaelkor_spawn_egg", "Vaelkor, the Meltdown Knight", "Boss. Call him with a meltdown sigil and defeat him to unlock the plastics tier. Three forms: the ceiling opens for the last one.", 12, 11, NUCLEAIRE, SYS_URANIUM, "vaelkor", "meltdown_sigil");
             bonus("vaelkor_sword", "vaelkor_greatsword", "Vaelkor's greatsword", "Dropped by Vaelkor, one per player. Right click: corium wave.", 12, 9, EQUIPEMENT, SYS_URANIUM, "gate_uranium");
 
             // Outils & Armures Uranium appauvri (colonne 8, rangées 4..8)
@@ -369,7 +369,7 @@ public final class UraniumTechTree {
             bonus("pt_hoe", "polonium_hoe", "Polonium hoe", "Polonium hoe.", 11, 12, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
             // Boss du Polonium (2026-12-23) : Vesper, bonus. Pour la rendre obligatoire : bonusKill -> kill, et bonus -> add pour l'invitation.
             bonus("masked_invitation", "masked_invitation", "Masked invitation", "Use it to leave for Vesper's salon. Everyone in the circle comes along. You get it back if you lose.", 9, 6, NUCLEAIRE, SYS_POLONIUM, "po_ingot");
-            bonusKill("vesper", "vesper_spawn_egg", "Vesper", "The Silent Dose, optional boss. Called with a masked invitation. Watch your dose, and step into the green circles to drink the antidote.", 9, 8, NUCLEAIRE, SYS_POLONIUM, "vesper", "masked_invitation");
+            bonusKill("vesper", "vesper_spawn_egg", "Vesper", "The Silent Dose, optional boss. Called with a masked invitation. Watch your dose, and step into the green circles to drink the antidote. Three forms: the ceiling opens for the last one.", 9, 8, NUCLEAIRE, SYS_POLONIUM, "vesper", "masked_invitation");
             bonus("vesper_needle", "vesper_needle", "Vesper's needle", "Dropped by Vesper, one per player. Right click: vanish; your next hit is a backstab.", 8, 10, EQUIPEMENT, SYS_POLONIUM, "vesper");
             bonus("antidote_charm", "antidote_charm", "Antidote charm", "Dropped by Vesper, one per player. Carry it: no poison, no wither, and radiation slowly leaves you.", 10, 10, EQUIPEMENT, SYS_POLONIUM, "vesper");
 
@@ -402,9 +402,15 @@ public final class UraniumTechTree {
             add("core", "plutoniumcore", "Plutonium core", "Fissile core.", 20, 10, NUCLEAIRE, SYS_PLUTONIUM, "dioxide");
             // Boss final (2026-12-22) : Rufus, the Demon Core (moteur : UraniumRufus, dimension : UraniumGroundZero).
             bonus("critical_assembly", "critical_assembly", "Critical assembly", "Place it, right click with a Plutonium core to arm it, then again to leave for Ground Zero. You can come back for free until Rufus falls.", 21, 10, NUCLEAIRE, SYS_PLUTONIUM, "core");
-            bonusKill("rufus", "demon_core_spawn_egg", "Rufus, the Demon Core", "Final boss, in Ground Zero. Three phases. Hide behind the lead monoliths when it says so, and stand in a blue circle when gravity turns.", 22, 10, NUCLEAIRE, SYS_PLUTONIUM, "demon_core", "critical_assembly");
+            bonusKill("rufus", "demon_core_spawn_egg", "Rufus, the Demon Core", "Final boss, in Ground Zero. Four forms. Hide behind the lead monoliths when it says so, and stand in a blue circle when gravity turns.", 22, 10, NUCLEAIRE, SYS_PLUTONIUM, "demon_core", "critical_assembly");
             bonus("slotin_screwdriver", "slotin_screwdriver", "Slotin's screwdriver", "Dropped by Rufus. Right click: Cherenkov beam. Sneak + right click: blink.", 23, 9, EQUIPEMENT, SYS_PLUTONIUM, "rufus");
             bonus("sleeping_core", "sleeping_core", "Sleeping core", "Dropped by Rufus. Whoever carries it is immune to radiation.", 23, 11, NUCLEAIRE, SYS_PLUTONIUM, "rufus");
+            // Boss optionnel (2026-12-23) : Uriel, the First Light (moteur : UraniumUriel, dimension : UraniumEmpyrean).
+            bonus("trinitite", "trinitite", "Trinitite", "Dropped by Rufus. Desert sand turned to glass by the very first bomb.", 23, 10, NUCLEAIRE, SYS_PLUTONIUM, "rufus");
+            bonus("halo_of_trinity", "halo_of_trinity", "Halo of Trinity", "Right click to rise to the Empyrean, with everyone standing around you. It is never used up, and it brings you back once the fight is over.", 24, 10, NUCLEAIRE, SYS_PLUTONIUM, "trinitite");
+            bonusKill("uriel", "uriel_spawn_egg", "Uriel, the First Light", "Optional boss, much harder than Rufus. Four phases, four places. When a hand of light opens, run: if it closes on you, no armor and no totem will save you.", 25, 10, NUCLEAIRE, SYS_PLUTONIUM, "uriel", "halo_of_trinity");
+            bonus("fiat_lux", "fiat_lux", "Fiat Lux", "Dropped by Uriel. Right click: crescent of light. Sneak + right click: five pillars where you look.", 26, 9, EQUIPEMENT, SYS_PLUTONIUM, "uriel");
+            bonus("wings_of_uriel", "wings_of_uriel", "Wings of Uriel", "Dropped by Uriel. Worn in place of the chestplate: free flight, and the protection of netherite.", 26, 11, EQUIPEMENT, SYS_PLUTONIUM, "uriel");
 
             // --- Procédés des machines ---
             addManual("th_raw", new Recipe("Mining", "minecraft:stone_pickaxe", List.of(ing("thoriumore", 1)), 1, 0,
@@ -546,15 +552,17 @@ public final class UraniumTechTree {
             mob("tower_strider", "Tower Strider", "tower_strider_spawn_egg", "The biggest creature here, and rare. Stay out of its steam.",
                     drop("reinforcedconcrete", 3, 6, 100), drop("uraniumpellet", 2, 4, 100), drop("fuelrod", 1, 1, 100));
             mob("vaelkor", "Vaelkor", "vaelkor_spawn_egg", "Boss. Called with a meltdown sigil.",
-                    drop("vaelkor_greatsword", 1, 1, 100), drop("enricheduranium", 8, 8, 100), drop("fuelrod", 2, 2, 100));
+                    drop("vaelkor_greatsword", 1, 1, 100), drop("disc_vaelkor", 1, 1, 100), drop("enricheduranium", 8, 8, 100), drop("fuelrod", 2, 2, 100));
             mob("thoriumboss", "Donar", "thoriumboss_spawn_egg", "Boss. Called with a fusion beacon.",
-                    drop("donar_hammer", 1, 1, 100), drop("enricheduranium", 4, 4, 100));
+                    drop("donar_hammer", 1, 1, 100), drop("disc_donar", 1, 1, 100), drop("enricheduranium", 4, 4, 100));
             mob("orlogar", "Orlogar", "orlogar_spawn_egg", "Boss. Called with a winding key.",
-                    drop("minute_hand", 1, 1, 100), drop("stopped_watch", 1, 1, 100));
+                    drop("minute_hand", 1, 1, 100), drop("disc_orlogar", 1, 1, 100), drop("stopped_watch", 1, 1, 100));
             mob("vesper", "Vesper", "vesper_spawn_egg", "Boss. Called with a masked invitation.",
-                    drop("vesper_needle", 1, 1, 100), drop("antidote_charm", 1, 1, 100), drop("poloniumingot", 6, 6, 100));
+                    drop("vesper_needle", 1, 1, 100), drop("disc_vesper", 1, 1, 100), drop("antidote_charm", 1, 1, 100), drop("poloniumingot", 6, 6, 100));
             mob("demon_core", "Rufus, the Demon Core", "demon_core_spawn_egg", "Final boss. Sleeps in Ground Zero, reached with a critical assembly.",
-                    drop("slotin_screwdriver", 1, 1, 100), drop("sleeping_core", 1, 1, 100), drop("plutoniumcore", 4, 4, 100), drop("enricheduranium", 24, 24, 100));
+                    drop("slotin_screwdriver", 1, 1, 100), drop("disc_rufus", 1, 1, 100), drop("sleeping_core", 1, 1, 100), drop("trinitite", 8, 8, 100), drop("plutoniumcore", 4, 4, 100), drop("enricheduranium", 24, 24, 100));
+            mob("uriel", "Uriel, the First Light", "uriel_spawn_egg", "Optional boss. Waits in the Empyrean, reached with a Halo of Trinity.",
+                    drop("fiat_lux", 1, 1, 100), drop("disc_uriel", 1, 1, 100), drop("wings_of_uriel", 1, 1, 100), drop("trinitite", 16, 16, 100), drop("plutoniumcore", 2, 2, 100));
         }
 
         private static int off(TechSystem s) {
@@ -775,9 +783,7 @@ public final class UraniumTechTree {
             "leachingreagent_recipe", "thoriumingottoblock_recipe", "thoriumblocktoingot_recipe",
             "thorium_armor_helmet_recipe", "thorium_armor_body_recipe", "thorium_armor_leggings_recipe", "thorium_armor_boots_recipe",
             // 2026-12-09 : recettes des machines qui n'en avaient pas
-            "craft_solarpanel", "craft_cable", "craft_battery", "craft_windturbine", "craft_crusher", "craft_centrifuge",
-            "craft_reactor", "craft_splitter", "craft_processingunit", "craft_crystallizer", "craft_encapsulatingunit",
-            "craft_xrfanalyser", "craft_emptycapsule", "craft_emptyvial", "craft_sulfuricacid",
+            "craft_solarpanel", "craft_cable", "craft_battery", "craft_windturbine", "craft_emptycapsule", "craft_emptyvial", "craft_sulfuricacid",
             // 2026-12-09 : reseau de stockage (UM-5)
             "storage_cable", "storage_controller", "storage_drive", "storage_terminal", "storage_import_bus", "storage_export_bus",
             "storage_storage_bus", "storage_cell_workbench", "storage_io_port", "storage_access_point", "storage_item_cell_1k",
@@ -788,12 +794,11 @@ public final class UraniumTechTree {
             "bismuth_target_recipe", "poloniumingottoblock_recipe", "poloniumblocktoingot_recipe",
             "polonium_armor_helmet_recipe", "polonium_armor_body_recipe", "polonium_armor_leggings_recipe", "polonium_armor_boots_recipe",
             "polonium_pickaxe_recipe", "polonium_axe_recipe", "polonium_sword_recipe", "polonium_shovel_recipe", "polonium_hoe_recipe",
-            "meltdown_sigil_recipe", "fusion_beacon_recipe", "critical_assembly_recipe", "winding_key_recipe", "masked_invitation_recipe", // 2026-12-22 : objets d'invocation des boss
+            "meltdown_sigil_recipe", "fusion_beacon_recipe", "critical_assembly_recipe", "winding_key_recipe", "masked_invitation_recipe", "halo_of_trinity_recipe", // 2026-12-22 : objets d'invocation des boss
             "irradiationchannel_recipe", "poloniumdissolver_recipe", "depositioncell_recipe", "sublimationfurnace_recipe",
             // 2026-12-14 : plastique (UM-8)
             "asphalt_recipe", "plasticblock_recipe", "plasticblocktosheet_recipe", "polymerizationcatalyst_recipe", "geigercounter_recipe",
             "hazmat_suit_helmet_recipe", "hazmat_suit_body_recipe", "hazmat_suit_leggings_recipe", "hazmat_suit_boots_recipe",
-            "hotwaterextractor_recipe", "distillationcolumn_recipe", "steamcracker_recipe", "polymerizationreactor_recipe",
             // 2026-12-17 : autocraft du stockage
             "blank_pattern_recipe", "pattern_encoder_recipe", "crafting_assembler_recipe",
             // 2026-12-22 : composants de la Faconneuse (pas de noeud, mais leur recette s'ouvre depuis les ingredients) et cuissons oubliees
@@ -1272,7 +1277,7 @@ public final class UraniumTechTree {
             public static void onKill(LivingDeathEvent e) {
                 String type = BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType()).toString();
                 // Boss : tous les joueurs du combat sont credites, pas seulement celui qui donne le dernier coup.
-                if (TechTree.full("thoriumboss").equals(type) || TechTree.full("vaelkor").equals(type) || TechTree.full("demon_core").equals(type) || TechTree.full("orlogar").equals(type) || TechTree.full("vesper").equals(type)) {
+                if (TechTree.full("thoriumboss").equals(type) || TechTree.full("vaelkor").equals(type) || TechTree.full("demon_core").equals(type) || TechTree.full("orlogar").equals(type) || TechTree.full("vesper").equals(type) || TechTree.full("uriel").equals(type)) {
                     for (ServerPlayer pl : e.getEntity().level().getEntitiesOfClass(ServerPlayer.class, e.getEntity().getBoundingBox().inflate(48.0))) if (!pl.isSpectator()) credit(pl, type);
                 } else if (e.getSource().getEntity() instanceof ServerPlayer p) credit(p, type);
             }
@@ -3705,7 +3710,7 @@ public final class UraniumTechTree {
                 Draw.round(g, dx, top, dx + dw, bottom, Draw.alpha(TechTreeScreen.PANEL_LINE, open));
                 Draw.round(g, dx + 1, top + 1, dx + dw - 1, bottom - 1, Draw.alpha(TechTreeScreen.PANEL, 0.97f * open));
                 int cx = dx + 12 + slide, cy = top + 12;
-                boolean boss = mob.id().equals("thoriumboss") || mob.id().equals("vaelkor") || mob.id().equals("demon_core") || mob.id().equals("orlogar") || mob.id().equals("vesper");
+                boolean boss = mob.id().equals("thoriumboss") || mob.id().equals("vaelkor") || mob.id().equals("demon_core") || mob.id().equals("orlogar") || mob.id().equals("vesper") || mob.id().equals("uriel");
                 boolean big = dw >= 232 && bottom - cy >= 140;
                 int pw = big ? Math.min(106, Math.max(76, dw / 3)) : 40;
                 int ph = big ? Math.min(112, Math.max(84, bottom - cy - 92)) : 40;

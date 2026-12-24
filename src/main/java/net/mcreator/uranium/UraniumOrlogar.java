@@ -83,7 +83,7 @@ final class UraniumOrlogar extends UraniumBosses.Fight {
     @Override int staggerId() { return STAGGER; }
     @Override int deathId() { return DEATH; }
     @Override boolean untouchable() { return atk == INTRO || atk == PHASE || atk == DEATH; }
-    @Override int color() { return two ? NIGHT : RADIUM; }
+    @Override int color() { return UraniumFury.hue(this); }
     /** Pendant les douze coups de minuit, le mecanisme est a nu : c'est le moment de casser sa posture. */
     @Override float poiseFactor() { return atk == MIDNIGHT && t < 86 ? 2.4f : 1; }
 
@@ -772,7 +772,7 @@ final class UraniumOrlogar extends UraniumBosses.Fight {
             if (m instanceof net.minecraft.world.entity.TamableAnimal a && a.isTame()) continue;
             if (UraniumBosses.isBoss(m)) { // le temps ne s'arrete pas pour un boss, mais sa posture en prend un coup
                 UraniumBosses.Fight f = UraniumBosses.fight(m);
-                if (UraniumBosses.poise(m) < 0 || f.l == null || f.untouchable() || f.atk == f.staggerId()) continue;
+                if (UraniumBosses.poise(m) < 0 || f.l == null || f.shielded() || f.atk == f.staggerId()) continue;
                 f.poise += 25;
                 f.sinceHit = 0;
                 if (f.poise >= 100) f.breakPosture();

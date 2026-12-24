@@ -12,7 +12,8 @@
   "project_start_to_heightmap": "WORLD_SURFACE_WG",
   "biomes": [
     "uranium:sulfuricwasteland",
-    "uranium:yellowcake_flats"
+    "uranium:yellowcake_flats",
+    "uranium:dead_city"
   ],
   "use_expansion_hack": false
 }

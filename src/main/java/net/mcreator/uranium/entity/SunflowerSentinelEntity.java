@@ -1,12 +1,40 @@
 package net.mcreator.uranium.entity;
 
-import net.minecraft.nbt.Tag;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.AnimationState;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.Difficulty;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.resources.Identifier;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.core.registries.BuiltInRegistries;
+
+import net.mcreator.uranium.procedures.SunflowerSentinelSleepProcedure;
+import net.mcreator.uranium.procedures.SunflowerSentinelAttackSeedsProcedure;
+import net.mcreator.uranium.init.UraniumModEntities;
 
 public class SunflowerSentinelEntity extends Monster {
-
 	public static final EntityDataAccessor<Integer> DATA_attack = SynchedEntityData.defineId(SunflowerSentinelEntity.class, EntityDataSerializers.INT);
-
 	public final AnimationState animationState0 = new AnimationState();
 	public final AnimationState animationState1 = new AnimationState();
 	public final AnimationState animationState2 = new AnimationState();
@@ -15,7 +43,6 @@ public class SunflowerSentinelEntity extends Monster {
 		super(type, world);
 		xpReward = 5;
 		setNoAi(false);
-
 	}
 
 	@Override
@@ -27,10 +54,8 @@ public class SunflowerSentinelEntity extends Monster {
 	@Override
 	protected void registerGoals() {
 		super.registerGoals();
-
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
 		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, true, false));
-
 	}
 
 	@Override
@@ -65,7 +90,6 @@ public class SunflowerSentinelEntity extends Monster {
 	@Override
 	public void tick() {
 		super.tick();
-
 		if (this.level().isClientSide()) {
 			this.animationState0.animateWhen(true, this.tickCount);
 			this.animationState1.animateWhen(SunflowerSentinelAttackSeedsProcedure.execute(this), this.tickCount);
@@ -90,12 +114,8 @@ public class SunflowerSentinelEntity extends Monster {
 		builder = builder.add(Attributes.ARMOR, 0);
 		builder = builder.add(Attributes.ATTACK_DAMAGE, 4);
 		builder = builder.add(Attributes.FOLLOW_RANGE, 18);
-
 		builder = builder.add(Attributes.STEP_HEIGHT, 1);
-
 		builder = builder.add(Attributes.KNOCKBACK_RESISTANCE, 1);
-
 		return builder;
 	}
-
 }

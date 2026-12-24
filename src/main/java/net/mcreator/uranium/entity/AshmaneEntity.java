@@ -1,12 +1,41 @@
 package net.mcreator.uranium.entity;
 
-import net.minecraft.nbt.Tag;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.resources.Identifier;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.BlockPos;
+
+import net.mcreator.uranium.procedures.AshmaneRearProcedure;
+import net.mcreator.uranium.init.UraniumModEntities;
 
 public class AshmaneEntity extends PathfinderMob {
-
 	public static final EntityDataAccessor<Integer> DATA_attack = SynchedEntityData.defineId(AshmaneEntity.class, EntityDataSerializers.INT);
-
 	public final AnimationState animationState0 = new AnimationState();
 	public final AnimationState animationState2 = new AnimationState();
 
@@ -14,9 +43,7 @@ public class AshmaneEntity extends PathfinderMob {
 		super(type, world);
 		xpReward = 4;
 		setNoAi(false);
-
 		setPersistenceRequired();
-
 	}
 
 	@Override
@@ -28,14 +55,12 @@ public class AshmaneEntity extends PathfinderMob {
 	@Override
 	protected void registerGoals() {
 		super.registerGoals();
-
 		this.goalSelector.addGoal(1, new FloatGoal(this));
 		this.goalSelector.addGoal(2, new PanicGoal(this, 1.5));
 		this.goalSelector.addGoal(3, new TemptGoal(this, 1.1, (Ingredient.of(Items.WHEAT)), false));
 		this.goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, 0.8));
 		this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, (float) 8));
 		this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
-
 	}
 
 	@Override
@@ -88,18 +113,14 @@ public class AshmaneEntity extends PathfinderMob {
 	public InteractionResult mobInteract(Player sourceentity, InteractionHand hand) {
 		ItemStack itemstack = sourceentity.getItemInHand(hand);
 		InteractionResult retval = InteractionResult.SUCCESS;
-
 		super.mobInteract(sourceentity, hand);
-
 		sourceentity.startRiding(this);
-
 		return retval;
 	}
 
 	@Override
 	public void tick() {
 		super.tick();
-
 		if (this.level().isClientSide()) {
 			this.animationState0.animateWhen(true, this.tickCount);
 			this.animationState2.animateWhen(AshmaneRearProcedure.execute(this), this.tickCount);
@@ -116,17 +137,12 @@ public class AshmaneEntity extends PathfinderMob {
 			this.setRot(this.getYRot(), this.getXRot());
 			this.yBodyRot = entity.getYRot();
 			this.yHeadRot = entity.getYRot();
-
 			if (entity instanceof ServerPlayer passenger) {
 				this.setSpeed((float) this.getAttributeValue(Attributes.MOVEMENT_SPEED));
-
 				float forward = passenger.getLastClientInput().forward() == passenger.getLastClientInput().backward() ? 0 : (passenger.getLastClientInput().forward() ? 1 : -1);
-
 				float strafe = passenger.getLastClientInput().left() == passenger.getLastClientInput().right() ? 0 : (passenger.getLastClientInput().left() ? 1 : -1);
-
 				super.travel(new Vec3(strafe, 0, forward));
 			}
-
 			double d1 = this.getX() - this.xo;
 			double d0 = this.getZ() - this.zo;
 			float f1 = (float) Math.sqrt(d1 * d1 + d0 * d0) * 4;
@@ -137,7 +153,6 @@ public class AshmaneEntity extends PathfinderMob {
 			this.calculateEntityAnimation(true);
 			return;
 		}
-
 		super.travel(dir);
 	}
 
@@ -154,12 +169,8 @@ public class AshmaneEntity extends PathfinderMob {
 		builder = builder.add(Attributes.ARMOR, 0);
 		builder = builder.add(Attributes.ATTACK_DAMAGE, 3);
 		builder = builder.add(Attributes.FOLLOW_RANGE, 20);
-
 		builder = builder.add(Attributes.STEP_HEIGHT, 1.1);
-
 		builder = builder.add(Attributes.TEMPT_RANGE, 10);
-
 		return builder;
 	}
-
 }

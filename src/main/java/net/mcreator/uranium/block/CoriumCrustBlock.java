@@ -1,6 +1,7 @@
 package net.mcreator.uranium.block;
 
-import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.Block;
 
 public class CoriumCrustBlock extends Block {
 	public CoriumCrustBlock(BlockBehaviour.Properties properties) {

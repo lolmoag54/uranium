@@ -1,6 +1,8 @@
 package net.mcreator.uranium.procedures;
 
-import net.neoforged.bus.api.Event;
+import net.minecraft.world.entity.Entity;
+
+import net.mcreator.uranium.entity.UnstableNucleusEntity;
 
 public class UnstableNucleusFissionProcedure {
 	public static boolean execute(Entity entity) {

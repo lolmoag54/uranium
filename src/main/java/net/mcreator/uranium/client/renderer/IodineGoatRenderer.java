@@ -1,5 +1,32 @@
 package net.mcreator.uranium.client.renderer;
 
+import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.api.distmarker.Dist;
+
+import net.minecraft.util.context.ContextKey;
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.animation.KeyframeAnimation;
+import net.minecraft.client.animation.AnimationDefinition;
+
+import net.mcreator.uranium.entity.IodineGoatEntity;
+import net.mcreator.uranium.client.model.animations.IodineGoatAnimation;
+import net.mcreator.uranium.client.model.ModelIodineGoat;
+
+import java.util.Map;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+
 public class IodineGoatRenderer extends MobRenderer<IodineGoatEntity, LivingEntityRenderState, ModelIodineGoat> {
 	private final Identifier entityTexture = Identifier.parse("uranium:textures/entities/iodine_goat.png");
 
