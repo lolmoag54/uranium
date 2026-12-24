@@ -145,6 +145,7 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModBlocks.CRITICAL_ASSEMBLY.get().asItem());
 				tabData.accept(UraniumModItems.DEMON_CORE_SPAWN_EGG.get());
 				tabData.accept(UraniumModItems.SLOTIN_SCREWDRIVER.get());
+				tabData.accept(UraniumModItems.GLOCK17.get());
 				tabData.accept(UraniumModItems.ELEPHANT_FOOT_SPAWN_EGG.get());
 				tabData.accept(UraniumModItems.UNSTABLE_NUCLEUS_SPAWN_EGG.get());
 				tabData.accept(UraniumModBlocks.IRRADIATED_PINE_LOG.get().asItem());
@@ -322,18 +323,6 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.VESPER_NEEDLE.get());
 				tabData.accept(UraniumModItems.VESPER_SPAWN_EGG.get());
 			}).withTabsBefore(PLASTICCREATIVETAB.getId()).build());
-	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> WEAPONSCREATIVETAB = REGISTRY.register("weaponscreativetab",
-			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.weaponscreativetab")).icon(() -> new ItemStack(UraniumModItems.AK47.get())).displayItems((parameters, tabData) -> {
-				tabData.accept(UraniumModItems.GLOCK17.get());
-				tabData.accept(UraniumModItems.AK47.get());
-				tabData.accept(UraniumModItems.SHOTGUN.get());
-				tabData.accept(UraniumModItems.AMMO_9MM.get());
-				tabData.accept(UraniumModItems.AMMO_762.get());
-				tabData.accept(UraniumModItems.AMMO_12G.get());
-				tabData.accept(UraniumModItems.RED_DOT_SIGHT.get());
-				tabData.accept(UraniumModItems.SILENCER_9MM.get());
-				tabData.accept(UraniumModItems.EXTENDED_MAGAZINE_9MM.get());
-			}).withTabsBefore(POLONIUMCREATIVETAB.getId()).build());
 
 	@SubscribeEvent
 	public static void buildTabContentsVanilla(BuildCreativeModeTabContentsEvent tabData) {
