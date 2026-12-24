@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "uranium:empyrean_void",
+  "features": "uranium:empyrean_terrain",
+  "step": "raw_generation"
+}

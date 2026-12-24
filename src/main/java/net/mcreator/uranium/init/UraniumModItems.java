@@ -26,6 +26,11 @@ import java.util.function.Function;
 @EventBusSubscriber
 public class UraniumModItems {
 	public static final DeferredRegister.Items REGISTRY = DeferredRegister.createItems(UraniumMod.MODID);
+	public static final DeferredItem<Item> URIEL_SPAWN_EGG;
+	public static final DeferredItem<Item> TRINITITE;
+	public static final DeferredItem<Item> HALO_OF_TRINITY;
+	public static final DeferredItem<Item> WINGS_OF_URIEL;
+	public static final DeferredItem<Item> FIAT_LUX;
 	public static final DeferredItem<Item> DEMON_CORE_SPAWN_EGG;
 	public static final DeferredItem<Item> SLOTIN_SCREWDRIVER;
 	public static final DeferredItem<Item> SLEEPING_CORE;
@@ -260,6 +265,11 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> MACHINE_CASING;
 	public static final DeferredItem<Item> HYDRAULIC_PISTON;
 	static {
+		URIEL_SPAWN_EGG = register("uriel_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(UraniumModEntities.URIEL.get())));
+		TRINITITE = register("trinitite", TrinititeItem::new);
+		HALO_OF_TRINITY = register("halo_of_trinity", HaloOfTrinityItem::new);
+		WINGS_OF_URIEL = register("wings_of_uriel", WingsOfUrielItem::new);
+		FIAT_LUX = register("fiat_lux", FiatLuxItem::new);
 		DEMON_CORE_SPAWN_EGG = register("demon_core_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(UraniumModEntities.DEMON_CORE.get())));
 		SLOTIN_SCREWDRIVER = register("slotin_screwdriver", SlotinScrewdriverItem::new);
 		SLEEPING_CORE = register("sleeping_core", SleepingCoreItem::new);

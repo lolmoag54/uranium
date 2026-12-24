@@ -164,7 +164,7 @@ public final class UraniumTechTree {
             add("ta_boots", "thorium_armor_boots", "Thorium boots", "Thorium armor: between iron and diamond.", 9, 8, EQUIPEMENT, SYS_THORIUM, "th_ingot");
 
             // Boss Thorium-Uranium : bonus, invoque avec la balise de fusion (2026-12-22, moteur : UraniumBosses).
-            bonus("fusion_beacon", "fusion_beacon", "Fusion beacon", "Use it on the ground, in the open, to call the Thorium-Uranium link. You get it back if the boss leaves.", 8, 2, NUCLEAIRE, SYS_THORIUM, "th_ingot");
+            bonus("fusion_beacon", "fusion_beacon", "Fusion beacon", "Use it to leave for the Thorium-Uranium link's chamber. Everyone in the circle comes along. You get it back if you lose.", 8, 2, NUCLEAIRE, SYS_THORIUM, "th_ingot");
             bonusKill("thorium_boss", "thoriumboss_spawn_egg", "Thorium-Uranium link", "Optional boss, called with a fusion beacon. Jump over the shockwaves, and lure its charge into a wall to stun it.", 8, 1, NUCLEAIRE, SYS_THORIUM, "thoriumboss", "fusion_beacon");
 
             // Branche Radium : Pechblende -> Poudre -> Séparateur -> Concentré -> Unité -> Cristalliseur
@@ -198,7 +198,11 @@ public final class UraniumTechTree {
 
             // Fin de la branche Radium : minerai de radium brut, puis chasse pour passer au Polonium (UM-7)
             add("pitch_ore", "rawradiumore", "Raw radium ore", "Radioactive ore.", 13, 2, MINERAI, SYS_RADIUM, "valid_capsule");
-            kill("gate_radium", "crystalstag_spawn_egg", "Crystal stag hunt", "Defeat a crystal stag to unlock the polonium tier.", 14, 2, NUCLEAIRE, SYS_RADIUM, "crystalstag", "pitch_ore");
+            // Boss de fin du systeme Radium (2026-12-23) : Orlogar remplace le cerf cristallin. L'id du noeud ne change pas : la progression des joueurs est gardee.
+            bonus("winding_key", "winding_key", "Winding key", "Use it to leave for Orlogar's clock. Everyone in the circle comes along. You get it back if you lose.", 13, 4, NUCLEAIRE, SYS_RADIUM, "pitch_ore");
+            kill("gate_radium", "orlogar_spawn_egg", "Orlogar", "The Radium Clockmaker, boss of this tier. Call him with a winding key and defeat him to unlock the polonium tier.", 14, 2, NUCLEAIRE, SYS_RADIUM, "orlogar", "winding_key");
+            bonus("minute_hand", "minute_hand", "Orlogar's minute hand", "Dropped by Orlogar, one per player. Right click: stops time around you.", 14, 0, EQUIPEMENT, SYS_RADIUM, "gate_radium");
+            bonus("stopped_watch", "stopped_watch", "Stopped watch", "Dropped by Orlogar, one per player. Carry it: it undoes your death once every 5 minutes.", 14, 4, EQUIPEMENT, SYS_RADIUM, "gate_radium");
 
             // Reseau de stockage (ticket UM-5, 2026-12-09) : branche bonus sous la RAM, ne bloque pas le Polonium.
             bonus("st_board", "motherboard", "Motherboard", "Main board of computers and of the storage controller.", 8, 5, MACHINE, SYS_RADIUM, "ram");
@@ -274,10 +278,10 @@ public final class UraniumTechTree {
             add("pellet", "uraniumpellet", "Uranium pellet", "Pressed enriched uranium.", 8, 10, NUCLEAIRE, SYS_URANIUM, "enriched", "hammer");
             add("fuelrod", "fuelrod", "Fuel rod", "Pellets in a zicronium cladding.", 9, 11, NUCLEAIRE, SYS_URANIUM, "pellet", "zicronium");
             add("reactor", "reactor", "Fission reactor", "We need a reactor now?", 10, 12, NUCLEAIRE, SYS_URANIUM, "fuelrod", "concrete");
-            add("spent", "spentfuelrod", "Spent fuel rod", "Waste from the reactor.", 11, 11, NUCLEAIRE, SYS_URANIUM, "reactor");
+            add("spent", "spentfuelrod", "Spent fuel rod", "Waste from the reactor. Inside, uranium 238 caught neutrons, became U-239, then Np-239, then plutonium 239.", 11, 11, NUCLEAIRE, SYS_URANIUM, "reactor");
 
             // Boss de fin du systeme Uranium (2026-12-22) : Vaelkor remplace le poisson-chat. L'id du noeud ne change pas : la progression des joueurs est gardee.
-            bonus("meltdown_sigil", "meltdown_sigil", "Meltdown sigil", "Use it on the ground, in the open, to call Vaelkor. You get it back if he leaves.", 11, 13, NUCLEAIRE, SYS_URANIUM, "spent");
+            bonus("meltdown_sigil", "meltdown_sigil", "Meltdown sigil", "Use it to leave for Vaelkor's vault. Everyone in the circle comes along. You get it back if you lose.", 11, 13, NUCLEAIRE, SYS_URANIUM, "spent");
             kill("gate_uranium", "vaelkor_spawn_egg", "Vaelkor, the Meltdown Knight", "Boss. Call him with a meltdown sigil and defeat him to unlock the plastics tier.", 12, 11, NUCLEAIRE, SYS_URANIUM, "vaelkor", "meltdown_sigil");
             bonus("vaelkor_sword", "vaelkor_greatsword", "Vaelkor's greatsword", "Dropped by Vaelkor, one per player. Right click: corium wave.", 12, 9, EQUIPEMENT, SYS_URANIUM, "gate_uranium");
 
@@ -356,7 +360,7 @@ public final class UraniumTechTree {
             bonus("pt_hoe", "polonium_hoe", "Polonium hoe", "Polonium hoe.", 11, 12, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
 
             // =========================================================================
-            // 5. SYSTÈME PLUTONIUM (colonnes 12..18, rangées 8..13)
+            // 5. SYSTÈME PLUTONIUM (colonnes 12..23, rangées 7..14)
             // =========================================================================
             add("cooling_pool", "coolingpool", "Cooling pool", "Cools spent fuel rods in water.", 12, 8, MACHINE, SYS_PLUTONIUM, "spent", "po_ingot");
             add("cooled", "cooledspentfuelrod", "Cooled spent fuel rod", "Left to decay in a cooling pool.", 13, 8, NUCLEAIRE, SYS_PLUTONIUM, "cooling_pool");
@@ -365,18 +369,34 @@ public final class UraniumTechTree {
             add("oxalic", "oxalicacid", "Oxalic acid", "Precipitates plutonium as oxalate.", 12, 12, FLUIDE, SYS_PLUTONIUM, "spent", "po_ingot");
 
             add("reprocessing", "reprocessingplant", "Reprocessing plant", "PUREX: rod + nitric acid + TBP give plutonium, uranium and waste.", 14, 10, MACHINE, SYS_PLUTONIUM, "cooled", "nitric", "tbp");
-            add("nitrate", "plutoniumnitrate", "Plutonium nitrate", "Plutonium nitrate solution. Precipitate and calcine it.", 15, 11, NUCLEAIRE, SYS_PLUTONIUM, "reprocessing");
+            add("nitrate", "plutoniumnitrate", "Plutonium nitrate", "Raw plutonium solution from the PUREX process. It still holds traces of fission products: purify it.", 15, 11, NUCLEAIRE, SYS_PLUTONIUM, "reprocessing");
             add("waste", "fissionwaste", "Fission waste", "Highly radioactive.", 15, 9, NUCLEAIRE, SYS_PLUTONIUM, "reprocessing");
 
-            add("calcination", "calcinationfurnace", "Calcination furnace", "Calcines plutonium nitrate with oxalic acid.", 16, 11, MACHINE, SYS_PLUTONIUM, "nitrate", "oxalic");
-            add("dioxide", "plutoniumdioxide", "Plutonium dioxide", "PuO2 powder. For MOX fuel or cores.", 17, 11, NUCLEAIRE, SYS_PLUTONIUM, "calcination");
-            add("mox", "moxfuelrod", "MOX fuel rod", "Reactor fuel: +50% power, runs hotter.", 18, 12, NUCLEAIRE, SYS_PLUTONIUM, "dioxide", "fuelrod");
-            add("core", "plutoniumcore", "Plutonium core", "Fissile core.", 18, 10, NUCLEAIRE, SYS_PLUTONIUM, "dioxide");
+            // 2026-12-23 : purification, fabrication du MOX et lingot (chaine complete demandee par Paul)
+            add("pu_purifier", "plutoniumpurifier", "Plutonium purifier", "Removes the last fission products from the plutonium nitrate. Needs FE.", 16, 11, MACHINE, SYS_PLUTONIUM, "nitrate");
+            add("pu_purified", "purifiedplutonium", "Purified plutonium compound", "Clean plutonium, ready for the calcination furnace.", 17, 11, NUCLEAIRE, SYS_PLUTONIUM, "pu_purifier");
+            add("calcination", "calcinationfurnace", "Calcination furnace", "Calcines the purified plutonium compound with oxalic acid.", 18, 11, MACHINE, SYS_PLUTONIUM, "pu_purified", "oxalic");
+            add("dioxide", "plutoniumdioxide", "Plutonium dioxide", "PuO2 powder. For MOX fuel, cores and the endgame component.", 19, 11, NUCLEAIRE, SYS_PLUTONIUM, "calcination");
+            add("uo2", "uraniumdioxide", "Uranium dioxide", "UO2 powder. Smelt the depleted uranium that the reprocessing plant gives back.", 19, 13, NUCLEAIRE, SYS_PLUTONIUM, "po_ingot", "depleted");
+            add("mox_fab", "moxfabricator", "MOX fabricator", "Blends plutonium dioxide and uranium dioxide into mixed oxide pellets. Needs FE.", 20, 13, MACHINE, SYS_PLUTONIUM, "dioxide", "uo2");
+            add("mox_pellet", "moxpellet", "MOX pellet", "Mixed oxide fuel: PuO2 + UO2.", 21, 13, NUCLEAIRE, SYS_PLUTONIUM, "mox_fab");
+            add("mox", "moxfuelrod", "MOX fuel rod", "Recycled reactor fuel: +50% power, runs hotter.", 22, 13, NUCLEAIRE, SYS_PLUTONIUM, "mox_pellet", "fuelrod");
+            add("pu_component", "plutoniumcomponent", "Endgame plutonium component", "Plutonium dioxide, polonium, thorium and steel plates in one part.", 20, 7, NUCLEAIRE, SYS_PLUTONIUM, "dioxide", "po_ingot");
+            add("pu_foundry", "plutoniumfoundry", "Plutonium foundry", "Forges the endgame component into a plutonium-239 ingot, heated with blaze powder. Needs a lot of FE.", 21, 7, MACHINE, SYS_PLUTONIUM, "pu_component");
+            add("pu_ingot", "plutoniumingot", "Plutonium-239 ingot", "The last metal of the tech tree.", 22, 7, METAL, SYS_PLUTONIUM, "pu_foundry");
+            bonus("pu_block", "plutoniumblock", "Block of plutonium", "Storage block: 9 plutonium ingots. Very radioactive.", 23, 7, METAL, SYS_PLUTONIUM, "pu_ingot");
+            add("core", "plutoniumcore", "Plutonium core", "Fissile core.", 20, 10, NUCLEAIRE, SYS_PLUTONIUM, "dioxide");
             // Boss final (2026-12-22) : Rufus, the Demon Core (moteur : UraniumRufus, dimension : UraniumGroundZero).
-            bonus("critical_assembly", "critical_assembly", "Critical assembly", "Place it, right click with a Plutonium core to arm it, then again to leave for Ground Zero. You can come back for free until Rufus falls.", 19, 10, NUCLEAIRE, SYS_PLUTONIUM, "core");
-            bonusKill("rufus", "demon_core_spawn_egg", "Rufus, the Demon Core", "Final boss, in Ground Zero. Three phases. Hide behind the lead monoliths when it says so, and stand in a blue circle when gravity turns.", 20, 10, NUCLEAIRE, SYS_PLUTONIUM, "demon_core", "critical_assembly");
-            bonus("slotin_screwdriver", "slotin_screwdriver", "Slotin's screwdriver", "Dropped by Rufus. Right click: Cherenkov beam. Sneak + right click: blink.", 21, 9, EQUIPEMENT, SYS_PLUTONIUM, "rufus");
-            bonus("sleeping_core", "sleeping_core", "Sleeping core", "Dropped by Rufus. Whoever carries it is immune to radiation.", 21, 11, NUCLEAIRE, SYS_PLUTONIUM, "rufus");
+            bonus("critical_assembly", "critical_assembly", "Critical assembly", "Place it, right click with a Plutonium core to arm it, then again to leave for Ground Zero. You can come back for free until Rufus falls.", 21, 10, NUCLEAIRE, SYS_PLUTONIUM, "core");
+            bonusKill("rufus", "demon_core_spawn_egg", "Rufus, the Demon Core", "Final boss, in Ground Zero. Three phases. Hide behind the lead monoliths when it says so, and stand in a blue circle when gravity turns.", 22, 10, NUCLEAIRE, SYS_PLUTONIUM, "demon_core", "critical_assembly");
+            bonus("slotin_screwdriver", "slotin_screwdriver", "Slotin's screwdriver", "Dropped by Rufus. Right click: Cherenkov beam. Sneak + right click: blink.", 23, 9, EQUIPEMENT, SYS_PLUTONIUM, "rufus");
+            bonus("sleeping_core", "sleeping_core", "Sleeping core", "Dropped by Rufus. Whoever carries it is immune to radiation.", 23, 11, NUCLEAIRE, SYS_PLUTONIUM, "rufus");
+            // Boss optionnel (2026-12-23) : Uriel, the First Light (moteur : UraniumUriel, dimension : UraniumEmpyrean).
+            bonus("trinitite", "trinitite", "Trinitite", "Dropped by Rufus. Desert sand turned to glass by the very first bomb.", 23, 10, NUCLEAIRE, SYS_PLUTONIUM, "rufus");
+            bonus("halo_of_trinity", "halo_of_trinity", "Halo of Trinity", "Right click to rise to the Empyrean, with everyone standing around you. It is never used up, and it brings you back once the fight is over.", 24, 10, NUCLEAIRE, SYS_PLUTONIUM, "trinitite");
+            bonusKill("uriel", "uriel_spawn_egg", "Uriel, the First Light", "Optional boss, much harder than Rufus. Four phases, four places. When a hand of light opens, run: if it closes on you, no armor and no totem will save you.", 25, 10, NUCLEAIRE, SYS_PLUTONIUM, "uriel", "halo_of_trinity");
+            bonus("fiat_lux", "fiat_lux", "Fiat Lux", "Dropped by Uriel. Right click: crescent of light. Sneak + right click: five pillars where you look.", 26, 9, EQUIPEMENT, SYS_PLUTONIUM, "uriel");
+            bonus("wings_of_uriel", "wings_of_uriel", "Wings of Uriel", "Dropped by Uriel. Worn in place of the chestplate: free flight, and the protection of netherite.", 26, 11, EQUIPEMENT, SYS_PLUTONIUM, "uriel");
 
             // --- Procédés des machines ---
             addManual("th_raw", new Recipe("Mining", "minecraft:stone_pickaxe", List.of(ing("thoriumore", 1)), 1, 0,
@@ -415,7 +435,12 @@ public final class UraniumTechTree {
             process("cooled", "cooling_pool", 0, "Needs water.", ing("spentfuelrod", 1));
             process("nitrate", "reprocessing", 0, "", ing("cooledspentfuelrod", 1), ing("nitricacid", 1), ing("tbpsolvent", 1));
             process("waste", "reprocessing", 0, "", ing("cooledspentfuelrod", 1), ing("nitricacid", 1), ing("tbpsolvent", 1));
-            process("dioxide", "calcination", 0, "", ing("plutoniumnitrate", 1), ing("oxalicacid", 1));
+            process("pu_purified", "pu_purifier", 1, "About 10 seconds, 60 FE per step (about 6 000 FE). Also gives fission waste.", ing("plutoniumnitrate", 1));
+            process("waste", "pu_purifier", 1, "By-product of the purification.", ing("plutoniumnitrate", 1));
+            process("dioxide", "calcination", 0, "", ing("purifiedplutonium", 1), ing("oxalicacid", 1));
+            addManual("uo2", new Recipe("Furnace", "minecraft:furnace", List.of(ing("depleteduranium", 1)), 1, "Smelt depleted uranium (10 seconds)."));
+            process("mox_pellet", "mox_fab", 2, "About 15 seconds, 80 FE per step (about 8 000 FE). Gives 2 pellets.", ing("plutoniumdioxide", 1), ing("uraniumdioxide", 1));
+            process("pu_ingot", "pu_foundry", 1, "About 15 seconds, 160 FE per step (about 16 000 FE).", ing("plutoniumcomponent", 1), ing("minecraft:blaze_powder", 1));
             process("radiferous_conc", "closed", 0, "", ing("pitchblendeconcentrate", 1));
             process("silicon", "closed", 0, "", ing("minecraft:sand", 1));
             process("radiferous_crystal", "crystallizer", 0, "", ing("liquified_radiferouscencentrate", 1), ing("crystaliserbase", 1));
@@ -435,8 +460,12 @@ public final class UraniumTechTree {
                     drop("vaelkor_greatsword", 1, 1, 100), drop("enricheduranium", 8, 8, 100), drop("fuelrod", 2, 2, 100));
             mob("thoriumboss", "Thorium-Uranium link", "thoriumboss_spawn_egg", "Boss. Called with a fusion beacon.",
                     drop("enricheduranium", 4, 4, 100));
+            mob("orlogar", "Orlogar", "orlogar_spawn_egg", "Boss. Called with a winding key.",
+                    drop("minute_hand", 1, 1, 100), drop("stopped_watch", 1, 1, 100));
             mob("demon_core", "Rufus, the Demon Core", "demon_core_spawn_egg", "Final boss. Sleeps in Ground Zero, reached with a critical assembly.",
-                    drop("slotin_screwdriver", 1, 1, 100), drop("sleeping_core", 1, 1, 100), drop("plutoniumcore", 4, 4, 100), drop("enricheduranium", 24, 24, 100));
+                    drop("slotin_screwdriver", 1, 1, 100), drop("sleeping_core", 1, 1, 100), drop("trinitite", 8, 8, 100), drop("plutoniumcore", 4, 4, 100), drop("enricheduranium", 24, 24, 100));
+            mob("uriel", "Uriel, the First Light", "uriel_spawn_egg", "Optional boss. Waits in the Empyrean, reached with a Halo of Trinity.",
+                    drop("fiat_lux", 1, 1, 100), drop("wings_of_uriel", 1, 1, 100), drop("trinitite", 16, 16, 100), drop("plutoniumcore", 2, 2, 100));
         }
 
         private static int off(TechSystem s) {
@@ -657,9 +686,7 @@ public final class UraniumTechTree {
             "leachingreagent_recipe", "thoriumingottoblock_recipe", "thoriumblocktoingot_recipe",
             "thorium_armor_helmet_recipe", "thorium_armor_body_recipe", "thorium_armor_leggings_recipe", "thorium_armor_boots_recipe",
             // 2026-12-09 : recettes des machines qui n'en avaient pas
-            "craft_solarpanel", "craft_cable", "craft_battery", "craft_windturbine", "craft_crusher", "craft_centrifuge",
-            "craft_reactor", "craft_splitter", "craft_processingunit", "craft_crystallizer", "craft_encapsulatingunit",
-            "craft_xrfanalyser", "craft_emptycapsule", "craft_emptyvial", "craft_sulfuricacid",
+            "craft_solarpanel", "craft_cable", "craft_battery", "craft_windturbine", "craft_emptycapsule", "craft_emptyvial", "craft_sulfuricacid",
             // 2026-12-09 : reseau de stockage (UM-5)
             "storage_cable", "storage_controller", "storage_drive", "storage_terminal", "storage_import_bus", "storage_export_bus",
             "storage_storage_bus", "storage_cell_workbench", "storage_io_port", "storage_access_point", "storage_item_cell_1k",
@@ -670,18 +697,19 @@ public final class UraniumTechTree {
             "bismuth_target_recipe", "poloniumingottoblock_recipe", "poloniumblocktoingot_recipe",
             "polonium_armor_helmet_recipe", "polonium_armor_body_recipe", "polonium_armor_leggings_recipe", "polonium_armor_boots_recipe",
             "polonium_pickaxe_recipe", "polonium_axe_recipe", "polonium_sword_recipe", "polonium_shovel_recipe", "polonium_hoe_recipe",
-            "meltdown_sigil_recipe", "fusion_beacon_recipe", "critical_assembly_recipe", // 2026-12-22 : objets d'invocation des boss
+            "meltdown_sigil_recipe", "fusion_beacon_recipe", "critical_assembly_recipe", "winding_key_recipe", "halo_of_trinity_recipe", // 2026-12-22 : objets d'invocation des boss
             "irradiationchannel_recipe", "poloniumdissolver_recipe", "depositioncell_recipe", "sublimationfurnace_recipe",
             // 2026-12-14 : plastique (UM-8)
             "asphalt_recipe", "plasticblock_recipe", "plasticblocktosheet_recipe", "polymerizationcatalyst_recipe", "geigercounter_recipe",
             "hazmat_suit_helmet_recipe", "hazmat_suit_body_recipe", "hazmat_suit_leggings_recipe", "hazmat_suit_boots_recipe",
-            "hotwaterextractor_recipe", "distillationcolumn_recipe", "steamcracker_recipe", "polymerizationreactor_recipe",
             // 2026-12-17 : autocraft du stockage
             "blank_pattern_recipe", "pattern_encoder_recipe", "crafting_assembler_recipe",
             // 2026-12-22 : composants de la Faconneuse (pas de noeud, mais leur recette s'ouvre depuis les ingredients) et cuissons oubliees
             "comp_steel_plate", "comp_lead_plate", "comp_steel_gear", "comp_copper_coil", "comp_electric_motor", "comp_heat_sink",
             "comp_hydraulic_piston", "comp_radiation_shield", "comp_machine_casing", "comp_circuit_board", "comp_capacitor", "comp_control_unit",
-            "bismuth_ingot_smelting", "plastic_sheet_smelting", "shaper_recipe"
+            "bismuth_ingot_smelting", "plastic_sheet_smelting", "shaper_recipe",
+            // 2026-12-23 : fin de la chaine plutonium
+            "plutoniumcomponent_recipe", "plutoniumingottoblock_recipe", "plutoniumblocktoingot_recipe"
         };
 
         private static final Map<String, String> TAG_REP = Map.ofEntries(
@@ -1152,7 +1180,7 @@ public final class UraniumTechTree {
             public static void onKill(LivingDeathEvent e) {
                 String type = BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType()).toString();
                 // Boss : tous les joueurs du combat sont credites, pas seulement celui qui donne le dernier coup.
-                if (TechTree.full("thoriumboss").equals(type) || TechTree.full("vaelkor").equals(type) || TechTree.full("demon_core").equals(type)) {
+                if (TechTree.full("thoriumboss").equals(type) || TechTree.full("vaelkor").equals(type) || TechTree.full("demon_core").equals(type) || TechTree.full("orlogar").equals(type) || TechTree.full("uriel").equals(type)) {
                     for (ServerPlayer pl : e.getEntity().level().getEntitiesOfClass(ServerPlayer.class, e.getEntity().getBoundingBox().inflate(48.0))) if (!pl.isSpectator()) credit(pl, type);
                 } else if (e.getSource().getEntity() instanceof ServerPlayer p) credit(p, type);
             }
@@ -3602,7 +3630,7 @@ public final class UraniumTechTree {
                 Draw.round(g, dx, top, dx + dw, bottom, Draw.alpha(TechTreeScreen.PANEL_LINE, open));
                 Draw.round(g, dx + 1, top + 1, dx + dw - 1, bottom - 1, Draw.alpha(TechTreeScreen.PANEL, 0.97f * open));
                 int cx = dx + 12 + slide, cy = top + 12;
-                boolean boss = mob.id().equals("thoriumboss") || mob.id().equals("vaelkor") || mob.id().equals("demon_core");
+                boolean boss = mob.id().equals("thoriumboss") || mob.id().equals("vaelkor") || mob.id().equals("demon_core") || mob.id().equals("orlogar") || mob.id().equals("uriel");
                 boolean big = dw >= 232 && bottom - cy >= 140;
                 int pw = big ? Math.min(106, Math.max(76, dw / 3)) : 40;
                 int ph = big ? Math.min(112, Math.max(84, bottom - cy - 92)) : 40;
@@ -4326,6 +4354,7 @@ public final class UraniumTechTree {
                 "encapsulating", "xrf", "cooling_pool", "reprocessing", "calcination", "lead_table", "reactor",
                 "th_grinder", "th_vat", "th_dryer", "th_furnace",
                 "po_channel", "po_dissolver", "po_cell", "po_furnace",
+                "pu_purifier", "mox_fab", "pu_foundry",
                 "pl_extractor", "pl_column", "pl_cracker", "pl_reactor",
                 // 2026-12-17 (retour de Paul) : le stockage et l'autocraft ont aussi leur guide "How it works"
                 "st_controller", "st_cable", "st_drive", "st_cell", "st_terminal", "st_bus", "st_workbench", "st_wireless",
@@ -4408,6 +4437,9 @@ public final class UraniumTechTree {
                 case "po_dissolver": return poDissolverScene();
                 case "po_cell": return poCellScene();
                 case "po_furnace": return poFurnaceScene();
+                case "pu_purifier": return puPurifierScene();
+                case "mox_fab": return moxFabScene();
+                case "pu_foundry": return puFoundryScene();
                 case "pl_extractor": return plExtractorScene();
                 case "pl_column": return plColumnScene();
                 case "pl_cracker": return plCrackerScene();
@@ -4583,6 +4615,58 @@ public final class UraniumTechTree {
                             .cycle(3.0f));
             s.step("Polonium ingots make the polonium armor, tools and block. Discover every polonium technology to open the plutonium tier.")
                     .to("minecraft:barrel", "po_ingot", 1);
+            return s;
+        }
+
+        // ---- Plutonium, fin de chaine (2026-12-23) ---------------------------------------
+        private static Scene puPurifierScene() {
+            Scene s = new Scene()
+                    .step("The plutonium purifier cleans the nitrate that comes out of the reprocessing plant.")
+                    .at(2, 1, 1).put("pu_purifier", 2, 1, 1);
+            powered(s, "pu_purifier", "It runs on FE: 60 FE per step, about 6 000 FE per cycle.");
+            s.step("Plutonium nitrate in the input slot. After about 10 seconds you get a purified compound, and fission waste in the second output.")
+                    .gui(poStd("plutoniumpurifiergui", "rc_m_pupuri")
+                            .in(60, 37, "nitrate", "Input: plutonium nitrate")
+                            .out(126, 26, "pu_purified", 1, "Output 1: purified plutonium compound")
+                            .out(126, 48, "waste", 1, "Output 2: fission waste")
+                            .note("Both outputs need room for the machine to start.")
+                            .cycle(3.0f));
+            s.step("The purified compound goes to the calcination furnace.")
+                    .to("calcination", "pu_purified", 1);
+            return s;
+        }
+
+        private static Scene moxFabScene() {
+            Scene s = new Scene()
+                    .step("The MOX fabricator recycles plutonium into fuel: it blends plutonium dioxide with uranium dioxide.")
+                    .at(2, 1, 1).put("mox_fab", 2, 1, 1);
+            powered(s, "mox_fab", "It runs on FE: 80 FE per step, about 8 000 FE per cycle.");
+            s.step("Plutonium dioxide in the top slot, uranium dioxide in the bottom slot. One cycle takes about 15 seconds.")
+                    .gui(poStd("moxfabricatorgui", "rc_m_pumox")
+                            .in(60, 27, "dioxide", "Input 1: plutonium dioxide")
+                            .in(60, 49, "uo2", "Input 2: uranium dioxide")
+                            .out(126, 37, "mox_pellet", 2, "Output: 2 MOX pellets")
+                            .note("80 FE per step, about 15 seconds.")
+                            .cycle(3.4f));
+            s.step("3 pellets and 2 zirconium make a MOX fuel rod, which goes back into the reactor.")
+                    .to("reactor", "mox", 1);
+            return s;
+        }
+
+        private static Scene puFoundryScene() {
+            Scene s = new Scene()
+                    .step("The plutonium foundry is the last machine of the tech tree: it forges the endgame component into an ingot.")
+                    .at(2, 1, 1).put("pu_foundry", 2, 1, 1);
+            powered(s, "pu_foundry", "It is very hungry: 160 FE per step, about 16 000 FE per ingot. Keep a heavy battery next to it.");
+            s.step("Endgame component in the top slot, blaze powder in the bottom slot. One cycle takes about 15 seconds.")
+                    .gui(poStd("plutoniumfoundrygui", "rc_m_pufound")
+                            .in(60, 27, "pu_component", "Input 1: endgame plutonium component")
+                            .in(60, 49, "minecraft:blaze_powder", "Input 2: blaze powder")
+                            .out(126, 37, "pu_ingot", 1, "Output: plutonium-239 ingot")
+                            .note("160 FE per step, about 15 seconds.")
+                            .cycle(3.4f));
+            s.step("Plutonium ingots are radioactive. Wear a hazmat suit when you carry them.")
+                    .to("minecraft:barrel", "pu_ingot", 1);
             return s;
         }
 
@@ -4920,7 +5004,7 @@ public final class UraniumTechTree {
                             .note("40 FE/t, 5 seconds per capsule.")
                             .note("Empty both outputs, otherwise it waits.")
                             .cycle(3.0f));
-            s.step("Validated capsules lead to raw radium ore and the crystal stag hunt, which opens the polonium tier.")
+            s.step("Validated capsules lead to raw radium ore and to Orlogar, the boss who guards the polonium tier.")
                     .to("minecraft:barrel", "valid_capsule", 1);
             return s;
         }
@@ -4957,24 +5041,24 @@ public final class UraniumTechTree {
                             .out(126, 61, "waste", 1, "Output: fission waste")
                             .note("128 FE/t, 5 seconds. Uses one of each input.")
                             .cycle(3.2f));
-            s.step("Plutonium nitrate goes to the calcination furnace. Keep fission waste away: it is highly radioactive.")
-                    .to("calcination", "nitrate", 1);
+            s.step("Plutonium nitrate goes to the plutonium purifier. Keep fission waste away: it is highly radioactive.")
+                    .to("pu_purifier", "nitrate", 1);
             return s;
         }
 
         private static Scene calcinationScene() {
             Scene s = new Scene()
-                    .step("The calcination furnace turns plutonium nitrate into plutonium dioxide powder.")
+                    .step("The calcination furnace turns the purified plutonium compound into plutonium dioxide powder.")
                     .at(2, 1, 1).put("calcination", 2, 1, 1);
             powered(s, "calcination", "It uses 128 FE per tick while working (12 800 FE per cycle).");
-            s.step("Open it: plutonium nitrate in the top slot, oxalic acid in the bottom slot. One cycle takes 5 seconds.")
+            s.step("Open it: purified plutonium in the top slot, oxalic acid in the bottom slot. One cycle takes 5 seconds.")
                     .gui(new GuiSpec("calcinationfurnacegui", 176, 166, 82).over("rc_m_calc", -1, 0, 176, 176).energy(9, 20).arrow(91, 39)
-                            .in(34, 27, "nitrate", "Input 1: plutonium nitrate")
+                            .in(34, 27, "pu_purified", "Input 1: purified plutonium compound")
                             .in(34, 53, "oxalic", "Input 2: oxalic acid")
                             .out(144, 39, "dioxide", 1, "Output: plutonium dioxide")
                             .note("128 FE/t, 5 seconds per cycle.")
                             .cycle(3.2f));
-            s.step("Plutonium dioxide makes MOX fuel rods (+50% reactor power) or plutonium cores.")
+            s.step("Plutonium dioxide makes MOX pellets, plutonium cores and the endgame component.")
                     .to("minecraft:barrel", "dioxide", 1);
             return s;
         }

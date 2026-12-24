@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "aba"
+  ],
+  "key": {
+    "a": "uranium:trinitite",
+    "b": "minecraft:gold_ingot",
+    "c": "uranium:plutoniumcore"
+  },
+  "result": {
+    "id": "uranium:halo_of_trinity",
+    "count": 1
+  }
+}

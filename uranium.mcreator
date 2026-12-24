@@ -1,6 +1,239 @@
 {
   "mod_elements": [
     {
+      "name": "Uriel",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uriel",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/uriel_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/UrielEntity.java",
+          "src/main/resources/assets/uranium/items/uriel_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/UrielRenderer.java"
+        ]
+      },
+      "path": "~/mob/uriel"
+    },
+    {
+      "name": "Trinitite",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "trinitite",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/TrinititeItem.java",
+          "src/main/resources/assets/uranium/models/item/trinitite.json",
+          "src/main/resources/assets/uranium/items/trinitite.json"
+        ]
+      },
+      "path": "~/mob/uriel"
+    },
+    {
+      "name": "HaloOfTrinity",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "halo_of_trinity",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/halo_of_trinity.json",
+          "src/main/resources/assets/uranium/items/halo_of_trinity.json",
+          "src/main/java/net/mcreator/uranium/item/HaloOfTrinityItem.java"
+        ]
+      },
+      "path": "~/mob/uriel"
+    },
+    {
+      "name": "WingsOfUriel",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "wings_of_uriel",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/WingsOfUrielItem.java",
+          "src/main/resources/assets/uranium/items/wings_of_uriel.json",
+          "src/main/resources/assets/uranium/models/item/wings_of_uriel.json"
+        ]
+      },
+      "path": "~/mob/uriel"
+    },
+    {
+      "name": "FiatLux",
+      "type": "tool",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "fiat_lux",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/fiat_lux.json",
+          "src/main/resources/assets/uranium/models/item/fiat_lux.json",
+          "src/main/java/net/mcreator/uranium/item/FiatLuxItem.java"
+        ]
+      },
+      "path": "~/mob/uriel"
+    },
+    {
+      "name": "HaloOfTrinityRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "halo_of_trinity_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/halo_of_trinity_recipe.json"
+        ]
+      },
+      "path": "~/mob/uriel"
+    },
+    {
+      "name": "AdvHaloOfTrinity",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_halo_of_trinity",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_halo_of_trinity.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "AdvUriel",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_uriel",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_uriel.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "EmpyreanVoid",
+      "type": "biome",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "empyrean_void",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/biome/empyrean_void.json"
+        ]
+      },
+      "path": "~/dimension_biome"
+    },
+    {
+      "name": "Empyrean",
+      "type": "dimension",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "empyrean",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/dimension/empyrean.json",
+          "src/main/resources/data/uranium/dimension_type/empyrean.json"
+        ]
+      },
+      "path": "~/dimension_biome"
+    },
+    {
+      "name": "UraniumUriel",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_uriel",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumUriel.java"
+        ]
+      },
+      "path": "~/mob/uriel"
+    },
+    {
+      "name": "UraniumRig",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_rig",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumRig.java"
+        ]
+      },
+      "path": "~/mob/uriel"
+    },
+    {
+      "name": "UraniumRigClient",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_rig_client",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumRigClient.java"
+        ]
+      },
+      "path": "~/mob/uriel"
+    },
+    {
+      "name": "UraniumCinema",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_cinema",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumCinema.java"
+        ]
+      },
+      "path": "~/mob/uriel"
+    },
+    {
+      "name": "UraniumActor",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_actor",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumActor.java"
+        ]
+      },
+      "path": "~/mob/uriel"
+    },
+    {
+      "name": "UraniumDecor",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_decor",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumDecor.java"
+        ]
+      },
+      "path": "~/mob/uriel"
+    },
+    {
+      "name": "UraniumEmpyrean",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_empyrean",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumEmpyrean.java"
+        ]
+      },
+      "path": "~/mob/uriel"
+    },
+    {
       "name": "DemonCorePhaseOne",
       "type": "procedure",
       "compiles": true,
@@ -1297,10 +1530,10 @@
       "registry_name": "vaelkor",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/entity/VaelkorEntity.java",
+          "src/main/resources/assets/uranium/items/vaelkor_spawn_egg.json",
           "src/main/resources/assets/uranium/models/item/vaelkor_spawn_egg.json",
-          "src/main/java/net/mcreator/uranium/client/renderer/VaelkorRenderer.java",
-          "src/main/resources/assets/uranium/items/vaelkor_spawn_egg.json"
+          "src/main/java/net/mcreator/uranium/entity/VaelkorEntity.java",
+          "src/main/java/net/mcreator/uranium/client/renderer/VaelkorRenderer.java"
         ]
       },
       "path": "~/mob/vaelkor"
@@ -1474,8 +1707,8 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/items/meltdown_sigil.json",
-          "src/main/resources/assets/uranium/models/item/meltdown_sigil.json",
-          "src/main/java/net/mcreator/uranium/item/MeltdownSigilItem.java"
+          "src/main/java/net/mcreator/uranium/item/MeltdownSigilItem.java",
+          "src/main/resources/assets/uranium/models/item/meltdown_sigil.json"
         ]
       },
       "path": "~/mob/vaelkor"
@@ -1489,8 +1722,8 @@
       "metadata": {
         "files": [
           "src/main/java/net/mcreator/uranium/item/FusionBeaconItem.java",
-          "src/main/resources/assets/uranium/items/fusion_beacon.json",
-          "src/main/resources/assets/uranium/models/item/fusion_beacon.json"
+          "src/main/resources/assets/uranium/models/item/fusion_beacon.json",
+          "src/main/resources/assets/uranium/items/fusion_beacon.json"
         ]
       },
       "path": "~/mob/thorium_boss"
@@ -1596,8 +1829,8 @@
       "registry_name": "encapsulatingunitgui",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/world/inventory/EncapsulatingunitguiMenu.java",
-          "src/main/java/net/mcreator/uranium/client/gui/EncapsulatingunitguiScreen.java"
+          "src/main/java/net/mcreator/uranium/client/gui/EncapsulatingunitguiScreen.java",
+          "src/main/java/net/mcreator/uranium/world/inventory/EncapsulatingunitguiMenu.java"
         ]
       },
       "path": "~/machines/encapsulating unit"
@@ -1750,8 +1983,8 @@
       "registry_name": "invalidradiferouscapsule",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/invalidradiferouscapsule.json",
           "src/main/java/net/mcreator/uranium/item/InvalidradiferouscapsuleItem.java",
+          "src/main/resources/assets/uranium/models/item/invalidradiferouscapsule.json",
           "src/main/resources/assets/uranium/items/invalidradiferouscapsule.json"
         ]
       },
@@ -1765,9 +1998,9 @@
       "registry_name": "steel",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/steel.json",
+          "src/main/resources/assets/uranium/models/item/steel.json",
           "src/main/java/net/mcreator/uranium/item/SteelItem.java",
-          "src/main/resources/assets/uranium/models/item/steel.json"
+          "src/main/resources/assets/uranium/items/steel.json"
         ]
       },
       "path": "~/minerais/Steel"
@@ -1780,14 +2013,14 @@
       "registry_name": "centrifuge",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/centrifuge.json",
-          "src/main/resources/data/uranium/loot_table/blocks/centrifuge.json",
           "src/main/resources/assets/uranium/items/centrifuge.json",
           "src/main/resources/assets/uranium/blockstates/centrifuge.json",
-          "src/main/resources/assets/uranium/models/block/centrifuge_0.json",
-          "src/main/java/net/mcreator/uranium/block/entity/CentrifugeBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/centrifuge.json",
+          "src/main/resources/assets/uranium/models/item/centrifuge.json",
           "src/main/resources/assets/uranium/models/block/centrifuge.json",
-          "src/main/java/net/mcreator/uranium/block/CentrifugeBlock.java"
+          "src/main/java/net/mcreator/uranium/block/CentrifugeBlock.java",
+          "src/main/resources/assets/uranium/models/block/centrifuge_0.json",
+          "src/main/java/net/mcreator/uranium/block/entity/CentrifugeBlockEntity.java"
         ]
       },
       "path": "~/machines/centrifuge"
@@ -1841,8 +2074,8 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/items/enricheduranium.json",
-          "src/main/resources/assets/uranium/models/item/enricheduranium.json",
-          "src/main/java/net/mcreator/uranium/item/EnricheduraniumItem.java"
+          "src/main/java/net/mcreator/uranium/item/EnricheduraniumItem.java",
+          "src/main/resources/assets/uranium/models/item/enricheduranium.json"
         ]
       },
       "path": "~/minerais/Uranium"
@@ -1855,8 +2088,8 @@
       "registry_name": "yellowcake",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/YellowcakeItem.java",
           "src/main/resources/assets/uranium/models/item/yellowcake.json",
+          "src/main/java/net/mcreator/uranium/item/YellowcakeItem.java",
           "src/main/resources/assets/uranium/items/yellowcake.json"
         ]
       },
@@ -1905,13 +2138,13 @@
       "registry_name": "sulfuricacid",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/fluid/types/SulfuricacidFluidType.java",
-          "src/main/java/net/mcreator/uranium/fluid/SulfuricacidFluid.java",
           "src/main/resources/assets/uranium/blockstates/sulfuricacid.json",
-          "src/main/resources/assets/uranium/items/sulfuricacid_bucket.json",
           "src/main/java/net/mcreator/uranium/block/SulfuricacidBlock.java",
           "src/main/resources/assets/uranium/models/block/sulfuricacid.json",
+          "src/main/java/net/mcreator/uranium/fluid/types/SulfuricacidFluidType.java",
           "src/main/java/net/mcreator/uranium/client/fluid/SulfuricacidFluidExtension.java",
+          "src/main/resources/assets/uranium/items/sulfuricacid_bucket.json",
+          "src/main/java/net/mcreator/uranium/fluid/SulfuricacidFluid.java",
           "src/main/java/net/mcreator/uranium/item/SulfuricacidItem.java"
         ]
       },
@@ -1938,12 +2171,12 @@
       "registry_name": "rawuranium",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/loot_table/blocks/rawuranium.json",
           "src/main/resources/assets/uranium/models/item/rawuranium.json",
-          "src/main/resources/assets/uranium/blockstates/rawuranium.json",
-          "src/main/java/net/mcreator/uranium/block/RawuraniumBlock.java",
           "src/main/resources/assets/uranium/items/rawuranium.json",
-          "src/main/resources/assets/uranium/models/block/rawuranium.json"
+          "src/main/resources/assets/uranium/models/block/rawuranium.json",
+          "src/main/resources/data/uranium/loot_table/blocks/rawuranium.json",
+          "src/main/resources/assets/uranium/blockstates/rawuranium.json",
+          "src/main/java/net/mcreator/uranium/block/RawuraniumBlock.java"
         ]
       },
       "path": "~/minerais/Uranium"
@@ -1991,8 +2224,8 @@
       "registry_name": "fluoride",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/fluoride.json",
           "src/main/java/net/mcreator/uranium/item/FluorideItem.java",
+          "src/main/resources/assets/uranium/items/fluoride.json",
           "src/main/resources/assets/uranium/models/item/fluoride.json"
         ]
       },
@@ -2068,12 +2301,12 @@
       "registry_name": "blockdeplomb",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/items/blockdeplomb.json",
           "src/main/resources/assets/uranium/blockstates/blockdeplomb.json",
-          "src/main/resources/data/uranium/loot_table/blocks/blockdeplomb.json",
           "src/main/resources/assets/uranium/models/block/blockdeplomb.json",
           "src/main/java/net/mcreator/uranium/block/BlockdeplombBlock.java",
           "src/main/resources/assets/uranium/models/item/blockdeplomb.json",
-          "src/main/resources/assets/uranium/items/blockdeplomb.json"
+          "src/main/resources/data/uranium/loot_table/blocks/blockdeplomb.json"
         ]
       },
       "path": "~/minerais/plomb"
@@ -2086,18 +2319,18 @@
       "registry_name": "grossebatterie",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/grossebatterie.json",
-          "src/main/java/net/mcreator/uranium/block/entity/GrossebatterieBlockEntity.java",
           "src/main/resources/data/uranium/loot_table/blocks/grossebatterie.json",
-          "src/main/resources/assets/uranium/models/block/grossebatterie_1.json",
-          "src/main/resources/assets/uranium/models/block/grossebatterie_2.json",
-          "src/main/resources/assets/uranium/blockstates/grossebatterie.json",
-          "src/main/java/net/mcreator/uranium/block/GrossebatterieBlock.java",
-          "src/main/resources/assets/uranium/models/block/grossebatterie.json",
+          "src/main/resources/assets/uranium/models/block/grossebatterie_3.json",
           "src/main/resources/assets/uranium/models/block/grossebatterie_0.json",
+          "src/main/resources/assets/uranium/models/item/grossebatterie.json",
+          "src/main/resources/assets/uranium/blockstates/grossebatterie.json",
+          "src/main/resources/assets/uranium/models/block/grossebatterie.json",
+          "src/main/java/net/mcreator/uranium/block/GrossebatterieBlock.java",
+          "src/main/resources/assets/uranium/models/block/grossebatterie_1.json",
+          "src/main/java/net/mcreator/uranium/block/entity/GrossebatterieBlockEntity.java",
           "src/main/resources/assets/uranium/models/block/grossebatterie_4.json",
           "src/main/resources/assets/uranium/items/grossebatterie.json",
-          "src/main/resources/assets/uranium/models/block/grossebatterie_3.json"
+          "src/main/resources/assets/uranium/models/block/grossebatterie_2.json"
         ]
       },
       "path": "~/energy/batterie"
@@ -2141,13 +2374,13 @@
       "registry_name": "solarpanel",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/block/solarpanel.json",
-          "src/main/resources/assets/uranium/items/solarpanel.json",
-          "src/main/resources/assets/uranium/blockstates/solarpanel.json",
           "src/main/resources/assets/uranium/models/item/solarpanel.json",
+          "src/main/resources/assets/uranium/models/block/solarpanel.json",
+          "src/main/resources/assets/uranium/blockstates/solarpanel.json",
+          "src/main/resources/assets/uranium/items/solarpanel.json",
           "src/main/java/net/mcreator/uranium/block/SolarpanelBlock.java",
-          "src/main/java/net/mcreator/uranium/block/entity/SolarpanelBlockEntity.java",
-          "src/main/resources/data/uranium/loot_table/blocks/solarpanel.json"
+          "src/main/resources/data/uranium/loot_table/blocks/solarpanel.json",
+          "src/main/java/net/mcreator/uranium/block/entity/SolarpanelBlockEntity.java"
         ]
       },
       "path": "~/energy/panneau solaire"
@@ -2223,12 +2456,12 @@
       "metadata": {
         "files": [
           "src/main/java/net/mcreator/uranium/block/entity/CableBlockEntity.java",
-          "src/main/resources/data/uranium/loot_table/blocks/cable.json",
-          "src/main/resources/assets/uranium/models/block/cable.json",
           "src/main/resources/assets/uranium/models/item/cable.json",
+          "src/main/resources/assets/uranium/items/cable.json",
+          "src/main/resources/assets/uranium/models/block/cable.json",
           "src/main/java/net/mcreator/uranium/block/CableBlock.java",
           "src/main/resources/assets/uranium/blockstates/cable.json",
-          "src/main/resources/assets/uranium/items/cable.json"
+          "src/main/resources/data/uranium/loot_table/blocks/cable.json"
         ]
       },
       "path": "~/machines/cables/cables"
@@ -2241,12 +2474,12 @@
       "registry_name": "cable_e",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/block/cable_e.json",
-          "src/main/java/net/mcreator/uranium/block/entity/CableEBlockEntity.java",
           "src/main/resources/assets/uranium/items/cable_e.json",
-          "src/main/resources/data/uranium/loot_table/blocks/cable_e.json",
-          "src/main/resources/assets/uranium/blockstates/cable_e.json",
           "src/main/resources/assets/uranium/models/item/cable_e.json",
+          "src/main/resources/assets/uranium/blockstates/cable_e.json",
+          "src/main/java/net/mcreator/uranium/block/entity/CableEBlockEntity.java",
+          "src/main/resources/assets/uranium/models/block/cable_e.json",
+          "src/main/resources/data/uranium/loot_table/blocks/cable_e.json",
           "src/main/java/net/mcreator/uranium/block/CableEBlock.java"
         ]
       },
@@ -2260,13 +2493,13 @@
       "registry_name": "cable_i",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/cable_i.json",
-          "src/main/resources/data/uranium/loot_table/blocks/cable_i.json",
-          "src/main/resources/assets/uranium/models/item/cable_i.json",
-          "src/main/resources/assets/uranium/blockstates/cable_i.json",
-          "src/main/java/net/mcreator/uranium/block/CableIBlock.java",
+          "src/main/resources/assets/uranium/models/block/cable_i.json",
           "src/main/java/net/mcreator/uranium/block/entity/CableIBlockEntity.java",
-          "src/main/resources/assets/uranium/models/block/cable_i.json"
+          "src/main/resources/assets/uranium/models/item/cable_i.json",
+          "src/main/java/net/mcreator/uranium/block/CableIBlock.java",
+          "src/main/resources/assets/uranium/blockstates/cable_i.json",
+          "src/main/resources/assets/uranium/items/cable_i.json",
+          "src/main/resources/data/uranium/loot_table/blocks/cable_i.json"
         ]
       },
       "path": "~/machines/cables/cables"
@@ -2279,13 +2512,13 @@
       "registry_name": "cable_l",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/cable_l.json",
+          "src/main/resources/data/uranium/loot_table/blocks/cable_l.json",
+          "src/main/resources/assets/uranium/models/block/cable_l.json",
           "src/main/java/net/mcreator/uranium/block/CableLBlock.java",
           "src/main/java/net/mcreator/uranium/block/entity/CableLBlockEntity.java",
+          "src/main/resources/assets/uranium/models/item/cable_l.json",
           "src/main/resources/assets/uranium/items/cable_l.json",
-          "src/main/resources/assets/uranium/models/block/cable_l.json",
-          "src/main/resources/assets/uranium/blockstates/cable_l.json",
-          "src/main/resources/data/uranium/loot_table/blocks/cable_l.json"
+          "src/main/resources/assets/uranium/blockstates/cable_l.json"
         ]
       },
       "path": "~/machines/cables/cables"
@@ -2298,13 +2531,13 @@
       "registry_name": "cable_lc",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/block/cable_lc.json",
+          "src/main/java/net/mcreator/uranium/block/entity/CableLCBlockEntity.java",
           "src/main/resources/data/uranium/loot_table/blocks/cable_lc.json",
           "src/main/resources/assets/uranium/items/cable_lc.json",
           "src/main/java/net/mcreator/uranium/block/CableLCBlock.java",
+          "src/main/resources/assets/uranium/models/item/cable_lc.json",
           "src/main/resources/assets/uranium/blockstates/cable_lc.json",
-          "src/main/java/net/mcreator/uranium/block/entity/CableLCBlockEntity.java",
-          "src/main/resources/assets/uranium/models/item/cable_lc.json"
+          "src/main/resources/assets/uranium/models/block/cable_lc.json"
         ]
       },
       "path": "~/machines/cables/cables"
@@ -2317,13 +2550,13 @@
       "registry_name": "cable_lcc",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/models/item/cable_lcc.json",
+          "src/main/resources/assets/uranium/blockstates/cable_lcc.json",
           "src/main/java/net/mcreator/uranium/block/CableLCCBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/cable_lcc.json",
           "src/main/java/net/mcreator/uranium/block/entity/CableLCCBlockEntity.java",
           "src/main/resources/assets/uranium/models/block/cable_lcc.json",
-          "src/main/resources/assets/uranium/blockstates/cable_lcc.json",
-          "src/main/resources/data/uranium/loot_table/blocks/cable_lcc.json",
-          "src/main/resources/assets/uranium/items/cable_lcc.json",
-          "src/main/resources/assets/uranium/models/item/cable_lcc.json"
+          "src/main/resources/assets/uranium/items/cable_lcc.json"
         ]
       },
       "path": "~/machines/cables/cables"
@@ -2336,13 +2569,13 @@
       "registry_name": "cable_lt",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/entity/CableLTBlockEntity.java",
-          "src/main/resources/assets/uranium/models/block/cable_lt.json",
           "src/main/resources/data/uranium/loot_table/blocks/cable_lt.json",
-          "src/main/java/net/mcreator/uranium/block/CableLTBlock.java",
           "src/main/resources/assets/uranium/models/item/cable_lt.json",
-          "src/main/resources/assets/uranium/blockstates/cable_lt.json",
-          "src/main/resources/assets/uranium/items/cable_lt.json"
+          "src/main/java/net/mcreator/uranium/block/CableLTBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/CableLTBlockEntity.java",
+          "src/main/resources/assets/uranium/items/cable_lt.json",
+          "src/main/resources/assets/uranium/models/block/cable_lt.json",
+          "src/main/resources/assets/uranium/blockstates/cable_lt.json"
         ]
       },
       "path": "~/machines/cables/cables"
@@ -2355,13 +2588,13 @@
       "registry_name": "cable_ltc",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/cable_ltc.json",
-          "src/main/resources/assets/uranium/items/cable_ltc.json",
-          "src/main/java/net/mcreator/uranium/block/entity/CableLTCBlockEntity.java",
-          "src/main/resources/data/uranium/loot_table/blocks/cable_ltc.json",
-          "src/main/resources/assets/uranium/blockstates/cable_ltc.json",
           "src/main/resources/assets/uranium/models/block/cable_ltc.json",
-          "src/main/java/net/mcreator/uranium/block/CableLTCBlock.java"
+          "src/main/resources/data/uranium/loot_table/blocks/cable_ltc.json",
+          "src/main/resources/assets/uranium/items/cable_ltc.json",
+          "src/main/resources/assets/uranium/models/item/cable_ltc.json",
+          "src/main/java/net/mcreator/uranium/block/entity/CableLTCBlockEntity.java",
+          "src/main/java/net/mcreator/uranium/block/CableLTCBlock.java",
+          "src/main/resources/assets/uranium/blockstates/cable_ltc.json"
         ]
       },
       "path": "~/machines/cables/cables"
@@ -2375,11 +2608,11 @@
       "metadata": {
         "files": [
           "src/main/java/net/mcreator/uranium/block/CableTBlock.java",
-          "src/main/resources/assets/uranium/items/cable_t.json",
-          "src/main/resources/assets/uranium/models/block/cable_t.json",
-          "src/main/java/net/mcreator/uranium/block/entity/CableTBlockEntity.java",
           "src/main/resources/data/uranium/loot_table/blocks/cable_t.json",
+          "src/main/resources/assets/uranium/models/block/cable_t.json",
           "src/main/resources/assets/uranium/models/item/cable_t.json",
+          "src/main/resources/assets/uranium/items/cable_t.json",
+          "src/main/java/net/mcreator/uranium/block/entity/CableTBlockEntity.java",
           "src/main/resources/assets/uranium/blockstates/cable_t.json"
         ]
       },
@@ -2393,13 +2626,13 @@
       "registry_name": "cable_tc",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/loot_table/blocks/cable_tc.json",
           "src/main/resources/assets/uranium/models/item/cable_tc.json",
-          "src/main/java/net/mcreator/uranium/block/entity/CableTCBlockEntity.java",
-          "src/main/resources/assets/uranium/items/cable_tc.json",
           "src/main/resources/assets/uranium/models/block/cable_tc.json",
           "src/main/resources/assets/uranium/blockstates/cable_tc.json",
-          "src/main/java/net/mcreator/uranium/block/CableTCBlock.java"
+          "src/main/java/net/mcreator/uranium/block/entity/CableTCBlockEntity.java",
+          "src/main/java/net/mcreator/uranium/block/CableTCBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/cable_tc.json",
+          "src/main/resources/assets/uranium/items/cable_tc.json"
         ]
       },
       "path": "~/machines/cables/cables"
@@ -2412,13 +2645,13 @@
       "registry_name": "cable_tx",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/entity/CableTXBlockEntity.java",
-          "src/main/resources/assets/uranium/items/cable_tx.json",
-          "src/main/resources/assets/uranium/blockstates/cable_tx.json",
           "src/main/java/net/mcreator/uranium/block/CableTXBlock.java",
-          "src/main/resources/assets/uranium/models/item/cable_tx.json",
+          "src/main/resources/assets/uranium/blockstates/cable_tx.json",
+          "src/main/resources/assets/uranium/models/block/cable_tx.json",
+          "src/main/resources/assets/uranium/items/cable_tx.json",
+          "src/main/java/net/mcreator/uranium/block/entity/CableTXBlockEntity.java",
           "src/main/resources/data/uranium/loot_table/blocks/cable_tx.json",
-          "src/main/resources/assets/uranium/models/block/cable_tx.json"
+          "src/main/resources/assets/uranium/models/item/cable_tx.json"
         ]
       },
       "path": "~/machines/cables/cables"
@@ -2431,13 +2664,13 @@
       "registry_name": "cable_txc",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/block/cable_txc.json",
-          "src/main/resources/data/uranium/loot_table/blocks/cable_txc.json",
-          "src/main/resources/assets/uranium/models/item/cable_txc.json",
-          "src/main/java/net/mcreator/uranium/block/CableTXCBlock.java",
           "src/main/java/net/mcreator/uranium/block/entity/CableTXCBlockEntity.java",
           "src/main/resources/assets/uranium/blockstates/cable_txc.json",
-          "src/main/resources/assets/uranium/items/cable_txc.json"
+          "src/main/resources/assets/uranium/models/item/cable_txc.json",
+          "src/main/resources/assets/uranium/items/cable_txc.json",
+          "src/main/resources/assets/uranium/models/block/cable_txc.json",
+          "src/main/resources/data/uranium/loot_table/blocks/cable_txc.json",
+          "src/main/java/net/mcreator/uranium/block/CableTXCBlock.java"
         ]
       },
       "path": "~/machines/cables/cables"
@@ -2450,13 +2683,13 @@
       "registry_name": "cable_txcc",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/block/cable_txcc.json",
           "src/main/resources/assets/uranium/models/item/cable_txcc.json",
-          "src/main/resources/assets/uranium/blockstates/cable_txcc.json",
+          "src/main/resources/assets/uranium/models/block/cable_txcc.json",
           "src/main/java/net/mcreator/uranium/block/entity/CableTXCCBlockEntity.java",
-          "src/main/resources/data/uranium/loot_table/blocks/cable_txcc.json",
+          "src/main/resources/assets/uranium/blockstates/cable_txcc.json",
           "src/main/java/net/mcreator/uranium/block/CableTXCCBlock.java",
-          "src/main/resources/assets/uranium/items/cable_txcc.json"
+          "src/main/resources/assets/uranium/items/cable_txcc.json",
+          "src/main/resources/data/uranium/loot_table/blocks/cable_txcc.json"
         ]
       },
       "path": "~/machines/cables/cables"
@@ -2469,12 +2702,12 @@
       "registry_name": "cable_x",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/block/cable_x.json",
           "src/main/java/net/mcreator/uranium/block/CableXBlock.java",
           "src/main/java/net/mcreator/uranium/block/entity/CableXBlockEntity.java",
-          "src/main/resources/assets/uranium/items/cable_x.json",
-          "src/main/resources/data/uranium/loot_table/blocks/cable_x.json",
           "src/main/resources/assets/uranium/models/item/cable_x.json",
+          "src/main/resources/assets/uranium/items/cable_x.json",
+          "src/main/resources/assets/uranium/models/block/cable_x.json",
+          "src/main/resources/data/uranium/loot_table/blocks/cable_x.json",
           "src/main/resources/assets/uranium/blockstates/cable_x.json"
         ]
       },
@@ -2488,13 +2721,13 @@
       "registry_name": "cable_xc",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/entity/CableXCBlockEntity.java",
-          "src/main/resources/assets/uranium/models/item/cable_xc.json",
-          "src/main/resources/assets/uranium/blockstates/cable_xc.json",
           "src/main/resources/assets/uranium/items/cable_xc.json",
-          "src/main/java/net/mcreator/uranium/block/CableXCBlock.java",
           "src/main/resources/data/uranium/loot_table/blocks/cable_xc.json",
-          "src/main/resources/assets/uranium/models/block/cable_xc.json"
+          "src/main/resources/assets/uranium/blockstates/cable_xc.json",
+          "src/main/resources/assets/uranium/models/item/cable_xc.json",
+          "src/main/resources/assets/uranium/models/block/cable_xc.json",
+          "src/main/java/net/mcreator/uranium/block/CableXCBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/CableXCBlockEntity.java"
         ]
       },
       "path": "~/machines/cables/cables"
@@ -2507,13 +2740,13 @@
       "registry_name": "cable_f",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/cable_f.json",
-          "src/main/resources/data/uranium/loot_table/blocks/cable_f.json",
-          "src/main/resources/assets/uranium/blockstates/cable_f.json",
-          "src/main/resources/assets/uranium/models/item/cable_f.json",
-          "src/main/resources/assets/uranium/models/block/cable_f.json",
           "src/main/java/net/mcreator/uranium/block/CableFBlock.java",
-          "src/main/java/net/mcreator/uranium/block/entity/CableFBlockEntity.java"
+          "src/main/java/net/mcreator/uranium/block/entity/CableFBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/cable_f.json",
+          "src/main/resources/assets/uranium/items/cable_f.json",
+          "src/main/resources/assets/uranium/models/item/cable_f.json",
+          "src/main/resources/assets/uranium/blockstates/cable_f.json",
+          "src/main/resources/assets/uranium/models/block/cable_f.json"
         ]
       },
       "path": "~/machines/cables/cables"
@@ -2526,13 +2759,13 @@
       "registry_name": "cable_s",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/loot_table/blocks/cable_s.json",
           "src/main/java/net/mcreator/uranium/block/entity/CableSBlockEntity.java",
-          "src/main/resources/assets/uranium/blockstates/cable_s.json",
-          "src/main/resources/assets/uranium/models/item/cable_s.json",
+          "src/main/java/net/mcreator/uranium/block/CableSBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/cable_s.json",
           "src/main/resources/assets/uranium/items/cable_s.json",
+          "src/main/resources/assets/uranium/blockstates/cable_s.json",
           "src/main/resources/assets/uranium/models/block/cable_s.json",
-          "src/main/java/net/mcreator/uranium/block/CableSBlock.java"
+          "src/main/resources/assets/uranium/models/item/cable_s.json"
         ]
       },
       "path": "~/machines/cables/cables"
@@ -3304,11 +3537,11 @@
       "registry_name": "rawuranium_deepslate",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/blockstates/rawuranium_deepslate.json",
           "src/main/resources/data/uranium/loot_table/blocks/rawuranium_deepslate.json",
-          "src/main/java/net/mcreator/uranium/block/RawuraniumDeepslateBlock.java",
-          "src/main/resources/assets/uranium/models/block/rawuranium_deepslate.json",
           "src/main/resources/assets/uranium/models/item/rawuranium_deepslate.json",
+          "src/main/java/net/mcreator/uranium/block/RawuraniumDeepslateBlock.java",
+          "src/main/resources/assets/uranium/blockstates/rawuranium_deepslate.json",
+          "src/main/resources/assets/uranium/models/block/rawuranium_deepslate.json",
           "src/main/resources/assets/uranium/items/rawuranium_deepslate.json"
         ]
       },
@@ -3337,9 +3570,9 @@
       "registry_name": "spentfuelrod",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/models/item/spentfuelrod.json",
           "src/main/java/net/mcreator/uranium/item/SpentfuelrodItem.java",
-          "src/main/resources/assets/uranium/items/spentfuelrod.json",
-          "src/main/resources/assets/uranium/models/item/spentfuelrod.json"
+          "src/main/resources/assets/uranium/items/spentfuelrod.json"
         ]
       },
       "path": "~/minerais/Uranium"
@@ -3634,8 +3867,8 @@
       "registry_name": "crushergui",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/client/gui/CrusherguiScreen.java",
-          "src/main/java/net/mcreator/uranium/world/inventory/CrusherguiMenu.java"
+          "src/main/java/net/mcreator/uranium/world/inventory/CrusherguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/CrusherguiScreen.java"
         ]
       },
       "path": "~/machines/crusher"
@@ -3650,9 +3883,9 @@
         "files": [
           "src/main/java/net/mcreator/uranium/block/CrusherBlock.java",
           "src/main/resources/assets/uranium/blockstates/crusher.json",
+          "src/main/resources/assets/uranium/items/crusher.json",
           "src/main/java/net/mcreator/uranium/block/entity/CrusherBlockEntity.java",
           "src/main/resources/data/uranium/loot_table/blocks/crusher.json",
-          "src/main/resources/assets/uranium/items/crusher.json",
           "src/main/resources/assets/uranium/models/block/crusher.json",
           "src/main/resources/assets/uranium/models/item/crusher.json"
         ]
@@ -3667,13 +3900,13 @@
       "registry_name": "reactor",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/block/reactor.json",
+          "src/main/java/net/mcreator/uranium/block/entity/ReactorBlockEntity.java",
           "src/main/resources/assets/uranium/blockstates/reactor.json",
           "src/main/resources/assets/uranium/models/item/reactor.json",
+          "src/main/java/net/mcreator/uranium/block/ReactorBlock.java",
           "src/main/resources/assets/uranium/items/reactor.json",
-          "src/main/java/net/mcreator/uranium/block/entity/ReactorBlockEntity.java",
           "src/main/resources/data/uranium/loot_table/blocks/reactor.json",
-          "src/main/java/net/mcreator/uranium/block/ReactorBlock.java"
+          "src/main/resources/assets/uranium/models/block/reactor.json"
         ]
       },
       "path": "~/energy/reactor"
@@ -3725,11 +3958,11 @@
       "registry_name": "poissonchatte",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/poissonchatte_spawn_egg.json",
-          "src/main/resources/assets/uranium/items/poissonchatte_spawn_egg.json",
           "src/main/java/net/mcreator/uranium/client/renderer/PoissonchatteRenderer.java",
+          "src/main/resources/assets/uranium/models/item/poissonchatte_spawn_egg.json",
           "src/main/java/net/mcreator/uranium/entity/PoissonchatteEntity.java",
-          "src/main/resources/data/uranium/neoforge/biome_modifier/poissonchatte_biome_modifier.json"
+          "src/main/resources/data/uranium/neoforge/biome_modifier/poissonchatte_biome_modifier.json",
+          "src/main/resources/assets/uranium/items/poissonchatte_spawn_egg.json"
         ]
       },
       "path": "~/mob/catfish"
@@ -3801,9 +4034,9 @@
       "registry_name": "cruched_rawuranium",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/cruched_rawuranium.json",
           "src/main/resources/assets/uranium/items/cruched_rawuranium.json",
-          "src/main/java/net/mcreator/uranium/item/CruchedRawuraniumItem.java"
+          "src/main/java/net/mcreator/uranium/item/CruchedRawuraniumItem.java",
+          "src/main/resources/assets/uranium/models/item/cruched_rawuranium.json"
         ]
       },
       "path": "~/minerais/Uranium"
@@ -3829,8 +4062,8 @@
       "registry_name": "sulfuricwasteland",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/worldgen/biome/sulfuricwasteland.json",
           "src/main/resources/data/uranium/worldgen/configured_feature/sulfuricwasteland_tree.json",
+          "src/main/resources/data/uranium/worldgen/biome/sulfuricwasteland.json",
           "src/main/resources/data/uranium/worldgen/placed_feature/sulfuricwasteland_tree.json"
         ]
       },
@@ -3844,18 +4077,18 @@
       "registry_name": "radioactivewasteland",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/block/radioactivewasteland_portal_ns.json",
+          "src/main/java/net/mcreator/uranium/item/RadioactivewastelandItem.java",
           "src/main/resources/data/uranium/dimension/radioactivewasteland.json",
+          "src/main/resources/assets/uranium/models/block/radioactivewasteland_portal_ew.json",
+          "src/main/resources/assets/uranium/blockstates/radioactivewasteland_portal.json",
+          "src/main/resources/data/uranium/dimension_type/radioactivewasteland.json",
+          "src/main/java/net/mcreator/uranium/world/teleporter/RadioactivewastelandPortalShape.java",
           "src/main/java/net/mcreator/uranium/world/teleporter/RadioactivewastelandTeleporter.java",
+          "src/main/resources/assets/uranium/models/block/radioactivewasteland_portal_ns.json",
           "src/main/resources/assets/uranium/models/item/radioactivewasteland.json",
           "src/main/java/net/mcreator/uranium/block/RadioactivewastelandPortalBlock.java",
           "src/main/resources/assets/uranium/items/radioactivewasteland.json",
-          "src/main/java/net/mcreator/uranium/item/RadioactivewastelandItem.java",
-          "src/main/resources/data/uranium/timeline/radioactivewasteland_effects.json",
-          "src/main/resources/assets/uranium/models/block/radioactivewasteland_portal_ew.json",
-          "src/main/java/net/mcreator/uranium/world/teleporter/RadioactivewastelandPortalShape.java",
-          "src/main/resources/data/uranium/dimension_type/radioactivewasteland.json",
-          "src/main/resources/assets/uranium/blockstates/radioactivewasteland_portal.json"
+          "src/main/resources/data/uranium/timeline/radioactivewasteland_effects.json"
         ]
       },
       "path": "~/dimension_biome"
@@ -3894,11 +4127,11 @@
       "registry_name": "fluorite_ore",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/items/fluorite_ore.json",
+          "src/main/resources/data/uranium/loot_table/blocks/fluorite_ore.json",
           "src/main/resources/assets/uranium/blockstates/fluorite_ore.json",
           "src/main/java/net/mcreator/uranium/block/FluoriteOreBlock.java",
-          "src/main/resources/data/uranium/loot_table/blocks/fluorite_ore.json",
           "src/main/resources/assets/uranium/models/item/fluorite_ore.json",
-          "src/main/resources/assets/uranium/items/fluorite_ore.json",
           "src/main/resources/assets/uranium/models/block/fluorite_ore.json"
         ]
       },
@@ -3913,10 +4146,10 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/models/block/deepslate_fluorite_ore.json",
-          "src/main/resources/data/uranium/loot_table/blocks/deepslate_fluorite_ore.json",
-          "src/main/resources/assets/uranium/items/deepslate_fluorite_ore.json",
           "src/main/java/net/mcreator/uranium/block/DeepslateFluoriteOreBlock.java",
           "src/main/resources/assets/uranium/models/item/deepslate_fluorite_ore.json",
+          "src/main/resources/data/uranium/loot_table/blocks/deepslate_fluorite_ore.json",
+          "src/main/resources/assets/uranium/items/deepslate_fluorite_ore.json",
           "src/main/resources/assets/uranium/blockstates/deepslate_fluorite_ore.json"
         ]
       },
@@ -3930,9 +4163,9 @@
       "registry_name": "uraniumhexafluoride",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/uraniumhexafluoride.json",
+          "src/main/java/net/mcreator/uranium/item/UraniumhexafluorideItem.java",
           "src/main/resources/assets/uranium/models/item/uraniumhexafluoride.json",
-          "src/main/java/net/mcreator/uranium/item/UraniumhexafluorideItem.java"
+          "src/main/resources/assets/uranium/items/uraniumhexafluoride.json"
         ]
       },
       "path": "~/minerais/Uranium"
@@ -3945,9 +4178,9 @@
       "registry_name": "fluor",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/fluor.json",
+          "src/main/resources/assets/uranium/items/fluor.json",
           "src/main/java/net/mcreator/uranium/item/FluorItem.java",
-          "src/main/resources/assets/uranium/items/fluor.json"
+          "src/main/resources/assets/uranium/models/item/fluor.json"
         ]
       },
       "path": "~/minerais/Uranium"
@@ -3986,9 +4219,9 @@
       "registry_name": "steel_hammer",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/models/item/steel_hammer.json",
           "src/main/resources/assets/uranium/items/steel_hammer.json",
-          "src/main/java/net/mcreator/uranium/item/SteelHammerItem.java",
-          "src/main/resources/assets/uranium/models/item/steel_hammer.json"
+          "src/main/java/net/mcreator/uranium/item/SteelHammerItem.java"
         ]
       },
       "path": "~/minerais/Steel"
@@ -4001,9 +4234,9 @@
       "registry_name": "uraniumpellet",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/uraniumpellet.json",
           "src/main/java/net/mcreator/uranium/item/UraniumpelletItem.java",
-          "src/main/resources/assets/uranium/models/item/uraniumpellet.json"
+          "src/main/resources/assets/uranium/models/item/uraniumpellet.json",
+          "src/main/resources/assets/uranium/items/uraniumpellet.json"
         ]
       },
       "path": "~/minerais/Uranium"
@@ -4017,8 +4250,8 @@
       "metadata": {
         "files": [
           "src/main/java/net/mcreator/uranium/item/ZicroniumItem.java",
-          "src/main/resources/assets/uranium/models/item/zicronium.json",
-          "src/main/resources/assets/uranium/items/zicronium.json"
+          "src/main/resources/assets/uranium/items/zicronium.json",
+          "src/main/resources/assets/uranium/models/item/zicronium.json"
         ]
       },
       "path": "~/minerais/Zicronium"
@@ -4031,9 +4264,9 @@
       "registry_name": "zicron",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/zicron.json",
           "src/main/java/net/mcreator/uranium/item/ZicronItem.java",
-          "src/main/resources/assets/uranium/models/item/zicron.json"
+          "src/main/resources/assets/uranium/models/item/zicron.json",
+          "src/main/resources/assets/uranium/items/zicron.json"
         ]
       },
       "path": "~/minerais/Zicronium"
@@ -4046,8 +4279,8 @@
       "registry_name": "zicroniumrecipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/recipe/zicroniumrecipe.json",
-          "src/main/resources/data/uranium/advancement/recipes/zicroniumrecipe.json"
+          "src/main/resources/data/uranium/advancement/recipes/zicroniumrecipe.json",
+          "src/main/resources/data/uranium/recipe/zicroniumrecipe.json"
         ]
       },
       "path": "~/minerais/Zicronium"
@@ -4060,12 +4293,12 @@
       "registry_name": "zicron_ore",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/zicron_ore.json",
-          "src/main/resources/data/uranium/loot_table/blocks/zicron_ore.json",
-          "src/main/resources/assets/uranium/blockstates/zicron_ore.json",
           "src/main/java/net/mcreator/uranium/block/ZicronOreBlock.java",
+          "src/main/resources/assets/uranium/models/item/zicron_ore.json",
           "src/main/resources/assets/uranium/models/block/zicron_ore.json",
-          "src/main/resources/assets/uranium/items/zicron_ore.json"
+          "src/main/resources/assets/uranium/items/zicron_ore.json",
+          "src/main/resources/assets/uranium/blockstates/zicron_ore.json",
+          "src/main/resources/data/uranium/loot_table/blocks/zicron_ore.json"
         ]
       },
       "path": "~/minerais/Zicronium"
@@ -4104,12 +4337,12 @@
       "registry_name": "reinforcedconcrete",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/reinforcedconcrete.json",
           "src/main/java/net/mcreator/uranium/block/ReinforcedconcreteBlock.java",
+          "src/main/resources/assets/uranium/models/item/reinforcedconcrete.json",
           "src/main/resources/data/uranium/loot_table/blocks/reinforcedconcrete.json",
-          "src/main/resources/assets/uranium/items/reinforcedconcrete.json",
           "src/main/resources/assets/uranium/models/block/reinforcedconcrete.json",
-          "src/main/resources/assets/uranium/blockstates/reinforcedconcrete.json"
+          "src/main/resources/assets/uranium/blockstates/reinforcedconcrete.json",
+          "src/main/resources/assets/uranium/items/reinforcedconcrete.json"
         ]
       },
       "path": "~/minerais/Uranium"
@@ -4137,11 +4370,11 @@
       "metadata": {
         "files": [
           "src/main/java/net/mcreator/uranium/block/LeadoreBlock.java",
-          "src/main/resources/assets/uranium/items/leadore.json",
-          "src/main/resources/assets/uranium/models/item/leadore.json",
-          "src/main/resources/assets/uranium/blockstates/leadore.json",
           "src/main/resources/data/uranium/loot_table/blocks/leadore.json",
-          "src/main/resources/assets/uranium/models/block/leadore.json"
+          "src/main/resources/assets/uranium/models/block/leadore.json",
+          "src/main/resources/assets/uranium/blockstates/leadore.json",
+          "src/main/resources/assets/uranium/items/leadore.json",
+          "src/main/resources/assets/uranium/models/item/leadore.json"
         ]
       },
       "path": "~/minerais/plomb"
@@ -4154,9 +4387,9 @@
       "registry_name": "uranium_pickaxe",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/items/uranium_pickaxe.json",
           "src/main/java/net/mcreator/uranium/item/UraniumPickaxeItem.java",
-          "src/main/resources/assets/uranium/models/item/uranium_pickaxe.json",
-          "src/main/resources/assets/uranium/items/uranium_pickaxe.json"
+          "src/main/resources/assets/uranium/models/item/uranium_pickaxe.json"
         ]
       },
       "path": "~/minerais/Uranium/armor"
@@ -4170,8 +4403,8 @@
       "metadata": {
         "files": [
           "src/main/java/net/mcreator/uranium/item/UraniumAxeItem.java",
-          "src/main/resources/assets/uranium/models/item/uranium_axe.json",
-          "src/main/resources/assets/uranium/items/uranium_axe.json"
+          "src/main/resources/assets/uranium/items/uranium_axe.json",
+          "src/main/resources/assets/uranium/models/item/uranium_axe.json"
         ]
       },
       "path": "~/minerais/Uranium/armor"
@@ -4184,9 +4417,9 @@
       "registry_name": "uranium_sword",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/UraniumSwordItem.java",
           "src/main/resources/assets/uranium/models/item/uranium_sword.json",
-          "src/main/resources/assets/uranium/items/uranium_sword.json"
+          "src/main/resources/assets/uranium/items/uranium_sword.json",
+          "src/main/java/net/mcreator/uranium/item/UraniumSwordItem.java"
         ]
       },
       "path": "~/minerais/Uranium/armor"
@@ -4199,9 +4432,9 @@
       "registry_name": "uranium_shovel",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/items/uranium_shovel.json",
           "src/main/java/net/mcreator/uranium/item/UraniumShovelItem.java",
-          "src/main/resources/assets/uranium/models/item/uranium_shovel.json",
-          "src/main/resources/assets/uranium/items/uranium_shovel.json"
+          "src/main/resources/assets/uranium/models/item/uranium_shovel.json"
         ]
       },
       "path": "~/minerais/Uranium/armor"
@@ -4214,9 +4447,9 @@
       "registry_name": "uranium_hoe",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/UraniumHoeItem.java",
+          "src/main/resources/assets/uranium/items/uranium_hoe.json",
           "src/main/resources/assets/uranium/models/item/uranium_hoe.json",
-          "src/main/resources/assets/uranium/items/uranium_hoe.json"
+          "src/main/java/net/mcreator/uranium/item/UraniumHoeItem.java"
         ]
       },
       "path": "~/minerais/Uranium/armor"
@@ -4229,8 +4462,8 @@
       "registry_name": "uranium_pickaxe_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/recipe/uranium_pickaxe_recipe.json",
-          "src/main/resources/data/uranium/advancement/recipes/uranium_pickaxe_recipe.json"
+          "src/main/resources/data/uranium/advancement/recipes/uranium_pickaxe_recipe.json",
+          "src/main/resources/data/uranium/recipe/uranium_pickaxe_recipe.json"
         ]
       },
       "path": "~/minerais/Uranium/armor"
@@ -4295,17 +4528,17 @@
       "registry_name": "uranium_armor",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/uranium_armor_boots.json",
-          "src/main/resources/assets/uranium/models/item/uranium_armor_leggings.json",
+          "src/main/resources/assets/uranium/items/uranium_armor_chestplate.json",
+          "src/main/resources/assets/uranium/items/uranium_armor_boots.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/item/UraniumArmorArmor.java",
+          "src/main/resources/assets/uranium/models/item/uranium_armor_helmet.json",
+          "src/main/java/net/mcreator/uranium/item/UraniumArmorItem.java",
+          "src/main/resources/assets/uranium/items/uranium_armor_leggings.json",
           "src/main/resources/assets/uranium/items/uranium_armor_helmet.json",
           "src/main/resources/assets/uranium/models/item/uranium_armor_chestplate.json",
-          "src/main/java/net/mcreator/uranium/item/UraniumArmorItem.java",
-          "src/main/java/net/mcreator/uranium/client/renderer/item/UraniumArmorArmor.java",
           "src/main/resources/assets/uranium/equipment/uranium_armor.json",
-          "src/main/resources/assets/uranium/items/uranium_armor_boots.json",
-          "src/main/resources/assets/uranium/items/uranium_armor_leggings.json",
-          "src/main/resources/assets/uranium/models/item/uranium_armor_helmet.json",
-          "src/main/resources/assets/uranium/items/uranium_armor_chestplate.json"
+          "src/main/resources/assets/uranium/models/item/uranium_armor_leggings.json",
+          "src/main/resources/assets/uranium/models/item/uranium_armor_boots.json"
         ]
       },
       "path": "~/minerais/Uranium/armor"
@@ -4360,8 +4593,8 @@
       "registry_name": "uranium_armor_boots_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/advancement/recipes/uranium_armor_boots_recipe.json",
-          "src/main/resources/data/uranium/recipe/uranium_armor_boots_recipe.json"
+          "src/main/resources/data/uranium/recipe/uranium_armor_boots_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/uranium_armor_boots_recipe.json"
         ]
       },
       "path": "~/minerais/Uranium/armor"
@@ -4374,8 +4607,8 @@
       "registry_name": "insulateduranium",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/insulateduranium.json",
           "src/main/java/net/mcreator/uranium/item/InsulateduraniumItem.java",
+          "src/main/resources/assets/uranium/items/insulateduranium.json",
           "src/main/resources/assets/uranium/models/item/insulateduranium.json"
         ]
       },
@@ -4389,16 +4622,16 @@
       "registry_name": "enriched_uranium_armor_armor",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/client/renderer/item/Enriched_uranium_armorArmorArmor.java",
-          "src/main/resources/assets/uranium/items/enriched_uranium_armor_armor_chestplate.json",
-          "src/main/resources/assets/uranium/models/item/enriched_uranium_armor_armor_leggings.json",
-          "src/main/resources/assets/uranium/items/enriched_uranium_armor_armor_helmet.json",
           "src/main/resources/assets/uranium/models/item/enriched_uranium_armor_armor_chestplate.json",
+          "src/main/resources/assets/uranium/equipment/enriched_uranium_armor_armor.json",
+          "src/main/resources/assets/uranium/items/enriched_uranium_armor_armor_leggings.json",
           "src/main/java/net/mcreator/uranium/item/Enriched_uranium_armorArmorItem.java",
           "src/main/resources/assets/uranium/models/item/enriched_uranium_armor_armor_helmet.json",
-          "src/main/resources/assets/uranium/items/enriched_uranium_armor_armor_leggings.json",
-          "src/main/resources/assets/uranium/equipment/enriched_uranium_armor_armor.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/item/Enriched_uranium_armorArmorArmor.java",
           "src/main/resources/assets/uranium/items/enriched_uranium_armor_armor_boots.json",
+          "src/main/resources/assets/uranium/items/enriched_uranium_armor_armor_chestplate.json",
+          "src/main/resources/assets/uranium/items/enriched_uranium_armor_armor_helmet.json",
+          "src/main/resources/assets/uranium/models/item/enriched_uranium_armor_armor_leggings.json",
           "src/main/resources/assets/uranium/models/item/enriched_uranium_armor_armor_boots.json"
         ]
       },
@@ -4412,8 +4645,8 @@
       "registry_name": "enriched_uranium_armor_armor_helmet_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/advancement/recipes/enriched_uranium_armor_armor_helmet_recipe.json",
-          "src/main/resources/data/uranium/recipe/enriched_uranium_armor_armor_helmet_recipe.json"
+          "src/main/resources/data/uranium/recipe/enriched_uranium_armor_armor_helmet_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/enriched_uranium_armor_armor_helmet_recipe.json"
         ]
       },
       "path": "~/minerais/Uranium/armor"
@@ -4800,14 +5033,14 @@
       "registry_name": "windturbine",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/blockstates/windturbine.json",
-          "src/main/java/net/mcreator/uranium/block/entity/WindturbineBlockEntity.java",
-          "src/main/java/net/mcreator/uranium/client/renderer/block/WindturbineRenderer.java",
-          "src/main/java/net/mcreator/uranium/block/WindturbineBlock.java",
-          "src/main/resources/assets/uranium/items/windturbine.json",
-          "src/main/resources/assets/uranium/models/block/windturbine.json",
           "src/main/resources/assets/uranium/models/item/windturbine.json",
-          "src/main/resources/data/uranium/loot_table/blocks/windturbine.json"
+          "src/main/java/net/mcreator/uranium/block/entity/WindturbineBlockEntity.java",
+          "src/main/java/net/mcreator/uranium/block/WindturbineBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/windturbine.json",
+          "src/main/resources/assets/uranium/items/windturbine.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/block/WindturbineRenderer.java",
+          "src/main/resources/assets/uranium/blockstates/windturbine.json",
+          "src/main/resources/assets/uranium/models/block/windturbine.json"
         ]
       },
       "path": "~/energy/wind_turbine"
@@ -5891,9 +6124,9 @@
       "registry_name": "reactorcontrolgui",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/client/gui/ReactorcontrolguiScreen.java",
+          "src/main/java/net/mcreator/uranium/network/ReactorcontrolguiButtonMessage.java",
           "src/main/java/net/mcreator/uranium/world/inventory/ReactorcontrolguiMenu.java",
-          "src/main/java/net/mcreator/uranium/network/ReactorcontrolguiButtonMessage.java"
+          "src/main/java/net/mcreator/uranium/client/gui/ReactorcontrolguiScreen.java"
         ]
       },
       "path": "~/energy/reactor"
@@ -5906,13 +6139,13 @@
       "registry_name": "coolantpipe",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeBlockEntity.java",
-          "src/main/resources/assets/uranium/items/coolantpipe.json",
-          "src/main/resources/assets/uranium/models/block/coolantpipe.json",
-          "src/main/java/net/mcreator/uranium/block/CoolantpipeBlock.java",
-          "src/main/resources/assets/uranium/models/item/coolantpipe.json",
           "src/main/resources/assets/uranium/blockstates/coolantpipe.json",
-          "src/main/resources/data/uranium/loot_table/blocks/coolantpipe.json"
+          "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeBlockEntity.java",
+          "src/main/resources/assets/uranium/models/item/coolantpipe.json",
+          "src/main/resources/assets/uranium/items/coolantpipe.json",
+          "src/main/resources/data/uranium/loot_table/blocks/coolantpipe.json",
+          "src/main/java/net/mcreator/uranium/block/CoolantpipeBlock.java",
+          "src/main/resources/assets/uranium/models/block/coolantpipe.json"
         ]
       },
       "path": "~/machines/coolant"
@@ -5925,13 +6158,13 @@
       "registry_name": "coolantpipee",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/coolantpipee.json",
-          "src/main/resources/assets/uranium/blockstates/coolantpipee.json",
-          "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeEBlockEntity.java",
           "src/main/java/net/mcreator/uranium/block/CoolantpipeEBlock.java",
-          "src/main/resources/data/uranium/loot_table/blocks/coolantpipee.json",
+          "src/main/resources/assets/uranium/blockstates/coolantpipee.json",
           "src/main/resources/assets/uranium/items/coolantpipee.json",
-          "src/main/resources/assets/uranium/models/block/coolantpipee.json"
+          "src/main/resources/data/uranium/loot_table/blocks/coolantpipee.json",
+          "src/main/resources/assets/uranium/models/item/coolantpipee.json",
+          "src/main/resources/assets/uranium/models/block/coolantpipee.json",
+          "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeEBlockEntity.java"
         ]
       },
       "path": "~/machines/coolant"
@@ -5944,12 +6177,12 @@
       "registry_name": "coolantpipei",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/loot_table/blocks/coolantpipei.json",
           "src/main/resources/assets/uranium/models/item/coolantpipei.json",
-          "src/main/resources/assets/uranium/blockstates/coolantpipei.json",
           "src/main/java/net/mcreator/uranium/block/CoolantpipeIBlock.java",
-          "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeIBlockEntity.java",
           "src/main/resources/assets/uranium/models/block/coolantpipei.json",
+          "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeIBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/coolantpipei.json",
+          "src/main/resources/data/uranium/loot_table/blocks/coolantpipei.json",
           "src/main/resources/assets/uranium/items/coolantpipei.json"
         ]
       },
@@ -5963,13 +6196,13 @@
       "registry_name": "coolantpipel",
       "metadata": {
         "files": [
+          "src/main/java/net/mcreator/uranium/block/CoolantpipeLBlock.java",
           "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeLBlockEntity.java",
-          "src/main/resources/assets/uranium/models/block/coolantpipel.json",
-          "src/main/resources/data/uranium/loot_table/blocks/coolantpipel.json",
           "src/main/resources/assets/uranium/items/coolantpipel.json",
-          "src/main/resources/assets/uranium/models/item/coolantpipel.json",
           "src/main/resources/assets/uranium/blockstates/coolantpipel.json",
-          "src/main/java/net/mcreator/uranium/block/CoolantpipeLBlock.java"
+          "src/main/resources/data/uranium/loot_table/blocks/coolantpipel.json",
+          "src/main/resources/assets/uranium/models/block/coolantpipel.json",
+          "src/main/resources/assets/uranium/models/item/coolantpipel.json"
         ]
       },
       "path": "~/machines/coolant"
@@ -5982,13 +6215,13 @@
       "registry_name": "coolantpipelc",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeLCBlockEntity.java",
-          "src/main/resources/assets/uranium/items/coolantpipelc.json",
+          "src/main/resources/assets/uranium/models/item/coolantpipelc.json",
           "src/main/java/net/mcreator/uranium/block/CoolantpipeLCBlock.java",
+          "src/main/resources/assets/uranium/blockstates/coolantpipelc.json",
+          "src/main/resources/assets/uranium/items/coolantpipelc.json",
           "src/main/resources/data/uranium/loot_table/blocks/coolantpipelc.json",
           "src/main/resources/assets/uranium/models/block/coolantpipelc.json",
-          "src/main/resources/assets/uranium/blockstates/coolantpipelc.json",
-          "src/main/resources/assets/uranium/models/item/coolantpipelc.json"
+          "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeLCBlockEntity.java"
         ]
       },
       "path": "~/machines/coolant"
@@ -6001,13 +6234,13 @@
       "registry_name": "coolantpipelcc",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/CoolantpipeLCCBlock.java",
-          "src/main/resources/assets/uranium/models/block/coolantpipelcc.json",
-          "src/main/resources/assets/uranium/items/coolantpipelcc.json",
           "src/main/resources/assets/uranium/blockstates/coolantpipelcc.json",
-          "src/main/resources/data/uranium/loot_table/blocks/coolantpipelcc.json",
           "src/main/resources/assets/uranium/models/item/coolantpipelcc.json",
-          "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeLCCBlockEntity.java"
+          "src/main/resources/assets/uranium/models/block/coolantpipelcc.json",
+          "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeLCCBlockEntity.java",
+          "src/main/resources/assets/uranium/items/coolantpipelcc.json",
+          "src/main/resources/data/uranium/loot_table/blocks/coolantpipelcc.json",
+          "src/main/java/net/mcreator/uranium/block/CoolantpipeLCCBlock.java"
         ]
       },
       "path": "~/machines/coolant"
@@ -6020,13 +6253,13 @@
       "registry_name": "coolantpipelt",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/coolantpipelt.json",
-          "src/main/resources/assets/uranium/blockstates/coolantpipelt.json",
-          "src/main/resources/assets/uranium/models/block/coolantpipelt.json",
-          "src/main/resources/data/uranium/loot_table/blocks/coolantpipelt.json",
+          "src/main/resources/assets/uranium/models/item/coolantpipelt.json",
           "src/main/java/net/mcreator/uranium/block/CoolantpipeLTBlock.java",
           "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeLTBlockEntity.java",
-          "src/main/resources/assets/uranium/models/item/coolantpipelt.json"
+          "src/main/resources/assets/uranium/items/coolantpipelt.json",
+          "src/main/resources/assets/uranium/blockstates/coolantpipelt.json",
+          "src/main/resources/data/uranium/loot_table/blocks/coolantpipelt.json",
+          "src/main/resources/assets/uranium/models/block/coolantpipelt.json"
         ]
       },
       "path": "~/machines/coolant"
@@ -6039,13 +6272,13 @@
       "registry_name": "coolantpipeltc",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/coolantpipeltc.json",
           "src/main/resources/data/uranium/loot_table/blocks/coolantpipeltc.json",
           "src/main/resources/assets/uranium/models/item/coolantpipeltc.json",
           "src/main/resources/assets/uranium/models/block/coolantpipeltc.json",
+          "src/main/resources/assets/uranium/items/coolantpipeltc.json",
           "src/main/java/net/mcreator/uranium/block/CoolantpipeLTCBlock.java",
-          "src/main/resources/assets/uranium/blockstates/coolantpipeltc.json",
-          "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeLTCBlockEntity.java"
+          "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeLTCBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/coolantpipeltc.json"
         ]
       },
       "path": "~/machines/coolant"
@@ -6058,13 +6291,13 @@
       "registry_name": "coolantpipet",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/block/coolantpipet.json",
-          "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeTBlockEntity.java",
-          "src/main/resources/assets/uranium/items/coolantpipet.json",
-          "src/main/resources/data/uranium/loot_table/blocks/coolantpipet.json",
-          "src/main/resources/assets/uranium/models/item/coolantpipet.json",
+          "src/main/java/net/mcreator/uranium/block/CoolantpipeTBlock.java",
           "src/main/resources/assets/uranium/blockstates/coolantpipet.json",
-          "src/main/java/net/mcreator/uranium/block/CoolantpipeTBlock.java"
+          "src/main/resources/assets/uranium/items/coolantpipet.json",
+          "src/main/resources/assets/uranium/models/item/coolantpipet.json",
+          "src/main/resources/data/uranium/loot_table/blocks/coolantpipet.json",
+          "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeTBlockEntity.java",
+          "src/main/resources/assets/uranium/models/block/coolantpipet.json"
         ]
       },
       "path": "~/machines/coolant"
@@ -6077,13 +6310,13 @@
       "registry_name": "coolantpipetc",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/items/coolantpipetc.json",
           "src/main/java/net/mcreator/uranium/block/CoolantpipeTCBlock.java",
-          "src/main/resources/assets/uranium/models/item/coolantpipetc.json",
-          "src/main/resources/assets/uranium/blockstates/coolantpipetc.json",
           "src/main/resources/data/uranium/loot_table/blocks/coolantpipetc.json",
           "src/main/resources/assets/uranium/models/block/coolantpipetc.json",
           "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeTCBlockEntity.java",
-          "src/main/resources/assets/uranium/items/coolantpipetc.json"
+          "src/main/resources/assets/uranium/blockstates/coolantpipetc.json",
+          "src/main/resources/assets/uranium/models/item/coolantpipetc.json"
         ]
       },
       "path": "~/machines/coolant"
@@ -6097,12 +6330,12 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/items/coolantpipetx.json",
-          "src/main/resources/data/uranium/loot_table/blocks/coolantpipetx.json",
-          "src/main/resources/assets/uranium/blockstates/coolantpipetx.json",
           "src/main/resources/assets/uranium/models/block/coolantpipetx.json",
-          "src/main/java/net/mcreator/uranium/block/CoolantpipeTXBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeTXBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/coolantpipetx.json",
           "src/main/resources/assets/uranium/models/item/coolantpipetx.json",
-          "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeTXBlockEntity.java"
+          "src/main/java/net/mcreator/uranium/block/CoolantpipeTXBlock.java",
+          "src/main/resources/assets/uranium/blockstates/coolantpipetx.json"
         ]
       },
       "path": "~/machines/coolant"
@@ -6115,13 +6348,13 @@
       "registry_name": "coolantpipetxc",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/block/coolantpipetxc.json",
-          "src/main/java/net/mcreator/uranium/block/CoolantpipeTXCBlock.java",
-          "src/main/resources/data/uranium/loot_table/blocks/coolantpipetxc.json",
-          "src/main/resources/assets/uranium/models/item/coolantpipetxc.json",
           "src/main/resources/assets/uranium/blockstates/coolantpipetxc.json",
           "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeTXCBlockEntity.java",
-          "src/main/resources/assets/uranium/items/coolantpipetxc.json"
+          "src/main/resources/data/uranium/loot_table/blocks/coolantpipetxc.json",
+          "src/main/resources/assets/uranium/models/item/coolantpipetxc.json",
+          "src/main/resources/assets/uranium/items/coolantpipetxc.json",
+          "src/main/resources/assets/uranium/models/block/coolantpipetxc.json",
+          "src/main/java/net/mcreator/uranium/block/CoolantpipeTXCBlock.java"
         ]
       },
       "path": "~/machines/coolant"
@@ -6134,13 +6367,13 @@
       "registry_name": "coolantpipetxcc",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/models/block/coolantpipetxcc.json",
+          "src/main/resources/assets/uranium/models/item/coolantpipetxcc.json",
           "src/main/resources/assets/uranium/items/coolantpipetxcc.json",
           "src/main/java/net/mcreator/uranium/block/CoolantpipeTXCCBlock.java",
-          "src/main/resources/assets/uranium/blockstates/coolantpipetxcc.json",
-          "src/main/resources/data/uranium/loot_table/blocks/coolantpipetxcc.json",
-          "src/main/resources/assets/uranium/models/item/coolantpipetxcc.json",
           "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeTXCCBlockEntity.java",
-          "src/main/resources/assets/uranium/models/block/coolantpipetxcc.json"
+          "src/main/resources/data/uranium/loot_table/blocks/coolantpipetxcc.json",
+          "src/main/resources/assets/uranium/blockstates/coolantpipetxcc.json"
         ]
       },
       "path": "~/machines/coolant"
@@ -6153,13 +6386,13 @@
       "registry_name": "coolantpipex",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/loot_table/blocks/coolantpipex.json",
-          "src/main/resources/assets/uranium/models/item/coolantpipex.json",
-          "src/main/resources/assets/uranium/blockstates/coolantpipex.json",
-          "src/main/resources/assets/uranium/models/block/coolantpipex.json",
+          "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeXBlockEntity.java",
           "src/main/resources/assets/uranium/items/coolantpipex.json",
+          "src/main/resources/assets/uranium/blockstates/coolantpipex.json",
           "src/main/java/net/mcreator/uranium/block/CoolantpipeXBlock.java",
-          "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeXBlockEntity.java"
+          "src/main/resources/data/uranium/loot_table/blocks/coolantpipex.json",
+          "src/main/resources/assets/uranium/models/block/coolantpipex.json",
+          "src/main/resources/assets/uranium/models/item/coolantpipex.json"
         ]
       },
       "path": "~/machines/coolant"
@@ -6173,12 +6406,12 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/models/item/coolantpipexc.json",
-          "src/main/resources/assets/uranium/models/block/coolantpipexc.json",
-          "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeXCBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/coolantpipexc.json",
           "src/main/resources/assets/uranium/blockstates/coolantpipexc.json",
-          "src/main/resources/assets/uranium/items/coolantpipexc.json",
           "src/main/java/net/mcreator/uranium/block/CoolantpipeXCBlock.java",
-          "src/main/resources/data/uranium/loot_table/blocks/coolantpipexc.json"
+          "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeXCBlockEntity.java",
+          "src/main/resources/assets/uranium/items/coolantpipexc.json",
+          "src/main/resources/assets/uranium/models/block/coolantpipexc.json"
         ]
       },
       "path": "~/machines/coolant"
@@ -6191,13 +6424,13 @@
       "registry_name": "coolantpipef",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/coolantpipef.json",
+          "src/main/resources/assets/uranium/models/block/coolantpipef.json",
           "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeFBlockEntity.java",
-          "src/main/resources/assets/uranium/blockstates/coolantpipef.json",
-          "src/main/java/net/mcreator/uranium/block/CoolantpipeFBlock.java",
-          "src/main/resources/data/uranium/loot_table/blocks/coolantpipef.json",
           "src/main/resources/assets/uranium/models/item/coolantpipef.json",
-          "src/main/resources/assets/uranium/models/block/coolantpipef.json"
+          "src/main/java/net/mcreator/uranium/block/CoolantpipeFBlock.java",
+          "src/main/resources/assets/uranium/items/coolantpipef.json",
+          "src/main/resources/data/uranium/loot_table/blocks/coolantpipef.json",
+          "src/main/resources/assets/uranium/blockstates/coolantpipef.json"
         ]
       },
       "path": "~/machines/coolant"
@@ -6210,13 +6443,13 @@
       "registry_name": "coolantpipes",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/coolantpipes.json",
           "src/main/resources/assets/uranium/models/item/coolantpipes.json",
-          "src/main/java/net/mcreator/uranium/block/CoolantpipeSBlock.java",
           "src/main/resources/assets/uranium/blockstates/coolantpipes.json",
+          "src/main/java/net/mcreator/uranium/block/CoolantpipeSBlock.java",
           "src/main/resources/assets/uranium/models/block/coolantpipes.json",
-          "src/main/resources/data/uranium/loot_table/blocks/coolantpipes.json",
-          "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeSBlockEntity.java"
+          "src/main/java/net/mcreator/uranium/block/entity/CoolantpipeSBlockEntity.java",
+          "src/main/resources/assets/uranium/items/coolantpipes.json",
+          "src/main/resources/data/uranium/loot_table/blocks/coolantpipes.json"
         ]
       },
       "path": "~/machines/coolant"
@@ -6229,13 +6462,13 @@
       "registry_name": "waterpump",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/waterpump.json",
-          "src/main/resources/assets/uranium/blockstates/waterpump.json",
-          "src/main/resources/assets/uranium/models/block/waterpump.json",
-          "src/main/resources/data/uranium/loot_table/blocks/waterpump.json",
           "src/main/java/net/mcreator/uranium/block/WaterpumpBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/waterpump.json",
+          "src/main/resources/assets/uranium/items/waterpump.json",
+          "src/main/resources/assets/uranium/models/block/waterpump.json",
           "src/main/java/net/mcreator/uranium/block/entity/WaterpumpBlockEntity.java",
-          "src/main/resources/assets/uranium/items/waterpump.json"
+          "src/main/resources/assets/uranium/blockstates/waterpump.json",
+          "src/main/resources/assets/uranium/models/item/waterpump.json"
         ]
       },
       "path": "~/machines/coolant"
@@ -6573,8 +6806,8 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/models/item/cooledspentfuelrod.json",
-          "src/main/resources/assets/uranium/items/cooledspentfuelrod.json",
-          "src/main/java/net/mcreator/uranium/item/CooledspentfuelrodItem.java"
+          "src/main/java/net/mcreator/uranium/item/CooledspentfuelrodItem.java",
+          "src/main/resources/assets/uranium/items/cooledspentfuelrod.json"
         ]
       },
       "path": "~/minerais/plutonium"
@@ -6587,8 +6820,8 @@
       "registry_name": "nitricacid",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/nitricacid.json",
           "src/main/resources/assets/uranium/items/nitricacid.json",
+          "src/main/resources/assets/uranium/models/item/nitricacid.json",
           "src/main/java/net/mcreator/uranium/item/NitricacidItem.java"
         ]
       },
@@ -6602,9 +6835,9 @@
       "registry_name": "tbpsolvent",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/models/item/tbpsolvent.json",
           "src/main/resources/assets/uranium/items/tbpsolvent.json",
-          "src/main/java/net/mcreator/uranium/item/TbpsolventItem.java",
-          "src/main/resources/assets/uranium/models/item/tbpsolvent.json"
+          "src/main/java/net/mcreator/uranium/item/TbpsolventItem.java"
         ]
       },
       "path": "~/minerais/plutonium"
@@ -6617,8 +6850,8 @@
       "registry_name": "oxalicacid",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/oxalicacid.json",
           "src/main/java/net/mcreator/uranium/item/OxalicacidItem.java",
+          "src/main/resources/assets/uranium/models/item/oxalicacid.json",
           "src/main/resources/assets/uranium/items/oxalicacid.json"
         ]
       },
@@ -6632,9 +6865,9 @@
       "registry_name": "plutoniumnitrate",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/items/plutoniumnitrate.json",
           "src/main/resources/assets/uranium/models/item/plutoniumnitrate.json",
-          "src/main/java/net/mcreator/uranium/item/PlutoniumnitrateItem.java",
-          "src/main/resources/assets/uranium/items/plutoniumnitrate.json"
+          "src/main/java/net/mcreator/uranium/item/PlutoniumnitrateItem.java"
         ]
       },
       "path": "~/minerais/plutonium"
@@ -6648,8 +6881,8 @@
       "metadata": {
         "files": [
           "src/main/java/net/mcreator/uranium/item/FissionwasteItem.java",
-          "src/main/resources/assets/uranium/items/fissionwaste.json",
-          "src/main/resources/assets/uranium/models/item/fissionwaste.json"
+          "src/main/resources/assets/uranium/models/item/fissionwaste.json",
+          "src/main/resources/assets/uranium/items/fissionwaste.json"
         ]
       },
       "path": "~/minerais/plutonium"
@@ -6663,8 +6896,8 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/models/item/plutoniumdioxide.json",
-          "src/main/resources/assets/uranium/items/plutoniumdioxide.json",
-          "src/main/java/net/mcreator/uranium/item/PlutoniumdioxideItem.java"
+          "src/main/java/net/mcreator/uranium/item/PlutoniumdioxideItem.java",
+          "src/main/resources/assets/uranium/items/plutoniumdioxide.json"
         ]
       },
       "path": "~/minerais/plutonium"
@@ -6677,9 +6910,9 @@
       "registry_name": "moxfuelrod",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/moxfuelrod.json",
           "src/main/java/net/mcreator/uranium/item/MoxfuelrodItem.java",
-          "src/main/resources/assets/uranium/models/item/moxfuelrod.json"
+          "src/main/resources/assets/uranium/models/item/moxfuelrod.json",
+          "src/main/resources/assets/uranium/items/moxfuelrod.json"
         ]
       },
       "path": "~/minerais/plutonium"
@@ -6707,13 +6940,13 @@
       "registry_name": "coolingpool",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/entity/CoolingpoolBlockEntity.java",
-          "src/main/resources/data/uranium/loot_table/blocks/coolingpool.json",
-          "src/main/resources/assets/uranium/items/coolingpool.json",
           "src/main/java/net/mcreator/uranium/block/CoolingpoolBlock.java",
-          "src/main/resources/assets/uranium/models/item/coolingpool.json",
           "src/main/resources/assets/uranium/blockstates/coolingpool.json",
-          "src/main/resources/assets/uranium/models/block/coolingpool.json"
+          "src/main/resources/assets/uranium/models/item/coolingpool.json",
+          "src/main/java/net/mcreator/uranium/block/entity/CoolingpoolBlockEntity.java",
+          "src/main/resources/assets/uranium/models/block/coolingpool.json",
+          "src/main/resources/data/uranium/loot_table/blocks/coolingpool.json",
+          "src/main/resources/assets/uranium/items/coolingpool.json"
         ]
       },
       "path": "~/machines/coolingpool"
@@ -6726,13 +6959,13 @@
       "registry_name": "reprocessingplant",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/entity/ReprocessingplantBlockEntity.java",
-          "src/main/resources/assets/uranium/blockstates/reprocessingplant.json",
-          "src/main/resources/data/uranium/loot_table/blocks/reprocessingplant.json",
           "src/main/resources/assets/uranium/models/item/reprocessingplant.json",
+          "src/main/resources/assets/uranium/items/reprocessingplant.json",
           "src/main/java/net/mcreator/uranium/block/ReprocessingplantBlock.java",
+          "src/main/resources/assets/uranium/blockstates/reprocessingplant.json",
           "src/main/resources/assets/uranium/models/block/reprocessingplant.json",
-          "src/main/resources/assets/uranium/items/reprocessingplant.json"
+          "src/main/java/net/mcreator/uranium/block/entity/ReprocessingplantBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/reprocessingplant.json"
         ]
       },
       "path": "~/machines/reprossesingplant"
@@ -6745,13 +6978,13 @@
       "registry_name": "calcinationfurnace",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/block/calcinationfurnace.json",
-          "src/main/resources/data/uranium/loot_table/blocks/calcinationfurnace.json",
-          "src/main/java/net/mcreator/uranium/block/CalcinationfurnaceBlock.java",
-          "src/main/java/net/mcreator/uranium/block/entity/CalcinationfurnaceBlockEntity.java",
-          "src/main/resources/assets/uranium/models/item/calcinationfurnace.json",
           "src/main/resources/assets/uranium/items/calcinationfurnace.json",
-          "src/main/resources/assets/uranium/blockstates/calcinationfurnace.json"
+          "src/main/resources/assets/uranium/blockstates/calcinationfurnace.json",
+          "src/main/resources/assets/uranium/models/block/calcinationfurnace.json",
+          "src/main/java/net/mcreator/uranium/block/CalcinationfurnaceBlock.java",
+          "src/main/resources/assets/uranium/models/item/calcinationfurnace.json",
+          "src/main/java/net/mcreator/uranium/block/entity/CalcinationfurnaceBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/calcinationfurnace.json"
         ]
       },
       "path": "~/machines/calcination_furnace"
@@ -6764,8 +6997,8 @@
       "registry_name": "coolingpoolgui",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/client/gui/CoolingpoolguiScreen.java",
-          "src/main/java/net/mcreator/uranium/world/inventory/CoolingpoolguiMenu.java"
+          "src/main/java/net/mcreator/uranium/world/inventory/CoolingpoolguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/CoolingpoolguiScreen.java"
         ]
       },
       "path": "~/machines/coolingpool"
@@ -6922,8 +7155,8 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/items/penchblende.json",
-          "src/main/java/net/mcreator/uranium/item/PenchblendeItem.java",
-          "src/main/resources/assets/uranium/models/item/penchblende.json"
+          "src/main/resources/assets/uranium/models/item/penchblende.json",
+          "src/main/java/net/mcreator/uranium/item/PenchblendeItem.java"
         ]
       },
       "path": "~/minerais/Radium"
@@ -6936,13 +7169,13 @@
       "registry_name": "splitter",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/entity/SplitterBlockEntity.java",
-          "src/main/resources/assets/uranium/models/block/splitter.json",
-          "src/main/resources/assets/uranium/blockstates/splitter.json",
-          "src/main/resources/assets/uranium/models/item/splitter.json",
           "src/main/resources/data/uranium/loot_table/blocks/splitter.json",
-          "src/main/java/net/mcreator/uranium/block/SplitterBlock.java",
-          "src/main/resources/assets/uranium/items/splitter.json"
+          "src/main/resources/assets/uranium/models/item/splitter.json",
+          "src/main/java/net/mcreator/uranium/block/entity/SplitterBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/splitter.json",
+          "src/main/resources/assets/uranium/items/splitter.json",
+          "src/main/resources/assets/uranium/models/block/splitter.json",
+          "src/main/java/net/mcreator/uranium/block/SplitterBlock.java"
         ]
       },
       "path": "~/machines/splitter"
@@ -6955,9 +7188,9 @@
       "registry_name": "pitchblendeconcentrate",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/pitchblendeconcentrate.json",
           "src/main/resources/assets/uranium/models/item/pitchblendeconcentrate.json",
-          "src/main/java/net/mcreator/uranium/item/PitchblendeconcentrateItem.java"
+          "src/main/java/net/mcreator/uranium/item/PitchblendeconcentrateItem.java",
+          "src/main/resources/assets/uranium/items/pitchblendeconcentrate.json"
         ]
       },
       "path": "~/minerais/Radium"
@@ -6970,8 +7203,8 @@
       "registry_name": "powderedfertilizedsoil",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/PowderedfertilizedsoilItem.java",
           "src/main/resources/assets/uranium/items/powderedfertilizedsoil.json",
+          "src/main/java/net/mcreator/uranium/item/PowderedfertilizedsoilItem.java",
           "src/main/resources/assets/uranium/models/item/powderedfertilizedsoil.json"
         ]
       },
@@ -7041,9 +7274,9 @@
       "registry_name": "rochesteril",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/rochesteril.json",
           "src/main/java/net/mcreator/uranium/item/RochesterilItem.java",
-          "src/main/resources/assets/uranium/models/item/rochesteril.json"
+          "src/main/resources/assets/uranium/models/item/rochesteril.json",
+          "src/main/resources/assets/uranium/items/rochesteril.json"
         ]
       },
       "path": "~/minerais/Radium"
@@ -7248,11 +7481,11 @@
         "files": [
           "src/main/java/net/mcreator/uranium/block/ClosedindustrialprocessingunitBlock.java",
           "src/main/resources/data/uranium/loot_table/blocks/closedindustrialprocessingunit.json",
-          "src/main/resources/assets/uranium/blockstates/closedindustrialprocessingunit.json",
-          "src/main/resources/assets/uranium/items/closedindustrialprocessingunit.json",
           "src/main/resources/assets/uranium/models/block/closedindustrialprocessingunit.json",
+          "src/main/resources/assets/uranium/blockstates/closedindustrialprocessingunit.json",
           "src/main/java/net/mcreator/uranium/block/entity/ClosedindustrialprocessingunitBlockEntity.java",
-          "src/main/resources/assets/uranium/models/item/closedindustrialprocessingunit.json"
+          "src/main/resources/assets/uranium/models/item/closedindustrialprocessingunit.json",
+          "src/main/resources/assets/uranium/items/closedindustrialprocessingunit.json"
         ]
       },
       "path": "~/machines/cipu"
@@ -7265,13 +7498,13 @@
       "registry_name": "crystallizer",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/CrystallizerBlock.java",
-          "src/main/resources/data/uranium/loot_table/blocks/crystallizer.json",
-          "src/main/resources/assets/uranium/models/item/crystallizer.json",
-          "src/main/resources/assets/uranium/blockstates/crystallizer.json",
           "src/main/java/net/mcreator/uranium/block/entity/CrystallizerBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/crystallizer.json",
+          "src/main/resources/assets/uranium/models/block/crystallizer.json",
+          "src/main/resources/assets/uranium/models/item/crystallizer.json",
+          "src/main/java/net/mcreator/uranium/block/CrystallizerBlock.java",
           "src/main/resources/assets/uranium/items/crystallizer.json",
-          "src/main/resources/assets/uranium/models/block/crystallizer.json"
+          "src/main/resources/assets/uranium/blockstates/crystallizer.json"
         ]
       },
       "path": "~/machines/crystalizer"
@@ -7284,8 +7517,8 @@
       "registry_name": "crystallizergui",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/world/inventory/CrystallizerguiMenu.java",
-          "src/main/java/net/mcreator/uranium/client/gui/CrystallizerguiScreen.java"
+          "src/main/java/net/mcreator/uranium/client/gui/CrystallizerguiScreen.java",
+          "src/main/java/net/mcreator/uranium/world/inventory/CrystallizerguiMenu.java"
         ]
       },
       "path": "~/machines/crystalizer"
@@ -7438,9 +7671,9 @@
       "registry_name": "radiferouscrystal",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/radiferouscrystal.json",
           "src/main/java/net/mcreator/uranium/item/RadiferouscrystalItem.java",
-          "src/main/resources/assets/uranium/items/radiferouscrystal.json"
+          "src/main/resources/assets/uranium/items/radiferouscrystal.json",
+          "src/main/resources/assets/uranium/models/item/radiferouscrystal.json"
         ]
       },
       "path": "~/minerais/Radium"
@@ -7453,8 +7686,8 @@
       "registry_name": "emptyvial",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/EmptyvialItem.java",
           "src/main/resources/assets/uranium/models/item/emptyvial.json",
+          "src/main/java/net/mcreator/uranium/item/EmptyvialItem.java",
           "src/main/resources/assets/uranium/items/emptyvial.json"
         ]
       },
@@ -7503,8 +7736,8 @@
       "registry_name": "watervial",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/watervial.json",
           "src/main/java/net/mcreator/uranium/item/WatervialItem.java",
+          "src/main/resources/assets/uranium/models/item/watervial.json",
           "src/main/resources/assets/uranium/items/watervial.json"
         ]
       },
@@ -7518,9 +7751,9 @@
       "registry_name": "prossesor",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/prossesor.json",
+          "src/main/resources/assets/uranium/items/prossesor.json",
           "src/main/java/net/mcreator/uranium/item/ProssesorItem.java",
-          "src/main/resources/assets/uranium/items/prossesor.json"
+          "src/main/resources/assets/uranium/models/item/prossesor.json"
         ]
       },
       "path": "~/computing"
@@ -7533,9 +7766,9 @@
       "registry_name": "sterilized_water_vial",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/sterilized_water_vial.json",
           "src/main/java/net/mcreator/uranium/item/SterilizedWaterVialItem.java",
-          "src/main/resources/assets/uranium/items/sterilized_water_vial.json"
+          "src/main/resources/assets/uranium/items/sterilized_water_vial.json",
+          "src/main/resources/assets/uranium/models/item/sterilized_water_vial.json"
         ]
       },
       "path": "~/minerais/Radium"
@@ -7549,8 +7782,8 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/items/random_acces_memory.json",
-          "src/main/resources/assets/uranium/models/item/random_acces_memory.json",
-          "src/main/java/net/mcreator/uranium/item/RandomAccesMemoryItem.java"
+          "src/main/java/net/mcreator/uranium/item/RandomAccesMemoryItem.java",
+          "src/main/resources/assets/uranium/models/item/random_acces_memory.json"
         ]
       },
       "path": "~/computing"
@@ -7640,8 +7873,8 @@
       "registry_name": "radiferousconcentrate",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/RadiferousconcentrateItem.java",
           "src/main/resources/assets/uranium/items/radiferousconcentrate.json",
+          "src/main/java/net/mcreator/uranium/item/RadiferousconcentrateItem.java",
           "src/main/resources/assets/uranium/models/item/radiferousconcentrate.json"
         ]
       },
@@ -7655,9 +7888,9 @@
       "registry_name": "liquified_radiferouscencentrate",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/liquified_radiferouscencentrate.json",
           "src/main/resources/assets/uranium/items/liquified_radiferouscencentrate.json",
-          "src/main/java/net/mcreator/uranium/item/LiquifiedRadiferouscencentrateItem.java"
+          "src/main/java/net/mcreator/uranium/item/LiquifiedRadiferouscencentrateItem.java",
+          "src/main/resources/assets/uranium/models/item/liquified_radiferouscencentrate.json"
         ]
       },
       "path": "~/minerais/Radium"
@@ -7683,9 +7916,9 @@
       "registry_name": "crystaliserbase",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/crystaliserbase.json",
+          "src/main/java/net/mcreator/uranium/item/CrystaliserbaseItem.java",
           "src/main/resources/assets/uranium/items/crystaliserbase.json",
-          "src/main/java/net/mcreator/uranium/item/CrystaliserbaseItem.java"
+          "src/main/resources/assets/uranium/models/item/crystaliserbase.json"
         ]
       },
       "path": "~/minerais/Radium"
@@ -7698,8 +7931,8 @@
       "registry_name": "emptycapsule",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/emptycapsule.json",
           "src/main/java/net/mcreator/uranium/item/EmptycapsuleItem.java",
+          "src/main/resources/assets/uranium/models/item/emptycapsule.json",
           "src/main/resources/assets/uranium/items/emptycapsule.json"
         ]
       },
@@ -7713,8 +7946,8 @@
       "registry_name": "rdiderouscapsule",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/rdiderouscapsule.json",
           "src/main/java/net/mcreator/uranium/item/RdiderouscapsuleItem.java",
+          "src/main/resources/assets/uranium/items/rdiderouscapsule.json",
           "src/main/resources/assets/uranium/models/item/rdiderouscapsule.json"
         ]
       },
@@ -7728,9 +7961,9 @@
       "registry_name": "radiferouscapsuleanalysed",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/models/item/radiferouscapsuleanalysed.json",
           "src/main/resources/assets/uranium/items/radiferouscapsuleanalysed.json",
-          "src/main/java/net/mcreator/uranium/item/RadiferouscapsuleanalysedItem.java",
-          "src/main/resources/assets/uranium/models/item/radiferouscapsuleanalysed.json"
+          "src/main/java/net/mcreator/uranium/item/RadiferouscapsuleanalysedItem.java"
         ]
       },
       "path": "~/minerais/Radium"
@@ -7743,13 +7976,13 @@
       "registry_name": "encapsulatingunit",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/encapsulatingunit.json",
-          "src/main/resources/data/uranium/loot_table/blocks/encapsulatingunit.json",
-          "src/main/resources/assets/uranium/models/item/encapsulatingunit.json",
-          "src/main/resources/assets/uranium/models/block/encapsulatingunit.json",
-          "src/main/java/net/mcreator/uranium/block/EncapsulatingunitBlock.java",
           "src/main/java/net/mcreator/uranium/block/entity/EncapsulatingunitBlockEntity.java",
-          "src/main/resources/assets/uranium/blockstates/encapsulatingunit.json"
+          "src/main/java/net/mcreator/uranium/block/EncapsulatingunitBlock.java",
+          "src/main/resources/assets/uranium/models/item/encapsulatingunit.json",
+          "src/main/resources/assets/uranium/blockstates/encapsulatingunit.json",
+          "src/main/resources/assets/uranium/models/block/encapsulatingunit.json",
+          "src/main/resources/data/uranium/loot_table/blocks/encapsulatingunit.json",
+          "src/main/resources/assets/uranium/items/encapsulatingunit.json"
         ]
       },
       "path": "~/machines/encapsulating unit"
@@ -7763,12 +7996,12 @@
       "metadata": {
         "files": [
           "src/main/resources/data/uranium/loot_table/blocks/xr_fanalyser.json",
-          "src/main/resources/assets/uranium/blockstates/xr_fanalyser.json",
-          "src/main/resources/assets/uranium/models/item/xr_fanalyser.json",
-          "src/main/java/net/mcreator/uranium/block/entity/XRFanalyserBlockEntity.java",
           "src/main/java/net/mcreator/uranium/block/XRFanalyserBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/XRFanalyserBlockEntity.java",
+          "src/main/resources/assets/uranium/models/block/xr_fanalyser.json",
+          "src/main/resources/assets/uranium/models/item/xr_fanalyser.json",
           "src/main/resources/assets/uranium/items/xr_fanalyser.json",
-          "src/main/resources/assets/uranium/models/block/xr_fanalyser.json"
+          "src/main/resources/assets/uranium/blockstates/xr_fanalyser.json"
         ]
       },
       "path": "~/machines/XRF analyser"
@@ -7782,8 +8015,8 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/models/item/rawradiumore.json",
-          "src/main/resources/assets/uranium/items/rawradiumore.json",
-          "src/main/java/net/mcreator/uranium/item/RawradiumoreItem.java"
+          "src/main/java/net/mcreator/uranium/item/RawradiumoreItem.java",
+          "src/main/resources/assets/uranium/items/rawradiumore.json"
         ]
       },
       "path": "~/minerais/Radium"
@@ -7816,11 +8049,11 @@
       "registry_name": "crystalstag",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/crystalstag_spawn_egg.json",
-          "src/main/java/net/mcreator/uranium/entity/CrystalstagEntity.java",
+          "src/main/resources/assets/uranium/items/crystalstag_spawn_egg.json",
           "src/main/resources/data/uranium/neoforge/biome_modifier/crystalstag_biome_modifier.json",
-          "src/main/java/net/mcreator/uranium/client/renderer/CrystalstagRenderer.java",
-          "src/main/resources/assets/uranium/items/crystalstag_spawn_egg.json"
+          "src/main/java/net/mcreator/uranium/entity/CrystalstagEntity.java",
+          "src/main/resources/assets/uranium/models/item/crystalstag_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/CrystalstagRenderer.java"
         ]
       },
       "path": "~/mob/cristal stag"
@@ -7873,10 +8106,10 @@
       "registry_name": "thoriumboss",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/client/renderer/ThoriumbossRenderer.java",
-          "src/main/resources/assets/uranium/items/thoriumboss_spawn_egg.json",
+          "src/main/resources/assets/uranium/models/item/thoriumboss_spawn_egg.json",
           "src/main/java/net/mcreator/uranium/entity/ThoriumbossEntity.java",
-          "src/main/resources/assets/uranium/models/item/thoriumboss_spawn_egg.json"
+          "src/main/java/net/mcreator/uranium/client/renderer/ThoriumbossRenderer.java",
+          "src/main/resources/assets/uranium/items/thoriumboss_spawn_egg.json"
         ]
       },
       "path": "~/mob/thorium_boss"
@@ -7979,8 +8212,8 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/items/motherboard.json",
-          "src/main/resources/assets/uranium/models/item/motherboard.json",
-          "src/main/java/net/mcreator/uranium/item/MotherboardItem.java"
+          "src/main/java/net/mcreator/uranium/item/MotherboardItem.java",
+          "src/main/resources/assets/uranium/models/item/motherboard.json"
         ]
       },
       "path": "~/computing"
@@ -7993,9 +8226,9 @@
       "registry_name": "centralunit",
       "metadata": {
         "files": [
+          "src/main/java/net/mcreator/uranium/item/CentralunitItem.java",
           "src/main/resources/assets/uranium/items/centralunit.json",
-          "src/main/resources/assets/uranium/models/item/centralunit.json",
-          "src/main/java/net/mcreator/uranium/item/CentralunitItem.java"
+          "src/main/resources/assets/uranium/models/item/centralunit.json"
         ]
       },
       "path": "~/computing"
@@ -8009,8 +8242,8 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/items/dram.json",
-          "src/main/java/net/mcreator/uranium/item/DRAMItem.java",
-          "src/main/resources/assets/uranium/models/item/dram.json"
+          "src/main/resources/assets/uranium/models/item/dram.json",
+          "src/main/java/net/mcreator/uranium/item/DRAMItem.java"
         ]
       },
       "path": "~/computing"
@@ -8038,9 +8271,9 @@
       "registry_name": "engravedsilicon",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/EngravedsiliconItem.java",
           "src/main/resources/assets/uranium/models/item/engravedsilicon.json",
-          "src/main/resources/assets/uranium/items/engravedsilicon.json"
+          "src/main/resources/assets/uranium/items/engravedsilicon.json",
+          "src/main/java/net/mcreator/uranium/item/EngravedsiliconItem.java"
         ]
       },
       "path": "~/computing"
@@ -8118,8 +8351,8 @@
       "registry_name": "item_cell_64k",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/item_cell_64k.json",
           "src/main/java/net/mcreator/uranium/item/ItemCell64kItem.java",
+          "src/main/resources/assets/uranium/models/item/item_cell_64k.json",
           "src/main/resources/assets/uranium/items/item_cell_64k.json"
         ]
       },
@@ -8133,10 +8366,10 @@
       "registry_name": "storage_cable_sud",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/blockstates/storage_cable_sud.json",
-          "src/main/resources/assets/uranium/models/block/storage_cable_sud.json",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_sud.json",
           "src/main/java/net/mcreator/uranium/block/StorageCableSUDBlock.java",
-          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_sud.json"
+          "src/main/resources/assets/uranium/blockstates/storage_cable_sud.json",
+          "src/main/resources/assets/uranium/models/block/storage_cable_sud.json"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -8181,10 +8414,10 @@
       "registry_name": "storage_cable_nswd",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_nswd.json",
-          "src/main/java/net/mcreator/uranium/block/StorageCableNSWDBlock.java",
           "src/main/resources/assets/uranium/models/block/storage_cable_nswd.json",
-          "src/main/resources/assets/uranium/blockstates/storage_cable_nswd.json"
+          "src/main/resources/assets/uranium/blockstates/storage_cable_nswd.json",
+          "src/main/java/net/mcreator/uranium/block/StorageCableNSWDBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_nswd.json"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -8212,15 +8445,15 @@
       "registry_name": "thoriumore_deepslate",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/loot_table/blocks/thoriumore_deepslate.json",
-          "src/main/resources/assets/uranium/models/item/thoriumore_deepslate.json",
           "src/main/java/net/mcreator/uranium/block/ThoriumoreDeepslateBlock.java",
-          "src/main/resources/assets/uranium/blockstates/thoriumore_deepslate.json",
-          "src/main/resources/data/uranium/worldgen/placed_feature/thoriumore_deepslate.json",
-          "src/main/resources/assets/uranium/models/block/thoriumore_deepslate.json",
           "src/main/resources/data/uranium/neoforge/biome_modifier/thoriumore_deepslate_biome_modifier.json",
+          "src/main/resources/data/uranium/worldgen/placed_feature/thoriumore_deepslate.json",
           "src/main/resources/assets/uranium/items/thoriumore_deepslate.json",
-          "src/main/resources/data/uranium/worldgen/configured_feature/thoriumore_deepslate.json"
+          "src/main/resources/assets/uranium/blockstates/thoriumore_deepslate.json",
+          "src/main/resources/assets/uranium/models/item/thoriumore_deepslate.json",
+          "src/main/resources/data/uranium/worldgen/configured_feature/thoriumore_deepslate.json",
+          "src/main/resources/data/uranium/loot_table/blocks/thoriumore_deepslate.json",
+          "src/main/resources/assets/uranium/models/block/thoriumore_deepslate.json"
         ]
       },
       "path": "~/minerais/Thorium"
@@ -8246,12 +8479,12 @@
       "registry_name": "storage_cable",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/storage_cable.json",
-          "src/main/resources/assets/uranium/models/item/storage_cable.json",
-          "src/main/resources/assets/uranium/blockstates/storage_cable.json",
-          "src/main/java/net/mcreator/uranium/block/StorageCableBlock.java",
           "src/main/resources/assets/uranium/models/block/storage_cable.json",
-          "src/main/resources/data/uranium/loot_table/blocks/storage_cable.json"
+          "src/main/resources/assets/uranium/items/storage_cable.json",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable.json",
+          "src/main/resources/assets/uranium/blockstates/storage_cable.json",
+          "src/main/resources/assets/uranium/models/item/storage_cable.json",
+          "src/main/java/net/mcreator/uranium/block/StorageCableBlock.java"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -8295,9 +8528,9 @@
       "registry_name": "thoriumoxide",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/thoriumoxide.json",
+          "src/main/java/net/mcreator/uranium/item/ThoriumoxideItem.java",
           "src/main/resources/assets/uranium/items/thoriumoxide.json",
-          "src/main/java/net/mcreator/uranium/item/ThoriumoxideItem.java"
+          "src/main/resources/assets/uranium/models/item/thoriumoxide.json"
         ]
       },
       "path": "~/minerais/Thorium"
@@ -8381,13 +8614,13 @@
       "registry_name": "storage_drive",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/storage_drive.json",
           "src/main/resources/assets/uranium/blockstates/storage_drive.json",
-          "src/main/resources/assets/uranium/models/item/storage_drive.json",
+          "src/main/java/net/mcreator/uranium/block/entity/StorageDriveBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_drive.json",
           "src/main/resources/assets/uranium/models/block/storage_drive.json",
           "src/main/java/net/mcreator/uranium/block/StorageDriveBlock.java",
-          "src/main/java/net/mcreator/uranium/block/entity/StorageDriveBlockEntity.java",
-          "src/main/resources/data/uranium/loot_table/blocks/storage_drive.json"
+          "src/main/resources/assets/uranium/items/storage_drive.json",
+          "src/main/resources/assets/uranium/models/item/storage_drive.json"
         ]
       },
       "path": "~/computing/stockage/blocs"
@@ -8477,9 +8710,9 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/models/block/storage_cable_sew.json",
+          "src/main/resources/assets/uranium/blockstates/storage_cable_sew.json",
           "src/main/resources/data/uranium/loot_table/blocks/storage_cable_sew.json",
-          "src/main/java/net/mcreator/uranium/block/StorageCableSEWBlock.java",
-          "src/main/resources/assets/uranium/blockstates/storage_cable_sew.json"
+          "src/main/java/net/mcreator/uranium/block/StorageCableSEWBlock.java"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -8492,13 +8725,13 @@
       "registry_name": "cell_workbench",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/CellWorkbenchBlock.java",
-          "src/main/resources/assets/uranium/blockstates/cell_workbench.json",
-          "src/main/java/net/mcreator/uranium/block/entity/CellWorkbenchBlockEntity.java",
           "src/main/resources/data/uranium/loot_table/blocks/cell_workbench.json",
-          "src/main/resources/assets/uranium/items/cell_workbench.json",
           "src/main/resources/assets/uranium/models/item/cell_workbench.json",
-          "src/main/resources/assets/uranium/models/block/cell_workbench.json"
+          "src/main/resources/assets/uranium/models/block/cell_workbench.json",
+          "src/main/resources/assets/uranium/blockstates/cell_workbench.json",
+          "src/main/java/net/mcreator/uranium/block/CellWorkbenchBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/CellWorkbenchBlockEntity.java",
+          "src/main/resources/assets/uranium/items/cell_workbench.json"
         ]
       },
       "path": "~/computing/stockage/blocs"
@@ -8524,13 +8757,13 @@
       "registry_name": "io_port",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/loot_table/blocks/io_port.json",
-          "src/main/java/net/mcreator/uranium/block/IoPortBlock.java",
-          "src/main/java/net/mcreator/uranium/block/entity/IoPortBlockEntity.java",
-          "src/main/resources/assets/uranium/models/item/io_port.json",
+          "src/main/resources/assets/uranium/items/io_port.json",
           "src/main/resources/assets/uranium/blockstates/io_port.json",
           "src/main/resources/assets/uranium/models/block/io_port.json",
-          "src/main/resources/assets/uranium/items/io_port.json"
+          "src/main/resources/data/uranium/loot_table/blocks/io_port.json",
+          "src/main/java/net/mcreator/uranium/block/IoPortBlock.java",
+          "src/main/resources/assets/uranium/models/item/io_port.json",
+          "src/main/java/net/mcreator/uranium/block/entity/IoPortBlockEntity.java"
         ]
       },
       "path": "~/computing/stockage/blocs"
@@ -8544,9 +8777,9 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/blockstates/storage_cable_nseu.json",
-          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_nseu.json",
+          "src/main/resources/assets/uranium/models/block/storage_cable_nseu.json",
           "src/main/java/net/mcreator/uranium/block/StorageCableNSEUBlock.java",
-          "src/main/resources/assets/uranium/models/block/storage_cable_nseu.json"
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_nseu.json"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -8585,8 +8818,8 @@
       "registry_name": "wireless_terminal",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/wireless_terminal.json",
           "src/main/resources/assets/uranium/models/item/wireless_terminal.json",
+          "src/main/resources/assets/uranium/items/wireless_terminal.json",
           "src/main/java/net/mcreator/uranium/item/WirelessTerminalItem.java"
         ]
       },
@@ -8600,9 +8833,9 @@
       "registry_name": "rawthorium",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/rawthorium.json",
           "src/main/resources/assets/uranium/items/rawthorium.json",
-          "src/main/java/net/mcreator/uranium/item/RawthoriumItem.java"
+          "src/main/java/net/mcreator/uranium/item/RawthoriumItem.java",
+          "src/main/resources/assets/uranium/models/item/rawthorium.json"
         ]
       },
       "path": "~/minerais/Thorium"
@@ -8615,13 +8848,13 @@
       "registry_name": "leachingvat",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/blockstates/leachingvat.json",
-          "src/main/resources/assets/uranium/models/item/leachingvat.json",
+          "src/main/java/net/mcreator/uranium/block/LeachingvatBlock.java",
           "src/main/resources/data/uranium/loot_table/blocks/leachingvat.json",
-          "src/main/java/net/mcreator/uranium/block/entity/LeachingvatBlockEntity.java",
           "src/main/resources/assets/uranium/items/leachingvat.json",
           "src/main/resources/assets/uranium/models/block/leachingvat.json",
-          "src/main/java/net/mcreator/uranium/block/LeachingvatBlock.java"
+          "src/main/resources/assets/uranium/blockstates/leachingvat.json",
+          "src/main/java/net/mcreator/uranium/block/entity/LeachingvatBlockEntity.java",
+          "src/main/resources/assets/uranium/models/item/leachingvat.json"
         ]
       },
       "path": "~/machines/thorium"
@@ -8645,9 +8878,9 @@
       "registry_name": "item_cell_4k",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/items/item_cell_4k.json",
           "src/main/resources/assets/uranium/models/item/item_cell_4k.json",
-          "src/main/java/net/mcreator/uranium/item/ItemCell4kItem.java",
-          "src/main/resources/assets/uranium/items/item_cell_4k.json"
+          "src/main/java/net/mcreator/uranium/item/ItemCell4kItem.java"
         ]
       },
       "path": "~/computing/stockage/objets"
@@ -8673,13 +8906,13 @@
       "registry_name": "metallurgicalfurnace",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/blockstates/metallurgicalfurnace.json",
-          "src/main/resources/assets/uranium/models/item/metallurgicalfurnace.json",
-          "src/main/java/net/mcreator/uranium/block/entity/MetallurgicalfurnaceBlockEntity.java",
-          "src/main/resources/data/uranium/loot_table/blocks/metallurgicalfurnace.json",
-          "src/main/java/net/mcreator/uranium/block/MetallurgicalfurnaceBlock.java",
           "src/main/resources/assets/uranium/items/metallurgicalfurnace.json",
-          "src/main/resources/assets/uranium/models/block/metallurgicalfurnace.json"
+          "src/main/java/net/mcreator/uranium/block/MetallurgicalfurnaceBlock.java",
+          "src/main/resources/assets/uranium/models/item/metallurgicalfurnace.json",
+          "src/main/resources/assets/uranium/blockstates/metallurgicalfurnace.json",
+          "src/main/java/net/mcreator/uranium/block/entity/MetallurgicalfurnaceBlockEntity.java",
+          "src/main/resources/assets/uranium/models/block/metallurgicalfurnace.json",
+          "src/main/resources/data/uranium/loot_table/blocks/metallurgicalfurnace.json"
         ]
       },
       "path": "~/machines/thorium"
@@ -8705,9 +8938,9 @@
       "registry_name": "range_card",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/range_card.json",
           "src/main/java/net/mcreator/uranium/item/RangeCardItem.java",
-          "src/main/resources/assets/uranium/items/range_card.json"
+          "src/main/resources/assets/uranium/items/range_card.json",
+          "src/main/resources/assets/uranium/models/item/range_card.json"
         ]
       },
       "path": "~/computing/stockage/objets"
@@ -8733,12 +8966,12 @@
       "registry_name": "thoriumblock",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/ThoriumblockBlock.java",
+          "src/main/resources/assets/uranium/blockstates/thoriumblock.json",
           "src/main/resources/assets/uranium/models/item/thoriumblock.json",
-          "src/main/resources/assets/uranium/items/thoriumblock.json",
-          "src/main/resources/data/uranium/loot_table/blocks/thoriumblock.json",
           "src/main/resources/assets/uranium/models/block/thoriumblock.json",
-          "src/main/resources/assets/uranium/blockstates/thoriumblock.json"
+          "src/main/resources/data/uranium/loot_table/blocks/thoriumblock.json",
+          "src/main/java/net/mcreator/uranium/block/ThoriumblockBlock.java",
+          "src/main/resources/assets/uranium/items/thoriumblock.json"
         ]
       },
       "path": "~/minerais/Thorium"
@@ -8790,13 +9023,13 @@
       "registry_name": "wireless_access_point",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/loot_table/blocks/wireless_access_point.json",
-          "src/main/java/net/mcreator/uranium/block/entity/WirelessAccessPointBlockEntity.java",
           "src/main/resources/assets/uranium/models/item/wireless_access_point.json",
+          "src/main/java/net/mcreator/uranium/block/entity/WirelessAccessPointBlockEntity.java",
+          "src/main/resources/assets/uranium/items/wireless_access_point.json",
           "src/main/java/net/mcreator/uranium/block/WirelessAccessPointBlock.java",
-          "src/main/resources/assets/uranium/blockstates/wireless_access_point.json",
           "src/main/resources/assets/uranium/models/block/wireless_access_point.json",
-          "src/main/resources/assets/uranium/items/wireless_access_point.json"
+          "src/main/resources/data/uranium/loot_table/blocks/wireless_access_point.json",
+          "src/main/resources/assets/uranium/blockstates/wireless_access_point.json"
         ]
       },
       "path": "~/computing/stockage/blocs"
@@ -8809,8 +9042,8 @@
       "registry_name": "leachingvatgui",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/world/inventory/LeachingvatguiMenu.java",
-          "src/main/java/net/mcreator/uranium/client/gui/LeachingvatguiScreen.java"
+          "src/main/java/net/mcreator/uranium/client/gui/LeachingvatguiScreen.java",
+          "src/main/java/net/mcreator/uranium/world/inventory/LeachingvatguiMenu.java"
         ]
       },
       "path": "~/machines/thorium"
@@ -8823,10 +9056,10 @@
       "registry_name": "storage_cable_ns",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/block/storage_cable_ns.json",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_ns.json",
           "src/main/java/net/mcreator/uranium/block/StorageCableNSBlock.java",
           "src/main/resources/assets/uranium/blockstates/storage_cable_ns.json",
-          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_ns.json"
+          "src/main/resources/assets/uranium/models/block/storage_cable_ns.json"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -8839,8 +9072,8 @@
       "registry_name": "fluid_cell_16k",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/fluid_cell_16k.json",
           "src/main/java/net/mcreator/uranium/item/FluidCell16kItem.java",
+          "src/main/resources/assets/uranium/models/item/fluid_cell_16k.json",
           "src/main/resources/assets/uranium/items/fluid_cell_16k.json"
         ]
       },
@@ -8854,8 +9087,8 @@
       "registry_name": "metallurgicalfurnacegui",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/client/gui/MetallurgicalfurnaceguiScreen.java",
-          "src/main/java/net/mcreator/uranium/world/inventory/MetallurgicalfurnaceguiMenu.java"
+          "src/main/java/net/mcreator/uranium/world/inventory/MetallurgicalfurnaceguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/MetallurgicalfurnaceguiScreen.java"
         ]
       },
       "path": "~/machines/thorium"
@@ -8868,8 +9101,8 @@
       "registry_name": "metallurgicalfurnace_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/recipe/metallurgicalfurnace_recipe.json",
-          "src/main/resources/data/uranium/advancement/recipes/metallurgicalfurnace_recipe.json"
+          "src/main/resources/data/uranium/advancement/recipes/metallurgicalfurnace_recipe.json",
+          "src/main/resources/data/uranium/recipe/metallurgicalfurnace_recipe.json"
         ]
       },
       "path": "~/machines/thorium"
@@ -8908,15 +9141,15 @@
       "registry_name": "thoriumore",
       "metadata": {
         "files": [
+          "src/main/java/net/mcreator/uranium/block/ThoriumoreBlock.java",
+          "src/main/resources/assets/uranium/models/item/thoriumore.json",
+          "src/main/resources/assets/uranium/models/block/thoriumore.json",
           "src/main/resources/data/uranium/worldgen/configured_feature/thoriumore.json",
+          "src/main/resources/assets/uranium/items/thoriumore.json",
           "src/main/resources/data/uranium/neoforge/biome_modifier/thoriumore_biome_modifier.json",
           "src/main/resources/data/uranium/loot_table/blocks/thoriumore.json",
-          "src/main/resources/data/uranium/worldgen/placed_feature/thoriumore.json",
-          "src/main/resources/assets/uranium/models/item/thoriumore.json",
           "src/main/resources/assets/uranium/blockstates/thoriumore.json",
-          "src/main/resources/assets/uranium/items/thoriumore.json",
-          "src/main/resources/assets/uranium/models/block/thoriumore.json",
-          "src/main/java/net/mcreator/uranium/block/ThoriumoreBlock.java"
+          "src/main/resources/data/uranium/worldgen/placed_feature/thoriumore.json"
         ]
       },
       "path": "~/minerais/Thorium"
@@ -8955,14 +9188,14 @@
       "registry_name": "storage_controller",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/loot_table/blocks/storage_controller.json",
           "src/main/java/net/mcreator/uranium/block/entity/StorageControllerBlockEntity.java",
-          "src/main/resources/assets/uranium/models/block/storage_controller.json",
           "src/main/resources/assets/uranium/models/block/storage_controller_0.json",
           "src/main/java/net/mcreator/uranium/block/StorageControllerBlock.java",
-          "src/main/resources/assets/uranium/models/item/storage_controller.json",
+          "src/main/resources/assets/uranium/models/block/storage_controller.json",
+          "src/main/resources/assets/uranium/blockstates/storage_controller.json",
           "src/main/resources/assets/uranium/items/storage_controller.json",
-          "src/main/resources/assets/uranium/blockstates/storage_controller.json"
+          "src/main/resources/assets/uranium/models/item/storage_controller.json",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_controller.json"
         ]
       },
       "path": "~/computing/stockage/blocs"
@@ -8975,8 +9208,8 @@
       "registry_name": "precipitationdryer_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/advancement/recipes/precipitationdryer_recipe.json",
-          "src/main/resources/data/uranium/recipe/precipitationdryer_recipe.json"
+          "src/main/resources/data/uranium/recipe/precipitationdryer_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/precipitationdryer_recipe.json"
         ]
       },
       "path": "~/machines/thorium"
@@ -9002,8 +9235,8 @@
       "registry_name": "precipitationdryergui",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/client/gui/PrecipitationdryerguiScreen.java",
-          "src/main/java/net/mcreator/uranium/world/inventory/PrecipitationdryerguiMenu.java"
+          "src/main/java/net/mcreator/uranium/world/inventory/PrecipitationdryerguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/PrecipitationdryerguiScreen.java"
         ]
       },
       "path": "~/machines/thorium"
@@ -9087,13 +9320,13 @@
       "registry_name": "import_bus",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/block/import_bus.json",
           "src/main/resources/assets/uranium/models/item/import_bus.json",
-          "src/main/resources/assets/uranium/blockstates/import_bus.json",
-          "src/main/java/net/mcreator/uranium/block/entity/ImportBusBlockEntity.java",
+          "src/main/resources/assets/uranium/models/block/import_bus.json",
           "src/main/resources/data/uranium/loot_table/blocks/import_bus.json",
           "src/main/java/net/mcreator/uranium/block/ImportBusBlock.java",
-          "src/main/resources/assets/uranium/items/import_bus.json"
+          "src/main/java/net/mcreator/uranium/block/entity/ImportBusBlockEntity.java",
+          "src/main/resources/assets/uranium/items/import_bus.json",
+          "src/main/resources/assets/uranium/blockstates/import_bus.json"
         ]
       },
       "path": "~/computing/stockage/blocs"
@@ -9106,9 +9339,9 @@
       "registry_name": "network_tool",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/network_tool.json",
           "src/main/resources/assets/uranium/items/network_tool.json",
-          "src/main/java/net/mcreator/uranium/item/NetworkToolItem.java"
+          "src/main/java/net/mcreator/uranium/item/NetworkToolItem.java",
+          "src/main/resources/assets/uranium/models/item/network_tool.json"
         ]
       },
       "path": "~/computing/stockage/objets"
@@ -9121,10 +9354,10 @@
       "registry_name": "storage_cable_ed",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/StorageCableEDBlock.java",
-          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_ed.json",
           "src/main/resources/assets/uranium/models/block/storage_cable_ed.json",
-          "src/main/resources/assets/uranium/blockstates/storage_cable_ed.json"
+          "src/main/java/net/mcreator/uranium/block/StorageCableEDBlock.java",
+          "src/main/resources/assets/uranium/blockstates/storage_cable_ed.json",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_ed.json"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -9137,9 +9370,9 @@
       "registry_name": "equal_distribution_card",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/EqualDistributionCardItem.java",
           "src/main/resources/assets/uranium/models/item/equal_distribution_card.json",
-          "src/main/resources/assets/uranium/items/equal_distribution_card.json"
+          "src/main/resources/assets/uranium/items/equal_distribution_card.json",
+          "src/main/java/net/mcreator/uranium/item/EqualDistributionCardItem.java"
         ]
       },
       "path": "~/computing/stockage/objets"
@@ -9152,13 +9385,13 @@
       "registry_name": "storage_bus",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/entity/StorageBusBlockEntity.java",
-          "src/main/resources/data/uranium/loot_table/blocks/storage_bus.json",
-          "src/main/java/net/mcreator/uranium/block/StorageBusBlock.java",
           "src/main/resources/assets/uranium/models/item/storage_bus.json",
+          "src/main/java/net/mcreator/uranium/block/StorageBusBlock.java",
           "src/main/resources/assets/uranium/items/storage_bus.json",
           "src/main/resources/assets/uranium/blockstates/storage_bus.json",
-          "src/main/resources/assets/uranium/models/block/storage_bus.json"
+          "src/main/resources/assets/uranium/models/block/storage_bus.json",
+          "src/main/java/net/mcreator/uranium/block/entity/StorageBusBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_bus.json"
         ]
       },
       "path": "~/computing/stockage/blocs"
@@ -9197,10 +9430,10 @@
       "registry_name": "storage_cable_ewud",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_ewud.json",
           "src/main/resources/assets/uranium/models/block/storage_cable_ewud.json",
-          "src/main/java/net/mcreator/uranium/block/StorageCableEWUDBlock.java",
-          "src/main/resources/assets/uranium/blockstates/storage_cable_ewud.json"
+          "src/main/resources/assets/uranium/blockstates/storage_cable_ewud.json",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_ewud.json",
+          "src/main/java/net/mcreator/uranium/block/StorageCableEWUDBlock.java"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -9213,9 +9446,9 @@
       "registry_name": "thoriumingot",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/thoriumingot.json",
+          "src/main/java/net/mcreator/uranium/item/ThoriumingotItem.java",
           "src/main/resources/assets/uranium/models/item/thoriumingot.json",
-          "src/main/java/net/mcreator/uranium/item/ThoriumingotItem.java"
+          "src/main/resources/assets/uranium/items/thoriumingot.json"
         ]
       },
       "path": "~/minerais/Thorium"
@@ -9257,12 +9490,12 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/items/export_bus.json",
-          "src/main/java/net/mcreator/uranium/block/ExportBusBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/export_bus.json",
           "src/main/resources/assets/uranium/models/item/export_bus.json",
           "src/main/resources/assets/uranium/blockstates/export_bus.json",
-          "src/main/java/net/mcreator/uranium/block/entity/ExportBusBlockEntity.java",
           "src/main/resources/assets/uranium/models/block/export_bus.json",
-          "src/main/resources/data/uranium/loot_table/blocks/export_bus.json"
+          "src/main/java/net/mcreator/uranium/block/ExportBusBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/ExportBusBlockEntity.java"
         ]
       },
       "path": "~/computing/stockage/blocs"
@@ -9275,17 +9508,17 @@
       "registry_name": "thorium_armor",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/equipment/thorium_armor.json",
-          "src/main/resources/assets/uranium/items/thorium_armor_boots.json",
           "src/main/resources/assets/uranium/models/item/thorium_armor_leggings.json",
-          "src/main/resources/assets/uranium/models/item/thorium_armor_boots.json",
+          "src/main/resources/assets/uranium/models/item/thorium_armor_chestplate.json",
           "src/main/java/net/mcreator/uranium/client/renderer/item/ThoriumArmorArmor.java",
           "src/main/resources/assets/uranium/items/thorium_armor_chestplate.json",
-          "src/main/resources/assets/uranium/models/item/thorium_armor_chestplate.json",
           "src/main/java/net/mcreator/uranium/item/ThoriumArmorItem.java",
-          "src/main/resources/assets/uranium/items/thorium_armor_helmet.json",
           "src/main/resources/assets/uranium/items/thorium_armor_leggings.json",
-          "src/main/resources/assets/uranium/models/item/thorium_armor_helmet.json"
+          "src/main/resources/assets/uranium/models/item/thorium_armor_helmet.json",
+          "src/main/resources/assets/uranium/items/thorium_armor_helmet.json",
+          "src/main/resources/assets/uranium/models/item/thorium_armor_boots.json",
+          "src/main/resources/assets/uranium/equipment/thorium_armor.json",
+          "src/main/resources/assets/uranium/items/thorium_armor_boots.json"
         ]
       },
       "path": "~/minerais/Thorium/armor"
@@ -9313,8 +9546,8 @@
       "registry_name": "thoriumgrindergui",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/client/gui/ThoriumgrinderguiScreen.java",
-          "src/main/java/net/mcreator/uranium/world/inventory/ThoriumgrinderguiMenu.java"
+          "src/main/java/net/mcreator/uranium/world/inventory/ThoriumgrinderguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/ThoriumgrinderguiScreen.java"
         ]
       },
       "path": "~/machines/thorium"
@@ -9327,9 +9560,9 @@
       "registry_name": "fluid_cell_1k",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/items/fluid_cell_1k.json",
           "src/main/java/net/mcreator/uranium/item/FluidCell1kItem.java",
-          "src/main/resources/assets/uranium/models/item/fluid_cell_1k.json",
-          "src/main/resources/assets/uranium/items/fluid_cell_1k.json"
+          "src/main/resources/assets/uranium/models/item/fluid_cell_1k.json"
         ]
       },
       "path": "~/computing/stockage/objets"
@@ -9368,8 +9601,8 @@
       "registry_name": "thoriumgrinder_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/recipe/thoriumgrinder_recipe.json",
-          "src/main/resources/data/uranium/advancement/recipes/thoriumgrinder_recipe.json"
+          "src/main/resources/data/uranium/advancement/recipes/thoriumgrinder_recipe.json",
+          "src/main/resources/data/uranium/recipe/thoriumgrinder_recipe.json"
         ]
       },
       "path": "~/machines/thorium"
@@ -9397,8 +9630,8 @@
         "files": [
           "src/main/java/net/mcreator/uranium/block/StorageCableWUBlock.java",
           "src/main/resources/data/uranium/loot_table/blocks/storage_cable_wu.json",
-          "src/main/resources/assets/uranium/blockstates/storage_cable_wu.json",
-          "src/main/resources/assets/uranium/models/block/storage_cable_wu.json"
+          "src/main/resources/assets/uranium/models/block/storage_cable_wu.json",
+          "src/main/resources/assets/uranium/blockstates/storage_cable_wu.json"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -9411,9 +9644,9 @@
       "registry_name": "storage_cable_nsewud",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_nsewud.json",
           "src/main/java/net/mcreator/uranium/block/StorageCableNSEWUDBlock.java",
           "src/main/resources/assets/uranium/models/block/storage_cable_nsewud.json",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_nsewud.json",
           "src/main/resources/assets/uranium/blockstates/storage_cable_nsewud.json"
         ]
       },
@@ -9428,9 +9661,9 @@
       "metadata": {
         "files": [
           "src/main/resources/data/uranium/loot_table/blocks/storage_cable_sewud.json",
-          "src/main/resources/assets/uranium/blockstates/storage_cable_sewud.json",
           "src/main/java/net/mcreator/uranium/block/StorageCableSEWUDBlock.java",
-          "src/main/resources/assets/uranium/models/block/storage_cable_sewud.json"
+          "src/main/resources/assets/uranium/models/block/storage_cable_sewud.json",
+          "src/main/resources/assets/uranium/blockstates/storage_cable_sewud.json"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -9443,10 +9676,10 @@
       "registry_name": "storage_cable_ned",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/block/storage_cable_ned.json",
-          "src/main/java/net/mcreator/uranium/block/StorageCableNEDBlock.java",
           "src/main/resources/assets/uranium/blockstates/storage_cable_ned.json",
-          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_ned.json"
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_ned.json",
+          "src/main/java/net/mcreator/uranium/block/StorageCableNEDBlock.java",
+          "src/main/resources/assets/uranium/models/block/storage_cable_ned.json"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -9459,12 +9692,12 @@
       "registry_name": "storage_terminal",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/storage_terminal.json",
-          "src/main/java/net/mcreator/uranium/block/StorageTerminalBlock.java",
-          "src/main/resources/data/uranium/loot_table/blocks/storage_terminal.json",
           "src/main/resources/assets/uranium/models/item/storage_terminal.json",
-          "src/main/resources/assets/uranium/blockstates/storage_terminal.json",
-          "src/main/resources/assets/uranium/models/block/storage_terminal.json"
+          "src/main/resources/assets/uranium/models/block/storage_terminal.json",
+          "src/main/resources/assets/uranium/items/storage_terminal.json",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_terminal.json",
+          "src/main/java/net/mcreator/uranium/block/StorageTerminalBlock.java",
+          "src/main/resources/assets/uranium/blockstates/storage_terminal.json"
         ]
       },
       "path": "~/computing/stockage/blocs"
@@ -9509,9 +9742,9 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/models/block/storage_cable_swu.json",
-          "src/main/java/net/mcreator/uranium/block/StorageCableSWUBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_swu.json",
           "src/main/resources/assets/uranium/blockstates/storage_cable_swu.json",
-          "src/main/resources/data/uranium/loot_table/blocks/storage_cable_swu.json"
+          "src/main/java/net/mcreator/uranium/block/StorageCableSWUBlock.java"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -9550,9 +9783,9 @@
       "registry_name": "overflow_card",
       "metadata": {
         "files": [
+          "src/main/java/net/mcreator/uranium/item/OverflowCardItem.java",
           "src/main/resources/assets/uranium/models/item/overflow_card.json",
-          "src/main/resources/assets/uranium/items/overflow_card.json",
-          "src/main/java/net/mcreator/uranium/item/OverflowCardItem.java"
+          "src/main/resources/assets/uranium/items/overflow_card.json"
         ]
       },
       "path": "~/computing/stockage/objets"
@@ -9565,13 +9798,13 @@
       "registry_name": "precipitationdryer",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/block/precipitationdryer.json",
-          "src/main/resources/data/uranium/loot_table/blocks/precipitationdryer.json",
+          "src/main/resources/assets/uranium/items/precipitationdryer.json",
           "src/main/java/net/mcreator/uranium/block/entity/PrecipitationdryerBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/precipitationdryer.json",
+          "src/main/resources/assets/uranium/models/block/precipitationdryer.json",
           "src/main/java/net/mcreator/uranium/block/PrecipitationdryerBlock.java",
           "src/main/resources/assets/uranium/models/item/precipitationdryer.json",
-          "src/main/resources/assets/uranium/items/precipitationdryer.json",
-          "src/main/resources/assets/uranium/blockstates/precipitationdryer.json"
+          "src/main/resources/data/uranium/loot_table/blocks/precipitationdryer.json"
         ]
       },
       "path": "~/machines/thorium"
@@ -9584,9 +9817,9 @@
       "registry_name": "fluid_cell_4k",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/items/fluid_cell_4k.json",
           "src/main/resources/assets/uranium/models/item/fluid_cell_4k.json",
-          "src/main/java/net/mcreator/uranium/item/FluidCell4kItem.java",
-          "src/main/resources/assets/uranium/items/fluid_cell_4k.json"
+          "src/main/java/net/mcreator/uranium/item/FluidCell4kItem.java"
         ]
       },
       "path": "~/computing/stockage/objets"
@@ -9599,15 +9832,15 @@
       "registry_name": "monazitesand",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/loot_table/blocks/monazitesand.json",
-          "src/main/java/net/mcreator/uranium/block/MonazitesandBlock.java",
-          "src/main/resources/data/uranium/neoforge/biome_modifier/monazitesand_biome_modifier.json",
-          "src/main/resources/assets/uranium/models/block/monazitesand.json",
-          "src/main/resources/assets/uranium/items/monazitesand.json",
-          "src/main/resources/assets/uranium/models/item/monazitesand.json",
-          "src/main/resources/assets/uranium/blockstates/monazitesand.json",
+          "src/main/resources/data/uranium/worldgen/placed_feature/monazitesand.json",
           "src/main/resources/data/uranium/worldgen/configured_feature/monazitesand.json",
-          "src/main/resources/data/uranium/worldgen/placed_feature/monazitesand.json"
+          "src/main/resources/data/uranium/neoforge/biome_modifier/monazitesand_biome_modifier.json",
+          "src/main/resources/assets/uranium/items/monazitesand.json",
+          "src/main/resources/assets/uranium/blockstates/monazitesand.json",
+          "src/main/java/net/mcreator/uranium/block/MonazitesandBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/monazitesand.json",
+          "src/main/resources/assets/uranium/models/block/monazitesand.json",
+          "src/main/resources/assets/uranium/models/item/monazitesand.json"
         ]
       },
       "path": "~/minerais/Thorium"
@@ -9647,8 +9880,8 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/models/item/thoriumconcentrate.json",
-          "src/main/java/net/mcreator/uranium/item/ThoriumconcentrateItem.java",
-          "src/main/resources/assets/uranium/items/thoriumconcentrate.json"
+          "src/main/resources/assets/uranium/items/thoriumconcentrate.json",
+          "src/main/java/net/mcreator/uranium/item/ThoriumconcentrateItem.java"
         ]
       },
       "path": "~/minerais/Thorium"
@@ -9661,13 +9894,13 @@
       "registry_name": "thoriumgrinder",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/thoriumgrinder.json",
           "src/main/resources/data/uranium/loot_table/blocks/thoriumgrinder.json",
           "src/main/resources/assets/uranium/models/item/thoriumgrinder.json",
-          "src/main/java/net/mcreator/uranium/block/entity/ThoriumgrinderBlockEntity.java",
           "src/main/resources/assets/uranium/models/block/thoriumgrinder.json",
+          "src/main/resources/assets/uranium/items/thoriumgrinder.json",
+          "src/main/resources/assets/uranium/blockstates/thoriumgrinder.json",
           "src/main/java/net/mcreator/uranium/block/ThoriumgrinderBlock.java",
-          "src/main/resources/assets/uranium/blockstates/thoriumgrinder.json"
+          "src/main/java/net/mcreator/uranium/block/entity/ThoriumgrinderBlockEntity.java"
         ]
       },
       "path": "~/machines/thorium"
@@ -9805,10 +10038,10 @@
       "registry_name": "storage_cable_s",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/StorageCableSBlock.java",
           "src/main/resources/data/uranium/loot_table/blocks/storage_cable_s.json",
           "src/main/resources/assets/uranium/blockstates/storage_cable_s.json",
-          "src/main/resources/assets/uranium/models/block/storage_cable_s.json"
+          "src/main/resources/assets/uranium/models/block/storage_cable_s.json",
+          "src/main/java/net/mcreator/uranium/block/StorageCableSBlock.java"
         ]
       },
       "path": "~/computing/stockage/cable"
@@ -9821,13 +10054,13 @@
       "registry_name": "polymerizationreactor",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/block/polymerizationreactor.json",
-          "src/main/java/net/mcreator/uranium/block/entity/PolymerizationreactorBlockEntity.java",
-          "src/main/resources/assets/uranium/models/item/polymerizationreactor.json",
           "src/main/resources/data/uranium/loot_table/blocks/polymerizationreactor.json",
-          "src/main/resources/assets/uranium/blockstates/polymerizationreactor.json",
+          "src/main/java/net/mcreator/uranium/block/entity/PolymerizationreactorBlockEntity.java",
+          "src/main/resources/assets/uranium/items/polymerizationreactor.json",
           "src/main/java/net/mcreator/uranium/block/PolymerizationreactorBlock.java",
-          "src/main/resources/assets/uranium/items/polymerizationreactor.json"
+          "src/main/resources/assets/uranium/models/block/polymerizationreactor.json",
+          "src/main/resources/assets/uranium/blockstates/polymerizationreactor.json",
+          "src/main/resources/assets/uranium/models/item/polymerizationreactor.json"
         ]
       },
       "path": "~/machines/polymerizaion"
@@ -9840,9 +10073,9 @@
       "registry_name": "polonium_hoe",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/polonium_hoe.json",
+          "src/main/java/net/mcreator/uranium/item/PoloniumHoeItem.java",
           "src/main/resources/assets/uranium/models/item/polonium_hoe.json",
-          "src/main/java/net/mcreator/uranium/item/PoloniumHoeItem.java"
+          "src/main/resources/assets/uranium/items/polonium_hoe.json"
         ]
       },
       "path": "~/minerais/polonium"
@@ -9855,8 +10088,8 @@
       "registry_name": "hotwaterextractorgui",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/client/gui/HotwaterextractorguiScreen.java",
-          "src/main/java/net/mcreator/uranium/world/inventory/HotwaterextractorguiMenu.java"
+          "src/main/java/net/mcreator/uranium/world/inventory/HotwaterextractorguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/HotwaterextractorguiScreen.java"
         ]
       },
       "path": "~/machines/Hot_Water_Extractor"
@@ -9869,16 +10102,16 @@
       "registry_name": "hazmat_suit",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/HazmatSuitItem.java",
-          "src/main/resources/assets/uranium/items/hazmat_suit_helmet.json",
-          "src/main/resources/assets/uranium/models/item/hazmat_suit_helmet.json",
-          "src/main/resources/assets/uranium/models/item/hazmat_suit_chestplate.json",
-          "src/main/resources/assets/uranium/items/hazmat_suit_leggings.json",
-          "src/main/resources/assets/uranium/items/hazmat_suit_chestplate.json",
           "src/main/resources/assets/uranium/models/item/hazmat_suit_leggings.json",
+          "src/main/resources/assets/uranium/items/hazmat_suit_helmet.json",
+          "src/main/resources/assets/uranium/models/item/hazmat_suit_chestplate.json",
           "src/main/resources/assets/uranium/models/item/hazmat_suit_boots.json",
-          "src/main/resources/assets/uranium/equipment/hazmat_suit.json",
+          "src/main/resources/assets/uranium/items/hazmat_suit_chestplate.json",
+          "src/main/resources/assets/uranium/items/hazmat_suit_leggings.json",
           "src/main/java/net/mcreator/uranium/client/renderer/item/HazmatSuitArmor.java",
+          "src/main/resources/assets/uranium/models/item/hazmat_suit_helmet.json",
+          "src/main/java/net/mcreator/uranium/item/HazmatSuitItem.java",
+          "src/main/resources/assets/uranium/equipment/hazmat_suit.json",
           "src/main/resources/assets/uranium/items/hazmat_suit_boots.json"
         ]
       },
@@ -9994,9 +10227,9 @@
       "registry_name": "poloniumplatedcopper",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/items/poloniumplatedcopper.json",
           "src/main/resources/assets/uranium/models/item/poloniumplatedcopper.json",
-          "src/main/java/net/mcreator/uranium/item/PoloniumplatedcopperItem.java",
-          "src/main/resources/assets/uranium/items/poloniumplatedcopper.json"
+          "src/main/java/net/mcreator/uranium/item/PoloniumplatedcopperItem.java"
         ]
       },
       "path": "~/minerais/polonium"
@@ -10022,9 +10255,9 @@
       "registry_name": "polymerizationcatalyst",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/models/item/polymerizationcatalyst.json",
           "src/main/java/net/mcreator/uranium/item/PolymerizationcatalystItem.java",
-          "src/main/resources/assets/uranium/items/polymerizationcatalyst.json",
-          "src/main/resources/assets/uranium/models/item/polymerizationcatalyst.json"
+          "src/main/resources/assets/uranium/items/polymerizationcatalyst.json"
         ]
       },
       "path": "~/minerais/polonium"
@@ -10037,8 +10270,8 @@
       "registry_name": "poloniumnitrate",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/poloniumnitrate.json",
           "src/main/java/net/mcreator/uranium/item/PoloniumnitrateItem.java",
+          "src/main/resources/assets/uranium/items/poloniumnitrate.json",
           "src/main/resources/assets/uranium/models/item/poloniumnitrate.json"
         ]
       },
@@ -10052,9 +10285,9 @@
       "registry_name": "polonium_shovel",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/PoloniumShovelItem.java",
+          "src/main/resources/assets/uranium/items/polonium_shovel.json",
           "src/main/resources/assets/uranium/models/item/polonium_shovel.json",
-          "src/main/resources/assets/uranium/items/polonium_shovel.json"
+          "src/main/java/net/mcreator/uranium/item/PoloniumShovelItem.java"
         ]
       },
       "path": "~/minerais/polonium"
@@ -10078,8 +10311,8 @@
       "registry_name": "poloniumdissolvergui",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/world/inventory/PoloniumdissolverguiMenu.java",
-          "src/main/java/net/mcreator/uranium/client/gui/PoloniumdissolverguiScreen.java"
+          "src/main/java/net/mcreator/uranium/client/gui/PoloniumdissolverguiScreen.java",
+          "src/main/java/net/mcreator/uranium/world/inventory/PoloniumdissolverguiMenu.java"
         ]
       },
       "path": "~/machines/poloniumdisolver"
@@ -10234,9 +10467,9 @@
       "registry_name": "polonium_pickaxe",
       "metadata": {
         "files": [
+          "src/main/java/net/mcreator/uranium/item/PoloniumPickaxeItem.java",
           "src/main/resources/assets/uranium/items/polonium_pickaxe.json",
-          "src/main/resources/assets/uranium/models/item/polonium_pickaxe.json",
-          "src/main/java/net/mcreator/uranium/item/PoloniumPickaxeItem.java"
+          "src/main/resources/assets/uranium/models/item/polonium_pickaxe.json"
         ]
       },
       "path": "~/minerais/polonium"
@@ -10249,12 +10482,12 @@
       "registry_name": "sublimationfurnace",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/sublimationfurnace.json",
           "src/main/resources/assets/uranium/models/item/sublimationfurnace.json",
-          "src/main/java/net/mcreator/uranium/block/entity/SublimationfurnaceBlockEntity.java",
           "src/main/resources/assets/uranium/blockstates/sublimationfurnace.json",
+          "src/main/java/net/mcreator/uranium/block/entity/SublimationfurnaceBlockEntity.java",
           "src/main/java/net/mcreator/uranium/block/SublimationfurnaceBlock.java",
           "src/main/resources/data/uranium/loot_table/blocks/sublimationfurnace.json",
+          "src/main/resources/assets/uranium/items/sublimationfurnace.json",
           "src/main/resources/assets/uranium/models/block/sublimationfurnace.json"
         ]
       },
@@ -10281,9 +10514,9 @@
       "registry_name": "ethylene",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/EthyleneItem.java",
           "src/main/resources/assets/uranium/items/ethylene.json",
-          "src/main/resources/assets/uranium/models/item/ethylene.json"
+          "src/main/resources/assets/uranium/models/item/ethylene.json",
+          "src/main/java/net/mcreator/uranium/item/EthyleneItem.java"
         ]
       },
       "path": "~/minerais/polonium"
@@ -10356,14 +10589,14 @@
       "metadata": {
         "files": [
           "src/main/resources/data/uranium/worldgen/placed_feature/oilsand.json",
-          "src/main/resources/assets/uranium/models/block/oilsand.json",
-          "src/main/resources/assets/uranium/blockstates/oilsand.json",
-          "src/main/resources/data/uranium/worldgen/configured_feature/oilsand.json",
-          "src/main/resources/data/uranium/loot_table/blocks/oilsand.json",
-          "src/main/resources/data/uranium/neoforge/biome_modifier/oilsand_biome_modifier.json",
-          "src/main/java/net/mcreator/uranium/block/OilsandBlock.java",
           "src/main/resources/assets/uranium/models/item/oilsand.json",
-          "src/main/resources/assets/uranium/items/oilsand.json"
+          "src/main/resources/assets/uranium/blockstates/oilsand.json",
+          "src/main/resources/assets/uranium/items/oilsand.json",
+          "src/main/resources/data/uranium/loot_table/blocks/oilsand.json",
+          "src/main/resources/assets/uranium/models/block/oilsand.json",
+          "src/main/resources/data/uranium/worldgen/configured_feature/oilsand.json",
+          "src/main/java/net/mcreator/uranium/block/OilsandBlock.java",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/oilsand_biome_modifier.json"
         ]
       },
       "path": "~/minerais/polonium"
@@ -10402,13 +10635,13 @@
       "registry_name": "poloniumdissolver",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/blockstates/poloniumdissolver.json",
-          "src/main/resources/data/uranium/loot_table/blocks/poloniumdissolver.json",
-          "src/main/java/net/mcreator/uranium/block/entity/PoloniumdissolverBlockEntity.java",
+          "src/main/resources/assets/uranium/items/poloniumdissolver.json",
           "src/main/java/net/mcreator/uranium/block/PoloniumdissolverBlock.java",
-          "src/main/resources/assets/uranium/models/block/poloniumdissolver.json",
           "src/main/resources/assets/uranium/models/item/poloniumdissolver.json",
-          "src/main/resources/assets/uranium/items/poloniumdissolver.json"
+          "src/main/resources/assets/uranium/blockstates/poloniumdissolver.json",
+          "src/main/java/net/mcreator/uranium/block/entity/PoloniumdissolverBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/poloniumdissolver.json",
+          "src/main/resources/assets/uranium/models/block/poloniumdissolver.json"
         ]
       },
       "path": "~/machines/poloniumdisolver"
@@ -10520,9 +10753,9 @@
       "registry_name": "heavyresidue",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/heavyresidue.json",
+          "src/main/java/net/mcreator/uranium/item/HeavyresidueItem.java",
           "src/main/resources/assets/uranium/items/heavyresidue.json",
-          "src/main/java/net/mcreator/uranium/item/HeavyresidueItem.java"
+          "src/main/resources/assets/uranium/models/item/heavyresidue.json"
         ]
       },
       "path": "~/minerais/polonium"
@@ -10623,15 +10856,15 @@
       "registry_name": "bismuthiniteore_deepslate",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/bismuthiniteore_deepslate.json",
-          "src/main/resources/assets/uranium/models/block/bismuthiniteore_deepslate.json",
-          "src/main/java/net/mcreator/uranium/block/BismuthiniteoreDeepslateBlock.java",
-          "src/main/resources/data/uranium/worldgen/configured_feature/bismuthiniteore_deepslate.json",
           "src/main/resources/data/uranium/worldgen/placed_feature/bismuthiniteore_deepslate.json",
-          "src/main/resources/data/uranium/loot_table/blocks/bismuthiniteore_deepslate.json",
-          "src/main/resources/assets/uranium/items/bismuthiniteore_deepslate.json",
+          "src/main/java/net/mcreator/uranium/block/BismuthiniteoreDeepslateBlock.java",
           "src/main/resources/data/uranium/neoforge/biome_modifier/bismuthiniteore_deepslate_biome_modifier.json",
-          "src/main/resources/assets/uranium/blockstates/bismuthiniteore_deepslate.json"
+          "src/main/resources/assets/uranium/blockstates/bismuthiniteore_deepslate.json",
+          "src/main/resources/assets/uranium/models/item/bismuthiniteore_deepslate.json",
+          "src/main/resources/assets/uranium/items/bismuthiniteore_deepslate.json",
+          "src/main/resources/data/uranium/worldgen/configured_feature/bismuthiniteore_deepslate.json",
+          "src/main/resources/data/uranium/loot_table/blocks/bismuthiniteore_deepslate.json",
+          "src/main/resources/assets/uranium/models/block/bismuthiniteore_deepslate.json"
         ]
       },
       "path": "~/minerais/polonium"
@@ -10688,12 +10921,12 @@
       "registry_name": "plasticblock",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/loot_table/blocks/plasticblock.json",
           "src/main/java/net/mcreator/uranium/block/PlasticblockBlock.java",
-          "src/main/resources/assets/uranium/blockstates/plasticblock.json",
-          "src/main/resources/assets/uranium/models/item/plasticblock.json",
+          "src/main/resources/data/uranium/loot_table/blocks/plasticblock.json",
           "src/main/resources/assets/uranium/models/block/plasticblock.json",
-          "src/main/resources/assets/uranium/items/plasticblock.json"
+          "src/main/resources/assets/uranium/models/item/plasticblock.json",
+          "src/main/resources/assets/uranium/items/plasticblock.json",
+          "src/main/resources/assets/uranium/blockstates/plasticblock.json"
         ]
       },
       "path": "~/minerais/plastic"
@@ -10720,9 +10953,9 @@
       "registry_name": "naphtha",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/naphtha.json",
+          "src/main/java/net/mcreator/uranium/item/NaphthaItem.java",
           "src/main/resources/assets/uranium/models/item/naphtha.json",
-          "src/main/java/net/mcreator/uranium/item/NaphthaItem.java"
+          "src/main/resources/assets/uranium/items/naphtha.json"
         ]
       },
       "path": "~/minerais/polonium"
@@ -10735,13 +10968,13 @@
       "registry_name": "depositioncell",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/depositioncell.json",
+          "src/main/resources/assets/uranium/models/item/depositioncell.json",
           "src/main/resources/assets/uranium/blockstates/depositioncell.json",
+          "src/main/resources/assets/uranium/models/block/depositioncell.json",
           "src/main/java/net/mcreator/uranium/block/DepositioncellBlock.java",
           "src/main/java/net/mcreator/uranium/block/entity/DepositioncellBlockEntity.java",
-          "src/main/resources/data/uranium/loot_table/blocks/depositioncell.json",
-          "src/main/resources/assets/uranium/models/item/depositioncell.json",
-          "src/main/resources/assets/uranium/models/block/depositioncell.json"
+          "src/main/resources/assets/uranium/items/depositioncell.json",
+          "src/main/resources/data/uranium/loot_table/blocks/depositioncell.json"
         ]
       },
       "path": "~/machines/deposition_cell"
@@ -10754,9 +10987,9 @@
       "registry_name": "bitumen",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/bitumen.json",
           "src/main/java/net/mcreator/uranium/item/BitumenItem.java",
-          "src/main/resources/assets/uranium/items/bitumen.json"
+          "src/main/resources/assets/uranium/items/bitumen.json",
+          "src/main/resources/assets/uranium/models/item/bitumen.json"
         ]
       },
       "path": "~/minerais/polonium"
@@ -10769,12 +11002,12 @@
       "registry_name": "asphalt",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/asphalt.json",
-          "src/main/resources/data/uranium/loot_table/blocks/asphalt.json",
-          "src/main/resources/assets/uranium/blockstates/asphalt.json",
+          "src/main/resources/assets/uranium/models/block/asphalt.json",
           "src/main/resources/assets/uranium/models/item/asphalt.json",
+          "src/main/resources/assets/uranium/blockstates/asphalt.json",
           "src/main/java/net/mcreator/uranium/block/AsphaltBlock.java",
-          "src/main/resources/assets/uranium/models/block/asphalt.json"
+          "src/main/resources/data/uranium/loot_table/blocks/asphalt.json",
+          "src/main/resources/assets/uranium/items/asphalt.json"
         ]
       },
       "path": "~/minerais/polonium"
@@ -10787,13 +11020,13 @@
       "registry_name": "irradiationchannel",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/models/block/irradiationchannel.json",
           "src/main/resources/assets/uranium/items/irradiationchannel.json",
-          "src/main/java/net/mcreator/uranium/block/entity/IrradiationchannelBlockEntity.java",
+          "src/main/resources/assets/uranium/models/item/irradiationchannel.json",
           "src/main/java/net/mcreator/uranium/block/IrradiationchannelBlock.java",
           "src/main/resources/assets/uranium/blockstates/irradiationchannel.json",
-          "src/main/resources/data/uranium/loot_table/blocks/irradiationchannel.json",
-          "src/main/resources/assets/uranium/models/block/irradiationchannel.json",
-          "src/main/resources/assets/uranium/models/item/irradiationchannel.json"
+          "src/main/java/net/mcreator/uranium/block/entity/IrradiationchannelBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/irradiationchannel.json"
         ]
       },
       "path": "~/machines/irradiation_chanmber"
@@ -10806,9 +11039,9 @@
       "registry_name": "polonium_sword",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/polonium_sword.json",
           "src/main/java/net/mcreator/uranium/item/PoloniumSwordItem.java",
-          "src/main/resources/assets/uranium/items/polonium_sword.json"
+          "src/main/resources/assets/uranium/items/polonium_sword.json",
+          "src/main/resources/assets/uranium/models/item/polonium_sword.json"
         ]
       },
       "path": "~/minerais/polonium"
@@ -10821,9 +11054,9 @@
       "registry_name": "plasticsheet",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/plasticsheet.json",
+          "src/main/java/net/mcreator/uranium/item/PlasticsheetItem.java",
           "src/main/resources/assets/uranium/items/plasticsheet.json",
-          "src/main/java/net/mcreator/uranium/item/PlasticsheetItem.java"
+          "src/main/resources/assets/uranium/models/item/plasticsheet.json"
         ]
       },
       "path": "~/minerais/plastic"
@@ -10836,8 +11069,8 @@
       "registry_name": "irradiatedtarget",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/irradiatedtarget.json",
           "src/main/resources/assets/uranium/models/item/irradiatedtarget.json",
+          "src/main/resources/assets/uranium/items/irradiatedtarget.json",
           "src/main/java/net/mcreator/uranium/item/IrradiatedtargetItem.java"
         ]
       },
@@ -10875,13 +11108,13 @@
       "registry_name": "steamcracker",
       "metadata": {
         "files": [
+          "src/main/java/net/mcreator/uranium/block/entity/SteamcrackerBlockEntity.java",
           "src/main/resources/assets/uranium/models/item/steamcracker.json",
-          "src/main/resources/assets/uranium/models/block/steamcracker.json",
+          "src/main/resources/assets/uranium/blockstates/steamcracker.json",
+          "src/main/java/net/mcreator/uranium/block/SteamcrackerBlock.java",
           "src/main/resources/assets/uranium/items/steamcracker.json",
           "src/main/resources/data/uranium/loot_table/blocks/steamcracker.json",
-          "src/main/resources/assets/uranium/blockstates/steamcracker.json",
-          "src/main/java/net/mcreator/uranium/block/entity/SteamcrackerBlockEntity.java",
-          "src/main/java/net/mcreator/uranium/block/SteamcrackerBlock.java"
+          "src/main/resources/assets/uranium/models/block/steamcracker.json"
         ]
       },
       "path": "~/machines/Steamcraker"
@@ -10907,9 +11140,9 @@
       "registry_name": "geigercounter",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/geigercounter.json",
           "src/main/resources/assets/uranium/items/geigercounter.json",
-          "src/main/java/net/mcreator/uranium/item/GeigercounterItem.java"
+          "src/main/java/net/mcreator/uranium/item/GeigercounterItem.java",
+          "src/main/resources/assets/uranium/models/item/geigercounter.json"
         ]
       },
       "path": "~/minerais/plastic"
@@ -10922,9 +11155,9 @@
       "registry_name": "poloniumingot",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/poloniumingot.json",
+          "src/main/java/net/mcreator/uranium/item/PoloniumingotItem.java",
           "src/main/resources/assets/uranium/items/poloniumingot.json",
-          "src/main/java/net/mcreator/uranium/item/PoloniumingotItem.java"
+          "src/main/resources/assets/uranium/models/item/poloniumingot.json"
         ]
       },
       "path": "~/minerais/polonium"
@@ -10981,8 +11214,8 @@
       "registry_name": "steamcrackergui",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/client/gui/SteamcrackerguiScreen.java",
-          "src/main/java/net/mcreator/uranium/world/inventory/SteamcrackerguiMenu.java"
+          "src/main/java/net/mcreator/uranium/world/inventory/SteamcrackerguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/SteamcrackerguiScreen.java"
         ]
       },
       "path": "~/machines/Steamcraker"
@@ -11053,14 +11286,14 @@
       "registry_name": "teleporteur",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/teleporteur.json",
-          "src/main/java/net/mcreator/uranium/block/entity/TeleporteurBlockEntity.java",
-          "src/main/java/net/mcreator/uranium/block/TeleporteurBlock.java",
-          "src/main/resources/assets/uranium/models/item/teleporteur.json",
-          "src/main/resources/data/uranium/loot_table/blocks/teleporteur.json",
           "src/main/resources/assets/uranium/blockstates/teleporteur.json",
+          "src/main/resources/assets/uranium/models/block/teleporteur_0.json",
           "src/main/resources/assets/uranium/models/block/teleporteur.json",
-          "src/main/resources/assets/uranium/models/block/teleporteur_0.json"
+          "src/main/java/net/mcreator/uranium/block/TeleporteurBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/TeleporteurBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/teleporteur.json",
+          "src/main/resources/assets/uranium/items/teleporteur.json",
+          "src/main/resources/assets/uranium/models/item/teleporteur.json"
         ]
       },
       "path": "~/computing/teleporteur"
@@ -11100,13 +11333,13 @@
       "registry_name": "hotwaterextractor",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/entity/HotwaterextractorBlockEntity.java",
-          "src/main/resources/assets/uranium/models/item/hotwaterextractor.json",
-          "src/main/resources/data/uranium/loot_table/blocks/hotwaterextractor.json",
           "src/main/resources/assets/uranium/blockstates/hotwaterextractor.json",
+          "src/main/resources/assets/uranium/models/block/hotwaterextractor.json",
+          "src/main/resources/data/uranium/loot_table/blocks/hotwaterextractor.json",
           "src/main/java/net/mcreator/uranium/block/HotwaterextractorBlock.java",
+          "src/main/resources/assets/uranium/models/item/hotwaterextractor.json",
           "src/main/resources/assets/uranium/items/hotwaterextractor.json",
-          "src/main/resources/assets/uranium/models/block/hotwaterextractor.json"
+          "src/main/java/net/mcreator/uranium/block/entity/HotwaterextractorBlockEntity.java"
         ]
       },
       "path": "~/machines/Hot_Water_Extractor"
@@ -11119,13 +11352,13 @@
       "registry_name": "distillationcolumn",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/block/distillationcolumn.json",
-          "src/main/resources/assets/uranium/blockstates/distillationcolumn.json",
           "src/main/resources/assets/uranium/models/item/distillationcolumn.json",
-          "src/main/resources/data/uranium/loot_table/blocks/distillationcolumn.json",
-          "src/main/resources/assets/uranium/items/distillationcolumn.json",
           "src/main/java/net/mcreator/uranium/block/entity/DistillationcolumnBlockEntity.java",
-          "src/main/java/net/mcreator/uranium/block/DistillationcolumnBlock.java"
+          "src/main/resources/assets/uranium/items/distillationcolumn.json",
+          "src/main/resources/data/uranium/loot_table/blocks/distillationcolumn.json",
+          "src/main/resources/assets/uranium/blockstates/distillationcolumn.json",
+          "src/main/java/net/mcreator/uranium/block/DistillationcolumnBlock.java",
+          "src/main/resources/assets/uranium/models/block/distillationcolumn.json"
         ]
       },
       "path": "~/machines/distillation"
@@ -11211,9 +11444,9 @@
       "registry_name": "polonium_axe",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/polonium_axe.json",
+          "src/main/java/net/mcreator/uranium/item/PoloniumAxeItem.java",
           "src/main/resources/assets/uranium/models/item/polonium_axe.json",
-          "src/main/java/net/mcreator/uranium/item/PoloniumAxeItem.java"
+          "src/main/resources/assets/uranium/items/polonium_axe.json"
         ]
       },
       "path": "~/minerais/polonium"
@@ -11226,12 +11459,12 @@
       "registry_name": "poloniumblock",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/poloniumblock.json",
           "src/main/resources/assets/uranium/items/poloniumblock.json",
-          "src/main/resources/data/uranium/loot_table/blocks/poloniumblock.json",
-          "src/main/resources/assets/uranium/blockstates/poloniumblock.json",
           "src/main/java/net/mcreator/uranium/block/PoloniumblockBlock.java",
-          "src/main/resources/assets/uranium/models/block/poloniumblock.json"
+          "src/main/resources/assets/uranium/models/item/poloniumblock.json",
+          "src/main/resources/assets/uranium/blockstates/poloniumblock.json",
+          "src/main/resources/assets/uranium/models/block/poloniumblock.json",
+          "src/main/resources/data/uranium/loot_table/blocks/poloniumblock.json"
         ]
       },
       "path": "~/minerais/polonium"
@@ -11244,17 +11477,17 @@
       "registry_name": "polonium_armor",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/equipment/polonium_armor.json",
+          "src/main/resources/assets/uranium/items/polonium_armor_helmet.json",
           "src/main/java/net/mcreator/uranium/item/PoloniumArmorItem.java",
           "src/main/resources/assets/uranium/models/item/polonium_armor_boots.json",
-          "src/main/resources/assets/uranium/equipment/polonium_armor.json",
-          "src/main/resources/assets/uranium/models/item/polonium_armor_helmet.json",
-          "src/main/resources/assets/uranium/models/item/polonium_armor_leggings.json",
-          "src/main/java/net/mcreator/uranium/client/renderer/item/PoloniumArmorArmor.java",
-          "src/main/resources/assets/uranium/items/polonium_armor_boots.json",
-          "src/main/resources/assets/uranium/items/polonium_armor_helmet.json",
-          "src/main/resources/assets/uranium/models/item/polonium_armor_chestplate.json",
           "src/main/resources/assets/uranium/items/polonium_armor_chestplate.json",
-          "src/main/resources/assets/uranium/items/polonium_armor_leggings.json"
+          "src/main/resources/assets/uranium/items/polonium_armor_leggings.json",
+          "src/main/resources/assets/uranium/models/item/polonium_armor_chestplate.json",
+          "src/main/resources/assets/uranium/items/polonium_armor_boots.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/item/PoloniumArmorArmor.java",
+          "src/main/resources/assets/uranium/models/item/polonium_armor_leggings.json",
+          "src/main/resources/assets/uranium/models/item/polonium_armor_helmet.json"
         ]
       },
       "path": "~/minerais/polonium"
@@ -11299,15 +11532,15 @@
       "registry_name": "bismuthiniteore",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/worldgen/placed_feature/bismuthiniteore.json",
           "src/main/resources/data/uranium/loot_table/blocks/bismuthiniteore.json",
           "src/main/java/net/mcreator/uranium/block/BismuthiniteoreBlock.java",
-          "src/main/resources/assets/uranium/blockstates/bismuthiniteore.json",
           "src/main/resources/data/uranium/worldgen/configured_feature/bismuthiniteore.json",
-          "src/main/resources/assets/uranium/models/block/bismuthiniteore.json",
           "src/main/resources/assets/uranium/models/item/bismuthiniteore.json",
-          "src/main/resources/data/uranium/neoforge/biome_modifier/bismuthiniteore_biome_modifier.json",
-          "src/main/resources/assets/uranium/items/bismuthiniteore.json"
+          "src/main/resources/assets/uranium/items/bismuthiniteore.json",
+          "src/main/resources/assets/uranium/models/block/bismuthiniteore.json",
+          "src/main/resources/assets/uranium/blockstates/bismuthiniteore.json",
+          "src/main/resources/data/uranium/worldgen/placed_feature/bismuthiniteore.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/bismuthiniteore_biome_modifier.json"
         ]
       },
       "path": "~/minerais/polonium"
@@ -11365,9 +11598,9 @@
       "registry_name": "pepellets",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/models/item/pepellets.json",
           "src/main/java/net/mcreator/uranium/item/PepelletsItem.java",
-          "src/main/resources/assets/uranium/items/pepellets.json",
-          "src/main/resources/assets/uranium/models/item/pepellets.json"
+          "src/main/resources/assets/uranium/items/pepellets.json"
         ]
       },
       "path": "~/minerais/plastic"
@@ -11470,8 +11703,8 @@
       "registry_name": "polymerizationreactorgui",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/client/gui/PolymerizationreactorguiScreen.java",
-          "src/main/java/net/mcreator/uranium/world/inventory/PolymerizationreactorguiMenu.java"
+          "src/main/java/net/mcreator/uranium/world/inventory/PolymerizationreactorguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/PolymerizationreactorguiScreen.java"
         ]
       },
       "path": "~/machines/polymerizaion"
@@ -11614,8 +11847,8 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/models/item/encoded_pattern.json",
-          "src/main/java/net/mcreator/uranium/item/EncodedPatternItem.java",
-          "src/main/resources/assets/uranium/items/encoded_pattern.json"
+          "src/main/resources/assets/uranium/items/encoded_pattern.json",
+          "src/main/java/net/mcreator/uranium/item/EncodedPatternItem.java"
         ]
       },
       "path": "~/computing/stockage/objets"
@@ -11641,12 +11874,12 @@
       "registry_name": "crafting_assembler",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/CraftingAssemblerBlock.java",
-          "src/main/resources/data/uranium/loot_table/blocks/crafting_assembler.json",
-          "src/main/resources/assets/uranium/models/item/crafting_assembler.json",
-          "src/main/resources/assets/uranium/blockstates/crafting_assembler.json",
           "src/main/java/net/mcreator/uranium/block/entity/CraftingAssemblerBlockEntity.java",
+          "src/main/resources/assets/uranium/models/item/crafting_assembler.json",
+          "src/main/java/net/mcreator/uranium/block/CraftingAssemblerBlock.java",
           "src/main/resources/assets/uranium/items/crafting_assembler.json",
+          "src/main/resources/assets/uranium/blockstates/crafting_assembler.json",
+          "src/main/resources/data/uranium/loot_table/blocks/crafting_assembler.json",
           "src/main/resources/assets/uranium/models/block/crafting_assembler.json"
         ]
       },
@@ -11673,9 +11906,9 @@
       "registry_name": "blank_pattern",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/blank_pattern.json",
+          "src/main/resources/assets/uranium/models/item/blank_pattern.json",
           "src/main/java/net/mcreator/uranium/item/BlankPatternItem.java",
-          "src/main/resources/assets/uranium/models/item/blank_pattern.json"
+          "src/main/resources/assets/uranium/items/blank_pattern.json"
         ]
       },
       "path": "~/computing/stockage/objets"
@@ -11778,13 +12011,13 @@
       "registry_name": "pattern_encoder",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/PatternEncoderBlock.java",
-          "src/main/java/net/mcreator/uranium/block/entity/PatternEncoderBlockEntity.java",
-          "src/main/resources/assets/uranium/items/pattern_encoder.json",
-          "src/main/resources/assets/uranium/blockstates/pattern_encoder.json",
           "src/main/resources/assets/uranium/models/block/pattern_encoder.json",
           "src/main/resources/assets/uranium/models/item/pattern_encoder.json",
-          "src/main/resources/data/uranium/loot_table/blocks/pattern_encoder.json"
+          "src/main/java/net/mcreator/uranium/block/PatternEncoderBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/PatternEncoderBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/pattern_encoder.json",
+          "src/main/resources/assets/uranium/blockstates/pattern_encoder.json",
+          "src/main/resources/assets/uranium/items/pattern_encoder.json"
         ]
       },
       "path": "~/computing/stockage/blocs"
@@ -11813,8 +12046,8 @@
       "metadata": {
         "files": [
           "src/main/java/net/mcreator/uranium/item/ElectricMotorItem.java",
-          "src/main/resources/assets/uranium/models/item/electric_motor.json",
-          "src/main/resources/assets/uranium/items/electric_motor.json"
+          "src/main/resources/assets/uranium/items/electric_motor.json",
+          "src/main/resources/assets/uranium/models/item/electric_motor.json"
         ]
       },
       "path": "~/computing"
@@ -11855,9 +12088,9 @@
       "registry_name": "copper_coil",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/copper_coil.json",
           "src/main/resources/assets/uranium/items/copper_coil.json",
-          "src/main/java/net/mcreator/uranium/item/CopperCoilItem.java"
+          "src/main/java/net/mcreator/uranium/item/CopperCoilItem.java",
+          "src/main/resources/assets/uranium/models/item/copper_coil.json"
         ]
       },
       "path": "~/computing"
@@ -11871,8 +12104,8 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/items/circuit_board.json",
-          "src/main/resources/assets/uranium/models/item/circuit_board.json",
-          "src/main/java/net/mcreator/uranium/item/CircuitBoardItem.java"
+          "src/main/java/net/mcreator/uranium/item/CircuitBoardItem.java",
+          "src/main/resources/assets/uranium/models/item/circuit_board.json"
         ]
       },
       "path": "~/computing"
@@ -11885,9 +12118,9 @@
       "registry_name": "control_unit",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/control_unit.json",
+          "src/main/java/net/mcreator/uranium/item/ControlUnitItem.java",
           "src/main/resources/assets/uranium/items/control_unit.json",
-          "src/main/java/net/mcreator/uranium/item/ControlUnitItem.java"
+          "src/main/resources/assets/uranium/models/item/control_unit.json"
         ]
       },
       "path": "~/computing"
@@ -11900,9 +12133,9 @@
       "registry_name": "radiation_shield",
       "metadata": {
         "files": [
+          "src/main/java/net/mcreator/uranium/item/RadiationShieldItem.java",
           "src/main/resources/assets/uranium/models/item/radiation_shield.json",
-          "src/main/resources/assets/uranium/items/radiation_shield.json",
-          "src/main/java/net/mcreator/uranium/item/RadiationShieldItem.java"
+          "src/main/resources/assets/uranium/items/radiation_shield.json"
         ]
       },
       "path": "~/computing"
@@ -11930,9 +12163,9 @@
       "registry_name": "heat_sink",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/heat_sink.json",
+          "src/main/resources/assets/uranium/items/heat_sink.json",
           "src/main/java/net/mcreator/uranium/item/HeatSinkItem.java",
-          "src/main/resources/assets/uranium/items/heat_sink.json"
+          "src/main/resources/assets/uranium/models/item/heat_sink.json"
         ]
       },
       "path": "~/computing"
@@ -11945,9 +12178,9 @@
       "registry_name": "capacitor",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/capacitor.json",
+          "src/main/resources/assets/uranium/models/item/capacitor.json",
           "src/main/java/net/mcreator/uranium/item/CapacitorItem.java",
-          "src/main/resources/assets/uranium/models/item/capacitor.json"
+          "src/main/resources/assets/uranium/items/capacitor.json"
         ]
       },
       "path": "~/computing"
@@ -11975,8 +12208,8 @@
       "registry_name": "hydraulic_piston",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/HydraulicPistonItem.java",
           "src/main/resources/assets/uranium/models/item/hydraulic_piston.json",
+          "src/main/java/net/mcreator/uranium/item/HydraulicPistonItem.java",
           "src/main/resources/assets/uranium/items/hydraulic_piston.json"
         ]
       },
@@ -12054,6 +12287,97 @@
         "ground_zero"
       ],
       "category": "music"
+    },
+    {
+      "name": "uriel_phase1",
+      "files": [
+        "uriel_phase1"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "uriel_phase2",
+      "files": [
+        "uriel_phase2"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "uriel_phase3",
+      "files": [
+        "uriel_phase3"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "uriel_phase4",
+      "files": [
+        "uriel_phase4"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "uriel_intro",
+      "files": [
+        "uriel_intro"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "uriel_to2",
+      "files": [
+        "uriel_to2"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "uriel_to3",
+      "files": [
+        "uriel_to3"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "uriel_to4",
+      "files": [
+        "uriel_to4"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "uriel_judgment",
+      "files": [
+        "uriel_judgment"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "uriel_requiem",
+      "files": [
+        "uriel_requiem"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "uriel_judgment1",
+      "files": [
+        "uriel_judgment1"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "uriel_judgment3",
+      "files": [
+        "uriel_judgment3"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "uriel_judgment4",
+      "files": [
+        "uriel_judgment4"
+      ],
+      "category": "music"
     }
   ],
   "tag_elements": {
@@ -12113,7 +12437,15 @@
       "~PoloniumSword@CUSTOM:PoloniumSword",
       "~UraniumSword@CUSTOM:UraniumSword",
       "~VaelkorGreatsword@CUSTOM:VaelkorGreatsword",
-      "~SlotinScrewdriver@CUSTOM:SlotinScrewdriver"
+      "~SlotinScrewdriver@CUSTOM:SlotinScrewdriver",
+      "~FiatLux@CUSTOM:FiatLux"
+    ],
+    "BLOCKS:minecraft:overworld_carver_replaceables": [
+      "~Radioactivewasteland@Blocks.DIRT#0",
+      "~Radioactivewasteland@Blocks.GRASS",
+      "~Empyrean@Blocks.GRAVEL",
+      "~Empyrean@Blocks.AIR",
+      "~Empyrean@Blocks.STONE#0"
     ],
     "BLOCKS:minecraft:mineable/pickaxe": [
       "~PatternEncoder@CUSTOM:PatternEncoder",
@@ -12217,13 +12549,6 @@
       "~Rawuranium@CUSTOM:Rawuranium",
       "~Centrifuge@CUSTOM:Centrifuge",
       "~CriticalAssembly@CUSTOM:CriticalAssembly"
-    ],
-    "BLOCKS:minecraft:overworld_carver_replaceables": [
-      "~Radioactivewasteland@Blocks.DIRT#0",
-      "~Radioactivewasteland@Blocks.GRASS",
-      "~GroundZero@Blocks.GRAVEL",
-      "~GroundZero@Blocks.AIR",
-      "~GroundZero@Blocks.STONE#0"
     ],
     "BLOCKS:minecraft:needs_iron_tool": [
       "~Shaper@CUSTOM:Shaper",
@@ -12857,31 +13182,51 @@
       "advancements.adv_rufus.title": "The Core Sleeps",
       "advancements.adv_rufus.descr": "Defeat Rufus, the Demon Core",
       "biome.uranium.ashen_plain": "Ashen Plain",
-      "item.uranium.critical_assembly": "Critical Assembly"
+      "item.uranium.critical_assembly": "Critical Assembly",
+      "entity.uranium.uriel": "Uriel, the First Light",
+      "item.uranium.uriel_spawn_egg": "Uriel, the First Light Spawn Egg",
+      "item.uranium.trinitite.description_0": "Desert sand, turned to glass",
+      "item.uranium.trinitite.description_1": "by the first light.",
+      "item.uranium.trinitite": "Trinitite",
+      "item.uranium.halo_of_trinity.description_0": "Right click: rise to the Empyrean,",
+      "item.uranium.halo_of_trinity.description_1": "with everyone standing around you.",
+      "item.uranium.halo_of_trinity.description_2": "Right click again to come back.",
+      "item.uranium.halo_of_trinity": "Halo of Trinity",
+      "item.uranium.wings_of_uriel.description_0": "Worn in place of the chestplate.",
+      "item.uranium.wings_of_uriel.description_1": "You can fly.",
+      "item.uranium.wings_of_uriel": "Wings of Uriel",
+      "item.uranium.fiat_lux.description_0": "Right click: crescent of light",
+      "item.uranium.fiat_lux.description_1": "Sneak + right click: judgment (10 s cooldown)",
+      "item.uranium.fiat_lux": "Fiat Lux",
+      "advancements.adv_halo_of_trinity.title": "Batter My Heart",
+      "advancements.adv_halo_of_trinity.descr": "Forge the Halo of Trinity",
+      "advancements.adv_uriel.title": "The Last Light",
+      "advancements.adv_uriel.descr": "Defeat Uriel, the First Light",
+      "biome.uranium.empyrean_void": "Empyrean Void"
     }
   },
   "metadata": {
     "files": [
-      "src/main/java/net/mcreator/uranium/init/UraniumModFluids.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModFluidTypes.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModFluids.java",
+      "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModMenus.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModScreens.java",
-      "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModKeyMappings.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlocks.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlockEntities.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModItems.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntityRenderers.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntities.java",
-      "src/main/resources/META-INF/neoforge.mods.toml",
-      "src/main/resources/pack.mcmeta",
-      "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
-      "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
-      "src/main/java/net/mcreator/uranium/UraniumMod.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModSounds.java",
       "src/main/resources/META-INF/accesstransformer.cfg",
+      "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
+      "src/main/resources/META-INF/neoforge.mods.toml",
       "src/main/resources/assets/uranium/sounds.json",
-      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java"
+      "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
+      "src/main/resources/pack.mcmeta",
+      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java",
+      "src/main/java/net/mcreator/uranium/UraniumMod.java"
     ]
   },
   "foldersRoot": {
@@ -13139,6 +13484,10 @@
           },
           {
             "name": "demon_core",
+            "children": []
+          },
+          {
+            "name": "uriel",
             "children": []
           }
         ]
