@@ -1,6 +1,7 @@
 package net.mcreator.uranium.entity;
 
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -23,17 +24,15 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.Identifier;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.BlockPos;
+
 import net.mcreator.uranium.procedures.LampMothDustProcedure;
 import net.mcreator.uranium.init.UraniumModEntities;
-import net.minecraft.nbt.Tag;
-import net.minecraft.network.syncher.EntityDataAccessor;
 
 public class LampMothEntity extends PathfinderMob {
-
 	public static final EntityDataAccessor<Integer> DATA_attack = SynchedEntityData.defineId(LampMothEntity.class, EntityDataSerializers.INT);
-
 	public final AnimationState animationState0 = new AnimationState();
 	public final AnimationState animationState1 = new AnimationState();
 
@@ -41,9 +40,7 @@ public class LampMothEntity extends PathfinderMob {
 		super(type, world);
 		xpReward = 2;
 		setNoAi(false);
-
 		this.moveControl = new FlyingMoveControl(this, 10, true);
-
 	}
 
 	@Override
@@ -75,7 +72,6 @@ public class LampMothEntity extends PathfinderMob {
 
 	@Override
 	public boolean causeFallDamage(double l, float d, DamageSource source) {
-
 		return false;
 	}
 
@@ -103,7 +99,6 @@ public class LampMothEntity extends PathfinderMob {
 	@Override
 	public void tick() {
 		super.tick();
-
 		if (this.level().isClientSide()) {
 			this.animationState0.animateWhen(true, this.tickCount);
 			this.animationState1.animateWhen(LampMothDustProcedure.execute(this), this.tickCount);
@@ -141,12 +136,8 @@ public class LampMothEntity extends PathfinderMob {
 		builder = builder.add(Attributes.ARMOR, 0);
 		builder = builder.add(Attributes.ATTACK_DAMAGE, 1);
 		builder = builder.add(Attributes.FOLLOW_RANGE, 20);
-
 		builder = builder.add(Attributes.STEP_HEIGHT, 1);
-
 		builder = builder.add(Attributes.FLYING_SPEED, 0.2);
-
 		return builder;
 	}
-
 }

@@ -1,8 +1,8 @@
 package net.mcreator.uranium.procedures;
 
 import net.minecraft.world.entity.Entity;
+
 import net.mcreator.uranium.entity.WormwoodBoarEntity;
-import net.neoforged.bus.api.Event;
 
 public class WormwoodBoarChargeProcedure {
 	public static boolean execute(Entity entity) {

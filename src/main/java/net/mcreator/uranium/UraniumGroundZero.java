@@ -553,7 +553,7 @@ public final class UraniumGroundZero {
     // ================================================================== client : ciel, brume, faille, effets de Rufus
     @EventBusSubscriber(modid = UraniumBosses.MODID, value = Dist.CLIENT)
     public static final class Client {
-        static final int[] TINT = {0x2E9BFF, 0xA04CFF, 0xFF2434};
+        static final int[] TINT = {0x2E9BFF, 0xA04CFF, 0xFF2434, 0x9FDCFF};
         static float r = 0x2E / 255f, g = 0x9B / 255f, b = 1, power;
         static int lightning = -99, nextLightning = 200;
         static double boltAz, boltSeed;
@@ -574,11 +574,11 @@ public final class UraniumGroundZero {
         static void tick() {
             if (!here()) return;
             Mob m = boss();
-            int ph = m == null ? 0 : UraniumBosses.phase(m), c = TINT[Mth.clamp(ph - 1, 0, 2)];
+            int ph = m == null ? 0 : UraniumBosses.phase(m), c = TINT[Mth.clamp(ph - 1, 0, 3)];
             r += ((c >> 16 & 255) / 255f - r) * 0.06f;
             g += ((c >> 8 & 255) / 255f - g) * 0.06f;
             b += ((c & 255) / 255f - b) * 0.06f;
-            float want = ph <= 0 ? 0 : ph == 1 ? 0.35f : ph == 2 ? 0.7f : 1;
+            float want = ph <= 0 ? 0 : ph == 1 ? 0.35f : ph == 2 ? 0.7f : ph == 3 ? 1 : 1.35f;
             power += (want - power) * 0.04f;
             int clock = UraniumBosses.Client.clock;
             if (clock > nextLightning) {

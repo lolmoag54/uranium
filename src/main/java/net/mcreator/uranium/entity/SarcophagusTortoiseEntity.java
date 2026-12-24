@@ -1,6 +1,7 @@
 package net.mcreator.uranium.entity;
 
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -13,13 +14,7 @@ import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.SpawnPlacementTypes;
-import net.minecraft.world.entity.PathfinderMob;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.AnimationState;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.tags.BlockTags;
@@ -28,18 +23,16 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.Identifier;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.BlockPos;
+
 import net.mcreator.uranium.procedures.SarcophagusTortoiseTuckProcedure;
 import net.mcreator.uranium.procedures.SarcophagusTortoiseAttackStompProcedure;
 import net.mcreator.uranium.init.UraniumModEntities;
-import net.minecraft.nbt.Tag;
-import net.minecraft.network.syncher.EntityDataAccessor;
 
 public class SarcophagusTortoiseEntity extends PathfinderMob {
-
 	public static final EntityDataAccessor<Integer> DATA_attack = SynchedEntityData.defineId(SarcophagusTortoiseEntity.class, EntityDataSerializers.INT);
-
 	public final AnimationState animationState0 = new AnimationState();
 	public final AnimationState animationState2 = new AnimationState();
 	public final AnimationState animationState3 = new AnimationState();
@@ -48,9 +41,7 @@ public class SarcophagusTortoiseEntity extends PathfinderMob {
 		super(type, world);
 		xpReward = 12;
 		setNoAi(false);
-
 		setPersistenceRequired();
-
 	}
 
 	@Override
@@ -62,12 +53,10 @@ public class SarcophagusTortoiseEntity extends PathfinderMob {
 	@Override
 	protected void registerGoals() {
 		super.registerGoals();
-
 		this.goalSelector.addGoal(1, new FloatGoal(this));
 		this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 0.8));
 		this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, (float) 8));
 		this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
-
 	}
 
 	@Override
@@ -119,7 +108,6 @@ public class SarcophagusTortoiseEntity extends PathfinderMob {
 	@Override
 	public void tick() {
 		super.tick();
-
 		if (this.level().isClientSide()) {
 			this.animationState0.animateWhen(true, this.tickCount);
 			this.animationState2.animateWhen(SarcophagusTortoiseAttackStompProcedure.execute(this), this.tickCount);
@@ -150,12 +138,8 @@ public class SarcophagusTortoiseEntity extends PathfinderMob {
 		builder = builder.add(Attributes.ARMOR, 12);
 		builder = builder.add(Attributes.ATTACK_DAMAGE, 10);
 		builder = builder.add(Attributes.FOLLOW_RANGE, 20);
-
 		builder = builder.add(Attributes.STEP_HEIGHT, 1);
-
 		builder = builder.add(Attributes.KNOCKBACK_RESISTANCE, 1);
-
 		return builder;
 	}
-
 }

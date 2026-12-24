@@ -1,8 +1,8 @@
 package net.mcreator.uranium.procedures;
 
 import net.minecraft.world.entity.Entity;
+
 import net.mcreator.uranium.entity.VesperEntity;
-import net.neoforged.bus.api.Event;
 
 public class VesperAttackVialsProcedure {
 	public static boolean execute(Entity entity) {

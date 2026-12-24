@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.ArmorModelSet;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.HumanoidModel;
+
 import net.mcreator.uranium.entity.UrielEntity;
 
 public class UrielRenderer extends HumanoidMobRenderer<UrielEntity, HumanoidRenderState, HumanoidModel<HumanoidRenderState>> {

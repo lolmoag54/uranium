@@ -3,6 +3,7 @@ package net.mcreator.uranium.entity;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.common.NeoForgeMod;
+
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -24,26 +25,21 @@ import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.Tag;
-import net.minecraft.network.syncher.EntityDataAccessor;
 
 public class UrielEntity extends Monster {
-
 	public static final EntityDataAccessor<Integer> DATA_attack = SynchedEntityData.defineId(UrielEntity.class, EntityDataSerializers.INT);
 	public static final EntityDataAccessor<Integer> DATA_phase = SynchedEntityData.defineId(UrielEntity.class, EntityDataSerializers.INT);
 	public static final EntityDataAccessor<Integer> DATA_poise = SynchedEntityData.defineId(UrielEntity.class, EntityDataSerializers.INT);
-
 	private final ServerBossEvent bossInfo = new ServerBossEvent(Mth.createInsecureUUID(this.random), this.getDisplayName(), ServerBossEvent.BossBarColor.YELLOW, ServerBossEvent.BossBarOverlay.PROGRESS);
 
 	public UrielEntity(EntityType<UrielEntity> type, Level world) {
 		super(type, world);
 		xpReward = 0;
 		setNoAi(false);
-
 		setPersistenceRequired();
-
 	}
 
 	@Override
@@ -166,12 +162,8 @@ public class UrielEntity extends Monster {
 		builder = builder.add(Attributes.ARMOR, 0);
 		builder = builder.add(Attributes.ATTACK_DAMAGE, 24);
 		builder = builder.add(Attributes.FOLLOW_RANGE, 96);
-
 		builder = builder.add(Attributes.STEP_HEIGHT, 1.5);
-
 		builder = builder.add(Attributes.KNOCKBACK_RESISTANCE, 1);
-
 		return builder;
 	}
-
 }

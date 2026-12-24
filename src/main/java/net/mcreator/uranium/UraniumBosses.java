@@ -93,7 +93,7 @@ import net.minecraft.world.phys.Vec3;
  * Boss du mod (2026-12-22, demande de Paul : « un boss avec des attaques stylees, un peu comme un boss d'Elden Ring »).
  * Element MCreator « Code personnalise » verrouille.
  *
- * Six boss, tous de vrais elements MCreator (modele, texture, PV, animations modifiables dans MCreator) :
+ * Cinq boss, tous de vrais elements MCreator (modele, texture, PV, animations modifiables dans MCreator) :
  *  - Vaelkor (element Vaelkor) : fin du systeme Uranium, ouvre Plastics.  Objet d'invocation : meltdown_sigil.
  *  - Donar, the Thorium Thunderer (element Thoriumboss, remplace le Lien Thorium-Uranium) : fin du Thorium. Objet d'invocation : fusion_beacon. Combat dans UraniumDonar.
  *  - Orlogar, the Radium Clockmaker (element Orlogar) : fin du systeme Radium, ouvre Polonium. Objet d'invocation : winding_key. Combat dans UraniumOrlogar.
@@ -130,7 +130,7 @@ public final class UraniumBosses {
     // ------------------------------------------------------------------ effets envoyes au client
     static final int RING = 0, CIRCLE = 1, LINE = 2, PILLAR = 3, BEAM = 4, SPHERE = 5, SHAKE = 6, TITLE = 7, RAYS = 8, IMPLODE = 9, FLASH = 10, ROTOR = 11, SECTOR = 12, LIFT = 13, ANCHOR = 14, BLACKOUT = 15, BOLT = 16, CLOUD = 17;
     /** Effets d'Uriel : plume lancee, epee de lumiere, aureole, arret du temps, compte a rebours, main qui saisit. */
-    static final int QUILL = 18, SWORD = 19, HALO = 20, STOP = 21, COUNT = 22, HAND = 23;
+    static final int QUILL = 20, SWORD = 21, HALO = 22, STOP = 23, COUNT = 24, HAND = 25;
 
     public record Fx(int kind, double x, double y, double z, float a, float b, float c, int dur, int color) implements CustomPacketPayload {
         public static final Type<Fx> TYPE = new Type<>(Identifier.fromNamespaceAndPath(MODID, "boss_fx"));
@@ -172,6 +172,8 @@ public final class UraniumBosses {
         return e instanceof VaelkorEntity v ? v.getEntityData().get(VaelkorEntity.DATA_attack) : e instanceof ThoriumbossEntity t ? t.getEntityData().get(ThoriumbossEntity.DATA_attack) : e instanceof DemonCoreEntity d ? d.getEntityData().get(DemonCoreEntity.DATA_attack) : e instanceof OrlogarEntity o ? o.getEntityData().get(OrlogarEntity.DATA_attack) : e instanceof VesperEntity p ? p.getEntityData().get(VesperEntity.DATA_attack) : e instanceof UrielEntity u ? u.getEntityData().get(UrielEntity.DATA_attack) : 0;
     }
 
+    /** Numero de l'attaque « mort » d'un boss (utilisable des deux cotes). */
+    static int fightDeath(Entity e) { return e instanceof DemonCoreEntity ? UraniumRufus.DEATH : DEATH; }
     static int phase(Entity e) {
         return e instanceof VaelkorEntity v ? v.getEntityData().get(VaelkorEntity.DATA_phase) : e instanceof ThoriumbossEntity t ? t.getEntityData().get(ThoriumbossEntity.DATA_phase) : e instanceof DemonCoreEntity d ? d.getEntityData().get(DemonCoreEntity.DATA_phase) : e instanceof OrlogarEntity o ? o.getEntityData().get(OrlogarEntity.DATA_phase) : e instanceof VesperEntity p ? p.getEntityData().get(VesperEntity.DATA_phase) : e instanceof UrielEntity u ? u.getEntityData().get(UrielEntity.DATA_phase) : 0;
     }
@@ -185,8 +187,8 @@ public final class UraniumBosses {
         else if (e instanceof ThoriumbossEntity t) t.getEntityData().set(which == 0 ? ThoriumbossEntity.DATA_attack : which == 1 ? ThoriumbossEntity.DATA_phase : ThoriumbossEntity.DATA_poise, val);
         else if (e instanceof DemonCoreEntity d) d.getEntityData().set(which == 0 ? DemonCoreEntity.DATA_attack : which == 1 ? DemonCoreEntity.DATA_phase : DemonCoreEntity.DATA_poise, val);
         else if (e instanceof OrlogarEntity o) o.getEntityData().set(which == 0 ? OrlogarEntity.DATA_attack : which == 1 ? OrlogarEntity.DATA_phase : OrlogarEntity.DATA_poise, val);
-        else if (e instanceof UrielEntity u) u.getEntityData().set(which == 0 ? UrielEntity.DATA_attack : which == 1 ? UrielEntity.DATA_phase : UrielEntity.DATA_poise, val);
         else if (e instanceof VesperEntity p) p.getEntityData().set(which == 0 ? VesperEntity.DATA_attack : which == 1 ? VesperEntity.DATA_phase : VesperEntity.DATA_poise, val);
+        else if (e instanceof UrielEntity u) u.getEntityData().set(which == 0 ? UrielEntity.DATA_attack : which == 1 ? UrielEntity.DATA_phase : UrielEntity.DATA_poise, val);
     }
 
     static Item item(String id) { return BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MODID, id)); }
@@ -404,7 +406,11 @@ public final class UraniumBosses {
         Vec3 pos() { return b.position(); }
         float yaw() { return b.getYRot(); }
         double dist() { return target == null ? 99 : Math.max(0, Math.sqrt(b.distanceToSqr(target.getX(), b.getY(), target.getZ()))); }
-        int color() { return poise(b) < 0 ? 0x7A5AA8 : two ? ORANGE : GREEN; }
+        int color() { return poise(b) < 0 ? 0x7A5AA8 : UraniumFury.hue(this); }
+        /** Duree d'une attaque ; les nouvelles (UraniumFury) lisent celle de leur animation. */
+        int len(int a) { return UraniumFury.mine(this, a) ? UraniumFury.length(this, a) : length(a); }
+        boolean shielded() { return untouchable() || atk == UraniumFury.last(this); }
+        void act() { if (UraniumFury.mine(this, atk)) UraniumFury.run(this); else run(); }
 
         void set(int a) {
             atk = a;
@@ -468,6 +474,7 @@ public final class UraniumBosses {
             if (sinceHit > 80 && poise > 0) poise = Math.max(0, poise - 0.35f);
             data(b, 2, (int) poise);
             tickWaves();
+            UraniumFury.tick(this);
             findTarget();
             if (phase(b) == 0) {
                 data(b, 1, 1);
@@ -479,11 +486,13 @@ public final class UraniumBosses {
                 return;
             }
             if (atk == 0) {
-                if (!two && b.getHealth() <= b.getMaxHealth() * 0.5f) set(phaseId());
+                float hp = b.getHealth() / b.getMaxHealth();
+                if (!two && hp <= 0.66f) set(phaseId());
+                else if (phase(b) == 2 && hp <= 0.33f) set(UraniumFury.LAST);
                 else prowl();
             } else {
-                run();
-                if (atk != 0 && atk != deathId() && t >= length(atk)) end(two ? 6 + rnd.nextInt(12) : 16 + rnd.nextInt(18));
+                act();
+                if (atk != 0 && atk != deathId() && t >= len(atk)) end(phase(b) >= 3 ? 3 + rnd.nextInt(8) : two ? 6 + rnd.nextInt(11) : 13 + rnd.nextInt(16));
             }
             b.setYBodyRot(b.getYRot());
             b.setYHeadRot(b.getYRot());
@@ -539,7 +548,7 @@ public final class UraniumBosses {
             double d = dist();
             boolean see = b.hasLineOfSight(target);
             if (see) face(14);
-            if (d > 5.5 || !see) b.getNavigation().moveTo(target, two ? 1.25 : 1.0);
+            if (d > 5.5 || !see) b.getNavigation().moveTo(target, phase(b) >= 3 ? 1.38 : two ? 1.25 : 1.0);
             else {
                 b.getNavigation().stop();
                 if (rnd.nextInt(30) == 0) strafe = -strafe;
@@ -547,7 +556,7 @@ public final class UraniumBosses {
                 double s = 0.10 * strafe, k = d < 3 ? -0.10 : d > 4.2 ? 0.07 : 0;
                 if (b.onGround()) b.setDeltaMovement(-f.z * s + f.x * k, b.getDeltaMovement().y, f.x * s + f.z * k);
             }
-            if (--cooldown <= 0 && (see || rnd.nextInt(40) == 0)) choose(d);
+            if (--cooldown <= 0 && (see || rnd.nextInt(40) == 0) && !UraniumFury.choose(this, d)) choose(d);
         }
 
         int pick(int... idWeight) {
@@ -618,7 +627,7 @@ public final class UraniumBosses {
             float eff = amount <= SOFT_CAP ? amount : SOFT_CAP + (amount - SOFT_CAP) * OVER;
             boolean open = atk == staggerId();
             if (open) eff *= STAGGER_BONUS;
-            else if (!untouchable()) {
+            else if (!shielded()) {
                 poise += (POISE_BASE + eff * POISE_PER_DMG) * poiseFactor();
                 sinceHit = 0;
                 if (poise >= 100) breakPosture();
@@ -1136,7 +1145,7 @@ public final class UraniumBosses {
         Fight f = fight((Mob) b);
         f.l = (ServerLevel) b.level();
         if (poise(b) < 0) { e.setCanceled(true); return; } // les ombres ne craignent rien
-        if (f.untouchable() || e.getSource().is(DamageTypeTags.IS_FALL) || e.getSource().is(DamageTypeTags.IS_DROWNING) || e.getSource().is(DamageTypeTags.IS_FIRE) || (e.getSource().getEntity() == null && e.getAmount() < 1000)) {
+        if (f.shielded() || e.getSource().is(DamageTypeTags.IS_FALL) || e.getSource().is(DamageTypeTags.IS_DROWNING) || e.getSource().is(DamageTypeTags.IS_FIRE) || (e.getSource().getEntity() == null && e.getAmount() < 1000)) {
             e.setCanceled(true);
             return;
         }
@@ -1335,18 +1344,18 @@ public final class UraniumBosses {
                         return "rufus_requiem";
                     }
                     if (x.getValue().atk == UraniumRufus.INTRO && x.getValue().since < 88) return "";
-                    if (x.getValue().atk == UraniumRufus.PHASE_TWO && phase(m) == 1 || x.getValue().atk == UraniumRufus.PHASE_THREE && phase(m) == 2) return ""; // silence avant l'explosion
-                    return "rufus_phase" + Mth.clamp(phase(m), 1, 3);
+                    if (x.getValue().atk == UraniumRufus.PHASE_TWO && phase(m) == 1 || x.getValue().atk == UraniumRufus.PHASE_THREE && phase(m) == 2 || x.getValue().atk == UraniumFury.R_LAST && phase(m) == 3) return ""; // silence avant l'explosion
+                    return "rufus_phase" + Mth.clamp(phase(m), 1, 4);
                 }
                 boolean dying = x.getValue().atk == DEATH; // tous les boss sauf Rufus ont les memes numeros
                 if (dying || !m.isAlive() || m.distanceTo(p) > (playing != null ? 80 : 64)) continue;
                 if (best == null || m.distanceTo(p) < best.distanceTo(p)) best = m;
             }
             if (best == null) return clock - requiemAt < 720 ? "rufus_requiem" : UraniumGroundZero.in(p.level()) ? "ground_zero" : UraniumEmpyrean.in(p.level()) ? UraniumRigClient.quiet() : null;
-            boolean two = phase(best) >= 2;
+            int ph = Mth.clamp(phase(best), 1, 3);
             // il change de phase : le silence tombe, puis la phase 2 demarre pile sur l'explosion (gong + percussions au premier temps).
-            if (!two && attack(best) == PHASE) return "";
-            return (best instanceof OrlogarEntity ? "orlogar" : best instanceof VesperEntity ? "vesper" : best instanceof ThoriumbossEntity ? "thorium" : "vaelkor") + (two ? "_phase2" : "_phase1");
+            if (ph == 1 && attack(best) == PHASE || ph == 2 && attack(best) == UraniumFury.LAST) return "";
+            return (best instanceof OrlogarEntity ? "orlogar" : best instanceof VesperEntity ? "vesper" : best instanceof ThoriumbossEntity ? "thorium" : "vaelkor") + "_phase" + ph;
         }
 
         static void music(Minecraft mc) {
@@ -1364,7 +1373,7 @@ public final class UraniumBosses {
             if (playing != null || want.isEmpty()) return;
             SoundEvent e = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.fromNamespaceAndPath(MODID, want));
             if (e == null) return;
-            playing = new Theme(want, e, want.startsWith("rufus") || want.startsWith("uriel") ? 2 : want.equals("ground_zero") ? 60 : want.endsWith("2") ? 3 : 20);
+            playing = new Theme(want, e, want.startsWith("rufus") || want.startsWith("uriel") ? 2 : want.equals("ground_zero") ? 60 : want.endsWith("2") || want.endsWith("3") ? 2 : 20);
             playedAt = clock;
             LOG.debug("Boss music: {} -> {}", want, mc.getSoundManager().play(playing));
         }
@@ -1418,11 +1427,8 @@ public final class UraniumBosses {
         static int tint(Mob m) {
             if (poise(m) < 0) return 0x9A70D8;
             if (m instanceof UrielEntity) return UraniumUriel.COLOR[Mth.clamp(phase(m), 0, 4)];
-            if (m instanceof DemonCoreEntity) return phase(m) >= 3 ? UraniumRufus.CRIMSON : phase(m) == 2 ? UraniumRufus.VIOLET : UraniumRufus.BLUE;
-            if (m instanceof OrlogarEntity) return phase(m) >= 2 ? UraniumOrlogar.NIGHT : UraniumOrlogar.RADIUM;
-            if (m instanceof ThoriumbossEntity) return phase(m) >= 2 ? UraniumDonar.STORMY : UraniumDonar.THORIUM;
-            if (m instanceof VesperEntity) return phase(m) >= 2 ? UraniumVesper.ROSE : UraniumVesper.VIOLET;
-            return phase(m) >= 2 ? ORANGE : GREEN;
+            UraniumForge.Kind k = UraniumForge.of(m);
+            return k == null ? GREEN : k.tint[Mth.clamp(phase(m), 1, k.phases) - 1];
         }
 
         record Pen(PoseStack.Pose pose, VertexConsumer vc, Vec3 cam) {
@@ -1761,18 +1767,21 @@ public final class UraniumBosses {
             boolean maker = m instanceof OrlogarEntity, knight = m instanceof VaelkorEntity, rufus = m instanceof DemonCoreEntity, vesper = m instanceof VesperEntity, dying = s.atk == (rufus ? UraniumRufus.DEATH : DEATH);
             if (dying && s.since > 40) return false;
             double now = clock + part();
-            int ph = phase(m), top = rufus && ph >= 3 ? 3 : 2;
+            int ph = phase(m), top = Math.max(2, ph);
             boolean two = ph >= 2, stun = s.atk == (rufus ? UraniumRufus.STAGGER : STAGGER);
             if (two && s.twoAt < 0) s.twoAt = clock;
-            if (top == 3 && s.last3 == 0) { s.last3 = 1; s.twoAt = clock; }
+            if (s.last3 < top - 2) { s.last3 = top - 2; s.twoAt = clock; }
             if (!two) { s.twoAt = -1; s.last3 = 0; }
             float k = two ? (float) Mth.clamp((now - s.twoAt) / 20, 0, 1) : 0; // la couleur change en une seconde
             float max = Math.max(1, m.getMaxHealth()), hp = dying ? 0 : Mth.clamp(s.hp / max, 0, 1), gh = Mth.clamp(s.ghost / max, 0, 1);
             int full = (int) Math.ceil(182 * hp), ghost = (int) Math.ceil(182 * gh);
             g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, BAR, x - 12, y - 4, 0f, 0f, 206, 13, 206, 13, 256, 64, 0xFFFFFFFF);
             strip(g, x, y, V_HURT, ghost, 0.9f);
-            strip(g, x, y, vesper ? V_VIOLET : maker ? V_CYAN : rufus ? top == 3 ? V_VIOLET : V_CYAN : V_GREEN, full, 1);
-            strip(g, x, y, vesper ? V_CRIMSON : maker ? V_VIOLET : rufus ? top == 3 ? V_CRIMSON : V_VIOLET : knight ? V_ORANGE : V_BLUE, full, k);
+            int[] rows = rufus ? new int[]{V_CYAN, V_VIOLET, V_CRIMSON, V_BLUE} : vesper ? new int[]{V_VIOLET, V_CRIMSON, V_CRIMSON} : maker ? new int[]{V_CYAN, V_VIOLET, V_GOLD} : knight ? new int[]{V_GREEN, V_ORANGE, V_CRIMSON} : new int[]{V_GREEN, V_BLUE, V_CYAN};
+            strip(g, x, y, rows[Math.min(rows.length - 1, top - 2)], full, 1);
+            strip(g, x, y, rows[Math.min(rows.length - 1, top - 1)], full, k);
+            if (ph >= (rufus ? 4 : 3) && full > 0) g.fill(x, y, x + full, y + 5, (int) (46 + 40 * Math.sin(now * 0.32)) << 24 | 0xFFFFFF); // derniere forme : la barre brule
+            for (int i = 1; i < (rufus ? 4 : 3); i++) { int px = x + (int) (182 * (rufus ? i / 4f : i * 0.33f)); g.fill(px, y - 1, px + 1, y + 6, 0xA0000000); } // reperes des changements de forme
             if (stun) strip(g, x, y, V_GOLD, full, 0.65f + 0.35f * (float) Math.sin(now * 0.8));
 
             // reflet qui parcourt le crayon, et eclair blanc a chaque coup
@@ -1824,9 +1833,18 @@ public final class UraniumBosses {
             {"THE LAST DANCE", "Follow the lines, she follows you"},
             {"A QUIET END", "Vesper has fallen"},
             {"THE LAST SALON", "You were expected"},
-            {"", ""}, {"", ""},
-            {"DO NOT LOOK", "Turn away from the light"},
-            {"T MINUS TEN", "Break him before zero"}
+            {"CHINA SYNDROME", "Nothing underneath will hold"},
+            {"RAGNAROK", "The sky pays its debt"},
+            {"DO NOT LOOK", "Turn away from the light"}, // Uriel (30 et 31 : numeros utilises par UraniumUriel)
+            {"T MINUS TEN", "Break him before zero"},
+            {"THE STOPPED TIME", "There is no next second"},
+            {"HALF-LIFE", "Half of her is already gone"},
+            {"PROMPT CRITICAL", "The two halves have closed"},
+            {"FALLING STAR", "Leave the circle, then jump"},
+            {"THE DIAL", "Jump over the hands of light"},
+            {"POISON RAIN", "Stay in the green light"},
+            {"THE LAST HAMMER", "Stand in a blue ring"},
+            {"THE GAP", "Stand on the blue line"}
         };
 
         static void title(GuiGraphicsExtractor g, Font f, int w, int h, double now) {
@@ -1835,7 +1853,7 @@ public final class UraniumBosses {
             double al = Math.min(1, age / 10) * Math.min(1, (titleDur - age) / 18);
             int a = (int) (al * 255);
             if (a < 8) return;
-            boolean win = title == 4 || title == 7 || title == 12 || title == 18 || title == 26, small = title == 3 || title == 11 || title == 14 || title == 17 || title == 22 || title == 25 || title >= 30;
+            boolean win = title == 4 || title == 7 || title == 12 || title == 18 || title == 26, small = title == 3 || title == 11 || title == 14 || title == 17 || title == 22 || title == 25 || title == 30 || title == 31 || title >= 35;
             double film = UraniumCinematics.Client.cinema(Minecraft.getInstance().isPaused() ? 0 : part()); // pendant une cinematique : petit, en bas, le boss reste visible
             int cy = (int) Math.round(Mth.lerp(film, small ? h / 4 : win ? h / 2 - 20 : h * 63 / 100, h * 0.885 - 26)), bh = small ? 20 : 34;
             int dark = (int) (al * 190) << 24;

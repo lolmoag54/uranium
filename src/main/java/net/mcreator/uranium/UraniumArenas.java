@@ -169,7 +169,7 @@ public final class UraniumArenas {
         final Map<UUID, Integer> leaving = new HashMap<>();
         Stage stage = Stage.RITUAL;
         int t, layer = LOW, lonely, openAt;
-        /** Decor : 0 = calme, 1 = phase 2. wave : rayon atteint par le changement (< 0 : rien en cours). */
+        /** Decor : 0 = calme, 1 = phase 2, 2 = derniere forme (le plafond s'ouvre). wave : rayon atteint par le changement (< 0 : rien en cours). */
         int mood, wave = -1;
         Mob boss;
 
@@ -248,15 +248,25 @@ public final class UraniumArenas {
             wave = 0;
             if (to == 0) return;
             int hue = room == Room.CLOCK ? UraniumOrlogar.NIGHT : room == Room.SALON ? UraniumVesper.ROSE : room.color;
+            if (to > 1) {
+                hue = UraniumFury.hue(UraniumBosses.fight(boss));
+                UraniumBosses.fx(a, UraniumBosses.SPHERE, c.add(0, 20, 0), 2, 16, 0, 24, hue);
+                UraniumBosses.fx(a, UraniumBosses.PILLAR, c, 6, 90, 0, 60, hue);
+                for (int i = 0; i < 5; i++) { // les morceaux du plafond tombent loin du centre
+                    Vec3 q = c.add(UraniumBosses.dir(i * 72 + 20).scale(15));
+                    UraniumBosses.later(10 + i * 5, () -> { UraniumBosses.rocks(a, q, 3, 8, 18, new java.util.Random()); UraniumBosses.sound(a, q, "entity.generic.explode", 2, 0.6f); UraniumBosses.fx(a, UraniumBosses.SHAKE, q, 0.7, 0, 0, 8, 0); });
+                }
+            }
             UraniumBosses.fx(a, UraniumBosses.LIFT, c, R - 1, 1, 0, 90, hue);
             int n = room == Room.VAULT || room == Room.SALON ? 6 : 4;
             double first = room == Room.VAULT || room == Room.SALON ? 30 : 45, dist = room == Room.VAULT || room == Room.SALON ? 18 : room == Room.TOKAMAK ? 16 : 17;
             for (int i = 0; i < n; i++) { // les piliers s'allument l'un apres l'autre
                 double w = Math.toRadians(first + 360.0 * i / n);
                 Vec3 p = c.add(Math.sin(w) * dist, 0, -Math.cos(w) * dist);
+                int hue2 = hue;
                 UraniumBosses.later(8 + i * 4, () -> {
-                    UraniumBosses.fx(a, UraniumBosses.PILLAR, p, 2.4, 24, 0, 26, hue);
-                    UraniumBosses.fx(a, UraniumBosses.RING, p, 1.5, 7, 1.2, 14, hue);
+                    UraniumBosses.fx(a, UraniumBosses.PILLAR, p, 2.4, 24, 0, 26, hue2);
+                    UraniumBosses.fx(a, UraniumBosses.RING, p, 1.5, 7, 1.2, 14, hue2);
                     UraniumBosses.sound(a, p, "block.respawn_anchor.charge", 2, 0.6f);
                 });
             }
@@ -270,9 +280,9 @@ public final class UraniumArenas {
                 if (d < in || d >= out) continue;
                 for (int h = -2; h <= HIGH; h++) {
                     BlockState old = a.getBlockState(p.set(cx + x, FLOOR + h, cz + z));
-                    if (old.isAir()) continue;
+                    if (old.isAir() && h < UraniumStage.OPEN) continue;
                     BlockState s = block(room, x, h, z, sd, mood);
-                    if (s != old && !s.isAir()) a.setBlock(p, s, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                    if (s != old && (!s.isAir() || h >= UraniumStage.OPEN)) a.setBlock(p, s, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
                 }
             }
             wave += 2;
@@ -360,7 +370,7 @@ public final class UraniumArenas {
             }
             UraniumBosses.Fight f = UraniumBosses.fight(boss);
             if (f.atk == f.deathId() && f.t > 60) turn(a, 0); // il meurt : la salle se calme
-            else if (UraniumBosses.phase(boss) >= 2 && f.atk != f.deathId()) turn(a, 1);
+            else if (UraniumBosses.phase(boss) >= 2 && f.atk != f.deathId()) turn(a, UraniumBosses.phase(boss) >= 3 ? 2 : 1);
             boolean alone = inside(a).stream().noneMatch(LivingEntity::isAlive);
             lonely = alone && f.atk != f.deathId() ? lonely + 1 : 0;
             if (lonely < 60) return;
@@ -549,6 +559,9 @@ public final class UraniumArenas {
             case CLOCK -> clock(x, h, z, r, deg, seed, mood > 0);
             case SALON -> salon(x, h, z, r, deg, seed, mood > 0);
         };
+        if (mood > 1) s = UraniumStage.last(k, x, h, z, r, deg, seed, s);
+        if (s == null) s = UraniumStage.trim(k, x, h, z, r, deg, seed, mood);
+        if (mood > 1 && h >= UraniumStage.OPEN && r < 14) s = s != null && s.is(Blocks.IRON_CHAIN) && k != Room.CLOCK ? null : s;
         return s == null ? air() : s;
     }
 

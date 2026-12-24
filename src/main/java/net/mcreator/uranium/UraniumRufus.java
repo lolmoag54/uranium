@@ -93,7 +93,7 @@ final class UraniumRufus extends UraniumBosses.Fight {
     @Override int deathId() { return DEATH; }
     @Override boolean untouchable() { return ghost() || atk == INTRO || atk == PHASE_TWO || atk == PHASE_THREE || atk == DEATH || atk == NOVA && t < 146; }
     @Override float poiseFactor() { return atk == BEAM || atk == CROSS ? 1.6f : 0.75f; }
-    @Override int color() { int p = UraniumBosses.phase(b); return ghost() ? 0x7A5AA8 : p >= 3 ? CRIMSON : p == 2 ? VIOLET : BLUE; }
+    @Override int color() { return ghost() ? 0x7A5AA8 : UraniumFury.hue(this); }
 
     boolean ghost() { return UraniumBosses.poise(b) < 0; }
     boolean awake() { return UraniumBosses.phase(b) > 0; }
@@ -164,15 +164,17 @@ final class UraniumRufus extends UraniumBosses.Fight {
         tickWaves();
         tickRotors();
         tickBricks();
+        UraniumFury.tick(this);
         if (lonely > 200 && atk != DEATH) { giveUp(); return; }
         if (atk == 0) {
             float hp = b.getHealth() / b.getMaxHealth();
-            if (phase() == 1 && hp <= 0.66f) { chain = 0; start(PHASE_TWO); }
-            else if (phase() == 2 && hp <= 0.33f) { chain = 0; start(PHASE_THREE); }
+            if (phase() == 1 && hp <= 0.75f) { chain = 0; start(PHASE_TWO); }
+            else if (phase() == 2 && hp <= 0.5f) { chain = 0; start(PHASE_THREE); }
+            else if (phase() == 3 && hp <= 0.25f) { chain = 0; start(UraniumFury.R_LAST); }
             else prowl();
         } else {
-            run();
-            if (atk != 0 && atk != DEATH && t >= length(atk)) end(phase() == 1 ? 14 + rnd.nextInt(16) : phase() == 2 ? 9 + rnd.nextInt(12) : 5 + rnd.nextInt(9));
+            act();
+            if (atk != 0 && atk != DEATH && t >= len(atk)) end(phase() == 1 ? 12 + rnd.nextInt(14) : phase() == 2 ? 8 + rnd.nextInt(11) : phase() == 3 ? 5 + rnd.nextInt(8) : 3 + rnd.nextInt(6));
         }
         hover();
         b.setYBodyRot(b.getYRot());
@@ -270,7 +272,7 @@ final class UraniumRufus extends UraniumBosses.Fight {
         }
         if (target == null) { glide(0, 0); return; }
         double d = dist();
-        face(phase() == 3 ? 7 : 5);
+        face(phase() >= 3 ? 7 : 5);
         double sp = phase() == 1 ? 0.17 : phase() == 2 ? 0.205 : 0.24;
         Vec3 f = UraniumBosses.dir(yaw());
         if (d > 6) {
@@ -282,7 +284,7 @@ final class UraniumRufus extends UraniumBosses.Fight {
             if (rnd.nextInt(40) == 0) strafe = -strafe;
             glide(-f.z * 0.07 * strafe, f.x * 0.07 * strafe);
         }
-        if (--cooldown <= 0) choose(d);
+        if (--cooldown <= 0 && !UraniumFury.choose(this, d)) choose(d);
     }
 
     void glide(double x, double z) { b.getNavigation().stop(); b.setDeltaMovement(x, b.getDeltaMovement().y, z); }
@@ -296,11 +298,11 @@ final class UraniumRufus extends UraniumBosses.Fight {
     @Override void choose(double d) {
         int p = phase();
         if (d > 46) { cooldown = 10; return; }
-        if (p == 3 && novaCd <= 0) { novaCd = CD_NOVA; start(NOVA); return; }
-        if (p == 3 && crossCd <= 0) { crossCd = CD_CROSS; start(CROSS); return; }
+        if (p >= 3 && novaCd <= 0) { novaCd = CD_NOVA; start(NOVA); return; }
+        if (p >= 3 && crossCd <= 0) { crossCd = CD_CROSS; start(CROSS); return; }
         if (p >= 2 && shadowCd <= 0) { shadowCd = CD_SHADOWS; start(SHADOWS); return; }
         if (p >= 2 && terrainCd <= 0) {
-            terrainCd = CD_TERRAIN - 60 * (p - 2);
+            terrainCd = CD_TERRAIN - 60 * Math.min(1, p - 2);
             int[] o = arena ? new int[]{IMPALE, COLLAPSE, GRAVITY} : new int[]{IMPALE, GRAVITY};
             int k = o[rnd.nextInt(o.length)];
             if (k == lastTerrain) k = o[(rnd.nextInt(o.length - 1) + 1 + List.of(IMPALE, COLLAPSE, GRAVITY).indexOf(k)) % o.length];
@@ -320,8 +322,8 @@ final class UraniumRufus extends UraniumBosses.Fight {
         else if (d < 18) start(p == 1 ? pick(LEAP, 4, BRICKS, 3, BEAM, 3, METEORS, 2) : p == 2 ? pick(BLINK, 4, LEAP, 3, BEAM, 3, BRICKS, 2, METEORS, 2, LANCE, 2) : pick(BLINK, 5, LEAP, 4, BEAM, 2, METEORS, 2, BRICKS, 2));
         else start(pick(LEAP, 5, BEAM, 3, METEORS, 3, BRICKS, 3, BLINK, p >= 2 ? 4 : 0));
         int a = next != 0 ? next : atk;
-        if (a == LEAP && p == 3) { chain = LEAP; chainLeft = 2; }
-        if (a == BLINK && p == 3 && rnd.nextInt(100) < 65) { chain = BLINK; chainLeft = 1 + rnd.nextInt(2); }
+        if (a == LEAP && p >= 3) { chain = LEAP; chainLeft = 2; }
+        if (a == BLINK && p >= 3 && rnd.nextInt(100) < 65) { chain = BLINK; chainLeft = 1 + rnd.nextInt(2); }
     }
 
     // ================================================================== degats
@@ -740,7 +742,7 @@ final class UraniumRufus extends UraniumBosses.Fight {
             UraniumBosses.sound(l, pos(), "entity.warden.roar", 3, 0.7f);
             shake(0.8, 16);
             int n = phase() == 1 ? 12 : phase() == 2 ? 18 : 26;
-            for (int i = 0; i < n; i++) UraniumBosses.later(4 + i * (phase() == 3 ? 4 : 6), () -> { if (b.isAlive() && phase() > 0 && atk != DEATH) drop(); });
+            for (int i = 0; i < n; i++) UraniumBosses.later(4 + i * (phase() >= 3 ? 4 : 6), () -> { if (b.isAlive() && phase() > 0 && atk != DEATH) drop(); });
             for (int w = 0; w < 3; w++) UraniumBosses.later(10 + w * 26, () -> { if (b.isAlive() && phase() > 0 && atk != DEATH) for (ServerPlayer p : foes(60)) meteor(p.position().add(p.getDeltaMovement().multiply(10, 0, 10)), 2.6); });
         }
     }
@@ -837,7 +839,7 @@ final class UraniumRufus extends UraniumBosses.Fight {
             UraniumBosses.parts(l, UraniumBosses.dust(color(), 2.4f), tip, 14, 0.4, 0.05);
         } else if (t > 56) still();
         if (t == 53 && phase() >= 2) { // l'onde de l'estoc continue tout droit
-            for (int i = phase() == 3 ? -1 : 0; i <= (phase() == 3 ? 1 : 0); i++) UraniumBosses.fissure(l, b, onFloor(UraniumBosses.local(pos(), yaw(), 5, 0, 0)), yaw() + i * 20, 18, DMG_WALL + 3, color());
+            for (int i = phase() >= 3 ? -1 : 0; i <= (phase() >= 3 ? 1 : 0); i++) UraniumBosses.fissure(l, b, onFloor(UraniumBosses.local(pos(), yaw(), 5, 0, 0)), yaw() + i * 20, 18, DMG_WALL + 3, color());
         }
     }
 
@@ -875,7 +877,7 @@ final class UraniumRufus extends UraniumBosses.Fight {
         still();
         if (t < 8) face(6);
         Vec3 c = onFloor(UraniumBosses.local(pos(), yaw(), 3.1, 0, 0));
-        int n = phase() == 3 ? 4 : 3;
+        int n = phase() >= 3 ? 4 : 3;
         if (t == 8) for (int i = 0; i < n; i++) UraniumBosses.fx(l, UraniumBosses.LINE, c, yaw() + 360.0 * i / n + 180.0 / n, 34, 0.7, 26, CRIMSON);
         if (t == 22) {
             window(1);
@@ -886,7 +888,7 @@ final class UraniumRufus extends UraniumBosses.Fight {
             UraniumBosses.fx(l, UraniumBosses.FLASH, pos(), 0.3, 0, 0, 8, 0xE8D8FF);
         }
         if (t == 34) {
-            rotor(R_WALL, c, yaw() + 180.0 / n, (phase() == 3 ? 260 : 190) * strafe, 34, n, 190, DMG_WALL);
+            rotor(R_WALL, c, yaw() + 180.0 / n, (phase() >= 3 ? 260 : 190) * strafe, 34, n, 190, DMG_WALL);
             UraniumBosses.sound(l, c, "item.firecharge.use", 4, 0.4f);
             UraniumBosses.sound(l, c, "entity.blaze.shoot", 4, 0.4f);
             shake(0.8, 14);
@@ -905,7 +907,7 @@ final class UraniumRufus extends UraniumBosses.Fight {
             crash(c, 2.0);
             UraniumBosses.rocks(l, c, 5, 20, 26, rnd);
             breakNear(c, 5);
-            int n = phase() == 3 ? 4 : 3, first = rnd.nextInt(8);
+            int n = phase() >= 3 ? 4 : 3, first = rnd.nextInt(8);
             if (target != null) first = Math.floorMod((int) Math.floor(Math.toDegrees(Math.atan2(target.getZ() - 0.5, target.getX() - 0.5)) / 45), 8);
             for (int i = 0; i < n; i++) {
                 int s = (first + new int[]{0, 3, 5, 6}[i]) % 8;
@@ -1092,8 +1094,8 @@ final class UraniumRufus extends UraniumBosses.Fight {
             UraniumBosses.sound(l, pos(), "entity.elder_guardian.curse", 2, 0.6f);
             shake(1.0, 24);
             shadowsAlt = !shadowsAlt;
-            boolean own = !shadowsAlt || phase() == 3 && rnd.nextBoolean();
-            int n = own ? 2 + (phase() == 3 ? 1 : 0) : 2;
+            boolean own = !shadowsAlt || phase() >= 3 && rnd.nextBoolean();
+            int n = own ? 2 + (phase() >= 3 ? 1 : 0) : 2;
             double a0 = rnd.nextDouble() * 6.28;
             Vec3 mid = arena ? home : pos();
             for (int i = 0; i < n; i++) {

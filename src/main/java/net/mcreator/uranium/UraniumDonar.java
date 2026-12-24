@@ -76,7 +76,7 @@ final class UraniumDonar extends UraniumBosses.Fight {
     @Override int staggerId() { return STAGGER; }
     @Override int deathId() { return DEATH; }
     @Override boolean untouchable() { return atk == INTRO || atk == PHASE || atk == DEATH; }
-    @Override int color() { return UraniumBosses.poise(b) < 0 ? 0x7A5AA8 : two ? STORMY : THORIUM; }
+    @Override int color() { return UraniumBosses.poise(b) < 0 ? 0x7A5AA8 : UraniumFury.hue(this); }
     /** Pendant l'orage, toute sa puissance passe dans le marteau : c'est le moment de casser sa posture. */
     @Override float poiseFactor() { return atk == STORM && t < 132 ? 2.2f : 1; }
 
@@ -106,7 +106,7 @@ final class UraniumDonar extends UraniumBosses.Fight {
         rodsCd--;
         super.tick();
         if (b.isRemoved()) { clear(); return; }
-        if (atk != THROW && mallet[0] != null) clearMallet();
+        if (atk != THROW && atk != 14 && mallet[0] != null) clearMallet();
         if (atk != RODS && !poles.isEmpty()) clearRods();
         if (UraniumBosses.poise(b) < 0) return;
         // de petits arcs sautent entre ses bobines

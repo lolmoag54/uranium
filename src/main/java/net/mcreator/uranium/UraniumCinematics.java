@@ -65,7 +65,7 @@ import net.minecraft.world.phys.Vec3;
  */
 @EventBusSubscriber(modid = UraniumBosses.MODID)
 public final class UraniumCinematics {
-    static final int ARRIVE = 0, ARRIVE_ZERO = 1, INTRO = 2, PHASE = 3, DEATH = 4;
+    static final int ARRIVE = 0, ARRIVE_ZERO = 1, INTRO = 2, PHASE = 3, DEATH = 4, LAST = 5;
     /** Duree du retour a la vue du joueur. */
     static final int BACK = 24;
 
@@ -112,6 +112,7 @@ public final class UraniumCinematics {
             mark = rufus ? 196 : f.b instanceof VaelkorEntity ? 116 : 118;
             len = mark + (rufus ? 74 : 56);
         } else if (rufus && a == UraniumRufus.PHASE_THREE) { kind = PHASE; mark = 80; len = f.length(a) - 6; }
+        else if (a == UraniumFury.last(f)) { kind = LAST; mark = UraniumFury.mark(f); len = f.len(a) - 2; }
         else if (a == f.phaseId()) {
             kind = PHASE;
             mark = rufus ? 60 : f.b instanceof OrlogarEntity ? 51 : 47;
@@ -119,7 +120,9 @@ public final class UraniumCinematics {
         } else if (a == f.introId()) { kind = INTRO; mark = rufus ? 92 : 40; len = f.length(a) - 2; }
         else return;
         double range = rufus ? 90 : 60;
-        Scene s = new Scene(kind, f.b.getX(), f.b.getY(), f.b.getZ(), f.b.getId(), len, mark, f.color());
+        UraniumForge.Kind look = UraniumForge.of(f.b);
+        int hue = look == null ? f.color() : look.tint[Mth.clamp(UraniumBosses.phase(f.b) + (kind == PHASE || kind == LAST ? 1 : 0), 1, look.phases) - 1]; // la couleur de la forme qui arrive
+        Scene s = new Scene(kind, f.b.getX(), f.b.getY(), f.b.getZ(), f.b.getId(), len, mark, hue);
         for (ServerPlayer p : f.l.players()) if (p.isAlive() && !p.isSpectator() && p.distanceToSqr(f.b) < range * range) send(p, s);
     }
 
@@ -223,14 +226,73 @@ public final class UraniumCinematics {
                     shot(len - boom - 20, SOFT, v(24, 10, 2), v(74, 9.5, 8.5), v(0, 0, 0.8), v(0, 0, 0.4), 62, 52, 0, -3));
         }
 
+        /** Quel boss regarde-t-on : 0 Vaelkor, 1 Donar, 2 Orlogar, 3 Vesper, 4 Rufus, -1 inconnu. */
+        static int who(Scene s) {
+            Minecraft mc = Minecraft.getInstance();
+            Entity e = mc.level == null || s.entity < 0 ? null : mc.level.getEntity(s.entity);
+            UraniumForge.Kind k = e == null ? null : UraniumForge.of(e);
+            return k == UraniumForge.VAELKOR ? 0 : k == UraniumForge.DONAR ? 1 : k == UraniumForge.ORLOGAR ? 2 : k == UraniumForge.VESPER ? 3 : k == UraniumForge.RUFUS ? 4 : -1;
+        }
+
+        /** Entrees propres a chaque boss (rugissement a 40, 78 ticks en tout). */
+        static List<Shot> entry(int who, int len, int roar) {
+            int rest = len - roar;
+            return switch (who) {
+                case 0 -> List.of( // l'epee trainee, puis le heaume, puis la charge vers nous
+                        shot(16, DRIFT, v(70, 3.4, 0.35), v(38, 3.2, 0.5), v(0.2, 0.6, 0.6), v(0, 0.4, 1.2), 46, 42, 9, 4),
+                        shot(roar - 16, SOFT, v(-26, 2.9, 3.1), v(-8, 2.2, 3.3), v(0, 0, 3.0), v(0, 0, 3.4), 46, 34, -5, 0),
+                        shot(rest, OUT, v(-14, 3.6, 0.3), v(18, 9.5, 0.9), v(0, 0, 2.9), v(0, 0, 2.4), 100, 62, 7, 0));
+                case 1 -> List.of( // du ciel jusqu'au marteau
+                        shot(18, SOFT, v(40, 7, 9.5), v(24, 5, 4.6), v(0, 0, 1.6), v(0, 0, 2.6), 70, 52, -8, 0),
+                        shot(roar - 18, DRIFT, v(-48, 3.6, 1.1), v(-20, 3.0, 1.8), v(0, 0.5, 1.5), v(0, 0.2, 2.7), 46, 42, 4, -2),
+                        shot(rest, OUT, v(12, 4.0, 0.25), v(-14, 10.5, 1.6), v(0, 0, 3.4), v(0, 0, 2.4), 104, 66, -6, 0));
+                case 2 -> List.of( // un tour complet, comme une aiguille
+                        shot(roar, SOFT, v(300, 6.2, 4.4), v(20, 3.6, 2.7), v(0, 0, 2.0), v(0, 0, 3.0), 60, 42, -9, 0),
+                        shot(rest, OUT, v(-10, 4.4, 0.5), v(14, 9.6, 2.6), v(0, 0, 2.8), v(0, 0, 2.3), 94, 60, 5, -2));
+                case 3 -> List.of( // le masque de tout pres, une coupe, puis la robe qui s'ouvre
+                        shot(14, DRIFT, v(200, 5.5, 2.6), v(176, 4.6, 2.8), v(0, 0, 2.6), v(0, 0, 2.8), 44, 40, 0, 3),
+                        shot(roar - 14, SOFT, v(34, 3.4, 3.0), v(4, 2.1, 3.5), v(0, 0, 3.3), v(0, 0, 3.5), 44, 32, 10, 0),
+                        shot(rest, OUT, v(-24, 3.4, 0.3), v(16, 8.8, 1.8), v(0, 0, 2.7), v(0, 0, 2.2), 96, 60, -10, 0));
+                default -> intro(len, roar);
+            };
+        }
+
+        /** Derniere forme : le visage, un silence en spirale, l'explosion vue du sol, puis le ciel qui s'ouvre au-dessus de lui. */
+        static List<Shot> last(int who, int len, int burst) {
+            int a = burst * 2 / 5, b = burst - a, out = Math.min(34, (len - burst) / 2), side = who % 2 == 0 ? 1 : -1;
+            return List.of(
+                    shot(a, SOFT, v(26 * side, 4.4, 2.0), v(8 * side, 2.5, 3.1), v(0, 0, 2.2), v(0, 0, 3.2), 54, 36, 7 * side, 0),
+                    shot(b, IN, v(150 * side, 6.4, 8.6), v(330 * side, 3.4, 5.2), v(0, 0, 1.8), v(0, 0, 2.6), 66, 40, -10 * side, 12 * side),
+                    shot(out, OUT, v(6 * side, 3.0, 0.3), v(-14 * side, 13.5, 0.8), v(0, 0, 2.8), v(0, 0, 3.0), 112, 70, 8 * side, 0),
+                    shot(len - burst - out, DRIFT, v(-34 * side, 5.2, 0.35), v(-10 * side, 4.4, 0.5), v(0, 0, 3.2), v(0, 0, 4.6), 82, 74, -4 * side, 0));
+        }
+
         static List<Shot> shots(Scene s) {
             return switch (s.kind) {
                 case ARRIVE -> arrival();
                 case ARRIVE_ZERO -> arrivalZero();
-                case INTRO -> intro(s.dur, s.a);
+                case INTRO -> entry(who(s), s.dur, s.a);
                 case PHASE -> phase(s.dur, s.a);
+                case LAST -> last(who(s), s.dur, s.a);
                 default -> death(s.dur, s.a);
             };
+        }
+
+        /** Lumiere de l'image : bords sombres qui battent avant le moment fort, puis un voile de la couleur du boss. */
+        static void grade(GuiGraphicsExtractor g, int w, int h, double t, double k) {
+            if (room() || k <= 0.01) return;
+            double to = scene.a - t, near = to > 0 ? Mth.clamp(1 - to / 40, 0, 1) : Mth.clamp(1 + to / 14, 0, 1), beat = 0.75 + 0.25 * Math.sin(t * 0.7);
+            int edge = (int) (k * (70 + (scene.kind == INTRO ? 30 : 110) * near * beat)), n = 18, sw = Math.max(2, w / 70);
+            for (int i = 0; i < n; i++) {
+                int al = (int) (edge * Math.pow(1 - i / (double) n, 2));
+                if (al < 2) break;
+                g.fill(i * sw, 0, (i + 1) * sw, h, al << 24);
+                g.fill(w - (i + 1) * sw, 0, w - i * sw, h, al << 24);
+            }
+            if (to <= 0 && to > -22) { // apres le choc : la couleur envahit l'image et se retire
+                double f = 1 + to / 22;
+                g.fill(0, 0, w, h, (int) (105 * f * f * k) << 24 | scene.color & 0xFFFFFF);
+            }
         }
 
         // -------------------------------------------------------------- deroulement
@@ -468,6 +530,7 @@ public final class UraniumCinematics {
                 double black = loading || age <= 0 ? 1 : Mth.clamp(1 - (t - 4) / 22, 0, 1);
                 if (black > 0.01) g.fill(0, 0, w, h, (int) (255 * black) << 24);
             }
+            if (active()) grade(g, w, h, t, k);
             if (active() && skipAt < 0 && current > 0 && t < total) { // coupe : un battement tres court entre deux plans
                 double q = t;
                 for (int i = 0; i < current; i++) q -= shots.get(i).len;

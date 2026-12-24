@@ -1,8 +1,8 @@
 package net.mcreator.uranium.procedures;
 
 import net.minecraft.world.entity.Entity;
+
 import net.mcreator.uranium.entity.ThoriumbossEntity;
-import net.neoforged.bus.api.Event;
 
 public class DonarAttackStormProcedure {
 	public static boolean execute(Entity entity) {
