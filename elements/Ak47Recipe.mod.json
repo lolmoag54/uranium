@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:SteelPlate"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "EQUIPMENT",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:SteelPlate",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:SteelPlate",
+      "TAG:planks",
+      "CUSTOM:SteelGear",
+      "TAG:planks",
+      "CUSTOM:SteelPlate",
+      "",
+      "TAG:planks"
+    ],
+    "recipeReturnStack": "CUSTOM:Ak47",
+    "name": "ak47_recipe",
+    "namespace": "mod"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PVP",
+    "SKS"
+  ],
+  "key": {
+    "P": "uranium:plasticsheet",
+    "V": "minecraft:glass_pane",
+    "S": "uranium:steel_plate",
+    "K": "uranium:circuit_board"
+  },
+  "result": {
+    "id": "uranium:red_dot_sight",
+    "count": 1
+  }
+}

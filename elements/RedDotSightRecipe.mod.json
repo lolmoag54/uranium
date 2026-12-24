@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:SteelPlate"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:Plasticsheet",
+      "Blocks.GLASS_PANE",
+      "CUSTOM:Plasticsheet",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:CircuitBoard",
+      "CUSTOM:SteelPlate",
+      "",
+      "",
+      ""
+    ],
+    "recipeReturnStack": "CUSTOM:RedDotSight",
+    "name": "red_dot_sight_recipe",
+    "namespace": "mod"
+  }
+}

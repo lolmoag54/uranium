@@ -582,5 +582,20 @@
   "enchantment.uranium.contamination": "Curse of Contamination",
   "enchantment.uranium.thermal_core": "Thermal Core",
   "enchantment.uranium.lead_lining": "Lead Lining",
-  "item.uranium.plutoniumfoundry": "Plutonium Foundry"
+  "item.uranium.plutoniumfoundry": "Plutonium Foundry",
+  "item_group.uranium.weaponscreativetab": "Weapons",
+  "item.uranium.ak47": "AK-47",
+  "item.uranium.shotgun": "Pump Shotgun",
+  "item.uranium.ammo_9mm": "9mm Ammo",
+  "item.uranium.ammo_762": "7.62mm Ammo",
+  "item.uranium.ammo_12g": "12 Gauge Shell",
+  "item.uranium.red_dot_sight": "Red Dot Sight",
+  "item.uranium.red_dot_sight.description_0": "Bigger zoom, more accurate when aiming",
+  "item.uranium.red_dot_sight.description_1": "Hold a compatible weapon and press V to attach it",
+  "item.uranium.silencer_9mm": "9mm Silencer",
+  "item.uranium.silencer_9mm.description_0": "Glock 17: much quieter shots, slightly less damage",
+  "item.uranium.silencer_9mm.description_1": "Hold a compatible weapon and press V to attach it",
+  "item.uranium.extended_magazine_9mm": "Extended 9mm Magazine",
+  "item.uranium.extended_magazine_9mm.description_0": "Glock 17: 33 rounds instead of 17",
+  "item.uranium.extended_magazine_9mm.description_1": "Hold a compatible weapon and press V to attach it"
 }

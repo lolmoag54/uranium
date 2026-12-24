@@ -12,7 +12,7 @@
     "name": "Glock 17",
     "rarity": "COMMON",
     "creativeTabs": [
-      "CUSTOM:Uraniumcreativetab"
+      "CUSTOM:Weaponscreativetab"
     ],
     "stackSize": 1,
     "enchantability": 0,

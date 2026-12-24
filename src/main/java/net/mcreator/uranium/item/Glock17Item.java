@@ -46,9 +46,9 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
- * Glock 17. Code personnalise verrouille.
+ * Toutes les armes a feu : le Glock 17 (element MCreator verrouille) et celles que GunContent enregistre. Reglages par arme : Gun.
  *
- * Clic gauche : tir. Clic droit maintenu : visee. R : rechargement (munitions 9 mm de l'inventaire, gratuit en creatif).
+ * Clic gauche : tir. Clic droit maintenu : visee. R : rechargement (munitions de l'inventaire, gratuit en creatif).
  * Accessoires (GunContent) : menu client/GunMenu (touche V), ou dans l'inventaire, clic gauche avec l'accessoire sur l'arme pour le monter, clic droit a vide pour le retirer.
  * Commandes, zoom et compteur : client/Glock17Client. Rendu : client/renderer/item/Glock17ItemRenderer.
  *
@@ -58,15 +58,17 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 @EventBusSubscriber
 public class Glock17Item extends Item {
 	public static final int FIRE = 1, RELOAD = 2, RELOAD_EMPTY = 3;
-	public static final int MAGAZINE = 17, EXTENDED_MAGAZINE = 33;
-	/** Reglages. Un coeur = 2 points de degats. */
-	private static final int DAMAGE = 7, DAMAGE_SILENCED = 6;
-	private static final double RANGE = 80, SPREAD_HIP = 0.03, SPREAD_AIM = 0.003, SPREAD_SIGHT = 0.0015;
-	/** Delai minimum entre deux tirs, insertion du chargeur, durees de « reload » et « reload_empty », en ticks. */
-	private static final int CD_FIRE = 3, LOAD_AT = 28, RELOAD_TICKS = 40, RELOAD_EMPTY_TICKS = 46;
+	private static final int EXTENDED_MAGAZINE = 33;
+	public final Gun gun;
 
+	/** Appele par le code genere de MCreator. */
 	public Glock17Item(Item.Properties properties) {
+		this(properties, Gun.GLOCK17);
+	}
+
+	public Glock17Item(Item.Properties properties, Gun gun) {
 		super(properties.stacksTo(1).component(DataComponents.USE_EFFECTS, new UseEffects(false, false, 0.6f)));
+		this.gun = gun;
 	}
 
 	/** Demande du client : tirer, recharger, ou monter/retirer l'accessoire « kind - ATTACHMENT ». Tout est verifie cote serveur. */
@@ -90,7 +92,7 @@ public class Glock17Item extends Item {
 				if (message.kind() == Action.FIRE)
 					fire(player, gun);
 				else if (message.kind() == Action.RELOAD)
-					reload(player, gun);
+					reload(player, gun, false);
 				else if (attachment >= 0 && attachment < Attachment.values().length)
 					toggle(player, gun, Attachment.values()[attachment]);
 			}
@@ -102,15 +104,16 @@ public class Glock17Item extends Item {
 	}
 
 	public static int ammo(ItemStack stack) {
-		return data(stack).getIntOr("gunAmmo", MAGAZINE);
+		return data(stack).getIntOr("gunAmmo", Gun.of(stack).magazine);
 	}
 
 	public static int capacity(ItemStack stack) {
-		return Attachment.MAGAZINE.on(stack) ? EXTENDED_MAGAZINE : MAGAZINE;
+		return Attachment.MAGAZINE.on(stack) ? EXTENDED_MAGAZINE : Gun.of(stack).magazine;
 	}
 
+	/** Degats d'un projectile. */
 	public static int damage(ItemStack stack) {
-		return Attachment.SILENCER.on(stack) ? DAMAGE_SILENCED : DAMAGE;
+		return Gun.of(stack).damage - (Attachment.SILENCER.on(stack) ? 1 : 0);
 	}
 
 	/** Distance a laquelle on entend un tir, en blocs. */
@@ -120,26 +123,26 @@ public class Glock17Item extends Item {
 
 	/** Monte ou retire un accessoire. Renvoie le nombre de balles qui ne tiennent plus dans le chargeur. */
 	private static int set(ItemStack gun, Attachment attachment, boolean on) {
-		int extra = attachment == Attachment.MAGAZINE && !on ? Math.max(0, ammo(gun) - MAGAZINE) : 0;
+		int extra = attachment == Attachment.MAGAZINE && !on ? Math.max(0, ammo(gun) - Gun.of(gun).magazine) : 0;
 		CustomData.update(DataComponents.CUSTOM_DATA, gun, tag -> {
 			if (on)
 				tag.putBoolean(attachment.key, true);
 			else
 				tag.remove(attachment.key);
 			if (extra > 0)
-				tag.putInt("gunAmmo", MAGAZINE);
+				tag.putInt("gunAmmo", Gun.of(gun).magazine);
 		});
 		return extra;
 	}
 
 	/** Depuis le menu : l'accessoire vient de l'inventaire et y retourne. En creatif, rien n'est consomme ni rendu. */
 	private static void toggle(ServerPlayer player, ItemStack gun, Attachment attachment) {
-		if (isReloading(gun, player.level()))
+		if (isReloading(gun, player.level()) || !Gun.of(gun).fits(attachment))
 			return;
 		boolean on = !attachment.on(gun), free = player.hasInfiniteMaterials();
 		if (on && !free) {
 			int slot = 0;
-			while (slot < player.getInventory().getContainerSize() && !player.getInventory().getItem(slot).is(attachment.item))
+			while (slot < player.getInventory().getContainerSize() && !player.getInventory().getItem(slot).is(attachment.item()))
 				slot++;
 			if (slot == player.getInventory().getContainerSize())
 				return;
@@ -147,9 +150,9 @@ public class Glock17Item extends Item {
 		}
 		int extra = set(gun, attachment, on);
 		if (!on && !free) {
-			player.getInventory().placeItemBackInInventory(new ItemStack(attachment.item));
+			player.getInventory().placeItemBackInInventory(new ItemStack(attachment.item()));
 			if (extra > 0)
-				player.getInventory().placeItemBackInInventory(new ItemStack(GunContent.AMMO_9MM, extra));
+				player.getInventory().placeItemBackInInventory(new ItemStack(Gun.of(gun).ammo(), extra));
 		}
 		sound(player.level(), player, GunContent.ATTACH, 0.7f, on ? 1 : 0.85f);
 	}
@@ -159,14 +162,19 @@ public class Glock17Item extends Item {
 		CompoundTag tag = data(stack);
 		int anim = tag.getIntOr("gunAnim", 0);
 		long elapsed = level.getGameTime() - tag.getLongOr("gunStart", 0);
-		return anim == RELOAD && elapsed < RELOAD_TICKS || anim == RELOAD_EMPTY && elapsed < RELOAD_EMPTY_TICKS;
+		return anim == RELOAD && elapsed < Gun.of(stack).reloadTicks || anim == RELOAD_EMPTY && elapsed < Gun.of(stack).reloadEmptyTicks;
 	}
 
-	public static int reserve(Player player) {
+	/** Le rechargement empeche de tirer, sauf cartouche par cartouche quand il en reste deja une. */
+	public static boolean canFire(ItemStack stack, Level level) {
+		return !isReloading(stack, level) || Gun.of(stack).shells && ammo(stack) > 0;
+	}
+
+	public static int reserve(Player player, Gun gun) {
 		int count = 0;
 		for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
 			ItemStack stack = player.getInventory().getItem(i);
-			if (stack.is(GunContent.AMMO_9MM))
+			if (stack.is(gun.ammo()))
 				count += stack.getCount();
 		}
 		return count;
@@ -188,7 +196,8 @@ public class Glock17Item extends Item {
 	private static void fire(ServerPlayer player, ItemStack stack) {
 		ServerLevel level = player.level();
 		CompoundTag tag = data(stack);
-		if (isReloading(stack, level) || tag.getIntOr("gunAnim", 0) == FIRE && level.getGameTime() - tag.getLongOr("gunStart", 0) < CD_FIRE)
+		Gun gun = Gun.of(stack);
+		if (!canFire(stack, level) || tag.getIntOr("gunAnim", 0) == FIRE && level.getGameTime() - tag.getLongOr("gunStart", 0) < gun.cooldown)
 			return;
 		int ammo = ammo(stack);
 		if (ammo <= 0) {
@@ -198,12 +207,17 @@ public class Glock17Item extends Item {
 		play(stack, level, FIRE, ammo - 1, 0);
 		boolean silenced = Attachment.SILENCER.on(stack);
 		// Au-dela de 1, le volume augmente la portee du son : 4 = 64 blocs, contre 16 avec le silencieux.
-		sound(level, player, silenced ? GunContent.FIRE_SILENCED : GunContent.FIRE, silenced ? 0.6f : 4, 0.96f + player.getRandom().nextFloat() * 0.08f);
+		sound(level, player, silenced ? GunContent.FIRE_SILENCED : gun.fire, silenced ? 0.6f : 4, 0.96f + player.getRandom().nextFloat() * 0.08f);
 
-		double spread = !player.isUsingItem() ? SPREAD_HIP : Attachment.SIGHT.on(stack) ? SPREAD_SIGHT : SPREAD_AIM;
+		double spread = !player.isUsingItem() ? gun.spreadHip : Attachment.SIGHT.on(stack) ? gun.spreadSight : gun.spreadAim;
+		for (int i = 0; i < gun.pellets; i++)
+			shoot(level, player, spread, gun.range, damage(stack));
+	}
+
+	private static void shoot(ServerLevel level, ServerPlayer player, double spread, double range, int damage) {
 		Vec3 from = player.getEyePosition();
 		Vec3 look = player.getLookAngle().add(player.getRandom().nextGaussian() * spread / 2, player.getRandom().nextGaussian() * spread / 2, player.getRandom().nextGaussian() * spread / 2).normalize();
-		Vec3 to = from.add(look.scale(RANGE));
+		Vec3 to = from.add(look.scale(range));
 		BlockHitResult block = level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
 		if (block.getType() != HitResult.Type.MISS)
 			to = block.getLocation();
@@ -212,7 +226,7 @@ public class Glock17Item extends Item {
 			Entity target = hit.getEntity();
 			// Sinon les balles rapprochees sont annulees par la demi-seconde d'invulnerabilite.
 			target.invulnerableTime = 0;
-			target.hurtServer(level, level.damageSources().playerAttack(player), damage(stack));
+			target.hurtServer(level, level.damageSources().playerAttack(player), damage);
 			Vec3 p = hit.getLocation();
 			level.sendParticles(ParticleTypes.CRIT, p.x, p.y, p.z, 6, 0.1, 0.1, 0.1, 0.1);
 		} else if (block.getType() != HitResult.Type.MISS) {
@@ -220,19 +234,21 @@ public class Glock17Item extends Item {
 		}
 	}
 
-	private static void reload(ServerPlayer player, ItemStack stack) {
+	/** « chained » : cartouche suivante d'un rechargement une par une ; l'arme est deja inclinee, alors que « reload_empty » part du repos. */
+	private static void reload(ServerPlayer player, ItemStack stack, boolean chained) {
 		ServerLevel level = player.level();
+		Gun gun = Gun.of(stack);
 		int ammo = ammo(stack);
 		if (ammo >= capacity(stack) || isReloading(stack, level))
 			return;
-		if (!player.hasInfiniteMaterials() && reserve(player) == 0) {
-			player.sendOverlayMessage(Component.literal("No 9mm ammo"));
+		if (!player.hasInfiniteMaterials() && reserve(player, gun) == 0) {
+			player.sendOverlayMessage(Component.literal("No ").append(new ItemStack(gun.ammo()).getHoverName()));
 			return;
 		}
 		player.stopUsingItem();
-		play(stack, level, ammo == 0 ? RELOAD_EMPTY : RELOAD, ammo, level.getGameTime() + LOAD_AT);
+		play(stack, level, (gun.shells ? !chained : ammo == 0) ? RELOAD_EMPTY : RELOAD, ammo, level.getGameTime() + gun.loadAt);
 		// Le son dure tout le rechargement, cale sur l'animation.
-		sound(level, player, ammo == 0 ? GunContent.RELOAD_EMPTY : GunContent.RELOAD, 0.8f, 1);
+		sound(level, player, ammo == 0 ? gun.reloadEmpty : gun.reload, 0.8f, 1);
 	}
 
 	/** Fin du rechargement, ou annulation si le joueur change d'objet avant l'insertion du chargeur. */
@@ -245,10 +261,11 @@ public class Glock17Item extends Item {
 		if (slot != EquipmentSlot.MAINHAND) {
 			play(stack, level, 0, ammo, 0);
 		} else if (level.getGameTime() >= loadAt) {
-			int missing = Math.max(0, capacity(stack) - ammo), taken = player.hasInfiniteMaterials() ? missing : 0;
+			Gun gun = Gun.of(stack);
+			int missing = Math.min(gun.shells ? 1 : Integer.MAX_VALUE, Math.max(0, capacity(stack) - ammo)), taken = player.hasInfiniteMaterials() ? missing : 0;
 			for (int i = 0; i < player.getInventory().getContainerSize() && taken < missing; i++) {
 				ItemStack other = player.getInventory().getItem(i);
-				if (other.is(GunContent.AMMO_9MM)) {
+				if (other.is(gun.ammo())) {
 					int n = Math.min(missing - taken, other.getCount());
 					other.shrink(n);
 					taken += n;
@@ -259,6 +276,8 @@ public class Glock17Item extends Item {
 				tag.putInt("gunAmmo", loaded);
 				tag.putLong("gunLoad", 0);
 			});
+			if (gun.shells && taken > 0 && loaded < capacity(stack) && player instanceof ServerPlayer shooter && (player.hasInfiniteMaterials() || reserve(player, gun) > 0))
+				reload(shooter, stack, true);
 		}
 	}
 
@@ -268,7 +287,7 @@ public class Glock17Item extends Item {
 			return false;
 		if (click == ClickAction.PRIMARY) {
 			Attachment attachment = Attachment.of(held);
-			if (attachment == null || attachment.on(gun))
+			if (attachment == null || attachment.on(gun) || !Gun.of(gun).fits(attachment))
 				return false;
 			set(gun, attachment, true);
 			held.shrink(1);
@@ -281,9 +300,9 @@ public class Glock17Item extends Item {
 			if (!attachment.on(gun))
 				continue;
 			int extra = set(gun, attachment, false);
-			cursor.set(new ItemStack(attachment.item));
+			cursor.set(new ItemStack(attachment.item()));
 			if (extra > 0 && !player.hasInfiniteMaterials())
-				player.getInventory().placeItemBackInInventory(new ItemStack(GunContent.AMMO_9MM, extra));
+				player.getInventory().placeItemBackInInventory(new ItemStack(Gun.of(gun).ammo(), extra));
 			player.playSound(GunContent.ATTACH, 0.7f, 0.85f);
 			return true;
 		}
@@ -322,6 +341,6 @@ public class Glock17Item extends Item {
 		lines.accept(Component.literal("Ammo: " + ammo(stack) + " / " + capacity(stack)));
 		for (Attachment attachment : Attachment.values())
 			if (attachment.on(stack))
-				lines.accept(Component.literal("+ ").append(new ItemStack(attachment.item).getHoverName()));
+				lines.accept(Component.literal("+ ").append(new ItemStack(attachment.item()).getHoverName()));
 	}
 }

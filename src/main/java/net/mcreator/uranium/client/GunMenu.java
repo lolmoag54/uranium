@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import net.mcreator.uranium.item.Glock17Item;
+import net.mcreator.uranium.item.Gun;
 import net.mcreator.uranium.item.GunContent.Attachment;
 
 import net.minecraft.ChatFormatting;
@@ -45,8 +46,9 @@ public class GunMenu extends Screen {
 		return Glock17Client.gun(minecraft.player);
 	}
 
+	/** Compatible avec l'arme et disponible dans l'inventaire. */
 	private boolean owned(Attachment a) {
-		return minecraft.player.hasInfiniteMaterials() || minecraft.player.getInventory().contains(s -> s.is(a.item));
+		return Gun.of(gun()).fits(a) && (minecraft.player.hasInfiniteMaterials() || minecraft.player.getInventory().contains(s -> s.is(a.item())));
 	}
 
 	private int left(int slot) {
@@ -88,23 +90,24 @@ public class GunMenu extends Screen {
 			g.fill(x, TOP, x + W, TOP + H, i == hovered && (on || owned) ? 0xE0343A44 : 0xE01B1E24);
 			g.outline(x, TOP, W, H, on ? GREEN : i == hovered && owned ? WHITE : 0xFF4A505B);
 			g.fill(x + 3, TOP + 3, x + 23, TOP + 23, 0xFF5B616C);
-			g.item(new ItemStack(a.item), x + 5, TOP + 5);
+			g.item(new ItemStack(a.item()), x + 5, TOP + 5);
 			if (!on && !owned)
 				g.fill(x + 3, TOP + 3, x + 23, TOP + 23, 0xA01B1E24);
 			g.text(font, NAMES[i], x + 28, TOP + 4, WHITE);
-			g.text(font, on ? "Equipped" : owned ? "Available" : "Not owned", x + 28, TOP + 14, color);
+			g.text(font, on ? "Equipped" : owned ? "Available" : Gun.of(gun).fits(a) ? "Not owned" : "Incompatible", x + 28, TOP + 14, color);
 		}
-		int y = height - 74;
-		y = stat(g, y, "Damage", Glock17Item.damage(gun), Glock17Item.damage(ItemStack.EMPTY), true, "");
-		y = stat(g, y, "Magazine", Glock17Item.capacity(gun), Glock17Item.MAGAZINE, true, "");
-		y = stat(g, y, "Noise", Glock17Item.noise(gun), Glock17Item.noise(ItemStack.EMPTY), false, "m");
-		stat(g, y, "Zoom", Math.round(100 / Glock17Client.zoom(gun)), Math.round(100 / Glock17Client.zoom(ItemStack.EMPTY)), true, "%");
+		int y = height - 74, pellets = Gun.of(gun).pellets;
+		ItemStack base = new ItemStack(gun.getItem());
+		y = stat(g, y, "Damage", Glock17Item.damage(gun) * pellets, Glock17Item.damage(base) * pellets, true, "");
+		y = stat(g, y, "Magazine", Glock17Item.capacity(gun), Glock17Item.capacity(base), true, "");
+		y = stat(g, y, "Noise", Glock17Item.noise(gun), Glock17Item.noise(base), false, "m");
+		stat(g, y, "Zoom", Math.round(100 / Glock17Client.zoom(gun)), Math.round(100 / Glock17Client.zoom(base)), true, "%");
 		String help = "Drag to rotate";
 		g.text(font, help, width - font.width(help) - 10, height - 34, GREY);
 		if (hovered >= 0) {
 			Attachment a = SLOTS[hovered];
-			String action = a.on(gun) ? "Click to remove" : owned(a) ? "Click to attach" : "You need this item in your inventory";
-			g.setTooltipForNextFrame(font, List.<Component>of(new ItemStack(a.item).getHoverName(), Component.literal(a.help).withStyle(ChatFormatting.GRAY), Component.literal(action).withStyle(ChatFormatting.YELLOW)), Optional.empty(), mouseX, mouseY);
+			String action = a.on(gun) ? "Click to remove" : owned(a) ? "Click to attach" : Gun.of(gun).fits(a) ? "You need this item in your inventory" : "Does not fit this weapon";
+			g.setTooltipForNextFrame(font, List.<Component>of(new ItemStack(a.item()).getHoverName(), Component.translatable("item.uranium." + a.id + ".description_0").withStyle(ChatFormatting.GRAY), Component.literal(action).withStyle(ChatFormatting.YELLOW)), Optional.empty(), mouseX, mouseY);
 		}
 	}
 

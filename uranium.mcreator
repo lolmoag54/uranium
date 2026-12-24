@@ -12030,6 +12030,265 @@
       "path": "~/armes"
     },
     {
+      "name": "Weaponscreativetab",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "weaponscreativetab",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "Ak47",
+      "type": "item",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "ak47",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/Ak47Item.java",
+          "src/main/resources/assets/uranium/models/item/ak47.json",
+          "src/main/resources/assets/uranium/items/ak47.json",
+          "src/main/resources/assets/uranium/models/item/ak47_icon.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "Shotgun",
+      "type": "item",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "shotgun",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/ShotgunItem.java",
+          "src/main/resources/assets/uranium/models/item/shotgun.json",
+          "src/main/resources/assets/uranium/items/shotgun.json",
+          "src/main/resources/assets/uranium/models/item/shotgun_icon.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "Ammo9mm",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "ammo_9mm",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/Ammo9mmItem.java",
+          "src/main/resources/assets/uranium/models/item/ammo_9mm.json",
+          "src/main/resources/assets/uranium/items/ammo_9mm.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "Ammo762",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "ammo_762",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/Ammo762Item.java",
+          "src/main/resources/assets/uranium/models/item/ammo_762.json",
+          "src/main/resources/assets/uranium/items/ammo_762.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "Ammo12g",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "ammo_12g",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/Ammo12gItem.java",
+          "src/main/resources/assets/uranium/models/item/ammo_12g.json",
+          "src/main/resources/assets/uranium/items/ammo_12g.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "RedDotSight",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "red_dot_sight",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/RedDotSightItem.java",
+          "src/main/resources/assets/uranium/models/item/red_dot_sight.json",
+          "src/main/resources/assets/uranium/items/red_dot_sight.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "Silencer9mm",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "silencer_9mm",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/Silencer9mmItem.java",
+          "src/main/resources/assets/uranium/models/item/silencer_9mm.json",
+          "src/main/resources/assets/uranium/items/silencer_9mm.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "ExtendedMagazine9mm",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "extended_magazine_9mm",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/ExtendedMagazine9mmItem.java",
+          "src/main/resources/assets/uranium/models/item/extended_magazine_9mm.json",
+          "src/main/resources/assets/uranium/items/extended_magazine_9mm.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "Glock17Recipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "glock17_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/glock17_recipe.json",
+          "src/main/resources/data/uranium/recipe/glock17_recipe.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "Ak47Recipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "ak47_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/ak47_recipe.json",
+          "src/main/resources/data/uranium/recipe/ak47_recipe.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "ShotgunRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "shotgun_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/shotgun_recipe.json",
+          "src/main/resources/data/uranium/recipe/shotgun_recipe.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "Ammo9mmRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "ammo_9mm_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/ammo_9mm_recipe.json",
+          "src/main/resources/data/uranium/recipe/ammo_9mm_recipe.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "Ammo762Recipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "ammo_762_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/ammo_762_recipe.json",
+          "src/main/resources/data/uranium/recipe/ammo_762_recipe.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "Ammo12gRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "ammo_12g_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/ammo_12g_recipe.json",
+          "src/main/resources/data/uranium/recipe/ammo_12g_recipe.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "RedDotSightRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "red_dot_sight_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/red_dot_sight_recipe.json",
+          "src/main/resources/data/uranium/recipe/red_dot_sight_recipe.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "Silencer9mmRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "silencer_9mm_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/silencer_9mm_recipe.json",
+          "src/main/resources/data/uranium/recipe/silencer_9mm_recipe.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "ExtendedMagazine9mmRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "extended_magazine_9mm_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/extended_magazine_9mm_recipe.json",
+          "src/main/resources/data/uranium/recipe/extended_magazine_9mm_recipe.json"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
       "name": "OrlogarAttackPendulum",
       "type": "procedure",
       "compiles": true,
@@ -13464,7 +13723,7 @@
       "item.uranium.cable_xc": "Cable",
       "item.uranium.cable_f": "Cable",
       "item.uranium.cable_s": "Cable",
-      "advancements.letscentrifuge.title": "let\u0027s centrifuge",
+      "advancements.letscentrifuge.title": "let's centrifuge",
       "advancements.letscentrifuge.descr": "craft a centrifuge",
       "advancements.welcometo.descr": "thank for using our mod",
       "advancements.welcometo.title": "Welcome to radiocraftica",
@@ -13802,7 +14061,7 @@
       "item.uranium.depositioncell": "Deposition Cell",
       "item.uranium.polonium_hoe": "Polonium Hoe",
       "advancements.adv_polonium.descr": "Sublimate a polonium ingot",
-      "advancements.adv_polonium.title": "Curie\u0027s Second Element",
+      "advancements.adv_polonium.title": "Curie's Second Element",
       "item.uranium.irradiationchannel": "Irradiation Channel",
       "item.uranium.poloniumplatedcopper": "Polonium-Plated Copper",
       "item.uranium.polonium_sword": "Polonium Sword",
@@ -13931,7 +14190,7 @@
       "entity.uranium.vaelkor": "Vaelkor, the Meltdown Knight",
       "advancements.adv_fusion_beacon.title": "Something Is Answering",
       "advancements.adv_fusion_beacon.descr": "Craft a fusion beacon",
-      "item.uranium.vaelkor_greatsword": "Vaelkor\u0027s Greatsword",
+      "item.uranium.vaelkor_greatsword": "Vaelkor's Greatsword",
       "item.uranium.vaelkor_greatsword.description_0": "Right click: corium wave (4 s cooldown)",
       "item.uranium.fusion_beacon": "Fusion Beacon",
       "item.uranium.fusion_beacon.description_0": "Use on the ground, in the open, to call the Thorium-Uranium Link.",
@@ -13945,7 +14204,7 @@
       "block.uranium.critical_assembly": "Critical Assembly",
       "item.uranium.radiumingot": "Radiumingot",
       "item.uranium.isolatedradiumingot": "Isolatedradiumingot",
-      "advancements.adv_critical_assembly.title": "Tickling the Dragon\u0027s Tail",
+      "advancements.adv_critical_assembly.title": "Tickling the Dragon's Tail",
       "advancements.adv_critical_assembly.descr": "Build a critical assembly, and mind the screwdriver",
       "biome.uranium.ashen_plain": "Ashen Plain",
       "item.uranium.sleeping_core.description_0": "Rufus, asleep. It drinks radiation:",
@@ -13960,8 +14219,8 @@
       "advancements.adv_rufus.title": "The Core Sleeps",
       "item.uranium.slotin_screwdriver.description_1": "Sneak + right click: blink",
       "item.uranium.slotin_screwdriver.description_0": "Right click: Cherenkov beam (4 s cooldown)",
-      "item.uranium.slotin_screwdriver": "Slotin\u0027s Screwdriver",
-      "item.uranium.minute_hand": "Orlogar\u0027s Minute Hand",
+      "item.uranium.slotin_screwdriver": "Slotin's Screwdriver",
+      "item.uranium.minute_hand": "Orlogar's Minute Hand",
       "item.uranium.minute_hand.description_0": "Right click: stops time around you (12 s cooldown)",
       "item.uranium.plutoniumblock": "Block of Plutonium",
       "gui.uranium.plutoniumfoundrygui.label_title": "PLUTONIUM FOUNDRY",
@@ -13972,7 +14231,7 @@
       "item.uranium.purifiedplutonium.description_1": "Calcine it with oxalic acid.",
       "item.uranium.purifiedplutonium": "Purified Plutonium Compound",
       "item.uranium.plutoniumpurifier": "Plutonium Purifier",
-      "item.uranium.moxpellet.description_1": "3 pellets + zirconium \u003d 1 MOX fuel rod.",
+      "item.uranium.moxpellet.description_1": "3 pellets + zirconium = 1 MOX fuel rod.",
       "item.uranium.moxpellet": "MOX Pellet",
       "item.uranium.moxpellet.description_0": "Mixed oxide: PuO2 + UO2.",
       "enchantment.uranium.chain_reaction": "Chain Reaction",
@@ -14012,7 +14271,22 @@
       "enchantment.uranium.contamination": "Curse of Contamination",
       "enchantment.uranium.thermal_core": "Thermal Core",
       "enchantment.uranium.lead_lining": "Lead Lining",
-      "item.uranium.plutoniumfoundry": "Plutonium Foundry"
+      "item.uranium.plutoniumfoundry": "Plutonium Foundry",
+      "item_group.uranium.weaponscreativetab": "Weapons",
+      "item.uranium.ak47": "AK-47",
+      "item.uranium.shotgun": "Pump Shotgun",
+      "item.uranium.ammo_9mm": "9mm Ammo",
+      "item.uranium.ammo_762": "7.62mm Ammo",
+      "item.uranium.ammo_12g": "12 Gauge Shell",
+      "item.uranium.red_dot_sight": "Red Dot Sight",
+      "item.uranium.red_dot_sight.description_0": "Bigger zoom, more accurate when aiming",
+      "item.uranium.red_dot_sight.description_1": "Hold a compatible weapon and press V to attach it",
+      "item.uranium.silencer_9mm": "9mm Silencer",
+      "item.uranium.silencer_9mm.description_0": "Glock 17: much quieter shots, slightly less damage",
+      "item.uranium.silencer_9mm.description_1": "Hold a compatible weapon and press V to attach it",
+      "item.uranium.extended_magazine_9mm": "Extended 9mm Magazine",
+      "item.uranium.extended_magazine_9mm.description_0": "Glock 17: 33 rounds instead of 17",
+      "item.uranium.extended_magazine_9mm.description_1": "Hold a compatible weapon and press V to attach it"
     }
   },
   "metadata": {

@@ -1,8 +1,62 @@
 {
-  "glock_fire": { "sounds": ["uranium_guns:glock_fire1", "uranium_guns:glock_fire2", "uranium_guns:glock_fire3"] },
-  "glock_fire_silenced": { "sounds": ["uranium_guns:glock_fire_silenced"] },
-  "glock_empty": { "sounds": ["uranium_guns:glock_empty"] },
-  "glock_reload": { "sounds": ["uranium_guns:glock_reload"] },
-  "glock_reload_empty": { "sounds": ["uranium_guns:glock_reload_empty"] },
-  "gun_attach": { "sounds": ["uranium_guns:gun_attach"] }
+  "glock_fire": {
+    "sounds": [
+      "uranium_guns:glock_fire1",
+      "uranium_guns:glock_fire2",
+      "uranium_guns:glock_fire3"
+    ]
+  },
+  "glock_fire_silenced": {
+    "sounds": [
+      "uranium_guns:glock_fire_silenced"
+    ]
+  },
+  "glock_empty": {
+    "sounds": [
+      "uranium_guns:glock_empty"
+    ]
+  },
+  "glock_reload": {
+    "sounds": [
+      "uranium_guns:glock_reload"
+    ]
+  },
+  "glock_reload_empty": {
+    "sounds": [
+      "uranium_guns:glock_reload_empty"
+    ]
+  },
+  "gun_attach": {
+    "sounds": [
+      "uranium_guns:gun_attach"
+    ]
+  },
+  "ak47_fire": {
+    "sounds": [
+      "uranium_guns:ak47_fire1",
+      "uranium_guns:ak47_fire2",
+      "uranium_guns:ak47_fire3"
+    ]
+  },
+  "ak47_reload": {
+    "sounds": [
+      "uranium_guns:ak47_reload"
+    ]
+  },
+  "ak47_reload_empty": {
+    "sounds": [
+      "uranium_guns:ak47_reload_empty"
+    ]
+  },
+  "shotgun_fire": {
+    "sounds": [
+      "uranium_guns:shotgun_fire1",
+      "uranium_guns:shotgun_fire2"
+    ]
+  },
+  "shotgun_reload": {
+    "sounds": [
+      "uranium_guns:shotgun_reload"
+    ]
+  }
 }

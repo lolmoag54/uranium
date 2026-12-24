@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:SteelPlate"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:SteelPlate",
+      "Items.IRON_INGOT",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:SteelPlate",
+      "Items.IRON_INGOT",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:Plasticsheet",
+      "CUSTOM:SteelPlate"
+    ],
+    "recipeReturnStack": "CUSTOM:ExtendedMagazine9mm",
+    "name": "extended_magazine_9mm_recipe",
+    "namespace": "mod"
+  }
+}

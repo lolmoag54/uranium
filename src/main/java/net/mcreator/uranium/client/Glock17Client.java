@@ -3,6 +3,7 @@ package net.mcreator.uranium.client;
 import org.lwjgl.glfw.GLFW;
 
 import net.mcreator.uranium.item.Glock17Item;
+import net.mcreator.uranium.item.Gun;
 import net.mcreator.uranium.item.GunContent.Attachment;
 
 import net.minecraft.client.KeyMapping;
@@ -22,12 +23,13 @@ import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
-/** Commandes, visee et compteur de balles du Glock 17. Code personnalise verrouille (element MCreator Glock17). */
+/** Commandes, visee et compteur de balles des armes. Code personnalise verrouille (element MCreator Glock17). */
 @EventBusSubscriber(Dist.CLIENT)
 public class Glock17Client {
 	private static final KeyMapping RELOAD = new KeyMapping("Reload weapon", GLFW.GLFW_KEY_R, KeyMapping.Category.GAMEPLAY);
 	static final KeyMapping MENU = new KeyMapping("Weapon attachments", GLFW.GLFW_KEY_V, KeyMapping.Category.GAMEPLAY);
-	private static final float ZOOM = 0.75f, ZOOM_SIGHT = 0.55f, AIM_SPEED = 0.25f, RECOIL = 1.5f;
+	private static final float ZOOM = 0.75f, ZOOM_SIGHT = 0.55f, AIM_SPEED = 0.25f;
+	private static int cooldown;
 	private static float aim, aimOld, menu, menuOld;
 
 	/** Avancement de la visee : 0 = a la hanche, 1 = dans les organes de visee. */
@@ -66,6 +68,7 @@ public class Glock17Client {
 		boolean reloading = gun != null && Glock17Item.isReloading(gun, mc.player.level());
 		aimOld = aim;
 		aim = Mth.clamp(aim + (gun != null && mc.player.isUsingItem() && !reloading ? AIM_SPEED : -AIM_SPEED), 0, 1);
+		cooldown = Math.max(0, cooldown - 1);
 		menuOld = menu;
 		menu = Mth.clamp(menu + (mc.screen instanceof GunMenu ? AIM_SPEED : -AIM_SPEED), 0, 1);
 		if (gun == null) {
@@ -80,10 +83,16 @@ public class Glock17Client {
 		while (MENU.consumeClick())
 			if (!reloading && mc.screen == null)
 				mc.setScreen(new GunMenu());
-		while (mc.options.keyAttack.consumeClick()) {
+		Gun type = Gun.of(gun);
+		boolean loaded = Glock17Item.ammo(gun) > 0, shoot = type.automatic && loaded && mc.options.keyAttack.isDown();
+		while (mc.options.keyAttack.consumeClick())
+			shoot = true;
+		if (shoot && cooldown == 0 && Glock17Item.canFire(gun, mc.player.level())) {
 			ClientPacketDistributor.sendToServer(new Glock17Item.Action(Glock17Item.Action.FIRE));
-			if (!reloading && Glock17Item.ammo(gun) > 0)
-				mc.player.setXRot(Mth.clamp(mc.player.getXRot() - RECOIL, -90, 90));
+			if (loaded) {
+				cooldown = type.cooldown;
+				mc.player.setXRot(Mth.clamp(mc.player.getXRot() - type.recoil, -90, 90));
+			}
 		}
 	}
 
@@ -114,7 +123,7 @@ public class Glock17Client {
 				event.setCanceled(true);
 		} else if (event.getName().equals(VanillaGuiLayers.HOTBAR) && !mc.player.isSpectator()) {
 			int ammo = Glock17Item.ammo(gun);
-			String text = ammo + " / " + (mc.player.hasInfiniteMaterials() ? "∞" : Glock17Item.reserve(mc.player));
+			String text = ammo + " / " + (mc.player.hasInfiniteMaterials() ? "∞" : Glock17Item.reserve(mc.player, Gun.of(gun)));
 			event.getGuiGraphics().text(mc.font, text, event.getGuiGraphics().guiWidth() - mc.font.width(text) - 10, event.getGuiGraphics().guiHeight() - 20, ammo == 0 ? 0xFFFF5555 : 0xFFFFFFFF);
 		}
 	}

@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 20,
+    "group": "",
+    "unlockingItems": [
+      "Items.GUNPOWDER"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:Pepitedeplomb",
+      "CUSTOM:Pepitedeplomb",
+      "",
+      "Items.GUNPOWDER",
+      "Items.GUNPOWDER",
+      "",
+      "Items.COPPER_INGOT",
+      "Items.COPPER_INGOT",
+      ""
+    ],
+    "recipeReturnStack": "CUSTOM:Ammo762",
+    "name": "ammo_762_recipe",
+    "namespace": "mod"
+  }
+}

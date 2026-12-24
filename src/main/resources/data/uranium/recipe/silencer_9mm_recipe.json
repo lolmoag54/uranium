@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "LLL",
+    "SSS"
+  ],
+  "key": {
+    "S": "uranium:steel_plate",
+    "L": "#minecraft:wool"
+  },
+  "result": {
+    "id": "uranium:silencer_9mm",
+    "count": 1
+  }
+}
