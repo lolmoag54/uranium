@@ -1,0 +1,20 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "waste_cask",
+        "1": "waste_cask_top",
+        "particle": "waste_cask"
+      }
+    },
+    "leaking": {
+      "name": "leaking",
+      "map": {
+        "0": "waste_cask_leaking",
+        "1": "waste_cask_top",
+        "particle": "waste_cask_leaking"
+      }
+    }
+  }
+}

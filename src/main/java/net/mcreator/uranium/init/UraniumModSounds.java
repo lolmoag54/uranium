@@ -51,4 +51,8 @@ public class UraniumModSounds {
 	public static final DeferredHolder<SoundEvent, SoundEvent> DISC_URIEL = REGISTRY.register("disc_uriel", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "disc_uriel")));
 	public static final DeferredHolder<SoundEvent, SoundEvent> DISC_VAELKOR = REGISTRY.register("disc_vaelkor", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "disc_vaelkor")));
 	public static final DeferredHolder<SoundEvent, SoundEvent> DISC_VESPER = REGISTRY.register("disc_vesper", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "disc_vesper")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> REACTOR_BLAST = REGISTRY.register("reactor_blast", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "reactor_blast")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> REACTOR_SIREN = REGISTRY.register("reactor_siren", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "reactor_siren")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> REACTOR_ALARM = REGISTRY.register("reactor_alarm", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "reactor_alarm")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> TURBINE_HUM = REGISTRY.register("turbine_hum", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "turbine_hum")));
 }

@@ -294,5 +294,37 @@
         "stream": true
       }
     ]
+  },
+  "reactor_blast": {
+    "sounds": [
+      {
+        "name": "uranium:reactor_blast",
+        "stream": false
+      }
+    ]
+  },
+  "reactor_siren": {
+    "sounds": [
+      {
+        "name": "uranium:reactor_siren",
+        "stream": false
+      }
+    ]
+  },
+  "reactor_alarm": {
+    "sounds": [
+      {
+        "name": "uranium:reactor_alarm",
+        "stream": false
+      }
+    ]
+  },
+  "turbine_hum": {
+    "sounds": [
+      {
+        "name": "uranium:turbine_hum",
+        "stream": false
+      }
+    ]
   }
 }

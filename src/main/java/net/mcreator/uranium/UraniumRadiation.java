@@ -60,6 +60,7 @@ public final class UraniumRadiation {
         src(0.20, "uraniumpellet");
         src(1.00, "fuelrod", "irradiatedtarget");
         src(0.70, "moxpellet");
+        src(0.30, "vitrified_waste");
         src(1.50, "moxfuelrod", "purifiedplutonium", "cooledspentfuelrod", "plutoniumnitrate");
         src(0.80, "radiferouscrystal", "poloniumnitrate");
         src(0.50, "poloniumplatedcopper", "poloniumingot");
@@ -138,8 +139,10 @@ public final class UraniumRadiation {
         if (reactorNearby(level, sp.blockPosition())) raw += REACTOR_NEARBY;
         if (level.dimension().toString().contains("radioactivewasteland")) raw += WASTELAND;
         raw += UraniumEnchantments.contamination(sp);
+        raw += UraniumMeltdown.radiation((net.minecraft.server.level.ServerLevel) level, sp.blockPosition()); // retombees
+        raw += UraniumNuclear.storage((net.minecraft.server.level.ServerLevel) level, sp.blockPosition());    // dechets mal ranges
         int pieces = suitPieces(sp);
-        double rate = raw * (1.0 - 0.25 * pieces) * (1.0 - UraniumEnchantments.lining(sp));
+        double rate = raw * (1.0 - 0.25 * pieces) * (1.0 - UraniumEnchantments.lining(sp)) * UraniumNuclear.iodine(sp);
         if (raw > 0.001) UraniumEnchantments.stride(sp);
         LAST.put(sp.getUUID(), new double[] { raw, rate, pieces });
 
@@ -158,6 +161,7 @@ public final class UraniumRadiation {
                 sp.sendOverlayMessage(Component.literal("§eYou feel sick: radiation exposure (☢ " + (int) dose + ")"));
         }
 
+        UraniumNuclear.report(sp, rate, dose);
         boolean counter = holdsGeiger(sp);
         if (counter || (UraniumEnchantments.geigerSense(sp) && (rate > 0.001 || dose > 0))) {
             String col = rate <= 0.001 ? "§a" : rate < 1 ? "§e" : rate < 3 ? "§6" : "§c";

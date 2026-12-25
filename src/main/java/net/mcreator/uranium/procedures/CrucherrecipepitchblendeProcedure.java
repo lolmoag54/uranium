@@ -31,7 +31,7 @@ public class CrucherrecipepitchblendeProcedure {
 			if (world instanceof ILevelExtension _ext) {
 				if (_ext.getCapability(Capabilities.Energy.BLOCK, BlockPos.containing(x, y, z), null) instanceof EnergyHandler _energyHandler) {
 					try (var _tx = Transaction.openRoot()) {
-						_energyHandler.extract(10000, _tx);
+						_energyHandler.extract(20, _tx);
 						_tx.commit();
 					}
 				}

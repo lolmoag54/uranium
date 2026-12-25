@@ -94,12 +94,12 @@ public class ReactorcontrolguiMenu extends AbstractContainerMenu implements Uran
 				}
 			}
 		}
-		this.customSlots.put(0, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 0, 209, 57) {
+		this.customSlots.put(0, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 0, 219, 36) {
 			private final int slot = 0;
 			private int x = ReactorcontrolguiMenu.this.x;
 			private int y = ReactorcontrolguiMenu.this.y;
 		}));
-		this.customSlots.put(1, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 1, 209, 79) {
+		this.customSlots.put(1, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 1, 219, 58) {
 			private final int slot = 1;
 			private int x = ReactorcontrolguiMenu.this.x;
 			private int y = ReactorcontrolguiMenu.this.y;
@@ -109,7 +109,7 @@ public class ReactorcontrolguiMenu extends AbstractContainerMenu implements Uran
 				return false;
 			}
 		}));
-		this.customSlots.put(2, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 2, 273, 57) {
+		this.customSlots.put(2, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 2, 273, 36) {
 			private final int slot = 2;
 			private int x = ReactorcontrolguiMenu.this.x;
 			private int y = ReactorcontrolguiMenu.this.y;
@@ -119,7 +119,7 @@ public class ReactorcontrolguiMenu extends AbstractContainerMenu implements Uran
 				return Items.WATER_BUCKET == stack.getItem();
 			}
 		}));
-		this.customSlots.put(3, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 3, 273, 79) {
+		this.customSlots.put(3, this.addSlot(new ResourceHandlerSlot(internal, this::setItemInSlot, 3, 273, 58) {
 			private final int slot = 3;
 			private int x = ReactorcontrolguiMenu.this.x;
 			private int y = ReactorcontrolguiMenu.this.y;

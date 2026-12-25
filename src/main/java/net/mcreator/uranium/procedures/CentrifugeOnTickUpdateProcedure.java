@@ -24,12 +24,12 @@ public class CentrifugeOnTickUpdateProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, BlockState blockstate) {
 		RcthermalcentrifugeProcedure.execute(world, x, y, z);
 		if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).copy()).getItem() == UraniumModItems.URANIUMHEXAFLUORIDE.get()) {
-			if (getEnergyStored(world, BlockPos.containing(x, y, z), null) >= 1000) {
+			if (getEnergyStored(world, BlockPos.containing(x, y, z), null) >= 2000) {
 				if ((getPropertyByName(blockstate, "centrifugation") instanceof IntegerProperty _getip4 ? blockstate.getValue(_getip4) : -1) == 400) {
 					if (world instanceof ILevelExtension _ext) {
 						if (_ext.getCapability(Capabilities.Energy.BLOCK, BlockPos.containing(x, y, z), null) instanceof EnergyHandler _energyHandler) {
 							try (var _tx = Transaction.openRoot()) {
-								_energyHandler.extract(10000, _tx);
+								_energyHandler.extract(2000, _tx);
 								_tx.commit();
 							}
 						}

@@ -127,7 +127,7 @@ public class PlutoniumfoundryBlockEntity extends RandomizableContainerBlockEntit
 		return true;
 	}
 
-	private final SimpleEnergyHandler energyStorage = new SimpleEnergyHandler(20000, 200, 200, 0) {
+	private final SimpleEnergyHandler energyStorage = new SimpleEnergyHandler(20000, 2048, 2048, 0) {
 		@Override
 		protected void onEnergyChanged(int previousAmount) {
 			setChanged();

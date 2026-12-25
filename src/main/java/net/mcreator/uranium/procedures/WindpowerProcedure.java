@@ -18,12 +18,12 @@ public class WindpowerProcedure {
 		double mult = 0;
 		double outputs = 0;
 		if ((world instanceof Level _lvl0 && _lvl0.isRaining() || world instanceof Level _lvl1 && _lvl1.isThundering()) && world.canSeeSkyFromBelowWater(BlockPos.containing(x, y + 1, z))) {
-			power = 32;
+			power = 24;
 		} else if (!(world instanceof Level _lvl3 && _lvl3.isRaining() || world instanceof Level _lvl4 && _lvl4.isThundering()) && world.canSeeSkyFromBelowWater(BlockPos.containing(x, y + 1, z))
 				|| (world instanceof Level _lvl6 && _lvl6.isRaining() || world instanceof Level _lvl7 && _lvl7.isThundering()) && !world.canSeeSkyFromBelowWater(BlockPos.containing(x, y + 1, z))) {
-			power = 16;
+			power = 12;
 		} else if (!(world instanceof Level _lvl9 && _lvl9.isRaining() || world instanceof Level _lvl10 && _lvl10.isThundering()) && !world.canSeeSkyFromBelowWater(BlockPos.containing(x, y + 1, z))) {
-			power = 8;
+			power = 6;
 		}
 		mult = y / 100;
 		if (mult > 1) {

@@ -1,0 +1,20 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "front": "turbine_controller",
+        "side": "turbine_casing",
+        "particle": "turbine_casing"
+      }
+    },
+    "on": {
+      "name": "on",
+      "map": {
+        "front": "turbine_controller_on",
+        "side": "turbine_casing",
+        "particle": "turbine_casing"
+      }
+    }
+  }
+}

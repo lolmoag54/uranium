@@ -383,8 +383,8 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": true,
-          "x": 256,
-          "y": 56,
+          "x": 266,
+          "y": 35,
           "locked": false
         }
       },
@@ -396,8 +396,8 @@
             "fixedValue": false
           },
           "dropItemsWhenNotBound": true,
-          "x": 256,
-          "y": 78,
+          "x": 266,
+          "y": 57,
           "locked": false
         }
       },
@@ -416,7 +416,7 @@
           },
           "dropItemsWhenNotBound": true,
           "x": 320,
-          "y": 56,
+          "y": 35,
           "locked": false
         }
       },
@@ -429,7 +429,7 @@
           },
           "dropItemsWhenNotBound": true,
           "x": 320,
-          "y": 78,
+          "y": 57,
           "locked": false
         }
       },

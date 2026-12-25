@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=true": {
+      "model": "uranium:block/reactor_alarm_0"
+    },
+    "active=false": {
+      "model": "uranium:block/reactor_alarm"
+    }
+  }
+}

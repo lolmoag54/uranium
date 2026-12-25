@@ -1,6 +1,466 @@
 {
   "mod_elements": [
     {
+      "name": "TurbineCasing",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "turbine_casing",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/turbine_casing.json",
+          "src/main/resources/assets/uranium/blockstates/turbine_casing.json",
+          "src/main/resources/assets/uranium/models/item/turbine_casing.json",
+          "src/main/resources/data/uranium/loot_table/blocks/turbine_casing.json",
+          "src/main/java/net/mcreator/uranium/block/TurbineCasingBlock.java",
+          "src/main/resources/assets/uranium/models/block/turbine_casing.json"
+        ]
+      },
+      "path": "~/energy/turbine"
+    },
+    {
+      "name": "TurbineGlass",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "turbine_glass",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/turbine_glass.json",
+          "src/main/resources/data/uranium/loot_table/blocks/turbine_glass.json",
+          "src/main/resources/assets/uranium/items/turbine_glass.json",
+          "src/main/resources/assets/uranium/blockstates/turbine_glass.json",
+          "src/main/resources/assets/uranium/models/block/turbine_glass.json",
+          "src/main/java/net/mcreator/uranium/block/TurbineGlassBlock.java"
+        ]
+      },
+      "path": "~/energy/turbine"
+    },
+    {
+      "name": "SteamDuct",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "steam_duct",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/steam_duct.json",
+          "src/main/resources/assets/uranium/models/item/steam_duct.json",
+          "src/main/java/net/mcreator/uranium/block/SteamDuctBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/steam_duct.json",
+          "src/main/resources/assets/uranium/models/block/steam_duct.json",
+          "src/main/resources/assets/uranium/blockstates/steam_duct.json"
+        ]
+      },
+      "path": "~/energy/turbine"
+    },
+    {
+      "name": "TurbineCondenser",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "turbine_condenser",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/entity/TurbineCondenserBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/turbine_condenser.json",
+          "src/main/resources/assets/uranium/blockstates/turbine_condenser.json",
+          "src/main/java/net/mcreator/uranium/block/TurbineCondenserBlock.java",
+          "src/main/resources/assets/uranium/models/item/turbine_condenser.json",
+          "src/main/resources/assets/uranium/items/turbine_condenser.json",
+          "src/main/resources/assets/uranium/models/block/turbine_condenser.json"
+        ]
+      },
+      "path": "~/energy/turbine"
+    },
+    {
+      "name": "TurbineInlet",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "turbine_inlet",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/turbine_inlet.json",
+          "src/main/resources/assets/uranium/models/block/turbine_inlet.json",
+          "src/main/resources/assets/uranium/items/turbine_inlet.json",
+          "src/main/resources/assets/uranium/blockstates/turbine_inlet.json",
+          "src/main/resources/data/uranium/loot_table/blocks/turbine_inlet.json",
+          "src/main/java/net/mcreator/uranium/block/TurbineInletBlock.java"
+        ]
+      },
+      "path": "~/energy/turbine"
+    },
+    {
+      "name": "TurbinePowerPort",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "turbine_power_port",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/turbine_power_port.json",
+          "src/main/java/net/mcreator/uranium/block/TurbinePowerPortBlock.java",
+          "src/main/resources/assets/uranium/models/item/turbine_power_port.json",
+          "src/main/java/net/mcreator/uranium/block/entity/TurbinePowerPortBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/turbine_power_port.json",
+          "src/main/resources/assets/uranium/blockstates/turbine_power_port.json",
+          "src/main/resources/assets/uranium/models/block/turbine_power_port.json"
+        ]
+      },
+      "path": "~/energy/turbine"
+    },
+    {
+      "name": "TurbineController",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "turbine_controller",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/turbine_controller.json",
+          "src/main/resources/assets/uranium/blockstates/turbine_controller.json",
+          "src/main/resources/assets/uranium/models/block/turbine_controller_0.json",
+          "src/main/java/net/mcreator/uranium/block/TurbineControllerBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/turbine_controller.json",
+          "src/main/resources/assets/uranium/models/item/turbine_controller.json",
+          "src/main/resources/assets/uranium/models/block/turbine_controller.json",
+          "src/main/java/net/mcreator/uranium/block/entity/TurbineControllerBlockEntity.java"
+        ]
+      },
+      "path": "~/energy/turbine"
+    },
+    {
+      "name": "TurbineRotor",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "turbine_rotor",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/turbine_rotor.json",
+          "src/main/resources/assets/uranium/models/item/turbine_rotor.json",
+          "src/main/java/net/mcreator/uranium/block/TurbineRotorBlock.java",
+          "src/main/resources/assets/uranium/blockstates/turbine_rotor.json",
+          "src/main/resources/assets/uranium/models/block/turbine_rotor_0.json",
+          "src/main/resources/data/uranium/loot_table/blocks/turbine_rotor.json",
+          "src/main/resources/assets/uranium/models/block/turbine_rotor.json"
+        ]
+      },
+      "path": "~/energy/turbine"
+    },
+    {
+      "name": "ReactorAlarm",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "reactor_alarm",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/reactor_alarm.json",
+          "src/main/resources/assets/uranium/blockstates/reactor_alarm.json",
+          "src/main/resources/assets/uranium/models/block/reactor_alarm.json",
+          "src/main/resources/data/uranium/loot_table/blocks/reactor_alarm.json",
+          "src/main/java/net/mcreator/uranium/block/ReactorAlarmBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/ReactorAlarmBlockEntity.java",
+          "src/main/resources/assets/uranium/models/item/reactor_alarm.json",
+          "src/main/resources/assets/uranium/models/block/reactor_alarm_0.json"
+        ]
+      },
+      "path": "~/energy/reactor/securite"
+    },
+    {
+      "name": "ReactorMonitor",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "reactor_monitor",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/reactor_monitor.json",
+          "src/main/resources/assets/uranium/items/reactor_monitor.json",
+          "src/main/resources/assets/uranium/models/block/reactor_monitor.json",
+          "src/main/java/net/mcreator/uranium/block/ReactorMonitorBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/ReactorMonitorBlockEntity.java",
+          "src/main/resources/assets/uranium/models/item/reactor_monitor.json",
+          "src/main/resources/assets/uranium/blockstates/reactor_monitor.json"
+        ]
+      },
+      "path": "~/energy/reactor/securite"
+    },
+    {
+      "name": "WasteCask",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "waste_cask",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/waste_cask.json",
+          "src/main/resources/assets/uranium/blockstates/waste_cask.json",
+          "src/main/resources/assets/uranium/models/block/waste_cask_0.json",
+          "src/main/resources/data/uranium/loot_table/blocks/waste_cask.json",
+          "src/main/java/net/mcreator/uranium/block/WasteCaskBlock.java",
+          "src/main/resources/assets/uranium/models/block/waste_cask.json",
+          "src/main/resources/assets/uranium/items/waste_cask.json",
+          "src/main/java/net/mcreator/uranium/block/entity/WasteCaskBlockEntity.java"
+        ]
+      },
+      "path": "~/energy/dechets"
+    },
+    {
+      "name": "DecontaminationShower",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "decontamination_shower",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/decontamination_shower.json",
+          "src/main/java/net/mcreator/uranium/block/DecontaminationShowerBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/DecontaminationShowerBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/decontamination_shower.json",
+          "src/main/resources/assets/uranium/models/block/decontamination_shower.json",
+          "src/main/resources/assets/uranium/models/block/decontamination_shower_0.json",
+          "src/main/resources/assets/uranium/models/item/decontamination_shower.json",
+          "src/main/resources/data/uranium/loot_table/blocks/decontamination_shower.json"
+        ]
+      },
+      "path": "~/equipement"
+    },
+    {
+      "name": "Vitrifier",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vitrifier",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/block/vitrifier.json",
+          "src/main/resources/data/uranium/loot_table/blocks/vitrifier.json",
+          "src/main/resources/assets/uranium/items/vitrifier.json",
+          "src/main/java/net/mcreator/uranium/block/entity/VitrifierBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/vitrifier.json",
+          "src/main/resources/assets/uranium/models/item/vitrifier.json",
+          "src/main/java/net/mcreator/uranium/block/VitrifierBlock.java"
+        ]
+      },
+      "path": "~/energy/dechets"
+    },
+    {
+      "name": "Vitrifiertick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vitrifiertick",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/VitrifiertickProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ]
+      },
+      "path": "~/energy/dechets"
+    },
+    {
+      "name": "Vitrifierprogress",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vitrifierprogress",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/VitrifierprogressProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "number"
+      },
+      "path": "~/energy/dechets"
+    },
+    {
+      "name": "Vitrifiergui",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vitrifiergui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/world/inventory/VitrifierguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/VitrifierguiScreen.java"
+        ]
+      },
+      "path": "~/energy/dechets"
+    },
+    {
+      "name": "VitrifiedWaste",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vitrified_waste",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/VitrifiedWasteItem.java",
+          "src/main/resources/assets/uranium/models/item/vitrified_waste.json",
+          "src/main/resources/assets/uranium/items/vitrified_waste.json"
+        ]
+      },
+      "path": "~/energy/dechets"
+    },
+    {
+      "name": "IodineTablets",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "iodine_tablets",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/iodine_tablets.json",
+          "src/main/resources/assets/uranium/models/item/iodine_tablets.json",
+          "src/main/java/net/mcreator/uranium/item/IodineTabletsItem.java"
+        ]
+      },
+      "path": "~/equipement"
+    },
+    {
+      "name": "Dosimeter",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "dosimeter",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/dosimeter.json",
+          "src/main/java/net/mcreator/uranium/item/DosimeterItem.java",
+          "src/main/resources/assets/uranium/models/item/dosimeter.json"
+        ]
+      },
+      "path": "~/equipement"
+    },
+    {
+      "name": "IodineTabletsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "iodine_tablets_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/iodine_tablets_recipe.json"
+        ]
+      },
+      "path": "~/equipement"
+    },
+    {
+      "name": "DosimeterRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "dosimeter_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/dosimeter_recipe.json"
+        ]
+      },
+      "path": "~/equipement"
+    },
+    {
+      "name": "UraniumGrid",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_grid",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumGrid.java"
+        ]
+      },
+      "path": "~/energy"
+    },
+    {
+      "name": "UraniumReactor",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_reactor",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumReactor.java"
+        ]
+      },
+      "path": "~/energy/reactor"
+    },
+    {
+      "name": "UraniumReactorClient",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_reactor_client",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumReactorClient.java"
+        ]
+      },
+      "path": "~/energy/reactor"
+    },
+    {
+      "name": "UraniumMeltdown",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_meltdown",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumMeltdown.java"
+        ]
+      },
+      "path": "~/energy/reactor"
+    },
+    {
+      "name": "UraniumNuclear",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_nuclear",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumNuclear.java"
+        ]
+      },
+      "path": "~/energy/dechets"
+    },
+    {
       "name": "UraniumForge",
       "type": "code",
       "compiles": true,
@@ -1126,7 +1586,7 @@
       "name": "GrossebatterieOnTickUpdate",
       "type": "procedure",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "grossebatterie_on_tick_update",
       "metadata": {
         "dependencies": [
@@ -1157,7 +1617,7 @@
       "name": "CableOnTickUpdate",
       "type": "procedure",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "cable_on_tick_update",
       "metadata": {
         "dependencies": [
@@ -2475,7 +2935,7 @@
       "name": "ReactorOnTickUpdate",
       "type": "procedure",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "reactorontickupdate",
       "metadata": {
         "files": [
@@ -4578,7 +5038,7 @@
       "name": "Rcmeltdown",
       "type": "procedure",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "rcmeltdown",
       "metadata": {
         "files": [
@@ -18486,6 +18946,34 @@
         "disc_vesper"
       ],
       "category": "record"
+    },
+    {
+      "name": "reactor_blast",
+      "files": [
+        "reactor_blast"
+      ],
+      "category": "block"
+    },
+    {
+      "name": "reactor_siren",
+      "files": [
+        "reactor_siren"
+      ],
+      "category": "block"
+    },
+    {
+      "name": "reactor_alarm",
+      "files": [
+        "reactor_alarm"
+      ],
+      "category": "block"
+    },
+    {
+      "name": "turbine_hum",
+      "files": [
+        "turbine_hum"
+      ],
+      "category": "block"
     }
   ],
   "tag_elements": {
@@ -18583,14 +19071,6 @@
       "~Radioactivewasteland@Blocks.GRASS",
       "~Radioactivewasteland@Blocks.DIRT#2",
       "~GroundZero@Blocks.AIR"
-    ],
-    "ITEMS:minecraft:music_discs": [
-      "~DiscUriel@CUSTOM:DiscUriel",
-      "~DiscRufus@CUSTOM:DiscRufus",
-      "~DiscVesper@CUSTOM:DiscVesper",
-      "~DiscOrlogar@CUSTOM:DiscOrlogar",
-      "~DiscDonar@CUSTOM:DiscDonar",
-      "~DiscVaelkor@CUSTOM:DiscVaelkor"
     ],
     "BLOCKS:minecraft:mineable/pickaxe": [
       "~Trinitite@CUSTOM:Trinitite",
@@ -18723,7 +19203,20 @@
       "~Grossebatterie@CUSTOM:Grossebatterie",
       "~Blockdeplomb@CUSTOM:Blockdeplomb",
       "~Rawuranium@CUSTOM:Rawuranium",
-      "~Centrifuge@CUSTOM:Centrifuge"
+      "~Centrifuge@CUSTOM:Centrifuge",
+      "~Vitrifier@CUSTOM:Vitrifier",
+      "~DecontaminationShower@CUSTOM:DecontaminationShower",
+      "~WasteCask@CUSTOM:WasteCask",
+      "~ReactorMonitor@CUSTOM:ReactorMonitor",
+      "~ReactorAlarm@CUSTOM:ReactorAlarm",
+      "~TurbineRotor@CUSTOM:TurbineRotor",
+      "~TurbineController@CUSTOM:TurbineController",
+      "~TurbinePowerPort@CUSTOM:TurbinePowerPort",
+      "~TurbineInlet@CUSTOM:TurbineInlet",
+      "~TurbineCondenser@CUSTOM:TurbineCondenser",
+      "~SteamDuct@CUSTOM:SteamDuct",
+      "~TurbineGlass@CUSTOM:TurbineGlass",
+      "~TurbineCasing@CUSTOM:TurbineCasing"
     ],
     "BLOCKS:minecraft:needs_iron_tool": [
       "~Plutoniumfoundry@CUSTOM:Plutoniumfoundry",
@@ -18752,7 +19245,28 @@
       "~ZicronOre@CUSTOM:ZicronOre",
       "~Reactor@CUSTOM:Reactor",
       "~Crusher@CUSTOM:Crusher",
-      "~Centrifuge@CUSTOM:Centrifuge"
+      "~Centrifuge@CUSTOM:Centrifuge",
+      "~Vitrifier@CUSTOM:Vitrifier",
+      "~DecontaminationShower@CUSTOM:DecontaminationShower",
+      "~WasteCask@CUSTOM:WasteCask",
+      "~ReactorMonitor@CUSTOM:ReactorMonitor",
+      "~ReactorAlarm@CUSTOM:ReactorAlarm",
+      "~TurbineRotor@CUSTOM:TurbineRotor",
+      "~TurbineController@CUSTOM:TurbineController",
+      "~TurbinePowerPort@CUSTOM:TurbinePowerPort",
+      "~TurbineInlet@CUSTOM:TurbineInlet",
+      "~TurbineCondenser@CUSTOM:TurbineCondenser",
+      "~SteamDuct@CUSTOM:SteamDuct",
+      "~TurbineGlass@CUSTOM:TurbineGlass",
+      "~TurbineCasing@CUSTOM:TurbineCasing"
+    ],
+    "ITEMS:minecraft:music_discs": [
+      "~DiscUriel@CUSTOM:DiscUriel",
+      "~DiscRufus@CUSTOM:DiscRufus",
+      "~DiscVesper@CUSTOM:DiscVesper",
+      "~DiscOrlogar@CUSTOM:DiscOrlogar",
+      "~DiscDonar@CUSTOM:DiscDonar",
+      "~DiscVaelkor@CUSTOM:DiscVaelkor"
     ],
     "BLOCKS:minecraft:replaceable": [
       "~Sulfuricacid@CUSTOM:Sulfuricacid"
@@ -19737,7 +20251,65 @@
       "item.uranium.disc_rufus": "Music Disc",
       "item.uranium.disc_rufus.desc": "Uranium - Rufus, the Demon Core",
       "item.uranium.disc_uriel": "Music Disc",
-      "item.uranium.disc_uriel.desc": "Uranium - Uriel, the Trinity"
+      "item.uranium.disc_uriel.desc": "Uranium - Uriel, the Trinity",
+      "block.uranium.turbine_casing": "Turbine Casing",
+      "item.uranium.turbine_casing": "Turbine Casing",
+      "block.uranium.turbine_casing.description_0": "Shell of the steam turbine (3 x 3 x 5)",
+      "block.uranium.turbine_glass": "Turbine Glass",
+      "item.uranium.turbine_glass": "Turbine Glass",
+      "block.uranium.turbine_glass.description_0": "Shell of the steam turbine, to watch the rotor",
+      "block.uranium.steam_duct": "Steam Duct",
+      "item.uranium.steam_duct": "Steam Duct",
+      "block.uranium.steam_duct.description_0": "Carries steam from a reactor to a turbine inlet",
+      "block.uranium.turbine_condenser": "Turbine Condenser",
+      "item.uranium.turbine_condenser": "Turbine Condenser",
+      "block.uranium.turbine_condenser.description_0": "Takes the place of a turbine casing",
+      "block.uranium.turbine_condenser.description_1": "Needs water: link coolant pipes",
+      "block.uranium.turbine_inlet": "Steam Inlet",
+      "item.uranium.turbine_inlet": "Steam Inlet",
+      "block.uranium.turbine_inlet.description_0": "Center of the back face of the turbine",
+      "block.uranium.turbine_inlet.description_1": "Link it to the reactor with steam ducts",
+      "block.uranium.turbine_power_port": "Turbine Power Port",
+      "item.uranium.turbine_power_port": "Turbine Power Port",
+      "block.uranium.turbine_power_port.description_0": "Takes the place of a turbine casing",
+      "block.uranium.turbine_power_port.description_1": "Put cables against it",
+      "block.uranium.turbine_controller": "Steam Turbine Controller",
+      "item.uranium.turbine_controller": "Steam Turbine Controller",
+      "block.uranium.turbine_controller.description_0": "Center of the front face of the turbine",
+      "block.uranium.turbine_controller.description_1": "Right-click: shows what is missing",
+      "block.uranium.turbine_rotor": "Turbine Rotor",
+      "item.uranium.turbine_rotor": "Turbine Rotor",
+      "block.uranium.turbine_rotor.description_0": "Three in a line, in the middle of the turbine",
+      "block.uranium.reactor_alarm": "Reactor Alarm",
+      "item.uranium.reactor_alarm": "Reactor Alarm",
+      "block.uranium.reactor_alarm.description_0": "Rings above 75% heat, 16 blocks around",
+      "block.uranium.reactor_alarm.description_1": "Unlocks auto-SCRAM on the reactor",
+      "block.uranium.reactor_monitor": "Reactor Monitor",
+      "item.uranium.reactor_monitor": "Reactor Monitor",
+      "block.uranium.reactor_monitor.description_0": "Right-click: control room of any reactor within 64 blocks",
+      "block.uranium.waste_cask": "Waste Cask",
+      "item.uranium.waste_cask": "Waste Cask",
+      "block.uranium.waste_cask.description_0": "Right-click with nuclear waste to store it",
+      "block.uranium.waste_cask.description_1": "Lasts forever below Y 0 with 5 sides in concrete or lead",
+      "block.uranium.waste_cask.description_2": "Right-click with a lead ingot to repair",
+      "block.uranium.decontamination_shower": "Decontamination Shower",
+      "item.uranium.decontamination_shower": "Decontamination Shower",
+      "block.uranium.decontamination_shower.description_0": "Hang it 2 or 3 blocks above the floor",
+      "block.uranium.decontamination_shower.description_1": "Needs water: link coolant pipes",
+      "block.uranium.vitrifier": "Vitrifier",
+      "item.uranium.vitrifier": "Vitrifier",
+      "block.uranium.vitrifier.description_0": "Fission waste + glass \u003d vitrified waste",
+      "gui.uranium.vitrifiergui.label_title": "VITRIFIER",
+      "gui.uranium.vitrifiergui.label_fe": "FE",
+      "gui.uranium.vitrifiergui.label_in0": "Waste",
+      "gui.uranium.vitrifiergui.label_in1": "Glass",
+      "item.uranium.vitrified_waste": "Vitrified Waste",
+      "item.uranium.vitrified_waste.description_0": "Waste locked in glass, ten times weaker",
+      "item.uranium.iodine_tablets": "Iodine Tablets",
+      "item.uranium.iodine_tablets.description_0": "Right-click: -150 dose",
+      "item.uranium.iodine_tablets.description_1": "Half the radiation for 2 minutes",
+      "item.uranium.dosimeter": "Dosimeter",
+      "item.uranium.dosimeter.description_0": "Works from your inventory"
     }
   },
   "metadata": {
@@ -20243,7 +20815,12 @@
           },
           {
             "name": "reactor",
-            "children": []
+            "children": [
+              {
+                "name": "securite",
+                "children": []
+              }
+            ]
           },
           {
             "name": "wind_turbine",
@@ -20251,6 +20828,14 @@
           },
           {
             "name": "panneau solaire",
+            "children": []
+          },
+          {
+            "name": "turbine",
+            "children": []
+          },
+          {
+            "name": "dechets",
             "children": []
           }
         ]

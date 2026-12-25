@@ -20,68 +20,19 @@ import net.mcreator.uranium.UraniumMod;
 @EventBusSubscriber
 public class UraniumModTabs {
 	public static final DeferredRegister<CreativeModeTab> REGISTRY = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, UraniumMod.MODID);
-	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> WEAPONSCREATIVETAB = REGISTRY.register("weaponscreativetab",
-			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.weaponscreativetab")).icon(() -> new ItemStack(UraniumModItems.AK47.get())).displayItems((parameters, tabData) -> {
-				tabData.accept(UraniumModItems.NEUTRON_SMG.get());
-				tabData.accept(UraniumModItems.HALF_LIFE_REVOLVER.get());
-				tabData.accept(UraniumModItems.TWIN_ROD.get());
-				tabData.accept(UraniumModItems.FALLOUT_CARBINE.get());
-				tabData.accept(UraniumModItems.CHERENKOV_RIFLE.get());
-				tabData.accept(UraniumModItems.CENTRIFUGE_MINIGUN.get());
-				tabData.accept(UraniumModItems.THORIUM_COIL_GUN.get());
-				tabData.accept(UraniumModItems.CORIUM_LAUNCHER.get());
-				tabData.accept(UraniumModItems.RADIUM_PLASMA_PISTOL.get());
-				tabData.accept(UraniumModItems.POLONIUM_RAILGUN.get());
-				tabData.accept(UraniumModItems.ENERGY_CELL.get());
-				tabData.accept(UraniumModItems.CORIUM_SHELL.get());
-				tabData.accept(UraniumModItems.GLOCK17.get());
-				tabData.accept(UraniumModItems.AK47.get());
-				tabData.accept(UraniumModItems.SHOTGUN.get());
-				tabData.accept(UraniumModItems.AMMO_9MM.get());
-				tabData.accept(UraniumModItems.AMMO_762.get());
-				tabData.accept(UraniumModItems.AMMO_12G.get());
-				tabData.accept(UraniumModItems.RED_DOT_SIGHT.get());
-				tabData.accept(UraniumModItems.SILENCER_9MM.get());
-				tabData.accept(UraniumModItems.EXTENDED_MAGAZINE_9MM.get());
-			}).build());
-	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> RADIUMCREATIVETAB = REGISTRY.register("radiumcreativetab",
-			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.radiumcreativetab")).icon(() -> new ItemStack(UraniumModItems.PENCHBLENDE.get())).displayItems((parameters, tabData) -> {
-				tabData.accept(UraniumModItems.DISC_VAELKOR.get());
-				tabData.accept(UraniumModItems.DISC_DONAR.get());
-				tabData.accept(UraniumModItems.DISC_ORLOGAR.get());
-				tabData.accept(UraniumModItems.DISC_VESPER.get());
-				tabData.accept(UraniumModItems.DISC_RUFUS.get());
-				tabData.accept(UraniumModItems.DISC_URIEL.get());
-				tabData.accept(UraniumModItems.INVALIDRADIFEROUSCAPSULE.get());
-				tabData.accept(UraniumModItems.PENCHBLENDE.get());
-				tabData.accept(UraniumModBlocks.SPLITTER.get().asItem());
-				tabData.accept(UraniumModItems.PITCHBLENDECONCENTRATE.get());
-				tabData.accept(UraniumModItems.POWDEREDFERTILIZEDSOIL.get());
-				tabData.accept(UraniumModItems.ROCHESTERIL.get());
-				tabData.accept(UraniumModBlocks.CLOSEDINDUSTRIALPROCESSINGUNIT.get().asItem());
-				tabData.accept(UraniumModBlocks.CRYSTALLIZER.get().asItem());
-				tabData.accept(UraniumModItems.RADIFEROUSCRYSTAL.get());
-				tabData.accept(UraniumModItems.EMPTYVIAL.get());
-				tabData.accept(UraniumModItems.WATERVIAL.get());
-				tabData.accept(UraniumModItems.STERILIZED_WATER_VIAL.get());
-				tabData.accept(UraniumModItems.RADIFEROUSCONCENTRATE.get());
-				tabData.accept(UraniumModItems.LIQUIFIED_RADIFEROUSCENCENTRATE.get());
-				tabData.accept(UraniumModItems.CRYSTALISERBASE.get());
-				tabData.accept(UraniumModItems.EMPTYCAPSULE.get());
-				tabData.accept(UraniumModItems.RDIDEROUSCAPSULE.get());
-				tabData.accept(UraniumModItems.RADIFEROUSCAPSULEANALYSED.get());
-				tabData.accept(UraniumModBlocks.ENCAPSULATINGUNIT.get().asItem());
-				tabData.accept(UraniumModBlocks.XR_FANALYSER.get().asItem());
-				tabData.accept(UraniumModItems.RAWRADIUMORE.get());
-				tabData.accept(UraniumModItems.RADIUMINGOT.get());
-				tabData.accept(UraniumModItems.ISOLATEDRADIUMINGOT.get());
-				tabData.accept(UraniumModItems.MINUTE_HAND.get());
-				tabData.accept(UraniumModItems.STOPPED_WATCH.get());
-				tabData.accept(UraniumModItems.WINDING_KEY.get());
-				tabData.accept(UraniumModItems.ORLOGAR_SPAWN_EGG.get());
-			}).withTabsBefore(WEAPONSCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> URANIUMCREATIVETAB = REGISTRY.register("uraniumcreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.uraniumcreativetab")).icon(() -> new ItemStack(UraniumModItems.ENRICHEDURANIUM.get())).displayItems((parameters, tabData) -> {
+				tabData.accept(UraniumModBlocks.TURBINE_CASING.get().asItem());
+				tabData.accept(UraniumModBlocks.TURBINE_GLASS.get().asItem());
+				tabData.accept(UraniumModBlocks.STEAM_DUCT.get().asItem());
+				tabData.accept(UraniumModBlocks.TURBINE_CONDENSER.get().asItem());
+				tabData.accept(UraniumModBlocks.TURBINE_INLET.get().asItem());
+				tabData.accept(UraniumModBlocks.TURBINE_POWER_PORT.get().asItem());
+				tabData.accept(UraniumModBlocks.TURBINE_CONTROLLER.get().asItem());
+				tabData.accept(UraniumModBlocks.TURBINE_ROTOR.get().asItem());
+				tabData.accept(UraniumModBlocks.REACTOR_ALARM.get().asItem());
+				tabData.accept(UraniumModBlocks.REACTOR_MONITOR.get().asItem());
+				tabData.accept(UraniumModBlocks.WASTE_CASK.get().asItem());
 				tabData.accept(UraniumModItems.STEEL.get());
 				tabData.accept(UraniumModBlocks.CENTRIFUGE.get().asItem());
 				tabData.accept(UraniumModItems.DEPLETEDURANIUM.get());
@@ -240,9 +191,36 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.HALO_OF_TRINITY.get());
 				tabData.accept(UraniumModItems.WINGS_OF_URIEL.get());
 				tabData.accept(UraniumModBlocks.TRINITITE.get().asItem());
-			}).withTabsBefore(RADIUMCREATIVETAB.getId()).build());
+			}).build());
+	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> PLASTICCREATIVETAB = REGISTRY.register("plasticcreativetab",
+			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.plasticcreativetab")).icon(() -> new ItemStack(UraniumModItems.PLASTICSHEET.get())).displayItems((parameters, tabData) -> {
+				tabData.accept(UraniumModBlocks.DECONTAMINATION_SHOWER.get().asItem());
+				tabData.accept(UraniumModItems.IODINE_TABLETS.get());
+				tabData.accept(UraniumModItems.DOSIMETER.get());
+				tabData.accept(UraniumModBlocks.POLYMERIZATIONREACTOR.get().asItem());
+				tabData.accept(UraniumModItems.HAZMAT_SUIT_HELMET.get());
+				tabData.accept(UraniumModItems.HAZMAT_SUIT_CHESTPLATE.get());
+				tabData.accept(UraniumModItems.HAZMAT_SUIT_LEGGINGS.get());
+				tabData.accept(UraniumModItems.HAZMAT_SUIT_BOOTS.get());
+				tabData.accept(UraniumModItems.POLYMERIZATIONCATALYST.get());
+				tabData.accept(UraniumModItems.ETHYLENE.get());
+				tabData.accept(UraniumModBlocks.OILSAND.get().asItem());
+				tabData.accept(UraniumModItems.HEAVYRESIDUE.get());
+				tabData.accept(UraniumModBlocks.PLASTICBLOCK.get().asItem());
+				tabData.accept(UraniumModItems.NAPHTHA.get());
+				tabData.accept(UraniumModItems.BITUMEN.get());
+				tabData.accept(UraniumModBlocks.ASPHALT.get().asItem());
+				tabData.accept(UraniumModItems.PLASTICSHEET.get());
+				tabData.accept(UraniumModBlocks.STEAMCRACKER.get().asItem());
+				tabData.accept(UraniumModItems.GEIGERCOUNTER.get());
+				tabData.accept(UraniumModBlocks.HOTWATEREXTRACTOR.get().asItem());
+				tabData.accept(UraniumModBlocks.DISTILLATIONCOLUMN.get().asItem());
+				tabData.accept(UraniumModItems.PEPELLETS.get());
+			}).withTabsBefore(URANIUMCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> POLONIUM = REGISTRY.register("polonium",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.polonium")).icon(() -> new ItemStack(UraniumModItems.PLUTONIUMCORE.get())).displayItems((parameters, tabData) -> {
+				tabData.accept(UraniumModBlocks.VITRIFIER.get().asItem());
+				tabData.accept(UraniumModItems.VITRIFIED_WASTE.get());
 				tabData.accept(UraniumModItems.COOLEDSPENTFUELROD.get());
 				tabData.accept(UraniumModItems.NITRICACID.get());
 				tabData.accept(UraniumModItems.TBPSOLVENT.get());
@@ -264,7 +242,67 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.PLUTONIUMINGOT.get());
 				tabData.accept(UraniumModItems.URANIUMDIOXIDE.get());
 				tabData.accept(UraniumModBlocks.PLUTONIUMFOUNDRY.get().asItem());
-			}).withTabsBefore(URANIUMCREATIVETAB.getId()).build());
+			}).withTabsBefore(PLASTICCREATIVETAB.getId()).build());
+	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> WEAPONSCREATIVETAB = REGISTRY.register("weaponscreativetab",
+			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.weaponscreativetab")).icon(() -> new ItemStack(UraniumModItems.AK47.get())).displayItems((parameters, tabData) -> {
+				tabData.accept(UraniumModItems.NEUTRON_SMG.get());
+				tabData.accept(UraniumModItems.HALF_LIFE_REVOLVER.get());
+				tabData.accept(UraniumModItems.TWIN_ROD.get());
+				tabData.accept(UraniumModItems.FALLOUT_CARBINE.get());
+				tabData.accept(UraniumModItems.CHERENKOV_RIFLE.get());
+				tabData.accept(UraniumModItems.CENTRIFUGE_MINIGUN.get());
+				tabData.accept(UraniumModItems.THORIUM_COIL_GUN.get());
+				tabData.accept(UraniumModItems.CORIUM_LAUNCHER.get());
+				tabData.accept(UraniumModItems.RADIUM_PLASMA_PISTOL.get());
+				tabData.accept(UraniumModItems.POLONIUM_RAILGUN.get());
+				tabData.accept(UraniumModItems.ENERGY_CELL.get());
+				tabData.accept(UraniumModItems.CORIUM_SHELL.get());
+				tabData.accept(UraniumModItems.GLOCK17.get());
+				tabData.accept(UraniumModItems.AK47.get());
+				tabData.accept(UraniumModItems.SHOTGUN.get());
+				tabData.accept(UraniumModItems.AMMO_9MM.get());
+				tabData.accept(UraniumModItems.AMMO_762.get());
+				tabData.accept(UraniumModItems.AMMO_12G.get());
+				tabData.accept(UraniumModItems.RED_DOT_SIGHT.get());
+				tabData.accept(UraniumModItems.SILENCER_9MM.get());
+				tabData.accept(UraniumModItems.EXTENDED_MAGAZINE_9MM.get());
+			}).withTabsBefore(POLONIUM.getId()).build());
+	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> RADIUMCREATIVETAB = REGISTRY.register("radiumcreativetab",
+			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.radiumcreativetab")).icon(() -> new ItemStack(UraniumModItems.PENCHBLENDE.get())).displayItems((parameters, tabData) -> {
+				tabData.accept(UraniumModItems.DISC_VAELKOR.get());
+				tabData.accept(UraniumModItems.DISC_DONAR.get());
+				tabData.accept(UraniumModItems.DISC_ORLOGAR.get());
+				tabData.accept(UraniumModItems.DISC_VESPER.get());
+				tabData.accept(UraniumModItems.DISC_RUFUS.get());
+				tabData.accept(UraniumModItems.DISC_URIEL.get());
+				tabData.accept(UraniumModItems.INVALIDRADIFEROUSCAPSULE.get());
+				tabData.accept(UraniumModItems.PENCHBLENDE.get());
+				tabData.accept(UraniumModBlocks.SPLITTER.get().asItem());
+				tabData.accept(UraniumModItems.PITCHBLENDECONCENTRATE.get());
+				tabData.accept(UraniumModItems.POWDEREDFERTILIZEDSOIL.get());
+				tabData.accept(UraniumModItems.ROCHESTERIL.get());
+				tabData.accept(UraniumModBlocks.CLOSEDINDUSTRIALPROCESSINGUNIT.get().asItem());
+				tabData.accept(UraniumModBlocks.CRYSTALLIZER.get().asItem());
+				tabData.accept(UraniumModItems.RADIFEROUSCRYSTAL.get());
+				tabData.accept(UraniumModItems.EMPTYVIAL.get());
+				tabData.accept(UraniumModItems.WATERVIAL.get());
+				tabData.accept(UraniumModItems.STERILIZED_WATER_VIAL.get());
+				tabData.accept(UraniumModItems.RADIFEROUSCONCENTRATE.get());
+				tabData.accept(UraniumModItems.LIQUIFIED_RADIFEROUSCENCENTRATE.get());
+				tabData.accept(UraniumModItems.CRYSTALISERBASE.get());
+				tabData.accept(UraniumModItems.EMPTYCAPSULE.get());
+				tabData.accept(UraniumModItems.RDIDEROUSCAPSULE.get());
+				tabData.accept(UraniumModItems.RADIFEROUSCAPSULEANALYSED.get());
+				tabData.accept(UraniumModBlocks.ENCAPSULATINGUNIT.get().asItem());
+				tabData.accept(UraniumModBlocks.XR_FANALYSER.get().asItem());
+				tabData.accept(UraniumModItems.RAWRADIUMORE.get());
+				tabData.accept(UraniumModItems.RADIUMINGOT.get());
+				tabData.accept(UraniumModItems.ISOLATEDRADIUMINGOT.get());
+				tabData.accept(UraniumModItems.MINUTE_HAND.get());
+				tabData.accept(UraniumModItems.STOPPED_WATCH.get());
+				tabData.accept(UraniumModItems.WINDING_KEY.get());
+				tabData.accept(UraniumModItems.ORLOGAR_SPAWN_EGG.get());
+			}).withTabsBefore(WEAPONSCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> URANIUMSTORAGE = REGISTRY.register("uraniumstorage",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.uraniumstorage")).icon(() -> new ItemStack(UraniumModBlocks.STORAGE_TERMINAL.get())).displayItems((parameters, tabData) -> {
 				tabData.accept(UraniumModItems.ITEM_CELL_64K.get());
@@ -299,29 +337,7 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModBlocks.CLIMATE_INDOOR_UNIT.get().asItem());
 				tabData.accept(UraniumModBlocks.CLIMATE_OUTDOOR_UNIT.get().asItem());
 				tabData.accept(UraniumModBlocks.SERVER_RACK.get().asItem());
-			}).withTabsBefore(POLONIUM.getId()).build());
-	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> PLASTICCREATIVETAB = REGISTRY.register("plasticcreativetab",
-			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.plasticcreativetab")).icon(() -> new ItemStack(UraniumModItems.PLASTICSHEET.get())).displayItems((parameters, tabData) -> {
-				tabData.accept(UraniumModBlocks.POLYMERIZATIONREACTOR.get().asItem());
-				tabData.accept(UraniumModItems.HAZMAT_SUIT_HELMET.get());
-				tabData.accept(UraniumModItems.HAZMAT_SUIT_CHESTPLATE.get());
-				tabData.accept(UraniumModItems.HAZMAT_SUIT_LEGGINGS.get());
-				tabData.accept(UraniumModItems.HAZMAT_SUIT_BOOTS.get());
-				tabData.accept(UraniumModItems.POLYMERIZATIONCATALYST.get());
-				tabData.accept(UraniumModItems.ETHYLENE.get());
-				tabData.accept(UraniumModBlocks.OILSAND.get().asItem());
-				tabData.accept(UraniumModItems.HEAVYRESIDUE.get());
-				tabData.accept(UraniumModBlocks.PLASTICBLOCK.get().asItem());
-				tabData.accept(UraniumModItems.NAPHTHA.get());
-				tabData.accept(UraniumModItems.BITUMEN.get());
-				tabData.accept(UraniumModBlocks.ASPHALT.get().asItem());
-				tabData.accept(UraniumModItems.PLASTICSHEET.get());
-				tabData.accept(UraniumModBlocks.STEAMCRACKER.get().asItem());
-				tabData.accept(UraniumModItems.GEIGERCOUNTER.get());
-				tabData.accept(UraniumModBlocks.HOTWATEREXTRACTOR.get().asItem());
-				tabData.accept(UraniumModBlocks.DISTILLATIONCOLUMN.get().asItem());
-				tabData.accept(UraniumModItems.PEPELLETS.get());
-			}).withTabsBefore(URANIUMSTORAGE.getId()).build());
+			}).withTabsBefore(RADIUMCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> POLONIUMCREATIVETAB = REGISTRY.register("poloniumcreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.poloniumcreativetab")).icon(() -> new ItemStack(UraniumModItems.POLONIUMINGOT.get())).displayItems((parameters, tabData) -> {
 				tabData.accept(UraniumModItems.POLONIUM_HOE.get());
@@ -351,7 +367,7 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.ANTIDOTE_CHARM.get());
 				tabData.accept(UraniumModItems.VESPER_NEEDLE.get());
 				tabData.accept(UraniumModItems.VESPER_SPAWN_EGG.get());
-			}).withTabsBefore(PLASTICCREATIVETAB.getId()).build());
+			}).withTabsBefore(URANIUMSTORAGE.getId()).build());
 
 	@SubscribeEvent
 	public static void buildTabContentsVanilla(BuildCreativeModeTabContentsEvent tabData) {

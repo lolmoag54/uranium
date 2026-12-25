@@ -22,6 +22,14 @@ import net.mcreator.uranium.UraniumMod;
 @EventBusSubscriber
 public class UraniumModBlockEntities {
 	public static final DeferredRegister<BlockEntityType<?>> REGISTRY = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, UraniumMod.MODID);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TurbineCondenserBlockEntity>> TURBINE_CONDENSER = register("turbine_condenser", UraniumModBlocks.TURBINE_CONDENSER, TurbineCondenserBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TurbinePowerPortBlockEntity>> TURBINE_POWER_PORT = register("turbine_power_port", UraniumModBlocks.TURBINE_POWER_PORT, TurbinePowerPortBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TurbineControllerBlockEntity>> TURBINE_CONTROLLER = register("turbine_controller", UraniumModBlocks.TURBINE_CONTROLLER, TurbineControllerBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ReactorAlarmBlockEntity>> REACTOR_ALARM = register("reactor_alarm", UraniumModBlocks.REACTOR_ALARM, ReactorAlarmBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ReactorMonitorBlockEntity>> REACTOR_MONITOR = register("reactor_monitor", UraniumModBlocks.REACTOR_MONITOR, ReactorMonitorBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WasteCaskBlockEntity>> WASTE_CASK = register("waste_cask", UraniumModBlocks.WASTE_CASK, WasteCaskBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DecontaminationShowerBlockEntity>> DECONTAMINATION_SHOWER = register("decontamination_shower", UraniumModBlocks.DECONTAMINATION_SHOWER, DecontaminationShowerBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<VitrifierBlockEntity>> VITRIFIER = register("vitrifier", UraniumModBlocks.VITRIFIER, VitrifierBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CentrifugeBlockEntity>> CENTRIFUGE = register("centrifuge", UraniumModBlocks.CENTRIFUGE, CentrifugeBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GrossebatterieBlockEntity>> GROSSEBATTERIE = register("grossebatterie", UraniumModBlocks.GROSSEBATTERIE, GrossebatterieBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarpanelBlockEntity>> SOLARPANEL = register("solarpanel", UraniumModBlocks.SOLARPANEL, SolarpanelBlockEntity::new);
@@ -112,6 +120,16 @@ public class UraniumModBlockEntities {
 
 	@SubscribeEvent
 	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+		event.registerBlockEntity(Capabilities.Item.BLOCK, TURBINE_CONDENSER.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, TURBINE_POWER_PORT.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, TURBINE_POWER_PORT.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Item.BLOCK, TURBINE_CONTROLLER.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, REACTOR_ALARM.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, REACTOR_MONITOR.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, WASTE_CASK.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, DECONTAMINATION_SHOWER.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, VITRIFIER.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, VITRIFIER.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CENTRIFUGE.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Energy.BLOCK, CENTRIFUGE.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, GROSSEBATTERIE.get(), WorldlyContainerWrapper::new);

@@ -29,11 +29,11 @@ public class DistillationcolumntickProcedure {
 					&& ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).copy()).getItem() == Blocks.AIR.asItem() || (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).copy()).getItem() == UraniumModItems.NAPHTHA.get())
 					&& itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() <= 63 && ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == Blocks.AIR.asItem()
 							|| (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == UraniumModItems.HEAVYRESIDUE.get())) {
-				if (getEnergyStored(world, BlockPos.containing(x, y, z), null) >= 40) {
+				if (getEnergyStored(world, BlockPos.containing(x, y, z), null) >= 180) {
 					if (world instanceof ILevelExtension _ext) {
 						if (_ext.getCapability(Capabilities.Energy.BLOCK, BlockPos.containing(x, y, z), null) instanceof EnergyHandler _energyHandler) {
 							try (var _tx = Transaction.openRoot()) {
-								_energyHandler.extract(40, _tx);
+								_energyHandler.extract(180, _tx);
 								_tx.commit();
 							}
 						}

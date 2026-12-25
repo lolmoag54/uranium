@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "uranium:plasticsheet",
+    "b": "minecraft:glass_pane",
+    "c": "uranium:lingotdeplomb",
+    "d": "uranium:prossesor",
+    "e": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "uranium:dosimeter",
+    "count": 1
+  }
+}

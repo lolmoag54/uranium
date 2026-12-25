@@ -30,11 +30,11 @@ public class HotwaterextractortickProcedure {
 					&& ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).copy()).getItem() == Blocks.AIR.asItem() || (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).copy()).getItem() == UraniumModItems.BITUMEN.get())
 					&& itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() <= 63
 					&& ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == Blocks.AIR.asItem() || (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == Blocks.SAND.asItem())) {
-				if (getEnergyStored(world, BlockPos.containing(x, y, z), null) >= 20) {
+				if (getEnergyStored(world, BlockPos.containing(x, y, z), null) >= 80) {
 					if (world instanceof ILevelExtension _ext) {
 						if (_ext.getCapability(Capabilities.Energy.BLOCK, BlockPos.containing(x, y, z), null) instanceof EnergyHandler _energyHandler) {
 							try (var _tx = Transaction.openRoot()) {
-								_energyHandler.extract(20, _tx);
+								_energyHandler.extract(80, _tx);
 								_tx.commit();
 							}
 						}

@@ -121,7 +121,7 @@ public class CrusherBlockEntity extends RandomizableContainerBlockEntity impleme
 		return true;
 	}
 
-	private final SimpleEnergyHandler energyStorage = new SimpleEnergyHandler(20000, 64, 64, 0) {
+	private final SimpleEnergyHandler energyStorage = new SimpleEnergyHandler(20000, 2048, 2048, 0) {
 		@Override
 		protected void onEnergyChanged(int previousAmount) {
 			setChanged();

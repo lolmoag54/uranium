@@ -29,11 +29,11 @@ public class RccalctickProcedure {
 					&& (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).copy()).getItem() == UraniumModItems.OXALICACID.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() <= 63
 					&& ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == Blocks.AIR.asItem()
 							|| (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == UraniumModItems.PLUTONIUMDIOXIDE.get())
-					&& getEnergyStored(world, BlockPos.containing(x, y, z), null) >= 128) {
+					&& getEnergyStored(world, BlockPos.containing(x, y, z), null) >= 800) {
 				if (world instanceof ILevelExtension _ext) {
 					if (_ext.getCapability(Capabilities.Energy.BLOCK, BlockPos.containing(x, y, z), null) instanceof EnergyHandler _energyHandler) {
 						try (var _tx = Transaction.openRoot()) {
-							_energyHandler.extract(128, _tx);
+							_energyHandler.extract(800, _tx);
 							_tx.commit();
 						}
 					}

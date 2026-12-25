@@ -30,11 +30,11 @@ public class PlutoniumpurifiertickProcedure {
 							|| (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).copy()).getItem() == UraniumModItems.PURIFIEDPLUTONIUM.get())
 					&& itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() <= 63 && ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == Blocks.AIR.asItem()
 							|| (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == UraniumModItems.FISSIONWASTE.get())) {
-				if (getEnergyStored(world, BlockPos.containing(x, y, z), null) >= 60) {
+				if (getEnergyStored(world, BlockPos.containing(x, y, z), null) >= 640) {
 					if (world instanceof ILevelExtension _ext) {
 						if (_ext.getCapability(Capabilities.Energy.BLOCK, BlockPos.containing(x, y, z), null) instanceof EnergyHandler _energyHandler) {
 							try (var _tx = Transaction.openRoot()) {
-								_energyHandler.extract(60, _tx);
+								_energyHandler.extract(640, _tx);
 								_tx.commit();
 							}
 						}

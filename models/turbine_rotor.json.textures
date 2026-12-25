@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "turbine_blade",
+        "particle": "turbine_blade"
+      }
+    }
+  }
+}

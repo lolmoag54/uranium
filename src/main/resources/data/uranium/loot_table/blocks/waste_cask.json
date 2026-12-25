@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "uranium:blocks/waste_cask",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "uranium:waste_cask"
+        }
+      ]
+    }
+  ]
+}

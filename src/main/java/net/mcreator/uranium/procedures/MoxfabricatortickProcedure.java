@@ -29,11 +29,11 @@ public class MoxfabricatortickProcedure {
 					&& (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).copy()).getItem() == UraniumModItems.URANIUMDIOXIDE.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).getCount() <= 62
 					&& ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == Blocks.AIR.asItem()
 							|| (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 2).copy()).getItem() == UraniumModItems.MOXPELLET.get())) {
-				if (getEnergyStored(world, BlockPos.containing(x, y, z), null) >= 80) {
+				if (getEnergyStored(world, BlockPos.containing(x, y, z), null) >= 1440) {
 					if (world instanceof ILevelExtension _ext) {
 						if (_ext.getCapability(Capabilities.Energy.BLOCK, BlockPos.containing(x, y, z), null) instanceof EnergyHandler _energyHandler) {
 							try (var _tx = Transaction.openRoot()) {
-								_energyHandler.extract(80, _tx);
+								_energyHandler.extract(1440, _tx);
 								_tx.commit();
 							}
 						}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "leaking=true": {
+      "model": "uranium:block/waste_cask_0"
+    },
+    "leaking=false": {
+      "model": "uranium:block/waste_cask"
+    }
+  }
+}

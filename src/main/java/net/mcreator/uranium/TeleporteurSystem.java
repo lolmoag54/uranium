@@ -64,8 +64,8 @@ import java.util.*;
 public class TeleporteurSystem {
 
     public static final String MOD_ID = "uranium";
-    public static final int TELEPORT_ENERGY_COST = 200;
-    public static final int MAX_ENERGY = 500;
+    public static final int TELEPORT_ENERGY_COST = 10000;
+    public static final int MAX_ENERGY = 50000;
     public static final int DISCOVERY_RADIUS = 16;
 
     public static boolean isTeleporteurBlock(BlockState state) {

@@ -108,7 +108,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
  * IO port, outil de diagnostic. Retire : spatial, meteorites et recettes d'AE2.
  *
  * Autocraft (2026-12-17) : encodeur de motifs (grille fantome 3x3 -> motif encode d'une recette d'etabli),
- * assembleur (9 motifs, branche au reseau, 1 etape de craft toutes les 10 ticks par assembleur, 20 FE par etape),
+ * assembleur (9 motifs, branche au reseau, 1 etape de craft toutes les 10 ticks par assembleur, 40 FE par etape),
  * demande de craft depuis le terminal (Ctrl+clic ou clic molette, quantite dans la case "Craft"). Le plan est calcule
  * a la demande (sous-crafts recursifs, ce qui manque est liste) ; chaque etape prend ses ingredients dans le reseau
  * et y range le resultat, donc rien n'est perdu si le serveur s'arrete pendant un craft (le travail est juste annule).
@@ -840,7 +840,7 @@ public final class UraniumStorage {
                 terminals = new ArrayList<>(), others = new ArrayList<>(), assemblers = new ArrayList<>();
         Network(Level level) { this.level = level; }
 
-        int energyCost() { return 2 + drives.size() * 2 + buses.size() + terminals.size() + others.size() + assemblers.size() * 2; }
+        int energyCost() { return 8 + drives.size() * 8 + buses.size() * 4 + terminals.size() * 4 + others.size() * 4 + assemblers.size() * 8; }
 
         // En ligne si le controleur principal a pu payer son energie il y a moins de 3 ticks.
         boolean online() {
@@ -1096,7 +1096,7 @@ public final class UraniumStorage {
 
     // ===================================================================== autocraft
     public static final class Crafting {
-        static final int MAX_STEPS = 4096, MAX_JOBS = 8, FE_PER_STEP = 20;
+        static final int MAX_STEPS = 4096, MAX_JOBS = 8, FE_PER_STEP = 40;
 
         static final class Job {
             final BlockPos anchor;

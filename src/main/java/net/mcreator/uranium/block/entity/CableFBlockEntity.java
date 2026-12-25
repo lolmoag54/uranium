@@ -122,7 +122,7 @@ public class CableFBlockEntity extends RandomizableContainerBlockEntity implemen
 		return true;
 	}
 
-	private final SimpleEnergyHandler energyStorage = new SimpleEnergyHandler(300, 50, 50, 0) {
+	private final SimpleEnergyHandler energyStorage = new SimpleEnergyHandler(4096, 4096, 4096, 0) {
 		@Override
 		protected void onEnergyChanged(int previousAmount) {
 			setChanged();

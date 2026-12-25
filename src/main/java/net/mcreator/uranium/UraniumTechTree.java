@@ -209,7 +209,7 @@ public final class UraniumTechTree {
             bonus("st_board", "motherboard", "Motherboard", "Main board of computers and of the storage controller.", 8, 5, MACHINE, SYS_RADIUM, "ram");
             bonus("st_dram", "dram", "DRAM", "Memory chip. The core of the 1k storage cells.", 8, 6, MACHINE, SYS_RADIUM, "ram");
             bonus("st_cpu", "centralunit", "Central unit", "Computing unit for big cells and the controller.", 9, 5, MACHINE, SYS_RADIUM, "st_board");
-            bonus("st_controller", "storage_controller", "Storage controller", "Heart of the storage network. Feed it FE with cables (2 FE/t + per device).", 10, 5, MACHINE, SYS_RADIUM, "st_cpu", "st_dram");
+            bonus("st_controller", "storage_controller", "Storage controller", "Heart of the storage network. Feed it FE with cables (8 FE/t + 4 to 8 per device).", 10, 5, MACHINE, SYS_RADIUM, "st_cpu", "st_dram");
             bonus("st_cable", "storage_cable", "Storage cable", "Links storage devices to the controller. Does not carry FE.", 10, 6, MATIERE, SYS_RADIUM, "st_controller");
             bonus("st_drive", "storage_drive", "Storage drive", "Holds 10 storage cells. Priority with the network tool.", 11, 5, MACHINE, SYS_RADIUM, "st_controller");
             bonus("st_cell", "item_cell_1k", "Storage cells", "Item cells 1k to 64k (63 types), fluid cells 1k to 16k (5 types).", 11, 6, MATIERE, SYS_RADIUM, "st_drive");
@@ -293,6 +293,17 @@ public final class UraniumTechTree {
             bonus("meltdown_sigil", "meltdown_sigil", "Meltdown sigil", "Use it to leave for Vaelkor's vault. Everyone in the circle comes along. You get it back if you lose.", 11, 13, NUCLEAIRE, SYS_URANIUM, "spent");
             kill("gate_uranium", "vaelkor_spawn_egg", "Vaelkor, the Meltdown Knight", "Boss. Call him with a meltdown sigil and defeat him to unlock the plastics tier. Three forms: the ceiling opens for the last one.", 12, 11, NUCLEAIRE, SYS_URANIUM, "vaelkor", "meltdown_sigil");
             bonus("vaelkor_sword", "vaelkor_greatsword", "Vaelkor's greatsword", "Dropped by Vaelkor, one per player. Right click: corium wave.", 12, 9, EQUIPEMENT, SYS_URANIUM, "gate_uranium");
+            // 2026-12-25 : turbine a vapeur et securite du reacteur (moteur : UraniumReactor)
+            bonus("tb_duct", "steam_duct", "Steam duct", "Carries steam from the reactor to a turbine. Up to 256 ducts.", 9, 14, ENERGIE, SYS_URANIUM, "reactor");
+            bonus("tb_casing", "turbine_casing", "Turbine casing", "Shell of the steam turbine, a 3 x 3 x 5 machine. Turbine glass works too.", 10, 14, METAL, SYS_URANIUM, "reactor");
+            bonus("tb_rotor", "turbine_rotor", "Turbine rotor", "Three of them in a line, in the middle of the turbine.", 11, 14, ENERGIE, SYS_URANIUM, "tb_casing");
+            bonus("tb_controller", "turbine_controller", "Steam turbine", "Center of the front face. Right click: it tells you which block is missing. One reactor + one turbine = about 1 000 FE/t.", 12, 15, MACHINE, SYS_URANIUM, "tb_rotor");
+            bonus("tb_inlet", "turbine_inlet", "Steam inlet", "Center of the back face. Link it to the reactor with steam ducts.", 9, 15, ENERGIE, SYS_URANIUM, "tb_duct");
+            bonus("tb_condenser", "turbine_condenser", "Turbine condenser", "In place of a casing. Give it water with coolant pipes, or the turbine runs at 35%.", 10, 15, FLUIDE, SYS_URANIUM, "tb_casing");
+            bonus("tb_port", "turbine_power_port", "Turbine power port", "In place of a casing. Cables against it carry the power away.", 11, 15, ENERGIE, SYS_URANIUM, "tb_casing");
+            bonus("rc_alarm", "reactor_alarm", "Reactor alarm", "Rings above 75% heat. Within 16 blocks of a reactor, it unlocks auto-SCRAM.", 10, 17, ENERGIE, SYS_URANIUM, "reactor");
+            bonus("rc_monitor", "reactor_monitor", "Reactor monitor", "The control room from a distance: every reactor within 64 blocks.", 11, 17, MACHINE, SYS_URANIUM, "rc_alarm");
+            bonus("waste_cask", "waste_cask", "Waste cask", "Holds nuclear waste, but wears out: put it below Y 0 with concrete or lead around it. In a plain chest, waste irradiates you.", 12, 13, NUCLEAIRE, SYS_URANIUM, "spent");
 
             // Outils & Armures Uranium appauvri (colonne 8, rangées 4..8)
             add("u_pickaxe", "uranium_pickaxe", "Uranium pickaxe", "Uranium pickaxe.", 8, 4, EQUIPEMENT, SYS_URANIUM, "depleted");
@@ -339,6 +350,9 @@ public final class UraniumTechTree {
             add("hz_leggings", "hazmat_suit_leggings", "Hazmat trousers", "Each hazmat piece blocks 25% of radiation; the full suit blocks all of it.", 11, 11, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
             add("hz_boots", "hazmat_suit_boots", "Hazmat boots", "Each hazmat piece blocks 25% of radiation; the full suit blocks all of it.", 11, 12, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
             add("pl_geiger", "geigercounter", "Geiger counter", "Hold it to read radiation (rad/s) and your dose. Radioactive items, running reactors and the wasteland irradiate you.", 11, 14, EQUIPEMENT, SYS_PLASTICS, "pl_sheet", "processor");
+            bonus("md_iodine", "iodine_tablets", "Iodine tablets", "Dose -150 at once, and half the radiation for 2 minutes. Made from dried kelp.", 9, 14, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
+            bonus("md_dosimeter", "dosimeter", "Dosimeter", "Works from your inventory: shows your dose on screen and beeps when it gets serious.", 10, 14, EQUIPEMENT, SYS_PLASTICS, "pl_geiger");
+            bonus("md_shower", "decontamination_shower", "Decontamination shower", "Hang it 2 or 3 blocks above the floor and pipe water into it: it washes 20 dose per second.", 8, 14, FLUIDE, SYS_PLASTICS, "pl_sheet");
 
             // =========================================================================
             // SYSTEME POLONIUM (ticket UM-7, 2026-12-13) : colonnes locales 0..12, entre Radium et Plutonium.
@@ -385,6 +399,8 @@ public final class UraniumTechTree {
             add("reprocessing", "reprocessingplant", "Reprocessing plant", "PUREX: rod + nitric acid + TBP give plutonium, uranium and waste.", 14, 10, MACHINE, SYS_PLUTONIUM, "cooled", "nitric", "tbp");
             add("nitrate", "plutoniumnitrate", "Plutonium nitrate", "Raw plutonium solution from the PUREX process. It still holds traces of fission products: purify it.", 15, 11, NUCLEAIRE, SYS_PLUTONIUM, "reprocessing");
             add("waste", "fissionwaste", "Fission waste", "Highly radioactive.", 15, 9, NUCLEAIRE, SYS_PLUTONIUM, "reprocessing");
+            bonus("vitrifier", "vitrifier", "Vitrifier", "Melts fission waste into glass. Glass waste is ten times weaker and never wears a cask out. Needs FE.", 16, 8, MACHINE, SYS_PLUTONIUM, "waste");
+            bonus("vitrified", "vitrified_waste", "Vitrified waste", "Waste locked in glass: the real way to store it for good.", 17, 8, NUCLEAIRE, SYS_PLUTONIUM, "vitrifier");
 
             // 2026-12-23 : purification, fabrication du MOX et lingot (chaine complete demandee par Paul)
             add("pu_purifier", "plutoniumpurifier", "Plutonium purifier", "Removes the last fission products from the plutonium nitrate. Needs FE.", 16, 11, MACHINE, SYS_PLUTONIUM, "nitrate");
@@ -435,32 +451,33 @@ public final class UraniumTechTree {
                     "Deepslate bismuthinite ore.", 0, 0, List.of()));
             addManual("po_bismuth", new Recipe("Furnace", "minecraft:furnace", List.of(ing("rawbismuth", 1)), 1, "Smelt raw bismuth (10 seconds)."));
             process("po_irradiated", "po_channel", 1, "About 60 seconds next to a running reactor. No FE.", ing("bismuthtarget", 1));
-            process("po_nitrate", "po_dissolver", 1, "About 10 seconds, 40 FE per step (about 4 000 FE).", ing("irradiatedtarget", 1), ing("nitricacid", 1));
-            process("po_plated", "po_cell", 1, "About 15 seconds, 30 FE per step (about 3 000 FE).", ing("poloniumnitrate", 1), ing("minecraft:copper_ingot", 1));
-            process("po_ingot", "po_furnace", 1, "About 10 seconds, 120 FE per step (about 12 000 FE). Gives the copper ingot back.", ing("poloniumplatedcopper", 1));
+            process("po_nitrate", "po_dissolver", 1, "About 10 seconds, 200 FE/t (40 000 FE).", ing("irradiatedtarget", 1), ing("nitricacid", 1));
+            process("po_plated", "po_cell", 1, "About 15 seconds, 160 FE/t (48 000 FE).", ing("poloniumnitrate", 1), ing("minecraft:copper_ingot", 1));
+            process("po_ingot", "po_furnace", 1, "About 10 seconds, 320 FE/t (64 000 FE). Gives the copper ingot back.", ing("poloniumplatedcopper", 1));
             addManual("pl_oilsand", new Recipe("Digging", "minecraft:iron_shovel", List.of(ing("oilsand", 1)), 1, 0,
                     "Oil sand: patches in sand from Y 45 to 100. Any shovel.", 0, 0, List.of()));
-            process("pl_bitumen", "pl_extractor", 1, "About 10 seconds, 20 FE per step. Gives the sand back.", ing("oilsand", 1));
-            process("pl_naphtha", "pl_column", 1, "About 15 seconds, 40 FE per step. Also gives heavy residue.", ing("bitumen", 1));
+            process("pl_bitumen", "pl_extractor", 1, "About 10 seconds, 40 FE/t. Gives the sand back.", ing("oilsand", 1));
+            process("pl_naphtha", "pl_column", 1, "About 15 seconds, 60 FE/t. Also gives heavy residue.", ing("bitumen", 1));
             process("pl_residue", "pl_column", 1, "Bottom product of the distillation (with naphtha).", ing("bitumen", 1));
-            process("pl_ethylene", "pl_cracker", 1, "About 10 seconds, 80 FE per step (about 8 000 FE).", ing("naphtha", 1), ing("watervial", 1));
-            process("pl_pellets", "pl_reactor", 4, "About 15 seconds, 30 FE per step. Gives 4 pellets.", ing("ethylene", 1), ing("polymerizationcatalyst", 1));
+            process("pl_ethylene", "pl_cracker", 1, "About 10 seconds, 80 FE/t (16 000 FE).", ing("naphtha", 1), ing("watervial", 1));
+            process("pl_pellets", "pl_reactor", 4, "About 15 seconds, 60 FE/t. Gives 4 pellets.", ing("ethylene", 1), ing("polymerizationcatalyst", 1));
             addManual("pl_sheet", new Recipe("Furnace", "minecraft:furnace", List.of(ing("pepellets", 1)), 1, "Melt the pellets (10 seconds)."));
             process("cooled", "cooling_pool", 0, "Needs water.", ing("spentfuelrod", 1));
             process("nitrate", "reprocessing", 0, "", ing("cooledspentfuelrod", 1), ing("nitricacid", 1), ing("tbpsolvent", 1));
             process("waste", "reprocessing", 0, "", ing("cooledspentfuelrod", 1), ing("nitricacid", 1), ing("tbpsolvent", 1));
-            process("pu_purified", "pu_purifier", 1, "About 10 seconds, 60 FE per step (about 6 000 FE). Also gives fission waste.", ing("plutoniumnitrate", 1));
+            process("pu_purified", "pu_purifier", 1, "About 10 seconds, 320 FE/t (64 000 FE). Also gives fission waste.", ing("plutoniumnitrate", 1));
             process("waste", "pu_purifier", 1, "By-product of the purification.", ing("plutoniumnitrate", 1));
             process("dioxide", "calcination", 0, "", ing("purifiedplutonium", 1), ing("oxalicacid", 1));
             addManual("uo2", new Recipe("Furnace", "minecraft:furnace", List.of(ing("depleteduranium", 1)), 1, "Smelt depleted uranium (10 seconds)."));
-            process("mox_pellet", "mox_fab", 2, "About 15 seconds, 80 FE per step (about 8 000 FE). Gives 2 pellets.", ing("plutoniumdioxide", 1), ing("uraniumdioxide", 1));
-            process("pu_ingot", "pu_foundry", 1, "About 15 seconds, 160 FE per step (about 16 000 FE).", ing("plutoniumcomponent", 1), ing("minecraft:blaze_powder", 1));
+            process("mox_pellet", "mox_fab", 2, "About 15 seconds, 480 FE/t (144 000 FE). Gives 2 pellets.", ing("plutoniumdioxide", 1), ing("uraniumdioxide", 1));
+            process("pu_ingot", "pu_foundry", 1, "About 15 seconds, 640 FE/t (192 000 FE).", ing("plutoniumcomponent", 1), ing("minecraft:blaze_powder", 1));
+            process("vitrified", "vitrifier", 1, "About 10 seconds, 240 FE/t.", ing("fissionwaste", 1), ing("minecraft:glass", 1));
             process("radiferous_conc", "closed", 0, "", ing("pitchblendeconcentrate", 1));
             process("silicon", "closed", 0, "", ing("minecraft:sand", 1));
             process("radiferous_crystal", "crystallizer", 0, "", ing("liquified_radiferouscencentrate", 1), ing("crystaliserbase", 1));
-            process("rdiderous_capsule", "encapsulating", 0, "5 seconds. Uses 30 FE per tick.", ing("emptycapsule", 1), ing("radiferouscrystal", 1));
-            process("valid_capsule", "xrf", 0, "60% chance per capsule (5 seconds, 40 FE per tick).", ing("rdiderouscapsule", 1));
-            process("invalid_capsule", "xrf", 0, "40% chance per capsule (5 seconds, 40 FE per tick).", ing("rdiderouscapsule", 1));
+            process("rdiderous_capsule", "encapsulating", 0, "5 seconds. Uses 120 FE per tick.", ing("emptycapsule", 1), ing("radiferouscrystal", 1));
+            process("valid_capsule", "xrf", 0, "60% chance per capsule (5 seconds, 120 FE per tick).", ing("rdiderouscapsule", 1));
+            process("invalid_capsule", "xrf", 0, "40% chance per capsule (5 seconds, 120 FE per tick).", ing("rdiderouscapsule", 1));
             addManual("liquified_conc", new Recipe("Brewing stand", "minecraft:brewing_stand",
                     List.of(ing("watervial", 1), ing("radiferousconcentrate", 1)), 1, "Brewing recipe."));
             station("hexa", "Brewing stand", "minecraft:brewing_stand", "Brewing recipe.");
@@ -759,6 +776,7 @@ public final class UraniumTechTree {
 
     static final class RecipeIndex {
         static final String[] RECIPE_FILES = {
+            "iodine_tablets_recipe", "dosimeter_recipe",
             "blocklingo", "lingoblock", "lingopepite", "pepitelingo",
             "enricheduraniumrecipe", "fuelrodrecipe", "nuggettoingot_lead",
             "ingottoblock_lead", "yellowcakerecipe", "fluorrecipe",
@@ -4651,13 +4669,13 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The target dissolver dissolves the irradiated target, bismuth and polonium together, in nitric acid.")
                     .at(2, 1, 1).put("po_dissolver", 2, 1, 1);
-            powered(s, "po_dissolver", "It runs on FE: 40 FE per step, about 4 000 FE per target. It stores up to 20 000 FE.");
+            powered(s, "po_dissolver", "It runs on FE: 200 FE/t, 40 000 FE per target. Plan a steam turbine. It stores up to 20 000 FE.");
             s.step("Irradiated target in the top slot, nitric acid in the bottom slot. One cycle takes about 10 seconds.")
                     .gui(poStd("poloniumdissolvergui", "rc_m_podiss")
                             .in(60, 27, "po_irradiated", "Input 1: irradiated target")
                             .in(60, 49, "nitric", "Input 2: nitric acid")
                             .out(126, 37, "po_nitrate", 1, "Output: bismuth-polonium nitrate")
-                            .note("40 FE per step, about 10 seconds.")
+                            .note("200 FE/t, about 10 seconds.")
                             .cycle(3.2f));
             s.step("The nitrate solution goes to the deposition cell.")
                     .to("po_cell", "po_nitrate", 1);
@@ -4668,13 +4686,13 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The deposition cell separates polonium from bismuth: polonium plates itself onto copper on its own.")
                     .at(2, 1, 1).put("po_cell", 2, 1, 1);
-            powered(s, "po_cell", "It runs on FE: 30 FE per step, about 3 000 FE per cycle.");
+            powered(s, "po_cell", "It runs on FE: 160 FE/t, 48 000 FE per cycle.");
             s.step("Nitrate solution in the top slot, a copper ingot in the bottom slot. One cycle takes about 15 seconds.")
                     .gui(poStd("depositioncellgui", "rc_m_podep")
                             .in(60, 27, "po_nitrate", "Input 1: bismuth-polonium nitrate")
                             .in(60, 49, "minecraft:copper_ingot", "Input 2: copper ingot")
                             .out(126, 37, "po_plated", 1, "Output: polonium-plated copper")
-                            .note("30 FE per step, about 15 seconds.")
+                            .note("160 FE/t, about 15 seconds.")
                             .cycle(3.4f));
             s.step("The plated copper goes to the vacuum sublimation furnace.")
                     .to("po_furnace", "po_plated", 1);
@@ -4685,7 +4703,7 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The vacuum sublimation furnace heats the plated copper: polonium evaporates and condenses as pure metal.")
                     .at(2, 1, 1).put("po_furnace", 2, 1, 1);
-            powered(s, "po_furnace", "It is hungry: 120 FE per step, about 12 000 FE per ingot. Keep a heavy battery next to it.");
+            powered(s, "po_furnace", "It is hungry: 320 FE/t, 64 000 FE per ingot. Keep a heavy battery next to it.");
             s.step("Plated copper in the input slot. After about 10 seconds you get a polonium ingot, and the copper ingot comes back in the second output.")
                     .gui(poStd("sublimationfurnacegui", "rc_m_posubl")
                             .in(60, 37, "po_plated", "Input: polonium-plated copper")
@@ -4703,7 +4721,7 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The plutonium purifier cleans the nitrate that comes out of the reprocessing plant.")
                     .at(2, 1, 1).put("pu_purifier", 2, 1, 1);
-            powered(s, "pu_purifier", "It runs on FE: 60 FE per step, about 6 000 FE per cycle.");
+            powered(s, "pu_purifier", "It runs on FE: 320 FE/t, 64 000 FE per cycle.");
             s.step("Plutonium nitrate in the input slot. After about 10 seconds you get a purified compound, and fission waste in the second output.")
                     .gui(poStd("plutoniumpurifiergui", "rc_m_pupuri")
                             .in(60, 37, "nitrate", "Input: plutonium nitrate")
@@ -4720,13 +4738,13 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The MOX fabricator recycles plutonium into fuel: it blends plutonium dioxide with uranium dioxide.")
                     .at(2, 1, 1).put("mox_fab", 2, 1, 1);
-            powered(s, "mox_fab", "It runs on FE: 80 FE per step, about 8 000 FE per cycle.");
+            powered(s, "mox_fab", "It runs on FE: 480 FE/t, 144 000 FE per cycle.");
             s.step("Plutonium dioxide in the top slot, uranium dioxide in the bottom slot. One cycle takes about 15 seconds.")
                     .gui(poStd("moxfabricatorgui", "rc_m_pumox")
                             .in(60, 27, "dioxide", "Input 1: plutonium dioxide")
                             .in(60, 49, "uo2", "Input 2: uranium dioxide")
                             .out(126, 37, "mox_pellet", 2, "Output: 2 MOX pellets")
-                            .note("80 FE per step, about 15 seconds.")
+                            .note("480 FE/t, about 15 seconds.")
                             .cycle(3.4f));
             s.step("3 pellets and 2 zirconium make a MOX fuel rod, which goes back into the reactor.")
                     .to("reactor", "mox", 1);
@@ -4737,13 +4755,13 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The plutonium foundry is the last machine of the tech tree: it forges the endgame component into an ingot.")
                     .at(2, 1, 1).put("pu_foundry", 2, 1, 1);
-            powered(s, "pu_foundry", "It is very hungry: 160 FE per step, about 16 000 FE per ingot. Keep a heavy battery next to it.");
+            powered(s, "pu_foundry", "It is very hungry: 640 FE/t, 192 000 FE per ingot. Keep a heavy battery next to it.");
             s.step("Endgame component in the top slot, blaze powder in the bottom slot. One cycle takes about 15 seconds.")
                     .gui(poStd("plutoniumfoundrygui", "rc_m_pufound")
                             .in(60, 27, "pu_component", "Input 1: endgame plutonium component")
                             .in(60, 49, "minecraft:blaze_powder", "Input 2: blaze powder")
                             .out(126, 37, "pu_ingot", 1, "Output: plutonium-239 ingot")
-                            .note("160 FE per step, about 15 seconds.")
+                            .note("640 FE/t, about 15 seconds.")
                             .cycle(3.4f));
             s.step("Plutonium ingots are radioactive. Wear a hazmat suit when you carry them.")
                     .to("minecraft:barrel", "pu_ingot", 1);
@@ -4755,7 +4773,7 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The hot water extractor is the first plastics machine: it separates bitumen from oil sand, like the plants of the Athabasca oil sands.")
                     .at(2, 1, 1).put("pl_extractor", 2, 1, 1);
-            powered(s, "pl_extractor", "It runs on FE: 20 FE per step, about 2 000 FE per block of oil sand.");
+            powered(s, "pl_extractor", "It runs on FE: 40 FE/t, 8 000 FE per block of oil sand.");
             s.step("Oil sand in the input slot. About 10 seconds later the bitumen floats out, and the washed sand comes back in the second output.")
                     .gui(poStd("hotwaterextractorgui", "rc_m_plextract")
                             .in(60, 37, "pl_oilsand", "Input: oil sand")
@@ -4772,7 +4790,7 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The distillation column boils bitumen and splits it by boiling point.")
                     .at(2, 1, 1).put("pl_column", 2, 1, 1);
-            powered(s, "pl_column", "It uses 40 FE per step, about 4 000 FE per bitumen.");
+            powered(s, "pl_column", "It uses 60 FE/t, 18 000 FE per bitumen.");
             s.step("Bitumen in the input. About 15 seconds later: light naphtha comes out on top, heavy residue at the bottom.")
                     .gui(poStd("distillationcolumngui", "rc_m_pldistill")
                             .in(60, 37, "pl_bitumen", "Input: bitumen")
@@ -4789,13 +4807,13 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The steam cracker heats naphtha with steam to about 850 C: the long molecules break into ethylene.")
                     .at(2, 1, 1).put("pl_cracker", 2, 1, 1);
-            powered(s, "pl_cracker", "It is the hungriest plastics machine: 80 FE per step, about 8 000 FE per canister.");
+            powered(s, "pl_cracker", "It is the hungriest plastics machine: 80 FE/t, 16 000 FE per canister.");
             s.step("Naphtha in the top slot, a water vial in the bottom slot (the steam). About 10 seconds per ethylene canister.")
                     .gui(poStd("steamcrackergui", "rc_m_plcrack")
                             .in(60, 27, "pl_naphtha", "Input 1: naphtha")
                             .in(60, 49, "water_vial", "Input 2: water vial (steam)")
                             .out(126, 37, "pl_ethylene", 1, "Output: ethylene canister")
-                            .note("80 FE per step.")
+                            .note("80 FE/t.")
                             .cycle(3.0f));
             s.step("Ethylene is the monomer: polymerize it into plastic.")
                     .to("pl_reactor", "pl_ethylene", 1);
@@ -4806,7 +4824,7 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The polymerization reactor links ethylene molecules into long polyethylene chains, with a Ziegler-Natta catalyst.")
                     .at(2, 1, 1).put("pl_reactor", 2, 1, 1);
-            powered(s, "pl_reactor", "It uses 30 FE per step, about 3 000 FE per batch.");
+            powered(s, "pl_reactor", "It uses 60 FE/t, 18 000 FE per batch.");
             s.step("Ethylene in the top slot, catalyst in the bottom slot. About 15 seconds later you get 4 polyethylene pellets.")
                     .gui(poStd("polymerizationreactorgui", "rc_m_plpoly")
                             .in(60, 27, "pl_ethylene", "Input 1: ethylene canister")
@@ -4831,7 +4849,7 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The storage controller is the heart of the network. Every storage block linked to it shares the same items and fluids.")
                     .at(2, 1, 1).put("st_controller", 2, 1, 1);
-            stBase(s, "Power it with FE through normal energy cables: 2 FE/t, plus a little per drive, bus, terminal and assembler. Without power the whole network goes offline.");
+            stBase(s, "Power it with FE through normal energy cables: 8 FE/t, plus 4 to 8 per drive, bus, terminal and assembler. Without power the whole network goes offline.");
             s.step("Storage blocks connect when they touch, or through storage cables. Storage cables only carry the network, not FE.")
                     .at(3, 1, 0).put("st_drive", 3, 1, 1, 0.1f).put("st_cable", 3, 1, 0, 0.3f).put("st_cable", 4, 1, 0, 0.45f);
             s.step("The storage drive holds 10 storage cells. Right-click it and put the cells in; a green, yellow or red dot shows how full each cell is.")
@@ -4921,7 +4939,7 @@ public final class UraniumTechTree {
                     .at(3, 1, 1).flow("encoded_pattern", 3, 4.5f, 1.8f, 2.5f, 3.5f, 1.6f, 1.5f);
             s.step("Set the amount on the right of the terminal and Ctrl+click (or middle-click) an orange item. Sub-crafts are planned too: a stick pattern uses the plank pattern if you only have logs.")
                     .at(2, 2, 1).flow("minecraft:oak_log", 2, 1.5f, 1.6f, 1.5f, 3.5f, 1.6f, 1.5f).flow("minecraft:stick", 2, 3.5f, 1.6f, 1.5f, 1.5f, 1.6f, 1.5f);
-            s.step("Speed: one step per assembler every half second (8 at most). Energy: 20 FE per step from the controller. If something is missing, the terminal says what and how much; nothing is lost.")
+            s.step("Speed: one step per assembler every half second (8 at most). Energy: 40 FE per step from the controller. If something is missing, the terminal says what and how much; nothing is lost.")
                     .at(3, 1, 1);
             return s;
         }
@@ -4957,7 +4975,7 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The crusher grinds ores into smaller pieces. Place it anywhere: it is the first machine of the uranium chain.")
                     .at(2, 1, 1).put("crusher", 2, 1, 1);
-            powered(s, "crusher", "It runs on FE (Forge Energy). Feed it with cables from a solar panel (up to 48 FE/t by day) and keep a heavy battery on the network for the night.");
+            powered(s, "crusher", "It runs on FE (Forge Energy). Feed it with cables from a solar panel (up to 16 FE/t by day) and keep a heavy battery on the network for the night.");
             s.step("Right-click it to open its interface. Put the ore in the input slot: the arrow fills in 1 second and the result appears on the right.")
                     .gui(std("crushergui", "rc_m_crush")
                             .in(66, 37, "rawuranium", "Input: raw uranium ore (or deepslate)")
@@ -4980,13 +4998,13 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The centrifuge separates uranium isotopes. It is a heavy consumer: plan a good power network before building it.")
                     .at(2, 1, 1).put("centrifuge", 2, 1, 1);
-            powered(s, "centrifuge", "It starts only with at least 1000 FE stored, and every cycle drains 10 000 FE. A heavy battery next to it is strongly advised.");
+            powered(s, "centrifuge", "It starts only with at least 2000 FE stored, and every cycle drains 2 000 FE. A heavy battery next to it is strongly advised.");
             s.step("Open it and insert uranium hexafluoride (yellowcake + fluor, made in a brewing stand). One cycle takes 2 seconds.")
                     .gui(std("centrifugegui", "rc_m_centri")
                             .in(66, 37, "hexa", "Input: uranium hexafluoride")
                             .outChance(126, 27, "enriched", 1, 0.2f, "Output: enriched uranium (20%)")
                             .out(126, 49, "depleted", 1, "Output: depleted uranium (every cycle)")
-                            .note("Needs 1000 FE stored to start, uses 10 000 FE per cycle.")
+                            .note("Needs 2000 FE stored to start, uses 2 000 FE per cycle.")
                             .note("Cycle: 2 seconds per hexafluoride.")
                             .cycle(2.4f));
             s.step("Every cycle gives depleted uranium; one cycle in five also gives enriched uranium. Enriched uranium makes pellets and fuel rods, depleted uranium makes tools and armor.")
@@ -5000,14 +5018,14 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The mineral separator washes pitchblende powder and splits it into a concentrate and a rocky residue.")
                     .at(2, 1, 1).put("splitter", 2, 1, 1);
-            powered(s, "splitter", "It uses 20 FE per tick while working (2000 FE per cycle).");
+            powered(s, "splitter", "It uses 80 FE per tick while working (8 000 FE per cycle).");
             cooled(s, "It also needs water: connect a water pump with coolant pipes. The pipes fill the machine on their own.");
             s.step("Open it: put the powder in the input. The three gauges on the left show energy, heat and water. One cycle takes 5 seconds.")
                     .gui(std("splittergui", "rc_m_split").heat(25, 20).water(43, 20)
                             .in(66, 37, "powder", "Input: pitchblende powder")
                             .out(126, 27, "conc", 1, "Output: pitchblende concentrate")
                             .out(126, 49, "rock", 1, "Output: rocky residue")
-                            .note("Gauges: energy (20 FE/t), heat and water.")
+                            .note("Gauges: energy (80 FE/t), heat and water.")
                             .note("Cycle: 5 seconds.")
                             .cycle(3.0f));
             s.step("The concentrate goes to the industrial processing unit. The rocky residue is mining waste (slightly radioactive).")
@@ -5019,18 +5037,18 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The industrial processing unit refines materials for the radium branch and the electronics.")
                     .at(2, 1, 1).put("closed", 2, 1, 1);
-            powered(s, "closed", "It needs 30 FE per tick while working (2400 FE per cycle).");
+            powered(s, "closed", "It needs 100 FE per tick while working (8 000 FE per cycle).");
             s.step("Pitchblende concentrate becomes radiferous concentrate. One cycle takes 4 seconds.")
                     .gui(std("cipugui", "rc_m_cipu")
                             .in(66, 37, "conc", "Input: pitchblende concentrate")
                             .out(126, 37, "radiferous_conc", 1, "Output: radiferous concentrate")
-                            .note("30 FE/t, 4 seconds per item.")
+                            .note("100 FE/t, 4 seconds per item.")
                             .cycle(2.6f));
             s.step("It also turns sand into silicon, used for memory and processors.")
                     .gui(std("cipugui", "rc_m_cipu")
                             .in(66, 37, "minecraft:sand", "Input: sand")
                             .out(126, 37, "silicon", 1, "Output: silicon")
-                            .note("Same cost: 30 FE/t, 4 seconds.")
+                            .note("Same cost: 100 FE/t, 4 seconds.")
                             .cycle(2.6f));
             s.step("Dissolve the radiferous concentrate in a water vial (brewing stand) to feed the crystallizer.")
                     .to("minecraft:brewing_stand", "radiferous_conc", 1);
@@ -5041,13 +5059,13 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The crystallizer grows radiferous crystals from a liquid concentrate.")
                     .at(2, 1, 1).put("crystallizer", 2, 1, 1);
-            powered(s, "crystallizer", "It needs 25 FE per tick while working (3000 FE per cycle).");
+            powered(s, "crystallizer", "It needs 100 FE per tick while working (12 000 FE per cycle).");
             s.step("Open it: crystallizer base in the top slot, liquified radiferous concentrate in the bottom slot. One cycle takes 6 seconds.")
                     .gui(std("crystallizergui", "rc_m_xtal").over("rc_m_xtal", 0, 1, 176, 176)
                             .in(60, 27, "crystal_base", "Input 1: crystallizer base")
                             .in(60, 49, "liquified_conc", "Input 2: liquified radiferous concentrate")
                             .out(126, 37, "radiferous_crystal", 1, "Output: radiferous crystal")
-                            .note("25 FE/t, 6 seconds per crystal. Each cycle uses one of each input.")
+                            .note("100 FE/t, 6 seconds per crystal. Each cycle uses one of each input.")
                             .cycle(3.2f));
             s.step("The crystal goes to the encapsulating unit, then to the XRF analyser.")
                     .to("encapsulating", "radiferous_crystal", 1);
@@ -5058,13 +5076,13 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The encapsulating unit seals a radiferous crystal inside a capsule so it can be analysed safely.")
                     .at(2, 1, 1).put("encapsulating", 2, 1, 1);
-            powered(s, "encapsulating", "It uses 30 FE per tick while working (3000 FE per capsule) and stores up to 20 000 FE.");
+            powered(s, "encapsulating", "It uses 120 FE per tick while working (12 000 FE per capsule) and stores up to 20 000 FE.");
             s.step("Open it: empty capsule in the top slot, radiferous crystal in the bottom slot. One capsule takes 5 seconds.")
                     .gui(std("encapsulatingunitgui", "rc_m_encap").over("rc_m_encap", 0, 1, 176, 166)
                             .in(60, 27, "empty_capsule", "Input 1: empty capsule")
                             .in(60, 49, "radiferous_crystal", "Input 2: radiferous crystal")
                             .out(126, 37, "rdiderous_capsule", 1, "Output: radiferous capsule")
-                            .note("30 FE/t, 5 seconds per capsule.")
+                            .note("120 FE/t, 5 seconds per capsule.")
                             .cycle(3.0f));
             s.step("The sealed capsule is not analysed yet: send it to the XRF analyser.")
                     .to("xrf", "rdiderous_capsule", 1);
@@ -5075,13 +5093,13 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The XRF analyser checks radiferous capsules with X-ray fluorescence.")
                     .at(2, 1, 1).put("xrf", 2, 1, 1);
-            powered(s, "xrf", "It uses 40 FE per tick while working (4000 FE per capsule) and stores up to 20 000 FE.");
+            powered(s, "xrf", "It uses 120 FE per tick while working (12 000 FE per capsule) and stores up to 20 000 FE.");
             s.step("Insert a radiferous capsule. After 5 seconds it is either validated (60%) or rejected (40%). Both outputs must be empty for the machine to start.")
                     .gui(std("xr_fanalysergui", "rc_m_xrf").over("rc_m_xrf", -1, 0, 176, 166)
                             .in(66, 37, "rdiderous_capsule", "Input: radiferous capsule")
                             .outChance(126, 27, "valid_capsule", 1, 0.6f, "Output: validated capsule (60%)")
                             .outChance(126, 49, "invalid_capsule", 1, 0.4f, "Output: invalid capsule (40%)")
-                            .note("40 FE/t, 5 seconds per capsule.")
+                            .note("120 FE/t, 5 seconds per capsule.")
                             .note("Empty both outputs, otherwise it waits.")
                             .cycle(3.0f));
             s.step("Validated capsules lead to raw radium ore and to Orlogar, the boss who guards the polonium tier.")
@@ -5093,13 +5111,13 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The cooling pool lets spent fuel rods cool down before reprocessing.")
                     .at(2, 1, 1).put("cooling_pool", 2, 1, 1);
-            powered(s, "cooling_pool", "It uses 128 FE per tick while a rod cools (76 800 FE per rod): plan a big battery bank.");
+            powered(s, "cooling_pool", "It uses 80 FE per tick while a rod cools (96 000 FE per rod): plan a steam turbine.");
             cooled(s, "It consumes water (about 12 units per rod): connect a water pump with coolant pipes.");
             s.step("Open it: spent fuel rod in the input. The gauges show energy and water. Cooling one rod takes 30 seconds.")
                     .gui(std("coolingpoolgui", "rc_m_pool2").water(25, 20)
                             .in(66, 37, "spent", "Input: spent fuel rod (from the reactor)")
                             .out(126, 37, "cooled", 1, "Output: cooled spent fuel rod")
-                            .note("128 FE/t + water, 30 seconds per rod.")
+                            .note("80 FE/t + water, 60 seconds per rod.")
                             .cycle(4.0f));
             s.step("Cooled rods go to the reprocessing plant to recover plutonium.")
                     .to("reprocessing", "cooled", 1);
@@ -5110,7 +5128,7 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The reprocessing plant runs the PUREX process: it separates plutonium, uranium and waste from cooled rods.")
                     .at(2, 1, 1).put("reprocessing", 2, 1, 1);
-            powered(s, "reprocessing", "It uses 128 FE per tick while working (12 800 FE per cycle).");
+            powered(s, "reprocessing", "It uses 400 FE per tick while working (80 000 FE per cycle).");
             s.step("Open it: cooled spent rod, nitric acid and TBP solvent on the left. One cycle takes 5 seconds.")
                     .gui(new GuiSpec("reprocessingplantgui", 176, 166, 82).over("rc_m_rep", -1, 0, 176, 176).energy(9, 20).arrow(81, 41)
                             .in(34, 21, "cooled", "Input 1: cooled spent fuel rod")
@@ -5119,7 +5137,7 @@ public final class UraniumTechTree {
                             .out(126, 21, "nitrate", 1, "Output: plutonium nitrate")
                             .out(126, 41, "depleted", 2, "Output: 2 depleted uranium")
                             .out(126, 61, "waste", 1, "Output: fission waste")
-                            .note("128 FE/t, 5 seconds. Uses one of each input.")
+                            .note("400 FE/t, 10 seconds. Uses one of each input.")
                             .cycle(3.2f));
             s.step("Plutonium nitrate goes to the plutonium purifier. Keep fission waste away: it is highly radioactive.")
                     .to("pu_purifier", "nitrate", 1);
@@ -5130,13 +5148,13 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The calcination furnace turns the purified plutonium compound into plutonium dioxide powder.")
                     .at(2, 1, 1).put("calcination", 2, 1, 1);
-            powered(s, "calcination", "It uses 128 FE per tick while working (12 800 FE per cycle).");
+            powered(s, "calcination", "It uses 400 FE per tick while working (80 000 FE per cycle).");
             s.step("Open it: purified plutonium in the top slot, oxalic acid in the bottom slot. One cycle takes 5 seconds.")
                     .gui(new GuiSpec("calcinationfurnacegui", 176, 166, 82).over("rc_m_calc", -1, 0, 176, 176).energy(9, 20).arrow(91, 39)
                             .in(34, 27, "pu_purified", "Input 1: purified plutonium compound")
                             .in(34, 53, "oxalic", "Input 2: oxalic acid")
                             .out(144, 39, "dioxide", 1, "Output: plutonium dioxide")
-                            .note("128 FE/t, 5 seconds per cycle.")
+                            .note("400 FE/t, 10 seconds per cycle.")
                             .cycle(3.2f));
             s.step("Plutonium dioxide makes MOX pellets, plutonium cores and the endgame component.")
                     .to("minecraft:barrel", "dioxide", 1);
@@ -5185,7 +5203,7 @@ public final class UraniumTechTree {
                     .step("The fission reactor is the heart of the mod: it turns fuel rods into a lot of energy, but it must be cooled and watched.")
                     .at(2, 1, 1).put("reactor", 2, 1, 1);
             cooled(s, "Water first: connect a water pump with coolant pipes. Above 50 heat, the water cools the core much faster.");
-            s.step("The energy goes out into the cables touching the reactor: up to 64 FE/t at full power, +50% with MOX fuel.")
+            s.step("The energy goes out into the cables touching the reactor: only 120 FE/t at full power, +50% with MOX fuel. The real power is in the steam: link a steam turbine for about 1 000 FE/t.")
                     .at(0, 1, 1).cable(2, 1, 1, 0, 1, 1).put("battery", 0, 1, 2, 0.4f).cable(0, 1, 1, 0, 1, 2);
             GuiSpec gs = new GuiSpec("reactorcontrolgui", 331, 240, 158).over("rc_panel", 0, 0, 331, 331).view(3, 3, 328, 155).cycle(4.0f)
                     .sprite("rc_gauge_normal", 22, 18, 44, 44, 41, 6).sprite("rc_gauge_heat", 82, 18, 44, 44, 41, 6)
@@ -5206,7 +5224,7 @@ public final class UraniumTechTree {
             gs.btn(208, 116, 18, 16, "-", "Control rod depth -/+ = power");
             gs.btn(308, 116, 18, 16, "+", null);
             gs.note("Gauges: steam, heat and fuel. Bars: fuel, steam tank, heat, water.");
-            gs.note("Power = 64 x (15 - depth) / 15 FE/t.");
+            gs.note("Direct power = 120 x (15 - depth) / 15 FE/t.");
             s.step("Open the control panel: fuel rod top-left, spent rods come out below. The gauges show steam, heat and fuel. Depth -/+ sets the power.").gui(gs);
             s.step("Heat rises with power (faster with MOX). At 100 heat the core MELTS DOWN: huge explosion, 12-block crater and fire. Watch the heat gauge!")
                     .at(2, 1, 1);

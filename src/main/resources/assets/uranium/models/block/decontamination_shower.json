@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/decontamination_shower",
+  "textures": {
+    "all": "uranium:block/decontamination_shower",
+    "particle": "uranium:block/decontamination_shower",
+    "0": "uranium:block/decontamination_shower"
+  }
+}

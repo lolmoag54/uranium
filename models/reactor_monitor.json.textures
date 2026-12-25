@@ -1,0 +1,12 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "front": "reactor_monitor",
+        "side": "turbine_casing",
+        "particle": "turbine_casing"
+      }
+    }
+  }
+}

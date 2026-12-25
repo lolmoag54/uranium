@@ -1,0 +1,9 @@
+{
+  "parent": "uranium:custom/turbine_controller",
+  "textures": {
+    "all": "uranium:block/turbine_controller_on",
+    "particle": "uranium:block/turbine_casing",
+    "front": "uranium:block/turbine_controller_on",
+    "side": "uranium:block/turbine_casing"
+  }
+}

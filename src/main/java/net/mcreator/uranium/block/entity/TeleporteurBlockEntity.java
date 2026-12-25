@@ -118,7 +118,7 @@ public class TeleporteurBlockEntity extends RandomizableContainerBlockEntity imp
 		return true;
 	}
 
-	private final SimpleEnergyHandler energyStorage = new SimpleEnergyHandler(500, 200, 200, 0) {
+	private final SimpleEnergyHandler energyStorage = new SimpleEnergyHandler(50000, 2048, 10000, 0) {
 		@Override
 		protected void onEnergyChanged(int previousAmount) {
 			setChanged();

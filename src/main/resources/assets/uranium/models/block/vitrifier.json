@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/vitrifier",
+  "textures": {
+    "all": "uranium:block/vitrifier",
+    "particle": "uranium:block/vitrifier",
+    "0": "uranium:block/vitrifier"
+  }
+}

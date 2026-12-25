@@ -16,6 +16,19 @@ import java.util.function.Function;
 
 public class UraniumModBlocks {
 	public static final DeferredRegister.Blocks REGISTRY = DeferredRegister.createBlocks(UraniumMod.MODID);
+	public static final DeferredBlock<Block> TURBINE_CASING;
+	public static final DeferredBlock<Block> TURBINE_GLASS;
+	public static final DeferredBlock<Block> STEAM_DUCT;
+	public static final DeferredBlock<Block> TURBINE_CONDENSER;
+	public static final DeferredBlock<Block> TURBINE_INLET;
+	public static final DeferredBlock<Block> TURBINE_POWER_PORT;
+	public static final DeferredBlock<Block> TURBINE_CONTROLLER;
+	public static final DeferredBlock<Block> TURBINE_ROTOR;
+	public static final DeferredBlock<Block> REACTOR_ALARM;
+	public static final DeferredBlock<Block> REACTOR_MONITOR;
+	public static final DeferredBlock<Block> WASTE_CASK;
+	public static final DeferredBlock<Block> DECONTAMINATION_SHOWER;
+	public static final DeferredBlock<Block> VITRIFIER;
 	public static final DeferredBlock<Block> CENTRIFUGE;
 	public static final DeferredBlock<Block> SULFURICACID;
 	public static final DeferredBlock<Block> RAWURANIUM;
@@ -168,6 +181,19 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> FALLOUT_ASH;
 	public static final DeferredBlock<Block> TRINITITE;
 	static {
+		TURBINE_CASING = register("turbine_casing", TurbineCasingBlock::new);
+		TURBINE_GLASS = register("turbine_glass", TurbineGlassBlock::new);
+		STEAM_DUCT = register("steam_duct", SteamDuctBlock::new);
+		TURBINE_CONDENSER = register("turbine_condenser", TurbineCondenserBlock::new);
+		TURBINE_INLET = register("turbine_inlet", TurbineInletBlock::new);
+		TURBINE_POWER_PORT = register("turbine_power_port", TurbinePowerPortBlock::new);
+		TURBINE_CONTROLLER = register("turbine_controller", TurbineControllerBlock::new);
+		TURBINE_ROTOR = register("turbine_rotor", TurbineRotorBlock::new);
+		REACTOR_ALARM = register("reactor_alarm", ReactorAlarmBlock::new);
+		REACTOR_MONITOR = register("reactor_monitor", ReactorMonitorBlock::new);
+		WASTE_CASK = register("waste_cask", WasteCaskBlock::new);
+		DECONTAMINATION_SHOWER = register("decontamination_shower", DecontaminationShowerBlock::new);
+		VITRIFIER = register("vitrifier", VitrifierBlock::new);
 		CENTRIFUGE = register("centrifuge", CentrifugeBlock::new);
 		SULFURICACID = register("sulfuricacid", SulfuricacidBlock::new);
 		RAWURANIUM = register("rawuranium", RawuraniumBlock::new);

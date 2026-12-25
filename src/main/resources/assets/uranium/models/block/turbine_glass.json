@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "uranium:block/turbine_glass",
+    "up": "uranium:block/turbine_glass",
+    "north": "uranium:block/turbine_glass",
+    "east": "uranium:block/turbine_glass",
+    "south": "uranium:block/turbine_glass",
+    "west": "uranium:block/turbine_glass",
+    "particle": "uranium:block/turbine_glass"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "uranium:block/steam_duct",
+    "up": "uranium:block/steam_duct",
+    "north": "uranium:block/steam_duct",
+    "east": "uranium:block/steam_duct",
+    "south": "uranium:block/steam_duct",
+    "west": "uranium:block/steam_duct",
+    "particle": "uranium:block/steam_duct"
+  }
+}

@@ -43,11 +43,11 @@ public class RcpooltickProcedure {
 			if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).copy()).getItem() == UraniumModItems.SPENTFUELROD.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).getCount() <= 63
 					&& ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).copy()).getItem() == Blocks.AIR.asItem()
 							|| (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).copy()).getItem() == UraniumModItems.COOLEDSPENTFUELROD.get())
-					&& getBlockNBTNumber(world, BlockPos.containing(x, y, z), "rcWater") >= 1 && getEnergyStored(world, BlockPos.containing(x, y, z), null) >= 128) {
+					&& getBlockNBTNumber(world, BlockPos.containing(x, y, z), "rcWater") >= 1 && getEnergyStored(world, BlockPos.containing(x, y, z), null) >= 160) {
 				if (world instanceof ILevelExtension _ext) {
 					if (_ext.getCapability(Capabilities.Energy.BLOCK, BlockPos.containing(x, y, z), null) instanceof EnergyHandler _energyHandler) {
 						try (var _tx = Transaction.openRoot()) {
-							_energyHandler.extract(128, _tx);
+							_energyHandler.extract(160, _tx);
 							_tx.commit();
 						}
 					}

@@ -18,7 +18,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.BlockItem;
 
 import net.mcreator.uranium.item.*;
-import net.mcreator.uranium.block.CriticalAssemblyBlock;
+import net.mcreator.uranium.block.*;
 import net.mcreator.uranium.UraniumMod;
 
 import java.util.function.Function;
@@ -26,6 +26,22 @@ import java.util.function.Function;
 @EventBusSubscriber
 public class UraniumModItems {
 	public static final DeferredRegister.Items REGISTRY = DeferredRegister.createItems(UraniumMod.MODID);
+	public static final DeferredItem<Item> TURBINE_CASING;
+	public static final DeferredItem<Item> TURBINE_GLASS;
+	public static final DeferredItem<Item> STEAM_DUCT;
+	public static final DeferredItem<Item> TURBINE_CONDENSER;
+	public static final DeferredItem<Item> TURBINE_INLET;
+	public static final DeferredItem<Item> TURBINE_POWER_PORT;
+	public static final DeferredItem<Item> TURBINE_CONTROLLER;
+	public static final DeferredItem<Item> TURBINE_ROTOR;
+	public static final DeferredItem<Item> REACTOR_ALARM;
+	public static final DeferredItem<Item> REACTOR_MONITOR;
+	public static final DeferredItem<Item> WASTE_CASK;
+	public static final DeferredItem<Item> DECONTAMINATION_SHOWER;
+	public static final DeferredItem<Item> VITRIFIER;
+	public static final DeferredItem<Item> VITRIFIED_WASTE;
+	public static final DeferredItem<Item> IODINE_TABLETS;
+	public static final DeferredItem<Item> DOSIMETER;
 	public static final DeferredItem<Item> NEUTRON_SMG;
 	public static final DeferredItem<Item> HALF_LIFE_REVOLVER;
 	public static final DeferredItem<Item> TWIN_ROD;
@@ -377,6 +393,22 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> WINGS_OF_URIEL;
 	public static final DeferredItem<Item> TRINITITE;
 	static {
+		TURBINE_CASING = register("turbine_casing", TurbineCasingBlock.Item::new);
+		TURBINE_GLASS = register("turbine_glass", TurbineGlassBlock.Item::new);
+		STEAM_DUCT = register("steam_duct", SteamDuctBlock.Item::new);
+		TURBINE_CONDENSER = register("turbine_condenser", TurbineCondenserBlock.Item::new);
+		TURBINE_INLET = register("turbine_inlet", TurbineInletBlock.Item::new);
+		TURBINE_POWER_PORT = register("turbine_power_port", TurbinePowerPortBlock.Item::new);
+		TURBINE_CONTROLLER = register("turbine_controller", TurbineControllerBlock.Item::new);
+		TURBINE_ROTOR = register("turbine_rotor", TurbineRotorBlock.Item::new);
+		REACTOR_ALARM = register("reactor_alarm", ReactorAlarmBlock.Item::new);
+		REACTOR_MONITOR = register("reactor_monitor", ReactorMonitorBlock.Item::new);
+		WASTE_CASK = register("waste_cask", WasteCaskBlock.Item::new);
+		DECONTAMINATION_SHOWER = register("decontamination_shower", DecontaminationShowerBlock.Item::new);
+		VITRIFIER = register("vitrifier", VitrifierBlock.Item::new);
+		VITRIFIED_WASTE = register("vitrified_waste", VitrifiedWasteItem::new);
+		IODINE_TABLETS = register("iodine_tablets", IodineTabletsItem::new);
+		DOSIMETER = register("dosimeter", DosimeterItem::new);
 		NEUTRON_SMG = register("neutron_smg", NeutronSmgItem::new);
 		HALF_LIFE_REVOLVER = register("half_life_revolver", HalfLifeRevolverItem::new);
 		TWIN_ROD = register("twin_rod", TwinRodItem::new);

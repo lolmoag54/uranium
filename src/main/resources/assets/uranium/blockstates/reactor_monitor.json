@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "uranium:block/reactor_monitor"
+    },
+    "facing=east": {
+      "model": "uranium:block/reactor_monitor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "uranium:block/reactor_monitor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "uranium:block/reactor_monitor",
+      "y": 270
+    }
+  }
+}

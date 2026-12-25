@@ -27,11 +27,11 @@ public class SiliciumcraftProcedure {
 		if (!world.isClientSide()) {
 			if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).copy()).getItem() == Blocks.SAND.asItem() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).getCount() <= 63
 					&& ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).copy()).getItem() == Blocks.AIR.asItem() || (itemFromBlockInventory(world, BlockPos.containing(x, y, z), 1).copy()).getItem() == UraniumModItems.SILICON.get())
-					&& getEnergyStored(world, BlockPos.containing(x, y, z), null) >= 30) {
+					&& getEnergyStored(world, BlockPos.containing(x, y, z), null) >= 100) {
 				if (world instanceof ILevelExtension _ext) {
 					if (_ext.getCapability(Capabilities.Energy.BLOCK, BlockPos.containing(x, y, z), null) instanceof EnergyHandler _energyHandler) {
 						try (var _tx = Transaction.openRoot()) {
-							_energyHandler.extract(30, _tx);
+							_energyHandler.extract(100, _tx);
 							_tx.commit();
 						}
 					}
