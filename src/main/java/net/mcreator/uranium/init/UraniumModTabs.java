@@ -393,6 +393,21 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.VITRIFIED_LENS.get());
 				tabData.accept(UraniumModItems.CRUCIBLE_HEART.get());
 				tabData.accept(UraniumModItems.MATRIARCH_SPORE.get());
+				tabData.accept(UraniumModItems.DISC_YLEM.get());
+				tabData.accept(UraniumModBlocks.GENESIS_ALTAR.get().asItem());
+				tabData.accept(UraniumModItems.URIEL_ESSENCE.get());
+				tabData.accept(UraniumModItems.CRITICAL_EYE.get());
+				tabData.accept(UraniumModItems.HORIZON_KEY.get());
+				tabData.accept(UraniumModItems.RUFUS_ESSENCE.get());
+				tabData.accept(UraniumModItems.ORLOGAR_ESSENCE.get());
+				tabData.accept(UraniumModItems.SINGULARITY_SEED.get());
+				tabData.accept(UraniumModItems.DONAR_ESSENCE.get());
+				tabData.accept(UraniumModItems.VAELKOR_ESSENCE.get());
+				tabData.accept(UraniumModItems.AXIS_BLADE.get());
+				tabData.accept(UraniumModItems.PRIMORDIAL_QUINTESSENCE.get());
+				tabData.accept(UraniumModItems.VESPER_ESSENCE.get());
+				tabData.accept(UraniumModBlocks.YLEM_TROPHY.get().asItem());
+				tabData.accept(UraniumModBlocks.HORIZON_FRAME.get().asItem());
 			}).withTabsBefore(WASTELANDCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> CREATURESCREATIVETAB = REGISTRY.register("creaturescreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.creaturescreativetab")).icon(() -> new ItemStack(UraniumModItems.ISOTOPE_HOUND_SPAWN_EGG.get())).displayItems((parameters, tabData) -> {
@@ -449,5 +464,6 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.SARCOPHAGUS_TORTOISE_SPAWN_EGG.get());
 				tabData.accept(UraniumModItems.RADON_WRAITH_SPAWN_EGG.get());
 				tabData.accept(UraniumModItems.SLAG_MOLE_SPAWN_EGG.get());
+				tabData.accept(UraniumModItems.YLEM_SPAWN_EGG.get());
 			}).withTabsBefore(BOSSESCREATIVETAB.getId()).build());
 }

@@ -55,8 +55,8 @@ public final class UraniumFury {
     static Mem mem(UraniumBosses.Fight f) { return MEMS.computeIfAbsent(f, k -> new Mem()); }
 
     static boolean rufus(UraniumBosses.Fight f) { return f instanceof UraniumRufus; }
-    /** Uriel garde son combat a lui : rien d'ici ne le concerne. */
-    static boolean off(UraniumBosses.Fight f) { return f instanceof UraniumUriel; }
+    /** Uriel et Ylem gardent leur combat a eux : rien d'ici ne le concerne. */
+    static boolean off(UraniumBosses.Fight f) { return f instanceof UraniumUriel || f instanceof UraniumYlem; }
     static boolean mine(UraniumBosses.Fight f, int a) { return off(f) ? false : rufus(f) ? a >= R_LAST : a >= 14 && a <= LAST; }
     static int last(UraniumBosses.Fight f) { return off(f) ? -1 : rufus(f) ? R_LAST : LAST; }
     static int hue(UraniumBosses.Fight f) { if (off(f)) return 0xFFE2A0; UraniumForge.Kind k = UraniumForge.of(f.b); return k.tint[Mth.clamp(UraniumBosses.phase(f.b), 1, k.phases) - 1]; }
@@ -188,6 +188,8 @@ public final class UraniumFury {
         int t = f.t, mark = mark(f), next = big ? 4 : 3, col = UraniumForge.of(f.b).tint[next - 1];
         double k = big ? 1.9 : 1, h = f.b.getBbHeight() * 0.58;
         if (big) ((UraniumRufus) f).still();
+        int who = f instanceof UraniumBosses.Vaelkor ? 0 : f instanceof UraniumDonar ? 1 : f instanceof UraniumOrlogar ? 2 : f instanceof UraniumVesper ? 3 : 4;
+        f.speak(8, big ? 32 : 23 + 2 * who, who, true);
         if (t == 1) {
             f.poise = 0;
             f.waves.clear();

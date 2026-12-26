@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "lzt",
+    "uqb",
+    "rpk"
+  ],
+  "key": {
+    "l": "uranium:lingotdeplomb",
+    "z": "uranium:zicronium",
+    "t": "uranium:thoriumingot",
+    "u": "uranium:enricheduranium",
+    "q": "uranium:primordial_quintessence",
+    "b": "uranium:bismuthingot",
+    "r": "uranium:isolatedradiumingot",
+    "p": "uranium:poloniumingot",
+    "k": "uranium:plutoniumingot"
+  },
+  "result": {
+    "id": "uranium:singularity_seed",
+    "count": 1
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:Thoriumingot",
+      "Blocks.REDSTONE_BLOCK",
+      "CUSTOM:Thoriumingot",
+      "Items.DIAMOND",
+      "CUSTOM:Thoriumblock",
+      "Items.DIAMOND",
+      "CUSTOM:Thoriumingot",
+      "Blocks.GLOWSTONE",
+      "CUSTOM:Thoriumingot"
+    ],
+    "recipeReturnStack": "CUSTOM:FusionBeacon",
+    "name": "fusion_beacon_recipe",
+    "namespace": "mod"
+  }
+}

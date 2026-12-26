@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/reactor_alarm",
+  "textures": {
+    "all": "uranium:block/reactor_alarm_on",
+    "particle": "uranium:block/reactor_alarm_on",
+    "0": "uranium:block/reactor_alarm_on"
+  }
+}

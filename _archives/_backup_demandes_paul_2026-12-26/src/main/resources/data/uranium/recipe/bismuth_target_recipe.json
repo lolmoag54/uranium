@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bab",
+    "aba"
+  ],
+  "key": {
+    "a": "uranium:steel",
+    "b": "uranium:bismuthingot"
+  },
+  "result": {
+    "id": "uranium:bismuthtarget",
+    "count": 2
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "comparator_output": 15,
+  "description": {
+    "translate": "item.uranium.disc_ylem.desc"
+  },
+  "length_in_seconds": 275.6,
+  "sound_event": "uranium:disc_ylem"
+}

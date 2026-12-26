@@ -67,5 +67,6 @@ public class UraniumModEntityRenderers {
 		event.registerEntityRenderer(UraniumModEntities.RADON_WRAITH.get(), RadonWraithRenderer::new);
 		event.registerEntityRenderer(UraniumModEntities.SLAG_MOLE.get(), SlagMoleRenderer::new);
 		event.registerEntityRenderer(UraniumModEntities.URIEL.get(), UrielRenderer::new);
+		event.registerEntityRenderer(UraniumModEntities.YLEM.get(), YlemRenderer::new);
 	}
 }

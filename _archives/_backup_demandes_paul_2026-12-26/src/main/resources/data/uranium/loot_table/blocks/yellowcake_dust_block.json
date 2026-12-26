@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "uranium:blocks/yellowcake_dust_block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "uranium:yellowcake_dust_block"
+        }
+      ]
+    }
+  ]
+}

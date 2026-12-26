@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:SteelPlate"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:SteelPlate",
+      "CUSTOM:ControlUnit",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:ElectricMotor",
+      "CUSTOM:IndustrialCasing",
+      "CUSTOM:ElectricMotor",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:CopperCoil",
+      "CUSTOM:SteelPlate"
+    ],
+    "recipeReturnStack": "CUSTOM:CascadeController",
+    "name": "cascade_controller_recipe",
+    "namespace": "mod"
+  }
+}

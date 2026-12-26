@@ -264,6 +264,7 @@ final class UraniumVesper extends UraniumBosses.Fight {
 
     // ================================================================== 12 : entree
     void intro() {
+        speak(3, 8, 3, true);
         if (t < 30) face(20);
         if (t == 2) { smoke(pos()); UraniumBosses.sound(l, pos(), "block.beacon.deactivate", 2, 1.6f); }
         if (t == 14) UraniumBosses.sound(l, pos(), "item.armor.equip_leather", 3, 0.6f);
@@ -674,6 +675,7 @@ final class UraniumVesper extends UraniumBosses.Fight {
 
     // ================================================================== 10 : phase 2, elle boit son propre poison
     void phaseTwo() {
+        speak(6, 28, 3, true);
         if (t == 1) { poise = 0; waves.clear(); clear(); }
         if (t == 12) UraniumBosses.sound(l, pos(), "entity.generic.drink", 4, 0.7f);
         if (t == 20) UraniumBosses.sound(l, pos(), "entity.generic.drink", 4, 0.6f);
@@ -703,6 +705,7 @@ final class UraniumVesper extends UraniumBosses.Fight {
 
     // ================================================================== 13 : mort
     @Override void finish() {
+        speak(10, 14, 3, true);
         if (t == 1) {
             waves.clear();
             clear();

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "def",
+    "ghi"
+  ],
+  "key": {
+    "a": "uranium:lingotdeplomb",
+    "b": "uranium:zicronium",
+    "c": "uranium:thoriumingot",
+    "d": "uranium:enricheduranium",
+    "e": "uranium:deleted_mod_element",
+    "f": "uranium:bismuthingot",
+    "g": "uranium:isolatedradiumingot",
+    "h": "uranium:poloniumingot",
+    "i": "uranium:plutoniumingot"
+  },
+  "result": {
+    "id": "uranium:deleted_mod_element",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "uranium:block/warning_light",
+    "up": "uranium:block/warning_light",
+    "north": "uranium:block/warning_light",
+    "east": "uranium:block/warning_light",
+    "south": "uranium:block/warning_light",
+    "west": "uranium:block/warning_light",
+    "particle": "uranium:block/warning_light"
+  }
+}

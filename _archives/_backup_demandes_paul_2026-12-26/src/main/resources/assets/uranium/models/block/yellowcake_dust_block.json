@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "uranium:block/yellowcake_dust",
+    "up": "uranium:block/yellowcake_dust",
+    "north": "uranium:block/yellowcake_dust",
+    "east": "uranium:block/yellowcake_dust",
+    "south": "uranium:block/yellowcake_dust",
+    "west": "uranium:block/yellowcake_dust",
+    "particle": "uranium:block/yellowcake_dust"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "uranium:steel_plate",
+    "b": "uranium:control_unit",
+    "c": "uranium:electric_motor",
+    "d": "uranium:industrial_casing",
+    "e": "uranium:copper_coil"
+  },
+  "result": {
+    "id": "uranium:cascade_controller",
+    "count": 1
+  }
+}

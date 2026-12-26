@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "aba",
+    " a "
+  ],
+  "key": {
+    "a": "uranium:copper_coil",
+    "b": "uranium:industrial_casing"
+  },
+  "result": {
+    "id": "uranium:machine_port",
+    "count": 1
+  }
+}

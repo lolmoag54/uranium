@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bcb",
+    "ddd"
+  ],
+  "key": {
+    "a": "minecraft:glass",
+    "b": "minecraft:quartz",
+    "c": "minecraft:redstone",
+    "d": "uranium:steel"
+  },
+  "result": {
+    "id": "uranium:solarpanel",
+    "count": 1
+  }
+}

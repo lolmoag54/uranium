@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CPC",
+    "PYP",
+    "CPC"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "P": "uranium:steel_plate",
+    "Y": "uranium:coolantpipe"
+  },
+  "result": {
+    "id": "uranium:heat_sink",
+    "count": 1
+  }
+}

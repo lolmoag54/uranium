@@ -1,0 +1,9 @@
+{
+  "parent": "uranium:custom/leaching_vat",
+  "textures": {
+    "all": "uranium:block/leaching_vat",
+    "particle": "uranium:block/leaching_vat",
+    "0": "uranium:block/leaching_vat",
+    "1": "uranium:block/thorium_liquid"
+  }
+}

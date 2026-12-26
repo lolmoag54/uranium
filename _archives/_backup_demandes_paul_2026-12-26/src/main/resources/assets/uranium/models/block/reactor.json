@@ -1,0 +1,9 @@
+{
+  "parent": "uranium:custom/uraniumreactor",
+  "textures": {
+    "all": "uranium:block/uraniumreactor",
+    "particle": "uranium:block/uraniumreactor",
+    "0": "uranium:block/uraniumreactor",
+    "1": "uranium:block/uranium_core_glow"
+  }
+}

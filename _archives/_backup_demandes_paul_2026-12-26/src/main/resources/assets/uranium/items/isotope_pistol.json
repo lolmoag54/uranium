@@ -1,0 +1,86 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "fixed",
+          "ground"
+        ],
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:custom_model_data",
+          "index": 0,
+          "cases": [
+            {
+              "when": "hazard",
+              "model": {
+                "type": "minecraft:model",
+                "model": "uranium:item/isotope_pistol_icon_hazard"
+              }
+            },
+            {
+              "when": "trinitite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "uranium:item/isotope_pistol_icon_trinitite"
+              }
+            },
+            {
+              "when": "corium",
+              "model": {
+                "type": "minecraft:model",
+                "model": "uranium:item/isotope_pistol_icon_corium"
+              }
+            },
+            {
+              "when": "overgrown",
+              "model": {
+                "type": "minecraft:model",
+                "model": "uranium:item/isotope_pistol_icon_overgrown"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "uranium:item/isotope_pistol_icon"
+          }
+        }
+      },
+      {
+        "when": "firstperson_righthand",
+        "model": {
+          "type": "minecraft:special",
+          "base": "uranium:item/isotope_pistol",
+          "model": {
+            "type": "uranium:glock17",
+            "display": "firstperson_righthand",
+            "gun": "ISOTOPE_PISTOL"
+          }
+        }
+      },
+      {
+        "when": "firstperson_lefthand",
+        "model": {
+          "type": "minecraft:special",
+          "base": "uranium:item/isotope_pistol",
+          "model": {
+            "type": "uranium:glock17",
+            "display": "firstperson_lefthand",
+            "gun": "ISOTOPE_PISTOL"
+          }
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "uranium:item/isotope_pistol",
+      "model": {
+        "type": "uranium:glock17",
+        "gun": "ISOTOPE_PISTOL"
+      }
+    }
+  }
+}

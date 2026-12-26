@@ -1,0 +1,9 @@
+{
+  "parent": "uranium:custom/waste_cask",
+  "textures": {
+    "all": "uranium:block/waste_cask",
+    "particle": "uranium:block/waste_cask",
+    "0": "uranium:block/waste_cask",
+    "1": "uranium:block/waste_cask_top"
+  }
+}

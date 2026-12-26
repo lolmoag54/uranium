@@ -1037,5 +1037,8 @@
   "gui.uranium.radiumelectrolyzergui.label_title": "RADIUM ELECTROLYZER",
   "gui.uranium.radiumelectrolyzergui.label_fe": "FE",
   "block.uranium.radiumelectrolyzer": "Radium Electrolyzer",
-  "item.uranium.radiumelectrolyzer": "Radium Electrolyzer"
+  "item.uranium.radiumelectrolyzer": "Radium Electrolyzer",
+  "block.uranium.genesis_altar": "Genesis Altar",
+  "block.uranium.horizon_frame": "Horizon Frame",
+  "block.uranium.ylem_trophy": "Head of Ylem"
 }

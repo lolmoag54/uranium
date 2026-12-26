@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "uranium:block/ylem_trophy"
+    },
+    "facing=east": {
+      "model": "uranium:block/ylem_trophy",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "uranium:block/ylem_trophy",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "uranium:block/ylem_trophy",
+      "y": 270
+    }
+  }
+}

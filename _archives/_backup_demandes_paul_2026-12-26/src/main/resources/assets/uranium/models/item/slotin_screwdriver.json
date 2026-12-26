@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/slotin_screwdriver",
+  "textures": {
+    "layer0": "uranium:block/slotin_screwdriver",
+    "particle": "uranium:item/slotin_screwdriver"
+  }
+}

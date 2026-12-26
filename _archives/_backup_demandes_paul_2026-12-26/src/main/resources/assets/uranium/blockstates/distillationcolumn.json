@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "uranium:block/distillationcolumn"
+    },
+    "facing=east": {
+      "model": "uranium:block/distillationcolumn",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "uranium:block/distillationcolumn",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "uranium:block/distillationcolumn",
+      "y": 270
+    }
+  }
+}

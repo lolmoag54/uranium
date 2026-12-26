@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "uranium:military_checkpoint",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 17,
+    "separation": 7,
+    "salt": 975315367
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/genesis_altar",
+  "textures": {
+    "all": "uranium:block/genesis_altar",
+    "particle": "uranium:block/genesis_altar",
+    "0": "uranium:block/genesis_altar"
+  }
+}

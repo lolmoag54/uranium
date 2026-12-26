@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "id": "uranium:steel"
+    },
+    "title": {
+      "translate": "advancements.adv_steel.title"
+    },
+    "description": {
+      "translate": "advancements.adv_steel.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "adv_steel_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "uranium:steel",
+            "count": {
+              "min": 1,
+              "max": 64
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "uranium:welcometo"
+}

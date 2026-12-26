@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "uranium:block/moxfabricator"
+    },
+    "facing=east": {
+      "model": "uranium:block/moxfabricator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "uranium:block/moxfabricator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "uranium:block/moxfabricator",
+      "y": 270
+    }
+  }
+}

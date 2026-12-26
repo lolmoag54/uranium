@@ -1,0 +1,9 @@
+{
+  "parent": "uranium:custom/deposition_cell",
+  "textures": {
+    "all": "uranium:block/deposition_cell",
+    "particle": "uranium:block/deposition_cell",
+    "0": "uranium:block/deposition_cell",
+    "1": "uranium:block/polonium_liquid"
+  }
+}

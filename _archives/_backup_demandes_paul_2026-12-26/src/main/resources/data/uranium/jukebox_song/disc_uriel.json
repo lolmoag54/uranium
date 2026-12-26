@@ -1,0 +1,8 @@
+{
+  "comparator_output": 15,
+  "description": {
+    "translate": "item.uranium.disc_uriel.desc"
+  },
+  "length_in_seconds": 494.3,
+  "sound_event": "uranium:disc_uriel"
+}

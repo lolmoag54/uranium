@@ -16,17 +16,9 @@
   },
   "criteria": {
     "adv_critical_assembly_1": {
-      "trigger": "minecraft:inventory_changed",
+      "trigger": "minecraft:changed_dimension",
       "conditions": {
-        "items": [
-          {
-            "items": "uranium:critical_assembly",
-            "count": {
-              "min": 1,
-              "max": 64
-            }
-          }
-        ]
+        "to": "uranium:ground_zero"
       }
     }
   },

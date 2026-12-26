@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "uranium:item/twin_vulture_spawn_egg"
+  }
+}

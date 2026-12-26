@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "uranium:block/turbine_condenser",
+    "up": "uranium:block/turbine_condenser",
+    "north": "uranium:block/turbine_condenser",
+    "east": "uranium:block/turbine_condenser",
+    "south": "uranium:block/turbine_condenser",
+    "west": "uranium:block/turbine_condenser",
+    "particle": "uranium:block/turbine_condenser"
+  }
+}

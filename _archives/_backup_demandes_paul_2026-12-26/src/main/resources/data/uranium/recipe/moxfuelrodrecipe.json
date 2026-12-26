@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "bbb",
+    " a "
+  ],
+  "key": {
+    "a": "uranium:zicronium",
+    "b": "uranium:moxpellet"
+  },
+  "result": {
+    "id": "uranium:moxfuelrod",
+    "count": 1
+  }
+}

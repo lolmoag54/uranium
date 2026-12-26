@@ -1,0 +1,39 @@
+{
+  "_fv": 89,
+  "_type": "tool",
+  "definition": {
+    "toolType": "Sword",
+    "renderType": 1,
+    "blockingRenderType": 0,
+    "texture": "axis_blade",
+    "customModelName": "axis_blade:default",
+    "blockingModelName": "Normal blocking",
+    "guiTexture": "axis_blade",
+    "name": "Axis, the First Blade",
+    "rarity": "EPIC",
+    "specialInformation": {
+      "fixedValue": [
+        "Right click: six stars fall where you look (6 s cooldown)",
+        "Sneak + right click: event horizon, pulls everything in, then bursts (15 s cooldown)"
+      ]
+    },
+    "creativeTabs": [
+      "CUSTOM:Bossescreativetab"
+    ],
+    "efficiency": 20,
+    "attackSpeed": 1.6,
+    "enchantability": 35,
+    "damageVsEntity": 21,
+    "usageCount": 12000,
+    "glowCondition": {
+      "fixedValue": false
+    },
+    "repairItems": [],
+    "immuneToFire": true,
+    "blockDropsTier": "NETHERITE",
+    "blocksAffected": [],
+    "attributeModifiers": [],
+    "stayInGridWhenCrafting": false,
+    "damageOnCrafting": false
+  }
+}

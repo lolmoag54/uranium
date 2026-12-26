@@ -8,6 +8,7 @@ import net.mcreator.uranium.entity.OrlogarEntity;
 import net.mcreator.uranium.entity.ThoriumbossEntity;
 import net.mcreator.uranium.entity.VaelkorEntity;
 import net.mcreator.uranium.entity.VesperEntity;
+import net.mcreator.uranium.entity.YlemEntity;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
@@ -59,6 +60,9 @@ public final class UraniumForge {
             return rig;
         }
 
+        /** Texture d'une phase du combat (Ylem a dix-huit phases et cinq corps). */
+        int look(int phase) { return this == YLEM ? phase >= 10 ? 5 : phase <= 3 ? 1 : phase <= 7 ? 2 : phase == 8 ? 3 : 4 : Math.max(1, Math.min(phases, phase)); }
+
         /** Nom de l'animation d'une attaque. */
         String clip(int atk) { return atk <= 0 || atk >= clips.length ? "idle" : clips[atk]; }
 
@@ -92,10 +96,18 @@ public final class UraniumForge {
             new Spin[]{new Spin("orb1", 0.2, 1, 0.1, 2.4, 0, 4), new Spin("orb2", -0.2, 1, 0.3, -3.1, 0, 4)}, body("rufus", 15, 9.5),
             "idle", "combo", "stomp", "leap", "guard", "counter", "beam", "meteors", "bricks", "lance", "impale", "collapse", "gravity", "shadows", "nova", "cross", "blink", "phase_two", "phase_three", "stagger", "intro", "death", "dormant", "phase_four", "halves", "pulse", "orbitals");
 
+    static final Kind YLEM = new Kind("ylem", new String[]{"aura_one", "aura_two", "aura_three", "aura_four", "aura_five"}, "axis", null, 22, 118, new int[]{0xFFE2A0, 0xD0A0FF, 0xCFE2FF, 0xFF8A3C, 0x5DFFF0},
+            new Spin[]{new Spin("wheel", 0, 0, 1, 0.45, 0, 1), new Spin("disk", 0, -0.951, 0.309, 7, 0, 1), new Spin("nova", 0.3, 1, 0.2, 3.1, 0, 4)}, new Bone2[]{new Bone2("hips", "chest", 11), new Bone2("tail0", "tail2", 5)},
+            "idle", "cleave", "impale", "starfall", "well", "orbit", "lances", "echoes", "genesis", "blink", "shift", "stagger", "intro", "death", "embody", "absent", "reform", "crunch", "death", "rise", "raise", "reap", "graves", "lament", "absent", "return");
+
+    /** Os arraches quand Ylem releve ce boss (UraniumBosses.WRECK), puis tete, cou tordu (degres) et buste penche. */
+    static final Map<String, String[]> TORN = Map.of("vaelkor", new String[]{"forearm_l", "halo_blade1", "halo_blade2", "rods"}, "donar", new String[]{"forearm_l", "coil_l"}, "orlogar", new String[]{"forearm_l", "arm1", "gear_big", "hammer"},
+            "vesper", new String[]{"mw0l", "mw1l", "mw1r"}, "rufus", new String[]{"pauldron_l", "rod_l1", "rod_l2", "rod_l4", "rod_l5", "rod_r3", "brick_1", "brick_4", "brick_5", "brick_8", "brick_10", "jaw"});
+
     static final Map<String, Kind> ALL = new HashMap<>();
-    static { for (Kind k : new Kind[]{VAELKOR, DONAR, ORLOGAR, VESPER, RUFUS}) ALL.put(k.id, k); }
+    static { for (Kind k : new Kind[]{VAELKOR, DONAR, ORLOGAR, VESPER, RUFUS, YLEM}) ALL.put(k.id, k); }
 
     static Kind of(Entity e) {
-        return e instanceof VaelkorEntity ? VAELKOR : e instanceof ThoriumbossEntity ? DONAR : e instanceof OrlogarEntity ? ORLOGAR : e instanceof VesperEntity ? VESPER : e instanceof DemonCoreEntity ? RUFUS : null;
+        return e instanceof VaelkorEntity ? VAELKOR : e instanceof ThoriumbossEntity ? DONAR : e instanceof OrlogarEntity ? ORLOGAR : e instanceof VesperEntity ? VESPER : e instanceof DemonCoreEntity ? RUFUS : e instanceof YlemEntity ? YLEM : null;
     }
 }

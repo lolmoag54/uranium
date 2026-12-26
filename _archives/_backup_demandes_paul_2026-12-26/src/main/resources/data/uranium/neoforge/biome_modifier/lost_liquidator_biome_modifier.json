@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "uranium:sulfuricwasteland",
+  "spawners": {
+    "type": "uranium:lost_liquidator",
+    "weight": 24,
+    "minCount": 1,
+    "maxCount": 3
+  }
+}

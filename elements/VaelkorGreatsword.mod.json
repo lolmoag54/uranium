@@ -19,11 +19,11 @@
     "creativeTabs": [
       "CUSTOM:Bossescreativetab"
     ],
-    "efficiency": 20.0,
+    "efficiency": 45,
     "attackSpeed": 1.3,
-    "enchantability": 35,
-    "damageVsEntity": 12.0,
-    "usageCount": 5000,
+    "enchantability": 75,
+    "damageVsEntity": 46,
+    "usageCount": 10200,
     "glowCondition": {
       "fixedValue": false
     },

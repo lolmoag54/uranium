@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "uranium:coolant_marsh",
+    "uranium:dead_city"
+  ],
+  "spawners": {
+    "type": "uranium:turbine_warden",
+    "weight": 2,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

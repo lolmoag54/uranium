@@ -17,11 +17,11 @@
     "creativeTabs": [
       "CUSTOM:Radiumcreativetab"
     ],
-    "efficiency": 21,
+    "efficiency": 33,
     "attackSpeed": 1,
-    "enchantability": 35,
-    "damageVsEntity": 7.5,
-    "usageCount": 5000,
+    "enchantability": 55,
+    "damageVsEntity": 23.5,
+    "usageCount": 7400,
     "glowCondition": {
       "fixedValue": false
     },

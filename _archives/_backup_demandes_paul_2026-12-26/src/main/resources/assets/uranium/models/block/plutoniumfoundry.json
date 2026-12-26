@@ -1,0 +1,9 @@
+{
+  "parent": "uranium:custom/plutonium_foundry",
+  "textures": {
+    "all": "uranium:block/plutonium_foundry",
+    "particle": "uranium:block/plutonium_foundry",
+    "0": "uranium:block/plutonium_foundry",
+    "1": "uranium:block/plutonium_furnace_glow"
+  }
+}

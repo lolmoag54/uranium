@@ -190,6 +190,9 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> CONTAMINATED_DIRT;
 	public static final DeferredBlock<Block> FALLOUT_ASH;
 	public static final DeferredBlock<Block> TRINITITE;
+	public static final DeferredBlock<Block> GENESIS_ALTAR;
+	public static final DeferredBlock<Block> YLEM_TROPHY;
+	public static final DeferredBlock<Block> HORIZON_FRAME;
 	static {
 		RADIUMELECTROLYZER = register("radiumelectrolyzer", RadiumelectrolyzerBlock::new);
 		FOUNDRY_CONTROLLER = register("foundry_controller", FoundryControllerBlock::new);
@@ -365,6 +368,9 @@ public class UraniumModBlocks {
 		CONTAMINATED_DIRT = register("contaminated_dirt", ContaminatedDirtBlock::new);
 		FALLOUT_ASH = register("fallout_ash", FalloutAshBlock::new);
 		TRINITITE = register("trinitite", TrinititeBlock::new);
+		GENESIS_ALTAR = register("genesis_altar", GenesisAltarBlock::new);
+		YLEM_TROPHY = register("ylem_trophy", YlemTrophyBlock::new);
+		HORIZON_FRAME = register("horizon_frame", HorizonFrameBlock::new);
 	}
 
 	// Start of user code block custom blocks

@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "ylem_trophy",
+        "particle": "ylem_trophy"
+      }
+    }
+  }
+}

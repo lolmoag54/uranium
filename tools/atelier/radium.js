@@ -92,7 +92,7 @@ const plain = m => ({ model: { type: 'minecraft:model', model: `uranium:item/${m
 
 for (const [T, [dmg, group]] of Object.entries(STATS)) {
   const N = 'Radium' + T, reg = 'radium_' + T.toLowerCase(), old = def('Polonium' + T), d = { ...old, renderType: 1, customModelName: `${reg}:default`, guiTexture: reg, efficiency: 21, enchantability: 35, damageVsEntity: dmg, usageCount: 5000 }, java = `${J}item/${N}Item.java`;
-  let s = must(swap(mc.read(`${J}item/Polonium${T}Item.java`)), '6000, 24f, 0, 40', '5000, 21f, 0, 35'); s = must(s, `TOOL_MATERIAL, ${old.damageVsEntity - 1}f`, `TOOL_MATERIAL, ${dmg - 1}f`); mc.write(java, s);
+  mc.write(java, swap(mc.read(`${J}item/Polonium${T}Item.java`))); // stats : equilibrage.js, a relancer apres ce script
   mc.json(`${A}models/item/${reg}.json`, { parent: `uranium:custom/${reg}`, textures: { 0: `uranium:block/${reg}`, particle: `uranium:item/${reg}` } });
   mc.json(`${A}models/item/${reg}_gui.json`, { parent: 'item/generated', textures: { layer0: `uranium:item/${reg}` } });
   mc.json(`${A}items/${reg}.json`, { model: { type: 'minecraft:select', property: 'minecraft:display_context', cases: [{ when: ['gui', 'fixed', 'ground'], model: plain(reg + '_gui').model }], fallback: plain(reg).model } });
@@ -108,8 +108,7 @@ const PIECES = [ // suffixe, classe, cle de l'element, tag, recette, parties du 
   const model = 'ModelRadiumArmor', tex = 'radium_armor.png', d = Object.assign(def('PoloniumArmor'), { helmetModelName: model, helmetModelPart: 'helmet', helmetModelTexture: tex, bodyModelName: model, bodyModelPart: 'body', armsModelPartL: 'left_arm', armsModelPartR: 'right_arm', bodyModelTexture: tex,
     leggingsModelName: model, leggingsModelPartL: 'left_leg', leggingsModelPartR: 'right_leg', leggingsModelTexture: tex, bootsModelName: model, bootsModelPartL: 'left_boot', bootsModelPartR: 'right_boot', bootsModelTexture: tex,
     maxDamage: 40, damageValueHelmet: 4, damageValueBody: 8, damageValueLeggings: 7, damageValueBoots: 3, enchantability: 16, toughness: 3, knockbackResistance: .05 });
-  let s = must(swap(mc.read(`${J}item/PoloniumArmorItem.java`)), 'ArmorMaterial(45, Map.of(ArmorType.BOOTS, 4, ArmorType.LEGGINGS, 7, ArmorType.CHESTPLATE, 9, ArmorType.HELMET, 4, ArmorType.BODY, 9), 18', 'ArmorMaterial(40, Map.of(ArmorType.BOOTS, 3, ArmorType.LEGGINGS, 7, ArmorType.CHESTPLATE, 8, ArmorType.HELMET, 4, ArmorType.BODY, 8), 16');
-  mc.write(`${J}item/RadiumArmorItem.java`, must(s, '4f, 0.1f', '3f, 0.05f'));
+  mc.write(`${J}item/RadiumArmorItem.java`, swap(mc.read(`${J}item/PoloniumArmorItem.java`))); // stats : equilibrage.js
   const none = 'new ModelPart(Collections.emptyList(), Collections.emptyMap())', slot = (k, parts) => k === 'head' ? `"head", new ModelPart(Collections.emptyList(), Map.of(${parts.head ? `"head", model.${parts.head}, ` : ''}"hat", ${none}))` : `"${k}", ${parts[k] ? 'model.' + parts[k] : none}`;
   const reg = PIECES.map(([suf, , , , , parts]) => `		event.registerItem(new IClientItemExtensions() {
 			private final Identifier armorTexture = Identifier.parse("uranium:textures/entities/${tex}");

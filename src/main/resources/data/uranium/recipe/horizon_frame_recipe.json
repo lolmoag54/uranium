@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "aba"
+  ],
+  "key": {
+    "a": "uranium:blockdeplomb",
+    "b": "minecraft:obsidian",
+    "c": "minecraft:gold_block"
+  },
+  "result": {
+    "id": "uranium:deleted_mod_element",
+    "count": 8
+  }
+}

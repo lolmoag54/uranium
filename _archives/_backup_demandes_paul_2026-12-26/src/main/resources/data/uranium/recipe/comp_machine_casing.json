@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PGP",
+    "PPP"
+  ],
+  "key": {
+    "P": "uranium:steel_plate",
+    "G": "uranium:steel_gear"
+  },
+  "result": {
+    "id": "uranium:machine_casing",
+    "count": 1
+  }
+}

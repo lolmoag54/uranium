@@ -59,6 +59,11 @@ vec4 pix(sampler2D s, vec2 uv) {
 void main() {
     vec4 tb = pix(Sampler0, vUv);
     if (tb.a < 0.25) discard;
+#ifdef WRECK // releve par Ylem : troue, calcine, fendu ; ce qui reste brule d'une lumiere d'ame
+    vec3 wq = floor(vRest.xyz * 1.0) + 0.5;
+    float hole = vn(wq * 0.105 + 3.1) * 0.70 + vn(wq * 0.31 + 9.0) * 0.36;
+    if (hole > 0.705) discard;
+#endif
     vec4 tg = pix(Sampler1, vUv);
     vec3 N = normalize(vNor), V = vFlat == 1 ? vec3(0.0, 0.0, -1.0) : normalize(-vPos), glow = tg.rgb, q = floor(vRest.xyz * 2.0) * 0.5;
     float ao = pow(clamp(vRest.w * 1.12, 0.0, 1.0), 1.2), ndl = max(dot(N, DIR), 0.0), ndv = max(dot(N, V), 0.0), h = 0.5 + 0.5 * N.y, tm = mod(GameTime * 24000.0, 24000.0);
@@ -74,6 +79,11 @@ void main() {
         glow *= mix(vec3(0.86, 0.46, 0.17), vec3(1.08, 1.06, 1.0), fl);
         c += vec3(0.20, 0.055, 0.012) * fl * ao;
     }
+#endif
+#ifdef WRECK
+    float rim = smoothstep(0.650, 0.705, hole), crack = smoothstep(0.016, 0.0, abs(vn(wq * 0.17 + 21.0) - 0.5)), beat = 0.72 + 0.28 * sin(tm * 0.21 + wq.y * 0.20);
+    c = mix(vec3(dot(c, vec3(0.30, 0.55, 0.15))), c, 0.60) * mix(0.80, 0.20, rim);
+    glow = glow * 0.16 + vec3(0.22, 1.00, 0.92) * (floor((rim * 0.95 + crack * 0.70) * 5.0 + 0.5) / 5.0) * beat;
 #endif
     float m = min(1.0, max(glow.x, max(glow.y, glow.z)) * 1.15);
     fragColor = vec4((c * (1.0 - m) + glow) * vCol.rgb, vCol.a) * ColorModulator;

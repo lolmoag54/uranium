@@ -187,7 +187,7 @@ public final class UraniumBiomes {
         }
 
         /** hauteur du sol dans les structures qui ont un sous-sol ; doit suivre « start_height » de leur fichier JSON */
-        static final Map<String, Integer> FLOOR = Map.of("uranium_mine", 24, "fallout_shelter", 8, "melted_reactor", 9);
+        static final Map<String, Integer> FLOOR = Map.of("ground_zero_gate", 5, "uranium_mine", 24, "fallout_shelter", 8, "melted_reactor", 9);
         static final Set<String> SUNK = Set.of("sunken_submarine", "waste_repository");
 
         /** fondations : remplit le vide sous le sol d'une structure posee sur une pente */

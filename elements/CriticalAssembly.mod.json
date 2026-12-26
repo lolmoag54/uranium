@@ -19,7 +19,7 @@
     "itemTexture": "",
     "particleTexture": "",
     "blockSetType": "OAK",
-    "leavesParticleChance": 0.0,
+    "leavesParticleChance": 0,
     "tintType": "No tint",
     "isItemTinted": false,
     "hasTransparency": true,
@@ -28,12 +28,12 @@
     "disableOffset": false,
     "boundingBoxes": [
       {
-        "mx": 1.0,
-        "my": 0.0,
-        "mz": 1.0,
-        "Mx": 15.0,
-        "My": 16.0,
-        "Mz": 15.0,
+        "mx": 1,
+        "my": 0,
+        "mz": 1,
+        "Mx": 15,
+        "My": 16,
+        "Mz": 15,
         "subtract": false
       }
     ],
@@ -41,12 +41,12 @@
     "name": "Critical Assembly",
     "specialInformation": {
       "fixedValue": [
-        "Right click with a Plutonium core to arm it, then again to leave for Ground Zero.",
-        "Free to retry until Rufus falls."
+        "Found in the Wasteland, in the gate to Ground Zero. It cannot be crafted.",
+        "Right click with a Plutonium core to arm it, then again to leave. Free to retry until Rufus falls."
       ]
     },
-    "hardness": 4.0,
-    "resistance": 1200.0,
+    "hardness": 4,
+    "resistance": 1200,
     "hasGravity": false,
     "isWaterloggable": false,
     "hasBlockItem": true,
@@ -63,7 +63,7 @@
     "xpAmountMax": 0,
     "useLootTableForDrops": false,
     "requiresCorrectTool": false,
-    "enchantPowerBonus": 0.0,
+    "enchantPowerBonus": 0,
     "plantsGrowOn": false,
     "canRedstoneConnect": false,
     "hasCustomOpacity": false,
@@ -73,7 +73,7 @@
     "isReplaceable": false,
     "canProvidePower": false,
     "emittedRedstonePower": {
-      "fixedValue": 15.0
+      "fixedValue": 15
     },
     "colorOnMap": "DEFAULT",
     "noteBlockInstrument": "harp",
@@ -86,8 +86,8 @@
     "fireSpreadSpeed": 0,
     "isLadder": false,
     "slipperiness": 0.6,
-    "speedFactor": 1.0,
-    "jumpFactor": 1.0,
+    "speedFactor": 1,
+    "jumpFactor": 1,
     "reactionToPushing": "NORMAL",
     "isNotColidable": false,
     "soundOnStep": "METAL",
@@ -98,7 +98,7 @@
     "placeSound": "",
     "stepSound": "",
     "luminance": {
-      "fixedValue": 9.0
+      "fixedValue": 9
     },
     "unbreakable": false,
     "vanillaToolTier": "NONE",
@@ -106,7 +106,7 @@
     "sensitiveToVibration": false,
     "vibrationalEvents": [],
     "vibrationSensitivityRadius": {
-      "fixedValue": 7.0
+      "fixedValue": 7
     },
     "hasInventory": false,
     "guiBoundTo": "",

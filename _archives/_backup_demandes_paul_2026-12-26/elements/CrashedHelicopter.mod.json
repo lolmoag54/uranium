@@ -1,0 +1,26 @@
+{
+  "_fv": 89,
+  "_type": "structure",
+  "definition": {
+    "structure": "crashed_helicopter",
+    "projection": "rigid",
+    "ignoredBlocks": [],
+    "spacing": 22,
+    "separation": 9,
+    "restrictionBiomes": [
+      "CUSTOM:RedForest",
+      "CUSTOM:NuclearWinter",
+      "CUSTOM:Sulfuricwasteland"
+    ],
+    "terrainAdaptation": "beard_thin",
+    "generationStep": "SURFACE_STRUCTURES",
+    "surfaceDetectionType": "WORLD_SURFACE_WG",
+    "useStartHeight": false,
+    "startHeightProviderType": "UNIFORM",
+    "startHeightMin": 0,
+    "startHeightMax": 128,
+    "size": 1,
+    "maxDistanceFromCenter": 80,
+    "jigsawPools": []
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "_fv": 89,
+  "_type": "structure",
+  "definition": {
+    "structure": "ground_zero_gate",
+    "projection": "rigid",
+    "ignoredBlocks": [],
+    "spacing": 32,
+    "separation": 12,
+    "restrictionBiomes": [
+      "CUSTOM:Sulfuricwasteland",
+      "CUSTOM:CoriumBadlands",
+      "CUSTOM:TrinititeDesert"
+    ],
+    "terrainAdaptation": "beard_thin",
+    "generationStep": "SURFACE_STRUCTURES",
+    "surfaceDetectionType": "WORLD_SURFACE_WG",
+    "useStartHeight": true,
+    "startHeightProviderType": "UNIFORM",
+    "startHeightMin": -4,
+    "startHeightMax": -4,
+    "size": 1,
+    "maxDistanceFromCenter": 80,
+    "jigsawPools": []
+  }
+}

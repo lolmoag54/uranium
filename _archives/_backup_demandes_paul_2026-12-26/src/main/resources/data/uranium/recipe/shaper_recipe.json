@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "uranium:steel_plate",
+    "b": "uranium:steel_gear",
+    "c": "uranium:electric_motor",
+    "d": "minecraft:crafting_table",
+    "e": "uranium:machine_casing"
+  },
+  "result": {
+    "id": "uranium:shaper",
+    "count": 1
+  }
+}

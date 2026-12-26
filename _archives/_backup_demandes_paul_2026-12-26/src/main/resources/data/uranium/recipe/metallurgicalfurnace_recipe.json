@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "aca",
+    "ada"
+  ],
+  "key": {
+    "a": "minecraft:bricks",
+    "b": "minecraft:iron_ingot",
+    "c": "minecraft:blast_furnace",
+    "d": "minecraft:lava_bucket"
+  },
+  "result": {
+    "id": "uranium:metallurgicalfurnace",
+    "count": 1
+  }
+}

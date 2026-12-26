@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/battery",
+  "textures": {
+    "all": "uranium:block/battery_5",
+    "particle": "uranium:block/battery_0",
+    "0": "uranium:block/battery_5"
+  }
+}

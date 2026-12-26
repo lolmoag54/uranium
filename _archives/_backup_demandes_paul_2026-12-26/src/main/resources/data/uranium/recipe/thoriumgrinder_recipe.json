@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aaa"
+  ],
+  "key": {
+    "a": "minecraft:iron_ingot",
+    "b": "minecraft:piston",
+    "c": "minecraft:flint",
+    "d": "minecraft:stonecutter"
+  },
+  "result": {
+    "id": "uranium:thoriumgrinder",
+    "count": 1
+  }
+}

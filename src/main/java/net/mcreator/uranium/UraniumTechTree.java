@@ -137,6 +137,8 @@ public final class UraniumTechTree {
         public static final Map<String, TechNode> BY_ID = new LinkedHashMap<>();
         private static final Map<String, List<Recipe>> MANUAL = new HashMap<>();
         public static final List<Mob> MOBS = new ArrayList<>();
+        /** Almanach : les boss d'abord (dans l'ordre de la progression), puis les mini-boss, puis le reste. */
+        static final List<String> BOSSES = List.of("vaelkor", "thoriumboss", "orlogar", "vesper", "demon_core", "uriel", "ylem"), MINI = List.of("turbine_warden", "dosimetrist", "glass_widow", "crucible", "spore_mother");
 
         static {
             // =========================================================================
@@ -161,10 +163,10 @@ public final class UraniumTechTree {
             add("th_furnace", "metallurgicalfurnace", "Metallurgical furnace", "Refines thorium oxide into ingots, burning coal or charcoal.", 7, 4, MACHINE, SYS_THORIUM, "th_oxide");
             add("th_ingot", "thoriumingot", "Thorium ingot", "Stable intermediate metal. Opens the uranium tier.", 8, 4, METAL, SYS_THORIUM, "th_furnace");
             add("th_block", "thoriumblock", "Block of thorium", "Storage block: 9 thorium ingots.", 9, 3, METAL, SYS_THORIUM, "th_ingot");
-            add("ta_helmet", "thorium_armor_helmet", "Thorium helmet", "Thorium armor: between iron and diamond.", 9, 5, EQUIPEMENT, SYS_THORIUM, "th_ingot");
-            add("ta_chestplate", "thorium_armor_chestplate", "Thorium chestplate", "Thorium armor: between iron and diamond.", 9, 6, EQUIPEMENT, SYS_THORIUM, "th_ingot");
-            add("ta_leggings", "thorium_armor_leggings", "Thorium leggings", "Thorium armor: between iron and diamond.", 9, 7, EQUIPEMENT, SYS_THORIUM, "th_ingot");
-            add("ta_boots", "thorium_armor_boots", "Thorium boots", "Thorium armor: between iron and diamond.", 9, 8, EQUIPEMENT, SYS_THORIUM, "th_ingot");
+            add("ta_helmet", "thorium_armor_helmet", "Thorium helmet", "Three times netherite. Full set: 4 extra hearts.", 9, 5, EQUIPEMENT, SYS_THORIUM, "th_ingot");
+            add("ta_chestplate", "thorium_armor_chestplate", "Thorium chestplate", "Three times netherite. Full set: 4 extra hearts.", 9, 6, EQUIPEMENT, SYS_THORIUM, "th_ingot");
+            add("ta_leggings", "thorium_armor_leggings", "Thorium leggings", "Three times netherite. Full set: 4 extra hearts.", 9, 7, EQUIPEMENT, SYS_THORIUM, "th_ingot");
+            add("ta_boots", "thorium_armor_boots", "Thorium boots", "Three times netherite. Full set: 4 extra hearts.", 9, 8, EQUIPEMENT, SYS_THORIUM, "th_ingot");
 
             // Boss du thorium : bonus, invoque avec la balise de fusion. Donar remplace le lien Thorium-Uranium (2026-12-23, moteur : UraniumDonar).
             bonus("fusion_beacon", "fusion_beacon", "Fusion beacon", "Use it to leave for Donar's torus. Everyone in the circle comes along. You get it back if you lose.", 8, 2, NUCLEAIRE, SYS_THORIUM, "th_ingot");
@@ -173,7 +175,7 @@ public final class UraniumTechTree {
 
             // Branche Radium : Pechblende -> Poudre -> Séparateur -> Concentré -> Unité -> Cristalliseur
             
-            add("pitch", "penchblende", "Pitchblende", "Radioactive mineral. The crusher can grind it.", 1, 0, MATIERE, SYS_RADIUM, "pl_sheet");
+            add("pitch", "penchblende", "Pitchblende", "Radioactive mineral, sometimes found inside uranium ore. The crusher can grind it.", 1, 0, MATIERE, SYS_RADIUM, "pl_sheet");
             add("powder", "powderedfertilizedsoil", "Pitchblende powder", "Ground pitchblende.", 3, 0, MATIERE, SYS_RADIUM, "pitch", "crusher");
             add("splitter", "splitter", "Mineral separator", "Splits powder into concentrate and rock. Needs FE, heat and water.", 4, 0, MACHINE, SYS_RADIUM, "powder");
             add("conc", "pitchblendeconcentrate", "Pitchblende concentrate", "Concentrated output of the mineral separator.", 5, 0, NUCLEAIRE, SYS_RADIUM, "splitter");
@@ -189,7 +191,7 @@ public final class UraniumTechTree {
             add("sterile_vial", "sterilized_water_vial", "Sterilized water vial", "Put a water vial in a furnace with coal (or any fuel): it comes out sterilized after 10 seconds. The brewing stand needs it, a plain water vial does not work.", 6, 1, FLUIDE, SYS_RADIUM, "water_vial");
             add("liquified_conc", "liquified_radiferouscencentrate", "Liquified radiferous concentrate", "Brewing stand: a sterilized water vial at the bottom, radiferous concentrate on top.", 7, 2, FLUIDE, SYS_RADIUM, "radiferous_conc", "sterile_vial");
             add("crystallizer", "crystallizer", "Crystallizer", "Grows crystalline compounds from processed materials.", 6, 2, MACHINE, SYS_RADIUM, "conc", "closed");
-            add("crystal_base", "crystaliserbase", "Crystallizer base", "Seed base consumed by the crystallizer.", 7, 3, MATIERE, SYS_RADIUM, "crystallizer");
+            add("crystal_base", "crystaliserbase", "Crystallizer base", "Seed base consumed by the crystallizer. Found in the chests of the Wasteland, next to the empty capsules.", 7, 3, MATIERE, SYS_RADIUM, "crystallizer");
             add("radiferous_crystal", "radiferouscrystal", "Radiferous crystal", "Radioactive crystal grown from liquified concentrate.", 8, 2, NUCLEAIRE, SYS_RADIUM, "crystallizer", "liquified_conc", "crystal_base");
 
             // Encapsulation et analyse XRF des capsules
@@ -210,10 +212,10 @@ public final class UraniumTechTree {
             add("ra_electrolyzer", "radiumelectrolyzer", "Radium electrolyzer", "Input: raw radium ore. Output: 1 radium ingot in 10 seconds, for 120 FE per tick. Electrolysis, the way radium metal was first isolated in 1910. Made in the shaper.", 14, 1, MACHINE, SYS_RADIUM, "pitch_ore");
             add("ra_ingot", "radiumingot", "Radium ingot", "Comes out of the radium electrolyzer. Makes the radium armor and tools, and the isolated ingot.", 15, 1, METAL, SYS_RADIUM, "ra_electrolyzer");
             bonus("ra_isolated", "isolatedradiumingot", "Isolated radium ingot", "Smithing table: a lead ingot, the radium ingot, then another lead ingot.", 16, 1, METAL, SYS_RADIUM, "ra_ingot");
-            bonus("ra_helmet", "radium_armor_helmet", "Radium helmet", "Radium armor: a step below polonium.", 16, 3, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
-            bonus("ra_chestplate", "radium_armor_chestplate", "Radium chestplate", "Radium armor: a step below polonium.", 16, 4, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
-            bonus("ra_leggings", "radium_armor_leggings", "Radium leggings", "Radium armor: a step below polonium.", 16, 5, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
-            bonus("ra_boots", "radium_armor_boots", "Radium boots", "Radium armor: a step below polonium.", 16, 6, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
+            bonus("ra_helmet", "radium_armor_helmet", "Radium helmet", "3.6 times netherite. Full set: 6 extra hearts, speed, night vision, no radiation.", 16, 3, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
+            bonus("ra_chestplate", "radium_armor_chestplate", "Radium chestplate", "3.6 times netherite. Full set: 6 extra hearts, speed, night vision, no radiation.", 16, 4, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
+            bonus("ra_leggings", "radium_armor_leggings", "Radium leggings", "3.6 times netherite. Full set: 6 extra hearts, speed, night vision, no radiation.", 16, 5, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
+            bonus("ra_boots", "radium_armor_boots", "Radium boots", "3.6 times netherite. Full set: 6 extra hearts, speed, night vision, no radiation.", 16, 6, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
             bonus("rt_pickaxe", "radium_pickaxe", "Radium pickaxe", "Netherite-tier pickaxe.", 16, 7, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
             bonus("rt_axe", "radium_axe", "Radium axe", "Radium axe.", 16, 8, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
             bonus("rt_sword", "radium_sword", "Radium sword", "Radium sword.", 16, 9, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
@@ -247,6 +249,7 @@ public final class UraniumTechTree {
 
             // Portail Wasteland
             add("portal", "radioactivewasteland", "Wasteland portal igniter", "Opens the portal to the radioactive wasteland.", 1, 4, NUCLEAIRE, SYS_RADIUM, "pl_sheet");
+            bonus("critical_eye", "critical_eye", "Critical eye", "Right click it in the Wasteland: it looks toward the nearest gate to Ground Zero. In reactor, laboratory and military chests, or crafted.", 2, 6, EQUIPEMENT, SYS_RADIUM, "portal");
 
             // =========================================================================
             // 3. SYSTÈME URANIUM (rangées 6..18, colonnes 1..11)
@@ -328,17 +331,17 @@ public final class UraniumTechTree {
             add("u_hoe", "uranium_hoe", "Uranium hoe", "Uranium hoe.", 8, 8, EQUIPEMENT, SYS_URANIUM, "depleted");
 
             // Armures Uranium (colonne 8, rangées 14..17)
-            add("ua_helmet", "uranium_armor_helmet", "Uranium helmet", "Uranium armor piece.", 8, 14, EQUIPEMENT, SYS_URANIUM, "depleted");
-            add("ua_chestplate", "uranium_armor_chestplate", "Uranium chestplate", "Uranium armor piece.", 8, 15, EQUIPEMENT, SYS_URANIUM, "depleted");
-            add("ua_leggings", "uranium_armor_leggings", "Uranium leggings", "Uranium armor piece.", 8, 16, EQUIPEMENT, SYS_URANIUM, "depleted");
-            add("ua_boots", "uranium_armor_boots", "Uranium boots", "Uranium armor piece.", 8, 17, EQUIPEMENT, SYS_URANIUM, "depleted");
+            add("ua_helmet", "uranium_armor_helmet", "Uranium helmet", "3.3 times netherite. Full set: 4 extra hearts, speed, and it washes radiation away.", 8, 14, EQUIPEMENT, SYS_URANIUM, "depleted");
+            add("ua_chestplate", "uranium_armor_chestplate", "Uranium chestplate", "3.3 times netherite. Full set: 4 extra hearts, speed, and it washes radiation away.", 8, 15, EQUIPEMENT, SYS_URANIUM, "depleted");
+            add("ua_leggings", "uranium_armor_leggings", "Uranium leggings", "3.3 times netherite. Full set: 4 extra hearts, speed, and it washes radiation away.", 8, 16, EQUIPEMENT, SYS_URANIUM, "depleted");
+            add("ua_boots", "uranium_armor_boots", "Uranium boots", "3.3 times netherite. Full set: 4 extra hearts, speed, and it washes radiation away.", 8, 17, EQUIPEMENT, SYS_URANIUM, "depleted");
 
             // Uranium isolé & Armures isolées (colonnes 8..9, rangées 9..13)
             add("insulated", "insulateduranium", "Insulated uranium", "Shielded uranium for insulated armor.", 8, 9, MATIERE, SYS_URANIUM, "enriched");
-            add("ia_helmet", "enriched_uranium_armor_armor_helmet", "Insulated helmet", "Insulated uranium armor piece.", 10, 8, EQUIPEMENT, SYS_URANIUM, "insulated");
-            add("ia_chestplate", "enriched_uranium_armor_armor_chestplate", "Insulated chestplate", "Insulated uranium armor piece.", 10, 9, EQUIPEMENT, SYS_URANIUM, "insulated");
-            add("ia_leggings", "enriched_uranium_armor_armor_leggings", "Insulated leggings", "Insulated uranium armor piece.", 10, 10, EQUIPEMENT, SYS_URANIUM, "insulated");
-            add("ia_boots", "enriched_uranium_armor_armor_boots", "Insulated boots", "Insulated uranium armor piece.", 10, 11, EQUIPEMENT, SYS_URANIUM, "insulated");
+            add("ia_helmet", "enriched_uranium_armor_armor_helmet", "Insulated helmet", "3.3 times netherite. Every piece has its own powers.", 10, 8, EQUIPEMENT, SYS_URANIUM, "insulated");
+            add("ia_chestplate", "enriched_uranium_armor_armor_chestplate", "Insulated chestplate", "3.3 times netherite. Every piece has its own powers.", 10, 9, EQUIPEMENT, SYS_URANIUM, "insulated");
+            add("ia_leggings", "enriched_uranium_armor_armor_leggings", "Insulated leggings", "3.3 times netherite. Every piece has its own powers.", 10, 10, EQUIPEMENT, SYS_URANIUM, "insulated");
+            add("ia_boots", "enriched_uranium_armor_armor_boots", "Insulated boots", "3.3 times netherite. Every piece has its own powers.", 10, 11, EQUIPEMENT, SYS_URANIUM, "insulated");
 
             // =========================================================================
             // SYSTEME PLASTICS (ticket UM-8, 2026-12-14) : colonnes locales 0..10, entre Uranium et Radium.
@@ -387,10 +390,10 @@ public final class UraniumTechTree {
             add("po_furnace", "sublimationfurnace", "Vacuum sublimation furnace", "Heats the plated copper under vacuum: polonium evaporates and condenses as metal. The copper comes back.", 9, 2, MACHINE, SYS_POLONIUM, "po_plated");
             add("po_ingot", "poloniumingot", "Polonium ingot", "Po-210 metal, warm and glowing from its own alpha decay. Opens the plutonium tier.", 10, 4, METAL, SYS_POLONIUM, "po_furnace");
             add("po_block", "poloniumblock", "Block of polonium", "Storage block: 9 polonium ingots.", 11, 2, METAL, SYS_POLONIUM, "po_ingot");
-            add("pa_helmet", "polonium_armor_helmet", "Polonium helmet", "Polonium armor: between diamond and netherite.", 11, 3, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
-            add("pa_chestplate", "polonium_armor_chestplate", "Polonium chestplate", "Polonium armor: between diamond and netherite.", 11, 4, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
-            add("pa_leggings", "polonium_armor_leggings", "Polonium leggings", "Polonium armor: between diamond and netherite.", 11, 5, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
-            add("pa_boots", "polonium_armor_boots", "Polonium boots", "Polonium armor: between diamond and netherite.", 11, 6, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            add("pa_helmet", "polonium_armor_helmet", "Polonium helmet", "Four times netherite. Full set: 8 extra hearts, speed, resistance, no radiation.", 11, 3, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            add("pa_chestplate", "polonium_armor_chestplate", "Polonium chestplate", "Four times netherite. Full set: 8 extra hearts, speed, resistance, no radiation.", 11, 4, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            add("pa_leggings", "polonium_armor_leggings", "Polonium leggings", "Four times netherite. Full set: 8 extra hearts, speed, resistance, no radiation.", 11, 5, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            add("pa_boots", "polonium_armor_boots", "Polonium boots", "Four times netherite. Full set: 8 extra hearts, speed, resistance, no radiation.", 11, 6, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
             bonus("pt_pickaxe", "polonium_pickaxe", "Polonium pickaxe", "Netherite-tier pickaxe.", 11, 8, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
             bonus("pt_axe", "polonium_axe", "Polonium axe", "Polonium axe.", 11, 9, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
             bonus("pt_sword", "polonium_sword", "Polonium sword", "Polonium sword.", 11, 10, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
@@ -432,7 +435,7 @@ public final class UraniumTechTree {
             bonus("pu_block", "plutoniumblock", "Block of plutonium", "Storage block: 9 plutonium ingots. Very radioactive.", 23, 7, METAL, SYS_PLUTONIUM, "pu_ingot");
             add("core", "plutoniumcore", "Plutonium core", "Fissile core.", 20, 10, NUCLEAIRE, SYS_PLUTONIUM, "dioxide");
             // Boss final (2026-12-22) : Rufus, the Demon Core (moteur : UraniumRufus, dimension : UraniumGroundZero).
-            bonus("critical_assembly", "critical_assembly", "Critical assembly", "Place it, right click with a Plutonium core to arm it, then again to leave for Ground Zero. You can come back for free until Rufus falls.", 21, 10, NUCLEAIRE, SYS_PLUTONIUM, "core");
+            bonus("critical_assembly", "critical_assembly", "Critical assembly", "It cannot be crafted: find the gate to Ground Zero in the Wasteland. Right click it with a Plutonium core to arm it, then again to leave. You can come back for free until Rufus falls.", 21, 10, NUCLEAIRE, SYS_PLUTONIUM, "core");
             bonusKill("rufus", "demon_core_spawn_egg", "Rufus, the Demon Core", "Final boss, in Ground Zero. Four forms. Hide behind the lead monoliths when it says so, and stand in a blue circle when gravity turns.", 22, 10, NUCLEAIRE, SYS_PLUTONIUM, "demon_core", "critical_assembly");
             bonus("slotin_screwdriver", "slotin_screwdriver", "Slotin's screwdriver", "Dropped by Rufus. Right click: Cherenkov beam. Sneak + right click: blink.", 23, 9, EQUIPEMENT, SYS_PLUTONIUM, "rufus");
             bonus("sleeping_core", "sleeping_core", "Sleeping core", "Dropped by Rufus. Whoever carries it is immune to radiation.", 23, 11, NUCLEAIRE, SYS_PLUTONIUM, "rufus");
@@ -441,13 +444,25 @@ public final class UraniumTechTree {
             bonus("halo_of_trinity", "halo_of_trinity", "Halo of Trinity", "Right click to rise to the Empyrean, with everyone standing around you. It is never used up, and it brings you back once the fight is over.", 24, 10, NUCLEAIRE, SYS_PLUTONIUM, "trinitite");
             bonusKill("uriel", "uriel_spawn_egg", "Uriel, the First Light", "Optional boss, much harder than Rufus. Four phases, four places. When a hand of light opens, run: if it closes on you, no armor and no totem will save you.", 25, 10, NUCLEAIRE, SYS_PLUTONIUM, "uriel", "halo_of_trinity");
             bonus("fiat_lux", "fiat_lux", "Fiat Lux", "Dropped by Uriel. Right click: crescent of light. Sneak + right click: five pillars where you look.", 26, 9, EQUIPEMENT, SYS_PLUTONIUM, "uriel");
-            bonus("wings_of_uriel", "wings_of_uriel", "Wings of Uriel", "Dropped by Uriel. Worn in place of the chestplate: free flight, and the protection of netherite.", 26, 11, EQUIPEMENT, SYS_PLUTONIUM, "uriel");
+            bonus("wings_of_uriel", "wings_of_uriel", "Wings of Uriel", "Dropped by Uriel. Worn in place of the chestplate: free flight, and six times the protection of a netherite chestplate.", 26, 11, EQUIPEMENT, SYS_PLUTONIUM, "uriel");
+            // Boss ultime (2026-12-26) : Ylem, the First Matter (moteur : UraniumYlem, dimension : UraniumGenesis).
+            bonus("quintessence", "primordial_quintessence", "Primordial Quintessence", "Every boss leaves an essence: Vaelkor, Donar, Orlogar, Vesper, Rufus and Uriel. Join all six with steel.", 27, 10, NUCLEAIRE, SYS_PLUTONIUM, "uriel");
+            bonus("singularity_seed", "singularity_seed", "Singularity Seed", "The quintessence and one of every metal: lead, zirconium, thorium, uranium, bismuth, radium, polonium, plutonium.", 28, 10, NUCLEAIRE, SYS_PLUTONIUM, "quintessence");
+            bonus("horizon_key", "horizon_key", "Horizon Key", "Right click a complete Horizon Gate with it: the way to the First Second opens, and stays open. It is never used up.", 28, 9, EQUIPEMENT, SYS_PLUTONIUM, "quintessence");
+            bonus("horizon_frame", "horizon_frame", "Horizon Frame", "28 of them make the Horizon Gate: a full rectangle, 5 wide and 7 high inside. The key shows where blocks are missing.", 28, 8, MATIERE, SYS_PLUTONIUM, "quintessence");
+            bonusKill("ylem", "ylem_spawn_egg", "Ylem, the First Matter", "Ultimate boss. Set the Singularity Seed on the altar of the temple. Nine phases: he becomes every boss you have beaten, one after the other, then all at once. When he falls, do not put your sword away.", 29, 10, NUCLEAIRE, SYS_PLUTONIUM, "ylem", "singularity_seed", "horizon_key", "horizon_frame");
+            bonus("axis_blade", "axis_blade", "Axis, the First Blade", "Dropped by Ylem. Right click: six stars fall where you look. Sneak + right click: an event horizon pulls everything in, then bursts.", 30, 9, EQUIPEMENT, SYS_PLUTONIUM, "ylem");
+            bonus("ylem_trophy", "ylem_trophy", "Head of Ylem", "Dropped by Ylem, the last boss there is. Put it where everyone can see it.", 30, 11, EQUIPEMENT, SYS_PLUTONIUM, "ylem");
 
             // --- Procédés des machines ---
             addManual("th_raw", new Recipe("Mining", "minecraft:stone_pickaxe", List.of(ing("thoriumore", 1)), 1, 0,
                     "Thorium ore: stone, Y -16 to 80. Stone pickaxe or better.", 0, 0, List.of()));
             addManual("th_raw", new Recipe("Mining", "minecraft:stone_pickaxe", List.of(ing("thoriumore_deepslate", 1)), 1, 0,
                     "Deepslate thorium ore: below Y 0.", 0, 0, List.of()));
+            addManual("pitch", new Recipe("Mining", "minecraft:iron_pickaxe", List.of(ing("rawuranium", 1)), 1, 0,
+                    "15% chance per uranium ore, stone or deepslate. +5% per level of Fortune. Not from ore you placed yourself.", 0, 0, List.of()));
+            addManual("crystal_base", new Recipe("Exploration", "minecraft:chest", List.of(ing("minecraft:chest", 1)), 1, 0,
+                    "Wasteland chests: science buildings most of all, ordinary ruins sometimes.", 0, 0, List.of()));
             process("th_conc", "th_grinder", 1, "5 seconds per item. No energy needed.", ing("rawthorium", 1));
             process("th_conc", "th_grinder", 1, "Monazite sand works too (5 seconds).", ing("monazitesand", 1));
             process("th_solution", "th_vat", 1, "8 seconds. No energy needed.", ing("thoriumconcentrate", 1), ing("leachingreagent", 1));
@@ -669,17 +684,20 @@ public final class UraniumTechTree {
             mob("spore_mother", "Spore Mother", "spore_mother_spawn_egg", "Mini-boss, Mutant Grove. Nothing hurts her while her nurses live. Follow the beams.",
                     drop("matriarch_spore", 1, 2, 100), drop("minecraft:shroomlight", 2, 4, 100), drop("yellowcake", 1, 3, 50));
             mob("vaelkor", "Vaelkor", "vaelkor_spawn_egg", "Boss. Called with a meltdown sigil.",
-                    drop("vaelkor_greatsword", 1, 1, 100), drop("disc_vaelkor", 1, 1, 100), drop("enricheduranium", 8, 8, 100), drop("fuelrod", 2, 2, 100));
+                    drop("vaelkor_greatsword", 1, 1, 100), drop("disc_vaelkor", 1, 1, 100), drop("enricheduranium", 8, 8, 100), drop("fuelrod", 2, 2, 100), drop("vaelkor_essence", 1, 1, 100));
             mob("thoriumboss", "Donar", "thoriumboss_spawn_egg", "Boss. Called with a fusion beacon.",
-                    drop("donar_hammer", 1, 1, 100), drop("disc_donar", 1, 1, 100), drop("enricheduranium", 4, 4, 100));
+                    drop("donar_hammer", 1, 1, 100), drop("disc_donar", 1, 1, 100), drop("enricheduranium", 4, 4, 100), drop("donar_essence", 1, 1, 100));
             mob("orlogar", "Orlogar", "orlogar_spawn_egg", "Boss. Called with a winding key.",
-                    drop("minute_hand", 1, 1, 100), drop("disc_orlogar", 1, 1, 100), drop("stopped_watch", 1, 1, 100));
+                    drop("minute_hand", 1, 1, 100), drop("disc_orlogar", 1, 1, 100), drop("stopped_watch", 1, 1, 100), drop("orlogar_essence", 1, 1, 100));
             mob("vesper", "Vesper", "vesper_spawn_egg", "Boss. Called with a masked invitation.",
-                    drop("vesper_needle", 1, 1, 100), drop("disc_vesper", 1, 1, 100), drop("antidote_charm", 1, 1, 100), drop("poloniumingot", 6, 6, 100));
+                    drop("vesper_needle", 1, 1, 100), drop("disc_vesper", 1, 1, 100), drop("antidote_charm", 1, 1, 100), drop("poloniumingot", 6, 6, 100), drop("vesper_essence", 1, 1, 100));
             mob("demon_core", "Rufus, the Demon Core", "demon_core_spawn_egg", "Final boss. Sleeps in Ground Zero, reached with a critical assembly.",
-                    drop("slotin_screwdriver", 1, 1, 100), drop("disc_rufus", 1, 1, 100), drop("sleeping_core", 1, 1, 100), drop("trinitite", 8, 8, 100), drop("plutoniumcore", 4, 4, 100), drop("enricheduranium", 24, 24, 100));
+                    drop("slotin_screwdriver", 1, 1, 100), drop("disc_rufus", 1, 1, 100), drop("sleeping_core", 1, 1, 100), drop("trinitite", 8, 8, 100), drop("plutoniumcore", 4, 4, 100), drop("enricheduranium", 24, 24, 100), drop("rufus_essence", 1, 1, 100));
             mob("uriel", "Uriel, the First Light", "uriel_spawn_egg", "Optional boss. Waits in the Empyrean, reached with a Halo of Trinity.",
-                    drop("fiat_lux", 1, 1, 100), drop("disc_uriel", 1, 1, 100), drop("wings_of_uriel", 1, 1, 100), drop("trinitite", 16, 16, 100), drop("plutoniumcore", 2, 2, 100));
+                    drop("fiat_lux", 1, 1, 100), drop("disc_uriel", 1, 1, 100), drop("wings_of_uriel", 1, 1, 100), drop("trinitite", 16, 16, 100), drop("plutoniumcore", 2, 2, 100), drop("uriel_essence", 1, 1, 100));
+            mob("ylem", "Ylem, the First Matter", "ylem_spawn_egg", "Ultimate boss. Born in the Temple of the First Second, from a singularity seed.",
+                    drop("axis_blade", 1, 1, 100), drop("ylem_trophy", 1, 1, 100), drop("disc_ylem", 1, 1, 100), drop("primordial_quintessence", 1, 1, 100), drop("plutoniumcore", 8, 8, 100), drop("enricheduranium", 32, 32, 100));
+            MOBS.sort(java.util.Comparator.comparingInt(TechTree::rank));
         }
 
         private static int off(TechSystem s) {
@@ -718,6 +736,8 @@ public final class UraniumTechTree {
         private static Ing ing(String item, int count) { return new Ing(item, count); }
 
         private static Drop drop(String item, int min, int max, int chance) { return new Drop(item, min, max, chance); }
+
+        static int rank(Mob m) { int i = BOSSES.indexOf(m.id()), j = MINI.indexOf(m.id()); return i >= 0 ? i : j >= 0 ? 10 + j : 99; }
 
         private static void mob(String id, String name, String icon, String info, Drop... drops) {
             MOBS.add(new Mob(id, name, icon, info, List.of(drops)));
@@ -916,7 +936,7 @@ public final class UraniumTechTree {
             "polonium_pickaxe_recipe", "polonium_axe_recipe", "polonium_sword_recipe", "polonium_shovel_recipe", "polonium_hoe_recipe",
             "radium_armor_helmet_recipe", "radium_armor_body_recipe", "radium_armor_leggings_recipe", "radium_armor_boots_recipe",
             "radium_pickaxe_recipe", "radium_axe_recipe", "radium_sword_recipe", "radium_shovel_recipe", "radium_hoe_recipe",
-            "meltdown_sigil_recipe", "fusion_beacon_recipe", "critical_assembly_recipe", "winding_key_recipe", "masked_invitation_recipe", "halo_of_trinity_recipe", // 2026-12-22 : objets d'invocation des boss
+            "meltdown_sigil_recipe", "fusion_beacon_recipe", "critical_eye_recipe", "winding_key_recipe", "masked_invitation_recipe", "halo_of_trinity_recipe", "primordial_quintessence_recipe", "singularity_seed_recipe", "horizon_key_recipe", "horizon_frame_recipe", // 2026-12-22 : objets d'invocation des boss
             "irradiationchannel_recipe", "poloniumdissolver_recipe", "depositioncell_recipe", "sublimationfurnace_recipe",
             // 2026-12-14 : plastique (UM-8)
             "asphalt_recipe", "plasticblock_recipe", "plasticblocktosheet_recipe", "polymerizationcatalyst_recipe", "geigercounter_recipe",
@@ -1412,7 +1432,7 @@ public final class UraniumTechTree {
             public static void onKill(LivingDeathEvent e) {
                 String type = BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType()).toString();
                 // Boss : tous les joueurs du combat sont credites, pas seulement celui qui donne le dernier coup.
-                if (TechTree.full("thoriumboss").equals(type) || TechTree.full("vaelkor").equals(type) || TechTree.full("demon_core").equals(type) || TechTree.full("orlogar").equals(type) || TechTree.full("vesper").equals(type) || TechTree.full("uriel").equals(type)) {
+                if (TechTree.full("thoriumboss").equals(type) || TechTree.full("vaelkor").equals(type) || TechTree.full("demon_core").equals(type) || TechTree.full("orlogar").equals(type) || TechTree.full("vesper").equals(type) || TechTree.full("uriel").equals(type) || TechTree.full("ylem").equals(type)) {
                     for (ServerPlayer pl : e.getEntity().level().getEntitiesOfClass(ServerPlayer.class, e.getEntity().getBoundingBox().inflate(48.0))) if (!pl.isSpectator()) credit(pl, type);
                 } else if (e.getSource().getEntity() instanceof ServerPlayer p) credit(p, type);
             }
@@ -1458,6 +1478,17 @@ public final class UraniumTechTree {
                     sync(sp);
                 }
             }
+        }
+
+        /** Decouvre un noeud sans objet a ramasser (bloc qui reste dans une structure). */
+        static void grant(ServerPlayer sp, String id) {
+            Set<String> have = new LinkedHashSet<>(sp.getData(UNLOCKED));
+            TechNode n = TechTree.BY_ID.get(id);
+            if (n == null || have.contains(id) || !canUse(have, n)) return;
+            have.add(id);
+            sp.setData(UNLOCKED, have);
+            sync(sp);
+            sp.sendOverlayMessage(Component.literal("§aTech unlocked: §f" + n.title()));
         }
 
         private TechTreeCommon() {}
@@ -3715,7 +3746,8 @@ public final class UraniumTechTree {
         private long lastNano;
         private float time, fade = 1f, scroll;
         private int sel, lastMx = -1, lastMy = -1;
-        private final float[] rowAnim = new float[64];
+        private boolean reveal = true; // amene la ligne choisie a l'ecran (ouverture depuis l'arbre, fleches du clavier)
+        private final float[] rowAnim = new float[128];
         private final List<Zone> zones = new ArrayList<>();
         private final Map<String, ItemStack> stacks = new HashMap<>();
         private final Map<String, LivingEntity> holograms = new HashMap<>();
@@ -3765,6 +3797,7 @@ public final class UraniumTechTree {
             if (i < 0 || i >= TechTree.MOBS.size() || i == sel) return;
             sel = i;
             fade = 0f;
+            reveal = true;
         }
 
         private void showOnTree(String itemId) {
@@ -3813,7 +3846,9 @@ public final class UraniumTechTree {
 
             int rowH = 28;
             float maxScroll = Math.max(0f, mobs.size() * rowH - (bottom - top));
+            if (reveal) { scroll = Draw.clamp(scroll, (sel + 1) * rowH - (bottom - top), sel * rowH); reveal = false; }
             scroll = Draw.clamp(scroll, 0f, maxScroll);
+            int firstRow = Math.round(scroll) / rowH;
             for (int i = 0; i < mobs.size(); i++) {
                 Mob mob = mobs.get(i);
                 int y = top + i * rowH - Math.round(scroll);
@@ -3821,7 +3856,7 @@ public final class UraniumTechTree {
                 boolean hv = mx >= lx && mx < lx + lw && my >= y && my < y + 24;
                 if (i < rowAnim.length) rowAnim[i] += ((i == sel ? 1f : hv ? 0.5f : 0f) - rowAnim[i]) * k;
                 float a = i < rowAnim.length ? rowAnim[i] : 0f;
-                float ap = Draw.clamp((time - 0.12f - i * 0.05f) / 0.3f);
+                float ap = Draw.clamp((time - 0.12f - Math.max(0, i - firstRow) * 0.05f) / 0.3f); // selon la place a l'ecran : sinon le bas de la liste restait invisible trois secondes
                 int x = lx - Math.round((1f - Draw.easeOut(ap)) * 14f);
                 float al = open * ap;
                 Draw.round(g, x, y, x + lw, y + 24, Draw.alpha(Draw.mix(0xFF2B343E, ACCENT, a), al));
@@ -3833,7 +3868,8 @@ public final class UraniumTechTree {
                 if (al < 0.98f) Draw.rect(g, x + 7, y + 4, x + 23, y + 20, Draw.alpha(TechTreeScreen.SLOT, 1f - al));
                 Draw.text(g, font, font.plainSubstrByWidth(mob.name(), lw - 34), x + 29, y + 4, Draw.alpha(TechTreeScreen.TXT, al), true);
                 String sub = mob.drops().isEmpty() ? "No drops listed" : mob.drops().size() + (mob.drops().size() == 1 ? " drop" : " drops");
-                Draw.text(g, font, sub, x + 29, y + 14, Draw.alpha(TechTreeScreen.TXT3, al), false);
+                int rk = TechTree.rank(mob);
+                Draw.text(g, font, rk < 10 ? "Boss" : rk < 99 ? "Mini-boss" : sub, x + 29, y + 14, Draw.alpha(rk < 10 ? 0xFFF2C94C : rk < 99 ? ACCENT : TechTreeScreen.TXT3, al), false);
                 final int idx = i;
                 zones.add(new Zone(lx, y, lx + lw, y + 24, () -> select(idx), null));
             }
@@ -3846,7 +3882,7 @@ public final class UraniumTechTree {
                 Draw.round(g, dx, top, dx + dw, bottom, Draw.alpha(TechTreeScreen.PANEL_LINE, open));
                 Draw.round(g, dx + 1, top + 1, dx + dw - 1, bottom - 1, Draw.alpha(TechTreeScreen.PANEL, 0.97f * open));
                 int cx = dx + 12 + slide, cy = top + 12;
-                boolean boss = mob.id().equals("thoriumboss") || mob.id().equals("vaelkor") || mob.id().equals("demon_core") || mob.id().equals("orlogar") || mob.id().equals("vesper") || mob.id().equals("uriel");
+                boolean boss = TechTree.rank(mob) < 10, mini = !boss && TechTree.rank(mob) < 99;
                 boolean big = dw >= 232 && bottom - cy >= 140;
                 int pw = big ? Math.min(106, Math.max(76, dw / 3)) : 40;
                 int ph = big ? Math.min(112, Math.max(84, bottom - cy - 92)) : 40;
@@ -3875,6 +3911,7 @@ public final class UraniumTechTree {
                         Draw.pop(g);
                     }
                     if (boss) Draw.badge(g, font, cx + pw / 2 - 15, cy - 9, "BOSS", 0xFFF2C94C, da);
+                    if (mini) Draw.badge(g, font, cx + pw / 2 - 26, cy - 9, "MINI-BOSS", ACCENT, da);
                     if (da < 0.98f) Draw.rect(g, cx + 1, cy + 1, cx + pw - 1, cy + ph - 1, Draw.alpha(0xFF0B1014, 1f - da));
                 } else {
                     Draw.round(g, cx, cy, cx + 40, cy + 40, Draw.alpha(ACCENT, da));

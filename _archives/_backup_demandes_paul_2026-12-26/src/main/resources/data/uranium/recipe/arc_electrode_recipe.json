@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    " c ",
+    " c "
+  ],
+  "key": {
+    "a": "uranium:copper_coil",
+    "b": "uranium:capacitor",
+    "c": "minecraft:coal_block"
+  },
+  "result": {
+    "id": "uranium:arc_electrode",
+    "count": 1
+  }
+}

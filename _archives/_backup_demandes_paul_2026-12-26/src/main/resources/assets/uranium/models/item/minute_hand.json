@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/minute_hand",
+  "textures": {
+    "layer0": "uranium:block/minute_hand",
+    "particle": "uranium:item/minute_hand"
+  }
+}

@@ -8,9 +8,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.core.registries.Registries;
 
 public class RadiumPickaxeItem extends Item {
-	private static final ToolMaterial TOOL_MATERIAL = new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 5000, 21f, 0, 35, TagKey.create(Registries.ITEM, Identifier.parse("uranium:radium_pickaxe_repair_items")));
+	private static final ToolMaterial TOOL_MATERIAL = new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 7400, 33f, 0, 55, TagKey.create(Registries.ITEM, Identifier.parse("uranium:radium_pickaxe_repair_items")));
 
 	public RadiumPickaxeItem(Item.Properties properties) {
-		super(properties.pickaxe(TOOL_MATERIAL, 6.5f, -2.8f));
+		super(properties.pickaxe(TOOL_MATERIAL, 20.5f, -2.8f));
 	}
 }

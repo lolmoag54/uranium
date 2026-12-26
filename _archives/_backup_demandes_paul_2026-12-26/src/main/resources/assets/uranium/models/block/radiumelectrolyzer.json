@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/radium_electrolyzer",
+  "textures": {
+    "0": "uranium:block/radium_electrolyzer",
+    "all": "uranium:block/radium_electrolyzer",
+    "particle": "uranium:block/radium_electrolyzer"
+  }
+}

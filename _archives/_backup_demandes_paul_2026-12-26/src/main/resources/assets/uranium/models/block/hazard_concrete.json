@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "uranium:block/hazard_concrete",
+    "up": "uranium:block/hazard_concrete",
+    "north": "uranium:block/hazard_concrete",
+    "east": "uranium:block/hazard_concrete",
+    "south": "uranium:block/hazard_concrete",
+    "west": "uranium:block/hazard_concrete",
+    "particle": "uranium:block/hazard_concrete"
+  }
+}

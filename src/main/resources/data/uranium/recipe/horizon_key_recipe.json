@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "aba"
+  ],
+  "key": {
+    "a": "uranium:steel_plate",
+    "b": "minecraft:ender_eye",
+    "c": "minecraft:nether_star"
+  },
+  "result": {
+    "id": "uranium:horizon_key",
+    "count": 1
+  }
+}

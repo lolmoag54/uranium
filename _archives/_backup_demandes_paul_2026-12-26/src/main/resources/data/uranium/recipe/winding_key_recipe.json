@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "ada"
+  ],
+  "key": {
+    "a": "uranium:steel",
+    "b": "uranium:radiferouscrystal",
+    "c": "minecraft:clock",
+    "d": "uranium:radiferouscapsuleanalysed"
+  },
+  "result": {
+    "id": "uranium:winding_key",
+    "count": 1
+  }
+}

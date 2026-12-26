@@ -212,6 +212,7 @@ final class UraniumOrlogar extends UraniumBosses.Fight {
 
     // ================================================================== 12 : entree
     void intro() {
+        speak(3, 7, 2, true);
         if (t < 30) face(20);
         if (t >= 6 && t <= 26 && (t - 6) % 5 == 0) { // on remonte la cle, cran par cran
             UraniumBosses.sound(l, pos(), "block.grindstone.use", 1.4f, 0.5f + t * 0.02f);
@@ -658,6 +659,7 @@ final class UraniumOrlogar extends UraniumBosses.Fight {
 
     // ================================================================== 10 : phase 2
     void phaseTwo() {
+        speak(6, 26, 2, true);
         if (t == 1) {
             poise = 0;
             waves.clear();
@@ -692,6 +694,7 @@ final class UraniumOrlogar extends UraniumBosses.Fight {
 
     // ================================================================== 13 : mort
     @Override void finish() {
+        speak(8, 13, 2, true);
         if (t == 1) {
             waves.clear();
             clearGears();

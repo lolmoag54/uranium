@@ -1,0 +1,9 @@
+{
+  "parent": "uranium:custom/plutonium_purifier",
+  "textures": {
+    "all": "uranium:block/plutonium_purifier",
+    "particle": "uranium:block/plutonium_purifier",
+    "0": "uranium:block/plutonium_purifier",
+    "1": "uranium:block/plutonium_liquid"
+  }
+}

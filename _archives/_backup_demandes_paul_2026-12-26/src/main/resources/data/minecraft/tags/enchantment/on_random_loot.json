@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "uranium:cherenkov_stride",
+    "uranium:gamma_edge",
+    "uranium:lead_lining",
+    "uranium:thermal_core",
+    "uranium:chain_reaction",
+    "uranium:geiger_sense",
+    "uranium:iodine_weave",
+    "uranium:contamination"
+  ]
+}

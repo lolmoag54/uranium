@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "OGO",
+    " P "
+  ],
+  "key": {
+    "P": "uranium:steel_plate",
+    "O": "uranium:copper_coil",
+    "G": "uranium:steel_gear"
+  },
+  "result": {
+    "id": "uranium:electric_motor",
+    "count": 1
+  }
+}

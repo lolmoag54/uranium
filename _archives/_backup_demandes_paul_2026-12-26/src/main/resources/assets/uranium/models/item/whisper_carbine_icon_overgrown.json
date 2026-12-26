@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "uranium:item/whisper_carbine_icon_overgrown"
+  }
+}

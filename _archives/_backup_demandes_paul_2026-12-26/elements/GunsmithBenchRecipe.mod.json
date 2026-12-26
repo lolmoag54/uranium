@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:Steel"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:Steel",
+      "CUSTOM:SteelHammer",
+      "CUSTOM:Steel",
+      "TAG:planks",
+      "CUSTOM:Steel",
+      "TAG:planks",
+      "TAG:planks",
+      "",
+      "TAG:planks"
+    ],
+    "recipeReturnStack": "CUSTOM:GunsmithBench",
+    "name": "gunsmith_bench_recipe",
+    "namespace": "mod"
+  }
+}

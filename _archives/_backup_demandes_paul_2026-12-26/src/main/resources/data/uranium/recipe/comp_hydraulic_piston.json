@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " Y ",
+    "PNP",
+    " P "
+  ],
+  "key": {
+    "Y": "uranium:coolantpipe",
+    "P": "uranium:steel_plate",
+    "N": "minecraft:piston"
+  },
+  "result": {
+    "id": "uranium:hydraulic_piston",
+    "count": 1
+  }
+}

@@ -27,6 +27,7 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -35,6 +36,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -52,6 +54,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -63,6 +67,8 @@ import net.minecraft.world.phys.Vec3;
  *    chunk par chunk, avec les fonctions ci-dessous : arene (arena), plaine de cendre, tours de refroidissement, arbres morts, pylones.
  *    La dimension est « vide » dans MCreator : couleurs, lumiere, ambiance et particules se reglent dans MCreator.
  *  - Arene : centre 0 64 0, rayon 34. arena(x, y, z) donne le bloc d'origine de chaque position : c'est ce qui permet de reparer le sol.
+ *  - Porte : structure « ground_zero_gate » du Wasteland (tools/atelier/porte_zero.js). L'assemblage critique ne se fabrique plus : on le trouve sur son autel, ou personne ne
+ *    peut le casser. L'oeil critique (critical_eye) montre la porte la plus proche.
  *  - Entree : bloc Critical Assembly (element MCreator). On l'arme avec un Plutonium core ; tant que Rufus n'est pas battu, on y retourne gratuitement.
  *  - Ciel : eclipse, aurores et etoiles dessinees par Client.sky ; la couleur suit la phase du boss.
  */
@@ -74,7 +80,12 @@ public final class UraniumGroundZero {
     static final int MONOLITHS = 6;
     static final double MONO_R = 24;
     static final Vec3 CENTER = new Vec3(0.5, FLOOR, 0.5), ENTRY = new Vec3(0.5, FLOOR, 57.5), RIFT = new Vec3(0.5, FLOOR + 1.4, 65.5);
-    static final String ASSEMBLY = "critical_assembly", CORE = "plutoniumcore", HOME = "uranium_ground_zero_home";
+    static final String ASSEMBLY = "critical_assembly", CORE = "plutoniumcore", HOME = "uranium_ground_zero_home", EYE = "critical_eye", SEEN = "uranium_seen_gate";
+    static final TagKey<Structure> GATES = TagKey.create(Registries.STRUCTURE, Identifier.fromNamespaceAndPath(UraniumBosses.MODID, "ground_zero_gate"));
+    /** Rayon de recherche de l'oeil, en mailles de 32 troncons (512 blocs) : 8 = environ 4000 blocs. Avec 100, une recherche vaine gelait le serveur pres de trois minutes. */
+    static final int REACH = 8;
+    /** Centre du grand anneau, depuis l'autel (structure non tournee) : 7 blocs derriere, 10 plus haut. */
+    static final double RING_BACK = 7, RING_UP = 10;
 
     /** Le combat est-il disponible ? (garde dans la sauvegarde du monde, sur l'overworld) */
     static final AttachmentType<Boolean> ARMED = AttachmentType.<Boolean>builder(() -> false).serialize(Codec.BOOL.fieldOf("armed")).build();
@@ -355,7 +366,110 @@ public final class UraniumGroundZero {
         }
         Vec3 c = Vec3.atCenterOf(e.getPos());
         BUSY.put(sp.getUUID(), l.getGameTime() + 100);
+        for (ServerPlayer p : l.players()) if (p.position().distanceTo(c) <= UraniumArenas.PARTY) UraniumTechTree.TechTreeCommon.grant(p, ASSEMBLY); // il ne se ramasse plus : s'en servir suffit
+        StructureStart g = gate(l, e.getPos());
+        if (g != null) awaken(l, ring(l, g, e.getPos()));
         depart(l, c);
+    }
+
+    // ================================================================== la porte du Wasteland
+    /** La porte qui contient ce bloc, ou null. */
+    static StructureStart gate(ServerLevel l, BlockPos p) {
+        StructureStart s = l.structureManager().getStructureWithPieceAt(p, GATES);
+        return s.isValid() ? s : null;
+    }
+
+    /** Centre de l'anneau : la structure peut etre tournee, on le cherche des quatre cotes de l'autel (son bord haut est a RING_UP + 12). */
+    static Vec3 ring(ServerLevel l, StructureStart g, BlockPos altar) {
+        Vec3 a = Vec3.atCenterOf(altar);
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            BlockPos foot = BlockPos.containing(a.x + d.getStepX() * RING_BACK, a.y + RING_UP - 12, a.z + d.getStepZ() * RING_BACK), top = foot.above(24);
+            if (!l.getBlockState(top).isAir()) return a.add(d.getStepX() * RING_BACK, RING_UP, d.getStepZ() * RING_BACK);
+        }
+        return a.add(0, RING_UP, 0);
+    }
+
+    /** L'anneau s'allume pendant que l'assemblage s'emballe. */
+    static void awaken(ServerLevel l, Vec3 o) {
+        UraniumBosses.fx(l, UraniumBosses.IMPLODE, o, 14, 0, 0, 58, UraniumRufus.BLUE);
+        UraniumBosses.fx(l, UraniumBosses.RAYS, o, 12, 0, 0, 62, 0xBFEFFF);
+        for (int i = 0; i < 6; i++) { int k = i; UraniumBosses.later(6 + i * 9, () -> { UraniumBosses.fx(l, UraniumBosses.SPHERE, o, 1 + k, 3 + k * 1.5, 0, 12, UraniumRufus.BLUE); UraniumBosses.bolt(l, o.add(UraniumBosses.dir(k * 60).scale(9)).add(0, 6, 0), o, 9, k % 2 == 0 ? 0xFFFFFF : UraniumRufus.BLUE); UraniumBosses.sound(l, o, "entity.lightning_bolt.impact", 3, 0.6f + k * 0.1f); }); }
+        UraniumBosses.later(60, () -> { UraniumBosses.fx(l, UraniumBosses.SPHERE, o, 1, 26, 0, 20, 0xBFEFFF); UraniumBosses.fx(l, UraniumBosses.PILLAR, o.add(0, -RING_UP, 0), 3, 90, 0, 40, UraniumRufus.BLUE); });
+    }
+
+    static boolean waste(Level l) { return l.dimension().identifier().equals(Identifier.fromNamespaceAndPath(UraniumBosses.MODID, "radioactivewasteland")); }
+
+    /** L'assemblage de la porte ne se casse pas : les autres joueurs en ont besoin. Ailleurs (anciens mondes), il reste un bloc normal. */
+    @SubscribeEvent
+    public static void onBreakAltar(net.neoforged.neoforge.event.level.block.BreakBlockEvent e) {
+        if (!(e.getLevel() instanceof ServerLevel l) || !waste(l) || e.getPlayer() == null || e.getPlayer().isCreative()) return;
+        if (!BuiltInRegistries.BLOCK.getKey(l.getBlockState(e.getPos()).getBlock()).getPath().equals(ASSEMBLY) || gate(l, e.getPos()) == null) return;
+        e.setCanceled(true);
+        if (e.getPlayer() instanceof ServerPlayer p) say(p, "It only answers here. Leave it where it is.");
+    }
+
+    /** Pres d'une porte : un battement, une lueur dans l'anneau, et son nom la premiere fois. */
+    @SubscribeEvent
+    public static void onGate(LevelTickEvent.Post e) {
+        if (!(e.getLevel() instanceof ServerLevel l) || l.getGameTime() % 60 != 0 || !waste(l)) return;
+        java.util.Set<BlockPos> done = new java.util.HashSet<>();
+        for (ServerPlayer p : l.players()) {
+            StructureStart g = gate(l, p.blockPosition());
+            if (g == null) continue;
+            BlockPos m = g.getBoundingBox().getCenter();
+            if (!p.getPersistentData().getBooleanOr(SEEN, false)) {
+                p.getPersistentData().putBoolean(SEEN, true);
+                p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(15, 60, 20));
+                p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal("Somebody left the halves apart").withStyle(ChatFormatting.AQUA)));
+                p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal("The Gate to Ground Zero")));
+            }
+            if (!done.add(m)) continue;
+            BlockPos altar = altar(l, g);
+            if (altar == null) continue;
+            Vec3 o = ring(l, g, altar);
+            UraniumBosses.sound(l, o, "block.beacon.ambient", 3, 0.5f);
+            UraniumBosses.fx(l, UraniumBosses.IMPLODE, o, 6, 0, 0, 40, UraniumRufus.BLUE);
+            UraniumBosses.fx(l, UraniumBosses.SPHERE, o, 1.2, 2.2, 0, 40, UraniumRufus.BLUE);
+        }
+    }
+
+    static BlockPos altar(ServerLevel l, StructureStart g) {
+        BlockPos m = g.getBoundingBox().getCenter();
+        for (int y = g.getBoundingBox().minY(); y <= g.getBoundingBox().maxY(); y++) { BlockPos q = new BlockPos(m.getX(), y, m.getZ()); if (BuiltInRegistries.BLOCK.getKey(l.getBlockState(q).getBlock()).getPath().equals(ASSEMBLY)) return q; }
+        return null;
+    }
+
+    static final String[] WINDS = {"south", "south-west", "west", "north-west", "north", "north-east", "east", "south-east"};
+
+    /** Oeil critique : une trainee bleue file vers la porte la plus proche. Reutilisable, 4 secondes de repos. */
+    @SubscribeEvent
+    public static void onEye(PlayerInteractEvent.RightClickItem e) {
+        if (!UraniumBosses.holds(e.getItemStack(), EYE) || e.getEntity().getCooldowns().isOnCooldown(e.getItemStack())) return;
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.SUCCESS);
+        if (!(e.getLevel() instanceof ServerLevel l) || !(e.getEntity() instanceof ServerPlayer p)) return;
+        p.getCooldowns().addCooldown(e.getItemStack(), 80);
+        p.swing(e.getHand(), true);
+        if (!waste(l)) { say(p, "It sees nothing here. It only looks around in the Wasteland."); return; }
+        BlockPos at = l.findNearestMapStructure(GATES, p.blockPosition(), REACH, false);
+        if (at == null) { say(p, "It cannot find any gate."); return; }
+        Vec3 d = new Vec3(at.getX() + 0.5 - p.getX(), 0, at.getZ() + 0.5 - p.getZ());
+        Vec3 eye = p.getEyePosition();
+        int far = (int) Math.round(d.length());
+        if (far < 36) {
+            UraniumBosses.fx(l, UraniumBosses.RAYS, eye.add(p.getLookAngle()), 3, 0, 0, 24, UraniumRufus.BLUE);
+            UraniumBosses.sound(l, eye, "block.beacon.activate", 1.4f, 1.6f);
+            p.sendOverlayMessage(Component.literal("The gate is right here.").withStyle(ChatFormatting.AQUA));
+            return;
+        }
+        Vec3 v = d.normalize().scale(1.5).add(0, 0.28, 0), from = eye.add(d.normalize().scale(0.8));
+        UraniumBosses.fx(l, UraniumBosses.QUILL, from, v.x, v.y, v.z, 34, UraniumRufus.BLUE);
+        UraniumBosses.fx(l, UraniumBosses.RING, p.position().add(0, 0.1, 0), 0.4, 3, 0.5, 10, UraniumRufus.BLUE);
+        for (int i = 0; i < 34; i++) { int k = i; UraniumBosses.later(i + 1, () -> { Vec3 q = from.add(v.scale(k)); l.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, true, true, q.x, q.y, q.z, 5, 0.15, 0.15, 0.15, 0.01); l.sendParticles(net.minecraft.core.particles.ParticleTypes.GLOW, true, true, q.x, q.y, q.z, 2, 0.1, 0.1, 0.1, 0); }); }
+        UraniumBosses.sound(l, eye, "entity.ender_eye.launch", 1.4f, 0.7f);
+        UraniumBosses.sound(l, eye, "block.amethyst_block.resonate", 1.4f, 1.3f);
+        String wind = WINDS[Math.floorMod((int) Math.round(Math.toDegrees(Math.atan2(-d.x, d.z)) / 45), 8)];
+        p.sendOverlayMessage(Component.literal("Gate to Ground Zero: " + far + " blocks, " + wind).withStyle(ChatFormatting.AQUA));
     }
 
     static void say(ServerPlayer p, String s) { p.sendOverlayMessage(Component.literal(s).withStyle(ChatFormatting.RED)); }

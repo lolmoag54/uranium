@@ -451,6 +451,22 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> HALO_OF_TRINITY;
 	public static final DeferredItem<Item> WINGS_OF_URIEL;
 	public static final DeferredItem<Item> TRINITITE;
+	public static final DeferredItem<Item> DISC_YLEM;
+	public static final DeferredItem<Item> GENESIS_ALTAR;
+	public static final DeferredItem<Item> URIEL_ESSENCE;
+	public static final DeferredItem<Item> CRITICAL_EYE;
+	public static final DeferredItem<Item> HORIZON_KEY;
+	public static final DeferredItem<Item> RUFUS_ESSENCE;
+	public static final DeferredItem<Item> ORLOGAR_ESSENCE;
+	public static final DeferredItem<Item> SINGULARITY_SEED;
+	public static final DeferredItem<Item> YLEM_SPAWN_EGG;
+	public static final DeferredItem<Item> DONAR_ESSENCE;
+	public static final DeferredItem<Item> VAELKOR_ESSENCE;
+	public static final DeferredItem<Item> AXIS_BLADE;
+	public static final DeferredItem<Item> PRIMORDIAL_QUINTESSENCE;
+	public static final DeferredItem<Item> VESPER_ESSENCE;
+	public static final DeferredItem<Item> YLEM_TROPHY;
+	public static final DeferredItem<Item> HORIZON_FRAME;
 	static {
 		RADIUMELECTROLYZER = block(UraniumModBlocks.RADIUMELECTROLYZER);
 		RADIUM_ARMOR_HELMET = register("radium_armor_helmet", RadiumArmorItem.Helmet::new);
@@ -877,6 +893,22 @@ public class UraniumModItems {
 		HALO_OF_TRINITY = register("halo_of_trinity", HaloOfTrinityItem::new);
 		WINGS_OF_URIEL = register("wings_of_uriel", WingsOfUrielItem::new);
 		TRINITITE = block(UraniumModBlocks.TRINITITE);
+		DISC_YLEM = register("disc_ylem", DiscYlemItem::new);
+		GENESIS_ALTAR = register("genesis_altar", GenesisAltarBlock.Item::new);
+		URIEL_ESSENCE = register("uriel_essence", UrielEssenceItem::new);
+		CRITICAL_EYE = register("critical_eye", CriticalEyeItem::new);
+		HORIZON_KEY = register("horizon_key", HorizonKeyItem::new);
+		RUFUS_ESSENCE = register("rufus_essence", RufusEssenceItem::new);
+		ORLOGAR_ESSENCE = register("orlogar_essence", OrlogarEssenceItem::new);
+		SINGULARITY_SEED = register("singularity_seed", SingularitySeedItem::new);
+		YLEM_SPAWN_EGG = register("ylem_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(UraniumModEntities.YLEM.get())));
+		DONAR_ESSENCE = register("donar_essence", DonarEssenceItem::new);
+		VAELKOR_ESSENCE = register("vaelkor_essence", VaelkorEssenceItem::new);
+		AXIS_BLADE = register("axis_blade", AxisBladeItem::new);
+		PRIMORDIAL_QUINTESSENCE = register("primordial_quintessence", PrimordialQuintessenceItem::new);
+		VESPER_ESSENCE = register("vesper_essence", VesperEssenceItem::new);
+		YLEM_TROPHY = register("ylem_trophy", YlemTrophyBlock.Item::new);
+		HORIZON_FRAME = register("horizon_frame", HorizonFrameBlock.Item::new);
 	}
 
 	// Start of user code block custom items

@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "uranium:block/turbine_power_port",
+    "up": "uranium:block/turbine_power_port",
+    "north": "uranium:block/turbine_power_port",
+    "east": "uranium:block/turbine_power_port",
+    "south": "uranium:block/turbine_power_port",
+    "west": "uranium:block/turbine_power_port",
+    "particle": "uranium:block/turbine_power_port"
+  }
+}

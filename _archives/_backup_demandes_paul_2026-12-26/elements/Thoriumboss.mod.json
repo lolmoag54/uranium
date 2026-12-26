@@ -1,0 +1,300 @@
+{
+  "_fv": 89,
+  "_type": "livingentity",
+  "definition": {
+    "mobName": "Donar, the Thorium Thunderer",
+    "mobLabel": "",
+    "mobModelName": "ModelThunderer",
+    "mobModelTexture": "thunderer.png",
+    "transparentModelCondition": {
+      "fixedValue": false,
+      "name": "ThoriumbossShade"
+    },
+    "isShakingCondition": {
+      "fixedValue": false
+    },
+    "solidBoundingBox": {
+      "fixedValue": false
+    },
+    "visualScale": {
+      "fixedValue": 1.0
+    },
+    "boundingBoxScale": {
+      "fixedValue": 1.0
+    },
+    "modelLayers": [
+      {
+        "model": "Default",
+        "texture": "thunderer_glow.png",
+        "disableHurtOverlay": true,
+        "glow": true,
+        "condition": "DonarPhaseOne"
+      },
+      {
+        "model": "Default",
+        "texture": "thunderer_glow_storm.png",
+        "disableHurtOverlay": true,
+        "glow": true,
+        "condition": "DonarPhaseTwo"
+      }
+    ],
+    "animations": [
+      {
+        "animation": "CUSTOM:ThundererAnimation.aura",
+        "speed": 1.0,
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:ThundererAnimation.storm_aura",
+        "speed": 1.0,
+        "condition": "DonarPhaseTwo",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:ThundererAnimation.idle",
+        "speed": 1.0,
+        "condition": "DonarIdle",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:ThundererAnimation.walk",
+        "speed": 1.0,
+        "walking": true,
+        "amplitude": 1.6
+      },
+      {
+        "animation": "CUSTOM:ThundererHammerAnimation.attack_combo",
+        "speed": 1.0,
+        "condition": "DonarAttackCombo",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:ThundererHammerAnimation.attack_throw",
+        "speed": 1.0,
+        "condition": "DonarAttackThrow",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:ThundererHammerAnimation.attack_leap",
+        "speed": 1.0,
+        "condition": "DonarAttackLeap",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:ThundererStormAnimation.attack_bolts",
+        "speed": 1.0,
+        "condition": "DonarAttackBolts",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:ThundererSkyAnimation.attack_rods",
+        "speed": 1.0,
+        "condition": "DonarAttackRods",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:ThundererStormAnimation.attack_spin",
+        "speed": 1.0,
+        "condition": "DonarAttackSpin",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:ThundererSkyAnimation.attack_storm",
+        "speed": 1.0,
+        "condition": "DonarAttackStorm",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:ThundererHammerAnimation.attack_clap",
+        "speed": 1.0,
+        "condition": "DonarAttackClap",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:ThundererHammerAnimation.dash",
+        "speed": 1.0,
+        "condition": "DonarDash",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:ThundererSceneAnimation.phase_storm",
+        "speed": 1.0,
+        "condition": "DonarPhaseChange",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:ThundererSceneAnimation.stagger",
+        "speed": 1.0,
+        "condition": "DonarStagger",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:ThundererSceneAnimation.intro",
+        "speed": 1.0,
+        "condition": "DonarIntro",
+        "walking": false,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:ThundererSceneAnimation.death",
+        "speed": 1.0,
+        "condition": "DonarDeath",
+        "walking": false,
+        "amplitude": 1.0
+      }
+    ],
+    "modelWidth": 2.0,
+    "modelHeight": 4.6,
+    "modelShadowSize": 1.5,
+    "mountedYOffset": 0.0,
+    "hasSpawnEgg": true,
+    "spawnEggBaseColor": {
+      "value": -1,
+      "falpha": 0.0
+    },
+    "spawnEggDotColor": {
+      "value": -1,
+      "falpha": 0.0
+    },
+    "spawnEggTexture": "donar_spawn_egg",
+    "creativeTabs": [
+      "CUSTOM:Creaturescreativetab"
+    ],
+    "isBoss": true,
+    "bossBarColor": "GREEN",
+    "bossBarType": "PROGRESS",
+    "equipmentMainHand": "",
+    "equipmentOffHand": "",
+    "equipmentHelmet": "",
+    "equipmentBody": "",
+    "equipmentLeggings": "",
+    "equipmentBoots": "",
+    "mobBehaviourType": "Mob",
+    "mobCreatureType": "UNDEFINED",
+    "attackStrength": 12,
+    "attackKnockback": 0.0,
+    "knockbackResistance": 1.0,
+    "movementSpeed": 0.29,
+    "stepHeight": 1.25,
+    "armorBaseValue": 0.0,
+    "trackingRange": 96,
+    "followRange": 64,
+    "health": 450,
+    "xpAmount": 0,
+    "waterMob": false,
+    "breatheUnderwater": {
+      "fixedValue": true
+    },
+    "pushedByFluids": {
+      "fixedValue": false
+    },
+    "flyingMob": false,
+    "inventorySize": 9,
+    "inventoryStackSize": 99,
+    "disableCollisions": false,
+    "ridable": false,
+    "canControlForward": false,
+    "canControlStrafe": false,
+    "immuneToFire": true,
+    "immuneToArrows": false,
+    "immuneToFallDamage": true,
+    "immuneToCactus": true,
+    "immuneToDrowning": true,
+    "immuneToLightning": true,
+    "immuneToPotions": false,
+    "immuneToPlayer": false,
+    "immuneToExplosion": false,
+    "immuneToTrident": false,
+    "immuneToAnvil": false,
+    "immuneToWither": true,
+    "immuneToDragonBreath": false,
+    "mobDrop": "",
+    "livingSound": "",
+    "hurtSound": "entity.iron_golem.damage",
+    "deathSound": "entity.generic.death",
+    "stepSound": "entity.iron_golem.step",
+    "raidCelebrationSound": "",
+    "entityDataEntries": [
+      {
+        "min": -2147483648,
+        "max": 2147483647,
+        "name": "dying",
+        "type": "integer",
+        "value": 0
+      },
+      {
+        "name": "mort",
+        "type": "logic",
+        "value": false
+      },
+      {
+        "min": -2147483648,
+        "max": 2147483647,
+        "name": "attack",
+        "type": "integer",
+        "value": 0
+      },
+      {
+        "min": -2147483648,
+        "max": 2147483647,
+        "name": "phase",
+        "type": "integer",
+        "value": 0
+      },
+      {
+        "min": -2147483648,
+        "max": 2147483647,
+        "name": "poise",
+        "type": "integer",
+        "value": 0
+      }
+    ],
+    "hasAI": true,
+    "aiBase": "(none)",
+    "aixml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"aitasks_container\" deletable=\"false\" x=\"40\" y=\"40\"></block></xml>",
+    "breedable": false,
+    "tameable": false,
+    "breedTriggerItems": [],
+    "ranged": false,
+    "rangedAttackItem": "",
+    "rangedItemType": "Default item",
+    "rangedAttackInterval": 20,
+    "rangedAttackRadius": 10.0,
+    "spawnThisMob": false,
+    "doesDespawnWhenIdle": false,
+    "spawningProbability": 20,
+    "mobSpawningType": "monster",
+    "minNumberOfMobsPerGroup": 4,
+    "maxNumberOfMobsPerGroup": 4,
+    "restrictionBiomes": [],
+    "spawnInDungeons": false,
+    "raidSpawnsCount": [
+      4,
+      3,
+      3,
+      4,
+      4,
+      4,
+      2
+    ],
+    "sensitiveToVibration": false,
+    "vibrationalEvents": [],
+    "vibrationSensitivityRadius": {
+      "fixedValue": 7.0
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "ddd"
+  ],
+  "key": {
+    "a": "minecraft:iron_ingot",
+    "b": "minecraft:glass",
+    "c": "minecraft:furnace",
+    "d": "minecraft:bricks"
+  },
+  "result": {
+    "id": "uranium:precipitationdryer",
+    "count": 1
+  }
+}

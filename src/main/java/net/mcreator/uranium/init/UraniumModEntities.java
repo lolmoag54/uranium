@@ -26,23 +26,23 @@ public class UraniumModEntities {
 	public static final DeferredHolder<EntityType<?>, EntityType<SporeMotherEntity>> SPORE_MOTHER = register("spore_mother",
 			EntityType.Builder.<SporeMotherEntity>of(SporeMotherEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3)
 
-					.notInPeaceful().sized(2f, 3.7f));
+					.notInPeaceful().sized(2.9f, 5.6f));
 	public static final DeferredHolder<EntityType<?>, EntityType<CrucibleEntity>> CRUCIBLE = register("crucible",
 			EntityType.Builder.<CrucibleEntity>of(CrucibleEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3).fireImmune()
 
-					.notInPeaceful().sized(2.3f, 2.9f));
+					.notInPeaceful().sized(3.2f, 4.3f));
 	public static final DeferredHolder<EntityType<?>, EntityType<GlassWidowEntity>> GLASS_WIDOW = register("glass_widow",
 			EntityType.Builder.<GlassWidowEntity>of(GlassWidowEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3)
 
-					.notInPeaceful().sized(2.2f, 2.2f));
+					.notInPeaceful().sized(3f, 4.4f));
 	public static final DeferredHolder<EntityType<?>, EntityType<DosimetristEntity>> DOSIMETRIST = register("dosimetrist",
 			EntityType.Builder.<DosimetristEntity>of(DosimetristEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3)
 
-					.notInPeaceful().sized(0.9f, 3f));
+					.notInPeaceful().sized(1.5f, 5.4f));
 	public static final DeferredHolder<EntityType<?>, EntityType<TurbineWardenEntity>> TURBINE_WARDEN = register("turbine_warden",
 			EntityType.Builder.<TurbineWardenEntity>of(TurbineWardenEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3)
 
-					.notInPeaceful().sized(1.9f, 3.4f));
+					.notInPeaceful().sized(2.8f, 5.3f));
 	public static final DeferredHolder<EntityType<?>, EntityType<PoissonchatteEntity>> POISSONCHATTE = register("poissonchatte",
 			EntityType.Builder.<PoissonchatteEntity>of(PoissonchatteEntity::new, MobCategory.WATER_AMBIENT).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).fireImmune()
 
@@ -126,7 +126,7 @@ public class UraniumModEntities {
 	public static final DeferredHolder<EntityType<?>, EntityType<SporePufferEntity>> SPORE_PUFFER = register("spore_puffer",
 			EntityType.Builder.<SporePufferEntity>of(SporePufferEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
 
-					.notInPeaceful().sized(0.8f, 0.85f));
+					.notInPeaceful().sized(1.1f, 1.15f));
 	public static final DeferredHolder<EntityType<?>, EntityType<BoneSeekerEntity>> BONE_SEEKER = register("bone_seeker",
 			EntityType.Builder.<BoneSeekerEntity>of(BoneSeekerEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
 
@@ -233,6 +233,10 @@ public class UraniumModEntities {
 					.notInPeaceful().sized(1f, 0.85f));
 	public static final DeferredHolder<EntityType<?>, EntityType<UrielEntity>> URIEL = register("uriel",
 			EntityType.Builder.<UrielEntity>of(UrielEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(3).fireImmune().ridingOffset(-0.6f).notInPeaceful().sized(2.2f, 6.2f));
+	public static final DeferredHolder<EntityType<?>, EntityType<YlemEntity>> YLEM = register("ylem",
+			EntityType.Builder.<YlemEntity>of(YlemEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3).fireImmune()
+
+					.notInPeaceful().sized(3.4f, 9.5f));
 
 	// Start of user code block custom entities
 	// End of user code block custom entities
@@ -295,6 +299,7 @@ public class UraniumModEntities {
 		RadonWraithEntity.init(event);
 		SlagMoleEntity.init(event);
 		UrielEntity.init(event);
+		YlemEntity.init(event);
 	}
 
 	@SubscribeEvent
@@ -352,5 +357,6 @@ public class UraniumModEntities {
 		event.put(RADON_WRAITH.get(), RadonWraithEntity.createAttributes().build());
 		event.put(SLAG_MOLE.get(), SlagMoleEntity.createAttributes().build());
 		event.put(URIEL.get(), UrielEntity.createAttributes().build());
+		event.put(YLEM.get(), YlemEntity.createAttributes().build());
 	}
 }

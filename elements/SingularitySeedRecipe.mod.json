@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:Lingotdeplomb"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:Lingotdeplomb",
+      "CUSTOM:Zicronium",
+      "CUSTOM:Thoriumingot",
+      "CUSTOM:Enricheduranium",
+      "CUSTOM:PrimordialQuintessence",
+      "CUSTOM:Bismuthingot",
+      "CUSTOM:Isolatedradiumingot",
+      "CUSTOM:Poloniumingot",
+      "CUSTOM:Plutoniumingot"
+    ],
+    "recipeReturnStack": "CUSTOM:SingularitySeed",
+    "name": "singularity_seed_recipe",
+    "namespace": "mod"
+  }
+}

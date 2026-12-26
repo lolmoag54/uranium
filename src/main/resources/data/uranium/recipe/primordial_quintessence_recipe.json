@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "ddd",
+    "efg"
+  ],
+  "key": {
+    "a": "uranium:deleted_mod_element",
+    "b": "uranium:deleted_mod_element",
+    "c": "uranium:deleted_mod_element",
+    "d": "uranium:steel",
+    "e": "uranium:deleted_mod_element",
+    "f": "uranium:rufus_essence",
+    "g": "uranium:uriel_essence"
+  },
+  "result": {
+    "id": "uranium:deleted_mod_element",
+    "count": 1
+  }
+}

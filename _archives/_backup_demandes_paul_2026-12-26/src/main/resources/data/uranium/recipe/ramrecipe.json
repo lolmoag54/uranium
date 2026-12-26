@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bbb",
+    "aaa"
+  ],
+  "key": {
+    "a": "uranium:steel",
+    "b": "uranium:dram"
+  },
+  "result": {
+    "id": "uranium:random_acces_memory",
+    "count": 1
+  }
+}

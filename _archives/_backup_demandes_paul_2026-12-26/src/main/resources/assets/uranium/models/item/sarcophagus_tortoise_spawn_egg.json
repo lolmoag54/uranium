@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "uranium:item/sarcophagus_tortoise_spawn_egg"
+  }
+}
