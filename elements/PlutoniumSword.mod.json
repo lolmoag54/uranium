@@ -1,0 +1,38 @@
+{
+  "_fv": 89,
+  "_type": "tool",
+  "definition": {
+    "toolType": "Sword",
+    "renderType": 1,
+    "blockingRenderType": 0,
+    "texture": "plutonium_sword",
+    "customModelName": "plutonium_sword:default",
+    "blockingModelName": "Normal blocking",
+    "guiTexture": "plutonium_sword",
+    "name": "Plutonium Sword",
+    "rarity": "COMMON",
+    "specialInformation": {
+      "fixedValue": []
+    },
+    "creativeTabs": [
+      "CUSTOM:Polonium"
+    ],
+    "efficiency": 39,
+    "attackSpeed": 1.6,
+    "enchantability": 65,
+    "damageVsEntity": 35,
+    "usageCount": 8900,
+    "glowCondition": {
+      "fixedValue": false
+    },
+    "repairItems": [
+      "CUSTOM:Plutoniumingot"
+    ],
+    "immuneToFire": false,
+    "blockDropsTier": "NETHERITE",
+    "blocksAffected": [],
+    "attributeModifiers": [],
+    "stayInGridWhenCrafting": false,
+    "damageOnCrafting": false
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "plutonium_axe",
+        "particle": "plutonium_axe"
+      }
+    }
+  }
+}

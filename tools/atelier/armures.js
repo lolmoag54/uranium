@@ -1,8 +1,8 @@
-// Armures portees en 3D : thorium, uranium, combinaison isolee (uranium enrichi), polonium, combinaison anti-radiation. Meme procede que radium.js. MCreator FERME.
-// node tools/atelier/armures.js [dossier d'apercus] [apercu]     « apercu » : dessine les planches sans toucher aux elements.
+// Armures portees en 3D : thorium, uranium, combinaison isolee (uranium enrichi), polonium, plutonium, combinaison anti-radiation. Meme procede que radium.js. MCreator FERME.
+// node tools/atelier/armures.js [dossier d'apercus] [apercu] [jeu]     « apercu » : dessine les planches sans toucher aux elements ; « jeu » : une seule armure (sinon les textures peintes des autres seraient ecrasees).
 // Textures de travail dans textures/entities/<nom>_armor.png, a peindre par Paul (zones : gabarit _uv.png dans le dossier d'apercus). Les anciennes *_layer_1/2.png restent en place.
 const mc = require('./mc.js'), { hex, mul, mix, h2, vn, sheet, Img } = require('./art.js'), { box, part, unwrap, modelJava, settle, M } = require('./mob.js'), { render, mobQuads } = require('./view.js'), { A, J } = mc;
-const DRY = process.argv[3] === 'apercu', DIR = process.argv[2];
+const DRY = process.argv[3] === 'apercu', DIR = process.argv[2], ONLY = process.argv[4], { cells } = require('./art.js');
 
 // ------------------------------------------------------------------ matieres communes
 const edge = (x, y, w, h) => Math.min(x, y, w - 1 - x, h - 1 - y), wearing = (c, x, y, w, h, s) => { const n = vn(x / 4, y / 5, s); return n > .74 ? mix(c, hex('#1a1c20'), .45) : h2(x, y, s) > .984 ? mix(c, [235, 240, 245], .4) : c; };
@@ -74,6 +74,20 @@ const SETS = {};
     ...arms(b => [b(-3, -2, -2, 4, 12, 4, night, { g: .84 }), b(-5.2, -4.6, -3, 5, 3, 6, line), b(-6.4, -6.6, -2.2, 2, 5, 4, hull), b(-7.2, -9.4, -1.4, 1, 5, 2, silver), b(-7.3, -10.4, -.9, 1, 1, 1, glow), b(-5.6, -1.6, -2.4, 3, 2, 5, hull), b(-4.4, 3.6, -2.8, 5, 5, 6, hull), b(-5.6, 1.4, -1, 1, 9, 2, silver), b(-6, 4, -.5, 1, 5, 1, glow)]),
     ...legs(b => [b(-2, 0, -2, 4, 12, 4, night, { g: .46 }), b(-3.2, 0, -2.6, 2, 8, 5, line), b(-1.8, 2, -3.4, 4, 6, 1, hull), b(-.6, 3.6, -4, 1, 5, 1, silver), b(-3.8, 5, -.6, 1, 2, 1, glow)]),
     ...boots(b => [b(-2, 8, -2, 4, 4, 4, night, { g: .9 }), b(-2.6, 6, -3.4, 5, 3, 2, hull), b(-2.2, 10.6, -5.4, 4, 2, 3, silver), b(-.6, 9.4, -6, 1, 2, 3, hull), b(-3.6, 7.4, .6, 1, 4, 3, silver), b(-3.9, 8, 1.4, 1, 1, 1, glow)])] }; }
+// ================================================================== PLUTONIUM : la fin du monde. Blindage de charbon fissure, coeur critique sur la poitrine, radiateurs et conduits de chaleur dans le dos.
+{ const P = '#ff6a4d', glow = M.glow(P), hull = metal('#4a4442'), coal = metal('#26252a'), ash = metal('#8a827d'), rod = cell(P), pipe = bands('#6e3a2c', '#3a2a28', 4);
+  const crack = (x, y, w, h, s) => { const [e] = cells(x / 8, y / 8, s), k = Math.max(0, 1 - e / .13); return k > .1 ? [...mix(hex('#b82f16'), hex('#ffd9a0'), k * k), 1] : [...mul(hex('#2d2b30'), (.7 + .6 * vn(x / 3, y / 3, s)) * (edge(x, y, w, h) === 0 ? 1.25 : 1)), 0]; };
+  SETS.plutonium = { el: 'PlutoniumArmor', reg: 'plutonium_armor', title: 'Plutonium', parts: [
+    helmet([box(-4, -8, -4, 8, 8, 8, coal, { g: 1 }), box(-5.6, -9.2, -5.8, 11, 3, 5, hull), box(-2, -10.4, -5, 4, 2, 10, crack), box(-4.4, -5.8, -5.9, 9, 2, 1, coal, { faces: { north: visor('#fff1da', P) } }), // calotte, arcade, crete fissuree, fente
+      box(-3, -3.2, -6.8, 6, 4, 3, hull, { faces: { north: grille } }), ...both(2.9, -3.6, -6, 2, 4, 3, ash), box(-1, -2.4, -7.3, 2, 2, 1, glow), // muselière et sa braise
+      ...both(5, -8, -2.4, 1, 6, 6, hull), ...both(5.8, -11, -1.6, 1, 8, 2, ash), ...both(5.8, -13, 1.2, 1, 10, 2, ash), ...both(6, -14, 1.7, 1, 1, 1, glow), box(-3.4, -7, 4.8, 7, 6, 1, crack)]), // deux ailettes par tempe
+    body([box(-4, 0, -2, 8, 12, 4, coal, { g: 1 }), ...both(.2, .4, -4.8, 5, 6, 2, hull), box(-3, .8, -5.6, 6, 6, 2, ash), box(-2, 1.8, -6.3, 4, 4, 2, coal, { faces: { north: lens('#ffe9c4', P) } }), // coeur critique
+      box(-4.6, 6.8, -4.2, 9, 2, 2, crack), box(-3.6, 9.2, -3.8, 7, 2, 1, hull), box(-4.8, 10.8, -3.3, 10, 2, 7, ash), box(-6, -2.2, -4.4, 12, 3, 9, hull), box(-5.4, -2.8, -3.6, 11, 1, 7, coal),
+      box(-3.6, .6, 2.8, 7, 9, 2, crack), ...[-4.2, -2.2, -.5, 1.2, 3.2].map((x, i) => box(x, -3 + Math.abs(i - 2) * 1.4, 4.4, 1, 13 - Math.abs(i - 2) * 2, 3 + (i % 2 ? 0 : 1), ash)), ...both(4.2, -4, 3, 2, 7, 2, pipe), ...both(4.6, -5.2, 3.4, 1, 2, 1, glow)]), // radiateur dorsal, deux cheminees
+    ...arms(b => [b(-3, -2, -2, 4, 12, 4, coal, { g: .92 }), b(-6.6, -5, -4.2, 7, 4, 8, hull), b(-7, -1.8, -4.4, 6, 2, 9, crack), b(-7.2, -4, -1.6, 1, 2, 3, rod), ...[-3.2, -.6, 2].map(z => b(-5.6, -8, z, 4, 4, 1, ash)), // epauliere a ailettes
+      b(-5, 3.2, -3.4, 5, 6, 7, hull), b(-5.7, 4.2, -1.6, 1, 4, 3, rod), b(-5.2, 8.6, -3.6, 6, 1, 7, ash), b(-4.4, .8, -3, 4, 2, 6, pipe)]),
+    ...legs(b => [b(-2, 0, -2, 4, 12, 4, coal, { g: .5 }), b(-3.9, .2, -3.1, 3, 7, 6, hull), b(-4.3, 1.4, -1.6, 1, 4, 3, crack), b(-1.8, .8, -3.6, 4, 4, 1, crack), b(-2.5, 5, -4.2, 5, 3, 2, ash), b(-1, 5.8, -4.8, 2, 1, 1, glow)]),
+    ...boots(b => [b(-2, 8, -2, 4, 4, 4, coal, { g: 1 }), b(-3.3, 6.8, -3.3, 6, 2, 7, hull), b(-3, 10.2, -5.4, 6, 2, 9, ash), b(-2.2, 9, -5, 4, 1, 2, crack), b(-4, 7.6, -.6, 1, 4, 2, ash), b(-1, 8.9, 3, 2, 2, 1, glow)])] }; }
 // ================================================================== ANTI-RADIATION : toile jaune, grande vitre, deux cartouches, bouteille d'air. Un vetement, pas une cuirasse.
 { const Y = '#e8b04a', suit = fabric(Y), fold = fabric('#c98f31', 6), rubber = metal('#25282c'), tape = metal('#c9ced4'), tank = bands('#d9dde1', '#c0372b', 12);
   SETS.hazmat = { el: 'HazmatSuit', reg: 'hazmat_suit', title: 'Hazmat', parts: [
@@ -88,7 +102,9 @@ const SETS = {};
 // ------------------------------------------------------------------ export : modele, texture, enregistrement, element
 const PIECES = [['helmet', { head: 'helmet' }], ['chestplate', { body: 'body', left_arm: 'left_arm', right_arm: 'right_arm' }], ['leggings', { left_leg: 'left_leg', right_leg: 'right_leg' }], ['boots', { left_leg: 'left_boot', right_leg: 'right_boot' }]];
 const W = 128, BOARD = [];
+if (ONLY && !SETS[ONLY]) throw new Error('jeu inconnu : ' + ONLY);
 for (const [key, s] of Object.entries(SETS)) {
+  if (ONLY && key !== ONLY) continue;
   settle(s.parts, .05);
   const name = s.title + 'Armor', cls = 'Model' + name, tex = `${key}_armor.png`, { H, im } = unwrap(s.parts, W);
   for (const [n, yaw] of [['face', 205], ['dos', 25]]) BOARD.push([`${key} ${n}`, render(mobQuads(s.parts, im), { yaw, pitch: 12, w: 420, h: 520 })]);
@@ -148,4 +164,4 @@ ${PIECES.map(([suf, p]) => `		event.registerItem(new IClientItemExtensions() {
   const f = `elements/${s.el}.mod.json`, o = JSON.parse(mc.read(f)); Object.assign(o.definition, { helmetModelName: cls, helmetModelPart: 'helmet', helmetModelTexture: tex, bodyModelName: cls, bodyModelPart: 'body', armsModelPartL: 'left_arm', armsModelPartR: 'right_arm', bodyModelTexture: tex, leggingsModelName: cls, leggingsModelPartL: 'left_leg', leggingsModelPartR: 'right_leg', leggingsModelTexture: tex, bootsModelName: cls, bootsModelPartL: 'left_boot', bootsModelPartR: 'right_boot', bootsModelTexture: tex }); mc.json(f, o);
   console.log(name, s.parts.reduce((n, p) => n + p.boxes.length, 0), 'cubes, texture', W * 2, 'x', H * 2);
 }
-if (DIR) sheet(BOARD, `${DIR}/armures_3d.png`, { cols: 4, cell: 430 });
+if (DIR) sheet(BOARD, `${DIR}/${ONLY ? ONLY + '_armure' : 'armures'}_3d.png`, { cols: 4, cell: 430 });

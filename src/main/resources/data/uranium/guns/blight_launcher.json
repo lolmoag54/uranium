@@ -1,0 +1,78 @@
+{
+  "ammo": "spore_shell",
+  "magazine": 4,
+  "mode": "semi",
+  "burst": 1,
+  "cooldown": 24,
+  "range": 60,
+  "noise": 64,
+  "damage": {
+    "base": 8,
+    "pellets": 1,
+    "head": 1,
+    "falloff_start": 1,
+    "falloff_min": 1,
+    "penetration": 0
+  },
+  "spread": {
+    "hip": 0.03,
+    "aim": 0.006,
+    "sight": 0.003,
+    "bloom": 0,
+    "bloom_max": 1,
+    "bloom_decay": 0.1,
+    "move": 0.3,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 6,
+    "horizontal": 0.15,
+    "recovery": 0.8
+  },
+  "aim": {
+    "ticks": 6,
+    "zoom": 0.75,
+    "scope": false
+  },
+  "reload": {
+    "type": "shells",
+    "load_at": 16,
+    "ticks": 16,
+    "empty_ticks": 16,
+    "rate": 1,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "physical",
+    "speed": 1.9,
+    "gravity": 0.04
+  },
+  "effect": "spore",
+  "color": "#C8FF7A",
+  "visual": {
+    "flash": 0.8,
+    "flash_color": "#C8FF7A",
+    "smoke": 2,
+    "tracer": "",
+    "tracer_every": 1,
+    "casing": "",
+    "casing_on_reload": false
+  },
+  "sounds": {
+    "fire": "blight_launcher_fire",
+    "reload": "blight_launcher_reload",
+    "reload_empty": "blight_launcher_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "red_dot_sight",
+    "marksman_scope",
+    "vitrified_optic",
+    "heavy_stock",
+    "isotope_module"
+  ]
+}

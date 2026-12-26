@@ -225,3 +225,4 @@ mc.write(sf, JSON.stringify(snd));
 mc.save();
 for (const [id, d] of Object.entries(all)) { const z = Object.entries(d.meshes).flatMap(([n, v]) => v.filter((_, i) => i % 8 === 2)), lo = Math.min(...z), hi = Math.max(...z); console.log(`case ${id.toUpperCase()} -> midZ ${f3((lo + hi) / 2 + .5)} menuZ ${f3(1.16 - .72 * (hi - lo))} sight ${GUNS[id].sight} ; ${Object.values(d.meshes).reduce((n, v) => n + v.length / 32, 0)} faces ; ${JSON.stringify(M2[id])}`); }
 if (process.argv[2]) sheet(board, process.argv[2], { cols: 6, cell: 210 });
+require('child_process').execFileSync(process.execPath, [__dirname + '/guns_data.js'], { stdio: 'inherit' }); // fiches JSON : cree celles qui manquent, controle les autres

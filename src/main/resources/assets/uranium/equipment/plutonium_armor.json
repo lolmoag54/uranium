@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "uranium:plutonium_armor"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "uranium:plutonium_armor"
+      }
+    ]
+  }
+}

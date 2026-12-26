@@ -1,0 +1,73 @@
+{
+  "ammo": "ammo_762",
+  "magazine": 150,
+  "mode": "auto",
+  "burst": 1,
+  "cooldown": 1,
+  "range": 70,
+  "noise": 64,
+  "damage": {
+    "base": 1.8,
+    "pellets": 1,
+    "head": 1.25,
+    "falloff_start": 0.55,
+    "falloff_min": 0.7,
+    "penetration": 1
+  },
+  "spread": {
+    "hip": 0.08,
+    "aim": 0.05,
+    "sight": 0.05,
+    "bloom": 0.02,
+    "bloom_max": 0.6,
+    "bloom_decay": 0.1,
+    "move": 0.5,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 0.25,
+    "horizontal": 0.35,
+    "recovery": 0.3
+  },
+  "aim": {
+    "ticks": 6,
+    "zoom": 0.75,
+    "scope": false
+  },
+  "reload": {
+    "type": "magazine",
+    "load_at": 49,
+    "ticks": 69,
+    "empty_ticks": 90,
+    "rate": 1,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "hitscan"
+  },
+  "effect": "none",
+  "color": "#B45CFF",
+  "visual": {
+    "flash": 0.9,
+    "flash_color": "#ffd28a",
+    "smoke": 1,
+    "tracer": "#ffd08a",
+    "tracer_every": 3,
+    "casing": "ammo_762",
+    "casing_on_reload": false
+  },
+  "sounds": {
+    "fire": "centrifuge_minigun_fire",
+    "reload": "centrifuge_minigun_reload",
+    "reload_empty": "centrifuge_minigun_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "coolant_module",
+    "isotope_module"
+  ]
+}

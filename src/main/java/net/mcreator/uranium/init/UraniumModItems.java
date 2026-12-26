@@ -26,6 +26,15 @@ import java.util.function.Function;
 @EventBusSubscriber
 public class UraniumModItems {
 	public static final DeferredRegister.Items REGISTRY = DeferredRegister.createItems(UraniumMod.MODID);
+	public static final DeferredItem<Item> PLUTONIUM_ARMOR_HELMET;
+	public static final DeferredItem<Item> PLUTONIUM_ARMOR_CHESTPLATE;
+	public static final DeferredItem<Item> PLUTONIUM_ARMOR_LEGGINGS;
+	public static final DeferredItem<Item> PLUTONIUM_ARMOR_BOOTS;
+	public static final DeferredItem<Item> PLUTONIUM_HOE;
+	public static final DeferredItem<Item> PLUTONIUM_SHOVEL;
+	public static final DeferredItem<Item> PLUTONIUM_AXE;
+	public static final DeferredItem<Item> PLUTONIUM_PICKAXE;
+	public static final DeferredItem<Item> PLUTONIUM_SWORD;
 	public static final DeferredItem<Item> CRITICAL_EYE;
 	public static final DeferredItem<Item> DISC_YLEM;
 	public static final DeferredItem<Item> AXIS_BLADE;
@@ -468,6 +477,15 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> WINGS_OF_URIEL;
 	public static final DeferredItem<Item> TRINITITE;
 	static {
+		PLUTONIUM_ARMOR_HELMET = register("plutonium_armor_helmet", PlutoniumArmorItem.Helmet::new);
+		PLUTONIUM_ARMOR_CHESTPLATE = register("plutonium_armor_chestplate", PlutoniumArmorItem.Chestplate::new);
+		PLUTONIUM_ARMOR_LEGGINGS = register("plutonium_armor_leggings", PlutoniumArmorItem.Leggings::new);
+		PLUTONIUM_ARMOR_BOOTS = register("plutonium_armor_boots", PlutoniumArmorItem.Boots::new);
+		PLUTONIUM_HOE = register("plutonium_hoe", PlutoniumHoeItem::new);
+		PLUTONIUM_SHOVEL = register("plutonium_shovel", PlutoniumShovelItem::new);
+		PLUTONIUM_AXE = register("plutonium_axe", PlutoniumAxeItem::new);
+		PLUTONIUM_PICKAXE = register("plutonium_pickaxe", PlutoniumPickaxeItem::new);
+		PLUTONIUM_SWORD = register("plutonium_sword", PlutoniumSwordItem::new);
 		CRITICAL_EYE = register("critical_eye", CriticalEyeItem::new);
 		DISC_YLEM = register("disc_ylem", DiscYlemItem::new);
 		AXIS_BLADE = register("axis_blade", AxisBladeItem::new);

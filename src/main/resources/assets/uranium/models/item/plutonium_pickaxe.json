@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/plutonium_pickaxe",
+  "textures": {
+    "0": "uranium:block/plutonium_pickaxe",
+    "particle": "uranium:item/plutonium_pickaxe"
+  }
+}

@@ -29,6 +29,7 @@ public class UraniumModModels {
 		event.registerLayerDefinition(ModelDrumCrab.LAYER_LOCATION, ModelDrumCrab::createBodyLayer);
 		event.registerLayerDefinition(ModelTripodHen.LAYER_LOCATION, ModelTripodHen::createBodyLayer);
 		event.registerLayerDefinition(ModelElephantFoot.LAYER_LOCATION, ModelElephantFoot::createBodyLayer);
+		event.registerLayerDefinition(ModelPlutoniumArmor.LAYER_LOCATION, ModelPlutoniumArmor::createBodyLayer);
 		event.registerLayerDefinition(ModelSarcophagusTortoise.LAYER_LOCATION, ModelSarcophagusTortoise::createBodyLayer);
 		event.registerLayerDefinition(ModelTritiumFirefly.LAYER_LOCATION, ModelTritiumFirefly::createBodyLayer);
 		event.registerLayerDefinition(ModelRodScorpion.LAYER_LOCATION, ModelRodScorpion::createBodyLayer);

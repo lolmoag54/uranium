@@ -1,0 +1,108 @@
+{
+  "_fv": 89,
+  "_type": "armor",
+  "definition": {
+    "enableHelmet": true,
+    "textureHelmet": "plutonium_helmet",
+    "enableBody": true,
+    "textureBody": "plutonium_chestplate",
+    "enableLeggings": true,
+    "textureLeggings": "plutonium_leggings",
+    "enableBoots": true,
+    "textureBoots": "plutonium_boots",
+    "creativeTabs": [
+      "CUSTOM:Polonium"
+    ],
+    "armorTextureFile": "plutonium",
+    "helmetName": "Plutonium Helmet",
+    "bodyName": "Plutonium Chestplate",
+    "leggingsName": "Plutonium Leggings",
+    "bootsName": "Plutonium Boots",
+    "helmetSpecialInformation": {
+      "fixedValue": []
+    },
+    "bodySpecialInformation": {
+      "fixedValue": []
+    },
+    "leggingsSpecialInformation": {
+      "fixedValue": []
+    },
+    "bootsSpecialInformation": {
+      "fixedValue": []
+    },
+    "helmetModelName": "ModelPlutoniumArmor",
+    "helmetModelPart": "helmet",
+    "helmetModelTexture": "plutonium_armor.png",
+    "bodyModelName": "ModelPlutoniumArmor",
+    "bodyModelPart": "body",
+    "armsModelPartL": "left_arm",
+    "armsModelPartR": "right_arm",
+    "bodyModelTexture": "plutonium_armor.png",
+    "leggingsModelName": "ModelPlutoniumArmor",
+    "leggingsModelPartL": "left_leg",
+    "leggingsModelPartR": "right_leg",
+    "leggingsModelTexture": "plutonium_armor.png",
+    "bootsModelName": "ModelPlutoniumArmor",
+    "bootsModelPartL": "left_boot",
+    "bootsModelPartR": "right_boot",
+    "bootsModelTexture": "plutonium_armor.png",
+    "helmetItemRenderType": 0,
+    "helmetItemCustomModelName": "Normal",
+    "bodyItemRenderType": 0,
+    "bodyItemCustomModelName": "Normal",
+    "leggingsItemRenderType": 0,
+    "leggingsItemCustomModelName": "Normal",
+    "bootsItemRenderType": 0,
+    "bootsItemCustomModelName": "Normal",
+    "helmetTranslucency": false,
+    "bodyTranslucency": false,
+    "leggingsTranslucency": false,
+    "bootsTranslucency": false,
+    "helmetImmuneToFire": false,
+    "bodyImmuneToFire": false,
+    "leggingsImmuneToFire": false,
+    "bootsImmuneToFire": false,
+    "helmetGlowCondition": {
+      "fixedValue": false
+    },
+    "bodyGlowCondition": {
+      "fixedValue": false
+    },
+    "leggingsGlowCondition": {
+      "fixedValue": false
+    },
+    "bootsGlowCondition": {
+      "fixedValue": false
+    },
+    "helmetPiglinNeutral": {
+      "fixedValue": false
+    },
+    "bodyPiglinNeutral": {
+      "fixedValue": false
+    },
+    "leggingsPiglinNeutral": {
+      "fixedValue": false
+    },
+    "bootsPiglinNeutral": {
+      "fixedValue": false
+    },
+    "maxDamage": 163,
+    "damageValueHelmet": 13,
+    "damageValueBody": 35,
+    "damageValueLeggings": 26,
+    "damageValueBoots": 13,
+    "enchantability": 65,
+    "toughness": 13,
+    "knockbackResistance": 0.43,
+    "equipSound": "",
+    "repairItems": [
+      "CUSTOM:Plutoniumingot"
+    ],
+    "rarity": "COMMON",
+    "attributeModifiers": [],
+    "onHelmetTick": "PlutoniumArmorHelmetTick",
+    "onBodyTick": "PlutoniumArmorBodyTick",
+    "onLeggingsTick": "PlutoniumArmorLeggingsTick",
+    "onBootsTick": "PlutoniumArmorBootsTick"
+  }
+}

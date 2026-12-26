@@ -67,6 +67,8 @@ public class TeleporteurSystem {
     public static final int TELEPORT_ENERGY_COST = 10000;
     public static final int MAX_ENERGY = 50000;
     public static final int DISCOVERY_RADIUS = 16;
+    /** Distance maximale entre le joueur et le téléporteur de départ. */
+    public static final int USE_RADIUS = 8;
 
     public static boolean isTeleporteurBlock(BlockState state) {
         Identifier id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
@@ -88,6 +90,7 @@ public class TeleporteurSystem {
         registrar.playToClient(TeleporteurListPayload.TYPE, TeleporteurListPayload.STREAM_CODEC, TeleporteurListPayload::handleClient);
         registrar.playToServer(TeleporteurTeleportPayload.TYPE, TeleporteurTeleportPayload.STREAM_CODEC, TeleporteurTeleportPayload::handleServer);
         registrar.playToServer(TeleporteurRenamePayload.TYPE, TeleporteurRenamePayload.STREAM_CODEC, TeleporteurRenamePayload::handleServer);
+        registrar.playToServer(TeleporteurForgetPayload.TYPE, TeleporteurForgetPayload.STREAM_CODEC, TeleporteurForgetPayload::handleServer);
         registrar.playToServer(TeleporteurRefreshPayload.TYPE, TeleporteurRefreshPayload.STREAM_CODEC, TeleporteurRefreshPayload::handleServer);
     }
 
@@ -124,56 +127,32 @@ public class TeleporteurSystem {
         updateOnProperty(sl, pos, hasSufficientEnergy(sl, pos));
     }
 
-    @SubscribeEvent
+    /** En dernier : une casse refusée par une protection ne doit rien effacer. */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
     public static void onBlockBreak(BreakBlockEvent event) {
         if (!(event.getLevel() instanceof ServerLevel sl)) return;
         if (!isTeleporteurBlock(event.getState())) return;
-        TeleporteurNetwork.unregister(sl, event.getPos());
-        TeleporteurNetwork.forgetPosition(sl.dimension().identifier(), event.getPos());
+        TeleporteurNetwork.purge(sl.dimension(), event.getPos());
     }
 
     @SubscribeEvent
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         Level level = event.getLevel();
-        BlockState state = level.getBlockState(event.getPos());
-        if (!isTeleporteurBlock(state)) return;
-        if (level.isClientSide()) return;
-        if (!(level instanceof ServerLevel sl)) return;
-        if (!(event.getEntity() instanceof ServerPlayer sp)) return;
+        if (!isTeleporteurBlock(level.getBlockState(event.getPos()))) return;
+        if (event.getEntity().isSecondaryUseActive()) return; // accroupi : on peut poser un bloc contre
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.SUCCESS);
+        if (!(level instanceof ServerLevel sl) || !(event.getEntity() instanceof ServerPlayer sp)) return;
 
         BlockPos pos = event.getPos();
         TeleporteurEntry existing = TeleporteurNetwork.findByPos(sl, pos);
         if (existing == null) {
-            String defaultName = "Teleporter_" + pos.getX() + "_" + pos.getY() + "_" + pos.getZ();
-            TeleporteurNetwork.register(sl, pos, defaultName, sp.getUUID());
+            TeleporteurNetwork.register(sl, pos, "Teleporter_" + pos.getX() + "_" + pos.getY() + "_" + pos.getZ(), sp.getUUID());
             existing = TeleporteurNetwork.findByPos(sl, pos);
-        } else if (!sp.getUUID().equals(existing.owner())) {
-            event.setCanceled(true);
-            event.setCancellationResult(InteractionResult.CONSUME);
-            return;
         }
-
-        String name = existing != null ? existing.name() : "?";
-        discoverWithEffect(sp, sl, pos, name);
-
-        if (!consumeStoredEnergy(sl, pos)) {
-            sp.sendSystemMessage(Component.literal("§cEnergie insuffisante"), true);
-            sl.playSound(null, pos, SoundEvents.VILLAGER_NO, SoundSource.PLAYERS, 0.4f, 1.4f);
-            // ✅ Force l'extinction si l'énergie est en dessous du seuil
-            updateOnProperty(sl, pos, false);
-            event.setCanceled(true);
-            event.setCancellationResult(InteractionResult.CONSUME);
-            return;
-        }
-
-        // ✅ Mise à jour IMMÉDIATE de l'état après consommation
-        // (si le joueur vient de consommer les 200 derniers FE, le bloc s'éteint tout de suite)
-        boolean stillPowered = hasSufficientEnergy(sl, pos);
-        updateOnProperty(sl, pos, stillPowered);
-
-        TeleporteurNetwork.sendList(sp, sl, pos);
-        event.setCanceled(true);
-        event.setCancellationResult(InteractionResult.CONSUME);
+        discoverWithEffect(sp, sl, pos, existing.name());
+        updateOnProperty(sl, pos, hasSufficientEnergy(sl, pos));
+        TeleporteurNetwork.sendList(sp, sl, pos); // l'énergie est prise au départ, pas à l'ouverture
     }
 
     /**
@@ -184,13 +163,18 @@ public class TeleporteurSystem {
     public static void onServerTick(ServerTickEvent.Post event) {
         MinecraftServer server = event.getServer();
         if (server.getTickCount() % 10 != 0) return;
+        if (TeleporteurNetwork.dirty) TeleporteurNetwork.save(server);
 
         for (ServerLevel sl : server.getAllLevels()) {
             Map<BlockPos, TeleporteurEntry> map = TeleporteurNetwork.ENTRIES.get(sl.dimension());
             if (map == null || map.isEmpty()) continue;
 
-            for (TeleporteurEntry e : map.values()) {
+            for (TeleporteurEntry e : List.copyOf(map.values())) {
                 if (!sl.isLoaded(e.pos())) continue;
+                if (!isTeleporteurBlock(sl.getBlockState(e.pos()))) { // explosion, /setblock…
+                    TeleporteurNetwork.purge(sl.dimension(), e.pos());
+                    continue;
+                }
                 boolean sufficient = hasSufficientEnergy(sl, e.pos());
                 updateOnProperty(sl, e.pos(), sufficient);
             }
@@ -212,11 +196,9 @@ public class TeleporteurSystem {
         if (map == null) return;
 
         for (TeleporteurEntry e : map.values()) {
-            if (!uid.equals(e.owner())) continue;
             if (TeleporteurNetwork.isDiscovered(uid, dimId, e.pos())) continue;
-            if (e.pos().distSqr(pp) <= r2) {
-                discoverWithEffect(sp, sl, e.pos(), e.name());
-            }
+            if (e.pos().distSqr(pp) > r2) TeleporteurNetwork.unmute(uid, dimId, e.pos());
+            else if (!TeleporteurNetwork.isMuted(uid, dimId, e.pos())) discoverWithEffect(sp, sl, e.pos(), e.name());
         }
     }
 
@@ -230,20 +212,21 @@ public class TeleporteurSystem {
                 Component.literal("§a◆ §7Téléporteur découvert : §f" + name),
                 true);
 
-        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.5f, 1.4f);
-        level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.3f, 1.7f);
-
-        double cx = pos.getX() + 0.5;
-        double cy = pos.getY() + 0.5;
-        double cz = pos.getZ() + 0.5;
-
-        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, cx, cy, cz, 16, 0.5, 0.5, 0.5, 0.08);
-        level.sendParticles(ParticleTypes.END_ROD, cx, pos.getY() + 1.05, cz, 8, 0.3, 0.35, 0.3, 0.03);
+        // Seul le joueur qui découvre entend et voit l'effet.
+        notifySound(player, pos, SoundEvents.AMETHYST_BLOCK_CHIME, 0.5f, 1.4f);
+        notifySound(player, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, 0.3f, 1.7f);
+        level.sendParticles(player, ParticleTypes.ELECTRIC_SPARK, false, false, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 16, 0.5, 0.5, 0.5, 0.08);
+        level.sendParticles(player, ParticleTypes.END_ROD, false, false, pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 8, 0.3, 0.35, 0.3, 0.03);
 
         return true;
     }
 
-    private static void updateOnProperty(ServerLevel level, BlockPos pos, boolean on) {
+    private static void notifySound(ServerPlayer player, BlockPos pos, SoundEvent sound, float volume, float pitch) {
+        player.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound),
+                SoundSource.PLAYERS, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, volume, pitch, player.getRandom().nextLong()));
+    }
+
+    static void updateOnProperty(ServerLevel level, BlockPos pos, boolean on) {
         BlockState state = level.getBlockState(pos);
         if (!isTeleporteurBlock(state)) return;
 
@@ -258,7 +241,7 @@ public class TeleporteurSystem {
         }
     }
 
-    private static boolean consumeStoredEnergy(ServerLevel level, BlockPos pos) {
+    static boolean consumeStoredEnergy(ServerLevel level, BlockPos pos) {
         EnergyHandler handler = getEnergyHandler(level, pos);
         if (handler == null) return false;
         try (Transaction tx = Transaction.openRoot()) {
@@ -289,13 +272,20 @@ public class TeleporteurSystem {
     public static void onServerStopping(ServerStoppingEvent event) { TeleporteurNetwork.save(event.getServer()); }
 }
 
+/** « owner » est null si le poseur est inconnu : tout le monde peut alors renommer. */
 record TeleporteurEntry(String name, BlockPos pos, ResourceKey<Level> dimension, UUID owner) {}
+/** Une ligne de l'écran. */
+record TeleporteurRow(String name, BlockPos pos, ResourceKey<Level> dimension, String owner) {}
 record SpawnResult(BlockPos pos, float yRot) {}
 
 class TeleporteurNetwork {
 
     static final Map<ResourceKey<Level>, Map<BlockPos, TeleporteurEntry>> ENTRIES = new HashMap<>();
     private static final Map<UUID, Set<String>> DISCOVERED = new HashMap<>();
+    /** Oubliés alors que le joueur était à côté : redécouverts seulement après s'être éloigné. Non sauvegardé. */
+    private static final Map<UUID, Set<String>> MUTED = new HashMap<>();
+    /** Quelque chose a changé depuis la dernière sauvegarde. */
+    static boolean dirty;
 
     private static Path getSavePath(MinecraftServer server) {
         return server.getWorldPath(LevelResource.ROOT).resolve("uranium_teleporteurs.dat");
@@ -307,7 +297,8 @@ class TeleporteurNetwork {
 
     static boolean discover(UUID uid, Identifier dim, BlockPos pos) {
         Set<String> set = DISCOVERED.computeIfAbsent(uid, k -> new HashSet<>());
-        return set.add(key(dim, pos));
+        unmute(uid, dim, pos);
+        return set.add(key(dim, pos)) && (dirty = true);
     }
 
     static boolean isDiscovered(UUID uid, Identifier dim, BlockPos pos) {
@@ -315,21 +306,38 @@ class TeleporteurNetwork {
         return set != null && set.contains(key(dim, pos));
     }
 
-    static void forgetPosition(Identifier dim, BlockPos pos) {
-        String k = key(dim, pos);
-        for (Set<String> set : DISCOVERED.values()) {
-            set.remove(k);
-        }
+    static boolean isMuted(UUID uid, Identifier dim, BlockPos pos) {
+        Set<String> set = MUTED.get(uid);
+        return set != null && set.contains(key(dim, pos));
+    }
+
+    static void unmute(UUID uid, Identifier dim, BlockPos pos) {
+        Set<String> set = MUTED.get(uid);
+        if (set != null) set.remove(key(dim, pos));
+    }
+
+    /** Le bloc n'existe plus : retire l'entrée et sa découverte, pour tout le monde. */
+    static void purge(ResourceKey<Level> dim, BlockPos pos) {
+        Map<BlockPos, TeleporteurEntry> map = ENTRIES.get(dim);
+        if (map != null) map.remove(pos);
+        String k = key(dim.identifier(), pos);
+        DISCOVERED.values().forEach(set -> set.remove(k));
+        MUTED.values().forEach(set -> set.remove(k));
+        dirty = true;
+    }
+
+    /** Retire un téléporteur de la liste personnelle ; le bloc reste. */
+    static void forget(ServerPlayer player, BlockPos pos, Identifier dim) {
+        Set<String> set = DISCOVERED.get(player.getUUID());
+        if (set == null || !set.remove(key(dim, pos))) return;
+        MUTED.computeIfAbsent(player.getUUID(), k -> new HashSet<>()).add(key(dim, pos));
+        dirty = true;
     }
 
     static void register(ServerLevel level, BlockPos pos, String name, UUID owner) {
         ENTRIES.computeIfAbsent(level.dimension(), k -> new HashMap<>())
                 .put(pos, new TeleporteurEntry(name, pos, level.dimension(), owner));
-    }
-
-    static void unregister(ServerLevel level, BlockPos pos) {
-        Map<BlockPos, TeleporteurEntry> map = ENTRIES.get(level.dimension());
-        if (map != null) map.remove(pos);
+        dirty = true;
     }
 
     static TeleporteurEntry findByPos(ServerLevel level, BlockPos pos) {
@@ -337,60 +345,96 @@ class TeleporteurNetwork {
         return map != null ? map.get(pos) : null;
     }
 
-    static void sendList(ServerPlayer player, ServerLevel sourceLevel, BlockPos sourcePos) {
-        UUID uid = player.getUUID();
-        Identifier sourceDim = null;
-        String sourceName = "";
-        int sourceEnergy = 0;
+    private static boolean isAdmin(ServerPlayer player) {
+        return player.hasInfiniteMaterials() || player.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER);
+    }
 
-        if (sourceLevel != null && sourcePos != null) {
-            TeleporteurEntry sourceEntry = findByPos(sourceLevel, sourcePos);
-            if (sourceEntry == null && TeleporteurSystem.isTeleporteurBlock(sourceLevel.getBlockState(sourcePos))) {
-                String defaultName = "Teleporter_" + sourcePos.getX() + "_" + sourcePos.getY() + "_" + sourcePos.getZ();
-                register(sourceLevel, sourcePos, defaultName, uid);
-                sourceEntry = findByPos(sourceLevel, sourcePos);
-                discover(uid, sourceLevel.dimension().identifier(), sourcePos);
-            }
-            sourceDim = sourceLevel.dimension().identifier();
-            sourceName = sourceEntry != null ? sourceEntry.name() : "";
+    private static boolean canRename(ServerPlayer player, TeleporteurEntry e) {
+        return e.owner() == null || e.owner().equals(player.getUUID()) || isAdmin(player);
+    }
+
+    /** Vrai si le joueur est à côté de ce téléporteur, dans la même dimension. */
+    static boolean near(ServerPlayer player, ResourceKey<Level> dim, BlockPos pos) {
+        return player.level().dimension().equals(dim)
+                && player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= TeleporteurSystem.USE_RADIUS * TeleporteurSystem.USE_RADIUS;
+    }
+
+    private static List<TeleporteurEntry> discovered(UUID uid) {
+        List<TeleporteurEntry> list = new ArrayList<>();
+        for (Map<BlockPos, TeleporteurEntry> map : ENTRIES.values())
+            for (TeleporteurEntry e : map.values())
+                if (isDiscovered(uid, e.dimension().identifier(), e.pos())) list.add(e);
+        return list;
+    }
+
+    private static String ownerName(MinecraftServer server, UUID owner) {
+        return owner == null ? "Unknown" : server.services().nameToIdCache().get(owner).map(net.minecraft.server.players.NameAndId::name).orElse("Unknown");
+    }
+
+    static void sendList(ServerPlayer player, ServerLevel sourceLevel, BlockPos sourcePos) {
+        MinecraftServer server = player.level().getServer();
+        TeleporteurEntry source = sourceLevel != null && sourcePos != null ? findByPos(sourceLevel, sourcePos) : null;
+        int sourceEnergy = 0;
+        if (source != null) {
             EnergyHandler handler = TeleporteurSystem.getEnergyHandler(sourceLevel, sourcePos);
             if (handler != null) sourceEnergy = handler.getAmountAsInt();
         }
 
-        List<TeleporteurEntry> filtered = new ArrayList<>();
-        for (Map<BlockPos, TeleporteurEntry> map : ENTRIES.values()) {
-            for (TeleporteurEntry e : map.values()) {
-                if (!uid.equals(e.owner())) continue;
-                if (!isDiscovered(uid, e.dimension().identifier(), e.pos())) continue;
+        // Même dimension d'abord, du plus proche au plus loin ; les autres dimensions à la fin.
+        List<TeleporteurEntry> list = discovered(player.getUUID());
+        list.remove(source);
+        ResourceKey<Level> here = player.level().dimension();
+        list.sort(Comparator.comparing((TeleporteurEntry e) -> !e.dimension().equals(here))
+                .thenComparing(e -> e.dimension().equals(here) ? "" : e.dimension().identifier().toString())
+                .thenComparingDouble(e -> e.dimension().equals(here) ? e.pos().distSqr(player.blockPosition()) : 0)
+                .thenComparing(TeleporteurEntry::name));
+        List<TeleporteurRow> rows = new ArrayList<>();
+        for (TeleporteurEntry e : list) rows.add(new TeleporteurRow(e.name(), e.pos(), e.dimension(), ownerName(server, e.owner())));
 
-                boolean isSource = sourceLevel != null && sourcePos != null
-                        && e.dimension().equals(sourceLevel.dimension())
-                        && e.pos().equals(sourcePos);
-                if (!isSource) filtered.add(e);
-            }
-        }
-
-        PacketDistributor.sendToPlayer(player,
-                new TeleporteurListPayload(filtered, sourcePos, sourceDim, sourceName, sourceEnergy));
+        PacketDistributor.sendToPlayer(player, new TeleporteurListPayload(rows, source == null ? null : sourcePos,
+                source == null ? null : source.dimension().identifier(), source == null ? "" : source.name(), sourceEnergy,
+                source == null ? "" : ownerName(server, source.owner()), source != null && canRename(player, source)));
     }
 
-    static void teleportToPos(ServerPlayer player, BlockPos pos, Identifier dimId) {
+    private static void refuse(ServerPlayer player, String message) {
+        player.sendSystemMessage(Component.literal("§c" + message), true);
+        player.level().playSound(null, player.blockPosition(), SoundEvents.VILLAGER_NO, SoundSource.PLAYERS, 0.4f, 1.4f);
+    }
+
+    /**
+     * Voyage vers un téléporteur découvert. « sourcePos » : téléporteur de départ, qui paie le trajet.
+     * Sans départ à portée (commande), seul un opérateur ou un joueur en créatif voyage, gratuitement.
+     */
+    static void teleportToPos(ServerPlayer player, BlockPos pos, Identifier dimId, BlockPos sourcePos) {
         ResourceKey<Level> dimKey = ResourceKey.create(Registries.DIMENSION, dimId);
-        Map<BlockPos, TeleporteurEntry> map = ENTRIES.get(dimKey);
-        if (map == null) return;
-        TeleporteurEntry target = map.get(pos);
-        if (target == null || !player.getUUID().equals(target.owner())) return;
+        if (!isDiscovered(player.getUUID(), dimId, pos)) return;
         ServerLevel cur = (ServerLevel) player.level();
         ServerLevel targetLevel = cur.getServer().getLevel(dimKey);
         if (targetLevel == null) return;
         if (!TeleporteurSystem.isTeleporteurBlock(targetLevel.getBlockState(pos))) {
-            map.remove(pos);
+            purge(dimKey, pos);
+            refuse(player, "Ce téléporteur n'existe plus");
+            return;
+        }
+        boolean fromSource = sourcePos != null && !sourcePos.equals(pos) && near(player, cur.dimension(), sourcePos) && findByPos(cur, sourcePos) != null
+                && TeleporteurSystem.isTeleporteurBlock(cur.getBlockState(sourcePos));
+        if (!fromSource && !(sourcePos == null && isAdmin(player))) {
+            refuse(player, "Approche-toi d'un téléporteur");
             return;
         }
         SpawnResult spawn = findFrontSpawn(targetLevel, pos, player.getDirection());
         if (spawn == null) {
-            player.sendSystemMessage(Component.literal("§cPas de place pour apparaitre"), true);
+            refuse(player, "Pas de place pour apparaitre");
             return;
+        }
+        // En dernier : rien n'est débité si le voyage est impossible.
+        if (fromSource) {
+            boolean paid = TeleporteurSystem.consumeStoredEnergy(cur, sourcePos);
+            TeleporteurSystem.updateOnProperty(cur, sourcePos, TeleporteurSystem.hasSufficientEnergy(cur, sourcePos));
+            if (!paid) {
+                refuse(player, "Energie insuffisante");
+                return;
+            }
         }
 
         BlockPos fromPos = player.blockPosition();
@@ -420,47 +464,18 @@ class TeleporteurNetwork {
                 20, 0.5, 0.5, 0.5, 0.1);
     }
 
+    /** Commande : le départ est le téléporteur le plus proche, s'il y en a un à portée. */
     static void teleportByName(ServerPlayer player, String name) {
-        UUID uid = player.getUUID();
-        TeleporteurEntry target = null;
-        for (Map<BlockPos, TeleporteurEntry> map : ENTRIES.values()) {
-            for (TeleporteurEntry e : map.values()) {
-                if (e.name().equals(name) && uid.equals(e.owner())) { target = e; break; }
-            }
-            if (target != null) break;
-        }
-        if (target == null) return;
         ServerLevel cur = (ServerLevel) player.level();
-        ServerLevel targetLevel = cur.getServer().getLevel(target.dimension());
-        if (targetLevel == null) return;
-        if (!TeleporteurSystem.isTeleporteurBlock(targetLevel.getBlockState(target.pos()))) {
-            Map<BlockPos, TeleporteurEntry> map = ENTRIES.get(target.dimension());
-            if (map != null) map.remove(target.pos());
+        for (TeleporteurEntry target : discovered(player.getUUID())) {
+            if (!target.name().equals(name)) continue;
+            BlockPos source = ENTRIES.getOrDefault(cur.dimension(), Map.of()).keySet().stream()
+                    .filter(p -> !(p.equals(target.pos()) && target.dimension().equals(cur.dimension())) && near(player, cur.dimension(), p))
+                    .min(Comparator.comparingDouble(p -> p.distSqr(player.blockPosition()))).orElse(null);
+            teleportToPos(player, target.pos(), target.dimension().identifier(), source);
             return;
         }
-        SpawnResult spawn = findFrontSpawn(targetLevel, target.pos(), player.getDirection());
-        if (spawn == null) {
-            player.sendSystemMessage(Component.literal("§cPas de place pour apparaitre"), true);
-            return;
-        }
-
-        BlockPos fromPos = player.blockPosition();
-        cur.playSound(null, fromPos, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.6f, 0.55f);
-        cur.playSound(null, fromPos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.5f, 0.7f);
-
-        cur.sendParticles(ParticleTypes.REVERSE_PORTAL,
-                player.getX(), player.getY() + 1, player.getZ(),
-                40, 0.3, 0.5, 0.3, 0.15);
-
-        player.teleportTo(targetLevel, spawn.pos().getX() + 0.5, spawn.pos().getY(), spawn.pos().getZ() + 0.5,
-                Set.of(), spawn.yRot(), 0.0f, false);
-
-        targetLevel.playSound(null, spawn.pos(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.6f, 1.5f);
-        targetLevel.playSound(null, spawn.pos(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.5f, 1.6f);
-
-        targetLevel.sendParticles(ParticleTypes.PORTAL,
-                spawn.pos().getX() + 0.5, spawn.pos().getY() + 1, spawn.pos().getZ() + 0.5,
-                40, 0.4, 0.6, 0.4, 0.25);
+        refuse(player, "Téléporteur inconnu : " + name);
     }
 
     static void rename(ServerPlayer player, BlockPos pos, Identifier dimId, String newName) {
@@ -468,7 +483,7 @@ class TeleporteurNetwork {
         Map<BlockPos, TeleporteurEntry> map = ENTRIES.get(dimKey);
         if (map == null) return;
         TeleporteurEntry old = map.get(pos);
-        if (old == null || !player.getUUID().equals(old.owner())) return;
+        if (old == null || !near(player, dimKey, pos) || !canRename(player, old)) return;
         String trimmed = newName.trim();
         if (trimmed.isEmpty()) return;
         if (trimmed.length() > 32) trimmed = trimmed.substring(0, 32);
@@ -492,7 +507,7 @@ class TeleporteurNetwork {
                     tag.putInt("Y", e.pos().getY());
                     tag.putInt("Z", e.pos().getZ());
                     tag.putString("Dim", e.dimension().identifier().toString());
-                    tag.putString("Owner", e.owner().toString());
+                    if (e.owner() != null) tag.putString("Owner", e.owner().toString());
                     list.add(tag);
                 }
             }
@@ -523,17 +538,21 @@ class TeleporteurNetwork {
             Path path = getSavePath(server);
             Files.createDirectories(path.getParent());
             NbtIo.writeCompressed(root, path);
+            dirty = false;
         } catch (Exception ex) { ex.printStackTrace(); }
     }
 
     static void load(MinecraftServer server) {
         try {
+            ENTRIES.clear(); // avant tout : sinon les téléporteurs du monde précédent restent en mémoire
+            DISCOVERED.clear();
+            MUTED.clear();
+            dirty = false;
             Path path = getSavePath(server);
             if (!Files.exists(path)) return;
             CompoundTag root = NbtIo.readCompressed(path, NbtAccounter.unlimitedHeap());
 
             ListTag list = root.getList("Teleporteurs").orElseGet(ListTag::new);
-            ENTRIES.clear();
             for (int i = 0; i < list.size(); i++) {
                 Optional<CompoundTag> optTag = list.getCompound(i);
                 if (optTag.isEmpty()) continue;
@@ -546,13 +565,13 @@ class TeleporteurNetwork {
                 String ownerStr = tag.getString("Owner").orElse("");
                 Identifier dimId = Identifier.parse(dimStr);
                 ResourceKey<Level> dimKey = ResourceKey.create(Registries.DIMENSION, dimId);
-                UUID owner = UUID.fromString(ownerStr);
+                UUID owner = null; // anciennes sauvegardes : propriétaire parfois absent
+                try { owner = UUID.fromString(ownerStr); } catch (IllegalArgumentException ignored) {}
                 BlockPos pos = new BlockPos(x, y, z);
                 ENTRIES.computeIfAbsent(dimKey, k -> new HashMap<>())
                         .put(pos, new TeleporteurEntry(name, pos, dimKey, owner));
             }
 
-            DISCOVERED.clear();
             ListTag discList = root.getList("Discovered").orElseGet(ListTag::new);
             for (int i = 0; i < discList.size(); i++) {
                 Optional<CompoundTag> optTag = discList.getCompound(i);
@@ -570,6 +589,7 @@ class TeleporteurNetwork {
                     discover(uid, dimId, new BlockPos(x, y, z));
                 } catch (IllegalArgumentException ignored) {}
             }
+            dirty = false;
         } catch (Exception ex) { ex.printStackTrace(); }
     }
 
@@ -609,7 +629,7 @@ class TeleporteurNetwork {
     }
 }
 
-record TeleporteurListPayload(List<TeleporteurEntry> entries, BlockPos sourcePos, Identifier sourceDim, String sourceName, int sourceEnergy)
+record TeleporteurListPayload(List<TeleporteurRow> entries, BlockPos sourcePos, Identifier sourceDim, String sourceName, int sourceEnergy, String sourceOwner, boolean canRename)
         implements CustomPacketPayload {
 
     public static final CustomPacketPayload.Type<TeleporteurListPayload> TYPE =
@@ -619,11 +639,11 @@ record TeleporteurListPayload(List<TeleporteurEntry> entries, BlockPos sourcePos
             StreamCodec.of(
                     (buf, payload) -> {
                         buf.writeVarInt(payload.entries().size());
-                        for (TeleporteurEntry e : payload.entries()) {
+                        for (TeleporteurRow e : payload.entries()) {
                             buf.writeUtf(e.name());
                             buf.writeBlockPos(e.pos());
                             buf.writeIdentifier(e.dimension().identifier());
-                            buf.writeUUID(e.owner());
+                            buf.writeUtf(e.owner());
                         }
                         buf.writeBoolean(payload.sourcePos() != null);
                         if (payload.sourcePos() != null) {
@@ -631,29 +651,35 @@ record TeleporteurListPayload(List<TeleporteurEntry> entries, BlockPos sourcePos
                             buf.writeIdentifier(payload.sourceDim());
                             buf.writeUtf(payload.sourceName() == null ? "" : payload.sourceName());
                             buf.writeVarInt(payload.sourceEnergy());
+                            buf.writeUtf(payload.sourceOwner());
+                            buf.writeBoolean(payload.canRename());
                         }
                     },
                     buf -> {
                         int size = buf.readVarInt();
-                        List<TeleporteurEntry> list = new ArrayList<>(size);
+                        List<TeleporteurRow> list = new ArrayList<>(size);
                         for (int i = 0; i < size; i++) {
                             String name = buf.readUtf();
                             BlockPos pos = buf.readBlockPos();
                             Identifier loc = buf.readIdentifier();
-                            UUID owner = buf.readUUID();
-                            list.add(new TeleporteurEntry(name, pos, ResourceKey.create(Registries.DIMENSION, loc), owner));
+                            String owner = buf.readUtf();
+                            list.add(new TeleporteurRow(name, pos, ResourceKey.create(Registries.DIMENSION, loc), owner));
                         }
                         BlockPos sourcePos = null;
                         Identifier sourceDim = null;
                         String sourceName = "";
                         int sourceEnergy = 0;
+                        String sourceOwner = "";
+                        boolean canRename = false;
                         if (buf.readBoolean()) {
                             sourcePos = buf.readBlockPos();
                             sourceDim = buf.readIdentifier();
                             sourceName = buf.readUtf();
                             sourceEnergy = buf.readVarInt();
+                            sourceOwner = buf.readUtf();
+                            canRename = buf.readBoolean();
                         }
-                        return new TeleporteurListPayload(list, sourcePos, sourceDim, sourceName, sourceEnergy);
+                        return new TeleporteurListPayload(list, sourcePos, sourceDim, sourceName, sourceEnergy, sourceOwner, canRename);
                     });
 
     @Override
@@ -681,26 +707,46 @@ record TeleporteurRefreshPayload(BlockPos sourcePos, Identifier sourceDim) imple
                 ServerLevel cur = (ServerLevel) sp.level();
                 ResourceKey<Level> dimKey = ResourceKey.create(Registries.DIMENSION, payload.sourceDim());
                 ServerLevel srcLevel = cur.getServer().getLevel(dimKey);
-                if (srcLevel != null) TeleporteurNetwork.sendList(sp, srcLevel, payload.sourcePos());
+                if (srcLevel != null && TeleporteurNetwork.near(sp, dimKey, payload.sourcePos())) TeleporteurNetwork.sendList(sp, srcLevel, payload.sourcePos());
             }
         });
     }
 }
 
-record TeleporteurTeleportPayload(BlockPos pos, Identifier dim, String name) implements CustomPacketPayload {
+/** Oublier un téléporteur : il quitte la liste personnelle, le bloc reste. */
+record TeleporteurForgetPayload(BlockPos pos, Identifier dim) implements CustomPacketPayload {
+    public static final CustomPacketPayload.Type<TeleporteurForgetPayload> TYPE =
+            new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath(TeleporteurSystem.MOD_ID, "teleporteur_forget"));
+    public static final StreamCodec<FriendlyByteBuf, TeleporteurForgetPayload> STREAM_CODEC =
+            StreamCodec.of(
+                    (buf, payload) -> { buf.writeBlockPos(payload.pos()); buf.writeIdentifier(payload.dim()); },
+                    buf -> new TeleporteurForgetPayload(buf.readBlockPos(), buf.readIdentifier()));
+
+    @Override
+    public CustomPacketPayload.Type<? extends CustomPacketPayload> type() { return TYPE; }
+
+    public static void handleServer(TeleporteurForgetPayload payload, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            if (context.player() instanceof ServerPlayer sp) TeleporteurNetwork.forget(sp, payload.pos(), payload.dim());
+        });
+    }
+}
+
+/** « source » : téléporteur de départ, null depuis /teleporteur list. */
+record TeleporteurTeleportPayload(BlockPos pos, Identifier dim, BlockPos source) implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<TeleporteurTeleportPayload> TYPE =
             new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath(TeleporteurSystem.MOD_ID, "teleporteur_tp"));
     public static final StreamCodec<FriendlyByteBuf, TeleporteurTeleportPayload> STREAM_CODEC =
             StreamCodec.of(
-                    (buf, payload) -> { buf.writeBlockPos(payload.pos()); buf.writeIdentifier(payload.dim()); buf.writeUtf(payload.name() == null ? "" : payload.name()); },
-                    buf -> new TeleporteurTeleportPayload(buf.readBlockPos(), buf.readIdentifier(), buf.readUtf()));
+                    (buf, payload) -> { buf.writeBlockPos(payload.pos()); buf.writeIdentifier(payload.dim()); buf.writeNullable(payload.source(), (b, p) -> b.writeBlockPos(p)); },
+                    buf -> new TeleporteurTeleportPayload(buf.readBlockPos(), buf.readIdentifier(), buf.readNullable(b -> b.readBlockPos())));
 
     @Override
     public CustomPacketPayload.Type<? extends CustomPacketPayload> type() { return TYPE; }
 
     public static void handleServer(TeleporteurTeleportPayload payload, IPayloadContext context) {
         context.enqueueWork(() -> {
-            if (context.player() instanceof ServerPlayer sp) TeleporteurNetwork.teleportToPos(sp, payload.pos(), payload.dim());
+            if (context.player() instanceof ServerPlayer sp) TeleporteurNetwork.teleportToPos(sp, payload.pos(), payload.dim(), payload.source());
         });
     }
 }
@@ -732,9 +778,10 @@ class TeleporteurScreen extends Screen {
         if (mc.screen instanceof TeleporteurScreen ts
                 && Objects.equals(ts.getSourcePos(), payload.sourcePos())) {
             ts.updateData(payload.entries(), payload.sourceName(), payload.sourceEnergy());
+            ts.sourceOwner = payload.sourceOwner();
         } else {
             mc.setScreen(new TeleporteurScreen(payload.entries(), payload.sourcePos(),
-                    payload.sourceDim(), payload.sourceName(), payload.sourceEnergy()));
+                    payload.sourceDim(), payload.sourceName(), payload.sourceEnergy(), payload.sourceOwner(), payload.canRename()));
         }
     }
 
@@ -772,6 +819,8 @@ class TeleporteurScreen extends Screen {
     private static final int BADGE_S = 16;
     private static final int FOOTER_TEXT_H = 9;
     private static final int FOOTER_PAD = 8;
+    /** Largeur du bouton « oublier », au bout de chaque ligne. */
+    private static final int FORGET_W = 16;
 
     private int panelX, panelY, panelW, panelH;
     private int titleTextY;
@@ -784,7 +833,9 @@ class TeleporteurScreen extends Screen {
     private int btnX, btnY, btnH;
     private int visibleRows;
 
-    private List<TeleporteurEntry> entries;
+    private List<TeleporteurRow> entries;
+    private String sourceOwner;
+    private final boolean canRename;
     private String sourceName;
     private int sourceEnergy;
     private final BlockPos sourcePos;
@@ -798,19 +849,21 @@ class TeleporteurScreen extends Screen {
     private boolean lastApplyHover = false;
     private boolean closingForTeleport = false;
 
-    public TeleporteurScreen(List<TeleporteurEntry> entries, BlockPos sourcePos, Identifier sourceDim,
-                             String sourceName, int sourceEnergy) {
+    public TeleporteurScreen(List<TeleporteurRow> entries, BlockPos sourcePos, Identifier sourceDim,
+                             String sourceName, int sourceEnergy, String sourceOwner, boolean canRename) {
         super(Component.literal("Teleporter Network"));
         this.entries = new ArrayList<>(entries);
         this.sourcePos = sourcePos;
         this.sourceDim = sourceDim;
         this.sourceName = sourceName == null ? "" : sourceName;
         this.sourceEnergy = sourceEnergy;
+        this.sourceOwner = sourceOwner;
+        this.canRename = canRename;
     }
 
     public BlockPos getSourcePos() { return sourcePos; }
 
-    public void updateData(List<TeleporteurEntry> newEntries, String newSourceName, int newEnergy) {
+    public void updateData(List<TeleporteurRow> newEntries, String newSourceName, int newEnergy) {
         this.entries = new ArrayList<>(newEntries);
         if (newSourceName != null && !newSourceName.isEmpty()) this.sourceName = newSourceName;
         this.sourceEnergy = newEnergy;
@@ -825,7 +878,7 @@ class TeleporteurScreen extends Screen {
     @Override
     protected void init() {
         computeLayout();
-        if (sourcePos != null) {
+        if (canRename) {
             nameField = new EditBox(this.font,
                     inputX + 6, renameFieldY + 4,
                     inputW - 12, INPUT_H - 6,
@@ -863,14 +916,14 @@ class TeleporteurScreen extends Screen {
         int req = TITLE_H + SECTION_GAP;
         if (sourcePos != null) {
             req += LABEL_H + LABEL_GAP + CURRENT_BOX_H + SECTION_GAP;
-            req += LABEL_H + LABEL_GAP + OUTER_INPUT_H + SECTION_GAP;
+            if (canRename) req += LABEL_H + LABEL_GAP + OUTER_INPUT_H + SECTION_GAP;
         }
         req += LABEL_H + LABEL_GAP;
         req += (ROW_H + ROW_GAP) * 5;
         req += FOOTER_PAD + 1 + FOOTER_TEXT_H + PAD;
 
         panelH = Math.min(req + 40, this.height - m * 2);
-        panelH = Math.max(panelH, req);
+        panelH = Math.max(panelH, req - (ROW_H + ROW_GAP) * 3); // petit écran : deux destinations visibles au moins, la molette fait le reste
         panelX = (this.width - panelW) / 2;
         panelY = (this.height - panelH) / 2;
 
@@ -883,11 +936,13 @@ class TeleporteurScreen extends Screen {
             currentBoxY = cy;
             cy += CURRENT_BOX_H + SECTION_GAP;
 
-            renameLabelY = cy;
-            cy += LABEL_H + LABEL_GAP;
-            renameOuterY = cy;
-            renameFieldY = cy + 2;
-            cy += OUTER_INPUT_H + SECTION_GAP;
+            if (canRename) {
+                renameLabelY = cy;
+                cy += LABEL_H + LABEL_GAP;
+                renameOuterY = cy;
+                renameFieldY = cy + 2;
+                cy += OUTER_INPUT_H + SECTION_GAP;
+            }
         }
 
         destLabelY = cy;
@@ -950,7 +1005,7 @@ class TeleporteurScreen extends Screen {
 
         if (sourcePos != null) {
             drawCurrentNode(g, now, pulse);
-            drawRename(g, mx, my, pulse);
+            if (canRename) drawRename(g, mx, my, pulse);
         }
         drawDestinations(g, mx, my, now, pulse, fastPulse);
         drawFooter(g, pulse);
@@ -1103,6 +1158,7 @@ class TeleporteurScreen extends Screen {
 
         String energyStr = sourceEnergy + " / " + TeleporteurSystem.MAX_ENERGY + " FE";
         textLeft(g, energyStr, bx + 8, by + 32, energyColor);
+        textRight(g, truncate("Owner: " + sourceOwner, bw - 24 - this.font.width(energyStr)), bx + bw - 8, by + 32, TXT_DIM);
     }
 
     private void drawRename(GuiGraphicsExtractor g, int mx, int my, float pulse) {
@@ -1157,7 +1213,7 @@ class TeleporteurScreen extends Screen {
         if (entries.isEmpty()) {
             int cy = listStartY + (listEndY - listStartY) / 2 - 12;
             textCenter(g, "NO DESTINATIONS", panelX + panelW / 2, cy, TXT_DIM);
-            String hint = sourcePos != null ? "Place another teleporter and visit it" : "Place a teleporter first";
+            String hint = sourcePos != null ? "Walk near another teleporter to discover it" : "Discover a teleporter first";
             textCenter(g, hint, panelX + panelW / 2, cy + 14, TXT_FAINT);
             lastHoveredRow = -1;
             return;
@@ -1182,7 +1238,7 @@ class TeleporteurScreen extends Screen {
 
         for (int i = 0; i < visible; i++) {
             int idx = i + scrollOffset;
-            TeleporteurEntry entry = entries.get(idx);
+            TeleporteurRow entry = entries.get(idx);
             int ry = listStartY + i * (ROW_H + ROW_GAP);
             boolean hover = mx >= bx && mx <= bx + bw && my >= ry && my <= ry + ROW_H;
 
@@ -1211,23 +1267,15 @@ class TeleporteurScreen extends Screen {
                     badgeX + BADGE_S / 2, badgeY + (BADGE_S - 8) / 2, hover ? TXT_WHITE : TXT_DIM);
 
             int dist = distanceTo(entry);
-            String rightTxt;
-            int rightColor;
-            if (dist < 0) {
-                rightTxt = dimensionShort(entry.dimension());
-                rightColor = ACCENT;
-            } else {
-                rightTxt = dist + "m";
-                rightColor = TXT_DIM;
-            }
-            int rightW = this.font.width(rightTxt);
-
+            String rightTxt = dist < 0 ? "--" : dist + "m";
+            int xLeft = bx + bw - FORGET_W, rightX = xLeft - 6;
             int nameX = badgeX + BADGE_S + 6;
-            int nameMaxW = (bx + bw) - nameX - rightW - 14;
-            String name = truncate(entry.name(), Math.max(40, nameMaxW));
-            textLeft(g, name, nameX, ry + (ROW_H - 8) / 2, hover ? TXT_WHITE : TXT);
-
-            textRight(g, rightTxt, bx + bw - 6, ry + (ROW_H - 8) / 2, hover ? TXT_WHITE : rightColor);
+            int maxW = Math.max(40, rightX - nameX - this.font.width(rightTxt) - 8);
+            boolean overX = hover && mx >= xLeft;
+            textLeft(g, truncate(entry.name(), maxW), nameX, ry + 3, hover ? TXT_WHITE : TXT);
+            textLeft(g, truncate(dimensionShort(entry.dimension()) + " - " + entry.owner(), maxW), nameX, ry + 12, dist < 0 ? ACCENT : TXT_FAINT);
+            textRight(g, rightTxt, rightX, ry + (ROW_H - 8) / 2, hover ? TXT_WHITE : TXT_DIM);
+            textCenter(g, "x", xLeft + FORGET_W / 2, ry + (ROW_H - 8) / 2, overX ? DANGER : TXT_FAINT);
         }
 
         if (entries.size() > visibleRows) {
@@ -1250,7 +1298,7 @@ class TeleporteurScreen extends Screen {
     private void drawFooter(GuiGraphicsExtractor g, float pulse) {
         g.fill(panelX + PAD, footerLineY, panelX + panelW - PAD, footerLineY + 1, BORDER_DIM);
         textLeft(g, "ESC  Close", panelX + PAD, footerTextY, TXT_FAINT);
-        textRight(g, "Click destination to travel", panelX + panelW - PAD, footerTextY, TXT_FAINT);
+        textRight(g, "Click to travel (" + TeleporteurSystem.TELEPORT_ENERGY_COST + " FE)  -  x to forget", panelX + panelW - PAD, footerTextY, TXT_FAINT);
     }
 
     private void drawFrame(GuiGraphicsExtractor g, int x, int y, int w, int h, int c) {
@@ -1288,7 +1336,7 @@ class TeleporteurScreen extends Screen {
         return sb + ell;
     }
 
-    private int distanceTo(TeleporteurEntry entry) {
+    private int distanceTo(TeleporteurRow entry) {
         var p = Minecraft.getInstance().player;
         if (p == null) return -1;
         if (!p.level().dimension().equals(entry.dimension())) return -1;
@@ -1304,7 +1352,13 @@ class TeleporteurScreen extends Screen {
             case "overworld" -> "Overworld";
             case "the_nether" -> "Nether";
             case "the_end" -> "The End";
-            default -> "Other";
+            case "radioactivewasteland" -> "Wasteland";
+            default -> { // ground_zero -> Ground Zero
+                StringBuilder name = new StringBuilder();
+                for (String word : dim.identifier().getPath().split("[_/]"))
+                    if (!word.isEmpty()) name.append(name.isEmpty() ? "" : " ").append(Character.toUpperCase(word.charAt(0))).append(word.substring(1));
+                yield name.toString();
+            }
         };
     }
 
@@ -1322,21 +1376,28 @@ class TeleporteurScreen extends Screen {
                 int ry = listStartY + i * (ROW_H + ROW_GAP);
                 if (mx >= bx && mx <= bx + bw && my >= ry && my <= ry + ROW_H) {
                     int idx = i + scrollOffset;
-                    TeleporteurEntry entry = entries.get(idx);
+                    TeleporteurRow entry = entries.get(idx);
 
+                    if (mx >= bx + bw - FORGET_W) {
+                        playUISound(SoundEvents.UI_BUTTON_CLICK.value(), 0.5f, 0.7f);
+                        ClientPacketDistributor.sendToServer(new TeleporteurForgetPayload(entry.pos(), entry.dimension().identifier()));
+                        entries.remove(idx);
+                        scrollOffset = Math.min(scrollOffset, Math.max(0, entries.size() - visibleRows));
+                        return true;
+                    }
                     playUISound(SoundEvents.UI_BUTTON_CLICK.value(), 0.5f, 1.0f);
                     playUISound(SoundEvents.NOTE_BLOCK_PLING.value(), 0.3f, 1.6f);
 
                     closingForTeleport = true;
                     ClientPacketDistributor.sendToServer(
-                            new TeleporteurTeleportPayload(entry.pos(), entry.dimension().identifier(), entry.name()));
+                            new TeleporteurTeleportPayload(entry.pos(), entry.dimension().identifier(), sourcePos));
                     this.onClose();
                     return true;
                 }
             }
         }
 
-        if (sourcePos != null
+        if (canRename
                 && mx >= btnX && mx <= btnX + BTN_W
                 && my >= btnY && my <= btnY + btnH) {
             playUISound(SoundEvents.UI_BUTTON_CLICK.value(), 0.5f, 1.1f);

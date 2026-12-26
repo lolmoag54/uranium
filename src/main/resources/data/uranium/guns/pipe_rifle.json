@@ -1,0 +1,80 @@
+{
+  "ammo": "ammo_762",
+  "magazine": 1,
+  "mode": "semi",
+  "burst": 1,
+  "cooldown": 12,
+  "range": 70,
+  "noise": 64,
+  "damage": {
+    "base": 9,
+    "pellets": 1,
+    "head": 1.5,
+    "falloff_start": 0.55,
+    "falloff_min": 0.7,
+    "penetration": 1
+  },
+  "spread": {
+    "hip": 0.05,
+    "aim": 0.01,
+    "sight": 0.006,
+    "bloom": 0.09,
+    "bloom_max": 1,
+    "bloom_decay": 0.1,
+    "move": 0.4,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 4,
+    "horizontal": 0.35,
+    "recovery": 0.55
+  },
+  "aim": {
+    "ticks": 4,
+    "zoom": 0.75,
+    "scope": false
+  },
+  "reload": {
+    "type": "bolt",
+    "load_at": 33,
+    "ticks": 46,
+    "empty_ticks": 60,
+    "rate": 1.6,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "hitscan"
+  },
+  "effect": "none",
+  "color": "#B45CFF",
+  "visual": {
+    "flash": 1,
+    "flash_color": "#ffd28a",
+    "smoke": 3,
+    "tracer": "#ffd08a",
+    "tracer_every": 1,
+    "casing": "ammo_762",
+    "casing_on_reload": true
+  },
+  "sounds": {
+    "fire": "pipe_rifle_fire",
+    "reload": "pipe_rifle_reload",
+    "reload_empty": "pipe_rifle_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "red_dot_sight",
+    "marksman_scope",
+    "vitrified_optic",
+    "muzzle_brake",
+    "long_barrel",
+    "vertical_grip",
+    "angled_grip",
+    "heavy_stock",
+    "isotope_module"
+  ]
+}

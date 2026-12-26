@@ -1089,5 +1089,16 @@
   "item.uranium.disc_ylem.desc": "Uranium - Ylem, the First Matter",
   "item.uranium.critical_eye": "Critical Eye",
   "item.uranium.critical_eye.description_0": "Right click in the Wasteland: it looks toward the nearest gate to Ground Zero.",
-  "item.uranium.critical_eye.description_1": "It never wears out."
+  "item.uranium.critical_eye.description_1": "It never wears out.",
+  "item.uranium.plutonium_sword": "Plutonium Sword",
+  "item.uranium.plutonium_pickaxe": "Plutonium Pickaxe",
+  "item.uranium.plutonium_axe": "Plutonium Axe",
+  "item.uranium.plutonium_shovel": "Plutonium Shovel",
+  "item.uranium.plutonium_hoe": "Plutonium Hoe",
+  "item.uranium.plutonium_armor_helmet": "Plutonium Helmet",
+  "item.uranium.plutonium_armor_chestplate": "Plutonium Chestplate",
+  "item.uranium.plutonium_armor_leggings": "Plutonium Leggings",
+  "item.uranium.plutonium_armor_boots": "Plutonium Boots",
+  "advancements.adv_plutonium_armor.title": "Critical Mass",
+  "advancements.adv_plutonium_armor.descr": "Craft a plutonium chestplate"
 }

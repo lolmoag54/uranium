@@ -85,8 +85,7 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 	private static final Map<Gun, Data> DATA = new EnumMap<>(Gun.class);
 	/** Decalage (en blocs, avant l'echelle 0,55 du bloc « display ») qui amene au centre de l'ecran un point de visee a la hauteur 0 de Blockbench. A recalculer si « display » change. */
 	private static final float AIM_X = -0.2795f, AIM_Y = 0.2339f;
-	/** Hauteur du point lumineux dans le modele du viseur. */
-	private static final float DOT_Y = 4.3f;
+	private static final Identifier FLASH = Identifier.fromNamespaceAndPath("uranium", "textures/entities/muzzle_flash.png");
 	/** Menu des accessoires : milieu de l'arme, puis position de ce point devant la camera (en blocs, compte tenu du bloc « display »). */
 	private static final float MID_X = 0.5f, MID_Y = 0.40625f, MENU_X = 0.2205f, MENU_Y = 0.75f;
 	/** Largeur du bras repere (5,5) / largeur d'un bras de joueur (4). */
@@ -182,6 +181,38 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 		poseStack.translate(at[0], at[1], at[2]);
 		quads(parts.meshes.get(name), RenderTypes.entityCutout(GUNSMITH), poseStack, collector, light, overlay);
 		quads(parts.meshes.get(name + "_glow"), RenderTypes.entityTranslucentEmissive(GUNSMITH), poseStack, collector, FULL_BRIGHT, overlay);
+		poseStack.popPose();
+	}
+
+	private long flashShot, flashAt;
+
+	private static long tagTime(ItemStack gun) {
+		return Glock17Item.data(gun).getLongOr("gunStart", 0);
+	}
+
+	/** Flash de bouche : une etoile face au tireur et deux flammes croisees, a la bouche du canon ou de l'accessoire. Presque rien avec un silencieux. */
+	private void flash(PoseStack poseStack, SubmitNodeCollector collector, int overlay, Attachment muzzle, long seed) {
+		float[] at = mount("muzzle");
+		float size = (float) gun.data.flash * (muzzle == Attachment.SILENCER ? 0.25f : muzzle == Attachment.BRAKE ? 1.25f : 1) * 0.34f;
+		if (at == null || size <= 0)
+			return;
+		int color = 0xFF000000 | gun.data.flashColor;
+		float turn = (seed * 47 % 90), z = at[2] - (muzzle == null ? 0.02f : muzzle == Attachment.BRAKE ? 0.3f : 0.6f), l = size * 2.4f, w = size * 0.55f;
+		poseStack.pushPose();
+		model.glock17.translateAndRotate(poseStack);
+		model.barrel.translateAndRotate(poseStack);
+		poseStack.translate(at[0], at[1], z);
+		poseStack.mulPose(Axis.ZP.rotationDegrees(turn));
+		collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucentEmissive(FLASH), (pose, buffer) -> {
+			float[][] q = {{-size, -size, -0.02f, 0, 0}, {size, -size, -0.02f, 0.5f, 0}, {size, size, -0.02f, 0.5f, 1}, {-size, size, -0.02f, 0, 1}, // etoile : moitie gauche de l'image
+					{0, -w, 0, 0.5f, 0}, {0, -w, -l, 1, 0}, {0, w, -l, 1, 1}, {0, w, 0, 0.5f, 1}, {-w, 0, 0, 0.5f, 0}, {-w, 0, -l, 1, 0}, {w, 0, -l, 1, 1}, {w, 0, 0, 0.5f, 1}}; // flammes : moitie droite
+			for (int i = 0; i < q.length; i += 4)
+				for (int side = 0; side < 2; side++)
+					for (int j = 0; j < 4; j++) {
+						float[] v = q[i + (side == 0 ? j : 3 - j)];
+						buffer.addVertex(pose, v[0], v[1], v[2]).setColor(color).setUv(v[3], v[4]).setOverlay(overlay).setLight(FULL_BRIGHT).setNormal(pose, 0, 0, 1);
+					}
+		});
 		poseStack.popPose();
 	}
 
@@ -282,7 +313,7 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 			// A la hanche, une crosse longue cacherait le reste de l'arme : on l'eloigne, elle revient pendant la visee.
 			float hip = (1 - aim) * (1 - menu) * view.hip();
 			poseStack.translate(hip * (leftHanded ? -0.10f : 0.10f), -0.16f * hip, -0.62f * hip);
-			poseStack.translate(leftHanded ? -AIM_X * aim : AIM_X * aim, (AIM_Y - (stack != null && Attachment.in(stack, Category.OPTIC) != null ? DOT_Y + view.mountY : view.sightY) / 16) * aim, view.aimZ * aim);
+			poseStack.translate(leftHanded ? -AIM_X * aim : AIM_X * aim, (AIM_Y - (stack != null && Attachment.in(stack, Category.OPTIC) instanceof Attachment sight ? (float) sight.sightY + view.mountY : view.sightY) / 16) * aim, view.aimZ * aim);
 		}
 		// Origine Blockbench au centre de l'item. Le modele exporte a X et Y inverses : on les remet a l'endroit (sinon l'arme est en miroir).
 		poseStack.translate(0.5, 2, 0.5);
@@ -322,6 +353,12 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 			}
 			draw(Gun.GLOCK17, "silencer", parts, poseStack, collector, light, overlay, muzzle);
 		}
+		if (state.animation == Glock17Item.FIRE && state.millis < 250 && tagTime(gun) != flashShot) { // premier affichage de ce tir : l'heure du serveur a deja un ou deux ticks de retard
+			flashShot = tagTime(gun);
+			flashAt = System.nanoTime();
+		}
+		if (state.animation == Glock17Item.FIRE && System.nanoTime() - flashAt < 50_000_000L)
+			flash(poseStack, collector, overlay, Attachment.in(gun, Category.MUZZLE), tagTime(gun));
 		Attachment optic = Attachment.in(gun, Category.OPTIC);
 		for (Attachment a : Attachment.on(Glock17Item.data(gun)))
 			switch (a) {
@@ -410,7 +447,7 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 						root.addOrReplaceChild(name, CubeListBuilder.create(), pose(bone));
 				});
 				Map<String, Anim> a = data.animations;
-				model = new AnimatedModel(LayerDefinition.create(mesh, 16, 16).bakeRoot(), a.get("fire").definition(), a.get("reload").definition(), a.get("reload_empty").definition());
+				model = new AnimatedModel(LayerDefinition.create(mesh, 16, 16).bakeRoot(), a.get(gun.data.text("animations", "fire", "fire")).definition(), a.get(gun.data.text("animations", "reload", "reload")).definition(), a.get(gun.data.text("animations", "reload_empty", "reload_empty")).definition());
 			}
 		}
 		return model;

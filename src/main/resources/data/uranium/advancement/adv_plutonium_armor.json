@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "uranium:plutonium_armor_chestplate"
+    },
+    "title": {
+      "translate": "advancements.adv_plutonium_armor.title"
+    },
+    "description": {
+      "translate": "advancements.adv_plutonium_armor.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "adv_plutonium_armor_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "uranium:plutonium_armor_chestplate",
+            "count": {
+              "min": 1,
+              "max": 64
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 60
+  },
+  "parent": "uranium:adv_plutonium"
+}

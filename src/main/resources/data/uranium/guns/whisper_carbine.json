@@ -1,0 +1,79 @@
+{
+  "ammo": "ammo_9mm",
+  "magazine": 24,
+  "mode": "auto",
+  "burst": 1,
+  "cooldown": 4,
+  "range": 70,
+  "noise": 10,
+  "damage": {
+    "base": 4,
+    "pellets": 1,
+    "head": 1.5,
+    "falloff_start": 0.55,
+    "falloff_min": 0.7,
+    "penetration": 1
+  },
+  "spread": {
+    "hip": 0.04,
+    "aim": 0.004,
+    "sight": 0.002,
+    "bloom": 0.09,
+    "bloom_max": 1,
+    "bloom_decay": 0.1,
+    "move": 0.4,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 0.7,
+    "horizontal": 0.25,
+    "recovery": 0.55
+  },
+  "aim": {
+    "ticks": 4,
+    "zoom": 0.75,
+    "scope": false
+  },
+  "reload": {
+    "type": "magazine",
+    "load_at": 33,
+    "ticks": 46,
+    "empty_ticks": 60,
+    "rate": 1,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "hitscan"
+  },
+  "effect": "silent",
+  "color": "#B45CFF",
+  "visual": {
+    "flash": 0.15,
+    "flash_color": "#ffd28a",
+    "smoke": 0.5,
+    "tracer": "",
+    "tracer_every": 1,
+    "casing": "ammo_9mm",
+    "casing_on_reload": false
+  },
+  "sounds": {
+    "fire": "whisper_carbine_fire",
+    "reload": "whisper_carbine_reload",
+    "reload_empty": "whisper_carbine_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "red_dot_sight",
+    "marksman_scope",
+    "vitrified_optic",
+    "drum_magazine",
+    "vertical_grip",
+    "angled_grip",
+    "coolant_module",
+    "isotope_module"
+  ]
+}

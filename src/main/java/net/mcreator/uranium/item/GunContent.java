@@ -58,20 +58,27 @@ public class GunContent {
 		public final String id, key;
 		public final Category category;
 		public final double damage, range, hip, aim, recoil, cooldown, reload, capacity, noise;
+		/** Optiques : champ de vision pendant la visee (0 = ne change rien), hauteur du point de visee dans le modele, et lunette plein ecran. */
+		public final double zoom, sightY;
+		public final boolean scope;
 
 		Attachment(String id, String key, Category category, double damage, double range, double hip, double aim, double recoil, double cooldown, double reload, double capacity, double noise) {
 			this.id = id;
 			this.key = key;
 			this.category = category;
-			this.damage = damage;
-			this.range = range;
-			this.hip = hip;
-			this.aim = aim;
-			this.recoil = recoil;
-			this.cooldown = cooldown;
-			this.reload = reload;
-			this.capacity = capacity;
-			this.noise = noise;
+			GunData data = GunData.read("attachments", id); // LA source ; les nombres ci-dessus servent de repli
+			this.damage = data.num(null, "damage", damage);
+			this.range = data.num(null, "range", range);
+			this.hip = data.num(null, "hip", hip);
+			this.aim = data.num(null, "aim", aim);
+			this.recoil = data.num(null, "recoil", recoil);
+			this.cooldown = data.num(null, "cooldown", cooldown);
+			this.reload = data.num(null, "reload", reload);
+			this.capacity = data.num(null, "capacity", capacity);
+			this.noise = data.num(null, "noise", noise);
+			this.zoom = data.num(null, "zoom", key.equals("modScope") ? 0.25 : category == Category.OPTIC ? 0.55 : 0);
+			this.sightY = data.num(null, "sight_y", 4.3);
+			this.scope = data.flag(null, "scope", key.equals("modScope"));
 		}
 
 		public Item item() {
@@ -150,9 +157,9 @@ public class GunContent {
 	public static void register(RegisterEvent event) {
 		event.register(Registries.SOUND_EVENT, helper -> {
 			for (Gun gun : Gun.values()) {
-				gun.fire = sound(helper, gun.id + "_fire");
-				gun.reload = sound(helper, gun.id + "_reload");
-				gun.reloadEmpty = gun.shells ? gun.reload : sound(helper, gun.id + "_reload_empty");
+				gun.fire = sound(helper, gun.data.text("sounds", "fire", gun.id + "_fire"));
+				gun.reload = sound(helper, gun.data.text("sounds", "reload", gun.id + "_reload"));
+				gun.reloadEmpty = gun.shells ? gun.reload : sound(helper, gun.data.text("sounds", "reload_empty", gun.id + "_reload_empty"));
 			}
 			FIRE_SILENCED = sound(helper, "glock_fire_silenced");
 			EMPTY = sound(helper, "glock_empty");

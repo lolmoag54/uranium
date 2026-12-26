@@ -1,6 +1,341 @@
 {
   "mod_elements": [
     {
+      "name": "GunBehaviors",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "gun_behaviors",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/GunBehaviors.java"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "GunData",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "gun_data",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/GunData.java"
+        ]
+      },
+      "path": "~/armes"
+    },
+    {
+      "name": "AdvPlutoniumArmor",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "adv_plutonium_armor",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/adv_plutonium_armor.json"
+        ]
+      },
+      "path": "~/achievement"
+    },
+    {
+      "name": "PlutoniumArmor",
+      "type": "armor",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_armor",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/PlutoniumArmorItem.java",
+          "src/main/java/net/mcreator/uranium/client/renderer/item/PlutoniumArmorArmor.java",
+          "src/main/resources/assets/uranium/equipment/plutonium_armor.json",
+          "src/main/resources/assets/uranium/items/plutonium_armor_helmet.json",
+          "src/main/resources/assets/uranium/models/item/plutonium_armor_helmet.json",
+          "src/main/resources/assets/uranium/items/plutonium_armor_chestplate.json",
+          "src/main/resources/assets/uranium/models/item/plutonium_armor_chestplate.json",
+          "src/main/resources/assets/uranium/items/plutonium_armor_leggings.json",
+          "src/main/resources/assets/uranium/models/item/plutonium_armor_leggings.json",
+          "src/main/resources/assets/uranium/items/plutonium_armor_boots.json",
+          "src/main/resources/assets/uranium/models/item/plutonium_armor_boots.json"
+        ]
+      },
+      "path": "~/minerais/plutonium/armor"
+    },
+    {
+      "name": "PlutoniumArmorBootsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_armor_boots_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutonium_armor_boots_recipe.json"
+        ]
+      },
+      "path": "~/minerais/plutonium/armor"
+    },
+    {
+      "name": "PlutoniumArmorLeggingsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_armor_leggings_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutonium_armor_leggings_recipe.json"
+        ]
+      },
+      "path": "~/minerais/plutonium/armor"
+    },
+    {
+      "name": "PlutoniumArmorBodyRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_armor_body_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutonium_armor_body_recipe.json"
+        ]
+      },
+      "path": "~/minerais/plutonium/armor"
+    },
+    {
+      "name": "PlutoniumArmorHelmetRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_armor_helmet_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutonium_armor_helmet_recipe.json"
+        ]
+      },
+      "path": "~/minerais/plutonium/armor"
+    },
+    {
+      "name": "PlutoniumArmorBootsTick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_armor_boots_tick",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/PlutoniumArmorBootsTickProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ]
+      },
+      "path": "~/minerais/plutonium/armor"
+    },
+    {
+      "name": "PlutoniumArmorLeggingsTick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_armor_leggings_tick",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/PlutoniumArmorLeggingsTickProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ]
+      },
+      "path": "~/minerais/plutonium/armor"
+    },
+    {
+      "name": "PlutoniumArmorBodyTick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_armor_body_tick",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/PlutoniumArmorBodyTickProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ]
+      },
+      "path": "~/minerais/plutonium/armor"
+    },
+    {
+      "name": "PlutoniumArmorHelmetTick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_armor_helmet_tick",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/PlutoniumArmorHelmetTickProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ]
+      },
+      "path": "~/minerais/plutonium/armor"
+    },
+    {
+      "name": "PlutoniumHoeRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_hoe_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutonium_hoe_recipe.json"
+        ]
+      },
+      "path": "~/minerais/plutonium/armor"
+    },
+    {
+      "name": "PlutoniumHoe",
+      "type": "tool",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_hoe",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/PlutoniumHoeItem.java",
+          "src/main/resources/assets/uranium/models/item/plutonium_hoe.json",
+          "src/main/resources/assets/uranium/models/item/plutonium_hoe_gui.json",
+          "src/main/resources/assets/uranium/items/plutonium_hoe.json"
+        ]
+      },
+      "path": "~/minerais/plutonium/armor"
+    },
+    {
+      "name": "PlutoniumShovelRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_shovel_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutonium_shovel_recipe.json"
+        ]
+      },
+      "path": "~/minerais/plutonium/armor"
+    },
+    {
+      "name": "PlutoniumShovel",
+      "type": "tool",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_shovel",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/PlutoniumShovelItem.java",
+          "src/main/resources/assets/uranium/models/item/plutonium_shovel.json",
+          "src/main/resources/assets/uranium/models/item/plutonium_shovel_gui.json",
+          "src/main/resources/assets/uranium/items/plutonium_shovel.json"
+        ]
+      },
+      "path": "~/minerais/plutonium/armor"
+    },
+    {
+      "name": "PlutoniumAxeRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_axe_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutonium_axe_recipe.json"
+        ]
+      },
+      "path": "~/minerais/plutonium/armor"
+    },
+    {
+      "name": "PlutoniumAxe",
+      "type": "tool",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_axe",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/PlutoniumAxeItem.java",
+          "src/main/resources/assets/uranium/models/item/plutonium_axe.json",
+          "src/main/resources/assets/uranium/models/item/plutonium_axe_gui.json",
+          "src/main/resources/assets/uranium/items/plutonium_axe.json"
+        ]
+      },
+      "path": "~/minerais/plutonium/armor"
+    },
+    {
+      "name": "PlutoniumPickaxeRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_pickaxe_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutonium_pickaxe_recipe.json"
+        ]
+      },
+      "path": "~/minerais/plutonium/armor"
+    },
+    {
+      "name": "PlutoniumPickaxe",
+      "type": "tool",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_pickaxe",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/PlutoniumPickaxeItem.java",
+          "src/main/resources/assets/uranium/models/item/plutonium_pickaxe.json",
+          "src/main/resources/assets/uranium/models/item/plutonium_pickaxe_gui.json",
+          "src/main/resources/assets/uranium/items/plutonium_pickaxe.json"
+        ]
+      },
+      "path": "~/minerais/plutonium/armor"
+    },
+    {
+      "name": "PlutoniumSwordRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_sword_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutonium_sword_recipe.json"
+        ]
+      },
+      "path": "~/minerais/plutonium/armor"
+    },
+    {
+      "name": "PlutoniumSword",
+      "type": "tool",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_sword",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/PlutoniumSwordItem.java",
+          "src/main/resources/assets/uranium/models/item/plutonium_sword.json",
+          "src/main/resources/assets/uranium/models/item/plutonium_sword_gui.json",
+          "src/main/resources/assets/uranium/items/plutonium_sword.json"
+        ]
+      },
+      "path": "~/minerais/plutonium/armor"
+    },
+    {
       "name": "CriticalEyeRecipe",
       "type": "recipe",
       "compiles": true,
@@ -646,7 +981,7 @@
     {
       "name": "Radiumelectrolyzergui",
       "type": "gui",
-      "compiles": true,
+      "compiles": false,
       "locked_code": false,
       "registry_name": "radiumelectrolyzergui",
       "metadata": {
@@ -2822,7 +3157,7 @@
     {
       "name": "Vitrifiergui",
       "type": "gui",
-      "compiles": true,
+      "compiles": false,
       "locked_code": false,
       "registry_name": "vitrifiergui",
       "metadata": {
@@ -3362,7 +3697,7 @@
     {
       "name": "Encapsulatingunitgui",
       "type": "gui",
-      "compiles": true,
+      "compiles": false,
       "locked_code": false,
       "registry_name": "encapsulatingunitgui",
       "metadata": {
@@ -3376,7 +3711,7 @@
     {
       "name": "XRFanalysergui",
       "type": "gui",
-      "compiles": true,
+      "compiles": false,
       "locked_code": false,
       "registry_name": "xr_fanalysergui",
       "metadata": {
@@ -3566,7 +3901,7 @@
     {
       "name": "Centrifugegui",
       "type": "gui",
-      "compiles": true,
+      "compiles": false,
       "locked_code": false,
       "registry_name": "centrifugegui",
       "metadata": {
@@ -8484,7 +8819,7 @@
     {
       "name": "Coolingpoolgui",
       "type": "gui",
-      "compiles": true,
+      "compiles": false,
       "locked_code": false,
       "registry_name": "coolingpoolgui",
       "metadata": {
@@ -8498,7 +8833,7 @@
     {
       "name": "Reprocessingplantgui",
       "type": "gui",
-      "compiles": true,
+      "compiles": false,
       "locked_code": false,
       "registry_name": "reprocessingplantgui",
       "metadata": {
@@ -8512,7 +8847,7 @@
     {
       "name": "Calcinationfurnacegui",
       "type": "gui",
-      "compiles": true,
+      "compiles": false,
       "locked_code": false,
       "registry_name": "calcinationfurnacegui",
       "metadata": {
@@ -8725,7 +9060,7 @@
     {
       "name": "Splittergui",
       "type": "gui",
-      "compiles": true,
+      "compiles": false,
       "locked_code": false,
       "registry_name": "splittergui",
       "metadata": {
@@ -11754,7 +12089,7 @@
     {
       "name": "Poloniumdissolvergui",
       "type": "gui",
-      "compiles": true,
+      "compiles": false,
       "locked_code": false,
       "registry_name": "poloniumdissolvergui",
       "metadata": {
@@ -11794,7 +12129,7 @@
     {
       "name": "Irradiationchannelgui",
       "type": "gui",
-      "compiles": true,
+      "compiles": false,
       "locked_code": false,
       "registry_name": "irradiationchannelgui",
       "metadata": {
@@ -12382,7 +12717,7 @@
     {
       "name": "Sublimationfurnacegui",
       "type": "gui",
-      "compiles": true,
+      "compiles": false,
       "locked_code": false,
       "registry_name": "sublimationfurnacegui",
       "metadata": {
@@ -12646,7 +12981,7 @@
     {
       "name": "Steamcrackergui",
       "type": "gui",
-      "compiles": true,
+      "compiles": false,
       "locked_code": false,
       "registry_name": "steamcrackergui",
       "metadata": {
@@ -12704,7 +13039,7 @@
     {
       "name": "Distillationcolumngui",
       "type": "gui",
-      "compiles": true,
+      "compiles": false,
       "locked_code": false,
       "registry_name": "distillationcolumngui",
       "metadata": {
@@ -12738,7 +13073,7 @@
     {
       "name": "Depositioncellgui",
       "type": "gui",
-      "compiles": true,
+      "compiles": false,
       "locked_code": false,
       "registry_name": "depositioncellgui",
       "metadata": {
@@ -13135,7 +13470,7 @@
     {
       "name": "Polymerizationreactorgui",
       "type": "gui",
-      "compiles": true,
+      "compiles": false,
       "locked_code": false,
       "registry_name": "polymerizationreactorgui",
       "metadata": {
@@ -15260,7 +15595,7 @@
     {
       "name": "Glock17",
       "type": "item",
-      "compiles": true,
+      "compiles": false,
       "locked_code": true,
       "registry_name": "glock17",
       "metadata": {
@@ -15531,7 +15866,7 @@
     {
       "name": "Plutoniumfoundrygui",
       "type": "gui",
-      "compiles": true,
+      "compiles": false,
       "locked_code": false,
       "registry_name": "plutoniumfoundrygui",
       "metadata": {
@@ -15881,7 +16216,7 @@
     {
       "name": "Plutoniumpurifiergui",
       "type": "gui",
-      "compiles": true,
+      "compiles": false,
       "locked_code": false,
       "registry_name": "plutoniumpurifiergui",
       "metadata": {
@@ -16075,7 +16410,7 @@
     {
       "name": "Moxfabricatorgui",
       "type": "gui",
-      "compiles": true,
+      "compiles": false,
       "locked_code": false,
       "registry_name": "moxfabricatorgui",
       "metadata": {
@@ -21459,12 +21794,14 @@
     "ITEMS:minecraft:pickaxes": [
       "~PoloniumPickaxe@CUSTOM:PoloniumPickaxe",
       "~UraniumPickaxe@CUSTOM:UraniumPickaxe",
-      "~RadiumPickaxe@CUSTOM:RadiumPickaxe"
+      "~RadiumPickaxe@CUSTOM:RadiumPickaxe",
+      "~PlutoniumPickaxe@CUSTOM:PlutoniumPickaxe"
     ],
     "ITEMS:minecraft:axes": [
       "~PoloniumAxe@CUSTOM:PoloniumAxe",
       "~UraniumAxe@CUSTOM:UraniumAxe",
-      "~RadiumAxe@CUSTOM:RadiumAxe"
+      "~RadiumAxe@CUSTOM:RadiumAxe",
+      "~PlutoniumAxe@CUSTOM:PlutoniumAxe"
     ],
     "ITEMS:minecraft:swords": [
       "~FiatLux@CUSTOM:FiatLux",
@@ -21476,17 +21813,20 @@
       "~PoloniumSword@CUSTOM:PoloniumSword",
       "~UraniumSword@CUSTOM:UraniumSword",
       "~RadiumSword@CUSTOM:RadiumSword",
-      "~AxisBlade@CUSTOM:AxisBlade"
+      "~AxisBlade@CUSTOM:AxisBlade",
+      "~PlutoniumSword@CUSTOM:PlutoniumSword"
     ],
     "ITEMS:minecraft:shovels": [
       "~PoloniumShovel@CUSTOM:PoloniumShovel",
       "~UraniumShovel@CUSTOM:UraniumShovel",
-      "~RadiumShovel@CUSTOM:RadiumShovel"
+      "~RadiumShovel@CUSTOM:RadiumShovel",
+      "~PlutoniumShovel@CUSTOM:PlutoniumShovel"
     ],
     "ITEMS:minecraft:hoes": [
       "~PoloniumHoe@CUSTOM:PoloniumHoe",
       "~UraniumHoe@CUSTOM:UraniumHoe",
-      "~RadiumHoe@CUSTOM:RadiumHoe"
+      "~RadiumHoe@CUSTOM:RadiumHoe",
+      "~PlutoniumHoe@CUSTOM:PlutoniumHoe"
     ],
     "ITEMS:minecraft:head_armor": [
       "~PoloniumArmor@CUSTOM:PoloniumArmor.helmet",
@@ -21494,7 +21834,8 @@
       "~ThoriumArmor@CUSTOM:ThoriumArmor.helmet",
       "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.helmet",
       "~UraniumArmor@CUSTOM:UraniumArmor.helmet",
-      "~RadiumArmor@CUSTOM:RadiumArmor.helmet"
+      "~RadiumArmor@CUSTOM:RadiumArmor.helmet",
+      "~PlutoniumArmor@CUSTOM:PlutoniumArmor.helmet"
     ],
     "ITEMS:minecraft:chest_armor": [
       "~PoloniumArmor@CUSTOM:PoloniumArmor.body",
@@ -21502,7 +21843,8 @@
       "~ThoriumArmor@CUSTOM:ThoriumArmor.body",
       "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.body",
       "~UraniumArmor@CUSTOM:UraniumArmor.body",
-      "~RadiumArmor@CUSTOM:RadiumArmor.body"
+      "~RadiumArmor@CUSTOM:RadiumArmor.body",
+      "~PlutoniumArmor@CUSTOM:PlutoniumArmor.body"
     ],
     "ITEMS:minecraft:leg_armor": [
       "~PoloniumArmor@CUSTOM:PoloniumArmor.legs",
@@ -21510,7 +21852,8 @@
       "~ThoriumArmor@CUSTOM:ThoriumArmor.legs",
       "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.legs",
       "~UraniumArmor@CUSTOM:UraniumArmor.legs",
-      "~RadiumArmor@CUSTOM:RadiumArmor.legs"
+      "~RadiumArmor@CUSTOM:RadiumArmor.legs",
+      "~PlutoniumArmor@CUSTOM:PlutoniumArmor.legs"
     ],
     "ITEMS:minecraft:foot_armor": [
       "~PoloniumArmor@CUSTOM:PoloniumArmor.boots",
@@ -21518,7 +21861,8 @@
       "~ThoriumArmor@CUSTOM:ThoriumArmor.boots",
       "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.boots",
       "~UraniumArmor@CUSTOM:UraniumArmor.boots",
-      "~RadiumArmor@CUSTOM:RadiumArmor.boots"
+      "~RadiumArmor@CUSTOM:RadiumArmor.boots",
+      "~PlutoniumArmor@CUSTOM:PlutoniumArmor.boots"
     ],
     "BLOCKS:minecraft:needs_stone_tool": [
       "~Thoriumgrinder@CUSTOM:Thoriumgrinder",
@@ -21597,6 +21941,24 @@
     ],
     "ITEMS:uranium:radium_armor_repair_items": [
       "~RadiumArmor@CUSTOM:Radiumingot"
+    ],
+    "ITEMS:uranium:plutonium_sword_repair_items": [
+      "~PlutoniumSword@CUSTOM:Plutoniumingot"
+    ],
+    "ITEMS:uranium:plutonium_pickaxe_repair_items": [
+      "~PlutoniumPickaxe@CUSTOM:Plutoniumingot"
+    ],
+    "ITEMS:uranium:plutonium_axe_repair_items": [
+      "~PlutoniumAxe@CUSTOM:Plutoniumingot"
+    ],
+    "ITEMS:uranium:plutonium_shovel_repair_items": [
+      "~PlutoniumShovel@CUSTOM:Plutoniumingot"
+    ],
+    "ITEMS:uranium:plutonium_hoe_repair_items": [
+      "~PlutoniumHoe@CUSTOM:Plutoniumingot"
+    ],
+    "ITEMS:uranium:plutonium_armor_repair_items": [
+      "~PlutoniumArmor@CUSTOM:Plutoniumingot"
     ]
   },
   "tab_element_order": {
@@ -21806,7 +22168,13 @@
       "Moxpellet",
       "Moxfuelrod",
       "Vitrifier",
-      "VitrifiedWaste"
+      "VitrifiedWaste",
+      "PlutoniumSword",
+      "PlutoniumPickaxe",
+      "PlutoniumAxe",
+      "PlutoniumShovel",
+      "PlutoniumHoe",
+      "PlutoniumArmor"
     ],
     "CUSTOM:Uraniumstorage": [
       "StorageController",
@@ -23112,7 +23480,18 @@
       "item.uranium.disc_ylem.desc": "Uranium - Ylem, the First Matter",
       "item.uranium.critical_eye": "Critical Eye",
       "item.uranium.critical_eye.description_0": "Right click in the Wasteland: it looks toward the nearest gate to Ground Zero.",
-      "item.uranium.critical_eye.description_1": "It never wears out."
+      "item.uranium.critical_eye.description_1": "It never wears out.",
+      "item.uranium.plutonium_sword": "Plutonium Sword",
+      "item.uranium.plutonium_pickaxe": "Plutonium Pickaxe",
+      "item.uranium.plutonium_axe": "Plutonium Axe",
+      "item.uranium.plutonium_shovel": "Plutonium Shovel",
+      "item.uranium.plutonium_hoe": "Plutonium Hoe",
+      "item.uranium.plutonium_armor_helmet": "Plutonium Helmet",
+      "item.uranium.plutonium_armor_chestplate": "Plutonium Chestplate",
+      "item.uranium.plutonium_armor_leggings": "Plutonium Leggings",
+      "item.uranium.plutonium_armor_boots": "Plutonium Boots",
+      "advancements.adv_plutonium_armor.title": "Critical Mass",
+      "advancements.adv_plutonium_armor.descr": "Craft a plutonium chestplate"
     }
   },
   "metadata": {
@@ -23374,7 +23753,12 @@
           },
           {
             "name": "plutonium",
-            "children": []
+            "children": [
+              {
+                "name": "armor",
+                "children": []
+              }
+            ]
           },
           {
             "name": "Thorium",

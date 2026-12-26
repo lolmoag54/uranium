@@ -1,0 +1,12 @@
+{
+  "category": "stock",
+  "damage": 1,
+  "range": 1,
+  "hip": 1.2,
+  "aim": 0.7,
+  "recoil": 0.55,
+  "cooldown": 1,
+  "reload": 1,
+  "capacity": 1,
+  "noise": 1
+}

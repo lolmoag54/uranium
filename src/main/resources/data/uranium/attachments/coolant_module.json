@@ -1,0 +1,12 @@
+{
+  "category": "module",
+  "damage": 1,
+  "range": 1,
+  "hip": 1,
+  "aim": 1,
+  "recoil": 1,
+  "cooldown": 0.82,
+  "reload": 1,
+  "capacity": 1,
+  "noise": 1
+}

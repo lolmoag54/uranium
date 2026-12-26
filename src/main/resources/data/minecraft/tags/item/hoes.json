@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "uranium:radium_hoe",
+    "uranium:plutonium_hoe",
     "uranium:polonium_hoe",
     "uranium:uranium_hoe"
   ]

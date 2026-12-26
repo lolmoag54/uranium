@@ -431,8 +431,18 @@ public final class UraniumTechTree {
             add("mox", "moxfuelrod", "MOX fuel rod", "Recycled reactor fuel: +50% power, runs hotter.", 22, 13, NUCLEAIRE, SYS_PLUTONIUM, "mox_pellet", "fuelrod");
             add("pu_component", "plutoniumcomponent", "Endgame plutonium component", "Plutonium dioxide, polonium, thorium and steel plates in one part.", 20, 7, NUCLEAIRE, SYS_PLUTONIUM, "dioxide", "po_ingot");
             add("pu_foundry", "plutoniumfoundry", "Plutonium foundry", "Forges the endgame component into a plutonium-239 ingot, heated with blaze powder. Needs a lot of FE.", 21, 7, MACHINE, SYS_PLUTONIUM, "pu_component");
-            add("pu_ingot", "plutoniumingot", "Plutonium-239 ingot", "The last metal of the tech tree.", 22, 7, METAL, SYS_PLUTONIUM, "pu_foundry");
+            add("pu_ingot", "plutoniumingot", "Plutonium-239 ingot", "The last metal of the tech tree. It makes the strongest armor and tools you can craft.", 22, 7, METAL, SYS_PLUTONIUM, "pu_foundry");
             bonus("pu_block", "plutoniumblock", "Block of plutonium", "Storage block: 9 plutonium ingots. Very radioactive.", 23, 7, METAL, SYS_PLUTONIUM, "pu_ingot");
+            // 2026-12-26 : equipement en plutonium (tools/atelier/plutonium.js), dernier palier avant les armes de boss
+            add("pua_helmet", "plutonium_armor_helmet", "Plutonium helmet", "4.4 times netherite, the strongest armor you can craft. Full set: 10 extra hearts, speed, night vision, resistance, no radiation, and a critical core that detonates when you are hit. Alone: night vision, water breathing, fire resistance.", 23, 3, EQUIPEMENT, SYS_PLUTONIUM, "pu_ingot");
+            add("pua_chestplate", "plutonium_armor_chestplate", "Plutonium chestplate", "4.4 times netherite, the strongest armor you can craft. Full set: 10 extra hearts, speed, night vision, resistance, no radiation, and a critical core that detonates when you are hit. Alone: strength, haste, more health, 2 extra hearts.", 23, 4, EQUIPEMENT, SYS_PLUTONIUM, "pu_ingot");
+            add("pua_leggings", "plutonium_armor_leggings", "Plutonium leggings", "4.4 times netherite, the strongest armor you can craft. Full set: 10 extra hearts, speed, night vision, resistance, no radiation, and a critical core that detonates when you are hit. Alone: regeneration, saturation, luck.", 23, 5, EQUIPEMENT, SYS_PLUTONIUM, "pu_ingot");
+            add("pua_boots", "plutonium_armor_boots", "Plutonium boots", "4.4 times netherite, the strongest armor you can craft. Full set: 10 extra hearts, speed, night vision, resistance, no radiation, and a critical core that detonates when you are hit. Alone: speed, jump boost, slow falling.", 23, 6, EQUIPEMENT, SYS_PLUTONIUM, "pu_ingot");
+            bonus("put_sword", "plutonium_sword", "Plutonium sword", "35 damage, 4.4 times netherite. Only the boss blades hit harder.", 24, 2, EQUIPEMENT, SYS_PLUTONIUM, "pu_ingot");
+            bonus("put_pickaxe", "plutonium_pickaxe", "Plutonium pickaxe", "The fastest pickaxe you can craft.", 24, 3, EQUIPEMENT, SYS_PLUTONIUM, "pu_ingot");
+            bonus("put_axe", "plutonium_axe", "Plutonium axe", "44 damage, slow. 4.4 times netherite.", 24, 4, EQUIPEMENT, SYS_PLUTONIUM, "pu_ingot");
+            bonus("put_shovel", "plutonium_shovel", "Plutonium shovel", "4.4 times netherite.", 24, 5, EQUIPEMENT, SYS_PLUTONIUM, "pu_ingot");
+            bonus("put_hoe", "plutonium_hoe", "Plutonium hoe", "A garden tool, heated to 600 degrees.", 24, 6, EQUIPEMENT, SYS_PLUTONIUM, "pu_ingot");
             add("core", "plutoniumcore", "Plutonium core", "Fissile core.", 20, 10, NUCLEAIRE, SYS_PLUTONIUM, "dioxide");
             // Boss final (2026-12-22) : Rufus, the Demon Core (moteur : UraniumRufus, dimension : UraniumGroundZero).
             bonus("critical_assembly", "critical_assembly", "Critical assembly", "It cannot be crafted: find the gate to Ground Zero in the Wasteland. Right click it with a Plutonium core to arm it, then again to leave. You can come back for free until Rufus falls.", 21, 10, NUCLEAIRE, SYS_PLUTONIUM, "core");
@@ -948,7 +958,9 @@ public final class UraniumTechTree {
             "comp_hydraulic_piston", "comp_radiation_shield", "comp_machine_casing", "comp_circuit_board", "comp_capacitor", "comp_control_unit",
             "bismuth_ingot_smelting", "plastic_sheet_smelting", "shaper_recipe",
             // 2026-12-23 : fin de la chaine plutonium
-            "plutoniumcomponent_recipe", "plutoniumingottoblock_recipe", "plutoniumblocktoingot_recipe"
+            "plutoniumcomponent_recipe", "plutoniumingottoblock_recipe", "plutoniumblocktoingot_recipe",
+            "plutonium_armor_helmet_recipe", "plutonium_armor_body_recipe", "plutonium_armor_leggings_recipe", "plutonium_armor_boots_recipe",
+            "plutonium_pickaxe_recipe", "plutonium_axe_recipe", "plutonium_sword_recipe", "plutonium_shovel_recipe", "plutonium_hoe_recipe"
         };
 
         private static final Map<String, String> TAG_REP = Map.ofEntries(

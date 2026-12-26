@@ -249,6 +249,15 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.MOXFUELROD.get());
 				tabData.accept(UraniumModBlocks.VITRIFIER.get().asItem());
 				tabData.accept(UraniumModItems.VITRIFIED_WASTE.get());
+				tabData.accept(UraniumModItems.PLUTONIUM_SWORD.get());
+				tabData.accept(UraniumModItems.PLUTONIUM_PICKAXE.get());
+				tabData.accept(UraniumModItems.PLUTONIUM_AXE.get());
+				tabData.accept(UraniumModItems.PLUTONIUM_SHOVEL.get());
+				tabData.accept(UraniumModItems.PLUTONIUM_HOE.get());
+				tabData.accept(UraniumModItems.PLUTONIUM_ARMOR_HELMET.get());
+				tabData.accept(UraniumModItems.PLUTONIUM_ARMOR_CHESTPLATE.get());
+				tabData.accept(UraniumModItems.PLUTONIUM_ARMOR_LEGGINGS.get());
+				tabData.accept(UraniumModItems.PLUTONIUM_ARMOR_BOOTS.get());
 			}).withTabsBefore(POLONIUMCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> URANIUMSTORAGE = REGISTRY.register("uraniumstorage",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.uraniumstorage")).icon(() -> new ItemStack(UraniumModBlocks.STORAGE_TERMINAL.get())).displayItems((parameters, tabData) -> {
