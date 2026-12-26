@@ -14,8 +14,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import java.util.Map;
 
 public abstract class RadiumArmorItem extends Item {
-	public static ArmorMaterial ARMOR_MATERIAL = new ArmorMaterial(40, Map.of(ArmorType.BOOTS, 3, ArmorType.LEGGINGS, 7, ArmorType.CHESTPLATE, 8, ArmorType.HELMET, 4, ArmorType.BODY, 8), 16,
-			BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.EMPTY), 3f, 0.05f, TagKey.create(Registries.ITEM, Identifier.parse("uranium:radium_armor_repair_items")),
+	public static ArmorMaterial ARMOR_MATERIAL = new ArmorMaterial(133, Map.of(ArmorType.BOOTS, 11, ArmorType.LEGGINGS, 22, ArmorType.CHESTPLATE, 29, ArmorType.HELMET, 11, ArmorType.BODY, 29), 55,
+			BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.EMPTY), 11f, 0.36f, TagKey.create(Registries.ITEM, Identifier.parse("uranium:radium_armor_repair_items")),
 			ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.parse("uranium:radium_armor")));
 
 	private RadiumArmorItem(Item.Properties properties) {

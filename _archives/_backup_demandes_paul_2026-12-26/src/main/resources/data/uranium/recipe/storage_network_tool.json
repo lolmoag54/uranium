@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    " PS",
+    "S  "
+  ],
+  "key": {
+    "S": "uranium:steel",
+    "P": "uranium:prossesor"
+  },
+  "result": {
+    "id": "uranium:network_tool",
+    "count": 1
+  }
+}

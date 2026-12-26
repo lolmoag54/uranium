@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "uranium:engravedsilicon",
+    "minecraft:gold_ingot",
+    "minecraft:comparator"
+  ],
+  "result": {
+    "id": "uranium:equal_distribution_card",
+    "count": 1
+  }
+}

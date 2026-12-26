@@ -1,0 +1,9 @@
+{
+  "parent": "uranium:custom/coolingpool",
+  "textures": {
+    "all": "uranium:block/coolingpool",
+    "particle": "uranium:block/coolingpool",
+    "0": "uranium:block/coolingpool",
+    "1": "uranium:block/cherenkov_pool"
+  }
+}

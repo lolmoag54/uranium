@@ -34,10 +34,12 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.BlockPos;
 
+import net.mcreator.uranium.procedures.CrucibleAttackSlamProcedure;
 import net.mcreator.uranium.procedures.CruciblePourProcedure;
 import net.mcreator.uranium.procedures.CrucibleMeltdownProcedure;
 import net.mcreator.uranium.procedures.CrucibleBrittleProcedure;
-import net.mcreator.uranium.procedures.CrucibleAttackSlamProcedure;
+import net.mcreator.uranium.procedures.CrucibleArriveProcedure;
+import net.mcreator.uranium.procedures.CrucibleDyingProcedure;
 import net.mcreator.uranium.init.UraniumModEntities;
 
 public class CrucibleEntity extends Monster {
@@ -48,6 +50,8 @@ public class CrucibleEntity extends Monster {
 	public final AnimationState animationState3 = new AnimationState();
 	public final AnimationState animationState4 = new AnimationState();
 	public final AnimationState animationState5 = new AnimationState();
+	public final AnimationState animationState6 = new AnimationState();
+	public final AnimationState animationState7 = new AnimationState();
 	private final ServerBossEvent bossInfo = new ServerBossEvent(Mth.createInsecureUUID(this.random), this.getDisplayName(), ServerBossEvent.BossBarColor.RED, ServerBossEvent.BossBarOverlay.PROGRESS);
 
 	public CrucibleEntity(EntityType<CrucibleEntity> type, Level world) {
@@ -135,7 +139,14 @@ public class CrucibleEntity extends Monster {
 			this.animationState3.animateWhen(CruciblePourProcedure.execute(this), this.tickCount);
 			this.animationState4.animateWhen(CrucibleMeltdownProcedure.execute(this), this.tickCount);
 			this.animationState5.animateWhen(CrucibleBrittleProcedure.execute(this), this.tickCount);
+			this.animationState6.animateWhen(CrucibleArriveProcedure.execute(this), this.tickCount);
+			this.animationState7.animateWhen(CrucibleDyingProcedure.execute(this), this.tickCount);
 		}
+	}
+
+	@Override
+	public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) {
+		return this.level().dimension() == Level.OVERWORLD ? super.checkSpawnRules(level, reason) : true;
 	}
 
 	@Override
@@ -154,11 +165,6 @@ public class CrucibleEntity extends Monster {
 	public void customServerAiStep(ServerLevel serverLevel) {
 		super.customServerAiStep(serverLevel);
 		this.bossInfo.setProgress(this.getHealth() / this.getMaxHealth());
-	}
-
-	@Override
-	public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) {
-		return this.level().dimension() == Level.OVERWORLD ? super.checkSpawnRules(level, reason) : true;
 	}
 
 	public static void init(RegisterSpawnPlacementsEvent event) {

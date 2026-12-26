@@ -1,0 +1,29 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:Steel",
+      "Blocks.GLASS",
+      "CUSTOM:Steel",
+      "CUSTOM:Prossesor",
+      "Blocks.CRAFTING_TABLE",
+      "CUSTOM:Prossesor",
+      "CUSTOM:Steel",
+      "CUSTOM:StorageCable",
+      "CUSTOM:Steel"
+    ],
+    "recipeReturnStack": "CUSTOM:CraftingAssembler",
+    "name": "crafting_assembler_recipe",
+    "namespace": "mod"
+  }
+}

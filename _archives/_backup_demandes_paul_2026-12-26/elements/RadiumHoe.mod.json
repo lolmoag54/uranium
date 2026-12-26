@@ -1,0 +1,38 @@
+{
+  "_fv": 89,
+  "_type": "tool",
+  "definition": {
+    "toolType": "Hoe",
+    "renderType": 1,
+    "blockingRenderType": 0,
+    "texture": "radium_hoe",
+    "customModelName": "radium_hoe:default",
+    "blockingModelName": "Normal blocking",
+    "guiTexture": "radium_hoe",
+    "name": "Radium Hoe",
+    "rarity": "COMMON",
+    "specialInformation": {
+      "fixedValue": []
+    },
+    "creativeTabs": [
+      "CUSTOM:Radiumcreativetab"
+    ],
+    "efficiency": 21,
+    "attackSpeed": 4,
+    "enchantability": 35,
+    "damageVsEntity": 1,
+    "usageCount": 5000,
+    "glowCondition": {
+      "fixedValue": false
+    },
+    "repairItems": [
+      "CUSTOM:Radiumingot"
+    ],
+    "immuneToFire": false,
+    "blockDropsTier": "NETHERITE",
+    "blocksAffected": [],
+    "attributeModifiers": [],
+    "stayInGridWhenCrafting": false,
+    "damageOnCrafting": false
+  }
+}

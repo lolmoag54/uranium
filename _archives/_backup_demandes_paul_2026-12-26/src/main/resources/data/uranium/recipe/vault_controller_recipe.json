@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "aca",
+    "ada"
+  ],
+  "key": {
+    "a": "uranium:lead_plate",
+    "b": "uranium:control_unit",
+    "c": "uranium:industrial_casing",
+    "d": "uranium:copper_coil"
+  },
+  "result": {
+    "id": "uranium:vault_controller",
+    "count": 1
+  }
+}

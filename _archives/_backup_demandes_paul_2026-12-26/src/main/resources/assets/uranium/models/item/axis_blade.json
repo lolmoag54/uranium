@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/axis_blade",
+  "textures": {
+    "0": "uranium:block/axis_blade",
+    "particle": "uranium:item/axis_blade"
+  }
+}

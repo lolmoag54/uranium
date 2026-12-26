@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "uranium:block/leachingvat"
+    },
+    "facing=east": {
+      "model": "uranium:block/leachingvat",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "uranium:block/leachingvat",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "uranium:block/leachingvat",
+      "y": 270
+    }
+  }
+}

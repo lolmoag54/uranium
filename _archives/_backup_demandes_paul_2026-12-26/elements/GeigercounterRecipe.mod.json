@@ -1,0 +1,29 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:Plasticsheet",
+      "Blocks.GLASS_PANE",
+      "CUSTOM:Plasticsheet",
+      "CUSTOM:Plasticsheet",
+      "CUSTOM:Prossesor",
+      "CUSTOM:Plasticsheet",
+      "CUSTOM:Plasticsheet",
+      "Items.REDSTONE",
+      "CUSTOM:Plasticsheet"
+    ],
+    "recipeReturnStack": "CUSTOM:Geigercounter",
+    "name": "geigercounter_recipe",
+    "namespace": "mod"
+  }
+}

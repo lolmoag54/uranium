@@ -34,10 +34,12 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.BlockPos;
 
-import net.mcreator.uranium.procedures.SporeMotherWitheredProcedure;
+import net.mcreator.uranium.procedures.SporeMotherAttackRootsProcedure;
 import net.mcreator.uranium.procedures.SporeMotherVolleyProcedure;
 import net.mcreator.uranium.procedures.SporeMotherCallProcedure;
-import net.mcreator.uranium.procedures.SporeMotherAttackRootsProcedure;
+import net.mcreator.uranium.procedures.SporeMotherWitheredProcedure;
+import net.mcreator.uranium.procedures.SporeMotherArriveProcedure;
+import net.mcreator.uranium.procedures.SporeMotherDyingProcedure;
 import net.mcreator.uranium.init.UraniumModEntities;
 
 public class SporeMotherEntity extends Monster {
@@ -48,6 +50,8 @@ public class SporeMotherEntity extends Monster {
 	public final AnimationState animationState3 = new AnimationState();
 	public final AnimationState animationState4 = new AnimationState();
 	public final AnimationState animationState5 = new AnimationState();
+	public final AnimationState animationState6 = new AnimationState();
+	public final AnimationState animationState7 = new AnimationState();
 	private final ServerBossEvent bossInfo = new ServerBossEvent(Mth.createInsecureUUID(this.random), this.getDisplayName(), ServerBossEvent.BossBarColor.PURPLE, ServerBossEvent.BossBarOverlay.PROGRESS);
 
 	public SporeMotherEntity(EntityType<SporeMotherEntity> type, Level world) {
@@ -133,7 +137,14 @@ public class SporeMotherEntity extends Monster {
 			this.animationState3.animateWhen(SporeMotherVolleyProcedure.execute(this), this.tickCount);
 			this.animationState4.animateWhen(SporeMotherCallProcedure.execute(this), this.tickCount);
 			this.animationState5.animateWhen(SporeMotherWitheredProcedure.execute(this), this.tickCount);
+			this.animationState6.animateWhen(SporeMotherArriveProcedure.execute(this), this.tickCount);
+			this.animationState7.animateWhen(SporeMotherDyingProcedure.execute(this), this.tickCount);
 		}
+	}
+
+	@Override
+	public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) {
+		return this.level().dimension() == Level.OVERWORLD ? super.checkSpawnRules(level, reason) : true;
 	}
 
 	@Override
@@ -152,11 +163,6 @@ public class SporeMotherEntity extends Monster {
 	public void customServerAiStep(ServerLevel serverLevel) {
 		super.customServerAiStep(serverLevel);
 		this.bossInfo.setProgress(this.getHealth() / this.getMaxHealth());
-	}
-
-	@Override
-	public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) {
-		return this.level().dimension() == Level.OVERWORLD ? super.checkSpawnRules(level, reason) : true;
 	}
 
 	public static void init(RegisterSpawnPlacementsEvent event) {

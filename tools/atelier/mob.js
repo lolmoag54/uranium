@@ -20,6 +20,8 @@ function unwrap(parts, W) {
 
 const box = (x, y, z, w, h, d, m, o = {}) => ({ p: [x, y, z], s: [w, h, d], m, ...o });
 const part = (name, parent, off, boxes = [], rot = [0, 0, 0]) => ({ name, parent, off, boxes, rot });
+/** Gonfle chaque cube d'un rien, jamais pareil : deux faces ne sont plus dans le meme plan, donc rien ne scintille. */
+const settle = (parts, k = .09) => { let i = 0; for (const p of parts) for (const b of p.boxes) b.g = Math.round(((b.g || 0) + (i++ * .618 % 1) * k) * 1000) / 1000; };
 
 function modelJava(s, parts, W, H, mojmap) {
   const cls = 'Model' + s.name, L = [];
@@ -61,11 +63,16 @@ function animJava(s, mojmap) {
 const xmlEq = (name, data, n) => `<xml xmlns="https://developers.google.com/blockly/xml"><block type="event_trigger" deletable="false" x="40" y="40"><field name="trigger">no_ext_trigger</field><next><block type="return_logic"><value name="return"><block type="math_binary_ops"><field name="OP">EQ</field><value name="A"><block type="entity_data_integer_get"><field name="customEntity">CUSTOM:${name}</field><field name="accessor">${data}</field><value name="entity"><block type="entity_from_deps"></block></value></block></value><value name="B"><block type="math_number"><field name="NUM">${n}</field></block></value></block></value></block></next></block></xml>`;
 
 function mob(s) {
-  const W = s.atlas || 128, { H, im, gl } = unwrap(s.parts, W), dir = `~/mob/wasteland/${s.reg}`, E = s.name + 'Entity', tex = `${A}textures/entities/${s.reg}`;
+  // still : gros boss dirige par le code (aucune IA MCreator, jamais d'apparition naturelle) ; data : donnees synchronisees
+  settle(s.parts);
+  const W = s.atlas || 128, { H, im, gl } = unwrap(s.parts, W), DATA = s.data || ['attack', 'phase'], wild = !s.still, dir = s.dir || `~/mob/wasteland/${s.reg}`, E = s.name + 'Entity', tex = `${A}textures/entities/${s.reg}`;
   im.save(mc.abs(`${tex}.png`)); gl.save(mc.abs(`${tex}_glow.png`));
   if (s.egg) icon(...s.egg).save(mc.abs(`${A}textures/item/${s.reg}_spawn_egg.png`));
   mc.write(`models/mojmap-26.1.x/Model${s.name}.java`, modelJava(s, s.parts, W, H, true)); mc.write(`${J}client/model/Model${s.name}.java`, modelJava(s, s.parts, W, H, false));
   mc.write(`models/animations/${s.name}Animation.java`, animJava(s, true)); mc.write(`${J}client/model/animations/${s.name}Animation.java`, animJava(s, false));
+  if (s.skin) { // garde l'entite, son cerveau et son rendu : seuls le corps, les textures et les gestes changent (memes noms d'animations, dans le meme ordre)
+    resize(s); const f = `elements/${s.name}.mod.json`, o = JSON.parse(mc.read(f)); [o.definition.modelWidth, o.definition.modelHeight] = s.size; mc.json(f, o); preview(s, im); console.log(`${s.name} : ${s.parts.reduce((n, p) => n + p.boxes.length, 0)} cubes (corps seulement)`); return [s.reg, im];
+  }
   // conditions des animations : idle (toujours), walk (marche), les autres = [donnee, valeur]
   const proc = (suffix, data, n) => { const N = s.name + suffix; mc.procedure(N, xmlEq(s.name, data, n), dir, `package net.mcreator.uranium.procedures;\n\nimport net.minecraft.world.entity.Entity;\n\nimport net.mcreator.uranium.entity.${E};\n\npublic class ${N}Procedure {\n\tpublic static boolean execute(Entity entity) {\n\t\tif (entity == null)\n\t\t\treturn false;\n\t\treturn (entity instanceof ${E} _datEntI ? _datEntI.getEntityData().get(${E}.DATA_${data}) : 0) == ${n};\n\t}\n}\n`); return N; };
   const camel = n => n.split('_').map(w => w[0].toUpperCase() + w.slice(1)).join('');
@@ -76,7 +83,8 @@ function mob(s) {
   Object.assign(t, { mobName: s.title, mobModelName: 'Model' + s.name, mobModelTexture: `${s.reg}.png`, modelLayers: [{ model: 'Default', texture: `${s.reg}_glow.png`, disableHurtOverlay: true, glow: true, ...(glowCond ? { condition: glowCond } : {}) }],
     animations: anims.map(x => ({ animation: `CUSTOM:${s.name}Animation.${x.n}`, speed: x.walk ? s.gait[0] : 1, ...(x.cond ? { condition: x.cond } : {}), walking: x.walk, amplitude: x.walk ? s.gait[1] : 1 })),
     modelWidth: hw, modelHeight: hh, modelShadowSize: s.shadow, spawnEggTexture: `${s.reg}_spawn_egg`, isBoss: true, bossBarColor: s.bar, attackStrength: s.dmg, knockbackResistance: 1, movementSpeed: s.speed, stepHeight: 1.25, armorBaseValue: s.armor, trackingRange: 80, followRange: s.sight, health: s.hp, xpAmount: s.xp, immuneToFire: !!s.fireproof, immuneToFallDamage: true, immuneToDrowning: true,
-    livingSound: s.snd[0], hurtSound: s.snd[1], deathSound: s.snd[2], stepSound: s.snd[3], entityDataEntries: ['attack', 'phase'].map(name => ({ min: -2147483648, max: 2147483647, name, type: 'integer', value: 0 })), spawningProbability: s.weight, minNumberOfMobsPerGroup: 1, maxNumberOfMobsPerGroup: 1, restrictionBiomes: s.biomes.map(b => 'CUSTOM:' + b[0]) });
+    livingSound: s.snd[0], hurtSound: s.snd[1], deathSound: s.snd[2], stepSound: s.snd[3], entityDataEntries: DATA.map(name => ({ min: -2147483648, max: 2147483647, name, type: 'integer', value: 0 })), spawningProbability: s.weight, minNumberOfMobsPerGroup: 1, maxNumberOfMobsPerGroup: 1, restrictionBiomes: s.biomes.map(b => 'CUSTOM:' + b[0]) });
+  if (s.still) Object.assign(t, { spawnThisMob: false, doesDespawnWhenIdle: false, aixml: '<xml xmlns="https://developers.google.com/blockly/xml"><block type="aitasks_container" deletable="false" x="40" y="40"></block></xml>' });
   if (s.blind) { // il ne voit pas : pas de bloc « attack_entity », sa cible vient du code
     const c = '<field name="condition">null,null</field>', b = (type, f = '') => [type, f + c], ai = [b('swim_in_water'), b('attack_on_collide', '<field name="speed">1.15</field><field name="longmemory">TRUE</field>'), b('attack_action', '<field name="callhelp">TRUE</field>'), b('wander', '<field name="speed">0.8</field>'), b('look_around')];
     t.aixml = `<xml xmlns="https://developers.google.com/blockly/xml"><block type="aitasks_container" deletable="false" x="40" y="40">${ai.reduceRight((n, [type, f]) => `<next><block type="${type}">${f}${n}</block></next>`, '')}</block></xml>`;
@@ -121,9 +129,7 @@ ${P.map(x => `import net.mcreator.uranium.procedures.${x.cond}Procedure;`).join(
 import net.mcreator.uranium.init.UraniumModEntities;
 
 public class ${E} extends Monster {
-	public static final EntityDataAccessor<Integer> DATA_attack = SynchedEntityData.defineId(${E}.class, EntityDataSerializers.INT);
-	public static final EntityDataAccessor<Integer> DATA_phase = SynchedEntityData.defineId(${E}.class, EntityDataSerializers.INT);
-${run.map(x => `	public final AnimationState animationState${x.i} = new AnimationState();`).join('\n')}
+${DATA.map(d => `	public static final EntityDataAccessor<Integer> DATA_${d} = SynchedEntityData.defineId(${E}.class, EntityDataSerializers.INT);\n`).join('')}${run.map(x => `	public final AnimationState animationState${x.i} = new AnimationState();`).join('\n')}
 	private final ServerBossEvent bossInfo = new ServerBossEvent(Mth.createInsecureUUID(this.random), this.getDisplayName(), ServerBossEvent.BossBarColor.${s.bar}, ServerBossEvent.BossBarOverlay.PROGRESS);
 
 	public ${E}(EntityType<${E}> type, Level world) {
@@ -135,14 +141,12 @@ ${run.map(x => `	public final AnimationState animationState${x.i} = new Animatio
 	@Override
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		super.defineSynchedData(builder);
-		builder.define(DATA_attack, 0);
-		builder.define(DATA_phase, 0);
-	}
+${DATA.map(d => `		builder.define(DATA_${d}, 0);\n`).join('')}	}
 
 	@Override
 	protected void registerGoals() {
 		super.registerGoals();
-		this.goalSelector.addGoal(1, new FloatGoal(this));
+${s.still ? '	}\n\n	@Override\n	public boolean removeWhenFarAway(double distanceToClosestPlayer) {\n		return false;\n	}\n' : `		this.goalSelector.addGoal(1, new FloatGoal(this));
 		this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, true) {
 			@Override
 			protected boolean canPerformAttack(LivingEntity entity) {
@@ -152,7 +156,7 @@ ${run.map(x => `	public final AnimationState animationState${x.i} = new Animatio
 		this.targetSelector.addGoal(3, new HurtByTargetGoal(this).setAlertOthers());
 ${s.blind ? '		this.goalSelector.addGoal(4, new RandomStrollGoal(this, 0.8));\n		this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));' : '		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, Player.class, true, false));\n		this.goalSelector.addGoal(5, new RandomStrollGoal(this, 0.8));\n		this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));'}
 	}
-
+`}
 	@Override
 	public SoundEvent getAmbientSound() {
 		return ${S(s.snd[0])};
@@ -187,16 +191,12 @@ ${s.fireproof ? '		if (damagesource.is(DamageTypes.IN_FIRE))\n			return false;\n
 	@Override
 	public void addAdditionalSaveData(ValueOutput valueOutput) {
 		super.addAdditionalSaveData(valueOutput);
-		valueOutput.putInt("Dataattack", this.entityData.get(DATA_attack));
-		valueOutput.putInt("Dataphase", this.entityData.get(DATA_phase));
-	}
+${DATA.map(d => `		valueOutput.putInt("Data${d}", this.entityData.get(DATA_${d}));\n`).join('')}	}
 
 	@Override
 	public void readAdditionalSaveData(ValueInput valueInput) {
 		super.readAdditionalSaveData(valueInput);
-		this.entityData.set(DATA_attack, valueInput.getIntOr("Dataattack", 0));
-		this.entityData.set(DATA_phase, valueInput.getIntOr("Dataphase", 0));
-	}
+${DATA.map(d => `		this.entityData.set(DATA_${d}, valueInput.getIntOr("Data${d}", 0));\n`).join('')}	}
 
 	@Override
 	public void tick() {
@@ -260,6 +260,7 @@ ${run.map(x => `			this.animationState${x.i}.animateWhen(${x.cond ? x.cond + 'Pr
     const nl = ent.includes('\r\n') ? '\r\n' : '\n', k = ent.indexOf('\tpublic static final DeferredHolder<EntityType<?>, EntityType<AshBearEntity>>');
     mc.write(I + 'UraniumModEntities.java', ent.slice(0, k) + [`\tpublic static final DeferredHolder<EntityType<?>, EntityType<${E}>> ${U} = register("${s.reg}",`, `\t\t\tEntityType.Builder.<${E}>of(${E}::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3)${s.fireproof ? '.fireImmune()' : ''}`, '', `\t\t\t\t\t.notInPeaceful().sized(${hw}f, ${hh}f));`, ''].join(nl) + ent.slice(k));
   }
+  resize(s);
   mc.line(I + 'UraniumModEntities.java', `\t\t${E}.init(event);`, /^\t\t\w+Entity\.init\(event\);/);
   mc.line(I + 'UraniumModEntities.java', `\t\tevent.put(${U}.get(), ${E}.createAttributes().build());`, /^\t\tevent\.put\(/);
   mc.line(I + 'UraniumModEntityRenderers.java', `\t\tevent.registerEntityRenderer(UraniumModEntities.${U}.get(), ${s.name}Renderer::new);`, /^\t\tevent\.registerEntityRenderer\(/);
@@ -268,13 +269,16 @@ ${run.map(x => `			this.animationState${x.i}.animateWhen(${x.cond ? x.cond + 'Pr
   mc.tabbed(`${s.reg}_spawn_egg`, 'Uraniumcreativetab');
   mc.json(`${A}items/${s.reg}_spawn_egg.json`, { model: { type: 'minecraft:model', model: `uranium:item/${s.reg}_spawn_egg` } });
   mc.json(`${A}models/item/${s.reg}_spawn_egg.json`, { parent: 'item/generated', textures: { layer0: `uranium:item/${s.reg}_spawn_egg` } });
-  mc.json(`${D}neoforge/biome_modifier/${s.reg}_biome_modifier.json`, { type: 'neoforge:add_spawns', biomes: s.biomes.length > 1 ? s.biomes.map(b => 'uranium:' + b[1]) : 'uranium:' + s.biomes[0][1], spawners: { type: `uranium:${s.reg}`, weight: s.weight, minCount: 1, maxCount: 1 } });
+  if (wild) mc.json(`${D}neoforge/biome_modifier/${s.reg}_biome_modifier.json`, { type: 'neoforge:add_spawns', biomes: s.biomes.length > 1 ? s.biomes.map(b => 'uranium:' + b[1]) : 'uranium:' + s.biomes[0][1], spawners: { type: `uranium:${s.reg}`, weight: s.weight, minCount: 1, maxCount: 1 } });
   mc.json(`${D}loot_table/entities/${s.reg}.json`, { type: 'minecraft:entity', random_sequence: `uranium:entities/${s.reg}`, pools: s.drops.map(([id, min, max, chance]) => ({ rolls: 1, ...(chance < 100 ? { conditions: [{ condition: 'minecraft:random_chance', chance: chance / 100 }] } : {}), entries: [{ type: 'minecraft:item', name: id.includes(':') ? id : 'uranium:' + id, functions: [{ function: 'minecraft:set_count', count: { type: 'minecraft:uniform', min, max } }] }] })) });
   mc.lang(`entity.uranium.${s.reg}`, s.title); mc.lang(`item.uranium.${s.reg}_spawn_egg`, s.title + ' Spawn Egg');
-  mc.element(s.name, 'livingentity', { reg: s.reg, path: dir, def: t, files: [`${J}client/renderer/${s.name}Renderer.java`, `${A}items/${s.reg}_spawn_egg.json`, `${J}entity/${E}.java`, `${A}models/item/${s.reg}_spawn_egg.json`, `${D}neoforge/biome_modifier/${s.reg}_biome_modifier.json`] });
+  mc.element(s.name, 'livingentity', { reg: s.reg, path: dir, def: t, files: [`${J}client/renderer/${s.name}Renderer.java`, `${A}items/${s.reg}_spawn_egg.json`, `${J}entity/${E}.java`, `${A}models/item/${s.reg}_spawn_egg.json`, ...(wild ? [`${D}neoforge/biome_modifier/${s.reg}_biome_modifier.json`] : [])] });
   console.log(`${s.name} : ${s.parts.reduce((n, p) => n + p.boxes.length, 0)} cubes, ${s.parts.length} pieces, ${anims.length} animations, texture ${W * 2}x${H * 2}`);
-  if (process.env.APERCU) { const { render, mobQuads, poseAt } = require('./view.js'); PREVIEW.push([s.reg, render(mobQuads(s.parts, im), { yaw: 28 })], ...Object.entries(s.anims).filter(([, a]) => a.when && a.when[0] === 'attack' && !a.loop).slice(0, 3).map(([n, a]) => [n, render(mobQuads(s.parts, im, poseAt(a, a.len * .45)), { yaw: 28 })])); }
+  preview(s, im);
   return [s.reg, im];
 }
+/** Boite de collision dans UraniumModEntities, si l'entite existait deja. */
+function resize(s) { const f = `${J}init/UraniumModEntities.java`, t = mc.read(f), k = t.indexOf(`register("${s.reg}"`), j = t.indexOf('.sized(', k); if (k < 0 || j < 0) return; const e = t.indexOf(')', j); mc.write(f, t.slice(0, j) + `.sized(${s.size[0]}f, ${s.size[1]}f` + t.slice(e)); }
+function preview(s, im) { if (!process.env.APERCU) return; const { render, mobQuads, poseAt } = require('./view.js'), o = { w: 420, h: 420, yaw: 28, pitch: 10 }; PREVIEW.push([s.reg, render(mobQuads(s.parts, im), o)], ...Object.entries(s.anims).filter(([, a]) => a.when && !a.loop).slice(0, 4).map(([n, a]) => [n, render(mobQuads(s.parts, im, poseAt(a, a.len * .45)), o)])); while (PREVIEW.length % 5) PREVIEW.push(['', new Img(8, 8)]); }
 const PREVIEW = [];
-module.exports = { mob, box, part, unwrap, modelJava, M, PREVIEW };
+module.exports = { mob, box, part, settle, unwrap, modelJava, M, PREVIEW };

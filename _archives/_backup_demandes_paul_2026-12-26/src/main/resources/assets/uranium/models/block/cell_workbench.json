@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/cell_workbench",
+  "textures": {
+    "all": "uranium:block/cell_workbench",
+    "particle": "uranium:block/cell_workbench",
+    "0": "uranium:block/cell_workbench"
+  }
+}

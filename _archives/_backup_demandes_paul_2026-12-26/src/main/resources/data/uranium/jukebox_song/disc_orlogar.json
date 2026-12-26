@@ -1,0 +1,8 @@
+{
+  "comparator_output": 11,
+  "description": {
+    "translate": "item.uranium.disc_orlogar.desc"
+  },
+  "length_in_seconds": 308.1,
+  "sound_event": "uranium:disc_orlogar"
+}

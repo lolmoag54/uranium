@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aa",
+    "ab",
+    " b"
+  ],
+  "key": {
+    "a": "uranium:poloniumingot",
+    "b": "minecraft:stick"
+  },
+  "result": {
+    "id": "uranium:polonium_axe",
+    "count": 1
+  }
+}

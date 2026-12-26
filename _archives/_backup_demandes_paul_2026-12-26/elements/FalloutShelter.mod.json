@@ -1,0 +1,25 @@
+{
+  "_fv": 89,
+  "_type": "structure",
+  "definition": {
+    "structure": "fallout_shelter",
+    "projection": "rigid",
+    "ignoredBlocks": [],
+    "spacing": 15,
+    "separation": 6,
+    "restrictionBiomes": [
+      "CUSTOM:NuclearWinter",
+      "CUSTOM:RedForest"
+    ],
+    "terrainAdaptation": "none",
+    "generationStep": "SURFACE_STRUCTURES",
+    "surfaceDetectionType": "WORLD_SURFACE_WG",
+    "useStartHeight": false,
+    "startHeightProviderType": "UNIFORM",
+    "startHeightMin": 0,
+    "startHeightMax": 128,
+    "size": 1,
+    "maxDistanceFromCenter": 80,
+    "jigsawPools": []
+  }
+}

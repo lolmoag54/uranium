@@ -34,11 +34,13 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.BlockPos;
 
+import net.mcreator.uranium.procedures.GlassWidowAttackStabProcedure;
 import net.mcreator.uranium.procedures.GlassWidowShardsProcedure;
 import net.mcreator.uranium.procedures.GlassWidowLeapProcedure;
 import net.mcreator.uranium.procedures.GlassWidowBrokenProcedure;
 import net.mcreator.uranium.procedures.GlassWidowBareProcedure;
-import net.mcreator.uranium.procedures.GlassWidowAttackStabProcedure;
+import net.mcreator.uranium.procedures.GlassWidowArriveProcedure;
+import net.mcreator.uranium.procedures.GlassWidowDyingProcedure;
 import net.mcreator.uranium.init.UraniumModEntities;
 
 public class GlassWidowEntity extends Monster {
@@ -50,6 +52,8 @@ public class GlassWidowEntity extends Monster {
 	public final AnimationState animationState4 = new AnimationState();
 	public final AnimationState animationState5 = new AnimationState();
 	public final AnimationState animationState6 = new AnimationState();
+	public final AnimationState animationState7 = new AnimationState();
+	public final AnimationState animationState8 = new AnimationState();
 	private final ServerBossEvent bossInfo = new ServerBossEvent(Mth.createInsecureUUID(this.random), this.getDisplayName(), ServerBossEvent.BossBarColor.GREEN, ServerBossEvent.BossBarOverlay.PROGRESS);
 
 	public GlassWidowEntity(EntityType<GlassWidowEntity> type, Level world) {
@@ -136,7 +140,14 @@ public class GlassWidowEntity extends Monster {
 			this.animationState4.animateWhen(GlassWidowLeapProcedure.execute(this), this.tickCount);
 			this.animationState5.animateWhen(GlassWidowBrokenProcedure.execute(this), this.tickCount);
 			this.animationState6.animateWhen(GlassWidowBareProcedure.execute(this), this.tickCount);
+			this.animationState7.animateWhen(GlassWidowArriveProcedure.execute(this), this.tickCount);
+			this.animationState8.animateWhen(GlassWidowDyingProcedure.execute(this), this.tickCount);
 		}
+	}
+
+	@Override
+	public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) {
+		return this.level().dimension() == Level.OVERWORLD ? super.checkSpawnRules(level, reason) : true;
 	}
 
 	@Override
@@ -155,11 +166,6 @@ public class GlassWidowEntity extends Monster {
 	public void customServerAiStep(ServerLevel serverLevel) {
 		super.customServerAiStep(serverLevel);
 		this.bossInfo.setProgress(this.getHealth() / this.getMaxHealth());
-	}
-
-	@Override
-	public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) {
-		return this.level().dimension() == Level.OVERWORLD ? super.checkSpawnRules(level, reason) : true;
 	}
 
 	public static void init(RegisterSpawnPlacementsEvent event) {

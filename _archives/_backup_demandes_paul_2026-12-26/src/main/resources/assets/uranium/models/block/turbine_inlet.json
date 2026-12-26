@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "uranium:block/turbine_inlet",
+    "up": "uranium:block/turbine_inlet",
+    "north": "uranium:block/turbine_inlet",
+    "east": "uranium:block/turbine_inlet",
+    "south": "uranium:block/turbine_inlet",
+    "west": "uranium:block/turbine_inlet",
+    "particle": "uranium:block/turbine_inlet"
+  }
+}

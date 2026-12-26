@@ -1,0 +1,7 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "uranium:block/ash_shrub",
+    "particle": "uranium:block/ash_shrub"
+  }
+}

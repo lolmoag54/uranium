@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/vesper_needle",
+  "textures": {
+    "layer0": "uranium:block/vesper_needle",
+    "particle": "uranium:item/vesper_needle"
+  }
+}

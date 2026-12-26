@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "aba",
+    " c "
+  ],
+  "key": {
+    "a": "minecraft:dried_kelp",
+    "b": "minecraft:sugar",
+    "c": "uranium:emptyvial"
+  },
+  "result": {
+    "id": "uranium:iodine_tablets",
+    "count": 2
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/turbine_rotor",
+  "textures": {
+    "all": "uranium:block/turbine_blade",
+    "particle": "uranium:block/turbine_blade",
+    "0": "uranium:block/turbine_blade"
+  }
+}

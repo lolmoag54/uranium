@@ -31,7 +31,7 @@ public class SporeMotherRenderer extends MobRenderer<SporeMotherEntity, LivingEn
 	private final Identifier entityTexture = Identifier.parse("uranium:textures/entities/spore_mother.png");
 
 	public SporeMotherRenderer(EntityRendererProvider.Context context) {
-		super(context, new AnimatedModel(context.bakeLayer(ModelSporeMother.LAYER_LOCATION)), 1.6f);
+		super(context, new AnimatedModel(context.bakeLayer(ModelSporeMother.LAYER_LOCATION)), 2.6f);
 		this.addLayer(new RenderLayer<>(this) {
 			final Identifier LAYER_TEXTURE = Identifier.parse("uranium:textures/entities/spore_mother_glow.png");
 			final RenderType RENDER_TYPE = RenderTypes.eyes(LAYER_TEXTURE);
@@ -65,6 +65,8 @@ public class SporeMotherRenderer extends MobRenderer<SporeMotherEntity, LivingEn
 		private final KeyframeAnimation keyframeAnimation3;
 		private final KeyframeAnimation keyframeAnimation4;
 		private final KeyframeAnimation keyframeAnimation5;
+		private final KeyframeAnimation keyframeAnimation6;
+		private final KeyframeAnimation keyframeAnimation7;
 
 		public AnimatedModel(ModelPart root) {
 			super(root);
@@ -74,6 +76,8 @@ public class SporeMotherRenderer extends MobRenderer<SporeMotherEntity, LivingEn
 			this.keyframeAnimation3 = safeBake(SporeMotherAnimation.volley);
 			this.keyframeAnimation4 = safeBake(SporeMotherAnimation.call);
 			this.keyframeAnimation5 = safeBake(SporeMotherAnimation.withered);
+			this.keyframeAnimation6 = safeBake(SporeMotherAnimation.arrive);
+			this.keyframeAnimation7 = safeBake(SporeMotherAnimation.dying);
 		}
 
 		private KeyframeAnimation safeBake(AnimationDefinition source) {
@@ -89,11 +93,13 @@ public class SporeMotherRenderer extends MobRenderer<SporeMotherEntity, LivingEn
 			this.root().getAllParts().forEach(ModelPart::resetPose);
 			SporeMotherEntity entity = state.getRenderData(ENTITY_KEY);
 			this.keyframeAnimation0.apply(entity.animationState0, state.ageInTicks, 1f);
-			this.keyframeAnimation1.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, 3f, 2f);
+			this.keyframeAnimation1.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, 2.6f, 1.8f);
 			this.keyframeAnimation2.apply(entity.animationState2, state.ageInTicks, 1f);
 			this.keyframeAnimation3.apply(entity.animationState3, state.ageInTicks, 1f);
 			this.keyframeAnimation4.apply(entity.animationState4, state.ageInTicks, 1f);
 			this.keyframeAnimation5.apply(entity.animationState5, state.ageInTicks, 1f);
+			this.keyframeAnimation6.apply(entity.animationState6, state.ageInTicks, 1f);
+			this.keyframeAnimation7.apply(entity.animationState7, state.ageInTicks, 1f);
 			super.setupAnim(state);
 		}
 	}

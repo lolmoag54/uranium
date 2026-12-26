@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "uranium:sulfuricwasteland",
+  "spawners": {
+    "type": "uranium:tripod_hen",
+    "weight": 10,
+    "minCount": 2,
+    "maxCount": 4
+  }
+}

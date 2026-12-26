@@ -45,22 +45,29 @@ import net.minecraft.world.phys.Vec3;
 /** Dessin des boss de UraniumForge : maillage articule, matiere et lueurs par phase, tissus simules, silhouettes de vitesse. */
 @EventBusSubscriber(modid = UraniumBosses.MODID, value = Dist.CLIENT)
 public final class UraniumForgeClient {
-    static final String[] IDS = {"vaelkor", "donar", "orlogar", "vesper", "rufus"}, ENTITIES = {"vaelkor", "thoriumboss", "orlogar", "vesper", "demon_core"};
-    static final int[] PHASES = {3, 3, 3, 3, 4};
+    static final String[] IDS = {"vaelkor", "donar", "orlogar", "vesper", "rufus", "ylem"}, ENTITIES = {"vaelkor", "thoriumboss", "orlogar", "vesper", "demon_core", "ylem"};
+    static final int[] PHASES = {3, 3, 3, 3, 4, 5};
 
     static Identifier id(String p) { return Identifier.fromNamespaceAndPath(UraniumBosses.MODID, p); }
 
     // ------------------------------------------------------------------ matiere : une variante de shader par boss et par phase (assets/uranium/shaders/core/forge)
-    static final RenderPipeline[][] MATTER_P = new RenderPipeline[5][];
+    static final RenderPipeline[][] MATTER_P = new RenderPipeline[IDS.length][];
+    /** Les cinq boss releves en morceaux par Ylem (derniere forme + WRECK) ; Ylem n'en a pas. */
+    static final RenderPipeline[] WRECK_P = new RenderPipeline[IDS.length];
     static final RenderPipeline GLOW_P = add("forge_glow", false), GHOST_P = add("forge_ghost", true);
     static {
-        for (int k = 0; k < 5; k++) {
+        for (int k = 0; k < IDS.length; k++) {
             MATTER_P[k] = new RenderPipeline[PHASES[k] + 1];
-            for (int p = 1; p <= PHASES[k]; p++)
-                MATTER_P[k][p] = RenderPipeline.builder().withUniform("DynamicTransforms", UniformType.UNIFORM_BUFFER).withUniform("Projection", UniformType.UNIFORM_BUFFER).withUniform("Globals", UniformType.UNIFORM_BUFFER)
-                        .withLocation(id("pipeline/forge_" + IDS[k] + "_" + p)).withVertexShader(id("core/forge")).withFragmentShader(id("core/forge")).withShaderDefine("LOOK", (k + 1) * 10 + p).withSampler("Sampler0").withSampler("Sampler1")
-                        .withVertexFormat(DefaultVertexFormat.ENTITY, VertexFormat.Mode.QUADS).withCull(false).withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, true)).build();
+            for (int p = 1; p <= PHASES[k]; p++) MATTER_P[k][p] = matter(k, p, false);
+            if (k < 5) WRECK_P[k] = matter(k, PHASES[k], true);
         }
+    }
+
+    static RenderPipeline matter(int k, int p, boolean wreck) {
+        RenderPipeline.Builder b = RenderPipeline.builder().withUniform("DynamicTransforms", UniformType.UNIFORM_BUFFER).withUniform("Projection", UniformType.UNIFORM_BUFFER).withUniform("Globals", UniformType.UNIFORM_BUFFER)
+                        .withLocation(id("pipeline/forge_" + IDS[k] + "_" + p + (wreck ? "_wreck" : ""))).withVertexShader(id("core/forge")).withFragmentShader(id("core/forge")).withShaderDefine("LOOK", (k + 1) * 10 + p).withSampler("Sampler0").withSampler("Sampler1")
+                        .withVertexFormat(DefaultVertexFormat.ENTITY, VertexFormat.Mode.QUADS).withCull(false).withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, true));
+        return (wreck ? b.withShaderDefine("WRECK") : b).build();
     }
 
     static RenderPipeline add(String name, boolean cut) {
@@ -74,14 +81,15 @@ public final class UraniumForgeClient {
         e.registerPipeline(GLOW_P);
         e.registerPipeline(GHOST_P);
         for (RenderPipeline[] a : MATTER_P) for (RenderPipeline p : a) if (p != null) e.registerPipeline(p);
+        for (RenderPipeline p : WRECK_P) if (p != null) e.registerPipeline(p);
     }
 
     /** Apres MCreator : le dernier enregistre gagne. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     @SuppressWarnings("unchecked")
     public static void onRenderers(EntityRenderersEvent.RegisterRenderers e) {
-        for (int k = 0; k < 5; k++) {
-            float shadow = k == 4 ? 2.2f : k == 3 ? 0.6f : 1.1f;
+        for (int k = 0; k < IDS.length; k++) {
+            float shadow = k == 5 ? 0 : k == 4 ? 2.2f : k == 3 ? 0.6f : 1.1f;
             e.registerEntityRenderer((EntityType<Mob>) (EntityType<?>) BuiltInRegistries.ENTITY_TYPE.getValue(id(ENTITIES[k])), c -> new Renderer(c, shadow));
         }
     }
@@ -100,6 +108,7 @@ public final class UraniumForgeClient {
         final int[] b0, b1, ix, vFrom, vTo, qFrom, qTo, rest0, rest1;
         final byte[] turn;
         final RenderType[] matter = new RenderType[6], glow = new RenderType[6], flash = new RenderType[6], ghost = new RenderType[6];
+        RenderType wreck;
         final boolean[] ready = new boolean[6];
         final java.util.concurrent.CompletableFuture<?>[] jobs = new java.util.concurrent.CompletableFuture<?>[6];
         long used;
@@ -215,6 +224,12 @@ public final class UraniumForgeClient {
             }
         }
 
+        RenderType ruin() {
+            need(kind.phases);
+            if (wreck == null) wreck = RenderType.create("forge_" + kind.id + "_wreck", RenderSetup.builder(WRECK_P[ki]).withTexture("Sampler0", tex(kind.phases, false)).withTexture("Sampler1", tex(kind.phases, true)).bufferSize(1 << 21).createRenderSetup());
+            return wreck;
+        }
+
         void free() {
             var t = Minecraft.getInstance().getTextureManager();
             for (int q = 1; q <= kind.phases; q++) if (ready[q]) { t.release(tex(q, false)); t.release(tex(q, true)); ready[q] = false; jobs[q] = null; }
@@ -248,7 +263,10 @@ public final class UraniumForgeClient {
         }
 
         /** mode 0 : matiere ; 1 : lumieres ajoutees ; 2 : toute la matiere en silhouette de lumiere. */
-        void emit(PoseStack.Pose pose, VertexConsumer vc, float[] vp, float[] vn, int vis, int mode, float ex, float ey, float ez, int color, float melt, boolean flat) {
+        void emit(PoseStack.Pose pose, VertexConsumer vc, float[] vp, float[] vn, int vis, int mode, float ex, float ey, float ez, int color, float melt, boolean flat) { emit(pose, vc, vp, vn, vis, mode, ex, ey, ez, color, melt, flat, false); }
+
+        /** hollow : on voit aussi l'interieur (corps troue). */
+        void emit(PoseStack.Pose pose, VertexConsumer vc, float[] vp, float[] vn, int vis, int mode, float ex, float ey, float ez, int color, float melt, boolean flat, boolean hollow) {
             org.joml.Matrix4f m = pose.pose();
             org.joml.Matrix3f r = pose.normal();
             for (int gr = 0; gr < groups.length; gr++) {
@@ -260,7 +278,7 @@ public final class UraniumForgeClient {
                         int a = ix[q * 4] * 3, b = ix[q * 4 + 1] * 3, c = ix[q * 4 + 2] * 3, d = ix[q * 4 + 3] * 3;
                         float ux = vp[c] - vp[a], uy = vp[c + 1] - vp[a + 1], uz = vp[c + 2] - vp[a + 2], vx = vp[d] - vp[b], vy = vp[d + 1] - vp[b + 1], vz = vp[d + 2] - vp[b + 2];
                         float s = ((uy * vz - uz * vy) * (ex - (vp[a] + vp[c]) * 0.5f) + (uz * vx - ux * vz) * (ey - (vp[a + 1] + vp[c + 1]) * 0.5f) + (ux * vy - uy * vx) * (ez - (vp[a + 2] + vp[c + 2]) * 0.5f)) * turn[q];
-                        if (s < 0) { if (two[q] == 0) continue; sg = -1; }
+                        if (s < 0) { if (two[q] == 0 && !hollow) continue; sg = -1; }
                     }
                     for (int i = 0; i < 4; i++) {
                         int v = ix[q * 4 + i], o = v * 3, t = q * 8 + i * 2;
@@ -297,7 +315,7 @@ public final class UraniumForgeClient {
         boolean ready;
         final float[] vp, vn;
         float ex, ey, ez, tint = 1, melt, shownYaw;
-        boolean flat, hidden, shade;
+        boolean flat, hidden, shade, wreck;
         int vis, phase = 1;
         Vec3 lastPos;
         double[] root = new double[3];
@@ -335,7 +353,7 @@ public final class UraniumForgeClient {
         /** Vitrine de l'arbre technologique : l'entite n'est dans aucun monde. */
         boolean model() { return !mob.isAddedToLevel(); }
 
-        int phase() { return Mth.clamp(UraniumBosses.phase(mob), 1, kind.phases); }
+        int phase() { return kind.look(UraniumBosses.phase(mob)); }
 
         void clientTick() {
             int atk = UraniumBosses.attack(mob);
@@ -367,7 +385,7 @@ public final class UraniumForgeClient {
             mesh.ahead(phase);
             build(tick, model() ? mob.tickCount : age, 0);
             simulate(tick, mob.position(), mob.yBodyRot);
-            if (atk >= 14 && atk != 17 && kind != UraniumForge.RUFUS || kind == UraniumForge.RUFUS && atk >= 24) trail(atk);
+            if (kind == UraniumForge.YLEM ? atk == UraniumYlem.CLEAVE || atk == UraniumYlem.IMPALE || atk == UraniumYlem.BLINK || atk == UraniumYlem.REFORM || atk == UraniumYlem.REAP || atk == UraniumYlem.GRAVES : atk >= 14 && atk != 17 && kind != UraniumForge.RUFUS || kind == UraniumForge.RUFUS && atk >= 24) trail(atk);
             if (lastPos != null) {
                 double d = mob.position().distanceTo(lastPos);
                 if (d > 0.62 && d < 7 && !model()) { ghosts.addLast(new Ghost(vp.clone(), vis, phase, lastPos, UraniumBosses.Client.clock)); if (ghosts.size() > 5) ghosts.pollFirst(); }
@@ -395,7 +413,8 @@ public final class UraniumForgeClient {
         void embers() {
             if (hidden || shade || UraniumBosses.phase(mob) < 2) return;
             int n = phase >= 3 ? 2 : mob.tickCount % 3 == 0 ? 1 : 0;
-            ParticleOptions o = switch (kind.id) {
+            boolean soul = kind == UraniumForge.YLEM ? phase == 5 : UraniumBosses.wreck(mob);
+            ParticleOptions o = soul ? mob.tickCount % 5 == 0 ? ParticleTypes.SOUL : ParticleTypes.SOUL_FIRE_FLAME : switch (kind.id) {
                 case "vaelkor" -> phase >= 3 ? mob.tickCount % 4 == 0 ? ParticleTypes.LAVA : ParticleTypes.FLAME : ParticleTypes.SMALL_FLAME;
                 case "donar" -> ParticleTypes.ELECTRIC_SPARK;
                 default -> UraniumBosses.dust(kind.tint[phase - 1], 1.1f);
@@ -450,7 +469,20 @@ public final class UraniumForgeClient {
                     UraniumRigClient.Body.turn(o.q, b, s.x() / l, s.y() / l, s.z() / l, s.swing() > 0 ? s.swing() * Math.sin(now * s.dps()) : now * s.dps() % 360, false);
                 }
             }
+            if (UraniumBosses.wreck(mob)) ruin(o, now);
             rig.fk(o);
+        }
+
+        /** Boss releve en morceaux : membres arraches, nuque cassee, spasmes. */
+        void ruin(UraniumRig.Pose o, double now) {
+            for (String s : UraniumForge.TORN.getOrDefault(kind.id, new String[0])) { int b = rig.bone(s) * 3; o.k[b] = o.k[b + 1] = o.k[b + 2] = 0.001f; }
+            int seed = mob.getId() * 31;
+            double fit = Math.pow(Math.max(0, Math.sin(now * 0.13 + seed)), 18), j = Math.sin(now * 2.7) * fit;
+            UraniumRigClient.Body.turn(o.q, rig.bone("head") * 4, 0, 0, 1, 24 + 14 * j, false);
+            UraniumRigClient.Body.turn(o.q, rig.bone("head") * 4, 1, 0, 0, 14 + 5 * Math.sin(now * 0.09), false);
+            UraniumRigClient.Body.turn(o.q, rig.bone("chest") * 4, 0, 0, 1, -7 + 5 * j, false);
+            UraniumRigClient.Body.turn(o.q, rig.bone("chest") * 4, 1, 0, 0, 9, false);
+            UraniumRigClient.Body.turn(o.q, rig.bone("arm_l") * 4, 0, 0, 1, 10 * j, false);
         }
 
         // -------------------------------------------------------------- tissus
@@ -591,6 +623,7 @@ public final class UraniumForgeClient {
             shownYaw = yaw;
             phase = phase();
             shade = UraniumBosses.poise(mob) < 0;
+            wreck = UraniumBosses.wreck(mob);
             hidden = mob.isInvisible();
             build(pose, model ? mob.tickCount : age + part, part);
             if (ready && !model) cloth(pose, pos, yaw, part);
@@ -599,6 +632,7 @@ public final class UraniumForgeClient {
             boolean dying = UraniumBosses.attack(mob) == (kind == UraniumForge.RUFUS ? UraniumRufus.DEATH : UraniumBosses.DEATH);
             double end = clip.len;
             melt = dying && !model ? (float) Mth.clamp((age + part - (end - 34)) / 32, 0, 1) : 0;
+            if (kind == UraniumForge.YLEM && !model) { int a = UraniumBosses.attack(mob); melt = a == UraniumYlem.EMBODY ? (float) Mth.clamp((age + part - 12) / 22, 0, 1) : a == UraniumYlem.REFORM ? (float) Mth.clamp(1 - (age + part) / 12, 0, 1) : a == UraniumYlem.RAISE ? (float) Mth.clamp((age + part - 6) / 19, 0, 1) : a == UraniumYlem.RETURN ? (float) Mth.clamp(1 - (age + part - 12) / 18, 0, 1) : a == UraniumYlem.INTRO ? (float) Mth.clamp(1 - (age + part) / 60, 0, 1) : 0; }
             double[] rw = UraniumRigClient.Body.yawMat(yaw);
             mesh.skin(pose.m, vis, (float) rw[0], (float) rw[6], vp, vn);
             ex = (float) (cam.x - pos.x);
@@ -611,8 +645,9 @@ public final class UraniumForgeClient {
             int v = vis, ph = phase;
             float mt = melt;
             mesh.need(ph);
+            if (hidden && kind == UraniumForge.YLEM) return; // il est devenu un autre
             if (shade) { // ombre invoquee par Rufus : une silhouette de lumiere violette
-                UraniumShade.put(c, ps, mesh.ghost[ph], (pose, vc) -> mesh.emit(pose, vc, vp, vn, v, 2, 0, 0, 0, 0xFF5A3090, 0, false));
+                UraniumShade.put(c, ps, mesh.ghost[ph], (pose, vc) -> mesh.emit(pose, vc, vp, vn, v, 2, 0, 0, 0, UraniumBosses.poise(mob) == -2 ? 0xFF1F7F78 : 0xFF5A3090, 0, false));
                 return;
             }
             if (hidden) { // Vesper disparait : il ne reste que ses yeux, ses fioles et ses lames
@@ -620,6 +655,7 @@ public final class UraniumForgeClient {
                 return;
             }
             int cl = tint < 1 ? 0xFFFFB8B8 : 0xFFFFFFFF;
+            if (wreck) { UraniumShade.put(c, ps, mesh.ruin(), (pose, vc) -> mesh.emit(pose, vc, vp, vn, v, 0, ex, ey, ez, cl, 0.06f, flat, true)); UraniumShade.put(c, ps, mesh.glow[ph], (pose, vc) -> mesh.emit(pose, vc, vp, vn, v, 1, 0, 0, 0, 0xFF1C5A55, 0.5f, false)); return; }
             UraniumShade.put(c, ps, mesh.matter[ph], (pose, vc) -> mesh.emit(pose, vc, vp, vn, v, 0, ex, ey, ez, cl, mt, flat));
             double now = UraniumBosses.Client.clock + UraniumBosses.Client.part();
             int b = (int) (255 * (0.80 + 0.14 * Math.sin(now * 0.45) + 0.06 * Math.sin(now * 1.7)) * (1 - mt));

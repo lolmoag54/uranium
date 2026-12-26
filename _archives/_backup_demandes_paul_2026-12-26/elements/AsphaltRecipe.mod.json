@@ -1,0 +1,29 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 8,
+    "group": "",
+    "unlockingItems": [],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "BUILDING",
+    "recipeShapeless": true,
+    "recipeSlots": [
+      "CUSTOM:Heavyresidue",
+      "CUSTOM:Heavyresidue",
+      "CUSTOM:Heavyresidue",
+      "CUSTOM:Heavyresidue",
+      "Blocks.GRAVEL",
+      "Blocks.GRAVEL",
+      "Blocks.GRAVEL",
+      "Blocks.GRAVEL",
+      "Blocks.SAND#0"
+    ],
+    "recipeReturnStack": "CUSTOM:Asphalt",
+    "name": "asphalt_recipe",
+    "namespace": "mod"
+  }
+}

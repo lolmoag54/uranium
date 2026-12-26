@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aaa",
+    " b ",
+    " b "
+  ],
+  "key": {
+    "a": "uranium:steel",
+    "b": "minecraft:stick"
+  },
+  "result": {
+    "id": "uranium:steel_hammer",
+    "count": 1
+  }
+}

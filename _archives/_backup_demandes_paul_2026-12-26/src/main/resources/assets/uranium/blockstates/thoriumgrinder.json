@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "uranium:block/thoriumgrinder"
+    },
+    "facing=east": {
+      "model": "uranium:block/thoriumgrinder",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "uranium:block/thoriumgrinder",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "uranium:block/thoriumgrinder",
+      "y": 270
+    }
+  }
+}

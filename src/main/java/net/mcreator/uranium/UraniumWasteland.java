@@ -125,7 +125,7 @@ public final class UraniumWasteland {
     static final List<Pool> POOLS = new ArrayList<>();
     static final List<Shot> SHOTS = new ArrayList<>();
     static final Random RND = new Random();
-    private static boolean striking;
+    static boolean striking;
 
     static boolean isWild(Entity e) { return DATA.containsKey(e.getClass()); }
 

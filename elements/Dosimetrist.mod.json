@@ -16,10 +16,10 @@
       "fixedValue": false
     },
     "visualScale": {
-      "fixedValue": 1.0
+      "fixedValue": 1
     },
     "boundingBoxScale": {
-      "fixedValue": 1.0
+      "fixedValue": 1
     },
     "modelLayers": [
       {
@@ -32,50 +32,64 @@
     "animations": [
       {
         "animation": "CUSTOM:DosimetristAnimation.idle",
-        "speed": 1.0,
+        "speed": 1,
         "walking": false,
-        "amplitude": 1.0
+        "amplitude": 1
       },
       {
         "animation": "CUSTOM:DosimetristAnimation.walk",
-        "speed": 3.4,
+        "speed": 2.8,
         "walking": true,
-        "amplitude": 2.4
+        "amplitude": 2.2
       },
       {
         "animation": "CUSTOM:DosimetristAnimation.attack_claw",
-        "speed": 1.0,
+        "speed": 1,
         "condition": "DosimetristAttackClaw",
         "walking": false,
-        "amplitude": 1.0
+        "amplitude": 1
       },
       {
         "animation": "CUSTOM:DosimetristAnimation.listen",
-        "speed": 1.0,
+        "speed": 1,
         "condition": "DosimetristListen",
         "walking": false,
-        "amplitude": 1.0
+        "amplitude": 1
       },
       {
         "animation": "CUSTOM:DosimetristAnimation.dash",
-        "speed": 1.0,
+        "speed": 1,
         "condition": "DosimetristDash",
         "walking": false,
-        "amplitude": 1.0
+        "amplitude": 1
+      },
+      {
+        "animation": "CUSTOM:DosimetristAnimation.arrive",
+        "speed": 1,
+        "condition": "DosimetristArrive",
+        "walking": false,
+        "amplitude": 1
+      },
+      {
+        "animation": "CUSTOM:DosimetristAnimation.dying",
+        "speed": 1,
+        "condition": "DosimetristDying",
+        "walking": false,
+        "amplitude": 1
       }
     ],
-    "modelWidth": 0.9,
-    "modelHeight": 3.0,
-    "modelShadowSize": 0.7,
-    "mountedYOffset": 0.0,
+    "modelWidth": 1.5,
+    "modelHeight": 5.4,
+    "modelShadowSize": 1.1,
+    "mountedYOffset": 0,
     "hasSpawnEgg": true,
     "spawnEggBaseColor": {
       "value": -1,
-      "falpha": 0.0
+      "falpha": 0
     },
     "spawnEggDotColor": {
       "value": -1,
-      "falpha": 0.0
+      "falpha": 0
     },
     "spawnEggTexture": "dosimetrist_spawn_egg",
     "creativeTabs": [
@@ -93,11 +107,11 @@
     "mobBehaviourType": "Mob",
     "mobCreatureType": "UNDEFINED",
     "attackStrength": 8,
-    "attackKnockback": 0.0,
-    "knockbackResistance": 1.0,
+    "attackKnockback": 0,
+    "knockbackResistance": 1,
     "movementSpeed": 0.3,
     "stepHeight": 1.25,
-    "armorBaseValue": 2.0,
+    "armorBaseValue": 2,
     "trackingRange": 80,
     "followRange": 28,
     "health": 240,
@@ -161,7 +175,7 @@
     "rangedAttackItem": "",
     "rangedItemType": "Default item",
     "rangedAttackInterval": 20,
-    "rangedAttackRadius": 10.0,
+    "rangedAttackRadius": 10,
     "spawnThisMob": true,
     "doesDespawnWhenIdle": true,
     "spawningProbability": 2,
@@ -185,7 +199,7 @@
     "sensitiveToVibration": false,
     "vibrationalEvents": [],
     "vibrationSensitivityRadius": {
-      "fixedValue": 7.0
+      "fixedValue": 7
     }
   }
 }

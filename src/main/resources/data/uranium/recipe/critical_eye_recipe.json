@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "tlt",
+    "lel",
+    "tlt"
+  ],
+  "key": {
+    "t": "uranium:trinitite",
+    "l": "uranium:lead_plate",
+    "e": "minecraft:ender_eye"
+  },
+  "result": {
+    "id": "uranium:critical_eye",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GCG",
+    "CTC",
+    "SSS"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "C": "uranium:centralunit",
+    "T": "uranium:thoriumingot",
+    "S": "uranium:steel"
+  },
+  "result": {
+    "id": "uranium:item_cell_64k",
+    "count": 1
+  }
+}

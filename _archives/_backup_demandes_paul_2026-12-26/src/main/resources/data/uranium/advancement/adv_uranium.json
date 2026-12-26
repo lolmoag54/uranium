@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "id": "uranium:rawuranium"
+    },
+    "title": {
+      "translate": "advancements.adv_uranium.title"
+    },
+    "description": {
+      "translate": "advancements.adv_uranium.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "adv_uranium_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "uranium:rawuranium",
+            "count": {
+              "min": 1,
+              "max": 64
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "uranium:adv_thoriumingot"
+}

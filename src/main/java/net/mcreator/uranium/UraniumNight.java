@@ -21,7 +21,7 @@ import net.neoforged.neoforge.event.server.ServerStartedEvent;
 @EventBusSubscriber(modid = UraniumBosses.MODID)
 public class UraniumNight {
     public static final long HOUR = 19000;
-    private static final Set<Identifier> DIMENSIONS = Set.of(id("boss_arena"), id("ground_zero"), id("empyrean"));
+    private static final Set<Identifier> DIMENSIONS = Set.of(id("boss_arena"), id("ground_zero"), id("empyrean"), id("first_second"));
 
     private static Identifier id(String s) { return Identifier.fromNamespaceAndPath(UraniumBosses.MODID, s); }
 

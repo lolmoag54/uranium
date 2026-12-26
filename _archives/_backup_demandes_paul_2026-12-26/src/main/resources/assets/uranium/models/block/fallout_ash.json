@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "uranium:block/fallout_ash",
+    "up": "uranium:block/fallout_ash",
+    "north": "uranium:block/fallout_ash",
+    "east": "uranium:block/fallout_ash",
+    "south": "uranium:block/fallout_ash",
+    "west": "uranium:block/fallout_ash",
+    "particle": "uranium:block/fallout_ash"
+  }
+}

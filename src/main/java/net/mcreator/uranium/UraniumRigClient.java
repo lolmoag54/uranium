@@ -66,6 +66,12 @@ public final class UraniumRigClient {
                 .withLocation(id("pipeline/uriel_matter_" + i)).withVertexShader(id("core/uriel")).withFragmentShader(id("core/uriel")).withShaderDefine("PHASE", i).withSampler("Sampler0").withSampler("Sampler1")
                 .withVertexFormat(DefaultVertexFormat.ENTITY, VertexFormat.Mode.QUADS).withCull(false).withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, true)).build();
     }
+    /** La forme 4 relevee en morceaux par Ylem. */
+    static final RenderPipeline WRECK_P = RenderPipeline.builder().withUniform("DynamicTransforms", UniformType.UNIFORM_BUFFER).withUniform("Projection", UniformType.UNIFORM_BUFFER).withUniform("Globals", UniformType.UNIFORM_BUFFER)
+            .withLocation(id("pipeline/uriel_wreck")).withVertexShader(id("core/uriel")).withFragmentShader(id("core/uriel")).withShaderDefine("PHASE", 4).withShaderDefine("WRECK").withSampler("Sampler0").withSampler("Sampler1")
+            .withVertexFormat(DefaultVertexFormat.ENTITY, VertexFormat.Mode.QUADS).withCull(false).withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, true)).build();
+    private static RenderType ruined;
+    static RenderType ruin() { Atlas.need(4); if (ruined == null) ruined = RenderType.create("uriel_wreck", RenderSetup.builder(WRECK_P).withTexture("Sampler0", tex(4, false)).withTexture("Sampler1", tex(4, true)).bufferSize(1 << 22).createRenderSetup()); return ruined; }
     static Identifier id(String path) { return Identifier.fromNamespaceAndPath(UraniumBosses.MODID, path); }
     private static final RenderType[] MATTER = new RenderType[5];
     /** Matiere de la forme demandee ; ses textures sont chargees au besoin. */
@@ -85,7 +91,7 @@ public final class UraniumRigClient {
     static final RenderType LIGHT = RenderType.create("uriel_light", RenderSetup.builder(LIGHT_P).bufferSize(1 << 17).createRenderSetup());
 
     @SubscribeEvent
-    public static void onPipelines(RegisterRenderPipelinesEvent e) { for (RenderPipeline p : new RenderPipeline[]{SOLID_P, GLOW_P, GHOST_P, FADE_P, PAINT_P, LIGHT_P, MATTER_P[1], MATTER_P[2], MATTER_P[3], MATTER_P[4]}) e.registerPipeline(p); }
+    public static void onPipelines(RegisterRenderPipelinesEvent e) { for (RenderPipeline p : new RenderPipeline[]{SOLID_P, GLOW_P, GHOST_P, FADE_P, PAINT_P, LIGHT_P, MATTER_P[1], MATTER_P[2], MATTER_P[3], MATTER_P[4], WRECK_P}) e.registerPipeline(p); }
 
     /** Une minute sans Uriel ni ailes a l'ecran : les textures quittent la carte graphique. */
     @SubscribeEvent
@@ -307,7 +313,9 @@ public final class UraniumRigClient {
         }
 
         /** Envoie les quads : bit = matiere (1 a 8) ou pure lumiere (16 a 128). eye : oeil dans le repere des sommets ; flat = dans un ecran (pas de relief). */
-        void emit(PoseStack.Pose pose, VertexConsumer vc, float[] vp, float[] vn, long groups, int bit, float ex, float ey, float ez, int color, float melt, boolean flat) {
+        void emit(PoseStack.Pose pose, VertexConsumer vc, float[] vp, float[] vn, long groups, int bit, float ex, float ey, float ez, int color, float melt, boolean flat) { emit(pose, vc, vp, vn, groups, bit, ex, ey, ez, color, melt, flat, false); }
+
+        void emit(PoseStack.Pose pose, VertexConsumer vc, float[] vp, float[] vn, long groups, int bit, float ex, float ey, float ez, int color, float melt, boolean flat, boolean hollow) {
             org.joml.Matrix4f m = pose.pose();
             org.joml.Matrix3f r = pose.normal();
             boolean glow = bit >= 16;
@@ -320,7 +328,7 @@ public final class UraniumRigClient {
                     if (!glow) {
                         float ux = vp[c] - vp[a], uy = vp[c + 1] - vp[a + 1], uz = vp[c + 2] - vp[a + 2], vx = vp[d] - vp[b], vy = vp[d + 1] - vp[b + 1], vz = vp[d + 2] - vp[b + 2];
                         float s = ((uy * vz - uz * vy) * (ex - (vp[a] + vp[c]) * 0.5f) + (uz * vx - ux * vz) * (ey - (vp[a + 1] + vp[c + 1]) * 0.5f) + (ux * vy - uy * vx) * (ez - (vp[a + 2] + vp[c + 2]) * 0.5f)) * turn[q];
-                        if (s < 0) { if (two[q] == 0) continue; sg = -1; }
+                        if (s < 0) { if (two[q] == 0 && !hollow) continue; sg = -1; }
                     }
                     for (int i = 0; i < 4; i++) {
                         int v = ix[q * 4 + i], o = v * 3, t = q * 8 + i * 2;
@@ -381,6 +389,8 @@ public final class UraniumRigClient {
             xo = new double[c][];
             for (int i = 0; i < c; i++) { int n = (rig.chains[i].bones().length + 1) * 3; x[i] = new double[n]; xp[i] = new double[n]; xo[i] = new double[n]; }
         }
+
+        static final String[] TORN = {"wA1L", "halo", "plu00", "plu20", "paL"};
 
         /** Nom de l'animation voulue et instant. */
         String want() {
@@ -517,6 +527,12 @@ public final class UraniumRigClient {
             ring(o, "ec3", 0, a * 0.22 + 90, 0, 4, 0, 0);
             if (!UraniumCinema.Client.CINES.containsKey(name) || name.startsWith("juge")) face(o, UraniumBosses.Client.clock + part);
             UraniumCinema.Client.prop(this, o, t);
+            if (UraniumBosses.wreck(mob)) { // une aile sur deux, plus de halo, la nuque cassee
+                for (String s : TORN) { int b = rig.bone(s) * 3; o.k[b] = o.k[b + 1] = o.k[b + 2] = 0.001f; }
+                double now = UraniumBosses.Client.clock + part, j = Math.sin(now * 2.7) * Math.pow(Math.max(0, Math.sin(now * 0.13)), 18);
+                turn(o.q, rig.bone("head") * 4, 0, 0, 1, 26 + 12 * j, false);
+                turn(o.q, rig.bone("chest") * 4, 0, 0, 1, -8 + 5 * j, false);
+            }
             rig.fk(o);
         }
 
@@ -783,6 +799,7 @@ public final class UraniumRigClient {
             shownYaw = yaw;
             double t = time(part);
             phase = UraniumCinema.Client.look(mob, UraniumBosses.phase(mob));
+            if (model) phase = Math.max(1, phase); // almanach et arbre : pas encore de phase, et « bit » vaudrait 1 << -1 : la vitrine restait vide
             build(pose, t, part);
             if (ready && !model) cloth(pose, pos, yaw, part);
             groups = UraniumCinema.Client.groups(mob, phase, name, t);
@@ -818,6 +835,8 @@ public final class UraniumRigClient {
 
         void submit(PoseStack ps, SubmitNodeCollector c, Vec3 at) {
             Mesh m = Mesh.get();
+            if (UraniumBosses.poise(mob) < 0) { long all = groups; int g4 = 1 << phase - 1; UraniumShade.put(c, ps, GHOST.apply(tex(phase, false)), (pose, vc) -> m.echo(pose, vc, vp, all, g4, 0xFF1F7F78, 0, 0, 0)); return; } // apparition
+            if (UraniumBosses.wreck(mob)) { long all = groups; int cw = tint < 1 ? 0xFFFFB8B8 : 0xFFFFFFFF; UraniumShade.put(c, ps, ruin(), (pose, vc) -> m.emit(pose, vc, vp, vn, all, 8, ex, ey, ez, cw, 0.06f, flat, true)); return; }
             int bit = 1 << phase - 1, gl = 16 << phase - 1, lit = grey(1 - dark), cl = tint < 1 ? 0xFFFFB8B8 : lit;
             long arms = steel < 0 ? 0 : (1L << m.group("epee") | 1L << m.group("epe2")) & groups, most = groups & ~arms;
             UraniumShade.put(c, ps, matter(phase), (pose, vc) -> m.emit(pose, vc, vp, vn, most, bit, ex, ey, ez, cl, melt, flat));

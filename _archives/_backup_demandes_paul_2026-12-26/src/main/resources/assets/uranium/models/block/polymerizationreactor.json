@@ -1,0 +1,9 @@
+{
+  "parent": "uranium:custom/polymerization_reactor",
+  "textures": {
+    "all": "uranium:block/polymerization_reactor",
+    "particle": "uranium:block/polymerization_reactor",
+    "0": "uranium:block/polymerization_reactor",
+    "1": "uranium:block/plastic_liquid"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "uranium:block/storage_cable_sud"
+    },
+    "facing=east": {
+      "model": "uranium:block/storage_cable_sud",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "uranium:block/storage_cable_sud",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "uranium:block/storage_cable_sud",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "uranium:block/storage_cable_sud",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "uranium:block/storage_cable_sud",
+      "x": 90
+    }
+  }
+}

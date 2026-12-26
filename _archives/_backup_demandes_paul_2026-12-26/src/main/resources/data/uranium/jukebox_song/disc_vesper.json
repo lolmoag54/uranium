@@ -1,0 +1,8 @@
+{
+  "comparator_output": 10,
+  "description": {
+    "translate": "item.uranium.disc_vesper.desc"
+  },
+  "length_in_seconds": 321.3,
+  "sound_event": "uranium:disc_vesper"
+}

@@ -113,6 +113,36 @@ const vec3 KEY = vec3(0.6200, 0.7400, 0.8600);
 const vec3 SKY = vec3(0.5000, 0.6200, 0.8000);
 const vec3 GROUND = vec3(0.3000, 0.3800, 0.5600);
 const vec3 RIM = vec3(0.7000, 1.2000, 1.6000);
+#elif LOOK == 61
+const vec3 DIR = vec3(0.3505, 0.6210, 0.7011);
+const vec3 KEY = vec3(0.6200, 0.5600, 0.4400);
+const vec3 SKY = vec3(0.5000, 0.5000, 0.6000);
+const vec3 GROUND = vec3(0.2600, 0.2400, 0.3200);
+const vec3 RIM = vec3(1.0000, 0.8000, 0.4500);
+#elif LOOK == 62
+const vec3 DIR = vec3(-0.3505, 0.6210, 0.7011);
+const vec3 KEY = vec3(0.5400, 0.4600, 0.6400);
+const vec3 SKY = vec3(0.4800, 0.4400, 0.6600);
+const vec3 GROUND = vec3(0.2800, 0.2000, 0.4000);
+const vec3 RIM = vec3(0.9000, 0.5000, 1.4000);
+#elif LOOK == 63
+const vec3 DIR = vec3(0.0000, 0.7071, 0.7071);
+const vec3 KEY = vec3(0.6000, 0.6400, 0.8000);
+const vec3 SKY = vec3(0.4600, 0.5000, 0.7800);
+const vec3 GROUND = vec3(0.2600, 0.2600, 0.5000);
+const vec3 RIM = vec3(0.7000, 0.9000, 1.7000);
+#elif LOOK == 65
+const vec3 DIR = vec3(-0.2526, 0.5555, 0.7923);
+const vec3 KEY = vec3(0.4600, 0.6000, 0.6200);
+const vec3 SKY = vec3(0.4400, 0.5300, 0.5700);
+const vec3 GROUND = vec3(0.1200, 0.3000, 0.3000);
+const vec3 RIM = vec3(0.3500, 1.5000, 1.4000);
+#elif LOOK == 64
+const vec3 DIR = vec3(0.0000, 0.3987, 0.9171);
+const vec3 KEY = vec3(0.6200, 0.5000, 0.4400);
+const vec3 SKY = vec3(0.6000, 0.5400, 0.5400);
+const vec3 GROUND = vec3(0.4600, 0.2000, 0.1400);
+const vec3 RIM = vec3(1.5000, 0.5000, 0.2500);
 #endif
 float h31(vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
 float vn(vec3 p) {
@@ -130,6 +160,11 @@ vec4 pix(sampler2D s, vec2 uv) {
 void main() {
     vec4 tb = pix(Sampler0, vUv);
     if (tb.a < 0.25) discard;
+#ifdef WRECK // releve par Ylem : troue, calcine, fendu ; ce qui reste brule d'une lumiere d'ame
+    vec3 wq = floor(vRest.xyz * 1.0) + 0.5;
+    float hole = vn(wq * 0.105 + 3.1) * 0.70 + vn(wq * 0.31 + 9.0) * 0.36;
+    if (hole > 0.705) discard;
+#endif
     vec4 tg = pix(Sampler1, vUv);
     vec3 N = normalize(vNor), V = vFlat == 1 ? vec3(0.0, 0.0, -1.0) : normalize(-vPos), glow = tg.rgb, q = floor(vRest.xyz * 2.0) * 0.5;
     float ao = pow(clamp(vRest.w * 1.12, 0.0, 1.0), 1.2), ndl = max(dot(N, DIR), 0.0), ndv = max(dot(N, V), 0.0), h = 0.5 + 0.5 * N.y, tm = mod(GameTime * 24000.0, 24000.0);
@@ -145,7 +180,7 @@ void main() {
 #elif LOOK / 10 == 2
         float n = vn(vec3(q.x * 0.22, q.y * 0.22 - tm * 0.55, q.z * 0.22)); // decharges
         glow *= 0.35 + 1.35 * smoothstep(0.52, 0.82, n);
-#elif LOOK == 33
+#elif LOOK == 33 || LOOK == 63
         float a = h31(q * 1.7); // etoiles
         glow *= 0.30 + 0.70 * (0.5 + 0.5 * sin(tm * (0.05 + 0.10 * a) + a * 300.0));
 #else
@@ -153,6 +188,11 @@ void main() {
         glow *= 0.40 + 1.00 * smoothstep(0.30, 0.72, n);
 #endif
     }
+#ifdef WRECK
+    float rim = smoothstep(0.650, 0.705, hole), crack = smoothstep(0.016, 0.0, abs(vn(wq * 0.17 + 21.0) - 0.5)), beat = 0.72 + 0.28 * sin(tm * 0.21 + wq.y * 0.20);
+    c = mix(vec3(dot(c, vec3(0.30, 0.55, 0.15))), c, 0.60) * mix(0.80, 0.20, rim);
+    glow = glow * 0.16 + vec3(0.22, 1.00, 0.92) * (floor((rim * 0.95 + crack * 0.70) * 5.0 + 0.5) / 5.0) * beat;
+#endif
     float m = min(1.0, max(glow.x, max(glow.y, glow.z)) * 1.15);
     fragColor = vec4((c * (1.0 - m) + glow) * vCol.rgb, vCol.a) * ColorModulator;
 }

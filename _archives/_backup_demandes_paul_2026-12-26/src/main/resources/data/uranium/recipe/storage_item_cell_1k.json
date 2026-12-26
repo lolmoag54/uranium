@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GRG",
+    "RDR",
+    "SSS"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "R": "minecraft:redstone",
+    "D": "uranium:dram",
+    "S": "uranium:steel"
+  },
+  "result": {
+    "id": "uranium:item_cell_1k",
+    "count": 1
+  }
+}

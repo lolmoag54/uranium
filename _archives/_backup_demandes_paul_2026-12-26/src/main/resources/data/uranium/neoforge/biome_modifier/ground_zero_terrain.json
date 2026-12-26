@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "uranium:ashen_plain",
+  "features": "uranium:ground_zero_terrain",
+  "step": "raw_generation"
+}

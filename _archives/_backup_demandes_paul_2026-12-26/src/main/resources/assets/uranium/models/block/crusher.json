@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/crusher",
+  "textures": {
+    "all": "uranium:block/crusher",
+    "particle": "uranium:block/crusher",
+    "0": "uranium:block/crusher"
+  }
+}

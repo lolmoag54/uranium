@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/ylem_trophy",
+  "textures": {
+    "0": "uranium:block/ylem_trophy",
+    "all": "uranium:block/ylem_trophy",
+    "particle": "uranium:block/ylem_trophy"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "uranium:coolant_sea",
+    "uranium:coolant_marsh"
+  ],
+  "spawners": {
+    "type": "uranium:poissonchatte",
+    "weight": 20,
+    "minCount": 1,
+    "maxCount": 3
+  }
+}

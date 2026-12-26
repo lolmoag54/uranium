@@ -16,10 +16,10 @@
       "fixedValue": false
     },
     "visualScale": {
-      "fixedValue": 1.0
+      "fixedValue": 1
     },
     "boundingBoxScale": {
-      "fixedValue": 1.0
+      "fixedValue": 1
     },
     "modelLayers": [
       {
@@ -32,64 +32,78 @@
     "animations": [
       {
         "animation": "CUSTOM:GlassWidowAnimation.idle",
-        "speed": 1.0,
+        "speed": 1,
         "walking": false,
-        "amplitude": 1.0
+        "amplitude": 1
       },
       {
         "animation": "CUSTOM:GlassWidowAnimation.walk",
-        "speed": 4.2,
+        "speed": 3.6,
         "walking": true,
-        "amplitude": 2.6
+        "amplitude": 2.3
       },
       {
         "animation": "CUSTOM:GlassWidowAnimation.attack_stab",
-        "speed": 1.0,
+        "speed": 1,
         "condition": "GlassWidowAttackStab",
         "walking": false,
-        "amplitude": 1.0
+        "amplitude": 1
       },
       {
         "animation": "CUSTOM:GlassWidowAnimation.shards",
-        "speed": 1.0,
+        "speed": 1,
         "condition": "GlassWidowShards",
         "walking": false,
-        "amplitude": 1.0
+        "amplitude": 1
       },
       {
         "animation": "CUSTOM:GlassWidowAnimation.leap",
-        "speed": 1.0,
+        "speed": 1,
         "condition": "GlassWidowLeap",
         "walking": false,
-        "amplitude": 1.0
+        "amplitude": 1
       },
       {
         "animation": "CUSTOM:GlassWidowAnimation.broken",
-        "speed": 1.0,
+        "speed": 1,
         "condition": "GlassWidowBroken",
         "walking": false,
-        "amplitude": 1.0
+        "amplitude": 1
       },
       {
         "animation": "CUSTOM:GlassWidowAnimation.bare",
-        "speed": 1.0,
+        "speed": 1,
         "condition": "GlassWidowBare",
         "walking": false,
-        "amplitude": 1.0
+        "amplitude": 1
+      },
+      {
+        "animation": "CUSTOM:GlassWidowAnimation.arrive",
+        "speed": 1,
+        "condition": "GlassWidowArrive",
+        "walking": false,
+        "amplitude": 1
+      },
+      {
+        "animation": "CUSTOM:GlassWidowAnimation.dying",
+        "speed": 1,
+        "condition": "GlassWidowDying",
+        "walking": false,
+        "amplitude": 1
       }
     ],
-    "modelWidth": 2.2,
-    "modelHeight": 2.2,
-    "modelShadowSize": 1.4,
-    "mountedYOffset": 0.0,
+    "modelWidth": 3,
+    "modelHeight": 4.4,
+    "modelShadowSize": 2.4,
+    "mountedYOffset": 0,
     "hasSpawnEgg": true,
     "spawnEggBaseColor": {
       "value": -1,
-      "falpha": 0.0
+      "falpha": 0
     },
     "spawnEggDotColor": {
       "value": -1,
-      "falpha": 0.0
+      "falpha": 0
     },
     "spawnEggTexture": "glass_widow_spawn_egg",
     "creativeTabs": [
@@ -107,11 +121,11 @@
     "mobBehaviourType": "Mob",
     "mobCreatureType": "UNDEFINED",
     "attackStrength": 8,
-    "attackKnockback": 0.0,
-    "knockbackResistance": 1.0,
+    "attackKnockback": 0,
+    "knockbackResistance": 1,
     "movementSpeed": 0.29,
     "stepHeight": 1.25,
-    "armorBaseValue": 2.0,
+    "armorBaseValue": 2,
     "trackingRange": 80,
     "followRange": 30,
     "health": 260,
@@ -175,7 +189,7 @@
     "rangedAttackItem": "",
     "rangedItemType": "Default item",
     "rangedAttackInterval": 20,
-    "rangedAttackRadius": 10.0,
+    "rangedAttackRadius": 10,
     "spawnThisMob": true,
     "doesDespawnWhenIdle": true,
     "spawningProbability": 2,
@@ -198,7 +212,7 @@
     "sensitiveToVibration": false,
     "vibrationalEvents": [],
     "vibrationSensitivityRadius": {
-      "fixedValue": 7.0
+      "fixedValue": 7
     }
   }
 }

@@ -16,10 +16,10 @@
       "fixedValue": false
     },
     "visualScale": {
-      "fixedValue": 1.0
+      "fixedValue": 1
     },
     "boundingBoxScale": {
-      "fixedValue": 1.0
+      "fixedValue": 1
     },
     "modelLayers": [
       {
@@ -32,56 +32,70 @@
     "animations": [
       {
         "animation": "CUSTOM:TurbineWardenAnimation.idle",
-        "speed": 1.0,
+        "speed": 1,
         "walking": false,
-        "amplitude": 1.0
+        "amplitude": 1
       },
       {
         "animation": "CUSTOM:TurbineWardenAnimation.rotor_turn",
-        "speed": 1.0,
+        "speed": 1,
         "walking": false,
-        "amplitude": 1.0
+        "amplitude": 1
       },
       {
         "animation": "CUSTOM:TurbineWardenAnimation.walk",
-        "speed": 2.6,
+        "speed": 2.2,
         "walking": true,
-        "amplitude": 2.0
+        "amplitude": 1.8
       },
       {
         "animation": "CUSTOM:TurbineWardenAnimation.attack_slam",
-        "speed": 1.0,
+        "speed": 1,
         "condition": "TurbineWardenAttackSlam",
         "walking": false,
-        "amplitude": 1.0
+        "amplitude": 1
       },
       {
         "animation": "CUSTOM:TurbineWardenAnimation.suction",
-        "speed": 1.0,
+        "speed": 1,
         "condition": "TurbineWardenSuction",
         "walking": false,
-        "amplitude": 1.0
+        "amplitude": 1
       },
       {
         "animation": "CUSTOM:TurbineWardenAnimation.stall",
-        "speed": 1.0,
+        "speed": 1,
         "condition": "TurbineWardenStall",
         "walking": false,
-        "amplitude": 1.0
+        "amplitude": 1
+      },
+      {
+        "animation": "CUSTOM:TurbineWardenAnimation.arrive",
+        "speed": 1,
+        "condition": "TurbineWardenArrive",
+        "walking": false,
+        "amplitude": 1
+      },
+      {
+        "animation": "CUSTOM:TurbineWardenAnimation.dying",
+        "speed": 1,
+        "condition": "TurbineWardenDying",
+        "walking": false,
+        "amplitude": 1
       }
     ],
-    "modelWidth": 1.9,
-    "modelHeight": 3.4,
-    "modelShadowSize": 1.3,
-    "mountedYOffset": 0.0,
+    "modelWidth": 2.8,
+    "modelHeight": 5.3,
+    "modelShadowSize": 1.9,
+    "mountedYOffset": 0,
     "hasSpawnEgg": true,
     "spawnEggBaseColor": {
       "value": -1,
-      "falpha": 0.0
+      "falpha": 0
     },
     "spawnEggDotColor": {
       "value": -1,
-      "falpha": 0.0
+      "falpha": 0
     },
     "spawnEggTexture": "turbine_warden_spawn_egg",
     "creativeTabs": [
@@ -99,11 +113,11 @@
     "mobBehaviourType": "Mob",
     "mobCreatureType": "UNDEFINED",
     "attackStrength": 9,
-    "attackKnockback": 0.0,
-    "knockbackResistance": 1.0,
+    "attackKnockback": 0,
+    "knockbackResistance": 1,
     "movementSpeed": 0.24,
     "stepHeight": 1.25,
-    "armorBaseValue": 4.0,
+    "armorBaseValue": 4,
     "trackingRange": 80,
     "followRange": 32,
     "health": 320,
@@ -167,7 +181,7 @@
     "rangedAttackItem": "",
     "rangedItemType": "Default item",
     "rangedAttackInterval": 20,
-    "rangedAttackRadius": 10.0,
+    "rangedAttackRadius": 10,
     "spawnThisMob": true,
     "doesDespawnWhenIdle": true,
     "spawningProbability": 2,
@@ -191,7 +205,7 @@
     "sensitiveToVibration": false,
     "vibrationalEvents": [],
     "vibrationSensitivityRadius": {
-      "fixedValue": 7.0
+      "fixedValue": 7
     }
   }
 }

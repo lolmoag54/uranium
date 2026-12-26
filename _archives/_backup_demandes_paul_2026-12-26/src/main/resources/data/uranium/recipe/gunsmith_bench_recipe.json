@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cac",
+    "c c"
+  ],
+  "key": {
+    "a": "uranium:steel",
+    "b": "uranium:steel_hammer",
+    "c": "#planks"
+  },
+  "result": {
+    "id": "uranium:gunsmith_bench",
+    "count": 1
+  }
+}

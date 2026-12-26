@@ -128,6 +128,15 @@ final class UraniumUriel extends UraniumBosses.Fight {
     void tick() {
         l = (ServerLevel) b.level();
         if (home == null) home = pos();
+        if (UraniumBosses.aspect(b)) { // forme de Ylem
+            tickBolts();
+            tickRotors();
+            embody();
+            Vec3 v = b.getDeltaMovement();
+            b.setNoGravity(true);
+            b.setDeltaMovement(v.x, Mth.clamp((home.y - b.getY()) * 0.5, -1.2, 1.2), v.z);
+            return;
+        }
         boolean away = started ? l.getGameTime() - seenAt > 200 : phase() > 0;
         seenAt = l.getGameTime();
         if (!started) { started = true; UraniumBosses.data(b, 0, 0); }
@@ -877,7 +886,7 @@ final class UraniumUriel extends UraniumBosses.Fight {
         if (t > 40 && t < 205 && t % 26 == 0) { shock(floor(pos()), 2, 26, 0.55 + t * 0.0016, 14, color()); }
         if (burn >= 62 * (1 + 0.45 * (Math.max(1, here().size()) - 1)) && t < 214) {
             fx(UraniumBosses.COUNT, pos(), -1, 0, 0, 34, 0xFFFFFF);
-            breakPosture();
+            if (UraniumBosses.aspect(b)) set(FALL); else breakPosture();
             return;
         }
         if (t == 220) {
@@ -888,7 +897,7 @@ final class UraniumUriel extends UraniumBosses.Fight {
             shake(2.4, 40);
             snd("entity.generic.explode", 8, 0.4);
             snd("entity.lightning_bolt.thunder", 6, 0.5);
-            for (ServerPlayer p : foes()) { Vec3 q = p.position().subtract(c).normalize(); UraniumBosses.hurt(l, b, p, 90 * DMG, new Vec3(q.x * 1.6, 0.9, q.z * 1.6), 0); p.igniteForSeconds(6); }
+            for (ServerPlayer p : foes()) { Vec3 q = p.position().subtract(c).normalize(); UraniumBosses.hurt(l, b, p, (UraniumBosses.aspect(b) ? 48 : 90) * DMG, new Vec3(q.x * 1.6, 0.9, q.z * 1.6), 0); p.igniteForSeconds(6); }
         }
     }
 
@@ -1133,15 +1142,17 @@ final class UraniumUriel extends UraniumBosses.Fight {
     void sounds() {
         switch (atk) {
             case INTRO -> {
+                speak(248, 10, 5, false);
                 snap(2, "ambient.cave", 1, 0.6); snap(11, "block.iron_door.open", 1, 0.5); snap(12, "block.vault.open_shutter", 1, 0.5); snap(26, "block.grindstone.use", 0.5, 0.5); snap(44, "block.piston.contract", 0.8, 0.5);
                 for (int i = 0; i < 15; i++) snap(56 + i * 7, "block.stone.step", 0.7, 0.8); // les pas dans la nef vide
                 snap(132, "block.grindstone.use", 0.4, 0.5); snap(146, "block.iron_door.close", 1, 0.5); snap(146, "item.mace.smash_ground_heavy", 0.9, 0.5);
                 snap(178, "item.armor.equip_netherite", 1, 0.5); snap(208, "item.armor.equip_netherite", 1, 0.7); snap(214, "item.trident.return", 1, 0.5); snap(214, "item.mace.smash_ground_heavy", 1, 0.7); snap(216, "block.beacon.activate", 1, 1.3);
                 snap(232, "entity.ender_dragon.flap", 1, 0.6); snap(250, "entity.player.attack.sweep", 0.8, 0.6); snap(301, "entity.player.attack.sweep", 1, 0.45); snap(302, "entity.ender_dragon.flap", 1, 0.7); snap(303, "entity.lightning_bolt.thunder", 0.8, 0.8);
             }
-            case TO2 -> { snap(4, "entity.warden.heartbeat", 1, 0.6); snap(30, "block.glass.hit", 1, 0.6); snap(44, "block.glass.hit", 1, 0.5); snap(60, "block.glass.hit", 1, 0.7); snap(76, "block.glass.break", 1, 0.6); snap(76, "item.shield.break", 1, 0.6); snap(97, "item.mace.smash_ground_heavy", 1, 0.8); snap(97, "block.glass.break", 1, 0.5); snap(116, "entity.ender_dragon.flap", 1, 0.6); snap(128, "entity.ender_dragon.flap", 1, 0.7); snap(140, "entity.ender_dragon.flap", 1, 0.8); snap(158, "item.trident.riptide_3", 1, 0.6); snap(216, "entity.breeze.wind_burst", 1, 0.5); snap(238, "entity.ender_dragon.flap", 1, 0.7); snap(262, "entity.ender_dragon.flap", 1, 0.8); }
-            case TO3 -> { snap(10, "entity.warden.heartbeat", 1, 0.5); snap(34, "entity.warden.heartbeat", 1, 0.5); snap(56, "entity.warden.heartbeat", 1, 0.6); snap(75, "entity.elder_guardian.curse", 1, 0.5); snap(106, "entity.lightning_bolt.thunder", 1, 0.5); snap(128, "block.bell.use", 1, 0.4); snap(150, "block.bell.use", 1, 0.45); snap(172, "block.bell.use", 1, 0.5); snap(180, "entity.warden.roar", 1, 0.5); }
+            case TO2 -> { speak(170, 33, 5, false); snap(4, "entity.warden.heartbeat", 1, 0.6); snap(30, "block.glass.hit", 1, 0.6); snap(44, "block.glass.hit", 1, 0.5); snap(60, "block.glass.hit", 1, 0.7); snap(76, "block.glass.break", 1, 0.6); snap(76, "item.shield.break", 1, 0.6); snap(97, "item.mace.smash_ground_heavy", 1, 0.8); snap(97, "block.glass.break", 1, 0.5); snap(116, "entity.ender_dragon.flap", 1, 0.6); snap(128, "entity.ender_dragon.flap", 1, 0.7); snap(140, "entity.ender_dragon.flap", 1, 0.8); snap(158, "item.trident.riptide_3", 1, 0.6); snap(216, "entity.breeze.wind_burst", 1, 0.5); snap(238, "entity.ender_dragon.flap", 1, 0.7); snap(262, "entity.ender_dragon.flap", 1, 0.8); }
+            case TO3 -> { speak(150, 34, 5, false); snap(10, "entity.warden.heartbeat", 1, 0.5); snap(34, "entity.warden.heartbeat", 1, 0.5); snap(56, "entity.warden.heartbeat", 1, 0.6); snap(75, "entity.elder_guardian.curse", 1, 0.5); snap(106, "entity.lightning_bolt.thunder", 1, 0.5); snap(128, "block.bell.use", 1, 0.4); snap(150, "block.bell.use", 1, 0.45); snap(172, "block.bell.use", 1, 0.5); snap(180, "entity.warden.roar", 1, 0.5); }
             case TO4 -> {
+                speak(200, 35, 5, false);
                 snap(8, "entity.warden.heartbeat", 1, 0.8); snap(20, "block.glass.hit", 1, 0.5); snap(42, "block.glass.break", 1, 0.5); snap(42, "entity.generic.explode", 1, 0.8);
                 snap(108, "ui.button.click", 1, 0.6); snap(122, "ui.button.click", 1, 0.6); snap(136, "ui.button.click", 1, 0.6); snap(146, "block.note_block.hat", 1, 0.5); snap(156, "block.note_block.hat", 1, 0.5); snap(166, "block.note_block.hat", 1, 0.5);
                 for (int i = 0; i < 6; i++) { snap(228 + i * 20, "item.mace.smash_ground", 0.7 + 0.05 * i, 0.5); snap(228 + i * 20, "block.glass.break", 0.35, 0.5); } // chaque pas pese
@@ -1158,7 +1169,7 @@ final class UraniumUriel extends UraniumBosses.Fight {
                     default -> { snap(2, "item.armor.equip_netherite", 1, 0.5); snap(78, "item.trident.return", 1, 0.6); snap(97, "item.trident.throw", 1, 0.5); snap(98, "entity.player.attack.crit", 1, 0.5); snap(98, "entity.generic.explode", 1, 0.8); snap(98, "block.bell.use", 1, 0.35); snap(127, "item.armor.equip_netherite", 1, 0.8); }
                 }
             }
-            case DEATH -> { snap(1, "block.glass.break", 1, 0.5); snap(1, "entity.generic.explode", 1, 0.6); snap(26, "block.glass.break", 1, 0.9); snap(71, "item.mace.smash_ground_heavy", 1, 0.5); snap(84, "block.fire.extinguish", 1, 0.6); snap(100, "block.fire.extinguish", 1, 0.55); snap(118, "block.fire.extinguish", 1, 0.5); snap(232, "block.amethyst_block.resonate", 1, 1.2); snap(334, "block.amethyst_block.chime", 1, 1.4); snap(350, "block.amethyst_block.chime", 1, 1.6); }
+            case DEATH -> { speak(200, 16, 5, false); snap(1, "block.glass.break", 1, 0.5); snap(1, "entity.generic.explode", 1, 0.6); snap(26, "block.glass.break", 1, 0.9); snap(71, "item.mace.smash_ground_heavy", 1, 0.5); snap(84, "block.fire.extinguish", 1, 0.6); snap(100, "block.fire.extinguish", 1, 0.55); snap(118, "block.fire.extinguish", 1, 0.5); snap(232, "block.amethyst_block.resonate", 1, 1.2); snap(334, "block.amethyst_block.chime", 1, 1.4); snap(350, "block.amethyst_block.chime", 1, 1.6); }
             default -> { }
         }
     }
@@ -1170,6 +1181,7 @@ final class UraniumUriel extends UraniumBosses.Fight {
         Vec3 c = O().add(0, 1.2, 2);
         loot(UraniumEmpyrean.LUX, 1, c);
         loot(UraniumEmpyrean.WINGS, 1, c);
+        loot("uriel_essence", Math.max(1, here().size()), c);
         loot("trinitite", 16, c);
         loot("plutoniumcore", 2, c);
         for (int i = 0; i < 12; i++) l.addFreshEntity(new net.minecraft.world.entity.ExperienceOrb(l, c.x + (rnd.nextDouble() - 0.5) * 3, c.y + 0.5, c.z + (rnd.nextDouble() - 0.5) * 3, 834));

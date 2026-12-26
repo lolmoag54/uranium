@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "aba"
+  ],
+  "key": {
+    "a": "uranium:lead_plate",
+    "b": "uranium:depleteduranium",
+    "c": "minecraft:glass"
+  },
+  "result": {
+    "id": "uranium:decay_core",
+    "count": 1
+  }
+}

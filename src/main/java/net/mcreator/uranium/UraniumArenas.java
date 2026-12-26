@@ -124,7 +124,7 @@ public final class UraniumArenas {
         if (sp.isSpectator()) return;
         for (Session s : SESSIONS) if (s.owner.equals(sp.getUUID()) && s.stage == Stage.RITUAL) return; // deja en cours
         if (l.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) why = "The boss will not come in peaceful difficulty.";
-        else if (in(l) || UraniumGroundZero.in(l)) why = "It does not answer here.";
+        else if (in(l) || UraniumGroundZero.in(l) || UraniumGenesis.in(l)) why = "It does not answer here.";
         else if (a == null) why = "The boss rooms are missing from this world.";
         else if ((slot = freeSlot(a)) < 0) why = "Every boss room is busy. Try again later.";
         if (why != null) { say(sp, why, ChatFormatting.RED); return; }
@@ -485,7 +485,7 @@ public final class UraniumArenas {
     // ================================================================== morts et protections
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onDrops(LivingDropsEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !in(p.level())) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || !in(p.level()) && !UraniumGenesis.in(p.level())) return;
         Spot h = spot(p, p.level().getServer());
         if (h == null) return;
         e.setCanceled(true);
@@ -496,7 +496,7 @@ public final class UraniumArenas {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onExperience(LivingExperienceDropEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !in(p.level())) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || !in(p.level()) && !UraniumGenesis.in(p.level())) return;
         Spot h = spot(p, p.level().getServer());
         if (h == null) return;
         e.setCanceled(true);
@@ -515,7 +515,7 @@ public final class UraniumArenas {
     /** Aucune creature n'apparait d'elle-meme pendant un combat de boss (des poissons-chats tombaient dans les salles). */
     @SubscribeEvent
     public static void onSpawn(net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent e) {
-        if (e.getSpawnType() == EntitySpawnReason.NATURAL && (in(e.getLevel().getLevel()) || UraniumGroundZero.in(e.getLevel().getLevel()))) e.setSpawnCancelled(true);
+        if (e.getSpawnType() == EntitySpawnReason.NATURAL && (in(e.getLevel().getLevel()) || UraniumGroundZero.in(e.getLevel().getLevel()) || UraniumGenesis.in(e.getLevel().getLevel()))) e.setSpawnCancelled(true);
     }
 
     @SubscribeEvent

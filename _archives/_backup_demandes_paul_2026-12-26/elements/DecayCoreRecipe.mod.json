@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:LeadPlate"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:LeadPlate",
+      "CUSTOM:Depleteduranium",
+      "CUSTOM:LeadPlate",
+      "CUSTOM:Depleteduranium",
+      "Blocks.GLASS",
+      "CUSTOM:Depleteduranium",
+      "CUSTOM:LeadPlate",
+      "CUSTOM:Depleteduranium",
+      "CUSTOM:LeadPlate"
+    ],
+    "recipeReturnStack": "CUSTOM:DecayCore",
+    "name": "decay_core_recipe",
+    "namespace": "mod"
+  }
+}

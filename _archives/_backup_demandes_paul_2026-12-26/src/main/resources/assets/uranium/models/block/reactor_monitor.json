@@ -1,0 +1,9 @@
+{
+  "parent": "uranium:custom/reactor_monitor",
+  "textures": {
+    "all": "uranium:block/reactor_monitor",
+    "particle": "uranium:block/turbine_casing",
+    "front": "uranium:block/reactor_monitor",
+    "side": "uranium:block/turbine_casing"
+  }
+}

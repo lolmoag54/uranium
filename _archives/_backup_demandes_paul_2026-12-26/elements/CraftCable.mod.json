@@ -1,0 +1,29 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 6,
+    "group": "",
+    "unlockingItems": [],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "",
+      "",
+      "",
+      "Items.COPPER_INGOT",
+      "Items.REDSTONE",
+      "Items.COPPER_INGOT",
+      "",
+      "",
+      ""
+    ],
+    "recipeReturnStack": "CUSTOM:Cable",
+    "name": "craft_cable",
+    "namespace": "mod"
+  }
+}

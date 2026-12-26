@@ -16,10 +16,10 @@
       "fixedValue": false
     },
     "visualScale": {
-      "fixedValue": 1.0
+      "fixedValue": 1
     },
     "boundingBoxScale": {
-      "fixedValue": 1.0
+      "fixedValue": 1
     },
     "modelLayers": [
       {
@@ -32,57 +32,71 @@
     "animations": [
       {
         "animation": "CUSTOM:SporeMotherAnimation.idle",
-        "speed": 1.0,
+        "speed": 1,
         "walking": false,
-        "amplitude": 1.0
+        "amplitude": 1
       },
       {
         "animation": "CUSTOM:SporeMotherAnimation.walk",
-        "speed": 3.0,
+        "speed": 2.6,
         "walking": true,
-        "amplitude": 2.0
+        "amplitude": 1.8
       },
       {
         "animation": "CUSTOM:SporeMotherAnimation.attack_roots",
-        "speed": 1.0,
+        "speed": 1,
         "condition": "SporeMotherAttackRoots",
         "walking": false,
-        "amplitude": 1.0
+        "amplitude": 1
       },
       {
         "animation": "CUSTOM:SporeMotherAnimation.volley",
-        "speed": 1.0,
+        "speed": 1,
         "condition": "SporeMotherVolley",
         "walking": false,
-        "amplitude": 1.0
+        "amplitude": 1
       },
       {
         "animation": "CUSTOM:SporeMotherAnimation.call",
-        "speed": 1.0,
+        "speed": 1,
         "condition": "SporeMotherCall",
         "walking": false,
-        "amplitude": 1.0
+        "amplitude": 1
       },
       {
         "animation": "CUSTOM:SporeMotherAnimation.withered",
-        "speed": 1.0,
+        "speed": 1,
         "condition": "SporeMotherWithered",
         "walking": false,
-        "amplitude": 1.0
+        "amplitude": 1
+      },
+      {
+        "animation": "CUSTOM:SporeMotherAnimation.arrive",
+        "speed": 1,
+        "condition": "SporeMotherArrive",
+        "walking": false,
+        "amplitude": 1
+      },
+      {
+        "animation": "CUSTOM:SporeMotherAnimation.dying",
+        "speed": 1,
+        "condition": "SporeMotherDying",
+        "walking": false,
+        "amplitude": 1
       }
     ],
-    "modelWidth": 2.0,
-    "modelHeight": 3.7,
-    "modelShadowSize": 1.6,
-    "mountedYOffset": 0.0,
+    "modelWidth": 2.9,
+    "modelHeight": 5.6,
+    "modelShadowSize": 2.6,
+    "mountedYOffset": 0,
     "hasSpawnEgg": true,
     "spawnEggBaseColor": {
       "value": -1,
-      "falpha": 0.0
+      "falpha": 0
     },
     "spawnEggDotColor": {
       "value": -1,
-      "falpha": 0.0
+      "falpha": 0
     },
     "spawnEggTexture": "spore_mother_spawn_egg",
     "creativeTabs": [
@@ -100,11 +114,11 @@
     "mobBehaviourType": "Mob",
     "mobCreatureType": "UNDEFINED",
     "attackStrength": 7,
-    "attackKnockback": 0.0,
-    "knockbackResistance": 1.0,
+    "attackKnockback": 0,
+    "knockbackResistance": 1,
     "movementSpeed": 0.15,
     "stepHeight": 1.25,
-    "armorBaseValue": 2.0,
+    "armorBaseValue": 2,
     "trackingRange": 80,
     "followRange": 30,
     "health": 350,
@@ -168,7 +182,7 @@
     "rangedAttackItem": "",
     "rangedItemType": "Default item",
     "rangedAttackInterval": 20,
-    "rangedAttackRadius": 10.0,
+    "rangedAttackRadius": 10,
     "spawnThisMob": true,
     "doesDespawnWhenIdle": true,
     "spawningProbability": 2,
@@ -191,7 +205,7 @@
     "sensitiveToVibration": false,
     "vibrationalEvents": [],
     "vibrationSensitivityRadius": {
-      "fixedValue": 7.0
+      "fixedValue": 7
     }
   }
 }

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "uranium:sulfuricwasteland",
+  "spawners": {
+    "type": "uranium:elephant_foot",
+    "weight": 6,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

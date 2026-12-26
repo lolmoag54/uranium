@@ -1,0 +1,9 @@
+{
+  "parent": "uranium:custom/calcinationfurnace",
+  "textures": {
+    "all": "uranium:block/calcinationfurnace",
+    "particle": "uranium:block/calcinationfurnace",
+    "0": "uranium:block/calcinationfurnace",
+    "1": "uranium:block/thorium_furnace_glow"
+  }
+}

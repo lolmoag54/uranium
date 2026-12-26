@@ -31,7 +31,7 @@ public class GlassWidowRenderer extends MobRenderer<GlassWidowEntity, LivingEnti
 	private final Identifier entityTexture = Identifier.parse("uranium:textures/entities/glass_widow.png");
 
 	public GlassWidowRenderer(EntityRendererProvider.Context context) {
-		super(context, new AnimatedModel(context.bakeLayer(ModelGlassWidow.LAYER_LOCATION)), 1.4f);
+		super(context, new AnimatedModel(context.bakeLayer(ModelGlassWidow.LAYER_LOCATION)), 2.4f);
 		this.addLayer(new RenderLayer<>(this) {
 			final Identifier LAYER_TEXTURE = Identifier.parse("uranium:textures/entities/glass_widow_glow.png");
 			final RenderType RENDER_TYPE = RenderTypes.eyes(LAYER_TEXTURE);
@@ -66,6 +66,8 @@ public class GlassWidowRenderer extends MobRenderer<GlassWidowEntity, LivingEnti
 		private final KeyframeAnimation keyframeAnimation4;
 		private final KeyframeAnimation keyframeAnimation5;
 		private final KeyframeAnimation keyframeAnimation6;
+		private final KeyframeAnimation keyframeAnimation7;
+		private final KeyframeAnimation keyframeAnimation8;
 
 		public AnimatedModel(ModelPart root) {
 			super(root);
@@ -76,6 +78,8 @@ public class GlassWidowRenderer extends MobRenderer<GlassWidowEntity, LivingEnti
 			this.keyframeAnimation4 = safeBake(GlassWidowAnimation.leap);
 			this.keyframeAnimation5 = safeBake(GlassWidowAnimation.broken);
 			this.keyframeAnimation6 = safeBake(GlassWidowAnimation.bare);
+			this.keyframeAnimation7 = safeBake(GlassWidowAnimation.arrive);
+			this.keyframeAnimation8 = safeBake(GlassWidowAnimation.dying);
 		}
 
 		private KeyframeAnimation safeBake(AnimationDefinition source) {
@@ -91,12 +95,14 @@ public class GlassWidowRenderer extends MobRenderer<GlassWidowEntity, LivingEnti
 			this.root().getAllParts().forEach(ModelPart::resetPose);
 			GlassWidowEntity entity = state.getRenderData(ENTITY_KEY);
 			this.keyframeAnimation0.apply(entity.animationState0, state.ageInTicks, 1f);
-			this.keyframeAnimation1.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, 4.2f, 2.6f);
+			this.keyframeAnimation1.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, 3.6f, 2.3f);
 			this.keyframeAnimation2.apply(entity.animationState2, state.ageInTicks, 1f);
 			this.keyframeAnimation3.apply(entity.animationState3, state.ageInTicks, 1f);
 			this.keyframeAnimation4.apply(entity.animationState4, state.ageInTicks, 1f);
 			this.keyframeAnimation5.apply(entity.animationState5, state.ageInTicks, 1f);
 			this.keyframeAnimation6.apply(entity.animationState6, state.ageInTicks, 1f);
+			this.keyframeAnimation7.apply(entity.animationState7, state.ageInTicks, 1f);
+			this.keyframeAnimation8.apply(entity.animationState8, state.ageInTicks, 1f);
 			super.setupAnim(state);
 		}
 	}

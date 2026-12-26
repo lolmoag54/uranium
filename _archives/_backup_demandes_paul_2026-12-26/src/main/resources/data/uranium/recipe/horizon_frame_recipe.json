@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "lol",
+    "ogo",
+    "lol"
+  ],
+  "key": {
+    "l": "uranium:blockdeplomb",
+    "o": "minecraft:obsidian",
+    "g": "minecraft:gold_block"
+  },
+  "result": {
+    "id": "uranium:horizon_frame",
+    "count": 8
+  }
+}

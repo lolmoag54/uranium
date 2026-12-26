@@ -317,15 +317,16 @@ public final class UraniumEmpyrean {
         }
     }
 
-    /** Wings of Uriel : portees a la place du plastron, vol libre en survie et protection de netherite. L'element MCreator reste un objet simple. */
+    /** Wings of Uriel : portees a la place du plastron, vol libre en survie et six fois un plastron de netherite (bareme du 2026-12-26). L'element MCreator reste un objet simple. */
     @SubscribeEvent
     public static void onComponents(ModifyDefaultComponentsEvent e) {
         e.modify(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(UraniumBosses.MODID, WINGS)), (DataComponentMap.Builder b) -> {
             b.set(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.CHEST).setEquipSound(SoundEvents.ARMOR_EQUIP_ELYTRA).setDamageOnHurt(false).build());
             b.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
                     .add(NeoForgeMod.CREATIVE_FLIGHT, wing("flight", 1), EquipmentSlotGroup.CHEST)
-                    .add(Attributes.ARMOR, wing("armor", 8), EquipmentSlotGroup.CHEST)
-                    .add(Attributes.ARMOR_TOUGHNESS, wing("toughness", 3), EquipmentSlotGroup.CHEST).build());
+                    .add(Attributes.ARMOR, wing("armor", 48), EquipmentSlotGroup.CHEST)
+                    .add(Attributes.ARMOR_TOUGHNESS, wing("toughness", 18), EquipmentSlotGroup.CHEST)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, wing("knockback", 0.6), EquipmentSlotGroup.CHEST).build());
         });
     }
     static AttributeModifier wing(String n, double v) { return new AttributeModifier(Identifier.fromNamespaceAndPath(UraniumBosses.MODID, "wings_of_uriel_" + n), v, AttributeModifier.Operation.ADD_VALUE); }

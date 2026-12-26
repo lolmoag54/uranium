@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "uranium:sulfuricwasteland",
+  "spawners": {
+    "type": "uranium:glass_snail",
+    "weight": 8,
+    "minCount": 1,
+    "maxCount": 3
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "_fv": 89,
+  "_type": "structure",
+  "definition": {
+    "structure": "waste_repository",
+    "projection": "rigid",
+    "ignoredBlocks": [],
+    "spacing": 12,
+    "separation": 5,
+    "restrictionBiomes": [
+      "CUSTOM:WasteCaverns"
+    ],
+    "terrainAdaptation": "encapsulate",
+    "generationStep": "UNDERGROUND_STRUCTURES",
+    "surfaceDetectionType": "WORLD_SURFACE_WG",
+    "useStartHeight": true,
+    "startHeightProviderType": "UNIFORM",
+    "startHeightMin": -42,
+    "startHeightMax": 10,
+    "size": 1,
+    "maxDistanceFromCenter": 80,
+    "jigsawPools": []
+  }
+}

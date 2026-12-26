@@ -9,6 +9,7 @@ import java.util.UUID;
 import net.mcreator.uranium.entity.DemonCoreEntity;
 import net.mcreator.uranium.entity.OrlogarEntity;
 import net.mcreator.uranium.entity.VaelkorEntity;
+import net.mcreator.uranium.entity.YlemEntity;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
@@ -65,7 +66,7 @@ import net.minecraft.world.phys.Vec3;
  */
 @EventBusSubscriber(modid = UraniumBosses.MODID)
 public final class UraniumCinematics {
-    static final int ARRIVE = 0, ARRIVE_ZERO = 1, INTRO = 2, PHASE = 3, DEATH = 4, LAST = 5;
+    static final int ARRIVE = 0, ARRIVE_ZERO = 1, INTRO = 2, PHASE = 3, DEATH = 4, LAST = 5, RITE = 6, SPEECH = 7, POSSESS = 8;
     /** Duree du retour a la vue du joueur. */
     static final int BACK = 24;
 
@@ -104,24 +105,28 @@ public final class UraniumCinematics {
 
     /** Une attaque commence : si c'est une entree, un changement de phase ou la mort, tout le monde regarde. */
     static void onAttack(UraniumBosses.Fight f, int a) {
-        if (f.l == null || UraniumBosses.poise(f.b) < 0) return;
-        boolean rufus = f.b instanceof DemonCoreEntity;
+        if (f.l == null || UraniumBosses.poise(f.b) < 0 || UraniumBosses.aspect(f.b)) return;
+        boolean rufus = f.b instanceof DemonCoreEntity, ylem = f.b instanceof YlemEntity;
+        if (ylem && a == UraniumYlem.SHIFT && UraniumYlem.step(UraniumBosses.phase(f.b)) < 7) return; // seules ses deux dernieres phases ont une cinematique : le combat ne doit pas s'arreter neuf fois
         int kind, len, mark;
-        if (a == f.deathId()) {
+        if (ylem && a == UraniumYlem.FALL) { kind = DEATH; mark = 176; len = 188; } // on croit que c'est fini
+        else if (ylem && a == UraniumYlem.RISE) { kind = SPEECH; mark = UraniumYlem.ROAR; len = 560; }
+        else if (ylem && a == UraniumYlem.RAISE && !((UraniumYlem) f).shown) { ((UraniumYlem) f).shown = true; kind = POSSESS; mark = 106; len = 116; } // la premiere possession seulement
+        else if (a == f.deathId()) {
             kind = DEATH;
-            mark = rufus ? 196 : f.b instanceof VaelkorEntity ? 116 : 118;
+            mark = ylem ? 176 : rufus ? 196 : f.b instanceof VaelkorEntity ? 124 : f instanceof UraniumDonar ? 126 : 118;
             len = mark + (rufus ? 74 : 56);
         } else if (rufus && a == UraniumRufus.PHASE_THREE) { kind = PHASE; mark = 80; len = f.length(a) - 6; }
         else if (a == UraniumFury.last(f)) { kind = LAST; mark = UraniumFury.mark(f); len = f.len(a) - 2; }
         else if (a == f.phaseId()) {
             kind = PHASE;
-            mark = rufus ? 60 : f.b instanceof OrlogarEntity ? 51 : 47;
+            mark = ylem ? 40 : rufus ? 60 : f.b instanceof OrlogarEntity ? 51 : 47;
             len = f.length(a) - 2;
-        } else if (a == f.introId()) { kind = INTRO; mark = rufus ? 92 : 40; len = f.length(a) - 2; }
+        } else if (a == f.introId()) { kind = INTRO; mark = ylem ? 74 : rufus ? 92 : 40; len = f.length(a) - 2; }
         else return;
-        double range = rufus ? 90 : 60;
+        double range = rufus || ylem ? 90 : 60;
         UraniumForge.Kind look = UraniumForge.of(f.b);
-        int hue = look == null ? f.color() : look.tint[Mth.clamp(UraniumBosses.phase(f.b) + (kind == PHASE || kind == LAST ? 1 : 0), 1, look.phases) - 1]; // la couleur de la forme qui arrive
+        int hue = ylem ? UraniumYlem.hue(UraniumBosses.phase(f.b) + (kind == PHASE ? 1 : 0)) : look == null ? f.color() : look.tint[Mth.clamp(UraniumBosses.phase(f.b) + (kind == PHASE || kind == LAST ? 1 : 0), 1, look.phases) - 1]; // la couleur de la forme qui arrive
         Scene s = new Scene(kind, f.b.getX(), f.b.getY(), f.b.getZ(), f.b.getId(), len, mark, hue);
         for (ServerPlayer p : f.l.players()) if (p.isAlive() && !p.isSpectator() && p.distanceToSqr(f.b) < range * range) send(p, s);
     }
@@ -186,6 +191,15 @@ public final class UraniumCinematics {
                     shot(60, DRIFT, v(2, 63.5, 3.6), v(0, 60.6, 2.4), v(0, 0, 13), v(0, 0, 8), 74, 60, 0, 0));
         }
 
+        /** Le germe sur l'autel : la porte vue de haut, les six piliers un a un, puis le germe seul. Repere : centre du temple, 0 = la porte. */
+        static List<Shot> rite() {
+            return List.of(
+                    shot(34, SOFT, v(14, 9, 2.0), v(-10, 6, 1.7), v(0, 0, 1.4), v(0, 0, 2.6), 54, 46, 4, 0),
+                    shot(108, DRIFT, v(-20, 25, 5), v(200, 21, 13), v(0, 0, 4), v(0, 0, 8), 74, 62, -5, 4),
+                    shot(30, IN, v(24, 15, 7), v(6, 5, 9), v(0, 0, 9), v(0, 0, 9.2), 60, 40, 0, -8),
+                    shot(24, DRIFT, v(0, 27, 1.6), v(0, 25, 1.5), v(0, 0, 7), v(0, 0, 7), 70, 74, 0, 0));
+        }
+
         static List<Shot> intro(int len, int roar) {
             if (len > 120) return List.of( // Rufus se releve
                     shot(34, DRIFT, v(26, 5.2, 0.7), v(8, 4.2, 1.1), v(0.3, 0, 1.2), v(0.3, 0, 1.6), 58, 46, 5, 0),
@@ -231,7 +245,7 @@ public final class UraniumCinematics {
             Minecraft mc = Minecraft.getInstance();
             Entity e = mc.level == null || s.entity < 0 ? null : mc.level.getEntity(s.entity);
             UraniumForge.Kind k = e == null ? null : UraniumForge.of(e);
-            return k == UraniumForge.VAELKOR ? 0 : k == UraniumForge.DONAR ? 1 : k == UraniumForge.ORLOGAR ? 2 : k == UraniumForge.VESPER ? 3 : k == UraniumForge.RUFUS ? 4 : -1;
+            return k == UraniumForge.VAELKOR ? 0 : k == UraniumForge.DONAR ? 1 : k == UraniumForge.ORLOGAR ? 2 : k == UraniumForge.VESPER ? 3 : k == UraniumForge.RUFUS ? 4 : k == UraniumForge.YLEM ? 5 : -1;
         }
 
         /** Entrees propres a chaque boss (rugissement a 40, 78 ticks en tout). */
@@ -253,6 +267,10 @@ public final class UraniumCinematics {
                         shot(14, DRIFT, v(200, 5.5, 2.6), v(176, 4.6, 2.8), v(0, 0, 2.6), v(0, 0, 2.8), 44, 40, 0, 3),
                         shot(roar - 14, SOFT, v(34, 3.4, 3.0), v(4, 2.1, 3.5), v(0, 0, 3.3), v(0, 0, 3.5), 44, 32, 10, 0),
                         shot(rest, OUT, v(-24, 3.4, 0.3), v(16, 8.8, 1.8), v(0, 0, 2.7), v(0, 0, 2.2), 96, 60, -10, 0));
+                case 5 -> List.of( // Ylem : une bille de lumiere, un tour pendant qu'il se deplie, puis on recule jusqu'a le voir en entier
+                        shot(30, SOFT, v(20, 3.2, 2.2), v(6, 2.6, 2.4), v(0, 0, 2.2), v(0, 0, 2.3), 50, 40, 6, 0),
+                        shot(roar - 30, DRIFT, v(200, 5.2, 0.8), v(330, 4.2, 1.2), v(0, 0, 2.2), v(0, 0, 2.6), 62, 52, -6, 4),
+                        shot(rest, OUT, v(-14, 4.4, 0.3), v(10, 11, 1.2), v(0, 0, 3.0), v(0, 0, 2.6), 100, 66, 6, 0));
                 default -> intro(len, roar);
             };
         }
@@ -267,13 +285,36 @@ public final class UraniumCinematics {
                     shot(len - burst - out, DRIFT, v(-34 * side, 5.2, 0.35), v(-10 * side, 4.4, 0.5), v(0, 0, 3.2), v(0, 0, 4.6), 82, 74, -4 * side, 0));
         }
 
+        /** Ylem sort de terre et parle (les durees suivent UraniumYlem.rise) : le sol vide, la main, son visage, ses six enfants derriere lui, il se penche, il rugit. */
+        static List<Shot> speech() {
+            return List.of(
+                    shot(58, DRIFT, v(20, 9, 1.2), v(6, 7.4, 1.4), v(0, 0, 0.7), v(0, 0, 0.4), 66, 56, 6, 0),
+                    shot(92, DRIFT, v(-34, 5.4, 0.35), v(-10, 6.4, 0.7), v(0, 0, 0.6), v(0, 0, 2.4), 62, 58, -5, 2),
+                    shot(114, SOFT, v(-48, 3.4, 3.5), v(-26, 2.8, 3.9), v(0, 0, 3.8), v(0, 0, 4.0), 48, 38, 5, 0),
+                    shot(118, DRIFT, v(22, 13.5, 2.6), v(-14, 12, 3.6), v(0, 0, 2.6), v(0, 0, 2.6), 72, 66, -4, 3),
+                    shot(62, SOFT, v(-14, 4.0, 1.0), v(-3, 3.2, 1.4), v(0, 0, 3.5), v(0, 0, 3.9), 58, 46, -6, 0),
+                    shot(68, IN, v(200, 7, 6.5), v(330, 4.6, 5), v(0, 0, 2.6), v(0, 0, 3.0), 64, 42, 8, -6),
+                    shot(48, OUT, v(4, 4.4, 0.4), v(10, 11.5, 1.6), v(0, 0, 3.0), v(0, 0, 2.6), 104, 68, 6, 0));
+        }
+
+        /** La premiere possession : il devient une boule, la tombe sort, la boule entre dans le mort. */
+        static List<Shot> possession() {
+            return List.of(
+                    shot(34, SOFT, v(24, 6.6, 2.2), v(6, 4.4, 2.9), v(0, 0, 2.6), v(0, 0, 2.9), 60, 46, 4, 0),
+                    shot(50, DRIFT, v(-30, 4.8, 0.5), v(-8, 4.2, 0.9), v(0, 0, 0.9), v(0, 0, 1.0), 60, 52, -4, 2),
+                    shot(32, IN, v(40, 5.0, 2.6), v(14, 3.0, 1.2), v(0, 0, 1.8), v(0, 0, 1.0), 62, 42, 6, -6));
+        }
+
         static List<Shot> shots(Scene s) {
             return switch (s.kind) {
                 case ARRIVE -> arrival();
                 case ARRIVE_ZERO -> arrivalZero();
+                case RITE -> rite();
                 case INTRO -> entry(who(s), s.dur, s.a);
                 case PHASE -> phase(s.dur, s.a);
                 case LAST -> last(who(s), s.dur, s.a);
+                case SPEECH -> speech();
+                case POSSESS -> possession();
                 default -> death(s.dur, s.a);
             };
         }
@@ -296,7 +337,7 @@ public final class UraniumCinematics {
         }
 
         // -------------------------------------------------------------- deroulement
-        static boolean room() { return scene.kind == ARRIVE || scene.kind == ARRIVE_ZERO; }
+        static boolean room() { return scene.kind == ARRIVE || scene.kind == ARRIVE_ZERO || scene.kind == RITE; }
         static boolean active() { return scene != null; }
         static double now(double partial) { return age + (Minecraft.getInstance().isPaused() || loading ? 0 : partial); }
 

@@ -41,6 +41,21 @@
         },
         {
           "type": "minecraft:item",
+          "name": "uranium:crystaliserbase",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
           "name": "uranium:circuit_board",
           "weight": 8,
           "functions": [
@@ -125,6 +140,21 @@
                 "type": "minecraft:uniform",
                 "min": 2,
                 "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "uranium:critical_eye",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 1
               }
             }
           ]

@@ -326,5 +326,53 @@
         "stream": false
       }
     ]
+  },
+  "ylem_phase1": {
+    "sounds": [
+      {
+        "name": "uranium:ylem_phase1",
+        "stream": true
+      }
+    ]
+  },
+  "ylem_phase2": {
+    "sounds": [
+      {
+        "name": "uranium:ylem_phase2",
+        "stream": true
+      }
+    ]
+  },
+  "ylem_phase3": {
+    "sounds": [
+      {
+        "name": "uranium:ylem_phase3",
+        "stream": true
+      }
+    ]
+  },
+  "disc_ylem": {
+    "sounds": [
+      {
+        "name": "uranium:disc_ylem",
+        "stream": true
+      }
+    ]
+  },
+  "ylem_phase4": {
+    "sounds": [
+      {
+        "name": "uranium:ylem_phase4",
+        "stream": true
+      }
+    ]
+  },
+  "ylem_phase5": {
+    "sounds": [
+      {
+        "name": "uranium:ylem_phase5",
+        "stream": true
+      }
+    ]
   }
 }

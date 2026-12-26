@@ -247,6 +247,7 @@ final class UraniumDonar extends UraniumBosses.Fight {
 
     // ================================================================== 12 : entree
     void intro() {
+        speak(3, 6, 1, true);
         if (t < 30) face(20);
         if (t == 2 || t == 12 || t == 22 || t == 30) { sky(floor(pos()).add((rnd.nextDouble() - 0.5) * 6, 0, (rnd.nextDouble() - 0.5) * 6), roof(pos()), THORIUM); thunder(pos(), 0.5f); shake(0.3, 6); }
         if (t == 38) UraniumBosses.sound(l, pos(), "item.trident.thunder", 3, 0.7f);
@@ -617,6 +618,7 @@ final class UraniumDonar extends UraniumBosses.Fight {
 
     // ================================================================== 10 : phase 2, la foudre tombe sur le marteau
     void phaseTwo() {
+        speak(6, 24, 1, true);
         if (t == 1) {
             poise = 0;
             waves.clear();
@@ -655,6 +657,7 @@ final class UraniumDonar extends UraniumBosses.Fight {
 
     // ================================================================== 13 : mort
     @Override void finish() {
+        speak(2, 12, 1, true);
         if (t == 1) {
             waves.clear();
             clear();
@@ -674,7 +677,7 @@ final class UraniumDonar extends UraniumBosses.Fight {
             UraniumBosses.sound(l, pos(), "item.mace.smash_ground_heavy", 3, 0.5f);
             shake(0.6, 10);
         }
-        if (t >= 118) {
+        if (t >= 126) { // il finit sa phrase
             for (int i = 0; i < 6; i++) UraniumBosses.bolt(l, pos().add(0, 1.6, 0), pos().add(UraniumBosses.dir(i * 60).scale(9)).add(0, 9 + rnd.nextDouble() * 5, 0), 16, i % 2 == 0 ? PALE : STORMY);
             UraniumBosses.fx(l, UraniumBosses.SPHERE, pos().add(0, 1.8, 0), 0.5, 11, 0, 18, STORMY);
             UraniumBosses.fx(l, UraniumBosses.SPHERE, pos().add(0, 1.8, 0), 0.3, 7, 0, 20, THORIUM);

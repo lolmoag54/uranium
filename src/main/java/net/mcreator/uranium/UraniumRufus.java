@@ -95,6 +95,7 @@ final class UraniumRufus extends UraniumBosses.Fight {
     @Override float poiseFactor() { return atk == BEAM || atk == CROSS ? 1.6f : 0.75f; }
     @Override int color() { return ghost() ? 0x7A5AA8 : UraniumFury.hue(this); }
 
+    @Override boolean busy() { return next != 0; }
     boolean ghost() { return UraniumBosses.poise(b) < 0; }
     boolean awake() { return UraniumBosses.phase(b) > 0; }
     int phase() { return UraniumBosses.phase(b); }
@@ -133,6 +134,15 @@ final class UraniumRufus extends UraniumBosses.Fight {
             home = arena ? UraniumGroundZero.CENTER : pos();
         }
         if (ghost()) { shadow(); return; }
+        if (UraniumBosses.aspect(b)) { // forme de Ylem
+            terrainCd--;
+            crossCd--;
+            guardCd--;
+            tickRotors();
+            tickBricks();
+            embody();
+            return;
+        }
         boolean away = started ? l.getGameTime() - seenAt > 200 : phase() > 0;
         seenAt = l.getGameTime();
         if (!started) {
@@ -551,6 +561,7 @@ final class UraniumRufus extends UraniumBosses.Fight {
     void still() { glide(0, 0); }
 
     void intro() {
+        speak(14, 9, 4, true);
         still();
         if (t == 12) { UraniumBosses.sound(l, pos(), "block.beacon.activate", 4, 0.4f); UraniumBosses.fx(l, UraniumBosses.IMPLODE, pos().add(0, 3, 0), 9, 0, 0, 34, BLUE); }
         if (t == 46) { UraniumBosses.sound(l, pos(), "entity.warden.emerge", 3, 0.6f); shake(0.5, 30); UraniumBosses.rocks(l, pos(), 5, 16, 18, rnd); }
@@ -1155,8 +1166,10 @@ final class UraniumRufus extends UraniumBosses.Fight {
             Vec3 d = home.subtract(pos()).multiply(1, 0, 1);
             glide(d.x * 0.18, d.z * 0.18);
         }
-        if (t == 8) { UraniumBosses.fx(l, UraniumBosses.TITLE, pos(), 11, 0, 0, 90, CRIMSON); UraniumBosses.sound(l, pos(), "block.respawn_anchor.charge", 4, 0.4f); UraniumBosses.sound(l, pos(), "entity.elder_guardian.curse", 3, 0.5f); }
+        if (t == 8) { UraniumBosses.fx(l, UraniumBosses.TITLE, pos(), UraniumBosses.aspect(b) ? 64 : 11, 0, 0, 90, CRIMSON); UraniumBosses.sound(l, pos(), "block.respawn_anchor.charge", 4, 0.4f); UraniumBosses.sound(l, pos(), "entity.elder_guardian.curse", 3, 0.5f); }
         Vec3 c = pos().add(0, 8.6, 0);
+        UraniumYlem y = UraniumBosses.aspect(b) ? UraniumYlem.of(b) : null; // releve par Ylem : pas de monolithes, il faut une lumiere bleue
+        if (t == 26 && y != null) y.refuge(114);
         if (t == 26) { UraniumBosses.fx(l, UraniumBosses.IMPLODE, c, 30, 0, 0, 112, CRIMSON); UraniumBosses.fx(l, UraniumBosses.CIRCLE, onFloor(pos()), 34, 0, 0, 114, CRIMSON); }
         if (t >= 26 && t < 138) {
             int beat = t < 80 ? 14 : t < 115 ? 9 : 5;
@@ -1180,10 +1193,10 @@ final class UraniumRufus extends UraniumBosses.Fight {
             UraniumBosses.sound(l, pos(), "entity.warden.sonic_boom", 5, 0.4f);
             shake(3.4, 50);
             for (ServerPlayer p : l.players()) {
-                if (!UraniumBosses.valid(p) || p.position().distanceTo(pos()) > (arena ? 42 : 26)) continue;
-                if (!sees(c, p)) { UraniumBosses.sound(l, p.position(), "item.shield.block", 2, 0.6f); continue; } // a l'abri du plomb
+                if (!UraniumBosses.valid(p) || p.position().distanceTo(pos()) > (arena || y != null ? 42 : 26)) continue;
+                if (y != null ? y.sheltered(p) : !sees(c, p)) { UraniumBosses.sound(l, p.position(), "item.shield.block", 2, 0.6f); continue; } // a l'abri du plomb
                 Vec3 k = p.position().subtract(pos()).multiply(1, 0, 1).normalize();
-                UraniumBosses.hurt(l, b, p, DMG_NOVA, new Vec3(k.x * 2, 0.9, k.z * 2), 600);
+                UraniumBosses.hurt(l, b, p, y != null ? 48 : DMG_NOVA, new Vec3(k.x * 2, 0.9, k.z * 2), y != null ? 120 : 600);
             }
             for (int k = 0; k < 6; k += 2) { Vec3 m = UraniumGroundZero.monolithPos((k + rnd.nextInt(2)) % 6); UraniumBosses.later(8 + k * 3, () -> breakNear(m, 0.5)); }
         }
@@ -1210,6 +1223,7 @@ final class UraniumRufus extends UraniumBosses.Fight {
 
     // ================================================================== transitions
     void phaseTwo() {
+        speak(6, 30, 4, true);
         still();
         if (t == 1) { poise = 0; waves.clear(); rotors.clear(); UraniumBosses.sound(l, pos(), "entity.wither.hurt", 4, 0.4f); }
         if (t == 15) crash(onFloor(pos()), 0.9);
@@ -1252,6 +1266,7 @@ final class UraniumRufus extends UraniumBosses.Fight {
     }
 
     void phaseThree() {
+        speak(10, 31, 4, true);
         still();
         if (t == 1) { poise = 0; waves.clear(); rotors.clear(); UraniumBosses.sound(l, pos(), "entity.wither.hurt", 4, 0.35f); }
         if (t == 16) crash(onFloor(pos()), 0.9);
@@ -1277,6 +1292,7 @@ final class UraniumRufus extends UraniumBosses.Fight {
 
     // ================================================================== mort
     @Override void finish() {
+        speak(36, 15, 4, true);
         still();
         if (t == 1) {
             clear();

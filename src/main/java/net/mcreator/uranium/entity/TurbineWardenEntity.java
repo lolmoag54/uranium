@@ -34,9 +34,11 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.BlockPos;
 
+import net.mcreator.uranium.procedures.TurbineWardenAttackSlamProcedure;
 import net.mcreator.uranium.procedures.TurbineWardenSuctionProcedure;
 import net.mcreator.uranium.procedures.TurbineWardenStallProcedure;
-import net.mcreator.uranium.procedures.TurbineWardenAttackSlamProcedure;
+import net.mcreator.uranium.procedures.TurbineWardenArriveProcedure;
+import net.mcreator.uranium.procedures.TurbineWardenDyingProcedure;
 import net.mcreator.uranium.init.UraniumModEntities;
 
 public class TurbineWardenEntity extends Monster {
@@ -47,6 +49,8 @@ public class TurbineWardenEntity extends Monster {
 	public final AnimationState animationState3 = new AnimationState();
 	public final AnimationState animationState4 = new AnimationState();
 	public final AnimationState animationState5 = new AnimationState();
+	public final AnimationState animationState6 = new AnimationState();
+	public final AnimationState animationState7 = new AnimationState();
 	private final ServerBossEvent bossInfo = new ServerBossEvent(Mth.createInsecureUUID(this.random), this.getDisplayName(), ServerBossEvent.BossBarColor.BLUE, ServerBossEvent.BossBarOverlay.PROGRESS);
 
 	public TurbineWardenEntity(EntityType<TurbineWardenEntity> type, Level world) {
@@ -85,7 +89,7 @@ public class TurbineWardenEntity extends Monster {
 
 	@Override
 	public void playStepSound(BlockPos pos, BlockState blockIn) {
-		this.playSound(BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("intentionally_empty")), 0.15f, 1);
+		this.playSound(BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("entity.iron_golem.step")), 0.15f, 1);
 	}
 
 	@Override
@@ -95,7 +99,7 @@ public class TurbineWardenEntity extends Monster {
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("intentionally_empty"));
+		return BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("entity.iron_golem.death"));
 	}
 
 	@Override
@@ -132,7 +136,14 @@ public class TurbineWardenEntity extends Monster {
 			this.animationState3.animateWhen(TurbineWardenAttackSlamProcedure.execute(this), this.tickCount);
 			this.animationState4.animateWhen(TurbineWardenSuctionProcedure.execute(this), this.tickCount);
 			this.animationState5.animateWhen(TurbineWardenStallProcedure.execute(this), this.tickCount);
+			this.animationState6.animateWhen(TurbineWardenArriveProcedure.execute(this), this.tickCount);
+			this.animationState7.animateWhen(TurbineWardenDyingProcedure.execute(this), this.tickCount);
 		}
+	}
+
+	@Override
+	public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) {
+		return this.level().dimension() == Level.OVERWORLD ? super.checkSpawnRules(level, reason) : true;
 	}
 
 	@Override
@@ -151,11 +162,6 @@ public class TurbineWardenEntity extends Monster {
 	public void customServerAiStep(ServerLevel serverLevel) {
 		super.customServerAiStep(serverLevel);
 		this.bossInfo.setProgress(this.getHealth() / this.getMaxHealth());
-	}
-
-	@Override
-	public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) {
-		return this.level().dimension() == Level.OVERWORLD ? super.checkSpawnRules(level, reason) : true;
 	}
 
 	public static void init(RegisterSpawnPlacementsEvent event) {

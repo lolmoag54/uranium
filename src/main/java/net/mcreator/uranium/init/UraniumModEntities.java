@@ -23,26 +23,30 @@ import net.mcreator.uranium.UraniumMod;
 @EventBusSubscriber
 public class UraniumModEntities {
 	public static final DeferredRegister<EntityType<?>> REGISTRY = DeferredRegister.create(Registries.ENTITY_TYPE, UraniumMod.MODID);
+	public static final DeferredHolder<EntityType<?>, EntityType<YlemEntity>> YLEM = register("ylem",
+			EntityType.Builder.<YlemEntity>of(YlemEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3).fireImmune()
+
+					.notInPeaceful().sized(3.4f, 9.5f));
 	public static final DeferredHolder<EntityType<?>, EntityType<SporeMotherEntity>> SPORE_MOTHER = register("spore_mother",
 			EntityType.Builder.<SporeMotherEntity>of(SporeMotherEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3)
 
-					.notInPeaceful().sized(2f, 3.7f));
+					.notInPeaceful().sized(2.9f, 5.6f));
 	public static final DeferredHolder<EntityType<?>, EntityType<CrucibleEntity>> CRUCIBLE = register("crucible",
 			EntityType.Builder.<CrucibleEntity>of(CrucibleEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3).fireImmune()
 
-					.notInPeaceful().sized(2.3f, 2.9f));
+					.notInPeaceful().sized(3.2f, 4.3f));
 	public static final DeferredHolder<EntityType<?>, EntityType<GlassWidowEntity>> GLASS_WIDOW = register("glass_widow",
 			EntityType.Builder.<GlassWidowEntity>of(GlassWidowEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3)
 
-					.notInPeaceful().sized(2.2f, 2.2f));
+					.notInPeaceful().sized(3f, 4.4f));
 	public static final DeferredHolder<EntityType<?>, EntityType<DosimetristEntity>> DOSIMETRIST = register("dosimetrist",
 			EntityType.Builder.<DosimetristEntity>of(DosimetristEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3)
 
-					.notInPeaceful().sized(0.9f, 3f));
+					.notInPeaceful().sized(1.5f, 5.4f));
 	public static final DeferredHolder<EntityType<?>, EntityType<TurbineWardenEntity>> TURBINE_WARDEN = register("turbine_warden",
 			EntityType.Builder.<TurbineWardenEntity>of(TurbineWardenEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3)
 
-					.notInPeaceful().sized(1.9f, 3.4f));
+					.notInPeaceful().sized(2.8f, 5.3f));
 	public static final DeferredHolder<EntityType<?>, EntityType<PoissonchatteEntity>> POISSONCHATTE = register("poissonchatte",
 			EntityType.Builder.<PoissonchatteEntity>of(PoissonchatteEntity::new, MobCategory.WATER_AMBIENT).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).fireImmune()
 
@@ -126,7 +130,7 @@ public class UraniumModEntities {
 	public static final DeferredHolder<EntityType<?>, EntityType<SporePufferEntity>> SPORE_PUFFER = register("spore_puffer",
 			EntityType.Builder.<SporePufferEntity>of(SporePufferEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
 
-					.notInPeaceful().sized(0.8f, 0.85f));
+					.notInPeaceful().sized(1.1f, 1.15f));
 	public static final DeferredHolder<EntityType<?>, EntityType<BoneSeekerEntity>> BONE_SEEKER = register("bone_seeker",
 			EntityType.Builder.<BoneSeekerEntity>of(BoneSeekerEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
 
@@ -242,6 +246,7 @@ public class UraniumModEntities {
 
 	@SubscribeEvent
 	public static void init(RegisterSpawnPlacementsEvent event) {
+		YlemEntity.init(event);
 		SporeMotherEntity.init(event);
 		CrucibleEntity.init(event);
 		GlassWidowEntity.init(event);
@@ -299,6 +304,7 @@ public class UraniumModEntities {
 
 	@SubscribeEvent
 	public static void registerAttributes(EntityAttributeCreationEvent event) {
+		event.put(YLEM.get(), YlemEntity.createAttributes().build());
 		event.put(SPORE_MOTHER.get(), SporeMotherEntity.createAttributes().build());
 		event.put(CRUCIBLE.get(), CrucibleEntity.createAttributes().build());
 		event.put(GLASS_WIDOW.get(), GlassWidowEntity.createAttributes().build());

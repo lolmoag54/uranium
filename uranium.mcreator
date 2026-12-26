@@ -1,6 +1,617 @@
 {
   "mod_elements": [
     {
+      "name": "CriticalEyeRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "critical_eye_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/critical_eye_recipe.json"
+        ]
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "CriticalEye",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "critical_eye",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/critical_eye.json",
+          "src/main/java/net/mcreator/uranium/item/CriticalEyeItem.java",
+          "src/main/resources/assets/uranium/models/item/critical_eye.json"
+        ]
+      },
+      "path": "~/mob/demon_core"
+    },
+    {
+      "name": "GroundZeroGate",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "ground_zero_gate",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/template_pool/ground_zero_gate.json",
+          "src/main/resources/data/uranium/worldgen/structure_set/ground_zero_gate.json",
+          "src/main/resources/data/uranium/worldgen/structure/ground_zero_gate.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/structures"
+    },
+    {
+      "name": "SporeMotherDying",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "spore_mother_dying",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/SporeMotherDyingProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/spore_mother"
+    },
+    {
+      "name": "SporeMotherArrive",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "spore_mother_arrive",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/SporeMotherArriveProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/spore_mother"
+    },
+    {
+      "name": "CrucibleDying",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "crucible_dying",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/CrucibleDyingProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/crucible"
+    },
+    {
+      "name": "CrucibleArrive",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "crucible_arrive",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/CrucibleArriveProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/crucible"
+    },
+    {
+      "name": "GlassWidowDying",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "glass_widow_dying",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/GlassWidowDyingProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/glass_widow"
+    },
+    {
+      "name": "GlassWidowArrive",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "glass_widow_arrive",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/GlassWidowArriveProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/glass_widow"
+    },
+    {
+      "name": "DosimetristDying",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "dosimetrist_dying",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DosimetristDyingProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/dosimetrist"
+    },
+    {
+      "name": "DosimetristArrive",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "dosimetrist_arrive",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/DosimetristArriveProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/dosimetrist"
+    },
+    {
+      "name": "TurbineWardenDying",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "turbine_warden_dying",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/TurbineWardenDyingProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/turbine_warden"
+    },
+    {
+      "name": "TurbineWardenArrive",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "turbine_warden_arrive",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/TurbineWardenArriveProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic"
+      },
+      "path": "~/mob/wasteland/turbine_warden"
+    },
+    {
+      "name": "UraniumArmorSets",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_armor_sets",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumArmorSets.java"
+        ]
+      },
+      "path": "~/equipement"
+    },
+    {
+      "name": "UraniumPitchblende",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_pitchblende",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumPitchblende.java"
+        ]
+      },
+      "path": "~/mob/ylem"
+    },
+    {
+      "name": "DiscYlem",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "disc_ylem",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/disc_ylem.json",
+          "src/main/resources/assets/uranium/models/item/disc_ylem.json",
+          "src/main/resources/data/uranium/jukebox_song/disc_ylem.json",
+          "src/main/java/net/mcreator/uranium/item/DiscYlemItem.java"
+        ]
+      },
+      "path": "~/mob/disques"
+    },
+    {
+      "name": "AxisBlade",
+      "type": "tool",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "axis_blade",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/AxisBladeItem.java",
+          "src/main/resources/assets/uranium/models/item/axis_blade.json",
+          "src/main/resources/assets/uranium/models/item/axis_blade_gui.json",
+          "src/main/resources/assets/uranium/items/axis_blade.json"
+        ]
+      },
+      "path": "~/mob/ylem"
+    },
+    {
+      "name": "YlemTrophy",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "ylem_trophy",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/YlemTrophyBlock.java",
+          "src/main/resources/assets/uranium/blockstates/ylem_trophy.json",
+          "src/main/resources/data/uranium/loot_table/blocks/ylem_trophy.json",
+          "src/main/resources/assets/uranium/items/ylem_trophy.json",
+          "src/main/resources/assets/uranium/models/item/ylem_trophy.json",
+          "src/main/resources/assets/uranium/models/block/ylem_trophy.json"
+        ]
+      },
+      "path": "~/mob/ylem"
+    },
+    {
+      "name": "HorizonFrameRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "horizon_frame_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/horizon_frame_recipe.json"
+        ]
+      },
+      "path": "~/mob/ylem"
+    },
+    {
+      "name": "HorizonFrame",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "horizon_frame",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/HorizonFrameBlock.java",
+          "src/main/resources/assets/uranium/blockstates/horizon_frame.json",
+          "src/main/resources/data/uranium/loot_table/blocks/horizon_frame.json",
+          "src/main/resources/assets/uranium/items/horizon_frame.json",
+          "src/main/resources/assets/uranium/models/item/horizon_frame.json",
+          "src/main/resources/assets/uranium/models/block/horizon_frame.json"
+        ]
+      },
+      "path": "~/mob/ylem"
+    },
+    {
+      "name": "UraniumGenesis",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_genesis",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumGenesis.java"
+        ]
+      },
+      "path": "~/mob/ylem"
+    },
+    {
+      "name": "UraniumYlem",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_ylem",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumYlem.java"
+        ]
+      },
+      "path": "~/mob/ylem"
+    },
+    {
+      "name": "FirstSecond",
+      "type": "dimension",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "first_second",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/dimension_type/first_second.json",
+          "src/main/resources/data/uranium/dimension/first_second.json"
+        ]
+      },
+      "path": "~/dimension_biome"
+    },
+    {
+      "name": "FirstVoid",
+      "type": "biome",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "first_void",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/biome/first_void.json"
+        ]
+      },
+      "path": "~/dimension_biome"
+    },
+    {
+      "name": "Ylem",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "ylem",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/client/renderer/YlemRenderer.java",
+          "src/main/resources/assets/uranium/items/ylem_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/YlemEntity.java",
+          "src/main/resources/assets/uranium/models/item/ylem_spawn_egg.json"
+        ]
+      },
+      "path": "~/mob/ylem"
+    },
+    {
+      "name": "GenesisAltar",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "genesis_altar",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/GenesisAltarBlock.java",
+          "src/main/resources/assets/uranium/blockstates/genesis_altar.json",
+          "src/main/resources/data/uranium/loot_table/blocks/genesis_altar.json",
+          "src/main/resources/assets/uranium/items/genesis_altar.json",
+          "src/main/resources/assets/uranium/models/item/genesis_altar.json",
+          "src/main/resources/assets/uranium/models/block/genesis_altar.json"
+        ]
+      },
+      "path": "~/mob/ylem"
+    },
+    {
+      "name": "HorizonKeyRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "horizon_key_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/horizon_key_recipe.json"
+        ]
+      },
+      "path": "~/mob/ylem"
+    },
+    {
+      "name": "SingularitySeedRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "singularity_seed_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/singularity_seed_recipe.json"
+        ]
+      },
+      "path": "~/mob/ylem"
+    },
+    {
+      "name": "PrimordialQuintessenceRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "primordial_quintessence_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/primordial_quintessence_recipe.json"
+        ]
+      },
+      "path": "~/mob/ylem"
+    },
+    {
+      "name": "HorizonKey",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "horizon_key",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/horizon_key.json",
+          "src/main/java/net/mcreator/uranium/item/HorizonKeyItem.java",
+          "src/main/resources/assets/uranium/models/item/horizon_key.json"
+        ]
+      },
+      "path": "~/mob/ylem"
+    },
+    {
+      "name": "SingularitySeed",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "singularity_seed",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/singularity_seed.json",
+          "src/main/java/net/mcreator/uranium/item/SingularitySeedItem.java",
+          "src/main/resources/assets/uranium/models/item/singularity_seed.json"
+        ]
+      },
+      "path": "~/mob/ylem"
+    },
+    {
+      "name": "PrimordialQuintessence",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "primordial_quintessence",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/primordial_quintessence.json",
+          "src/main/java/net/mcreator/uranium/item/PrimordialQuintessenceItem.java",
+          "src/main/resources/assets/uranium/models/item/primordial_quintessence.json"
+        ]
+      },
+      "path": "~/mob/ylem"
+    },
+    {
+      "name": "UrielEssence",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uriel_essence",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/uriel_essence.json",
+          "src/main/java/net/mcreator/uranium/item/UrielEssenceItem.java",
+          "src/main/resources/assets/uranium/models/item/uriel_essence.json"
+        ]
+      },
+      "path": "~/mob/ylem/essences"
+    },
+    {
+      "name": "RufusEssence",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "rufus_essence",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/rufus_essence.json",
+          "src/main/java/net/mcreator/uranium/item/RufusEssenceItem.java",
+          "src/main/resources/assets/uranium/models/item/rufus_essence.json"
+        ]
+      },
+      "path": "~/mob/ylem/essences"
+    },
+    {
+      "name": "VesperEssence",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vesper_essence",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/vesper_essence.json",
+          "src/main/java/net/mcreator/uranium/item/VesperEssenceItem.java",
+          "src/main/resources/assets/uranium/models/item/vesper_essence.json"
+        ]
+      },
+      "path": "~/mob/ylem/essences"
+    },
+    {
+      "name": "OrlogarEssence",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "orlogar_essence",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/orlogar_essence.json",
+          "src/main/java/net/mcreator/uranium/item/OrlogarEssenceItem.java",
+          "src/main/resources/assets/uranium/models/item/orlogar_essence.json"
+        ]
+      },
+      "path": "~/mob/ylem/essences"
+    },
+    {
+      "name": "DonarEssence",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "donar_essence",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/donar_essence.json",
+          "src/main/java/net/mcreator/uranium/item/DonarEssenceItem.java",
+          "src/main/resources/assets/uranium/models/item/donar_essence.json"
+        ]
+      },
+      "path": "~/mob/ylem/essences"
+    },
+    {
+      "name": "VaelkorEssence",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vaelkor_essence",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/vaelkor_essence.json",
+          "src/main/java/net/mcreator/uranium/item/VaelkorEssenceItem.java",
+          "src/main/resources/assets/uranium/models/item/vaelkor_essence.json"
+        ]
+      },
+      "path": "~/mob/ylem/essences"
+    },
+    {
       "name": "Isolatedradiumrecipe",
       "type": "recipe",
       "compiles": true,
@@ -1333,9 +1944,9 @@
       "registry_name": "matriarch_spore",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/items/matriarch_spore.json",
           "src/main/java/net/mcreator/uranium/item/MatriarchSporeItem.java",
-          "src/main/resources/assets/uranium/models/item/matriarch_spore.json",
-          "src/main/resources/assets/uranium/items/matriarch_spore.json"
+          "src/main/resources/assets/uranium/models/item/matriarch_spore.json"
         ]
       },
       "path": "~/mob/wasteland/butin"
@@ -1348,8 +1959,8 @@
       "registry_name": "crucible_heart",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/CrucibleHeartItem.java",
           "src/main/resources/assets/uranium/items/crucible_heart.json",
+          "src/main/java/net/mcreator/uranium/item/CrucibleHeartItem.java",
           "src/main/resources/assets/uranium/models/item/crucible_heart.json"
         ]
       },
@@ -1363,9 +1974,9 @@
       "registry_name": "vitrified_lens",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/vitrified_lens.json",
           "src/main/resources/assets/uranium/items/vitrified_lens.json",
-          "src/main/java/net/mcreator/uranium/item/VitrifiedLensItem.java"
+          "src/main/java/net/mcreator/uranium/item/VitrifiedLensItem.java",
+          "src/main/resources/assets/uranium/models/item/vitrified_lens.json"
         ]
       },
       "path": "~/mob/wasteland/butin"
@@ -1378,9 +1989,9 @@
       "registry_name": "resonant_dosimeter",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/resonant_dosimeter.json",
           "src/main/resources/assets/uranium/items/resonant_dosimeter.json",
-          "src/main/java/net/mcreator/uranium/item/ResonantDosimeterItem.java"
+          "src/main/java/net/mcreator/uranium/item/ResonantDosimeterItem.java",
+          "src/main/resources/assets/uranium/models/item/resonant_dosimeter.json"
         ]
       },
       "path": "~/mob/wasteland/butin"
@@ -1393,9 +2004,9 @@
       "registry_name": "warden_rotor",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/warden_rotor.json",
+          "src/main/resources/assets/uranium/items/warden_rotor.json",
           "src/main/java/net/mcreator/uranium/item/WardenRotorItem.java",
-          "src/main/resources/assets/uranium/items/warden_rotor.json"
+          "src/main/resources/assets/uranium/models/item/warden_rotor.json"
         ]
       },
       "path": "~/mob/wasteland/butin"
@@ -1408,11 +2019,11 @@
       "registry_name": "spore_mother",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/spore_mother_spawn_egg.json",
-          "src/main/resources/data/uranium/neoforge/biome_modifier/spore_mother_biome_modifier.json",
           "src/main/java/net/mcreator/uranium/client/renderer/SporeMotherRenderer.java",
+          "src/main/resources/assets/uranium/items/spore_mother_spawn_egg.json",
           "src/main/java/net/mcreator/uranium/entity/SporeMotherEntity.java",
-          "src/main/resources/assets/uranium/models/item/spore_mother_spawn_egg.json"
+          "src/main/resources/assets/uranium/models/item/spore_mother_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/spore_mother_biome_modifier.json"
         ]
       },
       "path": "~/mob/wasteland/spore_mother"
@@ -1505,11 +2116,11 @@
       "registry_name": "crucible",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/neoforge/biome_modifier/crucible_biome_modifier.json",
-          "src/main/java/net/mcreator/uranium/entity/CrucibleEntity.java",
           "src/main/java/net/mcreator/uranium/client/renderer/CrucibleRenderer.java",
+          "src/main/resources/assets/uranium/items/crucible_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/CrucibleEntity.java",
           "src/main/resources/assets/uranium/models/item/crucible_spawn_egg.json",
-          "src/main/resources/assets/uranium/items/crucible_spawn_egg.json"
+          "src/main/resources/data/uranium/neoforge/biome_modifier/crucible_biome_modifier.json"
         ]
       },
       "path": "~/mob/wasteland/crucible"
@@ -1623,9 +2234,9 @@
       "metadata": {
         "files": [
           "src/main/java/net/mcreator/uranium/client/renderer/GlassWidowRenderer.java",
+          "src/main/resources/assets/uranium/items/glass_widow_spawn_egg.json",
           "src/main/java/net/mcreator/uranium/entity/GlassWidowEntity.java",
           "src/main/resources/assets/uranium/models/item/glass_widow_spawn_egg.json",
-          "src/main/resources/assets/uranium/items/glass_widow_spawn_egg.json",
           "src/main/resources/data/uranium/neoforge/biome_modifier/glass_widow_biome_modifier.json"
         ]
       },
@@ -1739,11 +2350,11 @@
       "registry_name": "dosimetrist",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/models/item/dosimetrist_spawn_egg.json",
-          "src/main/resources/assets/uranium/items/dosimetrist_spawn_egg.json",
           "src/main/java/net/mcreator/uranium/client/renderer/DosimetristRenderer.java",
-          "src/main/resources/data/uranium/neoforge/biome_modifier/dosimetrist_biome_modifier.json",
-          "src/main/java/net/mcreator/uranium/entity/DosimetristEntity.java"
+          "src/main/resources/assets/uranium/items/dosimetrist_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/entity/DosimetristEntity.java",
+          "src/main/resources/assets/uranium/models/item/dosimetrist_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/dosimetrist_biome_modifier.json"
         ]
       },
       "path": "~/mob/wasteland/dosimetrist"
@@ -1817,10 +2428,10 @@
       "metadata": {
         "files": [
           "src/main/java/net/mcreator/uranium/client/renderer/TurbineWardenRenderer.java",
-          "src/main/resources/data/uranium/neoforge/biome_modifier/turbine_warden_biome_modifier.json",
-          "src/main/java/net/mcreator/uranium/entity/TurbineWardenEntity.java",
           "src/main/resources/assets/uranium/items/turbine_warden_spawn_egg.json",
-          "src/main/resources/assets/uranium/models/item/turbine_warden_spawn_egg.json"
+          "src/main/java/net/mcreator/uranium/entity/TurbineWardenEntity.java",
+          "src/main/resources/assets/uranium/models/item/turbine_warden_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/turbine_warden_biome_modifier.json"
         ]
       },
       "path": "~/mob/wasteland/turbine_warden"
@@ -5605,41 +6216,6 @@
         "files": [
           "src/main/resources/data/uranium/recipe/enriched_uranium_armor_armor_boots_recipe.json",
           "src/main/resources/data/uranium/advancement/recipes/enriched_uranium_armor_armor_boots_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Uranium/armor"
-    },
-    {
-      "name": "UraniumArmorEvenementDeTick",
-      "type": "procedure",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "uranium_armor_evenement_de_tick",
-      "metadata": {
-        "dependencies": [
-          {
-            "name": "itemstack",
-            "type": "itemstack"
-          },
-          {
-            "name": "x",
-            "type": "number"
-          },
-          {
-            "name": "y",
-            "type": "number"
-          },
-          {
-            "name": "z",
-            "type": "number"
-          },
-          {
-            "name": "world",
-            "type": "world"
-          }
-        ],
-        "files": [
-          "src/main/java/net/mcreator/uranium/procedures/UraniumArmorEvenementDeTickProcedure.java"
         ]
       },
       "path": "~/minerais/Uranium/armor"
@@ -13759,19 +14335,6 @@
       "path": "~/mob/demon_core"
     },
     {
-      "name": "CriticalAssemblyRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "critical_assembly_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/critical_assembly_recipe.json"
-        ]
-      },
-      "path": "~/mob/demon_core"
-    },
-    {
       "name": "AdvCriticalAssembly",
       "type": "achievement",
       "compiles": true,
@@ -20501,6 +21064,48 @@
         "turbine_hum"
       ],
       "category": "block"
+    },
+    {
+      "name": "ylem_phase1",
+      "files": [
+        "ylem_phase1"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "ylem_phase2",
+      "files": [
+        "ylem_phase2"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "ylem_phase3",
+      "files": [
+        "ylem_phase3"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "disc_ylem",
+      "files": [
+        "disc_ylem"
+      ],
+      "category": "record"
+    },
+    {
+      "name": "ylem_phase4",
+      "files": [
+        "ylem_phase4"
+      ],
+      "category": "music"
+    },
+    {
+      "name": "ylem_phase5",
+      "files": [
+        "ylem_phase5"
+      ],
+      "category": "music"
     }
   ],
   "tag_elements": {
@@ -20523,12 +21128,24 @@
       "CUSTOM:CableF",
       "CUSTOM:CableS"
     ],
-    "ITEMS:uranium:uranium_pickaxe_repair_items": [],
-    "ITEMS:uranium:uranium_axe_repair_items": [],
-    "ITEMS:uranium:uranium_sword_repair_items": [],
-    "ITEMS:uranium:uranium_shovel_repair_items": [],
-    "ITEMS:uranium:uranium_hoe_repair_items": [],
-    "ITEMS:uranium:uranium_armor_repair_items": [],
+    "ITEMS:uranium:uranium_pickaxe_repair_items": [
+      "~UraniumPickaxe@CUSTOM:Insulateduranium"
+    ],
+    "ITEMS:uranium:uranium_axe_repair_items": [
+      "~UraniumAxe@CUSTOM:Insulateduranium"
+    ],
+    "ITEMS:uranium:uranium_sword_repair_items": [
+      "~UraniumSword@CUSTOM:Insulateduranium"
+    ],
+    "ITEMS:uranium:uranium_shovel_repair_items": [
+      "~UraniumShovel@CUSTOM:Insulateduranium"
+    ],
+    "ITEMS:uranium:uranium_hoe_repair_items": [
+      "~UraniumHoe@CUSTOM:Insulateduranium"
+    ],
+    "ITEMS:uranium:uranium_armor_repair_items": [
+      "~UraniumArmor@CUSTOM:Insulateduranium"
+    ],
     "ITEMS:uranium:enriched_uranium_armor_armor_repair_items": [
       "~Enriched_uranium_armorArmor@CUSTOM:Enricheduranium"
     ],
@@ -20858,7 +21475,8 @@
       "~VaelkorGreatsword@CUSTOM:VaelkorGreatsword",
       "~PoloniumSword@CUSTOM:PoloniumSword",
       "~UraniumSword@CUSTOM:UraniumSword",
-      "~RadiumSword@CUSTOM:RadiumSword"
+      "~RadiumSword@CUSTOM:RadiumSword",
+      "~AxisBlade@CUSTOM:AxisBlade"
     ],
     "ITEMS:minecraft:shovels": [
       "~PoloniumShovel@CUSTOM:PoloniumShovel",
@@ -21318,12 +21936,27 @@
       "DiscVesper",
       "SleepingCore",
       "CriticalAssembly",
+      "CriticalEye",
       "SlotinScrewdriver",
       "DiscRufus",
       "FiatLux",
       "HaloOfTrinity",
       "WingsOfUriel",
       "DiscUriel",
+      "VaelkorEssence",
+      "DonarEssence",
+      "OrlogarEssence",
+      "VesperEssence",
+      "RufusEssence",
+      "UrielEssence",
+      "PrimordialQuintessence",
+      "SingularitySeed",
+      "HorizonKey",
+      "HorizonFrame",
+      "GenesisAltar",
+      "AxisBlade",
+      "YlemTrophy",
+      "DiscYlem",
       "WardenRotor",
       "ResonantDosimeter",
       "VitrifiedLens",
@@ -21337,6 +21970,7 @@
       "Vesper",
       "DemonCore",
       "Uriel",
+      "Ylem",
       "TurbineWarden",
       "Dosimetrist",
       "GlassWidow",
@@ -21905,14 +22539,14 @@
       "item.uranium.radiumingot": "Radiumingot",
       "item.uranium.isolatedradiumingot": "Isolatedradiumingot",
       "advancements.adv_critical_assembly.title": "Tickling the Dragon\u0027s Tail",
-      "advancements.adv_critical_assembly.descr": "Build a critical assembly, and mind the screwdriver",
+      "advancements.adv_critical_assembly.descr": "Find the gate to Ground Zero in the Wasteland, and wake the assembly",
       "biome.uranium.ashen_plain": "Ashen Plain",
       "item.uranium.sleeping_core.description_0": "Rufus, asleep. It drinks radiation:",
       "item.uranium.sleeping_core.description_1": "whoever carries it is immune.",
       "item.uranium.sleeping_core": "Sleeping Core",
       "item.uranium.critical_assembly": "Critical Assembly",
-      "block.uranium.critical_assembly.description_0": "Right click with a Plutonium core to arm it, then again to leave for Ground Zero.",
-      "block.uranium.critical_assembly.description_1": "Free to retry until Rufus falls.",
+      "block.uranium.critical_assembly.description_0": "Found in the Wasteland, in the gate to Ground Zero. It cannot be crafted.",
+      "block.uranium.critical_assembly.description_1": "Right click with a Plutonium core to arm it, then again to leave. Free to retry until Rufus falls.",
       "entity.uranium.demon_core": "Rufus, the Demon Core",
       "item.uranium.demon_core_spawn_egg": "Rufus, the Demon Core Spawn Egg",
       "advancements.adv_rufus.descr": "Defeat Rufus, the Demon Core",
@@ -22426,7 +23060,59 @@
       "gui.uranium.radiumelectrolyzergui.label_title": "RADIUM ELECTROLYZER",
       "gui.uranium.radiumelectrolyzergui.label_fe": "FE",
       "block.uranium.radiumelectrolyzer": "Radium Electrolyzer",
-      "item.uranium.radiumelectrolyzer": "Radium Electrolyzer"
+      "item.uranium.radiumelectrolyzer": "Radium Electrolyzer",
+      "item.uranium.vaelkor_essence": "Essence of Vaelkor",
+      "item.uranium.vaelkor_essence.description_0": "It still wants to melt something.",
+      "item.uranium.vaelkor_essence.description_1": "Left behind by Vaelkor.",
+      "item.uranium.donar_essence": "Essence of Donar",
+      "item.uranium.donar_essence.description_0": "Hold it to your ear: a storm, very far away.",
+      "item.uranium.donar_essence.description_1": "Left behind by Donar.",
+      "item.uranium.orlogar_essence": "Essence of Orlogar",
+      "item.uranium.orlogar_essence.description_0": "It ticks. Backwards.",
+      "item.uranium.orlogar_essence.description_1": "Left behind by Orlogar.",
+      "item.uranium.vesper_essence": "Essence of Vesper",
+      "item.uranium.vesper_essence.description_0": "Smells of cherry and metal.",
+      "item.uranium.vesper_essence.description_1": "Left behind by Vesper.",
+      "item.uranium.rufus_essence": "Essence of Rufus",
+      "item.uranium.rufus_essence.description_0": "Two halves that must never touch.",
+      "item.uranium.rufus_essence.description_1": "Left behind by Rufus.",
+      "item.uranium.uriel_essence": "Essence of Uriel",
+      "item.uranium.uriel_essence.description_0": "You cannot look at it for long.",
+      "item.uranium.uriel_essence.description_1": "Left behind by Uriel.",
+      "item.uranium.primordial_quintessence": "Primordial Quintessence",
+      "item.uranium.primordial_quintessence.description_0": "Six deaths, and the one thing they had in common.",
+      "item.uranium.primordial_quintessence.description_1": "Forge it with every metal you have mastered.",
+      "item.uranium.singularity_seed": "Singularity Seed",
+      "item.uranium.singularity_seed.description_0": "Everything that was, folded into something you can hold.",
+      "item.uranium.singularity_seed.description_1": "Set it on the Genesis Altar, before the first second.",
+      "item.uranium.horizon_key": "Horizon Key",
+      "item.uranium.horizon_key.description_0": "Build a full frame of Horizon Frames, 5 wide and 7 high inside.",
+      "item.uranium.horizon_key.description_1": "Right click it: the gate opens, and stays open.",
+      "item.uranium.horizon_key.description_2": "Right click again to close it. The key is never used up.",
+      "block.uranium.genesis_altar": "Genesis Altar",
+      "item.uranium.genesis_altar": "Genesis Altar",
+      "block.uranium.genesis_altar.description_0": "Found in the Temple of the First Second.",
+      "block.uranium.genesis_altar.description_1": "It waits for a Singularity Seed.",
+      "entity.uranium.ylem": "Ylem, the First Matter",
+      "item.uranium.ylem_spawn_egg": "Ylem, the First Matter Spawn Egg",
+      "biome.uranium.first_void": "First Void",
+      "block.uranium.horizon_frame": "Horizon Frame",
+      "item.uranium.horizon_frame": "Horizon Frame",
+      "block.uranium.horizon_frame.description_0": "28 of them make the Horizon Gate:",
+      "block.uranium.horizon_frame.description_1": "a full rectangle, 7 wide and 9 high.",
+      "block.uranium.horizon_frame.description_2": "Open it with a Horizon Key.",
+      "block.uranium.ylem_trophy": "Head of Ylem",
+      "item.uranium.ylem_trophy": "Head of Ylem",
+      "block.uranium.ylem_trophy.description_0": "The matter before matter, on your shelf.",
+      "block.uranium.ylem_trophy.description_1": "Proof that you beat everything there is.",
+      "item.uranium.axis_blade": "Axis, the First Blade",
+      "item.uranium.axis_blade.description_0": "Right click: six stars fall where you look (6 s cooldown)",
+      "item.uranium.axis_blade.description_1": "Sneak + right click: event horizon, pulls everything in, then bursts (15 s cooldown)",
+      "item.uranium.disc_ylem": "Music Disc",
+      "item.uranium.disc_ylem.desc": "Uranium - Ylem, the First Matter",
+      "item.uranium.critical_eye": "Critical Eye",
+      "item.uranium.critical_eye.description_0": "Right click in the Wasteland: it looks toward the nearest gate to Ground Zero.",
+      "item.uranium.critical_eye.description_1": "It never wears out."
     }
   },
   "metadata": {
@@ -22957,6 +23643,15 @@
           {
             "name": "disques",
             "children": []
+          },
+          {
+            "name": "ylem",
+            "children": [
+              {
+                "name": "essences",
+                "children": []
+              }
+            ]
           }
         ]
       },

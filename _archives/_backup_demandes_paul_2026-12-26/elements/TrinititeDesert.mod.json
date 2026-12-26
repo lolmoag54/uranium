@@ -1,0 +1,161 @@
+{
+  "_fv": 89,
+  "_type": "biome",
+  "definition": {
+    "name": "Trinitite Desert",
+    "groundBlock": "CUSTOM:ScorchedSand",
+    "undergroundBlock": "Blocks.SANDSTONE#0",
+    "underwaterBlock": "CUSTOM:Trinitite",
+    "airColor": {
+      "value": -6305894,
+      "falpha": 0.0
+    },
+    "fogColor": {
+      "value": -3614812,
+      "falpha": 0.0
+    },
+    "grassColor": {
+      "value": -5201824,
+      "falpha": 0.0
+    },
+    "foliageColor": {
+      "value": -6647728,
+      "falpha": 0.0
+    },
+    "waterColor": {
+      "value": -12611734,
+      "falpha": 0.0
+    },
+    "waterFogColor": {
+      "value": -13668526,
+      "falpha": 0.0
+    },
+    "ambientSound": "",
+    "additionsSound": "",
+    "music": "",
+    "moodSound": "",
+    "moodSoundDelay": 6000,
+    "spawnParticles": true,
+    "particleToSpawn": "ASH",
+    "particlesProbability": 0.1,
+    "rainingPossibility": 0.0,
+    "temperature": 2.0,
+    "spawnBiome": false,
+    "spawnInCaves": false,
+    "spawnBiomeNether": false,
+    "genTemperature": {
+      "min": 0.13,
+      "max": 2.0
+    },
+    "genHumidity": {
+      "min": -2.0,
+      "max": -0.11
+    },
+    "genContinentalness": {
+      "min": -0.1,
+      "max": 2.0
+    },
+    "genErosion": {
+      "min": -2.0,
+      "max": 0.3
+    },
+    "genWeirdness": {
+      "min": -2.0,
+      "max": 2.0
+    },
+    "genDepth": {
+      "min": 0.2,
+      "max": 0.9
+    },
+    "treesPerChunk": 0,
+    "vanillaTreeType": "Big trees",
+    "treeType": 0,
+    "minHeight": 7,
+    "treeStem": "",
+    "treeBranch": "",
+    "treeVines": "",
+    "treeFruits": "",
+    "defaultFeatures": [
+      "Caves",
+      "Ores"
+    ],
+    "spawnStronghold": false,
+    "spawnMineshaft": true,
+    "spawnMineshaftMesa": false,
+    "spawnPillagerOutpost": false,
+    "villageType": "none",
+    "spawnWoodlandMansion": false,
+    "spawnJungleTemple": false,
+    "spawnDesertPyramid": false,
+    "spawnSwampHut": false,
+    "spawnIgloo": false,
+    "spawnOceanMonument": false,
+    "spawnShipwreck": false,
+    "spawnShipwreckBeached": false,
+    "spawnBuriedTreasure": false,
+    "oceanRuinType": "NONE",
+    "spawnNetherBridge": false,
+    "spawnNetherFossil": false,
+    "spawnBastionRemnant": false,
+    "spawnEndCity": false,
+    "spawnRuinedPortal": "NONE",
+    "spawnEntries": [
+      {
+        "entity": "CUSTOM:UnstableNucleus",
+        "minGroup": 1,
+        "maxGroup": 2,
+        "weight": 16,
+        "spawnType": "monster"
+      },
+      {
+        "entity": "CUSTOM:ShardRoller",
+        "minGroup": 2,
+        "maxGroup": 3,
+        "weight": 16,
+        "spawnType": "monster"
+      },
+      {
+        "entity": "CUSTOM:RodScorpion",
+        "minGroup": 1,
+        "maxGroup": 1,
+        "weight": 12,
+        "spawnType": "monster"
+      },
+      {
+        "entity": "CUSTOM:GlassSnail",
+        "minGroup": 1,
+        "maxGroup": 3,
+        "weight": 14,
+        "spawnType": "creature"
+      },
+      {
+        "entity": "CUSTOM:IsotopeHound",
+        "minGroup": 2,
+        "maxGroup": 4,
+        "weight": 8,
+        "spawnType": "monster"
+      },
+      {
+        "entity": "CUSTOM:TwinVulture",
+        "minGroup": 1,
+        "maxGroup": 2,
+        "weight": 10,
+        "spawnType": "monster"
+      },
+      {
+        "entity": "CUSTOM:SurveyDrone",
+        "minGroup": 1,
+        "maxGroup": 1,
+        "weight": 5,
+        "spawnType": "monster"
+      },
+      {
+        "entity": "CUSTOM:TrenchWorm",
+        "minGroup": 1,
+        "maxGroup": 1,
+        "weight": 8,
+        "spawnType": "monster"
+      }
+    ]
+  }
+}
