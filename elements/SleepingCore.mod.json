@@ -12,7 +12,7 @@
     "name": "Sleeping Core",
     "rarity": "EPIC",
     "creativeTabs": [
-      "CUSTOM:Uraniumcreativetab"
+      "CUSTOM:Bossescreativetab"
     ],
     "stackSize": 1,
     "enchantability": 0,

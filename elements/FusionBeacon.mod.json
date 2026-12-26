@@ -12,7 +12,7 @@
     "name": "Fusion Beacon",
     "rarity": "UNCOMMON",
     "creativeTabs": [
-      "CUSTOM:Uraniumcreativetab"
+      "CUSTOM:Bossescreativetab"
     ],
     "stackSize": 16,
     "enchantability": 0,

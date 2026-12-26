@@ -1,0 +1,18 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "foundry_controller",
+        "particle": "foundry_controller"
+      }
+    },
+    "on": {
+      "name": "on",
+      "map": {
+        "0": "foundry_controller_on",
+        "particle": "foundry_controller_on"
+      }
+    }
+  }
+}

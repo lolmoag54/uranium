@@ -10,8 +10,43 @@
           "ground"
         ],
         "model": {
-          "type": "minecraft:model",
-          "model": "uranium:item/centrifuge_minigun_icon"
+          "type": "minecraft:select",
+          "property": "minecraft:custom_model_data",
+          "index": 0,
+          "cases": [
+            {
+              "when": "hazard",
+              "model": {
+                "type": "minecraft:model",
+                "model": "uranium:item/centrifuge_minigun_icon_hazard"
+              }
+            },
+            {
+              "when": "trinitite",
+              "model": {
+                "type": "minecraft:model",
+                "model": "uranium:item/centrifuge_minigun_icon_trinitite"
+              }
+            },
+            {
+              "when": "corium",
+              "model": {
+                "type": "minecraft:model",
+                "model": "uranium:item/centrifuge_minigun_icon_corium"
+              }
+            },
+            {
+              "when": "overgrown",
+              "model": {
+                "type": "minecraft:model",
+                "model": "uranium:item/centrifuge_minigun_icon_overgrown"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "uranium:item/centrifuge_minigun_icon"
+          }
         }
       },
       {

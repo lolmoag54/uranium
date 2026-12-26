@@ -38,7 +38,7 @@
     },
     "spawnEggTexture": "uriel_spawn_egg",
     "creativeTabs": [
-      "CUSTOM:Uraniumcreativetab"
+      "CUSTOM:Creaturescreativetab"
     ],
     "isBoss": true,
     "bossBarColor": "YELLOW",

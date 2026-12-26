@@ -12,7 +12,7 @@
     "name": "Heat Sink",
     "rarity": "COMMON",
     "creativeTabs": [
-      "CUSTOM:Uraniumcreativetab"
+      "CUSTOM:Metalscreativetab"
     ],
     "stackSize": 64,
     "enchantability": 0,

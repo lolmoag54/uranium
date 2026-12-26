@@ -52,7 +52,7 @@
     },
     "spawnEggTexture": "oeuf_cristallin_aux_bois_emeraude",
     "creativeTabs": [
-      "CUSTOM:Uraniumcreativetab"
+      "CUSTOM:Creaturescreativetab"
     ],
     "isBoss": false,
     "bossBarColor": "PINK",

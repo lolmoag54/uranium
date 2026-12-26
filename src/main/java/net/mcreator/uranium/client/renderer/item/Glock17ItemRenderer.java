@@ -20,12 +20,15 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.mcreator.uranium.client.Glock17Client;
 import net.mcreator.uranium.client.GunMenu;
+import net.mcreator.uranium.client.GunSkins;
 import net.mcreator.uranium.client.model.Modelglock17;
 import net.mcreator.uranium.client.model.animations.glock17Animation;
 import net.mcreator.uranium.init.UraniumModItems;
 import net.mcreator.uranium.item.Glock17Item;
 import net.mcreator.uranium.item.Gun;
 import net.mcreator.uranium.item.GunContent.Attachment;
+import net.mcreator.uranium.item.GunContent.Category;
+import net.mcreator.uranium.item.GunContent.Skin;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.animation.AnimationChannel;
@@ -96,7 +99,7 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 	private record View(String id, String texture, float sightY, float mountY, float mountZ, float aimZ, float midZ, float menuZ, float armLength) {
 		float hip() {
 			return switch (id) {
-				case "fallout_carbine", "neutron_smg", "thorium_coil_gun", "corium_launcher", "polonium_railgun", "centrifuge_minigun" -> 1;
+				case "fallout_carbine", "neutron_smg", "thorium_coil_gun", "corium_launcher", "polonium_railgun", "centrifuge_minigun", "cyclone_lmg", "prism_rifle", "slagthrower", "blight_launcher" -> 1;
 				case "cherenkov_rifle" -> 1.35f;
 				default -> 0;
 			};
@@ -117,6 +120,15 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 				case CORIUM_LAUNCHER -> new View("corium_launcher", "corium_launcher", 7.9f, 4.92f, -3f, 0.2f, 0.244f, -1.89f, 2.5f);
 				case RADIUM_PLASMA_PISTOL -> new View("radium_plasma_pistol", "radium_plasma_pistol", 5.6f, 2.1f, -2f, 0.1f, 0.075f, -0.26f, 1f);
 				case POLONIUM_RAILGUN -> new View("polonium_railgun", "polonium_railgun", 9.1f, 0f, 0f, 0.2f, -0.200f, -2.69f, 2.5f);
+				// texture commune, fabriquee par tools/atelier/guns.js
+				case PIPE_RIFLE -> new View("pipe_rifle", "gunsmith", 5.95f, 1.4f, -5f, 0.2f, 0.12187f, -2.2195f, 2.5f);
+				case LEAD_SLINGER -> new View("lead_slinger", "gunsmith", 6.1f, 1.6f, -5f, 0.2f, -0.02812f, -2.6695f, 2.5f);
+				case ISOTOPE_PISTOL -> new View("isotope_pistol", "gunsmith", 5.6f, 1.9f, -2f, 0.1f, 0.11875f, -0.001f, 1f);
+				case CYCLONE_LMG -> new View("cyclone_lmg", "gunsmith", 8.1f, 4.05f, -5f, 0.1f, -0.04687f, -2.2825f, 2.5f);
+				case WHISPER_CARBINE -> new View("whisper_carbine", "gunsmith", 6.6f, 2.85f, -4f, 0.2f, -0.20625f, -1.963f, 2.5f);
+				case PRISM_RIFLE -> new View("prism_rifle", "gunsmith", 7.2f, 3.35f, -4f, 0.2f, -0.06563f, -2.1655f, 2.5f);
+				case SLAGTHROWER -> new View("slagthrower", "gunsmith", 6.7f, 2.4f, -5f, 0.2f, 0.01563f, -1.8325f, 2.5f);
+				case BLIGHT_LAUNCHER -> new View("blight_launcher", "gunsmith", 7.9f, 3.2f, -4f, 0.2f, 0.18437f, -1.8595f, 2.5f);
 			};
 		}
 	}
@@ -137,6 +149,75 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 			}));
 			return builder.build();
 		}
+	}
+
+	/** Points de montage des accessoires, par arme : « muzzle », « grip », « stock », « module » (gun_meshes/mounts.json, calcules par tools/atelier/guns.js). */
+	private static Map<String, Map<String, float[]>> mounts;
+	private static Data parts;
+
+	private static <T> T read(String name, java.lang.reflect.Type type) {
+		try (Reader reader = Minecraft.getInstance().getResourceManager().openAsReader(Identifier.fromNamespaceAndPath("uranium", "gun_meshes/" + name + ".json"))) {
+			return new Gson().fromJson(reader, type);
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+	}
+
+	private float[] mount(String point) {
+		if (mounts == null)
+			mounts = read("mounts", new com.google.gson.reflect.TypeToken<Map<String, Map<String, float[]>>>() {
+			}.getType());
+		return mounts.getOrDefault(view.id, Map.of()).get(point);
+	}
+
+	/** Accessoire fabrique par tools/atelier : dessine au point de montage, avec ses parties lumineuses. */
+	private void part(String name, PoseStack poseStack, SubmitNodeCollector collector, int light, int overlay, ModelPart bone, float[] at) {
+		if (at == null)
+			return;
+		if (parts == null)
+			parts = read("parts", Data.class);
+		poseStack.pushPose();
+		model.glock17.translateAndRotate(poseStack);
+		bone.translateAndRotate(poseStack);
+		poseStack.translate(at[0], at[1], at[2]);
+		quads(parts.meshes.get(name), RenderTypes.entityCutout(GUNSMITH), poseStack, collector, light, overlay);
+		quads(parts.meshes.get(name + "_glow"), RenderTypes.entityTranslucentEmissive(GUNSMITH), poseStack, collector, FULL_BRIGHT, overlay);
+		poseStack.popPose();
+	}
+
+	private static void quads(float[] v, RenderType type, PoseStack poseStack, SubmitNodeCollector collector, int light, int overlay) {
+		if (v != null)
+			collector.submitCustomGeometry(poseStack, type, (pose, buffer) -> {
+				for (int i = 0; i < v.length; i += 8)
+					buffer.addVertex(pose, v[i], v[i + 1], v[i + 2]).setColor(-1).setUv(v[i + 3], v[i + 4]).setOverlay(overlay).setLight(light).setNormal(pose, v[i + 5], v[i + 6], v[i + 7]);
+			});
+	}
+
+	private static final Identifier GUNSMITH = Identifier.fromNamespaceAndPath("uranium", "textures/entities/gunsmith.png");
+
+	/** Inspection : cles « avancement, x y z (blocs), rotation x y z (degres) » autour du milieu de l'arme, une suite par famille. */
+	private static final float[][] LOOK_PISTOL = {{0, 0, 0, 0, 0, 0, 0}, {.16f, -.10f, .10f, .05f, 8, 38, 12}, {.40f, -.12f, .12f, .05f, 4, 44, -22}, {.52f, -.06f, .16f, .02f, -26, 6, -8}, {.62f, .02f, .12f, .05f, 6, -34, 30}, {.84f, .02f, .10f, .05f, 2, -38, 44}, {1, 0, 0, 0, 0, 0, 0}},
+			LOOK_RIFLE = {{0, 0, 0, 0, 0, 0, 0}, {.18f, -.22f, .16f, -.10f, 10, 34, 14}, {.42f, -.24f, .18f, -.10f, 6, 40, 30}, {.60f, .05f, .16f, -.05f, 12, -20, -34}, {.82f, .06f, .14f, -.05f, 6, -24, -46}, {1, 0, 0, 0, 0, 0, 0}},
+			LOOK_HEAVY = {{0, 0, 0, 0, 0, 0, 0}, {.22f, -.18f, .20f, -.12f, 16, 24, 8}, {.50f, -.20f, .22f, -.12f, 12, 28, 20}, {.72f, .04f, .16f, -.06f, 4, -14, -16}, {.86f, .02f, .02f, 0, -5, -4, -4}, {1, 0, 0, 0, 0, 0, 0}},
+			LOOK_ENERGY = {{0, 0, 0, 0, 0, 0, 0}, {.20f, -.20f, .18f, -.10f, 26, 30, 0}, {.38f, -.20f, .20f, -.10f, 30, 34, 0}, {.56f, 0, .22f, -.10f, -18, 0, 0}, {.80f, .04f, .18f, -.06f, 8, -26, -30}, {1, 0, 0, 0, 0, 0, 0}};
+
+	private void inspect(PoseStack poseStack, float t, float hold) {
+		if (hold <= 0)
+			return;
+		float[][] keys = gun.sidearm() ? LOOK_PISTOL : gun.ammoId.equals("energy_cell") ? LOOK_ENERGY : gun == Gun.CENTRIFUGE_MINIGUN || gun == Gun.CYCLONE_LMG || gun == Gun.CORIUM_LAUNCHER || gun == Gun.BLIGHT_LAUNCHER ? LOOK_HEAVY : LOOK_RIFLE;
+		int i = 1;
+		while (i < keys.length - 1 && keys[i][0] < t)
+			i++;
+		float[] a = keys[i - 1], b = keys[i], v = new float[7];
+		float k = Math.clamp((t - a[0]) / (b[0] - a[0]), 0, 1);
+		k = k * k * (3 - 2 * k);
+		for (int j = 1; j < 7; j++)
+			v[j] = (a[j] + (b[j] - a[j]) * k) * hold * (leftHanded && (j == 1 || j > 4) ? -1 : 1);
+		poseStack.translate(MID_X + v[1], MID_Y + v[2], view.midZ + v[3]);
+		poseStack.mulPose(Axis.YP.rotationDegrees(v[5]));
+		poseStack.mulPose(Axis.XP.rotationDegrees(v[4]));
+		poseStack.mulPose(Axis.ZP.rotationDegrees(v[6]));
+		poseStack.translate(-MID_X, -MID_Y, -view.midZ);
 	}
 
 	private final Gun gun;
@@ -168,7 +249,7 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 			}
 		};
 		event.registerItem(twoHands, UraniumModItems.GLOCK17.get(), UraniumModItems.AK47.get(), UraniumModItems.SHOTGUN.get(), UraniumModItems.NEUTRON_SMG.get(), UraniumModItems.HALF_LIFE_REVOLVER.get(), UraniumModItems.TWIN_ROD.get(), UraniumModItems.FALLOUT_CARBINE.get(),
-				UraniumModItems.CHERENKOV_RIFLE.get(), UraniumModItems.CENTRIFUGE_MINIGUN.get(), UraniumModItems.THORIUM_COIL_GUN.get(), UraniumModItems.CORIUM_LAUNCHER.get(), UraniumModItems.RADIUM_PLASMA_PISTOL.get(), UraniumModItems.POLONIUM_RAILGUN.get());
+				UraniumModItems.CHERENKOV_RIFLE.get(), UraniumModItems.CENTRIFUGE_MINIGUN.get(), UraniumModItems.THORIUM_COIL_GUN.get(), UraniumModItems.CORIUM_LAUNCHER.get(), UraniumModItems.RADIUM_PLASMA_PISTOL.get(), UraniumModItems.POLONIUM_RAILGUN.get(), UraniumModItems.PIPE_RIFLE.get(), UraniumModItems.LEAD_SLINGER.get(), UraniumModItems.ISOTOPE_PISTOL.get(), UraniumModItems.CYCLONE_LMG.get(), UraniumModItems.WHISPER_CARBINE.get(), UraniumModItems.PRISM_RIFLE.get(), UraniumModItems.SLAGTHROWER.get(), UraniumModItems.BLIGHT_LAUNCHER.get());
 	}
 
 	@Override
@@ -181,6 +262,8 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 			state.animation = tag.getIntOr("gunAnim", 0);
 			state.empty = gun == Gun.GLOCK17 && Glock17Item.ammo(stack) == 0;
 			float ticks = mc.level.getGameTime() - tag.getLongOr("gunStart", 0) + mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+			if (state.animation == Glock17Item.RELOAD || state.animation == Glock17Item.RELOAD_EMPTY)
+				ticks *= (float) Glock17Item.reloadRate(stack);
 			state.millis = (long) (Math.max(0, ticks) * 50);
 		}
 		if (firstPerson && Glock17Client.scoped(stack, mc.getDeltaTracker().getGameTimeDeltaPartialTick(false)))
@@ -195,38 +278,61 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 			poseStack.mulPose(Axis.YP.rotationDegrees(menu * (78 + GunMenu.yaw())));
 			poseStack.translate(-MID_X, -MID_Y, -view.midZ);
 			float aim = Glock17Client.aim(partial);
+			inspect(poseStack, Glock17Client.inspecting(gun, partial), Glock17Client.inspectHold(partial) * (1 - aim) * (1 - menu));
 			// A la hanche, une crosse longue cacherait le reste de l'arme : on l'eloigne, elle revient pendant la visee.
 			float hip = (1 - aim) * (1 - menu) * view.hip();
 			poseStack.translate(hip * (leftHanded ? -0.10f : 0.10f), -0.16f * hip, -0.62f * hip);
-			poseStack.translate(leftHanded ? -AIM_X * aim : AIM_X * aim, (AIM_Y - (stack != null && Attachment.SIGHT.on(stack) ? DOT_Y + view.mountY : view.sightY) / 16) * aim, view.aimZ * aim);
+			poseStack.translate(leftHanded ? -AIM_X * aim : AIM_X * aim, (AIM_Y - (stack != null && Attachment.in(stack, Category.OPTIC) != null ? DOT_Y + view.mountY : view.sightY) / 16) * aim, view.aimZ * aim);
 		}
 		// Origine Blockbench au centre de l'item. Le modele exporte a X et Y inverses : on les remet a l'endroit (sinon l'arme est en miroir).
 		poseStack.translate(0.5, 2, 0.5);
 		poseStack.scale(-1, -1, 1);
 		model.setupAnim(state);
-		if (gun == Gun.CENTRIFUGE_MINIGUN)
+		if (gun == Gun.CENTRIFUGE_MINIGUN || gun == Gun.CYCLONE_LMG)
 			model.barrel.zRot = spin(state.animation == Glock17Item.FIRE && state.millis < 250);
 		ItemStack gun = stack == null ? ItemStack.EMPTY : stack;
 		boolean glock = this.gun == Gun.GLOCK17;
-		RenderType body = RenderTypes.entityCutout(Identifier.fromNamespaceAndPath("uranium", "textures/entities/" + view.texture + ".png")), parts = RenderTypes.entityCutout(ATTACHMENTS);
+		Identifier skin = GunSkins.texture(view.texture, Skin.on(gun));
+		boolean drum = Attachment.DRUM.on(gun);
+		RenderType body = RenderTypes.entityCutout(skin), parts = RenderTypes.entityCutout(ATTACHMENTS);
 		draw("frame", body, poseStack, collector, light, overlay, model.frame);
 		draw("slide", body, poseStack, collector, light, overlay, model.slide);
 		draw("barrel", body, poseStack, collector, light, overlay, model.barrel);
 		draw("trigger", body, poseStack, collector, light, overlay, model.trigger);
-		draw("magazine", body, poseStack, collector, light, overlay, model.magazine);
-		RenderType glow = RenderTypes.entityTranslucentEmissive(Identifier.fromNamespaceAndPath("uranium", "textures/entities/" + view.texture + ".png"));
+		if (drum)
+			part("drum_magazine", poseStack, collector, light, overlay, model.magazine, ORIGIN);
+		else
+			draw("magazine", body, poseStack, collector, light, overlay, model.magazine);
+		RenderType glow = RenderTypes.entityTranslucentEmissive(skin);
 		draw("glow_frame", glow, poseStack, collector, FULL_BRIGHT, overlay, model.frame);
 		draw("glow_barrel", glow, poseStack, collector, FULL_BRIGHT, overlay, model.barrel);
 		draw("glow_magazine", glow, poseStack, collector, FULL_BRIGHT, overlay, model.magazine);
-		if (this.gun != Gun.SHOTGUN)
+		if (this.gun != Gun.SHOTGUN && !drum)
 			draw("magazine_round", glock ? parts : body, poseStack, collector, light, overlay, model.magazine);
 		if (Attachment.MAGAZINE.on(gun))
 			draw("magazine_ext", parts, poseStack, collector, light, overlay, model.magazine);
 		else if (glock)
 			draw("magazine_base", body, poseStack, collector, light, overlay, model.magazine);
-		if (Attachment.SILENCER.on(gun))
-			draw("silencer", parts, poseStack, collector, light, overlay, model.barrel);
-		if (Attachment.SIGHT.on(gun)) {
+		if (Attachment.SILENCER.on(gun)) {
+			ModelPart muzzle = model.barrel;
+			if (!glock && mount("muzzle") != null) { // concu pour le Glock : deplace a la bouche de l'arme
+				float[] at = mount("muzzle");
+				muzzle = new ModelPart(List.of(), Map.of());
+				muzzle.setPos(model.barrel.x + at[0] * 16, model.barrel.y + at[1] * 16, model.barrel.z + at[2] * 16 + 1);
+			}
+			draw(Gun.GLOCK17, "silencer", parts, poseStack, collector, light, overlay, muzzle);
+		}
+		Attachment optic = Attachment.in(gun, Category.OPTIC);
+		for (Attachment a : Attachment.on(Glock17Item.data(gun)))
+			switch (a) {
+				case BRAKE, LONG_BARREL -> part(a.id, poseStack, collector, light, overlay, model.barrel, mount("muzzle"));
+				case VERTICAL_GRIP, ANGLED_GRIP -> part(a.id, poseStack, collector, light, overlay, model.frame, mount("grip"));
+				case SKELETON_STOCK, HEAVY_STOCK -> part(a.id, poseStack, collector, light, overlay, model.frame, mount("stock"));
+				case COOLANT, ISOTOPE -> part(a.id, poseStack, collector, light, overlay, model.frame, mount("module"));
+				default -> {
+				}
+			}
+		if (optic != null) {
 			ModelPart mount = model.slide;
 			if (this.gun == Gun.AK47)
 				draw("sight_rail", body, poseStack, collector, light, overlay, model.frame);
@@ -234,9 +340,13 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 				mount = new ModelPart(List.of(), Map.of());
 				mount.setPos(model.frame.x, model.frame.y - view.mountY, model.frame.z + view.mountZ);
 			}
+			if (optic != Attachment.SIGHT) {
+				part(optic.id, poseStack, collector, light, overlay, mount, ORIGIN);
+			} else {
 			draw(Gun.GLOCK17, "red_dot", parts, poseStack, collector, light, overlay, mount);
 			draw(Gun.GLOCK17, "red_dot_glass", RenderTypes.entityTranslucent(ATTACHMENTS), poseStack, collector, light, overlay, mount);
 			draw(Gun.GLOCK17, "red_dot_light", RenderTypes.entityTranslucentEmissive(ATTACHMENTS), poseStack, collector, FULL_BRIGHT, overlay, mount);
+			}
 		}
 		if (firstPerson && menu < 0.3f && mc.player != null && !mc.player.isInvisible()) {
 			submitArm(mc, mc.player, poseStack, collector, light, true);
@@ -245,6 +355,7 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 		poseStack.popPose();
 	}
 
+	private static final float[] ORIGIN = {0, 0, 0};
 	private static float spin, spinSpeed;
 	private static long spinAt;
 
@@ -398,6 +509,9 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 		@Override
 		public SpecialModelRenderer<ItemStack> bake(BakingContext context) {
 			DATA.clear();
+			mounts = null;
+			parts = null;
+			GunSkins.clear();
 			return new Glock17ItemRenderer(gun, context.entityModelSet().bakeLayer(Modelglock17.LAYER_LOCATION), display);
 		}
 	}

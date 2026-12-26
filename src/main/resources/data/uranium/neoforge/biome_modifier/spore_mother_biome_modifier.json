@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "uranium:mutant_grove",
+  "spawners": {
+    "type": "uranium:spore_mother",
+    "weight": 2,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

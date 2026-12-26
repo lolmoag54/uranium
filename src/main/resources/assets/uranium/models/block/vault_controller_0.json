@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/vault_controller",
+  "textures": {
+    "all": "uranium:block/vault_controller_on",
+    "particle": "uranium:block/vault_controller_on",
+    "0": "uranium:block/vault_controller_on"
+  }
+}

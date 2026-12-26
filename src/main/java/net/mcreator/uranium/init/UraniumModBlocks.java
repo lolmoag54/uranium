@@ -16,6 +16,15 @@ import java.util.function.Function;
 
 public class UraniumModBlocks {
 	public static final DeferredRegister.Blocks REGISTRY = DeferredRegister.createBlocks(UraniumMod.MODID);
+	public static final DeferredBlock<Block> FOUNDRY_CONTROLLER;
+	public static final DeferredBlock<Block> CASCADE_CONTROLLER;
+	public static final DeferredBlock<Block> VAULT_CONTROLLER;
+	public static final DeferredBlock<Block> MACHINE_PORT;
+	public static final DeferredBlock<Block> ARC_ELECTRODE;
+	public static final DeferredBlock<Block> CASCADE_ROTOR;
+	public static final DeferredBlock<Block> DECAY_CORE;
+	public static final DeferredBlock<Block> INDUSTRIAL_CASING;
+	public static final DeferredBlock<Block> GUNSMITH_BENCH;
 	public static final DeferredBlock<Block> TURBINE_CASING;
 	public static final DeferredBlock<Block> TURBINE_GLASS;
 	public static final DeferredBlock<Block> STEAM_DUCT;
@@ -181,6 +190,15 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> FALLOUT_ASH;
 	public static final DeferredBlock<Block> TRINITITE;
 	static {
+		FOUNDRY_CONTROLLER = register("foundry_controller", FoundryControllerBlock::new);
+		CASCADE_CONTROLLER = register("cascade_controller", CascadeControllerBlock::new);
+		VAULT_CONTROLLER = register("vault_controller", VaultControllerBlock::new);
+		MACHINE_PORT = register("machine_port", MachinePortBlock::new);
+		ARC_ELECTRODE = register("arc_electrode", ArcElectrodeBlock::new);
+		CASCADE_ROTOR = register("cascade_rotor", CascadeRotorBlock::new);
+		DECAY_CORE = register("decay_core", DecayCoreBlock::new);
+		INDUSTRIAL_CASING = register("industrial_casing", IndustrialCasingBlock::new);
+		GUNSMITH_BENCH = register("gunsmith_bench", GunsmithBenchBlock::new);
 		TURBINE_CASING = register("turbine_casing", TurbineCasingBlock::new);
 		TURBINE_GLASS = register("turbine_glass", TurbineGlassBlock::new);
 		STEAM_DUCT = register("steam_duct", SteamDuctBlock::new);

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "uranium:corium_badlands",
+  "spawners": {
+    "type": "uranium:crucible",
+    "weight": 2,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

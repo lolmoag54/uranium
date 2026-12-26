@@ -12,7 +12,7 @@
     "name": "Winding Key",
     "rarity": "RARE",
     "creativeTabs": [
-      "CUSTOM:Radiumcreativetab"
+      "CUSTOM:Bossescreativetab"
     ],
     "stackSize": 16,
     "enchantability": 0,

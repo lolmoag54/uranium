@@ -171,7 +171,7 @@
     },
     "spawnEggTexture": "orlogar_spawn_egg",
     "creativeTabs": [
-      "CUSTOM:Radiumcreativetab"
+      "CUSTOM:Creaturescreativetab"
     ],
     "isBoss": true,
     "bossBarColor": "GREEN",

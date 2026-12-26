@@ -66,7 +66,7 @@
     },
     "spawnEggTexture": "sunflower_sentinel_spawn_egg",
     "creativeTabs": [
-      "CUSTOM:Uraniumcreativetab"
+      "CUSTOM:Creaturescreativetab"
     ],
     "isBoss": false,
     "bossBarColor": "PINK",

@@ -118,6 +118,7 @@ public final class UraniumWasteland {
         wild(RodScorpionEntity.class, RodScorpionEntity.DATA_attack, Scorpion::new);
         wild(UnstableNucleusEntity.class, UnstableNucleusEntity.DATA_attack, Nucleus::new);
         UraniumWastelandMore.fill();
+        UraniumMinibosses.fill();
     }
 
     private static final Map<Entity, Brain> BRAINS = new WeakHashMap<>();
@@ -867,6 +868,7 @@ public final class UraniumWasteland {
         calm(e, UraniumModEntities.CHERENKOV_JELLY.get());
         calm(e, UraniumModEntities.RADSHROOM.get());
         UraniumWastelandMore.spawns(e);
+        UraniumMinibosses.spawns(e);
     }
 
     static <T extends Mob> void calm(RegisterSpawnPlacementsEvent e, EntityType<T> type) {

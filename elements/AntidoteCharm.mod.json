@@ -12,7 +12,7 @@
     "name": "Antidote Charm",
     "rarity": "EPIC",
     "creativeTabs": [
-      "CUSTOM:Poloniumcreativetab"
+      "CUSTOM:Bossescreativetab"
     ],
     "stackSize": 1,
     "enchantability": 0,

@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "machine_port",
+        "particle": "machine_port"
+      }
+    }
+  }
+}

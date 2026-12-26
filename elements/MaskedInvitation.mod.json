@@ -12,7 +12,7 @@
     "name": "Masked Invitation",
     "rarity": "RARE",
     "creativeTabs": [
-      "CUSTOM:Poloniumcreativetab"
+      "CUSTOM:Bossescreativetab"
     ],
     "stackSize": 16,
     "enchantability": 0,

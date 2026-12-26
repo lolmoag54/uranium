@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "gunsmith_bench",
+        "particle": "gunsmith_bench"
+      }
+    }
+  }
+}

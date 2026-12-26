@@ -1319,7 +1319,10 @@ final class UraniumRufus extends UraniumBosses.Fight {
             loot("plutoniumcore", 4);
             loot("enricheduranium", 24);
             ExperienceOrb.award(l, o, 3000);
-            if (arena) UraniumGroundZero.arm(l, false);
+            if (arena) {
+                UraniumGroundZero.arm(l, false);
+                UraniumBosses.later(70, () -> UraniumBossPortal.open(l, UraniumGroundZero.CENTER.add(0, 0, 14), 180, 0x7FE0FF, UraniumBossPortal.STYLE_RUFUS, () -> !l.players().isEmpty() && UraniumGroundZero.fight(l) == null, UraniumGroundZero::home));
+            }
             dieNow();
         }
     }

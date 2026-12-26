@@ -12,7 +12,7 @@
     "name": "Music Disc",
     "rarity": "RARE",
     "creativeTabs": [
-      "CUSTOM:Radiumcreativetab"
+      "CUSTOM:Bossescreativetab"
     ],
     "stackSize": 1,
     "enchantability": 0,

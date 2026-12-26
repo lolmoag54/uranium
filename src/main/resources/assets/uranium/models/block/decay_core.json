@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/decay_core",
+  "textures": {
+    "all": "uranium:block/decay_core",
+    "particle": "uranium:block/decay_core",
+    "0": "uranium:block/decay_core"
+  }
+}

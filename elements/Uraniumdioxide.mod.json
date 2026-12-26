@@ -12,7 +12,7 @@
     "name": "Uranium Dioxide",
     "rarity": "COMMON",
     "creativeTabs": [
-      "CUSTOM:Polonium"
+      "CUSTOM:Uraniumcreativetab"
     ],
     "stackSize": 64,
     "enchantability": 0,

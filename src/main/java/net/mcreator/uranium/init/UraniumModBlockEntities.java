@@ -22,6 +22,10 @@ import net.mcreator.uranium.UraniumMod;
 @EventBusSubscriber
 public class UraniumModBlockEntities {
 	public static final DeferredRegister<BlockEntityType<?>> REGISTRY = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, UraniumMod.MODID);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FoundryControllerBlockEntity>> FOUNDRY_CONTROLLER = register("foundry_controller", UraniumModBlocks.FOUNDRY_CONTROLLER, FoundryControllerBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CascadeControllerBlockEntity>> CASCADE_CONTROLLER = register("cascade_controller", UraniumModBlocks.CASCADE_CONTROLLER, CascadeControllerBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<VaultControllerBlockEntity>> VAULT_CONTROLLER = register("vault_controller", UraniumModBlocks.VAULT_CONTROLLER, VaultControllerBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MachinePortBlockEntity>> MACHINE_PORT = register("machine_port", UraniumModBlocks.MACHINE_PORT, MachinePortBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TurbineCondenserBlockEntity>> TURBINE_CONDENSER = register("turbine_condenser", UraniumModBlocks.TURBINE_CONDENSER, TurbineCondenserBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TurbinePowerPortBlockEntity>> TURBINE_POWER_PORT = register("turbine_power_port", UraniumModBlocks.TURBINE_POWER_PORT, TurbinePowerPortBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TurbineControllerBlockEntity>> TURBINE_CONTROLLER = register("turbine_controller", UraniumModBlocks.TURBINE_CONTROLLER, TurbineControllerBlockEntity::new);
@@ -120,6 +124,11 @@ public class UraniumModBlockEntities {
 
 	@SubscribeEvent
 	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+		event.registerBlockEntity(Capabilities.Item.BLOCK, FOUNDRY_CONTROLLER.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, CASCADE_CONTROLLER.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, VAULT_CONTROLLER.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, MACHINE_PORT.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, MACHINE_PORT.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, TURBINE_CONDENSER.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, TURBINE_POWER_PORT.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Energy.BLOCK, TURBINE_POWER_PORT.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());

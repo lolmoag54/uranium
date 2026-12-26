@@ -72,7 +72,7 @@
     },
     "spawnEggTexture": "ash_bear_spawn_egg",
     "creativeTabs": [
-      "CUSTOM:Uraniumcreativetab"
+      "CUSTOM:Creaturescreativetab"
     ],
     "isBoss": false,
     "bossBarColor": "PINK",

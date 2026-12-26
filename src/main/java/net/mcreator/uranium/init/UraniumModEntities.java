@@ -23,6 +23,26 @@ import net.mcreator.uranium.UraniumMod;
 @EventBusSubscriber
 public class UraniumModEntities {
 	public static final DeferredRegister<EntityType<?>> REGISTRY = DeferredRegister.create(Registries.ENTITY_TYPE, UraniumMod.MODID);
+	public static final DeferredHolder<EntityType<?>, EntityType<SporeMotherEntity>> SPORE_MOTHER = register("spore_mother",
+			EntityType.Builder.<SporeMotherEntity>of(SporeMotherEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3)
+
+					.notInPeaceful().sized(2f, 3.7f));
+	public static final DeferredHolder<EntityType<?>, EntityType<CrucibleEntity>> CRUCIBLE = register("crucible",
+			EntityType.Builder.<CrucibleEntity>of(CrucibleEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3).fireImmune()
+
+					.notInPeaceful().sized(2.3f, 2.9f));
+	public static final DeferredHolder<EntityType<?>, EntityType<GlassWidowEntity>> GLASS_WIDOW = register("glass_widow",
+			EntityType.Builder.<GlassWidowEntity>of(GlassWidowEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3)
+
+					.notInPeaceful().sized(2.2f, 2.2f));
+	public static final DeferredHolder<EntityType<?>, EntityType<DosimetristEntity>> DOSIMETRIST = register("dosimetrist",
+			EntityType.Builder.<DosimetristEntity>of(DosimetristEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3)
+
+					.notInPeaceful().sized(0.9f, 3f));
+	public static final DeferredHolder<EntityType<?>, EntityType<TurbineWardenEntity>> TURBINE_WARDEN = register("turbine_warden",
+			EntityType.Builder.<TurbineWardenEntity>of(TurbineWardenEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3)
+
+					.notInPeaceful().sized(1.9f, 3.4f));
 	public static final DeferredHolder<EntityType<?>, EntityType<PoissonchatteEntity>> POISSONCHATTE = register("poissonchatte",
 			EntityType.Builder.<PoissonchatteEntity>of(PoissonchatteEntity::new, MobCategory.WATER_AMBIENT).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).fireImmune()
 
@@ -222,6 +242,11 @@ public class UraniumModEntities {
 
 	@SubscribeEvent
 	public static void init(RegisterSpawnPlacementsEvent event) {
+		SporeMotherEntity.init(event);
+		CrucibleEntity.init(event);
+		GlassWidowEntity.init(event);
+		DosimetristEntity.init(event);
+		TurbineWardenEntity.init(event);
 		PoissonchatteEntity.init(event);
 		CrystalstagEntity.init(event);
 		ThoriumbossEntity.init(event);
@@ -274,6 +299,11 @@ public class UraniumModEntities {
 
 	@SubscribeEvent
 	public static void registerAttributes(EntityAttributeCreationEvent event) {
+		event.put(SPORE_MOTHER.get(), SporeMotherEntity.createAttributes().build());
+		event.put(CRUCIBLE.get(), CrucibleEntity.createAttributes().build());
+		event.put(GLASS_WIDOW.get(), GlassWidowEntity.createAttributes().build());
+		event.put(DOSIMETRIST.get(), DosimetristEntity.createAttributes().build());
+		event.put(TURBINE_WARDEN.get(), TurbineWardenEntity.createAttributes().build());
 		event.put(POISSONCHATTE.get(), PoissonchatteEntity.createAttributes().build());
 		event.put(CRYSTALSTAG.get(), CrystalstagEntity.createAttributes().build());
 		event.put(THORIUMBOSS.get(), ThoriumbossEntity.createAttributes().build());

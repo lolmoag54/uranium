@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/machine_port",
+  "textures": {
+    "all": "uranium:block/machine_port",
+    "particle": "uranium:block/machine_port",
+    "0": "uranium:block/machine_port"
+  }
+}

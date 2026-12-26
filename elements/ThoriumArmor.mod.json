@@ -11,7 +11,7 @@
     "enableBoots": true,
     "textureBoots": "thorium_boots",
     "creativeTabs": [
-      "CUSTOM:Uraniumcreativetab"
+      "CUSTOM:Thoriumcreativetab"
     ],
     "armorTextureFile": "thorium",
     "helmetName": "Thorium Helmet",

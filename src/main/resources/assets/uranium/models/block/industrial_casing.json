@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/industrial_casing",
+  "textures": {
+    "all": "uranium:block/industrial_casing",
+    "particle": "uranium:block/industrial_casing",
+    "0": "uranium:block/industrial_casing"
+  }
+}

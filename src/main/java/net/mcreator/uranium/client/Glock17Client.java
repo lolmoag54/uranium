@@ -31,7 +31,8 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 public class Glock17Client {
 	private static final KeyMapping RELOAD = new KeyMapping("Reload weapon", GLFW.GLFW_KEY_R, KeyMapping.Category.GAMEPLAY);
 	static final KeyMapping MENU = new KeyMapping("Weapon attachments", GLFW.GLFW_KEY_V, KeyMapping.Category.GAMEPLAY);
-	private static final float ZOOM = 0.75f, ZOOM_SIGHT = 0.55f, ZOOM_SCOPE = 0.16f, AIM_SPEED = 0.25f;
+	static final KeyMapping INSPECT = new KeyMapping("Inspect weapon", GLFW.GLFW_KEY_X, KeyMapping.Category.GAMEPLAY);
+	private static final float ZOOM = 0.75f, ZOOM_SIGHT = 0.55f, ZOOM_SCOPE = 0.16f, ZOOM_MARKSMAN = 0.25f, AIM_SPEED = 0.25f;
 	private static final Identifier SCOPE = Identifier.fromNamespaceAndPath("uranium", "textures/gui/gun_scope.png");
 	private static int cooldown;
 	private static float aim, aimOld, menu, menuOld;
@@ -46,17 +47,62 @@ public class Glock17Client {
 		return smooth(Mth.lerp(partial, menuOld, menu));
 	}
 
+	/** Inspection de l'arme : ticks ecoules (-1 = aucune) et amplitude, qui retombe a 0 quand on l'interrompt. */
+	private static int inspect = -1;
+	private static float hold, holdOld;
+	private static net.minecraft.world.item.Item inspected;
+
+	static int inspectTicks(Gun gun) {
+		return gun.sidearm() ? 64 : gun == Gun.CENTRIFUGE_MINIGUN || gun == Gun.CYCLONE_LMG || gun == Gun.CORIUM_LAUNCHER || gun == Gun.BLIGHT_LAUNCHER || gun == Gun.POLONIUM_RAILGUN ? 96 : 80;
+	}
+
+	/** Lance l'inspection : seul le joueur la voit, elle ne change rien a l'arme. */
+	static void inspect() {
+		ItemStack gun = gun(Minecraft.getInstance().player);
+		if (gun == null || inspect >= 0)
+			return;
+		inspect = 0;
+		inspected = gun.getItem();
+	}
+
+	/** Avancement de 0 a 1. */
+	public static float inspecting(Gun gun, float partial) {
+		return inspect < 0 ? 0 : Mth.clamp((inspect + partial) / inspectTicks(gun), 0, 1);
+	}
+
+	public static float inspectHold(float partial) {
+		return smooth(Mth.lerp(partial, holdOld, hold));
+	}
+
+	private static void tickInspect(Minecraft mc, ItemStack gun, boolean busy) {
+		holdOld = hold;
+		boolean stop = gun == null || gun.getItem() != inspected || busy || mc.options.keyJump.isDown() || mc.player.isSprinting() || mc.player.hurtTime > 0;
+		hold = Mth.clamp(hold + (inspect >= 0 && !stop ? 0.2f : -0.25f), 0, 1);
+		if (inspect < 0)
+			return;
+		if (stop) {
+			if (hold == 0)
+				inspect = -1;
+			return;
+		}
+		int total = inspectTicks(Gun.of(gun));
+		if (inspect == total * 22 / 100 || inspect == total * 58 / 100 || inspect == total * 86 / 100)
+			mc.player.playSound(net.mcreator.uranium.item.GunContent.ATTACH, 0.3f, inspect < total / 2 ? 1.25f : 0.95f);
+		if (++inspect > total)
+			inspect = -1;
+	}
+
 	private static float smooth(float t) {
 		return t * t * (3 - 2 * t);
 	}
 
 	static float zoom(ItemStack gun) {
-		return Gun.of(gun).scope() ? ZOOM_SCOPE : Attachment.SIGHT.on(gun) ? ZOOM_SIGHT : ZOOM;
+		return Gun.of(gun).scope() ? ZOOM_SCOPE : Attachment.SCOPE.on(gun) ? ZOOM_MARKSMAN : Attachment.SIGHT.on(gun) || Attachment.VITRIFIED.on(gun) ? ZOOM_SIGHT : ZOOM;
 	}
 
 	/** L'oeil est dans la lunette : l'arme n'est plus dessinee, le reticule plein ecran la remplace. */
 	public static boolean scoped(ItemStack gun, float partial) {
-		return gun != null && Gun.of(gun).scope() && aim(partial) > 0.85f;
+		return gun != null && (Gun.of(gun).scope() || Attachment.SCOPE.on(gun)) && aim(partial) > 0.85f;
 	}
 
 	static ItemStack gun(LocalPlayer player) {
@@ -67,6 +113,7 @@ public class Glock17Client {
 	public static void registerKeys(RegisterKeyMappingsEvent event) {
 		event.register(RELOAD);
 		event.register(MENU);
+		event.register(INSPECT);
 	}
 
 	/** Avant Minecraft, qui ignore le clic gauche pendant qu'un objet est utilise (donc pendant la visee). */
@@ -80,8 +127,9 @@ public class Glock17Client {
 		cooldown = Math.max(0, cooldown - 1);
 		menuOld = menu;
 		menu = Mth.clamp(menu + (mc.screen instanceof GunMenu ? AIM_SPEED : -AIM_SPEED), 0, 1);
+		tickInspect(mc, gun, reloading || mc.screen != null || gun != null && (mc.player.isUsingItem() || mc.options.keyAttack.isDown()));
 		if (gun == null) {
-			while (RELOAD.consumeClick() || MENU.consumeClick()) {
+			while (RELOAD.consumeClick() || MENU.consumeClick() || INSPECT.consumeClick()) {
 			}
 			return;
 		}
@@ -97,6 +145,9 @@ public class Glock17Client {
 		while (MENU.consumeClick())
 			if (!reloading && mc.screen == null)
 				mc.setScreen(new GunMenu());
+		while (INSPECT.consumeClick())
+			if (!reloading && aim == 0)
+				inspect();
 		Gun type = Gun.of(gun);
 		boolean loaded = Glock17Item.ammo(gun) > 0, shoot = type.automatic && loaded && mc.options.keyAttack.isDown();
 		while (mc.options.keyAttack.consumeClick())
@@ -104,8 +155,8 @@ public class Glock17Client {
 		if (shoot && cooldown == 0 && Glock17Item.canFire(gun, mc.player.level())) {
 			ClientPacketDistributor.sendToServer(new Glock17Item.Action(Glock17Item.Action.FIRE));
 			if (loaded) {
-				cooldown = type.cooldown;
-				mc.player.setXRot(Mth.clamp(mc.player.getXRot() - type.recoil, -90, 90));
+				cooldown = Glock17Item.cooldown(gun);
+				mc.player.setXRot(Mth.clamp(mc.player.getXRot() - Glock17Item.recoil(gun), -90, 90));
 			}
 		}
 	}
@@ -122,7 +173,7 @@ public class Glock17Client {
 	/** Souris ralentie dans la lunette. */
 	@SubscribeEvent
 	public static void onTurn(CalculatePlayerTurnEvent event) {
-		if (aim > 0.5f && gun(Minecraft.getInstance().player) != null && Gun.of(gun(Minecraft.getInstance().player)).scope())
+		if (scoped(gun(Minecraft.getInstance().player), 1))
 			event.setMouseSensitivity(event.getMouseSensitivity() * 0.35);
 	}
 

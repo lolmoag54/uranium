@@ -51,7 +51,7 @@
     "rarity": "COMMON",
     "immuneToFire": false,
     "creativeTabs": [
-      "CUSTOM:Uraniumcreativetab"
+      "CUSTOM:Wastelandcreativetab"
     ],
     "destroyTool": "shovel",
     "customDrop": "",

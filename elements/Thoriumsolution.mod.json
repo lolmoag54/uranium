@@ -12,7 +12,7 @@
     "name": "Purified Thorium Solution",
     "rarity": "COMMON",
     "creativeTabs": [
-      "CUSTOM:Uraniumcreativetab"
+      "CUSTOM:Thoriumcreativetab"
     ],
     "stackSize": 64,
     "enchantability": 0,

@@ -64,7 +64,7 @@
     "rarity": "COMMON",
     "immuneToFire": false,
     "creativeTabs": [
-      "CUSTOM:Uraniumcreativetab"
+      "CUSTOM:Energycreativetab"
     ],
     "destroyTool": "pickaxe",
     "customDrop": "",

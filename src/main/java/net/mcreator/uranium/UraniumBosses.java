@@ -1233,6 +1233,7 @@ public final class UraniumBosses {
                 }
                 case TITLE -> { title = (int) f.a; titleAt = clock; titleDur = f.dur; titleColor = f.color; }
                 case FLASH -> { if (d < 40) { flashAt = clock; flashDur = Math.max(1, f.dur); flashColor = f.color; flashPower = f.a; } }
+                case UraniumBossPortal.KIND -> UraniumBossPortal.Client.accept(f);
                 case STOP -> UraniumCinema.Client.freeze(f.dur);
                 case COUNT -> UraniumCinema.Client.count((int) f.a, f.dur, f.color);
                 case BLACKOUT -> { darkAt = clock; darkDur = Math.max(1, f.dur); darkColor = f.color; darkPower = f.a; }

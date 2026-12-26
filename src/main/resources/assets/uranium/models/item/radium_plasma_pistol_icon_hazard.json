@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "uranium:item/radium_plasma_pistol_icon_hazard"
+  }
+}

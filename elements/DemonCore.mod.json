@@ -321,7 +321,7 @@
     },
     "spawnEggTexture": "demon_core_spawn_egg",
     "creativeTabs": [
-      "CUSTOM:Uraniumcreativetab"
+      "CUSTOM:Creaturescreativetab"
     ],
     "isBoss": true,
     "bossBarColor": "BLUE",

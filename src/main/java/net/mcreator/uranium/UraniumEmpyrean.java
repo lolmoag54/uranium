@@ -399,7 +399,6 @@ public final class UraniumEmpyrean {
                 p.setDeltaMovement(-x / r * 0.6, 0.12, -z / r * 0.6);
                 p.hurtMarked = true;
             }
-            if (won && f == null && p.position().distanceTo(RIFT) < 1.8) home(p);
         }
         if (f == null && !won) {
             boolean here = true;

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "aca",
+    "aba"
+  ],
+  "key": {
+    "a": "uranium:steel_plate",
+    "b": "uranium:steel_gear",
+    "c": "uranium:electric_motor"
+  },
+  "result": {
+    "id": "uranium:cascade_rotor",
+    "count": 1
+  }
+}

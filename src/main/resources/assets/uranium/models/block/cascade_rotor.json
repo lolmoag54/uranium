@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/cascade_rotor",
+  "textures": {
+    "all": "uranium:block/cascade_rotor",
+    "particle": "uranium:block/cascade_rotor",
+    "0": "uranium:block/cascade_rotor"
+  }
+}

@@ -53,7 +53,7 @@
     },
     "spawnEggTexture": "",
     "creativeTabs": [
-      "MISC"
+      "CUSTOM:Creaturescreativetab"
     ],
     "isBoss": false,
     "bossBarColor": "PINK",

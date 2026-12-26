@@ -39,6 +39,7 @@ public class UraniumModModels {
 		event.registerLayerDefinition(ModelElephantFoot.LAYER_LOCATION, ModelElephantFoot::createBodyLayer);
 		event.registerLayerDefinition(ModelLampMoth.LAYER_LOCATION, ModelLampMoth::createBodyLayer);
 		event.registerLayerDefinition(ModelSarcophagusTortoise.LAYER_LOCATION, ModelSarcophagusTortoise::createBodyLayer);
+		event.registerLayerDefinition(ModelTurbineWarden.LAYER_LOCATION, ModelTurbineWarden::createBodyLayer);
 		event.registerLayerDefinition(ModelPlasmaMosquito.LAYER_LOCATION, ModelPlasmaMosquito::createBodyLayer);
 		event.registerLayerDefinition(ModelTritiumFirefly.LAYER_LOCATION, ModelTritiumFirefly::createBodyLayer);
 		event.registerLayerDefinition(ModelScalpelMantis.LAYER_LOCATION, ModelScalpelMantis::createBodyLayer);
@@ -58,9 +59,13 @@ public class UraniumModModels {
 		event.registerLayerDefinition(ModelSumpRat.LAYER_LOCATION, ModelSumpRat::createBodyLayer);
 		event.registerLayerDefinition(ModelSporePuffer.LAYER_LOCATION, ModelSporePuffer::createBodyLayer);
 		event.registerLayerDefinition(ModelTwinVulture.LAYER_LOCATION, ModelTwinVulture::createBodyLayer);
+		event.registerLayerDefinition(ModelGlassWidow.LAYER_LOCATION, ModelGlassWidow::createBodyLayer);
+		event.registerLayerDefinition(ModelDosimetrist.LAYER_LOCATION, ModelDosimetrist::createBodyLayer);
+		event.registerLayerDefinition(ModelSporeMother.LAYER_LOCATION, ModelSporeMother::createBodyLayer);
 		event.registerLayerDefinition(ModelDemonCore.LAYER_LOCATION, ModelDemonCore::createBodyLayer);
 		event.registerLayerDefinition(ModelVaelkor.LAYER_LOCATION, ModelVaelkor::createBodyLayer);
 		event.registerLayerDefinition(ModelRoofRover.LAYER_LOCATION, ModelRoofRover::createBodyLayer);
+		event.registerLayerDefinition(ModelCrucible.LAYER_LOCATION, ModelCrucible::createBodyLayer);
 		event.registerLayerDefinition(ModelUnstableNucleus.LAYER_LOCATION, ModelUnstableNucleus::createBodyLayer);
 		event.registerLayerDefinition(ModelLeadGolem.LAYER_LOCATION, ModelLeadGolem::createBodyLayer);
 		event.registerLayerDefinition(ModelHauntedGlovebox.LAYER_LOCATION, ModelHauntedGlovebox::createBodyLayer);

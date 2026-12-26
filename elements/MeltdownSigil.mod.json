@@ -12,7 +12,7 @@
     "name": "Meltdown Sigil",
     "rarity": "RARE",
     "creativeTabs": [
-      "CUSTOM:Uraniumcreativetab"
+      "CUSTOM:Bossescreativetab"
     ],
     "stackSize": 16,
     "enchantability": 0,

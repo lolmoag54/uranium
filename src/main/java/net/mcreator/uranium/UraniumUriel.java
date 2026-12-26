@@ -1166,6 +1166,7 @@ final class UraniumUriel extends UraniumBosses.Fight {
     // ================================================================== recompenses
     void rewards() {
         UraniumEmpyrean.won = true;
+        UraniumBossPortal.open(l, UraniumEmpyrean.RIFT, 180, UraniumEmpyrean.GOLD, UraniumBossPortal.STYLE_URIEL, () -> UraniumEmpyrean.won, UraniumEmpyrean::home);
         Vec3 c = O().add(0, 1.2, 2);
         loot(UraniumEmpyrean.LUX, 1, c);
         loot(UraniumEmpyrean.WINGS, 1, c);

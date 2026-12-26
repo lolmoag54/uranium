@@ -172,7 +172,7 @@
     },
     "spawnEggTexture": "vesper_spawn_egg",
     "creativeTabs": [
-      "CUSTOM:Poloniumcreativetab"
+      "CUSTOM:Creaturescreativetab"
     ],
     "isBoss": true,
     "bossBarColor": "PURPLE",

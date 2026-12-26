@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "arc_electrode",
+        "particle": "arc_electrode"
+      }
+    }
+  }
+}

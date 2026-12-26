@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "cascade_rotor",
+        "particle": "cascade_rotor"
+      }
+    }
+  }
+}

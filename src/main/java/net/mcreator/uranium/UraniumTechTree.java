@@ -85,6 +85,9 @@ public final class UraniumTechTree {
 
     public record Ing(String itemId, int count) {}
 
+    /** Ce joueur a-t-il le droit de fabriquer cet objet ? (utilise par UraniumArmory) */
+    static boolean allowed(net.minecraft.server.level.ServerPlayer p, net.minecraft.world.item.ItemStack s) { return TechTreeCommon.canUse(p.getData(TechTreeCommon.UNLOCKED), TechTreeCommon.nodeOfStack(s)); }
+
     public record Recipe(String station, String stationItem, List<Ing> inputs, int out, int outMax, String note,
                          int gw, int gh, List<String> grid) {
         public Recipe(String station, String stationItem, List<Ing> inputs, int out, String note) {
@@ -482,6 +485,77 @@ public final class UraniumTechTree {
                     List.of(ing("watervial", 1), ing("radiferousconcentrate", 1)), 1, "Brewing recipe."));
             station("hexa", "Brewing stand", "minecraft:brewing_stand", "Brewing recipe.");
 
+            // =========================================================================
+            // ARMURERIE et GRANDES MACHINES (2026-12-26) : tout est en bonus, rien ne bloque la progression.
+            // Chaque arme est dans le systeme de son materiau le plus avance : l'etabli d'armurier refuse ce qui est encore verrouille.
+            // =========================================================================
+            bonus("ar_bench", "gunsmith_bench", "Gunsmith bench", "Weapons, ammo, attachments and paint kits are made here, from what you carry. No energy.", 1, 6, MACHINE, SYS_METALS, "steel");
+            bonus("ar_pipe", "pipe_rifle", "Scrap pipe rifle", "One round at a time, but cheap: your first weapon.", 2, 6, EQUIPEMENT, SYS_METALS, "ar_bench");
+            bonus("ar_762", "ammo_762", "7.62 rounds", "For rifles and machine guns.", 3, 6, EQUIPEMENT, SYS_METALS, "ar_bench");
+            bonus("ar_12g", "ammo_12g", "12 gauge shells", "For shotguns and the Lead Slinger.", 3, 7, EQUIPEMENT, SYS_METALS, "ar_bench");
+            bonus("ar_9mm", "ammo_9mm", "9 mm rounds", "For pistols and small automatic weapons.", 2, 7, EQUIPEMENT, SYS_METALS, "ar_bench");
+            bonus("ar_steel", "ordnance_steel", "Ordnance steel", "Steel hardened with thorium. Every serious weapon starts here. The Arc Foundry makes more of it.", 5, 10, METAL, SYS_THORIUM, "th_ingot");
+            bonus("ar_barrel", "rifled_barrel", "Rifled barrel", "Two bars of ordnance steel, bored on the bench.", 6, 10, METAL, SYS_THORIUM, "ar_steel");
+            bonus("ar_receiver", "receiver", "Receiver", "Bolt, trigger group and frame.", 6, 11, METAL, SYS_THORIUM, "ar_steel");
+            bonus("ar_slinger", "lead_slinger", "Lead Slinger", "Pump action, one heavy slug per shot.", 7, 10, EQUIPEMENT, SYS_THORIUM, "ar_barrel", "ar_receiver");
+            bonus("ar_ak", "ak47", "AK-47", "Automatic, cheap to feed. Takes almost every attachment.", 7, 11, EQUIPEMENT, SYS_THORIUM, "ar_barrel", "ar_receiver");
+            bonus("ar_coil", "thorium_coil_gun", "Thorium coil gun", "Its arc jumps to three creatures nearby.", 8, 11, EQUIPEMENT, SYS_THORIUM, "ar_receiver");
+            bonus("ar_twin", "twin_rod", "Twin Rod", "Two barrels of depleted uranium. Up close only.", 6, 21, EQUIPEMENT, SYS_URANIUM, "depleted");
+            bonus("ar_optics", "precision_optics", "Precision optics", "Ground lenses for scopes and sights.", 7, 21, MATIERE, SYS_URANIUM, "enriched");
+            bonus("ar_cherenkov", "cherenkov_rifle", "Cherenkov rifle", "Scoped, goes through four creatures.", 8, 21, EQUIPEMENT, SYS_URANIUM, "ar_optics");
+            bonus("ar_isotope", "isotope_pistol", "Isotope burst pistol", "Three rounds per pull, and every hit irradiates.", 9, 21, EQUIPEMENT, SYS_URANIUM, "enriched");
+            bonus("ar_carbine", "fallout_carbine", "Fallout carbine", "An AK-47 rebuilt to fire bursts of three.", 6, 22, EQUIPEMENT, SYS_URANIUM, "enriched");
+            bonus("ar_minigun", "centrifuge_minigun", "Centrifuge minigun", "150 rounds, no patience.", 7, 22, EQUIPEMENT, SYS_URANIUM, "centrifuge");
+            bonus("ar_cell", "energy_cell", "Energy cell", "Ammunition of every energy weapon.", 8, 22, EQUIPEMENT, SYS_URANIUM, "pellet");
+            bonus("ar_corium", "corium_launcher", "Corium launcher", "Its shells explode, but never break blocks.", 9, 22, EQUIPEMENT, SYS_URANIUM, "spent");
+            bonus("ar_shell", "corium_shell", "Corium shell", "Made with corium crust from the badlands.", 10, 22, EQUIPEMENT, SYS_URANIUM, "ar_corium");
+            bonus("mb_casing", "industrial_casing", "Industrial casing", "Shell of the large machines. Turbine glass works in its place.", 0, 21, METAL, SYS_URANIUM, "raw");
+            bonus("mb_port", "machine_port", "Machine energy port", "In place of a casing: cables against it feed the machine.", 0, 22, ENERGIE, SYS_URANIUM, "mb_casing");
+            bonus("mb_rotor", "cascade_rotor", "Cascade rotor", "Two of them, one on the other, inside the cascade.", 1, 20, ENERGIE, SYS_URANIUM, "mb_casing");
+            bonus("mb_cascade", "cascade_controller", "Enrichment cascade", "3 wide, 4 high, 3 deep. Enriches one hexafluoride out of two, against one out of five in a single centrifuge.", 2, 20, MACHINE, SYS_URANIUM, "mb_rotor", "centrifuge");
+            bonus("mb_electrode", "arc_electrode", "Arc electrode", "Three in a row, above three empty blocks.", 1, 21, ENERGIE, SYS_URANIUM, "mb_casing");
+            bonus("mb_foundry", "foundry_controller", "Arc foundry", "5 wide, 4 high, 3 deep. Steel in bulk, ordnance steel, and it recycles rusted metal from the ruins.", 2, 21, MACHINE, SYS_URANIUM, "mb_electrode");
+            bonus("mb_core", "decay_core", "Decay core", "The exact center of the vault.", 1, 22, NUCLEAIRE, SYS_URANIUM, "mb_casing");
+            bonus("mb_vault", "vault_controller", "Decay vault", "3 x 3 x 3 generator. Spent rods and nuclear waste give a weak but steady current, then turn into lead.", 2, 22, MACHINE, SYS_URANIUM, "mb_core", "spent");
+            bonus("ar_polymer", "polymer_furniture", "Polymer furniture", "Grips, stocks and handguards.", 0, 16, MATIERE, SYS_PLASTICS, "pl_sheet");
+            bonus("ar_glock", "glock17", "Glock 17", "Light, quiet with a silencer, 33 rounds with the long magazine.", 1, 16, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
+            bonus("ar_shotgun", "shotgun", "Pump shotgun", "Eight pellets per shell.", 2, 16, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
+            bonus("ar_smg", "neutron_smg", "Neutron SMG", "Fast and light, 9 mm.", 3, 16, EQUIPEMENT, SYS_PLASTICS, "pl_geiger");
+            bonus("at_dot", "red_dot_sight", "Red dot sight", "Attachment, optic. Press V with a weapon in hand to fit it.", 0, 18, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
+            bonus("at_scope", "marksman_scope", "Marksman scope", "Attachment, optic. Full zoom, long weapons only.", 1, 18, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
+            bonus("at_silencer", "silencer_9mm", "9 mm silencer", "Attachment, muzzle. Heard at 16 blocks instead of 64.", 2, 18, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
+            bonus("at_brake", "muzzle_brake", "Muzzle brake", "Attachment, muzzle. Recoil -40%, but louder.", 3, 18, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
+            bonus("at_barrel", "long_barrel", "Long barrel", "Attachment, muzzle. More damage and range.", 4, 18, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
+            bonus("at_mag", "extended_magazine_9mm", "Extended magazine", "Attachment, magazine. 33 rounds in a Glock.", 5, 18, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
+            bonus("at_drum", "drum_magazine", "Drum magazine", "Attachment, magazine. +60% rounds, slower reload.", 6, 18, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
+            bonus("at_vertical", "vertical_grip", "Vertical grip", "Attachment, grip. Tighter hip fire.", 0, 19, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
+            bonus("at_angled", "angled_grip", "Angled grip", "Attachment, grip. Faster reload, less recoil.", 1, 19, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
+            bonus("at_skeleton", "skeleton_stock", "Skeleton stock", "Attachment, stock. For sidearms.", 2, 19, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
+            bonus("at_heavy", "heavy_stock", "Weighted stock", "Attachment, stock. Recoil -45%.", 3, 19, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
+            bonus("at_coolant", "coolant_module", "Coolant module", "Attachment, module. Fires 18% faster.", 4, 19, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
+            bonus("at_isotope", "isotope_module", "Isotope module", "Attachment, module. Hits irradiate the target.", 5, 19, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
+            bonus("sk_hazard", "paint_kit_hazard", "Paint kit: Hazard", "A finish for any weapon. Changes nothing but the look.", 0, 21, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
+            bonus("sk_corium", "paint_kit_corium", "Paint kit: Corium", "A finish for any weapon, black with glowing cracks.", 1, 21, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
+            bonus("sk_trinitite", "paint_kit_trinitite", "Paint kit: Trinitite", "A finish for any weapon, green desert glass.", 2, 21, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
+            bonus("ar_revolver", "half_life_revolver", "Half-Life revolver", "Six heavy rounds.", 13, 11, EQUIPEMENT, SYS_RADIUM, "gate_radium");
+            bonus("ar_plasma", "radium_plasma_pistol", "Radium plasma pistol", "Burns the target and makes it glow.", 14, 11, EQUIPEMENT, SYS_RADIUM, "gate_radium");
+            // materiaux des mini-boss du Wasteland, puis l'arme et l'accessoire qu'ils permettent
+            bonus("mn_rotor", "warden_rotor", "Warden rotor", "Dropped by the Turbine Warden (Coolant Marsh, Dead City). Hit it from behind, or when its rotor stalls.", 2, 11, MATIERE, SYS_RADIUM, "portal");
+            bonus("ar_cyclone", "cyclone_lmg", "Cyclone LMG", "Every round pushes the target back.", 3, 11, EQUIPEMENT, SYS_RADIUM, "mn_rotor");
+            bonus("mn_dosimeter", "resonant_dosimeter", "Resonant dosimeter", "Dropped by the Dosimetrist (Nuclear Winter, Red Forest): do not move when it pulses. Sneak with it to see every creature nearby.", 2, 12, EQUIPEMENT, SYS_RADIUM, "portal");
+            bonus("ar_whisper", "whisper_carbine", "Whisper carbine", "Almost silent. Double damage on a creature that has not seen you.", 3, 12, EQUIPEMENT, SYS_RADIUM, "mn_dosimeter");
+            bonus("mn_lens", "vitrified_lens", "Vitrified lens", "Dropped by the Glass Widow (Trinitite Desert). Break her plates up close before you shoot.", 2, 13, MATIERE, SYS_RADIUM, "portal");
+            bonus("ar_prism", "prism_rifle", "Prism rifle", "The beam splits towards three other creatures.", 3, 13, EQUIPEMENT, SYS_RADIUM, "mn_lens");
+            bonus("at_vitrified", "vitrified_optic", "Vitrified optic", "Attachment, optic. Whatever you aim at glows, even behind a wall.", 4, 13, EQUIPEMENT, SYS_RADIUM, "mn_lens");
+            bonus("mn_heart", "crucible_heart", "Crucible heart", "Dropped by the Crucible (Corium Badlands). Bring water buckets.", 2, 14, MATIERE, SYS_RADIUM, "portal");
+            bonus("ar_slag", "slagthrower", "Slagthrower", "Pours molten slag. Short range, burns and slows.", 3, 14, EQUIPEMENT, SYS_RADIUM, "mn_heart");
+            bonus("ar_charge", "slag_charge", "Slag charge", "Ammunition of the Slagthrower.", 4, 14, EQUIPEMENT, SYS_RADIUM, "ar_slag");
+            bonus("mn_spore", "matriarch_spore", "Matriarch spore", "Dropped by the Spore Mother (Mutant Grove). Kill her nurses first.", 2, 15, MATIERE, SYS_RADIUM, "portal");
+            bonus("ar_blight", "blight_launcher", "Blight launcher", "Leaves a poisonous cloud where the spore lands.", 3, 15, EQUIPEMENT, SYS_RADIUM, "mn_spore");
+            bonus("ar_spore", "spore_shell", "Spore shell", "Ammunition of the Blight Launcher.", 4, 15, EQUIPEMENT, SYS_RADIUM, "ar_blight");
+            bonus("sk_overgrown", "paint_kit_overgrown", "Paint kit: Overgrown", "A finish for any weapon, grown rather than painted.", 5, 15, EQUIPEMENT, SYS_RADIUM, "mn_spore");
+            bonus("ar_railgun", "polonium_railgun", "Polonium railgun", "Three shots, each through everything in its way.", 9, 12, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+
             // --- Almanach des mobs (touche M) ---
             mob("poissonchatte", "Mutated catfish", "poissonchatte_spawn_egg", "Aquatic mob.",
                     drop("minecraft:cod", 1, 2, 100), drop("fissionwaste", 1, 1, 30));
@@ -568,6 +642,17 @@ public final class UraniumTechTree {
                     drop("plasticsheet", 1, 2, 60), drop("minecraft:glass_pane", 1, 3, 100));
             mob("tower_strider", "Tower Strider", "tower_strider_spawn_egg", "The biggest creature here, and rare. Stay out of its steam.",
                     drop("reinforcedconcrete", 3, 6, 100), drop("uraniumpellet", 2, 4, 100), drop("fuelrod", 1, 1, 100));
+            // mini-boss (UraniumMinibosses) : rares, facultatifs, un materiau unique chacun
+            mob("turbine_warden", "Turbine Warden", "turbine_warden_spawn_egg", "Mini-boss, Coolant Marsh and Dead City. Armoured in front. After it blows, its rotor stalls: double damage.",
+                    drop("warden_rotor", 1, 2, 100), drop("steel", 4, 8, 100), drop("electric_motor", 1, 2, 60));
+            mob("dosimetrist", "The Dosimetrist", "dosimetrist_spawn_egg", "Mini-boss, Nuclear Winter and Red Forest. Blind. Stand still or sneak when it pulses and it loses you.",
+                    drop("resonant_dosimeter", 1, 1, 100), drop("lingotdeplomb", 3, 6, 100), drop("copper_coil", 1, 2, 60));
+            mob("glass_widow", "Glass Widow", "glass_widow_spawn_egg", "Mini-boss, Trinitite Desert. Her glass throws bullets back. Break the six plates up close, then shoot.",
+                    drop("vitrified_lens", 1, 2, 100), drop("trinitite", 6, 12, 100), drop("enricheduranium", 1, 2, 40));
+            mob("crucible", "The Crucible", "crucible_spawn_egg", "Mini-boss, Corium Badlands. Heats up until it melts down. Water cools it: cold metal is brittle.",
+                    drop("crucible_heart", 1, 2, 100), drop("depleteduranium", 3, 6, 100), drop("minecraft:netherite_scrap", 1, 1, 35));
+            mob("spore_mother", "Spore Mother", "spore_mother_spawn_egg", "Mini-boss, Mutant Grove. Nothing hurts her while her nurses live. Follow the beams.",
+                    drop("matriarch_spore", 1, 2, 100), drop("minecraft:shroomlight", 2, 4, 100), drop("yellowcake", 1, 3, 50));
             mob("vaelkor", "Vaelkor", "vaelkor_spawn_egg", "Boss. Called with a meltdown sigil.",
                     drop("vaelkor_greatsword", 1, 1, 100), drop("disc_vaelkor", 1, 1, 100), drop("enricheduranium", 8, 8, 100), drop("fuelrod", 2, 2, 100));
             mob("thoriumboss", "Donar", "thoriumboss_spawn_egg", "Boss. Called with a fusion beacon.",
@@ -777,6 +862,8 @@ public final class UraniumTechTree {
     static final class RecipeIndex {
         static final String[] RECIPE_FILES = {
             "iodine_tablets_recipe", "dosimeter_recipe",
+            "gunsmith_bench_recipe", "industrial_casing_recipe", "machine_port_recipe", "decay_core_recipe", "cascade_rotor_recipe",
+            "arc_electrode_recipe", "vault_controller_recipe", "cascade_controller_recipe", "foundry_controller_recipe",
             "blocklingo", "lingoblock", "lingopepite", "pepitelingo",
             "enricheduraniumrecipe", "fuelrodrecipe", "nuggettoingot_lead",
             "ingottoblock_lead", "yellowcakerecipe", "fluorrecipe",
@@ -858,6 +945,7 @@ public final class UraniumTechTree {
             try {
                 for (ShaperLogic.Shape s : ShaperLogic.shapes()) addShaper(s, itemToNode);
             } catch (RuntimeException | LinkageError ignored) {}
+            for (UraniumArmory.Craft c : UraniumArmory.RECIPES) addArmory(c, itemToNode);
             for (TechNode ore : TechTree.BY_ID.values()) {
                 if (ore.cat() != TechTree.MINERAI) continue;
                 try {
@@ -875,6 +963,18 @@ public final class UraniumTechTree {
                     }
                 } catch (RuntimeException ignored) {}
             }
+        }
+
+        // Recettes de l'etabli d'armurier (liste UraniumArmory.RECIPES), sans grille.
+        private static void addArmory(UraniumArmory.Craft c, Map<String, String> itemToNode) {
+            List<Ing> in = new ArrayList<>();
+            for (Ing i : c.in()) in.add(i.itemId().contains("#") ? new Ing(TAG_REP.get(i.itemId().substring(i.itemId().indexOf('#') + 1)), i.count()) : i);
+            Recipe made = new Recipe("Gunsmith Bench", "uranium:" + UraniumArmory.BENCH, in, c.count(), "Made at the Gunsmith Bench, from your inventory.");
+            String out = TechTree.full(c.item()), node = itemToNode.get(out);
+            BY_ITEM.computeIfAbsent(out, k -> new ArrayList<>()).add(made);
+            if (node == null) return;
+            BY_NODE.computeIfAbsent(node, k -> new ArrayList<>()).add(made);
+            for (Ing i : in) { String src = itemToNode.get(i.itemId()); if (src != null && !src.equals(node)) USED_IN.computeIfAbsent(src, k -> new LinkedHashSet<>()).add(node); }
         }
 
         // Recettes de la Faconneuse (grille 5x5) : une carte par machine ou utilitaire fabrique dedans.
@@ -4458,7 +4558,10 @@ public final class UraniumTechTree {
                 "st_controller", "st_cable", "st_drive", "st_cell", "st_terminal", "st_bus", "st_workbench", "st_wireless",
                 "st_pattern", "st_encoder", "st_assembler",
                 // 2026-12-22 : la Faconneuse
-                "shaper");
+                "shaper",
+                // 2026-12-26 : comment construire la turbine et les grandes machines, bloc par bloc ; etabli d'armurier
+                "tb_controller", "tb_casing", "tb_rotor", "tb_inlet", "tb_condenser", "tb_port", "tb_duct",
+                "mb_vault", "mb_core", "mb_cascade", "mb_rotor", "mb_foundry", "mb_electrode", "mb_casing", "mb_port", "ar_bench");
 
         static boolean hasPonder(TechNode n) { return n != null && MACHINES.contains(n.id()); }
 
@@ -4515,6 +4618,11 @@ public final class UraniumTechTree {
         private static Scene sceneFor(TechNode n) {
             switch (n.id()) {
                 case "shaper": return shaperScene();
+                case "tb_controller", "tb_casing", "tb_rotor", "tb_inlet", "tb_condenser", "tb_port", "tb_duct": return turbineScene();
+                case "mb_vault", "mb_core": return vaultScene();
+                case "mb_cascade", "mb_rotor": return cascadeScene();
+                case "mb_foundry", "mb_electrode", "mb_casing", "mb_port": return foundryScene();
+                case "ar_bench": return benchScene();
                 case "crusher": return crusherScene();
                 case "centrifuge": return centrifugeScene();
                 case "splitter": return splitterScene();
@@ -4969,6 +5077,97 @@ public final class UraniumTechTree {
             s.step("Small parts (plates, gears, coils, motors) are made in a normal crafting table. Click an ingredient in any recipe to see how to make it.")
                     .to("minecraft:crafting_table", "uranium:steel_gear", 1);
             return s;
+        }
+
+        // ---------- grandes machines : une couche de blocs, dessinee comme un plan (une ligne par rang, du devant vers le fond) ----------
+        private static String block(char c) {
+            return switch (c) {
+                case 'T' -> "turbine_casing"; case 'G' -> "turbine_glass"; case 'R' -> "turbine_rotor"; case 'I' -> "turbine_inlet"; case 'W' -> "turbine_condenser"; case 'Q' -> "turbine_power_port";
+                case 'C' -> "industrial_casing"; case 'P' -> "machine_port"; case 'D' -> "decay_core"; case 'S' -> "cascade_rotor"; case 'A' -> "arc_electrode"; case 'd' -> "steam_duct";
+                case '1' -> "vault_controller"; case '2' -> "cascade_controller"; case '3' -> "foundry_controller"; case '4' -> "turbine_controller";
+                default -> null;
+            };
+        }
+
+        /** Pose une couche a la hauteur y ; « . » = rien ici. Les blocs tombent l'un apres l'autre. */
+        private static Scene slab(Scene s, int y, String... rows) {
+            int k = 0;
+            for (Obj o : s.objs) if (o.step == s.steps.size() - 1) k++;
+            for (int z = 0; z < rows.length; z++) for (int x = 0; x < rows[z].length(); x++) {
+                String b = block(rows[z].charAt(x));
+                if (b != null) s.put(b, x, y, z, 0.07f * k++);
+            }
+            return s;
+        }
+
+        private static GuiSpec big(String over) { return new GuiSpec("crushergui", 176, 166, 82).over(over, -1, 0, 176, 176).energy(7, 20).arrow(85, 28); }
+
+        private static Scene turbineScene() {
+            Scene s = new Scene().step("The steam turbine turns reactor steam into about 1 000 FE/t. It is 3 wide, 3 high and 5 long. Start with the controller, in the center of the front face.").at(1, 2, 0);
+            slab(s, 2, ".4.");
+            slab(s.step("Lay the floor: 3 x 5 turbine casings, under the controller and behind it.").at(1, 1, 2), 1, "TTT", "TTT", "TTT", "TTT", "TTT");
+            slab(s.step("Three rotors in a line behind the controller, then the steam inlet in the middle of the back face.").at(1, 2, 3), 2, "...", ".R.", ".R.", ".R.", ".I.");
+            slab(s.step("Now the sides. Turbine glass can replace any casing: here it keeps the rotors in sight.").at(0, 2, 2), 2, "T.T", "G.G", "G.G", "G.G", "...");
+            slab(s.step("In place of two casings: a condenser, which needs water, and a power port, where the energy comes out. Without water the turbine runs at 35%.").at(2, 2, 4), 2, "...", "...", "...", "...", "W.Q");
+            slab(s.step("Close the roof. A bell rings: the turbine is complete. If it stays silent, right-click the controller: it names the missing block and marks its place.").at(1, 3, 2), 3, "TTT", "TTT", "TTT", "TTT", "TTT");
+            s.step("Link the steam inlet to the reactor with steam ducts, up to 256 of them.").at(1, 2, 6).put("steam_duct", 1, 2, 5, 0.1f).put("steam_duct", 1, 2, 6, 0.3f).put("reactor", 1, 2, 7, 0.5f)
+                    .flow("minecraft:white_wool", 3, 1f, 2.1f, 7f, 1f, 2.1f, 4f);
+            s.step("Last links: a water pump and coolant pipes to the condenser, cables from the power port to your network.").at(3, 2, 4)
+                    .put("waterpump", -2, 2, 4, 0.1f).pipe(-2, 2, 4, 0, 2, 4).cable(2, 2, 4, 4, 2, 4).put("battery", 4, 2, 4, 0.5f);
+            return s.step("One reactor feeds one turbine; one turbine takes the steam of two reactors. If the network is full, the turbine waits and the steam stays in the reactor.").at(1, 2, 2);
+        }
+
+        private static Scene vaultScene() {
+            Scene s = new Scene().step("The Decay Vault is a 3 x 3 x 3 generator that eats nuclear waste. The controller goes in the center of the front face.").at(1, 2, 0);
+            slab(s, 2, ".1.");
+            slab(s.step("Floor: nine industrial casings.").at(1, 1, 1), 1, "CCC", "CCC", "CCC");
+            slab(s.step("The decay core goes in the exact center, right behind the controller.").at(1, 2, 1), 2, "...", ".D.", "...");
+            slab(s.step("Close the sides with casings or turbine glass. In place of one casing, put a turbine power port: the current comes out there.").at(2, 2, 1), 2, "C.C", "G.Q", "CGC");
+            slab(s.step("Nine casings on top and the bell rings. If something is missing, right-click the controller: it lists the blocks and marks the first one.").at(1, 3, 1), 3, "CCC", "CCC", "CCC");
+            s.step("Cables against the power port carry the energy away.").at(4, 2, 1).cable(2, 2, 1, 4, 2, 1).put("battery", 4, 2, 1, 0.4f);
+            s.step("Open the controller. A spent fuel rod gives 320 FE/t for 5 minutes, fission waste 160 FE/t for 2 minutes, vitrified waste 200 FE/t for 5 minutes.")
+                    .gui(big("rc_m_vault").in(66, 37, "spentfuelrod", "Input: spent rod, fission waste or vitrified waste").out(126, 37, "lingotdeplomb", 1, "Output: lead, the end of the decay chain").note("Spent rods also make plutonium: choose what you need.").note("When the ports are full, the vault waits. Nothing is lost.").cycle(3f));
+            return s.step("It never stops, day or night, and needs no water. Hoppers against the controller fill it and take the lead out.").at(1, 2, 0);
+        }
+
+        private static Scene cascadeScene() {
+            Scene s = new Scene().step("The Enrichment Cascade is 3 wide, 4 high and 3 deep. The controller is on the front face, one block above the ground.").at(1, 2, 0);
+            slab(s, 2, ".2.");
+            slab(s.step("Floor: nine industrial casings.").at(1, 1, 1), 1, "CCC", "CCC", "CCC");
+            slab(slab(s.step("Two cascade rotors, one on the other, in the middle.").at(1, 3, 1), 2, "...", ".S.", "..."), 3, "...", ".S.", "...");
+            slab(slab(s.step("Walls on two levels. Glass shows the rotors. One casing becomes a machine energy port.").at(2, 2, 1), 2, "C.C", "G.P", "CCC"), 3, "CGC", "G.G", "CCC");
+            slab(s.step("Nine casings on top. The bell rings, the screen of the controller lights up.").at(1, 4, 1), 4, "CCC", "CCC", "CCC");
+            s.step("Feed the port with cables: 60 FE/t while it works.").at(4, 2, 1).put("battery", 4, 2, 1, 0.1f).cable(4, 2, 1, 2, 2, 1);
+            s.step("Insert uranium hexafluoride. One out of two comes out enriched, against one out of five in a single centrifuge. Depleted uranium always comes with it.")
+                    .gui(big("rc_m_cascade").in(66, 37, "hexa", "Input: uranium hexafluoride").outChance(126, 26, "enriched", 1, 0.5f, "Enriched uranium (50%)").out(126, 48, "depleted", 1, "Depleted uranium").note("Cycle: 8 seconds, 9 600 FE.").cycle(2.6f));
+            return s.step("Hoppers against the controller fill it and empty it. Right-click it at any time: if a block is missing, it says which one.").at(1, 2, 0);
+        }
+
+        private static Scene foundryScene() {
+            Scene s = new Scene().step("The Arc Foundry is 5 wide, 4 high and 3 deep. The controller is in the middle of the front face, one block above the ground.").at(2, 2, 0);
+            slab(s, 2, "..3..");
+            slab(s.step("Floor: fifteen industrial casings.").at(2, 1, 1), 1, "CCCCC", "CCCCC", "CCCCC");
+            slab(slab(s.step("Back and side walls. Leave the three blocks in the middle empty: the metal melts there.").at(2, 2, 1), 2, ".....", "C...P", "CCCCC"), 3, ".....", "C...C", "CCCCC");
+            slab(s.step("Three arc electrodes in a row, above the empty space.").at(2, 3, 1), 3, ".....", ".AAA.", ".....");
+            slab(slab(s.step("Front wall: casings, or turbine glass to watch the arc.").at(2, 3, 0), 2, "CG.GC"), 3, "CGGGC");
+            slab(s.step("Fifteen casings on top, and the foundry is complete. One of the casings must be a machine energy port: here, on the right.").at(2, 4, 1), 4, "CCCCC", "CCCCC", "CCCCC");
+            s.step("It is hungry: 90 to 200 FE/t. Link the port to a strong network, with a battery.").at(6, 2, 1).put("battery", 6, 2, 1, 0.1f).cable(6, 2, 1, 4, 2, 1);
+            s.step("4 iron ingots and 1 coal make 6 steel, instead of 4 at a crafting table. Raw iron works too, and rusted metal from the ruins becomes steel again.")
+                    .gui(big("rc_m_foundry").in(66, 26, "minecraft:iron_ingot", "Metal: iron, raw iron, rusted metal or steel").in(66, 48, "minecraft:coal", "Additive: coal, or a thorium ingot").out(126, 37, "steel", 6, "Steel, or ordnance steel").note("3 steel + 1 thorium ingot = 4 ordnance steel.").note("Cycle: 6 to 12 seconds.").cycle(2.8f));
+            return s.step("Hoppers against the controller fill it and empty it. Right-click it: if a block is missing, or if the space under the electrodes is not empty, it says so.").at(2, 2, 0);
+        }
+
+        private static Scene benchScene() {
+            Scene s = new Scene().step("The gunsmith bench makes every weapon, its ammunition, its attachments and its paint. It needs no energy.").at(1, 1, 1).put("gunsmith_bench", 1, 1, 1);
+            GuiSpec gs = new GuiSpec("gunsmith_gui", 330, 204, 204).view(2, 2, 328, 202).cycle(3f);
+            gs.titled = true;
+            gs.out(158, 32, "ak47", 1, "The weapon").in(154, 90, "receiver", "Ingredients, taken from your inventory").in(154, 107, "rifled_barrel", "Green: you have enough. Red: you do not.").in(154, 124, "steel_plate", "Click any ingredient in the tech tree to see how to make it");
+            gs.btn(154, 174, 74, 16, "Craft", "Makes one").btn(234, 174, 74, 16, "Craft 5", "Makes several at once").note("Tabs: weapons, ammo, attachments, materials, paint kits.");
+            s.step("Pick a tab, then an item. The bench takes the ingredients straight from your inventory.").gui(gs);
+            s.step("Weapons need three parts: ordnance steel hardened with thorium, a rifled barrel and a receiver. Make them first, in the Materials tab.").at(1, 1, 1)
+                    .flow("ordnance_steel", 2, 3f, 1.6f, 1f, 1f, 1.9f, 1f).flow("rifled_barrel", 2, 1f, 1.6f, 3f, 1f, 1.9f, 1f);
+            s.step("With a weapon in hand, press V to fit an optic, a muzzle, a magazine, a grip, a stock, a module or a paint kit. Press X to look at it.").at(1, 1, 1).flow("marksman_scope", 1, 3f, 1.6f, 1f, 1f, 1.9f, 1f);
+            return s.step("The mini-bosses of the Wasteland each drop a part found nowhere else. Bring it here to make their weapon.").at(1, 1, 1).flow("warden_rotor", 1, 3f, 1.6f, 1f, 1f, 1.9f, 1f).flow("vitrified_lens", 1, 1f, 1.6f, 3f, 1f, 1.9f, 1f);
         }
 
         private static Scene crusherScene() {

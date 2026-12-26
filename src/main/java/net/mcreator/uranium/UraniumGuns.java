@@ -12,6 +12,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
@@ -28,7 +29,12 @@ public final class UraniumGuns {
         CHAIN,  // la decharge saute sur 3 creatures voisines
         BLAST,  // explose (aucun bloc casse)
         PLASMA, // brule et rend visible
-        RAIL    // traverse tout, avec un long rayon
+        RAIL,   // traverse tout, avec un long rayon
+        GUST,   // repousse la cible
+        SILENT, // double les degats sur une creature qui n'a pas de cible
+        PRISM,  // le rayon se divise vers 3 creatures en vue du point touche
+        FLAME,  // laitier en fusion : courte portee, touche 3 creatures, brule et ralentit
+        SPORE   // nuage empoisonne la ou le projectile tombe
     }
 
     /** Un boss encaisse mieux les balles, et elles entament peu sa posture : sinon une arme automatique le met a terre en 2 secondes. */
@@ -50,8 +56,15 @@ public final class UraniumGuns {
 
     private record Target(Entity e, Vec3 at, double d) {}
 
+    /** Optique vitrifiee : la creature visee brille, meme derriere un mur. */
+    public static void mark(ServerLevel l, ServerPlayer p) {
+        Vec3 from = p.getEyePosition(), to = from.add(p.getLookAngle().scale(80));
+        l.getEntitiesOfClass(LivingEntity.class, new AABB(from, to).inflate(2), e -> e != p && e.isAlive() && e.getBoundingBox().inflate(0.6).clip(from, to).isPresent()).stream()
+                .min(Comparator.comparingDouble(e -> e.distanceToSqr(p))).ifPresent(e -> e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 40, 0, false, false), p));
+    }
+
     /** Un projectile. « aim » : l'arme est a l'oeil, le rayon part donc du centre de l'ecran. */
-    public static void shoot(ServerLevel l, ServerPlayer p, double spread, double range, float dmg, Effect fx, int color, boolean aim) {
+    public static void shoot(ServerLevel l, ServerPlayer p, double spread, double range, float dmg, Effect fx, int color, boolean aim, boolean isotope) {
         var r = p.getRandom();
         Vec3 from = p.getEyePosition(), look = p.getLookAngle();
         Vec3 dir = look.add(r.nextGaussian() * spread / 2, r.nextGaussian() * spread / 2, r.nextGaussian() * spread / 2).normalize(), to = from.add(dir.scale(range));
@@ -65,17 +78,24 @@ public final class UraniumGuns {
             if (at != null) hits.add(new Target(e, at, at.distanceToSqr(from)));
         }
         hits.sort(Comparator.comparingDouble(Target::d));
-        int max = fx == Effect.RAIL ? 12 : fx == Effect.PIERCE ? 4 : 1;
+        int max = fx == Effect.RAIL ? 12 : fx == Effect.PIERCE ? 4 : fx == Effect.FLAME ? 3 : 1;
         if (hits.size() > max) hits = hits.subList(0, max);
         if (max == 1 && !hits.isEmpty()) to = hits.getFirst().at;
         float d = dmg;
         for (Target t : hits) {
-            hit(l, p, t.e, d);
+            boolean unaware = fx == Effect.SILENT && t.e instanceof Mob m && m.getTarget() == null;
+            boolean hurt = hit(l, p, t.e, unaware ? d * 2 : d);
+            if (unaware && hurt) l.sendParticles(ParticleTypes.ENCHANTED_HIT, t.at.x, t.at.y, t.at.z, 12, 0.2, 0.2, 0.2, 0.2);
+            if (hurt && t.e instanceof LivingEntity x) {
+                if (isotope) { x.addEffect(new MobEffectInstance(MobEffects.WITHER, 80, 1), p); UraniumBosses.parts(l, UraniumBosses.dust(0x9DFF2E, 1), t.at, 5, 0.15, 0); }
+                if (fx == Effect.GUST && !UraniumBosses.isBoss(x)) { x.push(dir.x * 0.45, 0.08, dir.z * 0.45); x.hurtMarked = true; }
+                if (fx == Effect.FLAME) { x.igniteForSeconds(5); x.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 1), p); }
+            }
             d *= 0.8f; // un peu moins a chaque creature traversee
             l.sendParticles(ParticleTypes.CRIT, t.at.x, t.at.y, t.at.z, 6, 0.1, 0.1, 0.1, 0.1);
         }
         if (wall && (hits.isEmpty() || max > 1)) l.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, l.getBlockState(block.getBlockPos())), to.x, to.y, to.z, 8, 0.05, 0.05, 0.05, 0.05);
-        if (fx == Effect.NONE) return;
+        if (fx == Effect.NONE || fx == Effect.SILENT) return;
         Vec3 side = look.cross(new Vec3(0, 1, 0)).normalize(), muzzle = from.add(look.scale(1.5)).add(side.scale(aim ? 0 : 0.28)).add(0, aim ? -0.12 : -0.22, 0), v = to.subtract(muzzle);
         LivingEntity first = !hits.isEmpty() && hits.getFirst().e instanceof LivingEntity x ? x : null;
         switch (fx) {
@@ -128,6 +148,36 @@ public final class UraniumGuns {
                     e.push(u.x, 0.3, u.z);
                     e.hurtMarked = true;
                 }
+            }
+            case GUST -> l.sendParticles(ParticleTypes.CLOUD, muzzle.x, muzzle.y, muzzle.z, 0, dir.x, dir.y, dir.z, 0.9);
+            case FLAME -> {
+                for (int i = 0; i < 7; i++) { Vec3 q = dir.add((r.nextDouble() - 0.5) * 0.3, (r.nextDouble() - 0.5) * 0.24, (r.nextDouble() - 0.5) * 0.3); l.sendParticles(ParticleTypes.FLAME, muzzle.x, muzzle.y, muzzle.z, 0, q.x, q.y, q.z, 0.45 + r.nextDouble() * 0.3); }
+                l.sendParticles(ParticleTypes.LAVA, to.x, to.y, to.z, 1, 0.1, 0.1, 0.1, 0);
+            }
+            case PRISM -> {
+                UraniumBosses.fx(l, UraniumBosses.BEAM, muzzle, v.x, v.y, v.z, 9 << 8 | 5, color);
+                UraniumBosses.fx(l, UraniumBosses.SPHERE, to, 0.1, 0.9, 0, 7, color);
+                Vec3 o = to.subtract(dir.scale(0.3));
+                l.getEntitiesOfClass(LivingEntity.class, new AABB(o, o).inflate(9), e -> e != first && e.isAlive() && !friend(p, e) && !(e instanceof net.minecraft.world.entity.player.Player)).stream()
+                        .filter(e -> l.clip(new ClipContext(o, e.position().add(0, e.getBbHeight() * 0.5, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p)).getType() == HitResult.Type.MISS)
+                        .sorted(Comparator.comparingDouble(e -> e.position().distanceToSqr(o))).limit(3).toList().forEach(e -> {
+                            Vec3 w = e.position().add(0, e.getBbHeight() * 0.5, 0).subtract(o);
+                            UraniumBosses.fx(l, UraniumBosses.BEAM, o, w.x, w.y, w.z, 6 << 8 | 7, color);
+                            hit(l, p, e, dmg * 0.6f);
+                        });
+            }
+            case SPORE -> {
+                Vec3 c = to.subtract(dir.scale(0.3));
+                var cloud = new net.minecraft.world.entity.AreaEffectCloud(l, c.x, UraniumBosses.ground(l, c.x, c.y, c.z), c.z);
+                cloud.setOwner(p);
+                cloud.setRadius(3.4f);
+                cloud.setDuration(140);
+                cloud.setWaitTime(4);
+                cloud.setRadiusPerTick(-0.008f);
+                cloud.setPotionContents(new net.minecraft.world.item.alchemy.PotionContents(java.util.Optional.empty(), java.util.Optional.of(color), List.of(new MobEffectInstance(MobEffects.POISON, 100, 1), new MobEffectInstance(MobEffects.WITHER, 60, 0), new MobEffectInstance(MobEffects.SLOWNESS, 60, 1)), java.util.Optional.empty()));
+                l.addFreshEntity(cloud);
+                UraniumBosses.fx(l, UraniumBosses.CLOUD, new Vec3(cloud.getX(), cloud.getY() + 0.05, cloud.getZ()), 3.2, 0, 0, 140, color);
+                UraniumBosses.sound(l, c, "entity.puffer_fish.blow_out", 1.6f, 0.6f);
             }
             default -> {}
         }

@@ -97,7 +97,7 @@
     "rarity": "COMMON",
     "immuneToFire": false,
     "creativeTabs": [
-      "CUSTOM:Uraniumcreativetab"
+      "CUSTOM:Machinescreativetab"
     ],
     "destroyTool": "pickaxe",
     "customDrop": "",

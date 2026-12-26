@@ -1,10 +1,8 @@
 package net.mcreator.uranium;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
@@ -60,7 +58,7 @@ import net.minecraft.world.phys.Vec3;
  *  - Les salles sont dans la dimension vide « uranium:boss_arena » (2 fichiers JSON hors MCreator : dimension et dimension_type).
  *    Elles sont reconstruites a neuf a chaque combat, couche par couche, pendant les 4 s du rituel. Plusieurs groupes peuvent
  *    se battre en meme temps : chacun a son emplacement (SLOTS), a 256 blocs des autres.
- *  - Victoire : une lumiere s'ouvre a l'entree de la salle, elle ramene chacun la ou il etait.
+ *  - Victoire : un portail s'ouvre a l'entree de la salle (UraniumBossPortal), il ramene chacun la ou il etait.
  *  - Mort : les affaires et l'experience tombent la ou le joueur se tenait avant de partir. Tous morts : le boss s'en va et
  *    l'objet d'invocation revient au meme endroit.
  *  - Rufus a deja son arene (UraniumGroundZero) ; il utilise seulement le meme rayon PARTY.
@@ -166,7 +164,6 @@ public final class UraniumArenas {
         final Vec3 spot, c;
         final long seed;
         final Set<UUID> party = new HashSet<>();
-        final Map<UUID, Integer> leaving = new HashMap<>();
         Stage stage = Stage.RITUAL;
         int t, layer = LOW, lonely, openAt;
         /** Decor : 0 = calme, 1 = phase 2, 2 = derniere forme (le plafond s'ouvre). wave : rayon atteint par le changement (< 0 : rien en cours). */
@@ -383,27 +380,7 @@ public final class UraniumArenas {
         void open(ServerLevel a) {
             List<ServerPlayer> in = inside(a);
             if (in.stream().noneMatch(LivingEntity::isAlive) && t > openAt) { sweep(a); go(Stage.DONE); return; }
-            if (t < openAt) return;
-            Vec3 gate = c.add(ENTRY);
-            int k = t - openAt;
-            if (k == 0) {
-                UraniumBosses.fx(a, UraniumBosses.RING, gate, 0.5, 9, 1.4, 16, room.color);
-                UraniumBosses.sound(a, gate, "block.beacon.activate", 3, 1);
-            }
-            if (k % 40 == 0) {
-                UraniumBosses.fx(a, UraniumBosses.ANCHOR, gate, 1.8, 0, 0, 46, room.color);
-                UraniumBosses.fx(a, UraniumBosses.PILLAR, gate, 0.5, 14, 0, 46, room.color);
-            }
-            if (k % 200 == 0) for (ServerPlayer p : in) say(p, "The way back is open. Stand in the light to leave.", ChatFormatting.GREEN);
-            for (ServerPlayer p : in) {
-                boolean on = p.isAlive() && !p.isSpectator() && p.position().subtract(gate).horizontalDistance() < 1.8 && Math.abs(p.getY() - gate.y) < 3;
-                if (!on) { leaving.remove(p.getUUID()); continue; }
-                // deja debout a cet endroit quand la lumiere s'ouvre : 12 s, le temps d'aller ramasser le butin
-                int left = leaving.getOrDefault(p.getUUID(), k == 0 ? 241 : 51) - 1;
-                leaving.put(p.getUUID(), left);
-                if (left % 20 == 0 && left > 0) say(p, "Leaving in " + left / 20 + "... (step out to stay)", ChatFormatting.GREEN);
-                if (left <= 0) { leaving.remove(p.getUUID()); home(p); }
-            }
+            if (t == Math.max(1, openAt)) UraniumBossPortal.open(a, c.add(ENTRY), 180, room.color, room.ordinal(), () -> stage == Stage.OPEN, UraniumArenas::home);
         }
 
         /** Personne ne sort de la salle avant la fin (perle, chute, coup du boss). */

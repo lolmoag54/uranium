@@ -11,7 +11,9 @@
     "animations": [],
     "name": "Engravedsilicon",
     "rarity": "COMMON",
-    "creativeTabs": [],
+    "creativeTabs": [
+      "CUSTOM:Metalscreativetab"
+    ],
     "stackSize": 64,
     "enchantability": 0,
     "useDuration": 0,

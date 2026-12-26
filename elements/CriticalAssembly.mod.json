@@ -54,7 +54,7 @@
     "rarity": "COMMON",
     "immuneToFire": true,
     "creativeTabs": [
-      "CUSTOM:Uraniumcreativetab"
+      "CUSTOM:Bossescreativetab"
     ],
     "destroyTool": "pickaxe",
     "customDrop": "",

@@ -165,8 +165,25 @@ public final class UraniumBiomes {
             for (StructureStart s : m.startsForStructure(new ChunkPos(cx >> 4, cz >> 4), q -> true)) {
                 Identifier id = reg.getKey(s.getStructure());
                 if (id == null || !id.getNamespace().equals(MODID)) continue;
-                for (StructurePiece q : s.getPieces()) { built.add(q.getBoundingBox().inflatedBy(4)); if (!SUNK.contains(id.getPath())) support(q.getBoundingBox(), FLOOR.getOrDefault(id.getPath(), 0)); }
+                for (StructurePiece q : s.getPieces()) { built.add(q.getBoundingBox().inflatedBy(4)); if (!SUNK.contains(id.getPath())) support(q.getBoundingBox(), FLOOR.getOrDefault(id.getPath(), 0)); if (id.getPath().equals("waste_repository")) shaft(q.getBoundingBox()); }
             }
+        }
+
+        /** puits d'acces du depot enterre : echelle de la galerie (5 blocs du coin, libre dans les 4 rotations) jusqu'a la surface */
+        void shaft(BoundingBox b) {
+            int x = b.minX() + 5, z = b.minZ() + 5;
+            if ((x & ~15) != cx || (z & ~15) != cz) return;
+            int s = (x & 15) < 8 ? 1 : -1, t = top(x, z); // s : cote du mur porteur, toujours dans ce troncon
+            Direction f = s > 0 ? Direction.WEST : Direction.EAST;
+            BlockState rung = Blocks.LADDER.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, f), hazard = mod("hazard_concrete");
+            boolean wet = !at(x, t, z).getFluidState().isEmpty();
+            for (int y = b.minY() + 1; y <= t + 1; y++) {
+                if (y < b.maxY()) put(x + s, y, z, OLD);
+                else for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) if (i != 0 || j != 0) put(x + i, y, z + j, y > t ? hazard : i == -s && j == 0 && y % 10 == 0 ? Blocks.SEA_LANTERN.defaultBlockState() : OLD);
+                put(x, y, z, y <= t ? rung : Blocks.SPRUCE_TRAPDOOR.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, f).setValue(BlockStateProperties.HALF, net.minecraft.world.level.block.state.properties.Half.TOP));
+            }
+            if (wet) put(x - 2 * s, t, z, OLD); // marche pour sortir de l'eau
+            for (int y = t + 2; y <= t + 5; y++) put(x + s, y, z + 1, y < t + 5 ? RUST : LAMP); // balise visible de loin
         }
 
         /** hauteur du sol dans les structures qui ont un sous-sol ; doit suivre « start_height » de leur fichier JSON */

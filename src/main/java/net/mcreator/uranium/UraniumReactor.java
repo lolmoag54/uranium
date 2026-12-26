@@ -132,7 +132,7 @@ public final class UraniumReactor {
 
     // ================================================================== suivi des blocs qui travaillent
     static final Set<String> TRACKED = Set.of("reactor", "turbine_controller", "turbine_condenser", "turbine_power_port", "reactor_alarm", "waste_cask",
-            "decontamination_shower");
+            "decontamination_shower", "vault_controller", "cascade_controller", "foundry_controller", "machine_port"); // les quatre derniers : UraniumMultiblocks
 
     record Pending(Level level, ChunkPos pos) {}
 
@@ -190,6 +190,7 @@ public final class UraniumReactor {
             if (known != null && l.getGameTime() % 20 == 0) known.keySet().removeIf(p -> !tracked(l, "turbine_controller").contains(p));
             if (l.getGameTime() % 10 == 0) for (BlockPos p : live(l, "reactor_alarm")) alarmTick(l, p);
             UraniumNuclear.tick(l);
+            UraniumMultiblocks.tick(l);
         }
     }
 
@@ -676,7 +677,7 @@ public final class UraniumReactor {
     }
 
     /** Montre au joueur l'endroit ou il manque un bloc. */
-    private static void mark(ServerLevel l, ServerPlayer p, BlockPos at) {
+    static void mark(ServerLevel l, ServerPlayer p, BlockPos at) {
         DustParticleOptions dust = new DustParticleOptions(0xFFB020, 1.2f);
         for (int i = 0; i <= 8; i++) for (int a = 0; a < 2; a++) for (int b = 0; b < 2; b++) {
             double k = i / 8.0;
