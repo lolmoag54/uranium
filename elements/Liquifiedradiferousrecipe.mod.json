@@ -11,7 +11,7 @@
     "cookingTime": 200,
     "craftingBookCategory": "MISC",
     "recipeShapeless": false,
-    "brewingInputStack": "CUSTOM:Watervial",
+    "brewingInputStack": "CUSTOM:SterilizedWaterVial",
     "brewingIngredientStack": "CUSTOM:Radiferousconcentrate",
     "brewingReturnStack": "CUSTOM:LiquifiedRadiferouscencentrate",
     "name": "liquifiedradiferousrecipe",

@@ -21,6 +21,8 @@ public class RcciputickProcedure {
 			PoudreradiferecraftProcedure.execute(world, x, y, z);
 		} else if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).copy()).getItem() == Blocks.SAND.asItem() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).getCount() <= 63) {
 			SiliciumcraftProcedure.execute(world, x, y, z);
+		} else if ((itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).copy()).getItem() == UraniumModItems.RADIFEROUSCAPSULEANALYSED.get() && itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0).getCount() <= 63) {
+			RadiumbrutcraftProcedure.execute(world, x, y, z);
 		} else {
 			{
 				int _value = 0;

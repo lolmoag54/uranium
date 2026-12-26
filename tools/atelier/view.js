@@ -34,7 +34,7 @@ function mobQuads(parts, tex, pose = {}) {
     const a = pose[p.name] || {}, r = p.rot.map((d, i) => d + (a.rot?.[i] || 0)), o = p.off.map((d, i) => d + (a.pos ? (i === 1 ? -a.pos[i] : a.pos[i]) : 0));
     M[p.name] = [T(...o), rot('z', r[2]), rot('y', r[1]), rot('x', r[0]), S(...(a.scale || [1, 1, 1]))].reduce(mulM, p.parent ? M[p.parent] : S(1, -1, -1));
     for (const b of p.boxes) {
-      const [x, y, z] = b.p, [w, h, d] = b.s, [u, v] = b.uv, P = (i, j, k) => ap(M[p.name], [x + w * i, y + h * j, z + d * k]), f = (uv, ...c) => out.push({ v: c.map(q => P(...q)), uv: uv.map(n => n * 2), tex });
+      const g = b.g || 0, [x, y, z] = b.p, [w, h, d] = b.s, [u, v] = b.uv, P = (i, j, k) => ap(M[p.name], [x - g + (w + 2 * g) * i, y - g + (h + 2 * g) * j, z - g + (d + 2 * g) * k]), f = (uv, ...c) => out.push({ v: c.map(q => P(...q)), uv: uv.map(n => n * 2), tex });
       f([u + d, v + d, u + d + w, v + d + h], [1, 0, 0], [0, 0, 0], [0, 1, 0], [1, 1, 0]); f([u + 2 * d + w, v + d, u + 2 * d + 2 * w, v + d + h], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]);
       f([u, v + d, u + d, v + d + h], [1, 0, 1], [1, 0, 0], [1, 1, 0], [1, 1, 1]); f([u + d + w, v + d, u + 2 * d + w, v + d + h], [0, 0, 0], [0, 0, 1], [0, 1, 1], [0, 1, 0]);
       f([u + d, v, u + d + w, v + d], [1, 0, 1], [0, 0, 1], [0, 0, 0], [1, 0, 0]); f([u + d + w, v, u + d + 2 * w, v + d], [1, 1, 0], [0, 1, 0], [0, 1, 1], [1, 1, 1]);

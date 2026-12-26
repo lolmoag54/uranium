@@ -26,6 +26,16 @@ import java.util.function.Function;
 @EventBusSubscriber
 public class UraniumModItems {
 	public static final DeferredRegister.Items REGISTRY = DeferredRegister.createItems(UraniumMod.MODID);
+	public static final DeferredItem<Item> RADIUMELECTROLYZER;
+	public static final DeferredItem<Item> RADIUM_ARMOR_HELMET;
+	public static final DeferredItem<Item> RADIUM_ARMOR_CHESTPLATE;
+	public static final DeferredItem<Item> RADIUM_ARMOR_LEGGINGS;
+	public static final DeferredItem<Item> RADIUM_ARMOR_BOOTS;
+	public static final DeferredItem<Item> RADIUM_HOE;
+	public static final DeferredItem<Item> RADIUM_SHOVEL;
+	public static final DeferredItem<Item> RADIUM_SWORD;
+	public static final DeferredItem<Item> RADIUM_AXE;
+	public static final DeferredItem<Item> RADIUM_PICKAXE;
 	public static final DeferredItem<Item> FOUNDRY_CONTROLLER;
 	public static final DeferredItem<Item> CASCADE_CONTROLLER;
 	public static final DeferredItem<Item> VAULT_CONTROLLER;
@@ -442,6 +452,16 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> WINGS_OF_URIEL;
 	public static final DeferredItem<Item> TRINITITE;
 	static {
+		RADIUMELECTROLYZER = block(UraniumModBlocks.RADIUMELECTROLYZER);
+		RADIUM_ARMOR_HELMET = register("radium_armor_helmet", RadiumArmorItem.Helmet::new);
+		RADIUM_ARMOR_CHESTPLATE = register("radium_armor_chestplate", RadiumArmorItem.Chestplate::new);
+		RADIUM_ARMOR_LEGGINGS = register("radium_armor_leggings", RadiumArmorItem.Leggings::new);
+		RADIUM_ARMOR_BOOTS = register("radium_armor_boots", RadiumArmorItem.Boots::new);
+		RADIUM_HOE = register("radium_hoe", RadiumHoeItem::new);
+		RADIUM_SHOVEL = register("radium_shovel", RadiumShovelItem::new);
+		RADIUM_SWORD = register("radium_sword", RadiumSwordItem::new);
+		RADIUM_AXE = register("radium_axe", RadiumAxeItem::new);
+		RADIUM_PICKAXE = register("radium_pickaxe", RadiumPickaxeItem::new);
 		FOUNDRY_CONTROLLER = register("foundry_controller", FoundryControllerBlock.Item::new);
 		CASCADE_CONTROLLER = register("cascade_controller", CascadeControllerBlock.Item::new);
 		VAULT_CONTROLLER = register("vault_controller", VaultControllerBlock.Item::new);

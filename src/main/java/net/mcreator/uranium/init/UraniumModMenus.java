@@ -24,6 +24,7 @@ import java.util.Map;
 
 public class UraniumModMenus {
 	public static final DeferredRegister<MenuType<?>> REGISTRY = DeferredRegister.create(Registries.MENU, UraniumMod.MODID);
+	public static final DeferredHolder<MenuType<?>, MenuType<RadiumelectrolyzerguiMenu>> RADIUMELECTROLYZERGUI = REGISTRY.register("radiumelectrolyzergui", () -> IMenuTypeExtension.create(RadiumelectrolyzerguiMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<VitrifierguiMenu>> VITRIFIERGUI = REGISTRY.register("vitrifiergui", () -> IMenuTypeExtension.create(VitrifierguiMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<EncapsulatingunitguiMenu>> ENCAPSULATINGUNITGUI = REGISTRY.register("encapsulatingunitgui", () -> IMenuTypeExtension.create(EncapsulatingunitguiMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<XRFanalyserguiMenu>> XR_FANALYSERGUI = REGISTRY.register("xr_fanalysergui", () -> IMenuTypeExtension.create(XRFanalyserguiMenu::new));

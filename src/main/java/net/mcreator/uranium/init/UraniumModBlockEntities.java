@@ -22,6 +22,7 @@ import net.mcreator.uranium.UraniumMod;
 @EventBusSubscriber
 public class UraniumModBlockEntities {
 	public static final DeferredRegister<BlockEntityType<?>> REGISTRY = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, UraniumMod.MODID);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadiumelectrolyzerBlockEntity>> RADIUMELECTROLYZER = register("radiumelectrolyzer", UraniumModBlocks.RADIUMELECTROLYZER, RadiumelectrolyzerBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FoundryControllerBlockEntity>> FOUNDRY_CONTROLLER = register("foundry_controller", UraniumModBlocks.FOUNDRY_CONTROLLER, FoundryControllerBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CascadeControllerBlockEntity>> CASCADE_CONTROLLER = register("cascade_controller", UraniumModBlocks.CASCADE_CONTROLLER, CascadeControllerBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<VaultControllerBlockEntity>> VAULT_CONTROLLER = register("vault_controller", UraniumModBlocks.VAULT_CONTROLLER, VaultControllerBlockEntity::new);
@@ -124,6 +125,8 @@ public class UraniumModBlockEntities {
 
 	@SubscribeEvent
 	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+		event.registerBlockEntity(Capabilities.Item.BLOCK, RADIUMELECTROLYZER.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, RADIUMELECTROLYZER.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, FOUNDRY_CONTROLLER.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CASCADE_CONTROLLER.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, VAULT_CONTROLLER.get(), WorldlyContainerWrapper::new);

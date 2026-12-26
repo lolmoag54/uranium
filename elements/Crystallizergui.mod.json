@@ -16,7 +16,7 @@
           "sprite": "rc_m_xtal.png",
           "spritesCount": 1,
           "spriteIndex": {
-            "fixedValue": 0.0
+            "fixedValue": 0
           },
           "x": 126,
           "y": 38,
@@ -32,7 +32,7 @@
           },
           "color": {
             "value": -3550246,
-            "falpha": 0.0
+            "falpha": 0
           },
           "hasShadow": false,
           "x": 133,
@@ -46,7 +46,7 @@
           "sprite": "rc_bar_energy.png",
           "spritesCount": 21,
           "spriteIndex": {
-            "fixedValue": 0.0,
+            "fixedValue": 0,
             "name": "Rcsplitpower"
           },
           "x": 133,
@@ -63,7 +63,7 @@
           },
           "color": {
             "value": -3550246,
-            "falpha": 0.0
+            "falpha": 0
           },
           "hasShadow": false,
           "x": 134,
@@ -95,11 +95,11 @@
         "data": {
           "name": "label_in0",
           "text": {
-            "fixedValue": "Vial"
+            "fixedValue": "Base"
           },
           "color": {
             "value": -3550246,
-            "falpha": 0.0
+            "falpha": 0
           },
           "hasShadow": false,
           "x": 159,
@@ -131,15 +131,15 @@
         "data": {
           "name": "label_in1",
           "text": {
-            "fixedValue": "powder"
+            "fixedValue": "Radiferous concentrate"
           },
           "color": {
             "value": -3550246,
-            "falpha": 0.0
+            "falpha": 0
           },
           "hasShadow": false,
-          "x": 151,
-          "y": 88,
+          "x": 166,
+          "y": 107,
           "locked": false
         }
       },
@@ -149,7 +149,7 @@
           "sprite": "rc_arrow.png",
           "spritesCount": 9,
           "spriteIndex": {
-            "fixedValue": 0.0,
+            "fixedValue": 0,
             "name": "Rcxtalprogress"
           },
           "x": 211,

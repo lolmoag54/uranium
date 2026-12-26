@@ -1,6 +1,379 @@
 {
   "mod_elements": [
     {
+      "name": "Isolatedradiumrecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "isolatedradiumrecipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/isolatedradiumrecipe.json"
+        ]
+      },
+      "path": "~/minerais/Radium"
+    },
+    {
+      "name": "Radiumelectrolyzer",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radiumelectrolyzer",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/RadiumelectrolyzerBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/RadiumelectrolyzerBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/radiumelectrolyzer.json",
+          "src/main/resources/data/uranium/loot_table/blocks/radiumelectrolyzer.json",
+          "src/main/resources/assets/uranium/items/radiumelectrolyzer.json",
+          "src/main/resources/assets/uranium/models/item/radiumelectrolyzer.json",
+          "src/main/resources/assets/uranium/models/block/radiumelectrolyzer.json"
+        ]
+      },
+      "path": "~/machines/radium electrolyzer"
+    },
+    {
+      "name": "Radiumelectrolyzergui",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radiumelectrolyzergui",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/world/inventory/RadiumelectrolyzerguiMenu.java",
+          "src/main/java/net/mcreator/uranium/client/gui/RadiumelectrolyzerguiScreen.java"
+        ]
+      },
+      "path": "~/machines/radium electrolyzer"
+    },
+    {
+      "name": "Radiumelectrolyzerprogress",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radiumelectrolyzerprogress",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/RadiumelectrolyzerprogressProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "number"
+      },
+      "path": "~/machines/radium electrolyzer"
+    },
+    {
+      "name": "Radiumelectrolyzertick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radiumelectrolyzertick",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/RadiumelectrolyzertickProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ]
+      },
+      "path": "~/machines/radium electrolyzer"
+    },
+    {
+      "name": "SterilizedWaterVialSmelting",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "sterilized_water_vial_smelting",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/sterilized_water_vial_smelting.json"
+        ]
+      },
+      "path": "~/minerais/Radium"
+    },
+    {
+      "name": "Radiumbrutcraft",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radiumbrutcraft",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/procedures/RadiumbrutcraftProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ]
+      },
+      "path": "~/machines/cipu"
+    },
+    {
+      "name": "RadiumArmor",
+      "type": "armor",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_armor",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/RadiumArmorItem.java",
+          "src/main/java/net/mcreator/uranium/client/renderer/item/RadiumArmorArmor.java",
+          "src/main/resources/assets/uranium/equipment/radium_armor.json",
+          "src/main/resources/assets/uranium/items/radium_armor_helmet.json",
+          "src/main/resources/assets/uranium/models/item/radium_armor_helmet.json",
+          "src/main/resources/assets/uranium/items/radium_armor_chestplate.json",
+          "src/main/resources/assets/uranium/models/item/radium_armor_chestplate.json",
+          "src/main/resources/assets/uranium/items/radium_armor_leggings.json",
+          "src/main/resources/assets/uranium/models/item/radium_armor_leggings.json",
+          "src/main/resources/assets/uranium/items/radium_armor_boots.json",
+          "src/main/resources/assets/uranium/models/item/radium_armor_boots.json"
+        ]
+      },
+      "path": "~/minerais/Radium/armor"
+    },
+    {
+      "name": "RadiumArmorBootsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_armor_boots_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/radium_armor_boots_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Radium/armor"
+    },
+    {
+      "name": "RadiumArmorLeggingsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_armor_leggings_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/radium_armor_leggings_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Radium/armor"
+    },
+    {
+      "name": "RadiumArmorBodyRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_armor_body_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/radium_armor_body_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Radium/armor"
+    },
+    {
+      "name": "RadiumArmorHelmetRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_armor_helmet_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/radium_armor_helmet_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Radium/armor"
+    },
+    {
+      "name": "RadiumHoeRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_hoe_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/radium_hoe_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Radium/armor"
+    },
+    {
+      "name": "RadiumHoe",
+      "type": "tool",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_hoe",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/RadiumHoeItem.java",
+          "src/main/resources/assets/uranium/models/item/radium_hoe.json",
+          "src/main/resources/assets/uranium/models/item/radium_hoe_gui.json",
+          "src/main/resources/assets/uranium/items/radium_hoe.json"
+        ]
+      },
+      "path": "~/minerais/Radium/armor"
+    },
+    {
+      "name": "RadiumShovelRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_shovel_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/radium_shovel_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Radium/armor"
+    },
+    {
+      "name": "RadiumShovel",
+      "type": "tool",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_shovel",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/RadiumShovelItem.java",
+          "src/main/resources/assets/uranium/models/item/radium_shovel.json",
+          "src/main/resources/assets/uranium/models/item/radium_shovel_gui.json",
+          "src/main/resources/assets/uranium/items/radium_shovel.json"
+        ]
+      },
+      "path": "~/minerais/Radium/armor"
+    },
+    {
+      "name": "RadiumSwordRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_sword_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/radium_sword_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Radium/armor"
+    },
+    {
+      "name": "RadiumSword",
+      "type": "tool",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_sword",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/RadiumSwordItem.java",
+          "src/main/resources/assets/uranium/models/item/radium_sword.json",
+          "src/main/resources/assets/uranium/models/item/radium_sword_gui.json",
+          "src/main/resources/assets/uranium/items/radium_sword.json"
+        ]
+      },
+      "path": "~/minerais/Radium/armor"
+    },
+    {
+      "name": "RadiumAxeRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_axe_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/radium_axe_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Radium/armor"
+    },
+    {
+      "name": "RadiumAxe",
+      "type": "tool",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_axe",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/RadiumAxeItem.java",
+          "src/main/resources/assets/uranium/models/item/radium_axe.json",
+          "src/main/resources/assets/uranium/models/item/radium_axe_gui.json",
+          "src/main/resources/assets/uranium/items/radium_axe.json"
+        ]
+      },
+      "path": "~/minerais/Radium/armor"
+    },
+    {
+      "name": "RadiumPickaxeRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_pickaxe_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/radium_pickaxe_recipe.json"
+        ]
+      },
+      "path": "~/minerais/Radium/armor"
+    },
+    {
+      "name": "RadiumPickaxe",
+      "type": "tool",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_pickaxe",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/RadiumPickaxeItem.java",
+          "src/main/resources/assets/uranium/models/item/radium_pickaxe.json",
+          "src/main/resources/assets/uranium/models/item/radium_pickaxe_gui.json",
+          "src/main/resources/assets/uranium/items/radium_pickaxe.json"
+        ]
+      },
+      "path": "~/minerais/Radium/armor"
+    },
+    {
       "name": "Uraniumcreativetab",
       "type": "tab",
       "compiles": true,
@@ -20468,11 +20841,13 @@
     ],
     "ITEMS:minecraft:pickaxes": [
       "~PoloniumPickaxe@CUSTOM:PoloniumPickaxe",
-      "~UraniumPickaxe@CUSTOM:UraniumPickaxe"
+      "~UraniumPickaxe@CUSTOM:UraniumPickaxe",
+      "~RadiumPickaxe@CUSTOM:RadiumPickaxe"
     ],
     "ITEMS:minecraft:axes": [
       "~PoloniumAxe@CUSTOM:PoloniumAxe",
-      "~UraniumAxe@CUSTOM:UraniumAxe"
+      "~UraniumAxe@CUSTOM:UraniumAxe",
+      "~RadiumAxe@CUSTOM:RadiumAxe"
     ],
     "ITEMS:minecraft:swords": [
       "~FiatLux@CUSTOM:FiatLux",
@@ -20482,43 +20857,50 @@
       "~SlotinScrewdriver@CUSTOM:SlotinScrewdriver",
       "~VaelkorGreatsword@CUSTOM:VaelkorGreatsword",
       "~PoloniumSword@CUSTOM:PoloniumSword",
-      "~UraniumSword@CUSTOM:UraniumSword"
+      "~UraniumSword@CUSTOM:UraniumSword",
+      "~RadiumSword@CUSTOM:RadiumSword"
     ],
     "ITEMS:minecraft:shovels": [
       "~PoloniumShovel@CUSTOM:PoloniumShovel",
-      "~UraniumShovel@CUSTOM:UraniumShovel"
+      "~UraniumShovel@CUSTOM:UraniumShovel",
+      "~RadiumShovel@CUSTOM:RadiumShovel"
     ],
     "ITEMS:minecraft:hoes": [
       "~PoloniumHoe@CUSTOM:PoloniumHoe",
-      "~UraniumHoe@CUSTOM:UraniumHoe"
+      "~UraniumHoe@CUSTOM:UraniumHoe",
+      "~RadiumHoe@CUSTOM:RadiumHoe"
     ],
     "ITEMS:minecraft:head_armor": [
       "~PoloniumArmor@CUSTOM:PoloniumArmor.helmet",
       "~HazmatSuit@CUSTOM:HazmatSuit.helmet",
       "~ThoriumArmor@CUSTOM:ThoriumArmor.helmet",
       "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.helmet",
-      "~UraniumArmor@CUSTOM:UraniumArmor.helmet"
+      "~UraniumArmor@CUSTOM:UraniumArmor.helmet",
+      "~RadiumArmor@CUSTOM:RadiumArmor.helmet"
     ],
     "ITEMS:minecraft:chest_armor": [
       "~PoloniumArmor@CUSTOM:PoloniumArmor.body",
       "~HazmatSuit@CUSTOM:HazmatSuit.body",
       "~ThoriumArmor@CUSTOM:ThoriumArmor.body",
       "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.body",
-      "~UraniumArmor@CUSTOM:UraniumArmor.body"
+      "~UraniumArmor@CUSTOM:UraniumArmor.body",
+      "~RadiumArmor@CUSTOM:RadiumArmor.body"
     ],
     "ITEMS:minecraft:leg_armor": [
       "~PoloniumArmor@CUSTOM:PoloniumArmor.legs",
       "~HazmatSuit@CUSTOM:HazmatSuit.legs",
       "~ThoriumArmor@CUSTOM:ThoriumArmor.legs",
       "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.legs",
-      "~UraniumArmor@CUSTOM:UraniumArmor.legs"
+      "~UraniumArmor@CUSTOM:UraniumArmor.legs",
+      "~RadiumArmor@CUSTOM:RadiumArmor.legs"
     ],
     "ITEMS:minecraft:foot_armor": [
       "~PoloniumArmor@CUSTOM:PoloniumArmor.boots",
       "~HazmatSuit@CUSTOM:HazmatSuit.boots",
       "~ThoriumArmor@CUSTOM:ThoriumArmor.boots",
       "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.boots",
-      "~UraniumArmor@CUSTOM:UraniumArmor.boots"
+      "~UraniumArmor@CUSTOM:UraniumArmor.boots",
+      "~RadiumArmor@CUSTOM:RadiumArmor.boots"
     ],
     "BLOCKS:minecraft:needs_stone_tool": [
       "~Thoriumgrinder@CUSTOM:Thoriumgrinder",
@@ -20579,6 +20961,24 @@
     ],
     "BLOCKS:minecraft:mineable/hoe": [
       "~RedPineNeedles@CUSTOM:RedPineNeedles"
+    ],
+    "ITEMS:uranium:radium_pickaxe_repair_items": [
+      "~RadiumPickaxe@CUSTOM:Radiumingot"
+    ],
+    "ITEMS:uranium:radium_axe_repair_items": [
+      "~RadiumAxe@CUSTOM:Radiumingot"
+    ],
+    "ITEMS:uranium:radium_sword_repair_items": [
+      "~RadiumSword@CUSTOM:Radiumingot"
+    ],
+    "ITEMS:uranium:radium_shovel_repair_items": [
+      "~RadiumShovel@CUSTOM:Radiumingot"
+    ],
+    "ITEMS:uranium:radium_hoe_repair_items": [
+      "~RadiumHoe@CUSTOM:Radiumingot"
+    ],
+    "ITEMS:uranium:radium_armor_repair_items": [
+      "~RadiumArmor@CUSTOM:Radiumingot"
     ]
   },
   "tab_element_order": {
@@ -20719,6 +21119,7 @@
       "Crystallizer",
       "Encapsulatingunit",
       "XRFanalyser",
+      "Radiumelectrolyzer",
       "Pitchblendeconcentrate",
       "Powderedfertilizedsoil",
       "Rochesteril",
@@ -20735,7 +21136,13 @@
       "Invalidradiferouscapsule",
       "Rawradiumore",
       "Radiumingot",
-      "Isolatedradiumingot"
+      "Isolatedradiumingot",
+      "RadiumSword",
+      "RadiumPickaxe",
+      "RadiumAxe",
+      "RadiumShovel",
+      "RadiumHoe",
+      "RadiumArmor"
     ],
     "CUSTOM:Poloniumcreativetab": [
       "Bismuthiniteore",
@@ -21167,8 +21574,8 @@
       "item.uranium.crystallizer": "Crystallizer",
       "gui.uranium.crystallizergui.label_title": "CRYSTALLIZER",
       "gui.uranium.crystallizergui.label_fe": "FE",
-      "gui.uranium.crystallizergui.label_in0": "Vial",
-      "gui.uranium.crystallizergui.label_in1": "powder",
+      "gui.uranium.crystallizergui.label_in0": "Base",
+      "gui.uranium.crystallizergui.label_in1": "Radiferous concentrate",
       "gui.uranium.cipugui.label_title": "INDUSTRIAL UNIT",
       "gui.uranium.cipugui.label_fe": "FE",
       "item.uranium.radiferouscrystal": "Radiferous crystal",
@@ -22006,7 +22413,20 @@
       "item_group.uranium.thoriumcreativetab": "Thorium",
       "item_group.uranium.wastelandcreativetab": "Wasteland",
       "item_group.uranium.bossescreativetab": "Bosses \u0026 Relics",
-      "item_group.uranium.creaturescreativetab": "Creatures"
+      "item_group.uranium.creaturescreativetab": "Creatures",
+      "item.uranium.radium_pickaxe": "Radium Pickaxe",
+      "item.uranium.radium_axe": "Radium Axe",
+      "item.uranium.radium_sword": "Radium Sword",
+      "item.uranium.radium_shovel": "Radium Shovel",
+      "item.uranium.radium_hoe": "Radium Hoe",
+      "item.uranium.radium_armor_helmet": "Radium Helmet",
+      "item.uranium.radium_armor_chestplate": "Radium Chestplate",
+      "item.uranium.radium_armor_leggings": "Radium Leggings",
+      "item.uranium.radium_armor_boots": "Radium Boots",
+      "gui.uranium.radiumelectrolyzergui.label_title": "RADIUM ELECTROLYZER",
+      "gui.uranium.radiumelectrolyzergui.label_fe": "FE",
+      "block.uranium.radiumelectrolyzer": "Radium Electrolyzer",
+      "item.uranium.radiumelectrolyzer": "Radium Electrolyzer"
     }
   },
   "metadata": {
@@ -22169,6 +22589,10 @@
           {
             "name": "multiblocs",
             "children": []
+          },
+          {
+            "name": "radium electrolyzer",
+            "children": []
           }
         ]
       },
@@ -22255,7 +22679,12 @@
           },
           {
             "name": "Radium",
-            "children": []
+            "children": [
+              {
+                "name": "armor",
+                "children": []
+              }
+            ]
           },
           {
             "name": "plutonium",

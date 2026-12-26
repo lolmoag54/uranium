@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "radium_pickaxe",
+        "particle": "radium_pickaxe"
+      }
+    }
+  }
+}

@@ -72,7 +72,7 @@ public class CrystallizerguiScreen extends AbstractContainerScreen<Crystallizerg
 		guiGraphics.text(this.font, Component.translatable("gui.uranium.crystallizergui.label_title"), 7, 5, -3550246, false);
 		guiGraphics.text(this.font, Component.translatable("gui.uranium.crystallizergui.label_fe"), 8, 71, -3550246, false);
 		guiGraphics.text(this.font, Component.translatable("gui.uranium.crystallizergui.label_in0"), 33, 30, -3550246, false);
-		guiGraphics.text(this.font, Component.translatable("gui.uranium.crystallizergui.label_in1"), 25, 51, -3550246, false);
+		guiGraphics.text(this.font, Component.translatable("gui.uranium.crystallizergui.label_in1"), 40, 70, -3550246, false);
 	}
 
 	@Override

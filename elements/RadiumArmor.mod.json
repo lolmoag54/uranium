@@ -1,0 +1,104 @@
+{
+  "_fv": 89,
+  "_type": "armor",
+  "definition": {
+    "enableHelmet": true,
+    "textureHelmet": "radium_helmet",
+    "enableBody": true,
+    "textureBody": "radium_chestplate",
+    "enableLeggings": true,
+    "textureLeggings": "radium_leggings",
+    "enableBoots": true,
+    "textureBoots": "radium_boots",
+    "creativeTabs": [
+      "CUSTOM:Radiumcreativetab"
+    ],
+    "armorTextureFile": "radium",
+    "helmetName": "Radium Helmet",
+    "bodyName": "Radium Chestplate",
+    "leggingsName": "Radium Leggings",
+    "bootsName": "Radium Boots",
+    "helmetSpecialInformation": {
+      "fixedValue": []
+    },
+    "bodySpecialInformation": {
+      "fixedValue": []
+    },
+    "leggingsSpecialInformation": {
+      "fixedValue": []
+    },
+    "bootsSpecialInformation": {
+      "fixedValue": []
+    },
+    "helmetModelName": "ModelRadiumArmor",
+    "helmetModelPart": "helmet",
+    "helmetModelTexture": "radium_armor.png",
+    "bodyModelName": "ModelRadiumArmor",
+    "bodyModelPart": "body",
+    "armsModelPartL": "left_arm",
+    "armsModelPartR": "right_arm",
+    "bodyModelTexture": "radium_armor.png",
+    "leggingsModelName": "ModelRadiumArmor",
+    "leggingsModelPartL": "left_leg",
+    "leggingsModelPartR": "right_leg",
+    "leggingsModelTexture": "radium_armor.png",
+    "bootsModelName": "ModelRadiumArmor",
+    "bootsModelPartL": "left_boot",
+    "bootsModelPartR": "right_boot",
+    "bootsModelTexture": "radium_armor.png",
+    "helmetItemRenderType": 0,
+    "helmetItemCustomModelName": "Normal",
+    "bodyItemRenderType": 0,
+    "bodyItemCustomModelName": "Normal",
+    "leggingsItemRenderType": 0,
+    "leggingsItemCustomModelName": "Normal",
+    "bootsItemRenderType": 0,
+    "bootsItemCustomModelName": "Normal",
+    "helmetTranslucency": false,
+    "bodyTranslucency": false,
+    "leggingsTranslucency": false,
+    "bootsTranslucency": false,
+    "helmetImmuneToFire": false,
+    "bodyImmuneToFire": false,
+    "leggingsImmuneToFire": false,
+    "bootsImmuneToFire": false,
+    "helmetGlowCondition": {
+      "fixedValue": false
+    },
+    "bodyGlowCondition": {
+      "fixedValue": false
+    },
+    "leggingsGlowCondition": {
+      "fixedValue": false
+    },
+    "bootsGlowCondition": {
+      "fixedValue": false
+    },
+    "helmetPiglinNeutral": {
+      "fixedValue": false
+    },
+    "bodyPiglinNeutral": {
+      "fixedValue": false
+    },
+    "leggingsPiglinNeutral": {
+      "fixedValue": false
+    },
+    "bootsPiglinNeutral": {
+      "fixedValue": false
+    },
+    "maxDamage": 40,
+    "damageValueHelmet": 4,
+    "damageValueBody": 8,
+    "damageValueLeggings": 7,
+    "damageValueBoots": 3,
+    "enchantability": 16,
+    "toughness": 3,
+    "knockbackResistance": 0.05,
+    "equipSound": "",
+    "repairItems": [
+      "CUSTOM:Radiumingot"
+    ],
+    "rarity": "COMMON",
+    "attributeModifiers": []
+  }
+}

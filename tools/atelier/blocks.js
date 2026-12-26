@@ -22,11 +22,11 @@ function build(boxes, seed = 1) {
 const DISPLAY = { thirdperson_righthand: { rotation: [75, 45, 0], translation: [0, 2.5, 0], scale: [.375, .375, .375] }, thirdperson_lefthand: { rotation: [75, 45, 0], translation: [0, 2.5, 0], scale: [.375, .375, .375] }, firstperson_righthand: { rotation: [0, 45, 0], scale: [.4, .4, .4] }, firstperson_lefthand: { rotation: [0, 225, 0], scale: [.4, .4, .4] }, ground: { translation: [0, 3, 0], scale: [.25, .25, .25] }, gui: { rotation: [30, 225, 0], scale: [.625, .625, .625] }, fixed: { scale: [.5, .5, .5] } };
 
 /** Modele seul : models/<id>.json (+ .textures) pour MCreator, models/custom/<id>.json pour le jeu. */
-function model(id, boxes, seed, tex = id) {
+function model(id, boxes, seed, tex = id, display = DISPLAY) {
   const { im, el, W } = build(boxes, seed); im.save(mc.abs(`${A}textures/block/${tex}.png`));
-  mc.json(`models/${id}.json`, { credit: "Made with the mod's workshop script (tools/atelier)", textures: { 0: tex, particle: tex }, elements: el, display: DISPLAY });
+  mc.json(`models/${id}.json`, { credit: "Made with the mod's workshop script (tools/atelier)", textures: { 0: tex, particle: tex }, elements: el, display });
   mc.json(`models/${id}.json.textures`, { mappings: { default: { name: 'default', map: { 0: tex, particle: tex } } } });
-  mc.json(`${A}models/custom/${id}.json`, { credit: "Made with the mod's workshop script (tools/atelier)", elements: el, display: DISPLAY });
+  mc.json(`${A}models/custom/${id}.json`, { credit: "Made with the mod's workshop script (tools/atelier)", elements: el, display });
   const q = []; for (const e of el) { const [a, b] = [e.from, e.to], P = (i, j, k) => [i ? b[0] : a[0], j ? b[1] : a[1], k ? b[2] : a[2]], F = { north: [P(1, 1, 0), P(0, 1, 0), P(0, 0, 0), P(1, 0, 0)], south: [P(0, 1, 1), P(1, 1, 1), P(1, 0, 1), P(0, 0, 1)], west: [P(0, 1, 0), P(0, 1, 1), P(0, 0, 1), P(0, 0, 0)], east: [P(1, 1, 1), P(1, 1, 0), P(1, 0, 0), P(1, 0, 1)], up: [P(0, 1, 0), P(1, 1, 0), P(1, 1, 1), P(0, 1, 1)], down: [P(0, 0, 1), P(1, 0, 1), P(1, 0, 0), P(0, 0, 0)] }; for (const [d, f] of Object.entries(e.faces)) q.push({ v: F[d], uv: f.uv.map(v => v * W / 16), tex: im }); }
   BOARD.push([id, render(q, { w: 300, h: 300, yaw: 215, pitch: 24 })]); return { im, q };
 }

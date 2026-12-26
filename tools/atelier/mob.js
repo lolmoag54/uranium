@@ -277,4 +277,4 @@ ${run.map(x => `			this.animationState${x.i}.animateWhen(${x.cond ? x.cond + 'Pr
   return [s.reg, im];
 }
 const PREVIEW = [];
-module.exports = { mob, box, part, M, PREVIEW };
+module.exports = { mob, box, part, unwrap, modelJava, M, PREVIEW };

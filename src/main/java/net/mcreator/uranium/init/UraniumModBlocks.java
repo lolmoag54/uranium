@@ -16,6 +16,7 @@ import java.util.function.Function;
 
 public class UraniumModBlocks {
 	public static final DeferredRegister.Blocks REGISTRY = DeferredRegister.createBlocks(UraniumMod.MODID);
+	public static final DeferredBlock<Block> RADIUMELECTROLYZER;
 	public static final DeferredBlock<Block> FOUNDRY_CONTROLLER;
 	public static final DeferredBlock<Block> CASCADE_CONTROLLER;
 	public static final DeferredBlock<Block> VAULT_CONTROLLER;
@@ -190,6 +191,7 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> FALLOUT_ASH;
 	public static final DeferredBlock<Block> TRINITITE;
 	static {
+		RADIUMELECTROLYZER = register("radiumelectrolyzer", RadiumelectrolyzerBlock::new);
 		FOUNDRY_CONTROLLER = register("foundry_controller", FoundryControllerBlock::new);
 		CASCADE_CONTROLLER = register("cascade_controller", CascadeControllerBlock::new);
 		VAULT_CONTROLLER = register("vault_controller", VaultControllerBlock::new);

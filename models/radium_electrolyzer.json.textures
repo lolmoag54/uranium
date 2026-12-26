@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "radium_electrolyzer",
+        "particle": "radium_electrolyzer"
+      }
+    }
+  }
+}

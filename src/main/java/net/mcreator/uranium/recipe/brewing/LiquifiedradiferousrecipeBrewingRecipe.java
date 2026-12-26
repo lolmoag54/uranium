@@ -19,7 +19,7 @@ public class LiquifiedradiferousrecipeBrewingRecipe implements IBrewingRecipe {
 
 	@Override
 	public boolean isInput(ItemStack input) {
-		return Ingredient.of(UraniumModItems.WATERVIAL.get()).test(input);
+		return Ingredient.of(UraniumModItems.STERILIZED_WATER_VIAL.get()).test(input);
 	}
 
 	@Override

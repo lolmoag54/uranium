@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "uranium:lingotdeplomb",
+  "base": "uranium:radiumingot",
+  "addition": "uranium:lingotdeplomb",
+  "result": {
+    "id": "uranium:isolatedradiumingot"
+  }
+}

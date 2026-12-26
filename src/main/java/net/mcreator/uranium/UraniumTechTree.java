@@ -179,15 +179,15 @@ public final class UraniumTechTree {
             add("conc", "pitchblendeconcentrate", "Pitchblende concentrate", "Concentrated output of the mineral separator.", 5, 0, NUCLEAIRE, SYS_RADIUM, "splitter");
             add("rock", "rochesteril", "Rocky residue", "Mining waste. May still be slightly radioactive.", 5, 1, MATIERE, SYS_RADIUM, "splitter");
 
-            add("closed", "closedindustrialprocessingunit", "Industrial processing unit", "Heavy industrial machine.", 6, 0, MACHINE, SYS_RADIUM, "conc");
+            add("closed", "closedindustrialprocessingunit", "Industrial processing unit", "Three jobs, 100 FE per tick: pitchblende concentrate gives radiferous concentrate, sand gives silicon, a validated capsule gives raw radium ore.", 6, 0, MACHINE, SYS_RADIUM, "conc");
             add("radiferous_conc", "radiferousconcentrate", "Radiferous concentrate", "Pitchblende concentrate refined in the industrial processing unit.", 7, 0, NUCLEAIRE, SYS_RADIUM, "closed");
             add("silicon", "silicon", "Silicon", "Made from sand in the industrial processing unit.", 7, 1, MATIERE, SYS_RADIUM, "closed");
             add("ram", "random_acces_memory", "Random access memory", "Electronic memory component.", 8, 1, MACHINE, SYS_RADIUM, "silicon");
 
             // Fioles & Cristallisation
             add("empty_vial", "emptyvial", "Empty vial", "Glass sample vial for chemical handling.", 4, 11, MATIERE, SYS_URANIUM, "hammer");
-            add("sterile_vial", "sterilized_water_vial", "Sterilized water vial", "Sterile water vial.", 5, 11, FLUIDE, SYS_URANIUM, "empty_vial");
-            add("liquified_conc", "liquified_radiferouscencentrate", "Liquified radiferous concentrate", "Concentrate dissolved in a water vial (brewing stand).", 7, 2, FLUIDE, SYS_RADIUM, "radiferous_conc", "empty_vial");
+            add("sterile_vial", "sterilized_water_vial", "Sterilized water vial", "Put a water vial in a furnace with coal (or any fuel): it comes out sterilized after 10 seconds. The brewing stand needs it, a plain water vial does not work.", 6, 1, FLUIDE, SYS_RADIUM, "water_vial");
+            add("liquified_conc", "liquified_radiferouscencentrate", "Liquified radiferous concentrate", "Brewing stand: a sterilized water vial at the bottom, radiferous concentrate on top.", 7, 2, FLUIDE, SYS_RADIUM, "radiferous_conc", "sterile_vial");
             add("crystallizer", "crystallizer", "Crystallizer", "Grows crystalline compounds from processed materials.", 6, 2, MACHINE, SYS_RADIUM, "conc", "closed");
             add("crystal_base", "crystaliserbase", "Crystallizer base", "Seed base consumed by the crystallizer.", 7, 3, MATIERE, SYS_RADIUM, "crystallizer");
             add("radiferous_crystal", "radiferouscrystal", "Radiferous crystal", "Radioactive crystal grown from liquified concentrate.", 8, 2, NUCLEAIRE, SYS_RADIUM, "crystallizer", "liquified_conc", "crystal_base");
@@ -201,12 +201,24 @@ public final class UraniumTechTree {
             add("invalid_capsule", "invalidradiferouscapsule", "Invalid capsule", "Radiferous capsule that failed the XRF analysis.", 12, 3, MATIERE, SYS_RADIUM, "xrf");
 
             // Fin de la branche Radium : minerai de radium brut, puis chasse pour passer au Polonium (UM-7)
-            add("pitch_ore", "rawradiumore", "Raw radium ore", "Radioactive ore.", 13, 2, MINERAI, SYS_RADIUM, "valid_capsule");
+            add("pitch_ore", "rawradiumore", "Raw radium ore", "Put a validated capsule in the industrial processing unit: it gives raw radium ore. Next stop: the radium electrolyzer.", 13, 2, MINERAI, SYS_RADIUM, "valid_capsule");
             // Boss de fin du systeme Radium (2026-12-23) : Orlogar remplace le cerf cristallin. L'id du noeud ne change pas : la progression des joueurs est gardee.
             bonus("winding_key", "winding_key", "Winding key", "Use it to leave for Orlogar's clock. Everyone in the circle comes along. You get it back if you lose.", 13, 4, NUCLEAIRE, SYS_RADIUM, "pitch_ore");
             kill("gate_radium", "orlogar_spawn_egg", "Orlogar", "The Radium Clockmaker, boss of this tier. Call him with a winding key and defeat him to unlock the polonium tier. Three forms: the ceiling opens for the last one.", 14, 2, NUCLEAIRE, SYS_RADIUM, "orlogar", "winding_key");
-            bonus("minute_hand", "minute_hand", "Orlogar's minute hand", "Dropped by Orlogar, one per player. Right click: stops time around you.", 14, 0, EQUIPEMENT, SYS_RADIUM, "gate_radium");
+            bonus("minute_hand", "minute_hand", "Orlogar's minute hand", "Dropped by Orlogar, one per player. Right click: stops time around you.", 15, 2, EQUIPEMENT, SYS_RADIUM, "gate_radium");
             bonus("stopped_watch", "stopped_watch", "Stopped watch", "Dropped by Orlogar, one per player. Carry it: it undoes your death once every 5 minutes.", 14, 4, EQUIPEMENT, SYS_RADIUM, "gate_radium");
+            add("ra_electrolyzer", "radiumelectrolyzer", "Radium electrolyzer", "Input: raw radium ore. Output: 1 radium ingot in 10 seconds, for 120 FE per tick. Electrolysis, the way radium metal was first isolated in 1910. Made in the shaper.", 14, 1, MACHINE, SYS_RADIUM, "pitch_ore");
+            add("ra_ingot", "radiumingot", "Radium ingot", "Comes out of the radium electrolyzer. Makes the radium armor and tools, and the isolated ingot.", 15, 1, METAL, SYS_RADIUM, "ra_electrolyzer");
+            bonus("ra_isolated", "isolatedradiumingot", "Isolated radium ingot", "Smithing table: a lead ingot, the radium ingot, then another lead ingot.", 16, 1, METAL, SYS_RADIUM, "ra_ingot");
+            bonus("ra_helmet", "radium_armor_helmet", "Radium helmet", "Radium armor: a step below polonium.", 16, 3, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
+            bonus("ra_chestplate", "radium_armor_chestplate", "Radium chestplate", "Radium armor: a step below polonium.", 16, 4, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
+            bonus("ra_leggings", "radium_armor_leggings", "Radium leggings", "Radium armor: a step below polonium.", 16, 5, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
+            bonus("ra_boots", "radium_armor_boots", "Radium boots", "Radium armor: a step below polonium.", 16, 6, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
+            bonus("rt_pickaxe", "radium_pickaxe", "Radium pickaxe", "Netherite-tier pickaxe.", 16, 7, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
+            bonus("rt_axe", "radium_axe", "Radium axe", "Radium axe.", 16, 8, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
+            bonus("rt_sword", "radium_sword", "Radium sword", "Radium sword.", 16, 9, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
+            bonus("rt_shovel", "radium_shovel", "Radium shovel", "Radium shovel.", 16, 10, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
+            bonus("rt_hoe", "radium_hoe", "Radium hoe", "Radium hoe.", 16, 11, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
 
             // Reseau de stockage (ticket UM-5, 2026-12-09) : branche bonus sous la RAM, ne bloque pas le Polonium.
             bonus("st_board", "motherboard", "Motherboard", "Main board of computers and of the storage controller.", 8, 5, MACHINE, SYS_RADIUM, "ram");
@@ -274,7 +286,7 @@ public final class UraniumTechTree {
 
             add("coolantpipe", "coolantpipe", "Coolant pipe", "Carries coolant to the reactor.", 2, 15, MACHINE, SYS_URANIUM, "steel");
             add("waterpump", "waterpump", "Water pump", "Pumps water for cooling.", 2, 16, MACHINE, SYS_URANIUM, "steel");
-            add("water_vial", "watervial", "Water vial", "Vial filled with water.", 6, 11, FLUIDE, SYS_URANIUM, "empty_vial", "waterpump");
+            add("water_vial", "watervial", "Water vial", "Vial filled with water.", 5, 11, FLUIDE, SYS_URANIUM, "empty_vial", "waterpump");
             // 2026-12-22 : la Faconneuse fabrique toutes les machines ; elle manquait dans l'arbre.
             bonus("shaper", "shaper", "Shaper", "5x5 crafting machine: the machines of the mod are made in it. Runs on FE; feed it coal by hand to start.", 2, 4, MACHINE, SYS_METALS, "steel");
             add("hammer", "steel_hammer", "Steel hammer", "Used to press pellets.", 3, 3, EQUIPEMENT, SYS_METALS, "steel", "lead");
@@ -480,9 +492,12 @@ public final class UraniumTechTree {
             process("radiferous_crystal", "crystallizer", 0, "", ing("liquified_radiferouscencentrate", 1), ing("crystaliserbase", 1));
             process("rdiderous_capsule", "encapsulating", 0, "5 seconds. Uses 120 FE per tick.", ing("emptycapsule", 1), ing("radiferouscrystal", 1));
             process("valid_capsule", "xrf", 0, "60% chance per capsule (5 seconds, 120 FE per tick).", ing("rdiderouscapsule", 1));
+            process("pitch_ore", "closed", 1, "4 seconds, 100 FE per tick.", ing("radiferouscapsuleanalysed", 1));
+            process("ra_ingot", "ra_electrolyzer", 1, "10 seconds, 120 FE per tick (24 000 FE).", ing("rawradiumore", 1));
             process("invalid_capsule", "xrf", 0, "40% chance per capsule (5 seconds, 120 FE per tick).", ing("rdiderouscapsule", 1));
+            addManual("sterile_vial", new Recipe("Furnace", "minecraft:furnace", List.of(ing("watervial", 1)), 1, "Heat a water vial (10 seconds)."));
             addManual("liquified_conc", new Recipe("Brewing stand", "minecraft:brewing_stand",
-                    List.of(ing("watervial", 1), ing("radiferousconcentrate", 1)), 1, "Brewing recipe."));
+                    List.of(ing("sterilized_water_vial", 1), ing("radiferousconcentrate", 1)), 1, "Brewing recipe."));
             station("hexa", "Brewing stand", "minecraft:brewing_stand", "Brewing recipe.");
 
             // =========================================================================
@@ -672,8 +687,8 @@ public final class UraniumTechTree {
             if (s == SYS_URANIUM) return 15;
             if (s == SYS_PLASTICS) return 28;
             if (s == SYS_RADIUM) return 39;
-            if (s == SYS_POLONIUM) return 54;
-            if (s == SYS_PLUTONIUM) return 55;
+            if (s == SYS_POLONIUM) return 57;
+            if (s == SYS_PLUTONIUM) return 58;
             return 0;
         }
 
@@ -876,7 +891,7 @@ public final class UraniumTechTree {
             "enriched_uranium_armor_armor_chestplate_recipe",
             "enriched_uranium_armor_armor_leggings_recipe",
             "enriched_uranium_armor_armor_boots_recipe",
-            "insulateduraniumrecipe", "coolantpiperecipe", "waterpumprecipe",
+            "isolatedradiumrecipe", "insulateduraniumrecipe", "coolantpiperecipe", "waterpumprecipe",
             "nitricacidrecipe", "tbpsolventrecipe", "oxalicacidrecipe",
             "moxfuelrodrecipe", "plutoniumcorerecipe", "coolingpoolrecipe",
             "reprocessingplantrecipe", "calcinationfurnacerecipe",
@@ -899,6 +914,8 @@ public final class UraniumTechTree {
             "bismuth_target_recipe", "poloniumingottoblock_recipe", "poloniumblocktoingot_recipe",
             "polonium_armor_helmet_recipe", "polonium_armor_body_recipe", "polonium_armor_leggings_recipe", "polonium_armor_boots_recipe",
             "polonium_pickaxe_recipe", "polonium_axe_recipe", "polonium_sword_recipe", "polonium_shovel_recipe", "polonium_hoe_recipe",
+            "radium_armor_helmet_recipe", "radium_armor_body_recipe", "radium_armor_leggings_recipe", "radium_armor_boots_recipe",
+            "radium_pickaxe_recipe", "radium_axe_recipe", "radium_sword_recipe", "radium_shovel_recipe", "radium_hoe_recipe",
             "meltdown_sigil_recipe", "fusion_beacon_recipe", "critical_assembly_recipe", "winding_key_recipe", "masked_invitation_recipe", "halo_of_trinity_recipe", // 2026-12-22 : objets d'invocation des boss
             "irradiationchannel_recipe", "poloniumdissolver_recipe", "depositioncell_recipe", "sublimationfurnace_recipe",
             // 2026-12-14 : plastique (UM-8)
@@ -1993,9 +2010,10 @@ public final class UraniumTechTree {
                 if (at == null) for (TechNode n : ns) if (earlier(n, at)) at = n;
                 boolean start = !available(at);
                 tZoom = z = read;
-                float cx = nx(at) + BOX / 2f, cy = start ? (y0 + y1) / 2f : ny(at) + BOX / 2f;
+                float cx = nx(at) + BOX / 2f, cy = ny(at) + BOX / 2f;
                 tPanX = start ? 15f - x0 * z : Math.min(15f - x0 * z, aw / 2f - cx * z);
                 tPanY = HEADER + 11f + ah / 2f - cy * z;
+                if (start) tPanY = Math.min(tPanY, HEADER + 11f - y0 * z); // palier termine : on part de son premier noeud, sans vide au-dessus
                 if (instant) { zoom = tZoom; panX = tPanX; panY = tPanY; }
                 return;
             }
@@ -4552,7 +4570,7 @@ public final class UraniumTechTree {
                 "encapsulating", "xrf", "cooling_pool", "reprocessing", "calcination", "lead_table", "reactor",
                 "th_grinder", "th_vat", "th_dryer", "th_furnace",
                 "po_channel", "po_dissolver", "po_cell", "po_furnace",
-                "pu_purifier", "mox_fab", "pu_foundry",
+                "pu_purifier", "mox_fab", "pu_foundry", "ra_electrolyzer",
                 "pl_extractor", "pl_column", "pl_cracker", "pl_reactor",
                 // 2026-12-17 (retour de Paul) : le stockage et l'autocraft ont aussi leur guide "How it works"
                 "st_controller", "st_cable", "st_drive", "st_cell", "st_terminal", "st_bus", "st_workbench", "st_wireless",
@@ -4643,6 +4661,7 @@ public final class UraniumTechTree {
                 case "po_dissolver": return poDissolverScene();
                 case "po_cell": return poCellScene();
                 case "po_furnace": return poFurnaceScene();
+                case "ra_electrolyzer": return raElectrolyzerScene();
                 case "pu_purifier": return puPurifierScene();
                 case "mox_fab": return moxFabScene();
                 case "pu_foundry": return puFoundryScene();
@@ -4804,6 +4823,22 @@ public final class UraniumTechTree {
                             .cycle(3.4f));
             s.step("The plated copper goes to the vacuum sublimation furnace.")
                     .to("po_furnace", "po_plated", 1);
+            return s;
+        }
+
+        private static Scene raElectrolyzerScene() {
+            Scene s = new Scene()
+                    .step("The radium electrolyzer runs a current through a radium solution. The metal gathers in the mercury, then it is cast into an ingot.")
+                    .at(2, 1, 1).put("ra_electrolyzer", 2, 1, 1);
+            powered(s, "ra_electrolyzer", "It uses 120 FE per tick while working (24 000 FE per ingot) and stores up to 20 000 FE: keep it plugged in.");
+            s.step("Put raw radium ore in the input slot. One cycle takes 10 seconds and gives one radium ingot.")
+                    .gui(std("radiumelectrolyzergui", "rc_m_raelec")
+                            .in(66, 37, "pitch_ore", "Input: raw radium ore")
+                            .out(126, 37, "ra_ingot", 1, "Output: radium ingot")
+                            .note("120 FE/t, 10 seconds per ingot.")
+                            .cycle(3.0f));
+            s.step("Radium ingots make the radium armor and tools. At the smithing table, lead on both sides turns one into an isolated radium ingot.")
+                    .to("minecraft:smithing_table", "ra_ingot", 1);
             return s;
         }
 
@@ -5249,7 +5284,13 @@ public final class UraniumTechTree {
                             .out(126, 37, "silicon", 1, "Output: silicon")
                             .note("Same cost: 100 FE/t, 4 seconds.")
                             .cycle(2.6f));
-            s.step("Dissolve the radiferous concentrate in a water vial (brewing stand) to feed the crystallizer.")
+            s.step("At the end of the radium branch, it opens validated capsules and gives raw radium ore.")
+                    .gui(std("cipugui", "rc_m_cipu")
+                            .in(66, 37, "valid_capsule", "Input: validated capsule")
+                            .out(126, 37, "pitch_ore", 1, "Output: raw radium ore")
+                            .note("Same cost: 100 FE/t, 4 seconds.")
+                            .cycle(2.6f));
+            s.step("Heat a water vial in a furnace to sterilize it, then dissolve the radiferous concentrate in it (brewing stand) to feed the crystallizer.")
                     .to("minecraft:brewing_stand", "radiferous_conc", 1);
             return s;
         }

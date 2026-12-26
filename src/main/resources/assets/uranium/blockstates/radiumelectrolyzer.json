@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "uranium:block/radiumelectrolyzer"
+    },
+    "facing=east": {
+      "model": "uranium:block/radiumelectrolyzer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "uranium:block/radiumelectrolyzer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "uranium:block/radiumelectrolyzer",
+      "y": 270
+    }
+  }
+}
