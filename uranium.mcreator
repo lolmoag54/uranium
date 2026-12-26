@@ -47,17 +47,17 @@
       "registry_name": "plutonium_armor",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/PlutoniumArmorItem.java",
           "src/main/java/net/mcreator/uranium/client/renderer/item/PlutoniumArmorArmor.java",
+          "src/main/java/net/mcreator/uranium/item/PlutoniumArmorItem.java",
           "src/main/resources/assets/uranium/equipment/plutonium_armor.json",
-          "src/main/resources/assets/uranium/items/plutonium_armor_helmet.json",
-          "src/main/resources/assets/uranium/models/item/plutonium_armor_helmet.json",
-          "src/main/resources/assets/uranium/items/plutonium_armor_chestplate.json",
-          "src/main/resources/assets/uranium/models/item/plutonium_armor_chestplate.json",
-          "src/main/resources/assets/uranium/items/plutonium_armor_leggings.json",
-          "src/main/resources/assets/uranium/models/item/plutonium_armor_leggings.json",
           "src/main/resources/assets/uranium/items/plutonium_armor_boots.json",
-          "src/main/resources/assets/uranium/models/item/plutonium_armor_boots.json"
+          "src/main/resources/assets/uranium/models/item/plutonium_armor_helmet.json",
+          "src/main/resources/assets/uranium/items/plutonium_armor_leggings.json",
+          "src/main/resources/assets/uranium/items/plutonium_armor_helmet.json",
+          "src/main/resources/assets/uranium/items/plutonium_armor_chestplate.json",
+          "src/main/resources/assets/uranium/models/item/plutonium_armor_boots.json",
+          "src/main/resources/assets/uranium/models/item/plutonium_armor_leggings.json",
+          "src/main/resources/assets/uranium/models/item/plutonium_armor_chestplate.json"
         ]
       },
       "path": "~/minerais/plutonium/armor"
@@ -212,9 +212,9 @@
       "metadata": {
         "files": [
           "src/main/java/net/mcreator/uranium/item/PlutoniumHoeItem.java",
-          "src/main/resources/assets/uranium/models/item/plutonium_hoe.json",
+          "src/main/resources/assets/uranium/items/plutonium_hoe.json",
           "src/main/resources/assets/uranium/models/item/plutonium_hoe_gui.json",
-          "src/main/resources/assets/uranium/items/plutonium_hoe.json"
+          "src/main/resources/assets/uranium/models/item/plutonium_hoe.json"
         ]
       },
       "path": "~/minerais/plutonium/armor"
@@ -240,10 +240,10 @@
       "registry_name": "plutonium_shovel",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/PlutoniumShovelItem.java",
           "src/main/resources/assets/uranium/models/item/plutonium_shovel.json",
           "src/main/resources/assets/uranium/models/item/plutonium_shovel_gui.json",
-          "src/main/resources/assets/uranium/items/plutonium_shovel.json"
+          "src/main/resources/assets/uranium/items/plutonium_shovel.json",
+          "src/main/java/net/mcreator/uranium/item/PlutoniumShovelItem.java"
         ]
       },
       "path": "~/minerais/plutonium/armor"
@@ -269,10 +269,10 @@
       "registry_name": "plutonium_axe",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/PlutoniumAxeItem.java",
-          "src/main/resources/assets/uranium/models/item/plutonium_axe.json",
+          "src/main/resources/assets/uranium/items/plutonium_axe.json",
           "src/main/resources/assets/uranium/models/item/plutonium_axe_gui.json",
-          "src/main/resources/assets/uranium/items/plutonium_axe.json"
+          "src/main/resources/assets/uranium/models/item/plutonium_axe.json",
+          "src/main/java/net/mcreator/uranium/item/PlutoniumAxeItem.java"
         ]
       },
       "path": "~/minerais/plutonium/armor"
@@ -298,10 +298,10 @@
       "registry_name": "plutonium_pickaxe",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/PlutoniumPickaxeItem.java",
           "src/main/resources/assets/uranium/models/item/plutonium_pickaxe.json",
           "src/main/resources/assets/uranium/models/item/plutonium_pickaxe_gui.json",
-          "src/main/resources/assets/uranium/items/plutonium_pickaxe.json"
+          "src/main/resources/assets/uranium/items/plutonium_pickaxe.json",
+          "src/main/java/net/mcreator/uranium/item/PlutoniumPickaxeItem.java"
         ]
       },
       "path": "~/minerais/plutonium/armor"
@@ -327,10 +327,10 @@
       "registry_name": "plutonium_sword",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/PlutoniumSwordItem.java",
           "src/main/resources/assets/uranium/models/item/plutonium_sword.json",
-          "src/main/resources/assets/uranium/models/item/plutonium_sword_gui.json",
-          "src/main/resources/assets/uranium/items/plutonium_sword.json"
+          "src/main/java/net/mcreator/uranium/item/PlutoniumSwordItem.java",
+          "src/main/resources/assets/uranium/items/plutonium_sword.json",
+          "src/main/resources/assets/uranium/models/item/plutonium_sword_gui.json"
         ]
       },
       "path": "~/minerais/plutonium/armor"
@@ -343,7 +343,8 @@
       "registry_name": "critical_eye_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/recipe/critical_eye_recipe.json"
+          "src/main/resources/data/uranium/recipe/critical_eye_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/critical_eye_recipe.json"
         ]
       },
       "path": "~/mob/demon_core"
@@ -357,8 +358,8 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/items/critical_eye.json",
-          "src/main/java/net/mcreator/uranium/item/CriticalEyeItem.java",
-          "src/main/resources/assets/uranium/models/item/critical_eye.json"
+          "src/main/resources/assets/uranium/models/item/critical_eye.json",
+          "src/main/java/net/mcreator/uranium/item/CriticalEyeItem.java"
         ]
       },
       "path": "~/mob/demon_core"
@@ -605,6 +606,19 @@
       "path": "~/mob/ylem"
     },
     {
+      "name": "UraniumSquad",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_squad",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumSquad.java"
+        ]
+      },
+      "path": "~/mob/ylem"
+    },
+    {
       "name": "DiscYlem",
       "type": "item",
       "compiles": true,
@@ -612,10 +626,10 @@
       "registry_name": "disc_ylem",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/disc_ylem.json",
           "src/main/resources/assets/uranium/models/item/disc_ylem.json",
-          "src/main/resources/data/uranium/jukebox_song/disc_ylem.json",
-          "src/main/java/net/mcreator/uranium/item/DiscYlemItem.java"
+          "src/main/java/net/mcreator/uranium/item/DiscYlemItem.java",
+          "src/main/resources/assets/uranium/items/disc_ylem.json",
+          "src/main/resources/data/uranium/jukebox_song/disc_ylem.json"
         ]
       },
       "path": "~/mob/disques"
@@ -628,10 +642,10 @@
       "registry_name": "axis_blade",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/AxisBladeItem.java",
-          "src/main/resources/assets/uranium/models/item/axis_blade.json",
           "src/main/resources/assets/uranium/models/item/axis_blade_gui.json",
-          "src/main/resources/assets/uranium/items/axis_blade.json"
+          "src/main/resources/assets/uranium/items/axis_blade.json",
+          "src/main/java/net/mcreator/uranium/item/AxisBladeItem.java",
+          "src/main/resources/assets/uranium/models/item/axis_blade.json"
         ]
       },
       "path": "~/mob/ylem"
@@ -644,12 +658,12 @@
       "registry_name": "ylem_trophy",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/models/block/ylem_trophy.json",
+          "src/main/resources/assets/uranium/models/item/ylem_trophy.json",
           "src/main/java/net/mcreator/uranium/block/YlemTrophyBlock.java",
-          "src/main/resources/assets/uranium/blockstates/ylem_trophy.json",
           "src/main/resources/data/uranium/loot_table/blocks/ylem_trophy.json",
           "src/main/resources/assets/uranium/items/ylem_trophy.json",
-          "src/main/resources/assets/uranium/models/item/ylem_trophy.json",
-          "src/main/resources/assets/uranium/models/block/ylem_trophy.json"
+          "src/main/resources/assets/uranium/blockstates/ylem_trophy.json"
         ]
       },
       "path": "~/mob/ylem"
@@ -662,7 +676,8 @@
       "registry_name": "horizon_frame_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/recipe/horizon_frame_recipe.json"
+          "src/main/resources/data/uranium/recipe/horizon_frame_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/horizon_frame_recipe.json"
         ]
       },
       "path": "~/mob/ylem"
@@ -675,11 +690,11 @@
       "registry_name": "horizon_frame",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/HorizonFrameBlock.java",
           "src/main/resources/assets/uranium/blockstates/horizon_frame.json",
           "src/main/resources/data/uranium/loot_table/blocks/horizon_frame.json",
-          "src/main/resources/assets/uranium/items/horizon_frame.json",
           "src/main/resources/assets/uranium/models/item/horizon_frame.json",
+          "src/main/java/net/mcreator/uranium/block/HorizonFrameBlock.java",
+          "src/main/resources/assets/uranium/items/horizon_frame.json",
           "src/main/resources/assets/uranium/models/block/horizon_frame.json"
         ]
       },
@@ -746,10 +761,10 @@
       "registry_name": "ylem",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/client/renderer/YlemRenderer.java",
+          "src/main/resources/assets/uranium/models/item/ylem_spawn_egg.json",
           "src/main/resources/assets/uranium/items/ylem_spawn_egg.json",
-          "src/main/java/net/mcreator/uranium/entity/YlemEntity.java",
-          "src/main/resources/assets/uranium/models/item/ylem_spawn_egg.json"
+          "src/main/java/net/mcreator/uranium/client/renderer/YlemRenderer.java",
+          "src/main/java/net/mcreator/uranium/entity/YlemEntity.java"
         ]
       },
       "path": "~/mob/ylem"
@@ -762,12 +777,12 @@
       "registry_name": "genesis_altar",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/GenesisAltarBlock.java",
-          "src/main/resources/assets/uranium/blockstates/genesis_altar.json",
+          "src/main/resources/assets/uranium/models/block/genesis_altar.json",
           "src/main/resources/data/uranium/loot_table/blocks/genesis_altar.json",
-          "src/main/resources/assets/uranium/items/genesis_altar.json",
+          "src/main/resources/assets/uranium/blockstates/genesis_altar.json",
           "src/main/resources/assets/uranium/models/item/genesis_altar.json",
-          "src/main/resources/assets/uranium/models/block/genesis_altar.json"
+          "src/main/resources/assets/uranium/items/genesis_altar.json",
+          "src/main/java/net/mcreator/uranium/block/GenesisAltarBlock.java"
         ]
       },
       "path": "~/mob/ylem"
@@ -780,6 +795,7 @@
       "registry_name": "horizon_key_recipe",
       "metadata": {
         "files": [
+          "src/main/resources/data/uranium/advancement/recipes/horizon_key_recipe.json",
           "src/main/resources/data/uranium/recipe/horizon_key_recipe.json"
         ]
       },
@@ -793,6 +809,7 @@
       "registry_name": "singularity_seed_recipe",
       "metadata": {
         "files": [
+          "src/main/resources/data/uranium/advancement/recipes/singularity_seed_recipe.json",
           "src/main/resources/data/uranium/recipe/singularity_seed_recipe.json"
         ]
       },
@@ -806,6 +823,7 @@
       "registry_name": "primordial_quintessence_recipe",
       "metadata": {
         "files": [
+          "src/main/resources/data/uranium/advancement/recipes/primordial_quintessence_recipe.json",
           "src/main/resources/data/uranium/recipe/primordial_quintessence_recipe.json"
         ]
       },
@@ -819,9 +837,9 @@
       "registry_name": "horizon_key",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/models/item/horizon_key.json",
           "src/main/resources/assets/uranium/items/horizon_key.json",
-          "src/main/java/net/mcreator/uranium/item/HorizonKeyItem.java",
-          "src/main/resources/assets/uranium/models/item/horizon_key.json"
+          "src/main/java/net/mcreator/uranium/item/HorizonKeyItem.java"
         ]
       },
       "path": "~/mob/ylem"
@@ -834,8 +852,8 @@
       "registry_name": "singularity_seed",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/singularity_seed.json",
           "src/main/java/net/mcreator/uranium/item/SingularitySeedItem.java",
+          "src/main/resources/assets/uranium/items/singularity_seed.json",
           "src/main/resources/assets/uranium/models/item/singularity_seed.json"
         ]
       },
@@ -849,8 +867,8 @@
       "registry_name": "primordial_quintessence",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/primordial_quintessence.json",
           "src/main/java/net/mcreator/uranium/item/PrimordialQuintessenceItem.java",
+          "src/main/resources/assets/uranium/items/primordial_quintessence.json",
           "src/main/resources/assets/uranium/models/item/primordial_quintessence.json"
         ]
       },
@@ -864,9 +882,9 @@
       "registry_name": "uriel_essence",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/models/item/uriel_essence.json",
           "src/main/resources/assets/uranium/items/uriel_essence.json",
-          "src/main/java/net/mcreator/uranium/item/UrielEssenceItem.java",
-          "src/main/resources/assets/uranium/models/item/uriel_essence.json"
+          "src/main/java/net/mcreator/uranium/item/UrielEssenceItem.java"
         ]
       },
       "path": "~/mob/ylem/essences"
@@ -894,9 +912,9 @@
       "registry_name": "vesper_essence",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/vesper_essence.json",
+          "src/main/resources/assets/uranium/models/item/vesper_essence.json",
           "src/main/java/net/mcreator/uranium/item/VesperEssenceItem.java",
-          "src/main/resources/assets/uranium/models/item/vesper_essence.json"
+          "src/main/resources/assets/uranium/items/vesper_essence.json"
         ]
       },
       "path": "~/mob/ylem/essences"
@@ -909,9 +927,9 @@
       "registry_name": "orlogar_essence",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/orlogar_essence.json",
           "src/main/java/net/mcreator/uranium/item/OrlogarEssenceItem.java",
-          "src/main/resources/assets/uranium/models/item/orlogar_essence.json"
+          "src/main/resources/assets/uranium/models/item/orlogar_essence.json",
+          "src/main/resources/assets/uranium/items/orlogar_essence.json"
         ]
       },
       "path": "~/mob/ylem/essences"
@@ -939,9 +957,9 @@
       "registry_name": "vaelkor_essence",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/models/item/vaelkor_essence.json",
           "src/main/resources/assets/uranium/items/vaelkor_essence.json",
-          "src/main/java/net/mcreator/uranium/item/VaelkorEssenceItem.java",
-          "src/main/resources/assets/uranium/models/item/vaelkor_essence.json"
+          "src/main/java/net/mcreator/uranium/item/VaelkorEssenceItem.java"
         ]
       },
       "path": "~/mob/ylem/essences"
@@ -967,13 +985,13 @@
       "registry_name": "radiumelectrolyzer",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/models/item/radiumelectrolyzer.json",
+          "src/main/resources/data/uranium/loot_table/blocks/radiumelectrolyzer.json",
+          "src/main/resources/assets/uranium/models/block/radiumelectrolyzer.json",
+          "src/main/resources/assets/uranium/items/radiumelectrolyzer.json",
           "src/main/java/net/mcreator/uranium/block/RadiumelectrolyzerBlock.java",
           "src/main/java/net/mcreator/uranium/block/entity/RadiumelectrolyzerBlockEntity.java",
-          "src/main/resources/assets/uranium/blockstates/radiumelectrolyzer.json",
-          "src/main/resources/data/uranium/loot_table/blocks/radiumelectrolyzer.json",
-          "src/main/resources/assets/uranium/items/radiumelectrolyzer.json",
-          "src/main/resources/assets/uranium/models/item/radiumelectrolyzer.json",
-          "src/main/resources/assets/uranium/models/block/radiumelectrolyzer.json"
+          "src/main/resources/assets/uranium/blockstates/radiumelectrolyzer.json"
         ]
       },
       "path": "~/machines/radium electrolyzer"
@@ -981,13 +999,13 @@
     {
       "name": "Radiumelectrolyzergui",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": false,
       "registry_name": "radiumelectrolyzergui",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/world/inventory/RadiumelectrolyzerguiMenu.java",
-          "src/main/java/net/mcreator/uranium/client/gui/RadiumelectrolyzerguiScreen.java"
+          "src/main/java/net/mcreator/uranium/client/gui/RadiumelectrolyzerguiScreen.java",
+          "src/main/java/net/mcreator/uranium/world/inventory/RadiumelectrolyzerguiMenu.java"
         ]
       },
       "path": "~/machines/radium electrolyzer"
@@ -1108,16 +1126,16 @@
       "metadata": {
         "files": [
           "src/main/java/net/mcreator/uranium/item/RadiumArmorItem.java",
-          "src/main/java/net/mcreator/uranium/client/renderer/item/RadiumArmorArmor.java",
-          "src/main/resources/assets/uranium/equipment/radium_armor.json",
-          "src/main/resources/assets/uranium/items/radium_armor_helmet.json",
-          "src/main/resources/assets/uranium/models/item/radium_armor_helmet.json",
-          "src/main/resources/assets/uranium/items/radium_armor_chestplate.json",
-          "src/main/resources/assets/uranium/models/item/radium_armor_chestplate.json",
-          "src/main/resources/assets/uranium/items/radium_armor_leggings.json",
-          "src/main/resources/assets/uranium/models/item/radium_armor_leggings.json",
           "src/main/resources/assets/uranium/items/radium_armor_boots.json",
-          "src/main/resources/assets/uranium/models/item/radium_armor_boots.json"
+          "src/main/resources/assets/uranium/models/item/radium_armor_helmet.json",
+          "src/main/resources/assets/uranium/models/item/radium_armor_leggings.json",
+          "src/main/resources/assets/uranium/equipment/radium_armor.json",
+          "src/main/resources/assets/uranium/models/item/radium_armor_boots.json",
+          "src/main/resources/assets/uranium/items/radium_armor_chestplate.json",
+          "src/main/resources/assets/uranium/items/radium_armor_leggings.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/item/RadiumArmorArmor.java",
+          "src/main/resources/assets/uranium/items/radium_armor_helmet.json",
+          "src/main/resources/assets/uranium/models/item/radium_armor_chestplate.json"
         ]
       },
       "path": "~/minerais/Radium/armor"
@@ -1196,9 +1214,9 @@
       "metadata": {
         "files": [
           "src/main/java/net/mcreator/uranium/item/RadiumHoeItem.java",
+          "src/main/resources/assets/uranium/items/radium_hoe.json",
           "src/main/resources/assets/uranium/models/item/radium_hoe.json",
-          "src/main/resources/assets/uranium/models/item/radium_hoe_gui.json",
-          "src/main/resources/assets/uranium/items/radium_hoe.json"
+          "src/main/resources/assets/uranium/models/item/radium_hoe_gui.json"
         ]
       },
       "path": "~/minerais/Radium/armor"
@@ -1224,10 +1242,10 @@
       "registry_name": "radium_shovel",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/RadiumShovelItem.java",
+          "src/main/resources/assets/uranium/items/radium_shovel.json",
           "src/main/resources/assets/uranium/models/item/radium_shovel.json",
-          "src/main/resources/assets/uranium/models/item/radium_shovel_gui.json",
-          "src/main/resources/assets/uranium/items/radium_shovel.json"
+          "src/main/java/net/mcreator/uranium/item/RadiumShovelItem.java",
+          "src/main/resources/assets/uranium/models/item/radium_shovel_gui.json"
         ]
       },
       "path": "~/minerais/Radium/armor"
@@ -1253,10 +1271,10 @@
       "registry_name": "radium_sword",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/item/RadiumSwordItem.java",
           "src/main/resources/assets/uranium/models/item/radium_sword.json",
+          "src/main/resources/assets/uranium/items/radium_sword.json",
           "src/main/resources/assets/uranium/models/item/radium_sword_gui.json",
-          "src/main/resources/assets/uranium/items/radium_sword.json"
+          "src/main/java/net/mcreator/uranium/item/RadiumSwordItem.java"
         ]
       },
       "path": "~/minerais/Radium/armor"
@@ -1283,9 +1301,9 @@
       "metadata": {
         "files": [
           "src/main/java/net/mcreator/uranium/item/RadiumAxeItem.java",
+          "src/main/resources/assets/uranium/items/radium_axe.json",
           "src/main/resources/assets/uranium/models/item/radium_axe.json",
-          "src/main/resources/assets/uranium/models/item/radium_axe_gui.json",
-          "src/main/resources/assets/uranium/items/radium_axe.json"
+          "src/main/resources/assets/uranium/models/item/radium_axe_gui.json"
         ]
       },
       "path": "~/minerais/Radium/armor"
@@ -1311,10 +1329,10 @@
       "registry_name": "radium_pickaxe",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/items/radium_pickaxe.json",
           "src/main/java/net/mcreator/uranium/item/RadiumPickaxeItem.java",
           "src/main/resources/assets/uranium/models/item/radium_pickaxe.json",
-          "src/main/resources/assets/uranium/models/item/radium_pickaxe_gui.json",
-          "src/main/resources/assets/uranium/items/radium_pickaxe.json"
+          "src/main/resources/assets/uranium/models/item/radium_pickaxe_gui.json"
         ]
       },
       "path": "~/minerais/Radium/armor"
@@ -2279,9 +2297,9 @@
       "registry_name": "matriarch_spore",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/matriarch_spore.json",
           "src/main/java/net/mcreator/uranium/item/MatriarchSporeItem.java",
-          "src/main/resources/assets/uranium/models/item/matriarch_spore.json"
+          "src/main/resources/assets/uranium/models/item/matriarch_spore.json",
+          "src/main/resources/assets/uranium/items/matriarch_spore.json"
         ]
       },
       "path": "~/mob/wasteland/butin"
@@ -2294,8 +2312,8 @@
       "registry_name": "crucible_heart",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/crucible_heart.json",
           "src/main/java/net/mcreator/uranium/item/CrucibleHeartItem.java",
+          "src/main/resources/assets/uranium/items/crucible_heart.json",
           "src/main/resources/assets/uranium/models/item/crucible_heart.json"
         ]
       },
@@ -2309,9 +2327,9 @@
       "registry_name": "vitrified_lens",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/models/item/vitrified_lens.json",
           "src/main/resources/assets/uranium/items/vitrified_lens.json",
-          "src/main/java/net/mcreator/uranium/item/VitrifiedLensItem.java",
-          "src/main/resources/assets/uranium/models/item/vitrified_lens.json"
+          "src/main/java/net/mcreator/uranium/item/VitrifiedLensItem.java"
         ]
       },
       "path": "~/mob/wasteland/butin"
@@ -2324,9 +2342,9 @@
       "registry_name": "resonant_dosimeter",
       "metadata": {
         "files": [
+          "src/main/resources/assets/uranium/models/item/resonant_dosimeter.json",
           "src/main/resources/assets/uranium/items/resonant_dosimeter.json",
-          "src/main/java/net/mcreator/uranium/item/ResonantDosimeterItem.java",
-          "src/main/resources/assets/uranium/models/item/resonant_dosimeter.json"
+          "src/main/java/net/mcreator/uranium/item/ResonantDosimeterItem.java"
         ]
       },
       "path": "~/mob/wasteland/butin"
@@ -2339,9 +2357,9 @@
       "registry_name": "warden_rotor",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/warden_rotor.json",
+          "src/main/resources/assets/uranium/models/item/warden_rotor.json",
           "src/main/java/net/mcreator/uranium/item/WardenRotorItem.java",
-          "src/main/resources/assets/uranium/models/item/warden_rotor.json"
+          "src/main/resources/assets/uranium/items/warden_rotor.json"
         ]
       },
       "path": "~/mob/wasteland/butin"
@@ -2354,11 +2372,11 @@
       "registry_name": "spore_mother",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/client/renderer/SporeMotherRenderer.java",
           "src/main/resources/assets/uranium/items/spore_mother_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/spore_mother_biome_modifier.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/SporeMotherRenderer.java",
           "src/main/java/net/mcreator/uranium/entity/SporeMotherEntity.java",
-          "src/main/resources/assets/uranium/models/item/spore_mother_spawn_egg.json",
-          "src/main/resources/data/uranium/neoforge/biome_modifier/spore_mother_biome_modifier.json"
+          "src/main/resources/assets/uranium/models/item/spore_mother_spawn_egg.json"
         ]
       },
       "path": "~/mob/wasteland/spore_mother"
@@ -2451,11 +2469,11 @@
       "registry_name": "crucible",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/client/renderer/CrucibleRenderer.java",
-          "src/main/resources/assets/uranium/items/crucible_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/crucible_biome_modifier.json",
           "src/main/java/net/mcreator/uranium/entity/CrucibleEntity.java",
+          "src/main/java/net/mcreator/uranium/client/renderer/CrucibleRenderer.java",
           "src/main/resources/assets/uranium/models/item/crucible_spawn_egg.json",
-          "src/main/resources/data/uranium/neoforge/biome_modifier/crucible_biome_modifier.json"
+          "src/main/resources/assets/uranium/items/crucible_spawn_egg.json"
         ]
       },
       "path": "~/mob/wasteland/crucible"
@@ -2569,9 +2587,9 @@
       "metadata": {
         "files": [
           "src/main/java/net/mcreator/uranium/client/renderer/GlassWidowRenderer.java",
-          "src/main/resources/assets/uranium/items/glass_widow_spawn_egg.json",
           "src/main/java/net/mcreator/uranium/entity/GlassWidowEntity.java",
           "src/main/resources/assets/uranium/models/item/glass_widow_spawn_egg.json",
+          "src/main/resources/assets/uranium/items/glass_widow_spawn_egg.json",
           "src/main/resources/data/uranium/neoforge/biome_modifier/glass_widow_biome_modifier.json"
         ]
       },
@@ -2685,11 +2703,11 @@
       "registry_name": "dosimetrist",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/client/renderer/DosimetristRenderer.java",
-          "src/main/resources/assets/uranium/items/dosimetrist_spawn_egg.json",
-          "src/main/java/net/mcreator/uranium/entity/DosimetristEntity.java",
           "src/main/resources/assets/uranium/models/item/dosimetrist_spawn_egg.json",
-          "src/main/resources/data/uranium/neoforge/biome_modifier/dosimetrist_biome_modifier.json"
+          "src/main/resources/assets/uranium/items/dosimetrist_spawn_egg.json",
+          "src/main/java/net/mcreator/uranium/client/renderer/DosimetristRenderer.java",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/dosimetrist_biome_modifier.json",
+          "src/main/java/net/mcreator/uranium/entity/DosimetristEntity.java"
         ]
       },
       "path": "~/mob/wasteland/dosimetrist"
@@ -2763,10 +2781,10 @@
       "metadata": {
         "files": [
           "src/main/java/net/mcreator/uranium/client/renderer/TurbineWardenRenderer.java",
-          "src/main/resources/assets/uranium/items/turbine_warden_spawn_egg.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/turbine_warden_biome_modifier.json",
           "src/main/java/net/mcreator/uranium/entity/TurbineWardenEntity.java",
-          "src/main/resources/assets/uranium/models/item/turbine_warden_spawn_egg.json",
-          "src/main/resources/data/uranium/neoforge/biome_modifier/turbine_warden_biome_modifier.json"
+          "src/main/resources/assets/uranium/items/turbine_warden_spawn_egg.json",
+          "src/main/resources/assets/uranium/models/item/turbine_warden_spawn_egg.json"
         ]
       },
       "path": "~/mob/wasteland/turbine_warden"
@@ -3157,7 +3175,7 @@
     {
       "name": "Vitrifiergui",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": false,
       "registry_name": "vitrifiergui",
       "metadata": {
@@ -3697,7 +3715,7 @@
     {
       "name": "Encapsulatingunitgui",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": false,
       "registry_name": "encapsulatingunitgui",
       "metadata": {
@@ -3711,7 +3729,7 @@
     {
       "name": "XRFanalysergui",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": false,
       "registry_name": "xr_fanalysergui",
       "metadata": {
@@ -3901,7 +3919,7 @@
     {
       "name": "Centrifugegui",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": false,
       "registry_name": "centrifugegui",
       "metadata": {
@@ -8819,7 +8837,7 @@
     {
       "name": "Coolingpoolgui",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": false,
       "registry_name": "coolingpoolgui",
       "metadata": {
@@ -8833,7 +8851,7 @@
     {
       "name": "Reprocessingplantgui",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": false,
       "registry_name": "reprocessingplantgui",
       "metadata": {
@@ -8847,7 +8865,7 @@
     {
       "name": "Calcinationfurnacegui",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": false,
       "registry_name": "calcinationfurnacegui",
       "metadata": {
@@ -9060,7 +9078,7 @@
     {
       "name": "Splittergui",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": false,
       "registry_name": "splittergui",
       "metadata": {
@@ -12089,7 +12107,7 @@
     {
       "name": "Poloniumdissolvergui",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": false,
       "registry_name": "poloniumdissolvergui",
       "metadata": {
@@ -12129,7 +12147,7 @@
     {
       "name": "Irradiationchannelgui",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": false,
       "registry_name": "irradiationchannelgui",
       "metadata": {
@@ -12717,7 +12735,7 @@
     {
       "name": "Sublimationfurnacegui",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": false,
       "registry_name": "sublimationfurnacegui",
       "metadata": {
@@ -12981,7 +12999,7 @@
     {
       "name": "Steamcrackergui",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": false,
       "registry_name": "steamcrackergui",
       "metadata": {
@@ -13039,7 +13057,7 @@
     {
       "name": "Distillationcolumngui",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": false,
       "registry_name": "distillationcolumngui",
       "metadata": {
@@ -13073,7 +13091,7 @@
     {
       "name": "Depositioncellgui",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": false,
       "registry_name": "depositioncellgui",
       "metadata": {
@@ -13470,7 +13488,7 @@
     {
       "name": "Polymerizationreactorgui",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": false,
       "registry_name": "polymerizationreactorgui",
       "metadata": {
@@ -15595,7 +15613,7 @@
     {
       "name": "Glock17",
       "type": "item",
-      "compiles": false,
+      "compiles": true,
       "locked_code": true,
       "registry_name": "glock17",
       "metadata": {
@@ -15866,7 +15884,7 @@
     {
       "name": "Plutoniumfoundrygui",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": false,
       "registry_name": "plutoniumfoundrygui",
       "metadata": {
@@ -16216,7 +16234,7 @@
     {
       "name": "Plutoniumpurifiergui",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": false,
       "registry_name": "plutoniumpurifiergui",
       "metadata": {
@@ -16410,7 +16428,7 @@
     {
       "name": "Moxfabricatorgui",
       "type": "gui",
-      "compiles": false,
+      "compiles": true,
       "locked_code": false,
       "registry_name": "moxfabricatorgui",
       "metadata": {
@@ -21441,6 +21459,13 @@
         "ylem_phase5"
       ],
       "category": "music"
+    },
+    {
+      "name": "ylem_phase6",
+      "files": [
+        "ylem_phase6"
+      ],
+      "category": "music"
     }
   ],
   "tag_elements": {
@@ -21550,6 +21575,124 @@
       "~Radioactivewasteland@Blocks.GRASS",
       "~Radioactivewasteland@Blocks.DIRT#2",
       "~GroundZero@Blocks.AIR"
+    ],
+    "ITEMS:uranium:radium_pickaxe_repair_items": [
+      "~RadiumPickaxe@CUSTOM:Radiumingot"
+    ],
+    "ITEMS:uranium:radium_axe_repair_items": [
+      "~RadiumAxe@CUSTOM:Radiumingot"
+    ],
+    "ITEMS:uranium:radium_sword_repair_items": [
+      "~RadiumSword@CUSTOM:Radiumingot"
+    ],
+    "ITEMS:uranium:radium_shovel_repair_items": [
+      "~RadiumShovel@CUSTOM:Radiumingot"
+    ],
+    "ITEMS:uranium:radium_hoe_repair_items": [
+      "~RadiumHoe@CUSTOM:Radiumingot"
+    ],
+    "ITEMS:uranium:radium_armor_repair_items": [
+      "~RadiumArmor@CUSTOM:Radiumingot"
+    ],
+    "ITEMS:uranium:plutonium_sword_repair_items": [
+      "~PlutoniumSword@CUSTOM:Plutoniumingot"
+    ],
+    "ITEMS:uranium:plutonium_pickaxe_repair_items": [
+      "~PlutoniumPickaxe@CUSTOM:Plutoniumingot"
+    ],
+    "ITEMS:uranium:plutonium_axe_repair_items": [
+      "~PlutoniumAxe@CUSTOM:Plutoniumingot"
+    ],
+    "ITEMS:uranium:plutonium_shovel_repair_items": [
+      "~PlutoniumShovel@CUSTOM:Plutoniumingot"
+    ],
+    "ITEMS:uranium:plutonium_hoe_repair_items": [
+      "~PlutoniumHoe@CUSTOM:Plutoniumingot"
+    ],
+    "ITEMS:uranium:plutonium_armor_repair_items": [
+      "~PlutoniumArmor@CUSTOM:Plutoniumingot"
+    ],
+    "ITEMS:minecraft:head_armor": [
+      "~PoloniumArmor@CUSTOM:PoloniumArmor.helmet",
+      "~HazmatSuit@CUSTOM:HazmatSuit.helmet",
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.helmet",
+      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.helmet",
+      "~UraniumArmor@CUSTOM:UraniumArmor.helmet",
+      "~RadiumArmor@CUSTOM:RadiumArmor.helmet",
+      "~PlutoniumArmor@CUSTOM:PlutoniumArmor.helmet"
+    ],
+    "ITEMS:minecraft:chest_armor": [
+      "~PoloniumArmor@CUSTOM:PoloniumArmor.body",
+      "~HazmatSuit@CUSTOM:HazmatSuit.body",
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.body",
+      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.body",
+      "~UraniumArmor@CUSTOM:UraniumArmor.body",
+      "~RadiumArmor@CUSTOM:RadiumArmor.body",
+      "~PlutoniumArmor@CUSTOM:PlutoniumArmor.body"
+    ],
+    "ITEMS:minecraft:leg_armor": [
+      "~PoloniumArmor@CUSTOM:PoloniumArmor.legs",
+      "~HazmatSuit@CUSTOM:HazmatSuit.legs",
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.legs",
+      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.legs",
+      "~UraniumArmor@CUSTOM:UraniumArmor.legs",
+      "~RadiumArmor@CUSTOM:RadiumArmor.legs",
+      "~PlutoniumArmor@CUSTOM:PlutoniumArmor.legs"
+    ],
+    "ITEMS:minecraft:foot_armor": [
+      "~PoloniumArmor@CUSTOM:PoloniumArmor.boots",
+      "~HazmatSuit@CUSTOM:HazmatSuit.boots",
+      "~ThoriumArmor@CUSTOM:ThoriumArmor.boots",
+      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.boots",
+      "~UraniumArmor@CUSTOM:UraniumArmor.boots",
+      "~RadiumArmor@CUSTOM:RadiumArmor.boots",
+      "~PlutoniumArmor@CUSTOM:PlutoniumArmor.boots"
+    ],
+    "ITEMS:minecraft:hoes": [
+      "~PoloniumHoe@CUSTOM:PoloniumHoe",
+      "~UraniumHoe@CUSTOM:UraniumHoe",
+      "~RadiumHoe@CUSTOM:RadiumHoe",
+      "~PlutoniumHoe@CUSTOM:PlutoniumHoe"
+    ],
+    "ITEMS:minecraft:shovels": [
+      "~PoloniumShovel@CUSTOM:PoloniumShovel",
+      "~UraniumShovel@CUSTOM:UraniumShovel",
+      "~RadiumShovel@CUSTOM:RadiumShovel",
+      "~PlutoniumShovel@CUSTOM:PlutoniumShovel"
+    ],
+    "ITEMS:minecraft:axes": [
+      "~PoloniumAxe@CUSTOM:PoloniumAxe",
+      "~UraniumAxe@CUSTOM:UraniumAxe",
+      "~RadiumAxe@CUSTOM:RadiumAxe",
+      "~PlutoniumAxe@CUSTOM:PlutoniumAxe"
+    ],
+    "ITEMS:minecraft:pickaxes": [
+      "~PoloniumPickaxe@CUSTOM:PoloniumPickaxe",
+      "~UraniumPickaxe@CUSTOM:UraniumPickaxe",
+      "~RadiumPickaxe@CUSTOM:RadiumPickaxe",
+      "~PlutoniumPickaxe@CUSTOM:PlutoniumPickaxe"
+    ],
+    "ITEMS:minecraft:swords": [
+      "~FiatLux@CUSTOM:FiatLux",
+      "~DonarHammer@CUSTOM:DonarHammer",
+      "~VesperNeedle@CUSTOM:VesperNeedle",
+      "~MinuteHand@CUSTOM:MinuteHand",
+      "~SlotinScrewdriver@CUSTOM:SlotinScrewdriver",
+      "~VaelkorGreatsword@CUSTOM:VaelkorGreatsword",
+      "~PoloniumSword@CUSTOM:PoloniumSword",
+      "~UraniumSword@CUSTOM:UraniumSword",
+      "~RadiumSword@CUSTOM:RadiumSword",
+      "~AxisBlade@CUSTOM:AxisBlade",
+      "~PlutoniumSword@CUSTOM:PlutoniumSword"
+    ],
+    "ITEMS:minecraft:music_discs": [
+      "~DiscUriel@CUSTOM:DiscUriel",
+      "~DiscRufus@CUSTOM:DiscRufus",
+      "~DiscVesper@CUSTOM:DiscVesper",
+      "~DiscOrlogar@CUSTOM:DiscOrlogar",
+      "~DiscDonar@CUSTOM:DiscDonar",
+      "~DiscVaelkor@CUSTOM:DiscVaelkor",
+      "~DiscYlem@CUSTOM:DiscYlem"
     ],
     "BLOCKS:minecraft:mineable/pickaxe": [
       "~Trinitite@CUSTOM:Trinitite",
@@ -21704,7 +21847,11 @@
       "~MachinePort@CUSTOM:MachinePort",
       "~VaultController@CUSTOM:VaultController",
       "~CascadeController@CUSTOM:CascadeController",
-      "~FoundryController@CUSTOM:FoundryController"
+      "~FoundryController@CUSTOM:FoundryController",
+      "~Radiumelectrolyzer@CUSTOM:Radiumelectrolyzer",
+      "~GenesisAltar@CUSTOM:GenesisAltar",
+      "~HorizonFrame@CUSTOM:HorizonFrame",
+      "~YlemTrophy@CUSTOM:YlemTrophy"
     ],
     "BLOCKS:minecraft:needs_iron_tool": [
       "~Plutoniumfoundry@CUSTOM:Plutoniumfoundry",
@@ -21754,15 +21901,11 @@
       "~MachinePort@CUSTOM:MachinePort",
       "~VaultController@CUSTOM:VaultController",
       "~CascadeController@CUSTOM:CascadeController",
-      "~FoundryController@CUSTOM:FoundryController"
-    ],
-    "ITEMS:minecraft:music_discs": [
-      "~DiscUriel@CUSTOM:DiscUriel",
-      "~DiscRufus@CUSTOM:DiscRufus",
-      "~DiscVesper@CUSTOM:DiscVesper",
-      "~DiscOrlogar@CUSTOM:DiscOrlogar",
-      "~DiscDonar@CUSTOM:DiscDonar",
-      "~DiscVaelkor@CUSTOM:DiscVaelkor"
+      "~FoundryController@CUSTOM:FoundryController",
+      "~Radiumelectrolyzer@CUSTOM:Radiumelectrolyzer",
+      "~GenesisAltar@CUSTOM:GenesisAltar",
+      "~HorizonFrame@CUSTOM:HorizonFrame",
+      "~YlemTrophy@CUSTOM:YlemTrophy"
     ],
     "BLOCKS:minecraft:replaceable": [
       "~Sulfuricacid@CUSTOM:Sulfuricacid"
@@ -21790,79 +21933,6 @@
     ],
     "ITEMS:minecraft:enchantable/durability": [
       "~SteelHammer@CUSTOM:SteelHammer"
-    ],
-    "ITEMS:minecraft:pickaxes": [
-      "~PoloniumPickaxe@CUSTOM:PoloniumPickaxe",
-      "~UraniumPickaxe@CUSTOM:UraniumPickaxe",
-      "~RadiumPickaxe@CUSTOM:RadiumPickaxe",
-      "~PlutoniumPickaxe@CUSTOM:PlutoniumPickaxe"
-    ],
-    "ITEMS:minecraft:axes": [
-      "~PoloniumAxe@CUSTOM:PoloniumAxe",
-      "~UraniumAxe@CUSTOM:UraniumAxe",
-      "~RadiumAxe@CUSTOM:RadiumAxe",
-      "~PlutoniumAxe@CUSTOM:PlutoniumAxe"
-    ],
-    "ITEMS:minecraft:swords": [
-      "~FiatLux@CUSTOM:FiatLux",
-      "~DonarHammer@CUSTOM:DonarHammer",
-      "~VesperNeedle@CUSTOM:VesperNeedle",
-      "~MinuteHand@CUSTOM:MinuteHand",
-      "~SlotinScrewdriver@CUSTOM:SlotinScrewdriver",
-      "~VaelkorGreatsword@CUSTOM:VaelkorGreatsword",
-      "~PoloniumSword@CUSTOM:PoloniumSword",
-      "~UraniumSword@CUSTOM:UraniumSword",
-      "~RadiumSword@CUSTOM:RadiumSword",
-      "~AxisBlade@CUSTOM:AxisBlade",
-      "~PlutoniumSword@CUSTOM:PlutoniumSword"
-    ],
-    "ITEMS:minecraft:shovels": [
-      "~PoloniumShovel@CUSTOM:PoloniumShovel",
-      "~UraniumShovel@CUSTOM:UraniumShovel",
-      "~RadiumShovel@CUSTOM:RadiumShovel",
-      "~PlutoniumShovel@CUSTOM:PlutoniumShovel"
-    ],
-    "ITEMS:minecraft:hoes": [
-      "~PoloniumHoe@CUSTOM:PoloniumHoe",
-      "~UraniumHoe@CUSTOM:UraniumHoe",
-      "~RadiumHoe@CUSTOM:RadiumHoe",
-      "~PlutoniumHoe@CUSTOM:PlutoniumHoe"
-    ],
-    "ITEMS:minecraft:head_armor": [
-      "~PoloniumArmor@CUSTOM:PoloniumArmor.helmet",
-      "~HazmatSuit@CUSTOM:HazmatSuit.helmet",
-      "~ThoriumArmor@CUSTOM:ThoriumArmor.helmet",
-      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.helmet",
-      "~UraniumArmor@CUSTOM:UraniumArmor.helmet",
-      "~RadiumArmor@CUSTOM:RadiumArmor.helmet",
-      "~PlutoniumArmor@CUSTOM:PlutoniumArmor.helmet"
-    ],
-    "ITEMS:minecraft:chest_armor": [
-      "~PoloniumArmor@CUSTOM:PoloniumArmor.body",
-      "~HazmatSuit@CUSTOM:HazmatSuit.body",
-      "~ThoriumArmor@CUSTOM:ThoriumArmor.body",
-      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.body",
-      "~UraniumArmor@CUSTOM:UraniumArmor.body",
-      "~RadiumArmor@CUSTOM:RadiumArmor.body",
-      "~PlutoniumArmor@CUSTOM:PlutoniumArmor.body"
-    ],
-    "ITEMS:minecraft:leg_armor": [
-      "~PoloniumArmor@CUSTOM:PoloniumArmor.legs",
-      "~HazmatSuit@CUSTOM:HazmatSuit.legs",
-      "~ThoriumArmor@CUSTOM:ThoriumArmor.legs",
-      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.legs",
-      "~UraniumArmor@CUSTOM:UraniumArmor.legs",
-      "~RadiumArmor@CUSTOM:RadiumArmor.legs",
-      "~PlutoniumArmor@CUSTOM:PlutoniumArmor.legs"
-    ],
-    "ITEMS:minecraft:foot_armor": [
-      "~PoloniumArmor@CUSTOM:PoloniumArmor.boots",
-      "~HazmatSuit@CUSTOM:HazmatSuit.boots",
-      "~ThoriumArmor@CUSTOM:ThoriumArmor.boots",
-      "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.boots",
-      "~UraniumArmor@CUSTOM:UraniumArmor.boots",
-      "~RadiumArmor@CUSTOM:RadiumArmor.boots",
-      "~PlutoniumArmor@CUSTOM:PlutoniumArmor.boots"
     ],
     "BLOCKS:minecraft:needs_stone_tool": [
       "~Thoriumgrinder@CUSTOM:Thoriumgrinder",
@@ -21923,42 +21993,6 @@
     ],
     "BLOCKS:minecraft:mineable/hoe": [
       "~RedPineNeedles@CUSTOM:RedPineNeedles"
-    ],
-    "ITEMS:uranium:radium_pickaxe_repair_items": [
-      "~RadiumPickaxe@CUSTOM:Radiumingot"
-    ],
-    "ITEMS:uranium:radium_axe_repair_items": [
-      "~RadiumAxe@CUSTOM:Radiumingot"
-    ],
-    "ITEMS:uranium:radium_sword_repair_items": [
-      "~RadiumSword@CUSTOM:Radiumingot"
-    ],
-    "ITEMS:uranium:radium_shovel_repair_items": [
-      "~RadiumShovel@CUSTOM:Radiumingot"
-    ],
-    "ITEMS:uranium:radium_hoe_repair_items": [
-      "~RadiumHoe@CUSTOM:Radiumingot"
-    ],
-    "ITEMS:uranium:radium_armor_repair_items": [
-      "~RadiumArmor@CUSTOM:Radiumingot"
-    ],
-    "ITEMS:uranium:plutonium_sword_repair_items": [
-      "~PlutoniumSword@CUSTOM:Plutoniumingot"
-    ],
-    "ITEMS:uranium:plutonium_pickaxe_repair_items": [
-      "~PlutoniumPickaxe@CUSTOM:Plutoniumingot"
-    ],
-    "ITEMS:uranium:plutonium_axe_repair_items": [
-      "~PlutoniumAxe@CUSTOM:Plutoniumingot"
-    ],
-    "ITEMS:uranium:plutonium_shovel_repair_items": [
-      "~PlutoniumShovel@CUSTOM:Plutoniumingot"
-    ],
-    "ITEMS:uranium:plutonium_hoe_repair_items": [
-      "~PlutoniumHoe@CUSTOM:Plutoniumingot"
-    ],
-    "ITEMS:uranium:plutonium_armor_repair_items": [
-      "~PlutoniumArmor@CUSTOM:Plutoniumingot"
     ]
   },
   "tab_element_order": {

@@ -133,7 +133,7 @@ public final class UraniumBosses {
     static final int RING = 0, CIRCLE = 1, LINE = 2, PILLAR = 3, BEAM = 4, SPHERE = 5, SHAKE = 6, TITLE = 7, RAYS = 8, IMPLODE = 9, FLASH = 10, ROTOR = 11, SECTOR = 12, LIFT = 13, ANCHOR = 14, BLACKOUT = 15, BOLT = 16, CLOUD = 17;
     /** Effets d'Uriel : plume lancee, epee de lumiere, aureole, arret du temps, compte a rebours, main qui saisit. */
     /** Duree de chaque replique en ticks, ecrite par tools/atelier/voix.js. */
-    static final int[] TALK = {50, 131, 120, 68, 67, 110, 123, 97, 108, 125, 125, 127, 132, 91, 111, 157, 114, 83, 60, 93, 77, 23, 114, 89, 103, 61, 73, 93, 77, 61, 62, 71, 49, 74, 73, 61, 78, 94, 84, 53, 53, 55, 78, 74, 68, 57, 86, 86, 61, 62, 52, 73};
+    static final int[] TALK = {50, 131, 120, 68, 67, 110, 123, 97, 108, 125, 125, 127, 132, 91, 111, 157, 114, 83, 60, 93, 77, 23, 114, 89, 103, 61, 73, 93, 77, 61, 62, 71, 49, 74, 73, 61, 78, 94, 84, 53, 53, 55, 78, 74, 68, 57, 86, 86, 61, 62, 52, 73, 102, 71, 90, 97, 59, 50, 79, 50, 102};
     static final int QUILL = 20, SWORD = 21, HALO = 22, STOP = 23, COUNT = 24, HAND = 25, SPEECH = 26;
 
     public record Fx(int kind, double x, double y, double z, float a, float b, float c, int dur, int color) implements CustomPacketPayload {
@@ -178,6 +178,8 @@ public final class UraniumBosses {
     /** Forme relevee en morceaux par Ylem dans sa deuxieme vie : meme cerveau, corps detruit (UraniumForgeClient.ruin, shader WRECK). */
     static final int WRECK = 2000;
     static boolean wreck(Entity e) { return poise(e) >= WRECK; }
+    /** Releve en morceaux ET terrifie : les six devant leur pere, avant qu'il les avale (UraniumYlem.feast). */
+    static final int COWER = 2001, CRAWL = 2002, ROLL = 2003, STAND = 2004, FLEE = 2005, HELD = 2006, TOP = 2007, BOTTOM = 2008, DRAG = 2009; // il se couvre, rampe, roule, essaie de se relever, s'enfuit, pend dans la main de son pere ; moitie du haut, moitie du bas ; tire en arriere
 
     static int attack(Entity e) {
         return e instanceof VaelkorEntity v ? v.getEntityData().get(VaelkorEntity.DATA_attack) : e instanceof ThoriumbossEntity t ? t.getEntityData().get(ThoriumbossEntity.DATA_attack) : e instanceof DemonCoreEntity d ? d.getEntityData().get(DemonCoreEntity.DATA_attack) : e instanceof OrlogarEntity o ? o.getEntityData().get(OrlogarEntity.DATA_attack) : e instanceof VesperEntity p ? p.getEntityData().get(VesperEntity.DATA_attack) : e instanceof UrielEntity u ? u.getEntityData().get(UrielEntity.DATA_attack) : e instanceof YlemEntity y ? y.getEntityData().get(YlemEntity.DATA_attack) : 0;
@@ -343,6 +345,7 @@ public final class UraniumBosses {
     static boolean hurt(ServerLevel l, LivingEntity src, LivingEntity t, float dmg, Vec3 push, double dose) {
         if (isBoss(src) && poise(src) < 0) dmg *= 0.6f; // ombres invoquees par Rufus
         if (src instanceof YlemEntity || aspect(src)) dmg *= UraniumYlem.force(src);
+        else if (isBoss(src)) dmg *= UraniumSquad.HIT[fight((Mob) src).squad];
         boolean ok = t.hurtServer(l, src instanceof Player p ? l.damageSources().playerAttack(p) : l.damageSources().mobAttack(src), dmg);
         if (!ok) return false;
         double res = 1 - Math.min(0.8, t.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
@@ -394,6 +397,8 @@ public final class UraniumBosses {
         LivingEntity target, killer;
         int atk, t, cooldown = 20, last, repeat, lonely, sinceHit = 999, strafe = 1, window = -1;
         float poise;
+        /** Difficulte choisie dans le menu : 1 a 5 joueurs (UraniumSquad). Ylem et ses formes restent a 1. */
+        int squad = 1;
         boolean two, started;
         /** Ombre invoquee par Rufus (poise < 0) : l'unique attaque qu'elle va porter. */
         int plan;
@@ -441,7 +446,8 @@ public final class UraniumBosses {
         void end(int cd) {
             last = atk == last ? last : atk;
             set(0);
-            cooldown = Math.max(3, cd); // au moins 3 ticks a 0 : sinon la meme animation ne repartirait pas
+            if (squad > 1 && rnd.nextInt(3) == 0) { List<ServerPlayer> o = UraniumFury.players(this, PLAYER_RANGE); if (!o.isEmpty()) target = o.get(rnd.nextInt(o.size())); } // personne ne tape tranquille dans son dos
+            cooldown = Math.max(3, (int) (cd * UraniumSquad.REST[squad])); // au moins 3 ticks a 0 : sinon la meme animation ne repartirait pas
         }
 
         void start(int a) {
@@ -538,11 +544,16 @@ public final class UraniumBosses {
         /** Une attaque est deja choisie mais pas encore partie (Rufus freine d'abord). */
         boolean busy() { return false; }
 
+        /** Difficulte : celle du menu, sinon le nombre de joueurs autour. */
+        void enlist() {
+            int n = UraniumSquad.marked(b);
+            if (n == 0) for (ServerPlayer p : l.players()) if (p.distanceToSqr(b) < 90 * 90 && !p.isSpectator()) n++;
+            squad = UraniumSquad.clamp(n);
+            UraniumSquad.announce(this);
+        }
+
         void scaleHealth() {
-            int n = 0;
-            for (ServerPlayer p : l.players()) if (p.distanceToSqr(b) < PLAYER_RANGE * PLAYER_RANGE && !p.isSpectator()) n++;
-            var a = b.getAttribute(Attributes.MAX_HEALTH);
-            if (a != null && n > 1) a.setBaseValue(Math.min(1024, a.getBaseValue() * (1 + 0.5 * (n - 1))));
+            enlist();
             b.setHealth(b.getMaxHealth());
             b.setPersistenceRequired();
         }
@@ -670,12 +681,12 @@ public final class UraniumBosses {
             boolean open = atk == staggerId();
             if (open) eff *= STAGGER_BONUS;
             else if (!shielded()) {
-                poise += (POISE_BASE * (bullet ? UraniumGuns.BOSS_POISE : 1) + eff * POISE_PER_DMG) * poiseFactor();
+                poise += (POISE_BASE * (bullet ? UraniumGuns.BOSS_POISE : 1) + eff * POISE_PER_DMG) * poiseFactor() / (1 + 0.5f * (squad - 1));
                 sinceHit = 0;
                 if (poise >= 100) breakPosture();
             }
             if (src instanceof LivingEntity le) killer = le;
-            return eff;
+            return eff / UraniumSquad.TOUGH[squad];
         }
 
         float poiseFactor() { return 1; }
@@ -1421,6 +1432,8 @@ public final class UraniumBosses {
         /** Ylem a son theme a lui ; quand il prend la forme d'un autre boss, c'est la musique de ce boss qui joue. */
         static String ylem(Mob m, Seen s) {
             int ph = phase(m);
+            if (s.atk == UraniumYlem.FEAST) return ""; // on n'entend que lui
+            if (UraniumYlem.titan(ph)) return s.atk == UraniumYlem.BIRTH && s.since < 44 || s.atk == UraniumYlem.SHIFT && s.since < 42 && ph == 21 ? "" : "ylem_phase6";
             if (s.atk == UraniumYlem.FALL || s.atk == UraniumYlem.RISE && s.since < UraniumYlem.ROAR - 2) return ""; // la fausse fin, puis la terre qui bouge
             if (ph >= 10) return s.atk == UraniumYlem.SHIFT && s.since < 40 && ph >= 16 ? "" : ph >= 17 ? "ylem_phase5" : "ylem_phase4";
             if (ph == 0 || s.atk == INTRO && s.since < 74 || s.atk == UraniumYlem.EMBODY || s.atk == UraniumYlem.SHIFT && s.since < 40 && ph >= 7) return ""; // le silence avant le choc
@@ -1829,7 +1842,7 @@ public final class UraniumBosses {
 
         static void voice(int line) { Minecraft.getInstance().getSoundManager().play(new net.minecraft.client.resources.sounds.SimpleSoundInstance(Identifier.fromNamespaceAndPath("uranium_voices", "line_" + line), SoundSource.VOICE, 1, 1, net.minecraft.util.RandomSource.create(), false, 0, net.minecraft.client.resources.sounds.SoundInstance.Attenuation.NONE, 0, 0, 0, true)); }
         static final String[] SPEAKERS = {"VAELKOR", "DONAR", "ORLOGAR", "VESPER", "RUFUS", "URIEL", "YLEM"};
-        /** Ce qu'ils disent : le texte s'ecrit lettre a lettre, sous l'image. 0 a 4 : Ylem entre ses deux vies ; 5 a 10 : l'entree des six ; 11 a 16 : leur mort ; 17 et 18 : l'entree de Ylem ; 19 a 21 : ses derniers mots ; 22 a 35 : les six changent de phase ; 36 a 43 : Ylem passe en phase 2 a 9 ; 44 a 51 : en phase 11 a 18. Les voix (assets/uranium_voices) et TALK sortent de tools/atelier/voix_jouer.py puis voix.js, a relancer si un texte change. */
+        /** Ce qu'ils disent : le texte s'ecrit lettre a lettre, sous l'image. 0 a 4 : Ylem entre ses deux vies ; 5 a 10 : l'entree des six ; 11 a 16 : leur mort ; 17 et 18 : l'entree de Ylem ; 19 a 21 : ses derniers mots ; 22 a 35 : les six changent de phase ; 36 a 43 : Ylem passe en phase 2 a 9 ; 44 a 51 : en phase 11 a 18 ; 52 a 57 : il avale ses enfants ; 58 a 60 : sa troisieme vie, phases 20 a 22. Les voix (assets/uranium_voices) et TALK sortent de tools/atelier/voix_jouer.py puis voix.js, a relancer si un texte change. */
         static final String[] SPEECHES = {
             "You thought that was the end.",
             "I was the first. Before light, before time, there was only me.",
@@ -1882,7 +1895,16 @@ public final class UraniumBosses {
             "Rufus. Open your eyes.",
             "Uriel. Even broken, you will shine.",
             "All of you. Carry me.",
-            "No more children. Only me."
+            "No more children. Only me.",
+            "Father! Wait! We gave you everything we had!",
+            "Please. Do not put us back in the dark.",
+            "Father, no. We are your children.",
+            "No. No! It does not end like this.",
+            "What I gave you, I take back.",
+            "Now there is only one of us.",
+            "I can still hear them. They are screaming for you.",
+            "I taught them everything they used on you.",
+            "No sky. No children. No end. Only hunger."
         };
 
         static void speech(GuiGraphicsExtractor g, Font f, int w, int h, double now) {
@@ -2021,7 +2043,16 @@ public final class UraniumBosses {
             {"THE LAST ECHO", "Even the dead can end"},
             {"HARVEST", "Stay right under him, or run"},
             {"ABSOLUTE ZERO", "There is nothing left to come back"},
-            {"TICKLING THE DRAGON", "Stand in a blue light"} // 64 : la nova de Rufus releve par Ylem
+            {"TICKLING THE DRAGON", "Stand in a blue light"}, // 64 : la nova de Rufus releve par Ylem
+            {"YLEM, FATHER OF NONE", "He took them all back"}, // 65 a 73 : sa troisieme vie
+            {"THE MAW", "Run. Do not let it close on you"},
+            {"THE LAST HOUR", "Stand where nothing glows"},
+            {"THE CHOIR", "Six voices, one after the other"},
+            {"STILL HUNGRY", "They are screaming in there"},
+            {"THEY FIGHT FOR HIM NOW", "Whether they want to or not"},
+            {"THE LAST MOUTHFUL", "There is nothing left to eat but you"},
+            {"THE REAPING", "Get right under him"},
+            {"THE FIRST BREATH", "Do not stand in front of him"}
         };
 
         static void title(GuiGraphicsExtractor g, Font f, int w, int h, double now) {
@@ -2030,7 +2061,7 @@ public final class UraniumBosses {
             double al = Math.min(1, age / 10) * Math.min(1, (titleDur - age) / 18);
             int a = (int) (al * 255);
             if (a < 8) return;
-            boolean win = title == 4 || title == 7 || title == 12 || title == 18 || title == 26 || title == 49 || title == 63, small = title == 3 || title == 11 || title == 14 || title == 17 || title == 22 || title == 25 || title == 30 || title == 31 || title >= 35 && title < 40 || title == 51 || title == 52 || title == 62 || title == 64;
+            boolean win = title == 4 || title == 7 || title == 12 || title == 18 || title == 26 || title == 49 || title == 63, small = title == 3 || title == 11 || title == 14 || title == 17 || title == 22 || title == 25 || title == 30 || title == 31 || title >= 35 && title < 40 || title == 51 || title == 52 || title == 62 || title == 64 || title >= 66 && title <= 68 || title >= 72;
             double film = UraniumCinematics.Client.cinema(Minecraft.getInstance().isPaused() ? 0 : part()); // pendant une cinematique : petit, en bas, le boss reste visible
             int cy = (int) Math.round(Mth.lerp(film, small ? h / 4 : win ? h / 2 - 20 : h * 63 / 100, h * 0.885 - 26)), bh = small ? 20 : 34;
             int dark = (int) (al * 190) << 24;

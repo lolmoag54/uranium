@@ -61,4 +61,5 @@ public class UraniumModSounds {
 	public static final DeferredHolder<SoundEvent, SoundEvent> DISC_YLEM = REGISTRY.register("disc_ylem", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "disc_ylem")));
 	public static final DeferredHolder<SoundEvent, SoundEvent> YLEM_PHASE4 = REGISTRY.register("ylem_phase4", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "ylem_phase4")));
 	public static final DeferredHolder<SoundEvent, SoundEvent> YLEM_PHASE5 = REGISTRY.register("ylem_phase5", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "ylem_phase5")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> YLEM_PHASE6 = REGISTRY.register("ylem_phase6", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "ylem_phase6")));
 }

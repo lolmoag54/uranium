@@ -591,6 +591,7 @@ public final class UraniumGenesis {
             g += ((c >> 8 & 255) / 255f - g) * 0.05f;
             b += ((c & 255) / 255f - b) * 0.05f;
             int st = UraniumYlem.step(ph);
+            if (UraniumYlem.titan(ph)) { power += (1.7f + st * 0.18f - power) * 0.04f; return; } // troisieme vie : tout le ciel brule
             power += ((ph <= 0 ? 0 : (st <= 7 ? 0.35f + st * 0.06f : st == 8 ? 1 : 1.5f) + (ph > 9 ? 0.35f : 0)) - power) * 0.04f;
         }
 
@@ -639,8 +640,8 @@ public final class UraniumGenesis {
             // colonnes de lumiere sur les six piliers : elles brulent quand Ylem porte leur boss
             Mob m = boss();
             int ph = m == null ? 0 : UraniumBosses.phase(m);
-            boolean dead = ph > 9;
-            ph = UraniumYlem.step(ph);
+            boolean titan = UraniumYlem.titan(ph), dead = ph > 9 && !titan;
+            ph = titan ? 9 : UraniumYlem.step(ph);
             for (int i = 0; i < 6; i++) {
                 Vec3 o = pillar(i, CENTER).add(0, 11.8, 0);
                 double on = ph == i + 2 || ph >= 8 ? 1 : ph > i + 2 ? 0.45 : 0.22, h = 10 + 46 * on, f = 0.85 + 0.15 * Math.sin(now * 0.3 + i);
@@ -683,8 +684,10 @@ public final class UraniumGenesis {
 
         /** Barre de vie : neuf segments, un astre par boss repris (fendu en deux dans sa deuxieme vie). */
         static boolean bar(GuiGraphicsExtractor q, Font f, Mob m, UraniumBosses.Client.Seen s, int x, int y) {
-            int real = Mth.clamp(UraniumBosses.phase(m), 1, 18), ph = UraniumYlem.step(real), c = UraniumYlem.hue(real);
-            boolean dead = real > 9;
+            int real = Mth.clamp(UraniumBosses.phase(m), 1, 22), c = UraniumYlem.hue(real);
+            boolean titan = UraniumYlem.titan(real), dead = real > 9 && !titan;
+            int ph = titan ? 9 : UraniumYlem.step(real); // il les a tous repris
+            if (s.atk == UraniumYlem.FEAST) return false;
             boolean dying = s.atk == UraniumYlem.DEATH || s.atk == UraniumYlem.FALL, stun = s.atk == UraniumYlem.STAGGER;
             if (dying && s.since > 40) return false;
             double now = UraniumBosses.Client.clock + UraniumBosses.Client.part();
@@ -698,7 +701,8 @@ public final class UraniumGenesis {
             for (int i = 0; i < 16; i++) { int px = sx + i; if (px >= 0 && px < full) q.fill(x + px, y, x + px + 1, y + 5, (int) (120 * (1 - Math.abs(i - 8) / 8f)) << 24 | 0xFFFFFF); }
             double hit = 1 - (now - s.sumAt) / 5;
             if (hit > 0 && hit <= 1 && full > 0) q.fill(x, y, x + full, y + 5, (int) (120 * hit) << 24 | 0xFFFFFF);
-            for (int i = 1; i < 9; i++) { int px = x + Math.round(182 * UraniumYlem.NEXT[i]); q.fill(px, y - 1, px + 1, y + 6, 0xA0000000); }
+            float[] marks = titan ? UraniumYlem.NEXT_TITAN : UraniumYlem.NEXT;
+            for (int i = 1; i < marks.length - 1; i++) { int px = x + Math.round(182 * marks[i]); q.fill(px, y - 1, px + 1, y + 6, 0xA0000000); }
             int pw = stun ? 91 : (int) (91 * Mth.clamp(UraniumBosses.poise(m) / 100f, 0, 1));
             if (pw > 0) q.fill(x + 91 - pw, y + 10, x + 91 + pw, y + 12, stun ? 0xFFFFF3B0 : 0xFFC0902C);
             for (int i = 0; i < 6; i++) { // eteint, en cours, repris

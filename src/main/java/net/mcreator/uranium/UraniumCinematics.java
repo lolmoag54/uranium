@@ -66,7 +66,7 @@ import net.minecraft.world.phys.Vec3;
  */
 @EventBusSubscriber(modid = UraniumBosses.MODID)
 public final class UraniumCinematics {
-    static final int ARRIVE = 0, ARRIVE_ZERO = 1, INTRO = 2, PHASE = 3, DEATH = 4, LAST = 5, RITE = 6, SPEECH = 7, POSSESS = 8;
+    static final int ARRIVE = 0, ARRIVE_ZERO = 1, INTRO = 2, PHASE = 3, DEATH = 4, LAST = 5, RITE = 6, SPEECH = 7, POSSESS = 8, FEAST = 9, BIRTH = 10;
     /** Duree du retour a la vue du joueur. */
     static final int BACK = 24;
 
@@ -107,10 +107,12 @@ public final class UraniumCinematics {
     static void onAttack(UraniumBosses.Fight f, int a) {
         if (f.l == null || UraniumBosses.poise(f.b) < 0 || UraniumBosses.aspect(f.b)) return;
         boolean rufus = f.b instanceof DemonCoreEntity, ylem = f.b instanceof YlemEntity;
-        if (ylem && a == UraniumYlem.SHIFT && UraniumYlem.step(UraniumBosses.phase(f.b)) < 7) return; // seules ses deux dernieres phases ont une cinematique : le combat ne doit pas s'arreter neuf fois
+        if (ylem && a == UraniumYlem.SHIFT && (UraniumBosses.phase(f.b) > 18 ? UraniumBosses.phase(f.b) < 21 : UraniumYlem.step(UraniumBosses.phase(f.b)) < 7)) return; // seules ses deux dernieres phases ont une cinematique : le combat ne doit pas s'arreter neuf fois
         int kind, len, mark;
         if (ylem && a == UraniumYlem.FALL) { kind = DEATH; mark = 176; len = 188; } // on croit que c'est fini
         else if (ylem && a == UraniumYlem.RISE) { kind = SPEECH; mark = UraniumYlem.ROAR; len = 560; }
+        else if (ylem && a == UraniumYlem.FEAST) { kind = FEAST; mark = UraniumYlem.FULL; len = UraniumYlem.FULL; } // il avale ses six enfants
+        else if (ylem && a == UraniumYlem.BIRTH) { kind = BIRTH; mark = 46; len = 126; }
         else if (ylem && a == UraniumYlem.RAISE && !((UraniumYlem) f).shown) { ((UraniumYlem) f).shown = true; kind = POSSESS; mark = 106; len = 116; } // la premiere possession seulement
         else if (a == f.deathId()) {
             kind = DEATH;
@@ -120,7 +122,7 @@ public final class UraniumCinematics {
         else if (a == UraniumFury.last(f)) { kind = LAST; mark = UraniumFury.mark(f); len = f.len(a) - 2; }
         else if (a == f.phaseId()) {
             kind = PHASE;
-            mark = ylem ? 40 : rufus ? 60 : f.b instanceof OrlogarEntity ? 51 : 47;
+            mark = ylem ? UraniumBosses.phase(f.b) > 18 ? 44 : 40 : rufus ? 60 : f.b instanceof OrlogarEntity ? 51 : 47;
             len = f.length(a) - 2;
         } else if (a == f.introId()) { kind = INTRO; mark = ylem ? 74 : rufus ? 92 : 40; len = f.length(a) - 2; }
         else return;
@@ -305,6 +307,44 @@ public final class UraniumCinematics {
                     shot(32, IN, v(40, 5.0, 2.6), v(14, 3.0, 1.2), v(0, 0, 1.8), v(0, 0, 1.0), 62, 42, 6, -6));
         }
 
+        /** Un plan donne en blocs autour du sujet, pour un sujet de cette echelle : angle, distance, hauteur ; regard : avant, droite, haut. */
+        static Shot blocks(int len, int ease, double scale, double[] c0, double[] c1, double[] l0, double[] l1, double f0, double f1, double r0) {
+            double k = 9.5 * scale / 4;
+            return shot(len, ease, v(c0[0], c0[1] / k, c0[2] / k), v(c1[0], c1[1] / k, c1[2] / k), v(l0[0] / k, l0[1], l0[2] / k), v(l1[0] / k, l1[1], l1[2] / k), f0, f1, r0, 0);
+        }
+
+        /** Il devore ses enfants (instants : UraniumYlem.feast ; 0 = le sud, l'avant de la tombe). Le sujet est Ylem : il ne quitte la tombe que pour la poursuite. */
+        static List<Shot> feast() {
+            List<Shot> l = new ArrayList<>(List.of(
+                    blocks(52, DRIFT, 1.5, v(34, 40, 8), v(14, 30, 4), v(0, 0, 2), v(0, 0, 5), 70, 60, 6), // la tombe sort
+                    blocks(24, SOFT, 1.5, v(-26, 20, 2.4), v(-20, 16, 3.2), v(0, 0, 4), v(0, 0, 3.4), 58, 46, -4), // ca cogne, la dalle saute
+                    blocks(30, OUT, 1.5, v(-14, 22, 2), v(-8, 27, 3), v(2, 0, 4), v(4, 0, 2.6), 78, 64, -4),
+                    blocks(38, SOFT, 1.5, v(20, 19.5, 1.1), v(9, 19, 0.9), v(9, 0, 1.4), v(12.5, 0, 0.8), 56, 42, 3), // il rampe vers nous
+                    blocks(42, DRIFT, 1.5, v(64, 19, 2.6), v(46, 17, 4), v(10, 0, 1.6), v(4, 0, 2.6), 70, 62, -5), // la main
+                    blocks(62, DRIFT, 1.6, v(-40, 25, 7), v(-14, 27, 5), v(3, 0, 1), v(4, 0, 0.8), 74, 68, 4), // les autres
+                    blocks(52, SOFT, 1.6, v(34, 23, 1.6), v(40, 20, 1.4), v(7, 10, 1), v(7.4, 10.6, 1), 58, 46, 3), // Donar supplie
+                    blocks(98, DRIFT, 1.6, v(-30, 31, 1.6), v(-10, 26, 2.4), v(0, 0, 2), v(0, 0, 10), 68, 62, -5), // il sort derriere eux
+                    blocks(82, SOFT, 1.6, v(-30, 19, 9), v(-8, 14, 12), v(0, 0, 11), v(0, 0, 14.4), 58, 44, 5), // son visage
+                    blocks(54, DRIFT, 1.6, v(0, 28, 5), v(12, 23, 9), v(3, 5, 6), v(3, 2, 12.5), 66, 56, -4), // il prend Donar
+                    blocks(46, SOFT, 1.6, v(4, 19, 13), v(-10, 23, 12), v(2, 0, 14.5), v(1, 0, 14), 62, 56, 5), // et le dechire
+                    blocks(40, SOFT, 1.7, v(-46, 27, 6), v(-34, 23, 14), v(3, -2, 8), v(1, 0, 16.5), 68, 58, -5), // Vesper
+                    blocks(24, DRIFT, 1.8, v(-145, 24, 15), v(-135, 21, 12), v(3.8, -1.4, 6), v(3.8, -1.4, 8), 80, 68, 7), // la poursuite : la camera reste dans l'arene
+                    blocks(28, DRIFT, 1.9, v(24, 25, 15), v(12, 21, 12), v(-1, -4, 6), v(-1, -4, 8), 80, 68, -7),
+                    blocks(34, DRIFT, 2.0, v(-24, 26, 12), v(-12, 21, 12), v(-1, 4, 7), v(-1, 4, 10), 80, 68, 7),
+                    blocks(96, DRIFT, 2.4, v(-10, 27, 5), v(14, 29, 5), v(0, 0, 16), v(0, 0, 20), 80, 92, -5), // il gonfle
+                    blocks(56, SOFT, 2.7, v(14, 29, 5), v(50, 23, 7), v(0, 0, 20), v(0, 0, 8), 90, 56, 5))); // il se recroqueville
+            l.add(blocks(UraniumYlem.FULL - 858, IN, 2.7, v(50, 23, 7), v(66, 17, 7.6), v(0, 0, 8), v(0, 0, 8), 56, 34, 0)); // la lumiere
+            return l;
+        }
+
+        /** Le geant se deploie : il sort de la lumiere, puis on recule jusqu'a le voir en entier. Sa boite fait 18 blocs de haut. */
+        static List<Shot> birth(int len, int roar) {
+            return List.of(
+                    shot(roar, DRIFT, v(28, 6.4, 0.8), v(10, 5.6, 0.9), v(0, 0, 1.6), v(0, 0, 2.0), 66, 58, 6, 0),
+                    shot(44, OUT, v(-10, 3.4, 0.25), v(12, 7.4, 0.8), v(0, 0, 2.8), v(0, 0, 2.6), 104, 72, -6, 0),
+                    shot(len - roar - 44, DRIFT, v(-52, 6.6, 0.6), v(-24, 5.8, 1.6), v(0, 0, 2.6), v(0, 0, 2.6), 70, 62, 4, 0));
+        }
+
         static List<Shot> shots(Scene s) {
             return switch (s.kind) {
                 case ARRIVE -> arrival();
@@ -315,6 +355,8 @@ public final class UraniumCinematics {
                 case LAST -> last(who(s), s.dur, s.a);
                 case SPEECH -> speech();
                 case POSSESS -> possession();
+                case FEAST -> feast();
+                case BIRTH -> birth(s.dur, s.a);
                 default -> death(s.dur, s.a);
             };
         }
@@ -473,7 +515,7 @@ public final class UraniumCinematics {
             Shot s = shots.get(i);
             if (i != current) {
                 current = i;
-                if (room()) frame = 0; // l'entree est au sud
+                if (room() || scene.kind == FEAST) frame = 0; // l'entree est au sud
                 else if (b != null) frame = b instanceof Mob m ? m.yBodyRot : b.getYRot();
                 fit(s, o, size);
             }

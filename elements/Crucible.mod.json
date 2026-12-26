@@ -16,10 +16,10 @@
       "fixedValue": false
     },
     "visualScale": {
-      "fixedValue": 1
+      "fixedValue": 1.0
     },
     "boundingBoxScale": {
-      "fixedValue": 1
+      "fixedValue": 1.0
     },
     "modelLayers": [
       {
@@ -33,9 +33,9 @@
     "animations": [
       {
         "animation": "CUSTOM:CrucibleAnimation.idle",
-        "speed": 1,
+        "speed": 1.0,
         "walking": false,
-        "amplitude": 1
+        "amplitude": 1.0
       },
       {
         "animation": "CUSTOM:CrucibleAnimation.walk",
@@ -45,59 +45,59 @@
       },
       {
         "animation": "CUSTOM:CrucibleAnimation.attack_slam",
-        "speed": 1,
+        "speed": 1.0,
         "condition": "CrucibleAttackSlam",
         "walking": false,
-        "amplitude": 1
+        "amplitude": 1.0
       },
       {
         "animation": "CUSTOM:CrucibleAnimation.pour",
-        "speed": 1,
+        "speed": 1.0,
         "condition": "CruciblePour",
         "walking": false,
-        "amplitude": 1
+        "amplitude": 1.0
       },
       {
         "animation": "CUSTOM:CrucibleAnimation.meltdown",
-        "speed": 1,
+        "speed": 1.0,
         "condition": "CrucibleMeltdown",
         "walking": false,
-        "amplitude": 1
+        "amplitude": 1.0
       },
       {
         "animation": "CUSTOM:CrucibleAnimation.brittle",
-        "speed": 1,
+        "speed": 1.0,
         "condition": "CrucibleBrittle",
         "walking": false,
-        "amplitude": 1
+        "amplitude": 1.0
       },
       {
         "animation": "CUSTOM:CrucibleAnimation.arrive",
-        "speed": 1,
+        "speed": 1.0,
         "condition": "CrucibleArrive",
         "walking": false,
-        "amplitude": 1
+        "amplitude": 1.0
       },
       {
         "animation": "CUSTOM:CrucibleAnimation.dying",
-        "speed": 1,
+        "speed": 1.0,
         "condition": "CrucibleDying",
         "walking": false,
-        "amplitude": 1
+        "amplitude": 1.0
       }
     ],
     "modelWidth": 3.2,
     "modelHeight": 4.3,
     "modelShadowSize": 2.3,
-    "mountedYOffset": 0,
+    "mountedYOffset": 0.0,
     "hasSpawnEgg": true,
     "spawnEggBaseColor": {
       "value": -1,
-      "falpha": 0
+      "falpha": 0.0
     },
     "spawnEggDotColor": {
       "value": -1,
-      "falpha": 0
+      "falpha": 0.0
     },
     "spawnEggTexture": "crucible_spawn_egg",
     "creativeTabs": [
@@ -115,11 +115,11 @@
     "mobBehaviourType": "Mob",
     "mobCreatureType": "UNDEFINED",
     "attackStrength": 10,
-    "attackKnockback": 0,
-    "knockbackResistance": 1,
+    "attackKnockback": 0.0,
+    "knockbackResistance": 1.0,
     "movementSpeed": 0.21,
     "stepHeight": 1.25,
-    "armorBaseValue": 5,
+    "armorBaseValue": 5.0,
     "trackingRange": 80,
     "followRange": 30,
     "health": 400,
@@ -183,7 +183,7 @@
     "rangedAttackItem": "",
     "rangedItemType": "Default item",
     "rangedAttackInterval": 20,
-    "rangedAttackRadius": 10,
+    "rangedAttackRadius": 10.0,
     "spawnThisMob": true,
     "doesDespawnWhenIdle": true,
     "spawningProbability": 2,
@@ -206,7 +206,7 @@
     "sensitiveToVibration": false,
     "vibrationalEvents": [],
     "vibrationSensitivityRadius": {
-      "fixedValue": 7
+      "fixedValue": 7.0
     }
   }
 }

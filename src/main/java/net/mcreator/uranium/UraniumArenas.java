@@ -101,7 +101,7 @@ public final class UraniumArenas {
         if (r == null) return;
         e.setCanceled(true);
         e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
-        if (e.getEntity() instanceof ServerPlayer sp) call(sp, e.getItemStack(), r);
+        if (e.getEntity() instanceof ServerPlayer sp) call(sp, e.getItemStack(), r, 0);
     }
 
     @SubscribeEvent
@@ -114,10 +114,10 @@ public final class UraniumArenas {
         if (r == null) return;
         e.setCanceled(true);
         e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
-        if (e.getEntity() instanceof ServerPlayer sp) call(sp, e.getItemStack(), r);
+        if (e.getEntity() instanceof ServerPlayer sp) call(sp, e.getItemStack(), r, 0);
     }
 
-    static void call(ServerPlayer sp, ItemStack stack, Room room) {
+    static void call(ServerPlayer sp, ItemStack stack, Room room, int squad) {
         ServerLevel l = (ServerLevel) sp.level(), a = l.getServer().getLevel(KEY);
         String why = null;
         int slot = -1;
@@ -128,8 +128,12 @@ public final class UraniumArenas {
         else if (a == null) why = "The boss rooms are missing from this world.";
         else if ((slot = freeSlot(a)) < 0) why = "Every boss room is busy. Try again later.";
         if (why != null) { say(sp, why, ChatFormatting.RED); return; }
+        if (squad == 0) { // d'abord le menu ; la reponse revient ici avec l'objet encore en main
+            UraniumSquad.ask(sp, room == Room.TOKAMAK ? "Donar" : room.boss, room.color, PARTY, n -> { for (net.minecraft.world.InteractionHand h : net.minecraft.world.InteractionHand.values()) if (roomOf(sp.getItemInHand(h)) == room) { call(sp, sp.getItemInHand(h), room, n); return; } });
+            return;
+        }
         if (!sp.isCreative()) stack.shrink(1);
-        SESSIONS.add(new Session(room, slot, sp, l));
+        SESSIONS.add(new Session(room, slot, sp, l, squad));
     }
 
     // ================================================================== emplacements
@@ -157,7 +161,7 @@ public final class UraniumArenas {
 
     static final class Session {
         final Room room;
-        final int slot;
+        final int slot, squad;
         final UUID owner;
         final boolean free; // appele en creatif : rien a rendre
         final ServerLevel from;
@@ -170,7 +174,8 @@ public final class UraniumArenas {
         int mood, wave = -1;
         Mob boss;
 
-        Session(Room room, int slot, ServerPlayer sp, ServerLevel from) {
+        Session(Room room, int slot, ServerPlayer sp, ServerLevel from, int squad) {
+            this.squad = squad;
             this.room = room;
             this.slot = slot;
             this.owner = sp.getUUID();
@@ -340,6 +345,7 @@ public final class UraniumArenas {
             if (!(e instanceof Mob m)) { cancel(); return; }
             m.snapTo(c.x, c.y, c.z, 0, 0); // face a l'entree
             if (!free) m.addTag(UraniumBosses.SUMMONED);
+            UraniumSquad.mark(m, squad);
             m.getPersistentData().put(HOME, tag(from, spot));
             m.setPersistenceRequired();
             a.addFreshEntity(m);

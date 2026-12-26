@@ -22,6 +22,9 @@ TONE = {
     41: ("ylem", "commanding, solemn"), 43: ("ylem", "losing patience, powerful, furious"), 44: ("ylem", "commanding, cold, to a soldier"), 45: ("ylem", "loud, summoning"), 46: ("ylem", "dry, ironic, commanding"),
     47: ("ylem", "tender, sad, then commanding"), 48: ("ylem", "low, slow, waking a monster"), 49: ("ylem", "solemn, proud, grieving"), 50: ("ylem", "exhausted, commanding, desperate"), 51: ("ylem", "furious, alone, final"),
     25: ("donar", "shouting, furious, joyful"),
+    52: ("donar", "terrified, begging, voice shaking"), 53: ("vesper", "terrified, whispering, close to tears, begging"), 54: ("uriel", "afraid, pleading, voice breaking"),
+    55: ("ylem", "dying, refusing, rage rising, desperate and furious"), 56: ("ylem", "merciless, quiet, final"), 57: ("ylem", "monstrous, triumphant, huge"),
+    58: ("ylem", "cruel, delighted, low"), 59: ("ylem", "contemptuous, proud"), 60: ("ylem", "starving, furious, hoarse"),
     23: ("vaelkor", "roaring, burning, unleashed"), 27: ("orlogar", "soft, mad, sinister, whispering"), 29: ("vesper", "cold, dangerous, no longer amused"),
     30: ("rufus", "slow, accusing, cold"), 31: ("rufus", "growling, excited, dangerous"), 33: ("uriel", "calm, cold, triumphant"), 35: ("uriel", "praying, majestic, rising"),
 }

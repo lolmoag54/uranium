@@ -34,12 +34,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.BlockPos;
 
-import net.mcreator.uranium.procedures.CrucibleAttackSlamProcedure;
-import net.mcreator.uranium.procedures.CruciblePourProcedure;
-import net.mcreator.uranium.procedures.CrucibleMeltdownProcedure;
-import net.mcreator.uranium.procedures.CrucibleBrittleProcedure;
-import net.mcreator.uranium.procedures.CrucibleArriveProcedure;
-import net.mcreator.uranium.procedures.CrucibleDyingProcedure;
+import net.mcreator.uranium.procedures.*;
 import net.mcreator.uranium.init.UraniumModEntities;
 
 public class CrucibleEntity extends Monster {
@@ -145,11 +140,6 @@ public class CrucibleEntity extends Monster {
 	}
 
 	@Override
-	public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) {
-		return this.level().dimension() == Level.OVERWORLD ? super.checkSpawnRules(level, reason) : true;
-	}
-
-	@Override
 	public void startSeenByPlayer(ServerPlayer player) {
 		super.startSeenByPlayer(player);
 		this.bossInfo.addPlayer(player);
@@ -165,6 +155,11 @@ public class CrucibleEntity extends Monster {
 	public void customServerAiStep(ServerLevel serverLevel) {
 		super.customServerAiStep(serverLevel);
 		this.bossInfo.setProgress(this.getHealth() / this.getMaxHealth());
+	}
+
+	@Override
+	public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) {
+		return this.level().dimension() == Level.OVERWORLD ? super.checkSpawnRules(level, reason) : true;
 	}
 
 	public static void init(RegisterSpawnPlacementsEvent event) {

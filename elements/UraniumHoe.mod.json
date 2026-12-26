@@ -17,10 +17,10 @@
     "creativeTabs": [
       "CUSTOM:Uraniumcreativetab"
     ],
-    "efficiency": 30,
-    "attackSpeed": 4,
+    "efficiency": 30.0,
+    "attackSpeed": 4.0,
     "enchantability": 50,
-    "damageVsEntity": 3,
+    "damageVsEntity": 3.0,
     "usageCount": 6700,
     "glowCondition": {
       "fixedValue": false

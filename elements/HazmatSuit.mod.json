@@ -104,8 +104,8 @@
     "damageValueLeggings": 2,
     "damageValueBoots": 1,
     "enchantability": 10,
-    "toughness": 0,
-    "knockbackResistance": 0,
+    "toughness": 0.0,
+    "knockbackResistance": 0.0,
     "equipSound": "",
     "repairItems": [
       "CUSTOM:Plasticsheet"

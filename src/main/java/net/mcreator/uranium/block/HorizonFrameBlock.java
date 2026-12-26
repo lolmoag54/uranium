@@ -22,7 +22,7 @@ import java.util.function.Consumer;
 
 public class HorizonFrameBlock extends Block {
 	public HorizonFrameBlock(BlockBehaviour.Properties properties) {
-		super(properties.sound(SoundType.NETHERITE_BLOCK).strength(25f, 1200f).lightLevel(blockstate -> 7).requiresCorrectToolForDrops().noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
+		super(properties.sound(SoundType.GRAVEL).strength(25f, 1200f).lightLevel(blockstate -> 7).requiresCorrectToolForDrops().noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
 	}
 
 	@Override

@@ -5,6 +5,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.api.distmarker.Dist;
 
+import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -18,8 +20,6 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.animation.AnimationDefinition;
-
-import net.minecraft.world.entity.Entity;
 
 import net.mcreator.uranium.procedures.CrucibleLitProcedure;
 import net.mcreator.uranium.entity.CrucibleEntity;
@@ -42,6 +42,10 @@ public class CrucibleRenderer extends MobRenderer<CrucibleEntity, LivingEntityRe
 			@Override
 			public void submit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int light, LivingEntityRenderState state, float headYaw, float headPitch) {
 				Entity entity = state.getRenderData(ENTITY_KEY);
+				Level world = entity.level();
+				double x = entity.getX();
+				double y = entity.getY();
+				double z = entity.getZ();
 				if (CrucibleLitProcedure.execute(entity)) {
 					submitNodeCollector.submitModel(this.getParentModel(), state, poseStack, RENDER_TYPE, light, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
 				}

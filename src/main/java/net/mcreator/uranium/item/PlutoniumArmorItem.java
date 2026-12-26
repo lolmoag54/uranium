@@ -16,10 +16,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.registries.BuiltInRegistries;
 
-import net.mcreator.uranium.procedures.PlutoniumArmorHelmetTickProcedure;
-import net.mcreator.uranium.procedures.PlutoniumArmorBodyTickProcedure;
 import net.mcreator.uranium.procedures.PlutoniumArmorLeggingsTickProcedure;
+import net.mcreator.uranium.procedures.PlutoniumArmorHelmetTickProcedure;
 import net.mcreator.uranium.procedures.PlutoniumArmorBootsTickProcedure;
+import net.mcreator.uranium.procedures.PlutoniumArmorBodyTickProcedure;
 
 import javax.annotation.Nullable;
 

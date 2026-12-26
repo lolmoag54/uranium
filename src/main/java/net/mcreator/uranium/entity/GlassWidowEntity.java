@@ -34,13 +34,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.BlockPos;
 
-import net.mcreator.uranium.procedures.GlassWidowAttackStabProcedure;
-import net.mcreator.uranium.procedures.GlassWidowShardsProcedure;
-import net.mcreator.uranium.procedures.GlassWidowLeapProcedure;
-import net.mcreator.uranium.procedures.GlassWidowBrokenProcedure;
-import net.mcreator.uranium.procedures.GlassWidowBareProcedure;
-import net.mcreator.uranium.procedures.GlassWidowArriveProcedure;
-import net.mcreator.uranium.procedures.GlassWidowDyingProcedure;
+import net.mcreator.uranium.procedures.*;
 import net.mcreator.uranium.init.UraniumModEntities;
 
 public class GlassWidowEntity extends Monster {
@@ -146,11 +140,6 @@ public class GlassWidowEntity extends Monster {
 	}
 
 	@Override
-	public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) {
-		return this.level().dimension() == Level.OVERWORLD ? super.checkSpawnRules(level, reason) : true;
-	}
-
-	@Override
 	public void startSeenByPlayer(ServerPlayer player) {
 		super.startSeenByPlayer(player);
 		this.bossInfo.addPlayer(player);
@@ -166,6 +155,11 @@ public class GlassWidowEntity extends Monster {
 	public void customServerAiStep(ServerLevel serverLevel) {
 		super.customServerAiStep(serverLevel);
 		this.bossInfo.setProgress(this.getHealth() / this.getMaxHealth());
+	}
+
+	@Override
+	public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) {
+		return this.level().dimension() == Level.OVERWORLD ? super.checkSpawnRules(level, reason) : true;
 	}
 
 	public static void init(RegisterSpawnPlacementsEvent event) {

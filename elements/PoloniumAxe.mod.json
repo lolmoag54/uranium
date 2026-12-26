@@ -17,10 +17,10 @@
     "creativeTabs": [
       "CUSTOM:Poloniumcreativetab"
     ],
-    "efficiency": 36,
-    "attackSpeed": 1,
+    "efficiency": 36.0,
+    "attackSpeed": 1.0,
     "enchantability": 60,
-    "damageVsEntity": 40,
+    "damageVsEntity": 40.0,
     "usageCount": 8100,
     "glowCondition": {
       "fixedValue": false

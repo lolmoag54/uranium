@@ -570,6 +570,7 @@ final class UraniumVesper extends UraniumBosses.Fight {
         UraniumBosses.data(m, 2, -1);
         m.setInvulnerable(true);
         UraniumBosses.fight(m).plan = move;
+        UraniumBosses.fight(m).squad = squad;
         l.addFreshEntity(m);
         doubles.add(m);
         UraniumBosses.fx(l, UraniumBosses.PILLAR, at, 1, 8, 0, 14, ROSE);

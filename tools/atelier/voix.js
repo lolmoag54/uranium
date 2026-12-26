@@ -6,7 +6,7 @@ const D = process.argv[2], FF = process.argv[3], ONLY = process.argv[4] && proce
 const ROOT = path.dirname(path.dirname(__dirname)), JAVA = ROOT + '/src/main/java/net/mcreator/uranium/UraniumBosses.java', OUT = ROOT + '/src/main/resources/assets/uranium_voices', TMP = D + '/tmp';
 fs.mkdirSync(TMP, { recursive: true }); fs.mkdirSync(OUT + '/sounds', { recursive: true });
 const java = fs.readFileSync(JAVA, 'utf8'), LINES = [...java.match(/SPEECHES = \{([\s\S]*?)\n\s*\};/)[1].matchAll(/^\s*"(.*)",?\s*$/gm)].map(m => m[1]);
-const r = (n, w) => Array(n).fill(w), WHO = [...r(5, 6), 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, ...r(5, 6), 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, ...r(16, 6)];
+const r = (n, w) => Array(n).fill(w), WHO = [...r(5, 6), 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, ...r(5, 6), 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, ...r(16, 6), 1, 3, 5, ...r(6, 6)];
 if (LINES.length !== WHO.length) throw new Error(LINES.length + ' repliques, ' + WHO.length + ' attendues');
 
 // ------------------------------------------------------------------ les effets : fx, puis une salle [duree s, coupure Hz, dosage]

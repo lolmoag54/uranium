@@ -10,6 +10,10 @@
     "textureLeggings": "plutonium_leggings",
     "enableBoots": true,
     "textureBoots": "plutonium_boots",
+    "onHelmetTick": "PlutoniumArmorHelmetTick",
+    "onBodyTick": "PlutoniumArmorBodyTick",
+    "onLeggingsTick": "PlutoniumArmorLeggingsTick",
+    "onBootsTick": "PlutoniumArmorBootsTick",
     "creativeTabs": [
       "CUSTOM:Polonium"
     ],
@@ -92,17 +96,13 @@
     "damageValueLeggings": 26,
     "damageValueBoots": 13,
     "enchantability": 65,
-    "toughness": 13,
+    "toughness": 13.0,
     "knockbackResistance": 0.43,
     "equipSound": "",
     "repairItems": [
       "CUSTOM:Plutoniumingot"
     ],
     "rarity": "COMMON",
-    "attributeModifiers": [],
-    "onHelmetTick": "PlutoniumArmorHelmetTick",
-    "onBodyTick": "PlutoniumArmorBodyTick",
-    "onLeggingsTick": "PlutoniumArmorLeggingsTick",
-    "onBootsTick": "PlutoniumArmorBootsTick"
+    "attributeModifiers": []
   }
 }

@@ -60,8 +60,8 @@ public final class UraniumForge {
             return rig;
         }
 
-        /** Texture d'une phase du combat (Ylem a dix-huit phases et cinq corps). */
-        int look(int phase) { return this == YLEM ? phase >= 10 ? 5 : phase <= 3 ? 1 : phase <= 7 ? 2 : phase == 8 ? 3 : 4 : Math.max(1, Math.min(phases, phase)); }
+        /** Texture d'une phase du combat (Ylem a vingt-deux phases ; cinq corps, puis deux pour TITAN). */
+        int look(int phase) { return this == YLEM ? phase >= 10 ? 5 : phase <= 3 ? 1 : phase <= 7 ? 2 : phase == 8 ? 3 : 4 : this == TITAN ? phase >= 22 ? 2 : 1 : Math.max(1, Math.min(phases, phase)); }
 
         /** Nom de l'animation d'une attaque. */
         String clip(int atk) { return atk <= 0 || atk >= clips.length ? "idle" : clips[atk]; }
@@ -98,16 +98,21 @@ public final class UraniumForge {
 
     static final Kind YLEM = new Kind("ylem", new String[]{"aura_one", "aura_two", "aura_three", "aura_four", "aura_five"}, "axis", null, 22, 118, new int[]{0xFFE2A0, 0xD0A0FF, 0xCFE2FF, 0xFF8A3C, 0x5DFFF0},
             new Spin[]{new Spin("wheel", 0, 0, 1, 0.45, 0, 1), new Spin("disk", 0, -0.951, 0.309, 7, 0, 1), new Spin("nova", 0.3, 1, 0.2, 3.1, 0, 4)}, new Bone2[]{new Bone2("hips", "chest", 11), new Bone2("tail0", "tail2", 5)},
-            "idle", "cleave", "impale", "starfall", "well", "orbit", "lances", "echoes", "genesis", "blink", "shift", "stagger", "intro", "death", "embody", "absent", "reform", "crunch", "death", "rise", "raise", "reap", "graves", "lament", "absent", "return");
+            "idle", "cleave", "impale", "starfall", "well", "orbit", "lances", "echoes", "genesis", "blink", "shift", "stagger", "intro", "death", "embody", "absent", "reform", "crunch", "death", "rise", "raise", "reap", "graves", "lament", "absent", "return", "feast");
+
+    /** Troisieme vie : le geant ne de la lumiere, qui porte quelque chose de chacun de ses enfants (tools/atelier/ylem_titan.js). Meme entite, memes numeros d'attaque ; ceux qui ne lui servent pas renvoient a « idle ». */
+    static final Kind TITAN = new Kind("titan", new String[]{"aura_one", "aura_two"}, "axis", null, 35, 189, new int[]{0xFFE2A0, 0xFFB45A},
+            new Spin[]{new Spin("wheel", 0, 0, 1, 0.35, 0, 1), new Spin("gear", 0, 0, 1, -0.8, 0, 1), new Spin("hand1", 0, 0, 1, -0.5, 0, 1), new Spin("hand2", 0, 0, 1, -6, 0, 1), new Spin("h4", 0.2, 1, 0.1, 2.2, 0, 1)}, new Bone2[]{new Bone2("leg_l", "kne_l", 15), new Bone2("leg_r", "kne_r", 15), new Bone2("kne_l", "fot_l", 12), new Bone2("kne_r", "fot_r", 12), new Bone2("hips", "chest", 19)},
+            "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "shift", "stagger", "birth", "death", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "birth", "sweep", "quake", "breath", "stampede", "choir", "devour", "leap", "gust", "dial", "nova", "spit");
 
     /** Os arraches quand Ylem releve ce boss (UraniumBosses.WRECK), puis tete, cou tordu (degres) et buste penche. */
     static final Map<String, String[]> TORN = Map.of("vaelkor", new String[]{"forearm_l", "halo_blade1", "halo_blade2", "rods"}, "donar", new String[]{"forearm_l", "coil_l"}, "orlogar", new String[]{"forearm_l", "arm1", "gear_big", "hammer"},
             "vesper", new String[]{"mw0l", "mw1l", "mw1r"}, "rufus", new String[]{"pauldron_l", "rod_l1", "rod_l2", "rod_l4", "rod_l5", "rod_r3", "brick_1", "brick_4", "brick_5", "brick_8", "brick_10", "jaw"});
 
     static final Map<String, Kind> ALL = new HashMap<>();
-    static { for (Kind k : new Kind[]{VAELKOR, DONAR, ORLOGAR, VESPER, RUFUS, YLEM}) ALL.put(k.id, k); }
+    static { for (Kind k : new Kind[]{VAELKOR, DONAR, ORLOGAR, VESPER, RUFUS, YLEM, TITAN}) ALL.put(k.id, k); }
 
     static Kind of(Entity e) {
-        return e instanceof VaelkorEntity ? VAELKOR : e instanceof ThoriumbossEntity ? DONAR : e instanceof OrlogarEntity ? ORLOGAR : e instanceof VesperEntity ? VESPER : e instanceof DemonCoreEntity ? RUFUS : e instanceof YlemEntity ? YLEM : null;
+        return e instanceof VaelkorEntity ? VAELKOR : e instanceof ThoriumbossEntity ? DONAR : e instanceof OrlogarEntity ? ORLOGAR : e instanceof VesperEntity ? VESPER : e instanceof DemonCoreEntity ? RUFUS : e instanceof YlemEntity ? UraniumBosses.phase(e) >= 19 ? TITAN : YLEM : null;
     }
 }

@@ -2,18 +2,18 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "vdo",
-    "sss",
-    "pru"
+    "abc",
+    "ddd",
+    "efg"
   ],
   "key": {
-    "v": "uranium:vaelkor_essence",
-    "d": "uranium:donar_essence",
-    "o": "uranium:orlogar_essence",
-    "s": "uranium:steel",
-    "p": "uranium:vesper_essence",
-    "r": "uranium:rufus_essence",
-    "u": "uranium:uriel_essence"
+    "a": "uranium:vaelkor_essence",
+    "b": "uranium:donar_essence",
+    "c": "uranium:orlogar_essence",
+    "d": "uranium:steel",
+    "e": "uranium:vesper_essence",
+    "f": "uranium:rufus_essence",
+    "g": "uranium:uriel_essence"
   },
   "result": {
     "id": "uranium:primordial_quintessence",

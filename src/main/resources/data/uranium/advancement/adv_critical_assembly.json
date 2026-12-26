@@ -15,7 +15,7 @@
     "hidden": false
   },
   "criteria": {
-    "adv_critical_assembly_1": {
+    "adv_critical_assembly_0": {
       "trigger": "minecraft:changed_dimension",
       "conditions": {
         "to": "uranium:ground_zero"

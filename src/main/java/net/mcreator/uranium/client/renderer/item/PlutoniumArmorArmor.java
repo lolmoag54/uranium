@@ -31,14 +31,11 @@ public class PlutoniumArmorArmor {
 			@Override
 			public Model getHumanoidArmorModel(ItemStack itemStack, EquipmentClientInfo.LayerType layerType, Model original) {
 				if (armorModel == null) {
-					ModelPlutoniumArmor model = new ModelPlutoniumArmor(Minecraft.getInstance().getEntityModels().bakeLayer(ModelPlutoniumArmor.LAYER_LOCATION));
-					armorModel = new HumanoidModel<>(new ModelPart(Collections.emptyList(), Map.of(
-							"head", new ModelPart(Collections.emptyList(), Map.of("head", model.helmet, "hat", new ModelPart(Collections.emptyList(), Collections.emptyMap()))),
-							"body", new ModelPart(Collections.emptyList(), Collections.emptyMap()),
-							"right_arm", new ModelPart(Collections.emptyList(), Collections.emptyMap()),
-							"left_arm", new ModelPart(Collections.emptyList(), Collections.emptyMap()),
-							"right_leg", new ModelPart(Collections.emptyList(), Collections.emptyMap()),
-							"left_leg", new ModelPart(Collections.emptyList(), Collections.emptyMap()))));
+					armorModel = new HumanoidModel<>(new ModelPart(Collections.emptyList(), Map.of("head",
+							new ModelPart(Collections.emptyList(),
+									Map.of("head", new ModelPlutoniumArmor(Minecraft.getInstance().getEntityModels().bakeLayer(ModelPlutoniumArmor.LAYER_LOCATION)).helmet, "hat", new ModelPart(Collections.emptyList(), Collections.emptyMap()))),
+							"body", new ModelPart(Collections.emptyList(), Collections.emptyMap()), "right_arm", new ModelPart(Collections.emptyList(), Collections.emptyMap()), "left_arm",
+							new ModelPart(Collections.emptyList(), Collections.emptyMap()), "right_leg", new ModelPart(Collections.emptyList(), Collections.emptyMap()), "left_leg", new ModelPart(Collections.emptyList(), Collections.emptyMap()))));
 				}
 				return armorModel;
 			}
@@ -56,13 +53,9 @@ public class PlutoniumArmorArmor {
 			public Model getHumanoidArmorModel(ItemStack itemStack, EquipmentClientInfo.LayerType layerType, Model original) {
 				if (armorModel == null) {
 					ModelPlutoniumArmor model = new ModelPlutoniumArmor(Minecraft.getInstance().getEntityModels().bakeLayer(ModelPlutoniumArmor.LAYER_LOCATION));
-					armorModel = new HumanoidModel<>(new ModelPart(Collections.emptyList(), Map.of(
-							"head", new ModelPart(Collections.emptyList(), Map.of("hat", new ModelPart(Collections.emptyList(), Collections.emptyMap()))),
-							"body", model.body,
-							"right_arm", model.right_arm,
-							"left_arm", model.left_arm,
-							"right_leg", new ModelPart(Collections.emptyList(), Collections.emptyMap()),
-							"left_leg", new ModelPart(Collections.emptyList(), Collections.emptyMap()))));
+					armorModel = new HumanoidModel<>(new ModelPart(Collections.emptyList(),
+							Map.of("body", model.body, "left_arm", model.left_arm, "right_arm", model.right_arm, "head", new ModelPart(Collections.emptyList(), Map.of("hat", new ModelPart(Collections.emptyList(), Collections.emptyMap()))),
+									"right_leg", new ModelPart(Collections.emptyList(), Collections.emptyMap()), "left_leg", new ModelPart(Collections.emptyList(), Collections.emptyMap()))));
 				}
 				return armorModel;
 			}
@@ -80,13 +73,10 @@ public class PlutoniumArmorArmor {
 			public Model getHumanoidArmorModel(ItemStack itemStack, EquipmentClientInfo.LayerType layerType, Model original) {
 				if (armorModel == null) {
 					ModelPlutoniumArmor model = new ModelPlutoniumArmor(Minecraft.getInstance().getEntityModels().bakeLayer(ModelPlutoniumArmor.LAYER_LOCATION));
-					armorModel = new HumanoidModel<>(new ModelPart(Collections.emptyList(), Map.of(
-							"head", new ModelPart(Collections.emptyList(), Map.of("hat", new ModelPart(Collections.emptyList(), Collections.emptyMap()))),
-							"body", new ModelPart(Collections.emptyList(), Collections.emptyMap()),
-							"right_arm", new ModelPart(Collections.emptyList(), Collections.emptyMap()),
-							"left_arm", new ModelPart(Collections.emptyList(), Collections.emptyMap()),
-							"right_leg", model.right_leg,
-							"left_leg", model.left_leg)));
+					armorModel = new HumanoidModel<>(new ModelPart(Collections.emptyList(),
+							Map.of("left_leg", model.left_leg, "right_leg", model.right_leg, "head", new ModelPart(Collections.emptyList(), Map.of("hat", new ModelPart(Collections.emptyList(), Collections.emptyMap()))), "body",
+									new ModelPart(Collections.emptyList(), Collections.emptyMap()), "right_arm", new ModelPart(Collections.emptyList(), Collections.emptyMap()), "left_arm",
+									new ModelPart(Collections.emptyList(), Collections.emptyMap()))));
 				}
 				return armorModel;
 			}
@@ -104,13 +94,10 @@ public class PlutoniumArmorArmor {
 			public Model getHumanoidArmorModel(ItemStack itemStack, EquipmentClientInfo.LayerType layerType, Model original) {
 				if (armorModel == null) {
 					ModelPlutoniumArmor model = new ModelPlutoniumArmor(Minecraft.getInstance().getEntityModels().bakeLayer(ModelPlutoniumArmor.LAYER_LOCATION));
-					armorModel = new HumanoidModel<>(new ModelPart(Collections.emptyList(), Map.of(
-							"head", new ModelPart(Collections.emptyList(), Map.of("hat", new ModelPart(Collections.emptyList(), Collections.emptyMap()))),
-							"body", new ModelPart(Collections.emptyList(), Collections.emptyMap()),
-							"right_arm", new ModelPart(Collections.emptyList(), Collections.emptyMap()),
-							"left_arm", new ModelPart(Collections.emptyList(), Collections.emptyMap()),
-							"right_leg", model.right_boot,
-							"left_leg", model.left_boot)));
+					armorModel = new HumanoidModel<>(new ModelPart(Collections.emptyList(),
+							Map.of("left_leg", model.left_boot, "right_leg", model.right_boot, "head", new ModelPart(Collections.emptyList(), Map.of("hat", new ModelPart(Collections.emptyList(), Collections.emptyMap()))), "body",
+									new ModelPart(Collections.emptyList(), Collections.emptyMap()), "right_arm", new ModelPart(Collections.emptyList(), Collections.emptyMap()), "left_arm",
+									new ModelPart(Collections.emptyList(), Collections.emptyMap()))));
 				}
 				return armorModel;
 			}

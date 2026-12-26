@@ -209,6 +209,8 @@ public final class UraniumEmpyrean {
     /** Combat gagne : pas de nouvel Uriel tant que quelqu'un est la. */
     static boolean won;
     static int ready;
+    /** Difficulte choisie avec le Halo (0 : selon les joueurs presents). */
+    static int squad;
 
     /** Donnees du joueur qui survivent a la mort. */
     static CompoundTag kept(Player p) {
@@ -304,7 +306,16 @@ public final class UraniumEmpyrean {
             }
             if (l.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) { say(sp, "Uriel does not answer in peaceful difficulty."); return; }
             if (barred(sp)) { say(sp, "You have fallen. The gates stay shut until this fight is over."); return; }
-            depart(l, sp.position());
+            ServerLevel em = l.getServer().getLevel(KEY);
+            UraniumUriel f = em == null ? null : fight(em);
+            if (f != null && !f.over()) { depart(l, sp.position()); return; } // le combat a deja commence : on le rejoint
+            BUSY.remove(p.getUUID());
+            UraniumSquad.ask(sp, "Uriel", GOLD, 6.5, n -> {
+                if (sp.level() != l || BUSY.getOrDefault(sp.getUUID(), 0L) > l.getGameTime() || !UraniumBosses.holds(sp.getMainHandItem(), HALO)) return;
+                BUSY.put(sp.getUUID(), l.getGameTime() + 110);
+                squad = n;
+                depart(l, sp.position());
+            });
         } else if (UraniumBosses.holds(s, LUX) && !p.getCooldowns().isOnCooldown(s)) {
             boolean big = p.isSecondaryUseActive();
             p.getCooldowns().addCooldown(s, big ? 200 : 26);
@@ -412,6 +423,7 @@ public final class UraniumEmpyrean {
                     Vec3 o = origin(1);
                     m.snapTo(o.x, o.y, o.z - 13, 0, 0);
                     m.addTag(UraniumBosses.SUMMONED);
+                    UraniumSquad.mark(m, squad);
                     m.setPersistenceRequired();
                     l.addFreshEntity(m);
                 }

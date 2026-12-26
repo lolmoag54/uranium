@@ -374,5 +374,13 @@
         "stream": true
       }
     ]
+  },
+  "ylem_phase6": {
+    "sounds": [
+      {
+        "name": "uranium:ylem_phase6",
+        "stream": true
+      }
+    ]
   }
 }

@@ -3,7 +3,7 @@
   "random_sequence": "uranium:blocks/radiumelectrolyzer",
   "pools": [
     {
-      "rolls": 1,
+      "rolls": 1.0,
       "conditions": [
         {
           "condition": "minecraft:survives_explosion"
