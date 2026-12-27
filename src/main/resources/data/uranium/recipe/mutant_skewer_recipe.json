@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  M",
+    " V ",
+    "t  "
+  ],
+  "key": {
+    "M": "uranium:mutant_mushroom_cap",
+    "V": "uranium:violet_mushroom_cap",
+    "t": "minecraft:stick"
+  },
+  "result": {
+    "id": "uranium:mutant_skewer",
+    "count": 2
+  }
+}

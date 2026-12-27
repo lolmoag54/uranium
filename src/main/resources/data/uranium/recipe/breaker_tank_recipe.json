@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "kBk",
+    "TIT",
+    "uEu"
+  ],
+  "key": {
+    "k": "uranium:knight_plate",
+    "B": "uranium:rifled_barrel",
+    "T": "uranium:thunder_coil",
+    "I": "uranium:isotope_tank",
+    "u": "uranium:plutoniumingot",
+    "E": "uranium:combustion_engine"
+  },
+  "result": {
+    "id": "uranium:breaker_tank",
+    "count": 1
+  }
+}

@@ -16,6 +16,17 @@ import java.util.function.Function;
 
 public class UraniumModBlocks {
 	public static final DeferredRegister.Blocks REGISTRY = DeferredRegister.createBlocks(UraniumMod.MODID);
+	public static final DeferredBlock<Block> FUSION_CONTROLLER;
+	public static final DeferredBlock<Block> FUSION_MAGNET;
+	public static final DeferredBlock<Block> FUSION_CASING;
+	public static final DeferredBlock<Block> DOWNLINK_PYLON;
+	public static final DeferredBlock<Block> UPLINK_PYLON;
+	public static final DeferredBlock<Block> ENERGY_CORE;
+	public static final DeferredBlock<Block> CORE_STABILIZER;
+	public static final DeferredBlock<Block> CONTAINMENT_SHELL;
+	public static final DeferredBlock<Block> OIL_GENERATOR;
+	public static final DeferredBlock<Block> COAL_GENERATOR;
+	public static final DeferredBlock<Block> LOW_VOLTAGE_CABLE;
 	public static final DeferredBlock<Block> YLEM_TROPHY;
 	public static final DeferredBlock<Block> HORIZON_FRAME;
 	public static final DeferredBlock<Block> GENESIS_ALTAR;
@@ -194,6 +205,17 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> FALLOUT_ASH;
 	public static final DeferredBlock<Block> TRINITITE;
 	static {
+		FUSION_CONTROLLER = register("fusion_controller", FusionControllerBlock::new);
+		FUSION_MAGNET = register("fusion_magnet", FusionMagnetBlock::new);
+		FUSION_CASING = register("fusion_casing", FusionCasingBlock::new);
+		DOWNLINK_PYLON = register("downlink_pylon", DownlinkPylonBlock::new);
+		UPLINK_PYLON = register("uplink_pylon", UplinkPylonBlock::new);
+		ENERGY_CORE = register("energy_core", EnergyCoreBlock::new);
+		CORE_STABILIZER = register("core_stabilizer", CoreStabilizerBlock::new);
+		CONTAINMENT_SHELL = register("containment_shell", ContainmentShellBlock::new);
+		OIL_GENERATOR = register("oil_generator", OilGeneratorBlock::new);
+		COAL_GENERATOR = register("coal_generator", CoalGeneratorBlock::new);
+		LOW_VOLTAGE_CABLE = register("low_voltage_cable", LowVoltageCableBlock::new);
 		YLEM_TROPHY = register("ylem_trophy", YlemTrophyBlock::new);
 		HORIZON_FRAME = register("horizon_frame", HorizonFrameBlock::new);
 		GENESIS_ALTAR = register("genesis_altar", GenesisAltarBlock::new);

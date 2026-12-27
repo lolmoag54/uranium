@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SnS",
+    "SnS"
+  ],
+  "key": {
+    "S": "uranium:steel",
+    "n": "uranium:naphtha"
+  },
+  "result": {
+    "id": "uranium:jerrycan",
+    "count": 2
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SRS",
+    "LGL",
+    "SMS"
+  ],
+  "key": {
+    "S": "uranium:steel",
+    "R": "uranium:radiumingot",
+    "L": "uranium:lingotdeplomb",
+    "G": "uranium:coal_generator",
+    "M": "uranium:electric_motor"
+  },
+  "result": {
+    "id": "uranium:oil_generator",
+    "count": 1
+  }
+}

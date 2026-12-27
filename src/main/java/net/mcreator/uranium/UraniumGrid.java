@@ -34,14 +34,19 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
  * egales, une petite demande est servie en entier), les batteries completent s'il en manque et se chargent avec le surplus.
  * Tout passe par une transaction : rien n'est cree ni perdu.
  *
+ * Deux paliers depuis le 2026-12-27 : le cable basse tension (low_voltage_cable) forme son propre reseau, limite a LOW_RATE FE/t en tout. Les deux paliers ne se
+ * touchent pas : une batterie entre les deux fait le lien.
+ *
  * Les blocs, modeles et formes de cable restent ceux de MCreator. Une machine est reliee si elle porte la marque
  * « cablesFCopper<cote> » (procedure Crusherblockadded) et accepte de l'energie.
  */
 public final class UraniumGrid {
     /** FE/t par machine et par batterie. */
     public static final int MACHINE_RATE = 2048, BATTERY_RATE = 2048;
+    /** FE/t pour tout un reseau basse tension. */
+    public static final int LOW_RATE = 128;
     static final int MAX_CABLES = 4096, REBUILD = 10;
-    static final Set<String> SOURCES = Set.of("solarpanel", "windturbine", "reactor", "turbine_power_port");
+    static final Set<String> SOURCES = Set.of("solarpanel", "windturbine", "reactor", "turbine_power_port", "coal_generator", "oil_generator", "downlink_pylon");
     private static final Direction[] DIRS = Direction.values();
 
     private UraniumGrid() {}
@@ -53,6 +58,7 @@ public final class UraniumGrid {
         final List<Link> machines = new ArrayList<>();
         final List<BlockPos> batteries = new ArrayList<>();
         long built, ticked = -1;
+        int tier;
     }
 
     private static final Map<Level, Map<BlockPos, Net>> NETS = new WeakHashMap<>();
@@ -62,10 +68,13 @@ public final class UraniumGrid {
         return "uranium".equals(id.getNamespace()) ? id.getPath() : "";
     }
 
-    static boolean isCable(BlockState s) {
+    /** 0 : pas un cable, 1 : basse tension, 2 : cable ordinaire. */
+    static int tier(BlockState s) {
         String p = path(s);
-        return p.equals("cable") || p.startsWith("cable_");
+        return p.equals("low_voltage_cable") ? 1 : p.equals("cable") || p.startsWith("cable_") ? 2 : 0;
     }
+
+    static boolean isCable(BlockState s) { return tier(s) > 0; }
 
     static EnergyHandler energy(Level l, BlockPos p, Direction side) { return l.getCapability(Capabilities.Energy.BLOCK, p, side); }
 
@@ -97,12 +106,28 @@ public final class UraniumGrid {
             distribute(l, n);
         }
         // La forme du cable (bras vers les voisins) est verifiee une fois toutes les 5 ticks.
-        if (Math.floorMod(now + pos.hashCode(), 5) == 0) CableModelUpdaterMainProcedure.execute(l, pos.getX(), pos.getY(), pos.getZ());
+        if (Math.floorMod(now + pos.hashCode(), 5) != 0) return;
+        if (n.tier == 1) lowShape(l, pos);
+        else CableModelUpdaterMainProcedure.execute(l, pos.getX(), pos.getY(), pos.getZ());
+    }
+
+    /** Bras du cable basse tension : vers ses semblables et vers les blocs raccordables. */
+    private static void lowShape(ServerLevel l, BlockPos pos) {
+        BlockState s = l.getBlockState(pos), n = s;
+        for (Direction d : DIRS) {
+            BlockPos q = pos.relative(d);
+            if (!l.isLoaded(q)) continue;
+            BlockState o = l.getBlockState(q);
+            BlockEntity be = isCable(o) || !o.hasBlockEntity() ? null : l.getBlockEntity(q);
+            n = n.setValue(net.minecraft.world.level.block.PipeBlock.PROPERTY_BY_DIRECTION.get(d), tier(o) == 1 || be != null && be.getPersistentData().getBooleanOr(flag(d.getOpposite()), false));
+        }
+        if (n != s) l.setBlock(pos, n, 2);
     }
 
     private static Net build(ServerLevel l, BlockPos start, long now) {
         Net n = new Net();
         n.built = now;
+        n.tier = tier(l.getBlockState(start));
         Set<BlockPos> seen = new HashSet<>();
         Set<BlockPos> taken = new HashSet<>();
         ArrayDeque<BlockPos> todo = new ArrayDeque<>();
@@ -117,7 +142,7 @@ public final class UraniumGrid {
                 BlockState s = l.getBlockState(q);
                 if (s.isAir()) continue;
                 if (isCable(s)) {
-                    if (seen.add(q)) todo.add(q);
+                    if (tier(s) == n.tier && seen.add(q)) todo.add(q);
                     continue;
                 }
                 if (!s.hasBlockEntity() || taken.contains(q)) continue;
@@ -168,7 +193,7 @@ public final class UraniumGrid {
             try (Transaction tx = Transaction.openRoot()) { w = h.insert(MACHINE_RATE, tx); }
             if (w > 0) { wants.add(new Demand(h, w)); asked += w; }
         }
-        long give = Math.min(asked, stock + reserve);
+        long cap = n.tier == 1 ? LOW_RATE : Long.MAX_VALUE, give = Math.min(cap, Math.min(asked, stock + reserve));
         if (give > 0) {
             wants.sort(Comparator.comparingInt(Demand::want));
             try (Transaction tx = Transaction.openRoot()) {
@@ -185,6 +210,7 @@ public final class UraniumGrid {
                 if (due == 0) {
                     tx.commit();
                     stock -= Math.min(stock, spent);
+                    cap -= spent;
                 }
             }
         }
@@ -193,6 +219,7 @@ public final class UraniumGrid {
         try (Transaction tx = Transaction.openRoot()) {
             long left = 0;
             for (EnergyHandler h : cables) left += h.getAmountAsLong();
+            left = Math.min(left, cap);
             long put = 0;
             for (int i = 0; i < batteries.size() && left - put > 0; i++) {
                 long part = Math.max(1, (left - put) / (batteries.size() - i));

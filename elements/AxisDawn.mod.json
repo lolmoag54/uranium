@@ -1,0 +1,40 @@
+{
+  "_fv": 89,
+  "_type": "tool",
+  "definition": {
+    "toolType": "Sword",
+    "renderType": 1,
+    "blockingRenderType": 0,
+    "texture": "axis_dawn",
+    "customModelName": "axis_dawn:default",
+    "blockingModelName": "Normal blocking",
+    "guiTexture": "axis_dawn",
+    "name": "Axis, the Last Light",
+    "rarity": "EPIC",
+    "specialInformation": {
+      "fixedValue": [
+        "Right click: a wall of light, with the strength of his six children (6 s cooldown)",
+        "Sneak + right click: the white sphere. It protects you, then bursts (20 s cooldown)",
+        "Very rare: 10% chance from Ylem"
+      ]
+    },
+    "creativeTabs": [
+      "CUSTOM:Bossescreativetab"
+    ],
+    "efficiency": 68,
+    "attackSpeed": 1.6,
+    "enchantability": 110,
+    "damageVsEntity": 72,
+    "usageCount": 18000,
+    "glowCondition": {
+      "fixedValue": false
+    },
+    "repairItems": [],
+    "immuneToFire": true,
+    "blockDropsTier": "NETHERITE",
+    "blocksAffected": [],
+    "attributeModifiers": [],
+    "stayInGridWhenCrafting": false,
+    "damageOnCrafting": false
+  }
+}

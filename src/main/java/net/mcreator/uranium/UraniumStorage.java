@@ -135,11 +135,13 @@ public final class UraniumStorage {
     static final String[] CABLE_SHAPES = { "s", "ns", "ed", "wu", "ned", "sew", "swu", "sud", "nseu", "nswd", "ewud", "sewud", "nsewud" };
 
     // Cellules : capacite en octets et type (objets / fluides).
-    static final Map<String, CellSpec> CELLS = Map.of(
-            "item_cell_1k", new CellSpec(1024, false), "item_cell_4k", new CellSpec(4096, false),
-            "item_cell_16k", new CellSpec(16384, false), "item_cell_64k", new CellSpec(65536, false),
-            "fluid_cell_1k", new CellSpec(1024, true), "fluid_cell_4k", new CellSpec(4096, true),
-            "fluid_cell_16k", new CellSpec(16384, true));
+    // Les grosses cellules (2026-12-27) acceptent aussi plus de types. Le format enregistre ne change pas.
+    static final Map<String, CellSpec> CELLS = Map.ofEntries(
+            Map.entry("item_cell_1k", new CellSpec(1024, false, 63)), Map.entry("item_cell_4k", new CellSpec(4096, false, 63)),
+            Map.entry("item_cell_16k", new CellSpec(16384, false, 63)), Map.entry("item_cell_64k", new CellSpec(65536, false, 63)),
+            Map.entry("item_cell_256k", new CellSpec(262144, false, 127)), Map.entry("item_cell_1m", new CellSpec(1048576, false, 255)), Map.entry("item_cell_4m", new CellSpec(4194304, false, 511)),
+            Map.entry("fluid_cell_1k", new CellSpec(1024, true, 5)), Map.entry("fluid_cell_4k", new CellSpec(4096, true, 5)), Map.entry("fluid_cell_16k", new CellSpec(16384, true, 5)),
+            Map.entry("fluid_cell_64k", new CellSpec(65536, true, 10)), Map.entry("fluid_cell_256k", new CellSpec(262144, true, 20)), Map.entry("fluid_cell_1m", new CellSpec(1048576, true, 40)));
 
     static final int IMPORT = 0, EXPORT = 1, STORAGE = 2;
 
@@ -575,9 +577,9 @@ public final class UraniumStorage {
     }
 
     // ===================================================================== cellules
-    public record CellSpec(long bytes, boolean fluid) {
-        int maxTypes() { return fluid ? 5 : 63; }
-        long bytesPerType() { return Math.max(1, bytes / 128); }
+    public record CellSpec(long bytes, boolean fluid, int maxTypes) {
+        /** Une cellule d'objets pleine de types en utilise la moitie : meme cout qu'avant pour les cellules a 63 types. */
+        long bytesPerType() { return Math.max(1, bytes / (fluid ? 128 : 2 * (maxTypes + 1))); }
 
         static CellData data(ItemStack s) {
             CellData d = s.get(CELL);

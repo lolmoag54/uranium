@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 2,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:Steel"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "",
+      "CUSTOM:Steel",
+      "",
+      "CUSTOM:Steel",
+      "CUSTOM:Naphtha",
+      "CUSTOM:Steel",
+      "CUSTOM:Steel",
+      "CUSTOM:Naphtha",
+      "CUSTOM:Steel"
+    ],
+    "recipeReturnStack": "CUSTOM:Jerrycan",
+    "name": "jerrycan_recipe",
+    "namespace": "mod"
+  }
+}

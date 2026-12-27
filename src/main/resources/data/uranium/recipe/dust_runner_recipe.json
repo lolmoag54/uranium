@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PvP",
+    "WEW",
+    "WPW"
+  ],
+  "key": {
+    "P": "uranium:steel_plate",
+    "v": "minecraft:glass",
+    "W": "uranium:vehicle_wheel",
+    "E": "uranium:combustion_engine"
+  },
+  "result": {
+    "id": "uranium:dust_runner",
+    "count": 1
+  }
+}

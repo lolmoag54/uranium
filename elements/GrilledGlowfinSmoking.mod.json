@@ -1,0 +1,19 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Smoking",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [],
+    "cookingBookCategory": "FOOD",
+    "xpReward": 0.35,
+    "cookingTime": 100,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "smokingInputStack": "CUSTOM:RawGlowfin",
+    "smokingReturnStack": "CUSTOM:GrilledGlowfin",
+    "name": "grilled_glowfin_smoking",
+    "namespace": "mod"
+  }
+}

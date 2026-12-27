@@ -76,6 +76,24 @@
         "weight": 16,
         "minCount": 1,
         "maxCount": 2
+      },
+      {
+        "type": "uranium:isotope_carp",
+        "weight": 22,
+        "minCount": 2,
+        "maxCount": 5
+      },
+      {
+        "type": "uranium:coolant_leech",
+        "weight": 14,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "uranium:sludge_turtle",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 2
       }
     ],
     "water_ambient": [],

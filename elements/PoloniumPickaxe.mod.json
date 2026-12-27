@@ -3,12 +3,12 @@
   "_type": "tool",
   "definition": {
     "toolType": "Pickaxe",
-    "renderType": 0,
+    "renderType": 1,
     "blockingRenderType": 0,
     "texture": "polonium_pickaxe",
-    "customModelName": "Normal",
+    "customModelName": "polonium_pickaxe:default",
     "blockingModelName": "Normal blocking",
-    "guiTexture": "",
+    "guiTexture": "polonium_pickaxe",
     "name": "Polonium Pickaxe",
     "rarity": "COMMON",
     "specialInformation": {
@@ -17,10 +17,10 @@
     "creativeTabs": [
       "CUSTOM:Poloniumcreativetab"
     ],
-    "efficiency": 36.0,
+    "efficiency": 36,
     "attackSpeed": 1.2,
     "enchantability": 60,
-    "damageVsEntity": 24.0,
+    "damageVsEntity": 24,
     "usageCount": 8100,
     "glowCondition": {
       "fixedValue": false

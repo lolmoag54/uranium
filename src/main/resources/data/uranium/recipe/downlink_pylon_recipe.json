@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CQC",
+    " O ",
+    "PUP"
+  ],
+  "key": {
+    "C": "uranium:copper_coil",
+    "Q": "uranium:capacitor",
+    "O": "uranium:poloniumingot",
+    "P": "uranium:steel_plate",
+    "U": "uranium:control_unit"
+  },
+  "result": {
+    "id": "uranium:downlink_pylon",
+    "count": 1
+  }
+}

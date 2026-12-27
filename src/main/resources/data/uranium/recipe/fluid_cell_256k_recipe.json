@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TuT",
+    "eMe",
+    "SeS"
+  ],
+  "key": {
+    "T": "uranium:trinitite",
+    "u": "uranium:plutoniumingot",
+    "e": "uranium:fluid_cell_64k",
+    "M": "uranium:motherboard",
+    "S": "uranium:steel"
+  },
+  "result": {
+    "id": "uranium:fluid_cell_256k",
+    "count": 1
+  }
+}

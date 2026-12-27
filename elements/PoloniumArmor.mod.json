@@ -92,7 +92,7 @@
     "damageValueLeggings": 24,
     "damageValueBoots": 12,
     "enchantability": 60,
-    "toughness": 12.0,
+    "toughness": 12,
     "knockbackResistance": 0.4,
     "equipSound": "",
     "repairItems": [

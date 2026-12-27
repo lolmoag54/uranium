@@ -3,12 +3,12 @@
   "_type": "tool",
   "definition": {
     "toolType": "Pickaxe",
-    "renderType": 0,
+    "renderType": 1,
     "blockingRenderType": 0,
     "texture": "uranium_pickaxe",
-    "customModelName": "Normal",
+    "customModelName": "uranium_pickaxe:default",
     "blockingModelName": "Normal blocking",
-    "guiTexture": "",
+    "guiTexture": "uranium_pickaxe",
     "name": "Uranium Pickaxe",
     "rarity": "COMMON",
     "specialInformation": {
@@ -17,10 +17,10 @@
     "creativeTabs": [
       "CUSTOM:Uraniumcreativetab"
     ],
-    "efficiency": 30.0,
+    "efficiency": 30,
     "attackSpeed": 1.2,
     "enchantability": 50,
-    "damageVsEntity": 20.0,
+    "damageVsEntity": 20,
     "usageCount": 6700,
     "glowCondition": {
       "fixedValue": false

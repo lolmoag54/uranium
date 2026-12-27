@@ -23,6 +23,34 @@ import net.mcreator.uranium.UraniumMod;
 @EventBusSubscriber
 public class UraniumModEntities {
 	public static final DeferredRegister<EntityType<?>> REGISTRY = DeferredRegister.create(Registries.ENTITY_TYPE, UraniumMod.MODID);
+	public static final DeferredHolder<EntityType<?>, EntityType<SludgeTurtleEntity>> SLUDGE_TURTLE = register("sludge_turtle",
+			EntityType.Builder.<SludgeTurtleEntity>of(SludgeTurtleEntity::new, MobCategory.WATER_CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.sized(1.4f, 0.8f));
+	public static final DeferredHolder<EntityType<?>, EntityType<CoolantLeechEntity>> COOLANT_LEECH = register("coolant_leech",
+			EntityType.Builder.<CoolantLeechEntity>of(CoolantLeechEntity::new, MobCategory.WATER_CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(0.5f, 0.35f));
+	public static final DeferredHolder<EntityType<?>, EntityType<TrenchMawEntity>> TRENCH_MAW = register("trench_maw",
+			EntityType.Builder.<TrenchMawEntity>of(TrenchMawEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(1.6f, 1.3f));
+	public static final DeferredHolder<EntityType<?>, EntityType<BrineCrawlerEntity>> BRINE_CRAWLER = register("brine_crawler",
+			EntityType.Builder.<BrineCrawlerEntity>of(BrineCrawlerEntity::new, MobCategory.WATER_CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.sized(1.1f, 0.7f));
+	public static final DeferredHolder<EntityType<?>, EntityType<MoonDrifterEntity>> MOON_DRIFTER = register("moon_drifter",
+			EntityType.Builder.<MoonDrifterEntity>of(MoonDrifterEntity::new, MobCategory.WATER_CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.sized(0.8f, 1.1f));
+	public static final DeferredHolder<EntityType<?>, EntityType<IsotopeCarpEntity>> ISOTOPE_CARP = register("isotope_carp",
+			EntityType.Builder.<IsotopeCarpEntity>of(IsotopeCarpEntity::new, MobCategory.WATER_CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.sized(0.8f, 0.6f));
+	public static final DeferredHolder<EntityType<?>, EntityType<GlowfinEntity>> GLOWFIN = register("glowfin",
+			EntityType.Builder.<GlowfinEntity>of(GlowfinEntity::new, MobCategory.WATER_AMBIENT).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.sized(0.5f, 0.4f));
 	public static final DeferredHolder<EntityType<?>, EntityType<YlemEntity>> YLEM = register("ylem",
 			EntityType.Builder.<YlemEntity>of(YlemEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3).fireImmune()
 
@@ -246,6 +274,13 @@ public class UraniumModEntities {
 
 	@SubscribeEvent
 	public static void init(RegisterSpawnPlacementsEvent event) {
+		SludgeTurtleEntity.init(event);
+		CoolantLeechEntity.init(event);
+		TrenchMawEntity.init(event);
+		BrineCrawlerEntity.init(event);
+		MoonDrifterEntity.init(event);
+		IsotopeCarpEntity.init(event);
+		GlowfinEntity.init(event);
 		YlemEntity.init(event);
 		SporeMotherEntity.init(event);
 		CrucibleEntity.init(event);
@@ -304,6 +339,13 @@ public class UraniumModEntities {
 
 	@SubscribeEvent
 	public static void registerAttributes(EntityAttributeCreationEvent event) {
+		event.put(SLUDGE_TURTLE.get(), SludgeTurtleEntity.createAttributes().build());
+		event.put(COOLANT_LEECH.get(), CoolantLeechEntity.createAttributes().build());
+		event.put(TRENCH_MAW.get(), TrenchMawEntity.createAttributes().build());
+		event.put(BRINE_CRAWLER.get(), BrineCrawlerEntity.createAttributes().build());
+		event.put(MOON_DRIFTER.get(), MoonDrifterEntity.createAttributes().build());
+		event.put(ISOTOPE_CARP.get(), IsotopeCarpEntity.createAttributes().build());
+		event.put(GLOWFIN.get(), GlowfinEntity.createAttributes().build());
 		event.put(YLEM.get(), YlemEntity.createAttributes().build());
 		event.put(SPORE_MOTHER.get(), SporeMotherEntity.createAttributes().build());
 		event.put(CRUCIBLE.get(), CrucibleEntity.createAttributes().build());

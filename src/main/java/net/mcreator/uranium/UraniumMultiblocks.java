@@ -70,6 +70,9 @@ import static net.mcreator.uranium.UraniumReactor.sound;
  *  - FOUNDRY, Arc Foundry (5 de large, 4 de haut, 3 de profond) : trois Arc Electrodes au-dessus de trois cases vides. Acier en masse.
  *  Les deux dernieres recoivent leur energie par un Machine Energy Port a la place d'un carter.
  *
+ *  - FUSION, Fusion Reactor (7 x 3 x 7, generateur, 2026-12-27) : un anneau vide entre des aimants. Ne brule que des lingots de plutonium. Il faut de l'energie pour
+ *    l'allumer (Machine Energy Port), de l'eau (Turbine Condenser) et des sorties (Turbine Power Port). Trop chaud : il s'arrete, rien n'explose.
+ *
  * Tout le reste est du carter (Industrial Casing) ou de la vitre de turbine. Clic droit sur le controleur : ce qui manque, ou l'interface.
  * Entonnoirs et tuyaux : sur le controleur. Pour equilibrer : FUELS, CASCADE_*, SMELTS.
  */
@@ -93,35 +96,49 @@ public final class UraniumMultiblocks {
             new Smelt("uranium:rusted_metal", 1, "", 0, "uranium:steel", 2, 90, 120),
             new Smelt("uranium:steel", 3, "uranium:thoriumingot", 1, "uranium:ordnance_steel", 4, 200, 240));
 
+    // reacteur a fusion : FE/t produits, duree d'un lingot, energie d'allumage, repos force apres une surchauffe (ticks)
+    static final int FU_FE = 12000, FU_BURN = 1200, FU_IGNITE = 4_000_000, FU_REST = 1200;
+    // chaleur en % par tick : gagnee en marche, perdue seule, retiree par chaque condenseur qui a de l'eau (FU_WATER par tick). Deux condenseurs suffisent.
+    static final double FU_HEAT = 0.35, FU_BASE = 0.05, FU_COOL = 0.16, FU_WATER = 4;
+
     enum Kind {
         VAULT("vault_controller", "Decay Vault", 3, 3, 0x7DFF5A, "turbine_power_port", new int[][]{{66, 37}}, new int[][]{{126, 37}}),
         CASCADE("cascade_controller", "Enrichment Cascade", 3, 4, 0x5AD8FF, "machine_port", new int[][]{{66, 37}}, new int[][]{{126, 26}, {126, 48}}),
-        FOUNDRY("foundry_controller", "Arc Foundry", 5, 4, 0xFF8A2A, "machine_port", new int[][]{{66, 26}, {66, 48}}, new int[][]{{126, 37}});
+        FOUNDRY("foundry_controller", "Arc Foundry", 5, 4, 0xFF8A2A, "machine_port", new int[][]{{66, 26}, {66, 48}}, new int[][]{{126, 37}}),
+        FUSION("fusion_controller", "Fusion Reactor", 7, 3, 0xC77DFF, "turbine_power_port", new int[][]{{66, 37}}, new int[][]{});
 
         final String id, title, port;
         final int width, height, color;
         final int[][] in, out;
         Kind(String id, String title, int width, int height, int color, String port, int[][] in, int[][] out) { this.id = id; this.title = title; this.width = width; this.height = height; this.color = color; this.port = port; this.in = in; this.out = out; }
 
+        int depth() { return this == FUSION ? 7 : 3; }
+        String casing() { return this == FUSION ? "fusion_casing" : "industrial_casing"; }
+        boolean shell(String has) { return has.equals(casing()) || has.equals("turbine_glass") || has.equals(port) || this == FUSION && (has.equals("machine_port") || has.equals("turbine_condenser")); }
+
         static Kind of(String id) { for (Kind k : values()) if (k.id.equals(id)) return k; return null; }
 
-        /** Bloc voulu : i vers l'arriere, r vers la droite, u vers le haut, depuis le controleur. « shell » : carter, vitre ou port. */
+        /** Bloc voulu : i vers l'arriere, r vers la droite, u vers le haut, depuis le controleur. « shell » : carter, vitre ou port ; « any » : n'importe quoi. */
         String want(int i, int r, int u) {
+            if (this == FUSION) {
+                int a = Math.abs(r), b = Math.abs(i - 3), d = Math.max(a, b);
+                if (a == 3 && b == 3) return "any"; // les quatre coins sont coupes
+                return d == 3 ? "shell" : u == 0 ? d == 2 ? "" : "fusion_magnet" : d == 2 ? "fusion_magnet" : "shell";
+            }
             if (i != 1) return "shell";
             return switch (this) {
                 case VAULT -> r == 0 && u == 0 ? "decay_core" : "shell";
                 case CASCADE -> r == 0 && (u == 0 || u == 1) ? "cascade_rotor" : "shell";
+                case FUSION -> "shell"; // deja rendu plus haut
                 case FOUNDRY -> Math.abs(r) > 1 || u < 0 || u > 1 ? "shell" : u == 1 ? "arc_electrode" : "";
             };
         }
     }
-    static final int DEPTH = 3;
-
     static final class Machine {
         boolean formed;
         BlockPos at;                                             // premier bloc qui manque
         final Map<String, Integer> missing = new LinkedHashMap<>();
-        final List<BlockPos> ports = new ArrayList<>();
+        final List<BlockPos> ports = new ArrayList<>(), inlets = new ArrayList<>(), coolers = new ArrayList<>(); // les deux derniers : fusion seulement
         int rate;                                                // FE/t au dernier tick (produit ou consomme)
         long checked = Long.MIN_VALUE / 2;
     }
@@ -135,21 +152,27 @@ public final class UraniumMultiblocks {
     // ================================================================== construction
     static void check(ServerLevel l, BlockPos c, Kind k, Machine m) {
         m.ports.clear();
+        m.inlets.clear();
+        m.coolers.clear();
         m.missing.clear();
         m.at = null;
         Direction f = facing(l.getBlockState(c));
         int side = k.width / 2;
-        for (int u = -1; u < k.height - 1; u++) for (int i = 0; i < DEPTH; i++) for (int r = -side; r <= side; r++) {
+        for (int u = -1; u < k.height - 1; u++) for (int i = 0; i < k.depth(); i++) for (int r = -side; r <= side; r++) {
             if (i == 0 && u == 0 && r == 0) continue;
             BlockPos p = part(c, f, i, r, u);
             if (!l.isLoaded(p)) { m.missing.merge("chunk", 1, Integer::sum); continue; }
             String want = k.want(i, r, u), has = path(l.getBlockState(p));
-            boolean ok = want.isEmpty() ? l.getBlockState(p).isAir() : want.equals("shell") ? has.equals("industrial_casing") || has.equals("turbine_glass") || has.equals(k.port) : want.equals(has);
-            if (ok) { if (has.equals(k.port)) m.ports.add(p); continue; }
-            m.missing.merge(want.isEmpty() ? "empty" : want.equals("shell") ? "industrial_casing" : want, 1, Integer::sum);
+            boolean ok = want.equals("any") || (want.isEmpty() ? l.getBlockState(p).isAir() : want.equals("shell") ? k.shell(has) : want.equals(has));
+            if (ok) { if (has.equals(k.port)) m.ports.add(p); else if (k == Kind.FUSION && has.equals("machine_port")) m.inlets.add(p); else if (k == Kind.FUSION && has.equals("turbine_condenser")) m.coolers.add(p); continue; }
+            m.missing.merge(want.isEmpty() ? "empty" : want.equals("shell") ? k.casing() : want, 1, Integer::sum);
             if (m.at == null) m.at = p;
         }
-        if (m.missing.isEmpty() && m.ports.isEmpty()) m.missing.put(k.port, 0); // tout est la, mais il faut un port a la place d'un carter
+        if (m.missing.isEmpty()) { // tout est la, mais il faut un port a la place d'un carter
+            if (k == Kind.FUSION && m.inlets.isEmpty()) m.missing.put("machine_port", 0);
+            if (k == Kind.FUSION && m.coolers.isEmpty()) m.missing.put("turbine_condenser", 0);
+            if (m.ports.isEmpty()) m.missing.put(k.port, 0);
+        }
         boolean formed = m.missing.isEmpty();
         if (formed != m.formed) {
             m.formed = formed;
@@ -163,7 +186,7 @@ public final class UraniumMultiblocks {
     }
 
     record Vec(double x, double y, double z) {}
-    static Vec center(BlockPos c, Direction f, Kind k) { BlockPos p = part(c, f, 1, 0, 0); return new Vec(p.getX() + 0.5, p.getY() + (k.height - 2) / 2.0, p.getZ() + 0.5); }
+    static Vec center(BlockPos c, Direction f, Kind k) { BlockPos p = part(c, f, k.depth() / 2, 0, 0); return new Vec(p.getX() + 0.5, p.getY() + (k.height - 2) / 2.0, p.getZ() + 0.5); }
 
     /** Appele par UraniumReactor.tick, une fois par tick et par monde. */
     static void tick(ServerLevel l) {
@@ -182,6 +205,7 @@ public final class UraniumMultiblocks {
     // ================================================================== fonctionnement
     /** « mbLeft » : ticks restants, « mbTotal » : duree, « mbFe » : FE/t, « mbOut » : produit attendu. Garde dans l'entite de bloc. */
     private static void run(ServerLevel l, BlockPos c, Kind k, Machine m, Container inv, CompoundTag d, long now) {
+        if (k == Kind.FUSION) { fusion(l, c, m, inv, d, now); return; }
         int left = d.getIntOr("mbLeft", 0), fe = d.getIntOr("mbFe", 0);
         if (left <= 0) {
             if (!start(k, inv, d)) return;
@@ -200,6 +224,60 @@ public final class UraniumMultiblocks {
         BlockEntity be = l.getBlockEntity(c);
         if (be != null) be.setChanged();
         effects(l, c, k, now);
+    }
+
+    /** « fuCharge » : FE d'allumage, « fuHeat » : chaleur en %, « fuRest » : repos apres surchauffe, « fuOff » : arrete par le joueur, « mbLeft » : ticks du lingot en cours. */
+    private static void fusion(ServerLevel l, BlockPos c, Machine m, Container inv, CompoundTag d, long now) {
+        double heat = d.getDoubleOr("fuHeat", 0), cool = FU_BASE;
+        int charge = d.getIntOr("fuCharge", 0), left = d.getIntOr("mbLeft", 0), rest = d.getIntOr("fuRest", 0);
+        boolean fuel = left > 0 || inv.getItem(0).is(item("plutoniumingot")), burning = false;
+        if (rest > 0) rest--;
+        if (heat > 20) for (BlockPos p : m.coolers) {
+            CompoundTag w = data(l, p);
+            if (w == null || w.getDoubleOr("rcWater", 0) < FU_WATER) continue;
+            w.putDouble("rcWater", w.getDoubleOr("rcWater", 0) - FU_WATER);
+            cool += FU_COOL;
+        }
+        if (rest > 0 || !fuel || d.getBooleanOr("fuOff", false) || l.hasNeighborSignal(c)) charge = Math.max(0, charge - FU_IGNITE / 200); // le plasma retombe en dix secondes
+        else if (charge < FU_IGNITE) {
+            int got = move(handlers(l, m.inlets), Math.min(20000, FU_IGNITE - charge), false);
+            charge += got;
+            m.rate = got;
+            if (got > 0 && charge >= FU_IGNITE) sound(l, c, "minecraft:entity.warden.sonic_boom", SoundSource.BLOCKS, 1.5f, 0.6f);
+        } else if (room(l, m) >= FU_FE) { // sorties pleines : le plasma attend, rien n'est perdu
+            if (left <= 0) { inv.getItem(0).shrink(1); left = FU_BURN; }
+            left--;
+            m.rate = move(l, m, FU_FE, true);
+            heat += FU_HEAT;
+            burning = true;
+        }
+        heat = Mth.clamp(heat - cool, 0, 100);
+        if (heat >= 100) {
+            charge = 0;
+            rest = FU_REST;
+            sound(l, c, "minecraft:block.fire.extinguish", SoundSource.BLOCKS, 3, 0.5f);
+            sound(l, c, "minecraft:block.beacon.deactivate", SoundSource.BLOCKS, 3, 0.5f);
+            Vec v = center(c, facing(l.getBlockState(c)), Kind.FUSION);
+            l.sendParticles(ParticleTypes.CLOUD, v.x, v.y + 1, v.z, 200, 2.5, 0.8, 2.5, 0.2);
+        } else if (heat > 80 && now % 20 == 0) sound(l, c, "minecraft:block.note_block.bit", SoundSource.BLOCKS, 2, 0.6f);
+        d.putDouble("fuHeat", heat);
+        d.putInt("fuCharge", charge);
+        d.putInt("fuRest", rest);
+        d.putInt("mbLeft", left);
+        d.putInt("mbTotal", FU_BURN);
+        BlockEntity be = l.getBlockEntity(c);
+        if (be != null) be.setChanged();
+        if (burning || charge > 0) plasma(l, c, now, (double) charge / FU_IGNITE, burning);
+    }
+
+    /** L'anneau de plasma, dans les cases vides autour des aimants du centre. */
+    private static void plasma(ServerLevel l, BlockPos c, long now, double power, boolean burning) {
+        BlockPos o = part(c, facing(l.getBlockState(c)), 3, 0, 0);
+        for (int i = 0; i < (burning ? 6 : 2); i++) {
+            double a = now * 0.35 + i * Math.PI * 2 / 6;
+            l.sendParticles(new DustParticleOptions(burning ? i % 2 == 0 ? 0xC77DFF : 0xFFB0F0 : 0x6A4DFF, (float) (0.8 + power)), o.getX() + 0.5 + Math.cos(a) * 2.2, o.getY() + 0.5, o.getZ() + 0.5 + Math.sin(a) * 2.2, 1, 0.08, 0.15, 0.08, 0);
+        }
+        if (burning && now % 60 == 0) sound(l, o, "minecraft:block.beacon.ambient", SoundSource.BLOCKS, 1.5f, 1.6f);
     }
 
     static boolean fits(ItemStack slot, ItemStack out) { return slot.isEmpty() || ItemStack.isSameItemSameComponents(slot, out) && slot.getCount() + out.getCount() <= slot.getMaxStackSize(); }
@@ -224,7 +302,7 @@ public final class UraniumMultiblocks {
                 a.shrink(1);
                 fe = CASCADE_FE; ticks = CASCADE_TICKS;
             }
-            default -> {
+            default -> { // FOUNDRY ; la fusion ne passe pas ici
                 ItemStack b = inv.getItem(1);
                 int i = 0;
                 while (i < SMELTS.size()) { Smelt s = SMELTS.get(i); if (UraniumArmory.matches(a, s.in) && a.getCount() >= s.n && (s.m == 0 || UraniumArmory.matches(b, s.add) && b.getCount() >= s.m) && fits(inv.getItem(2), of(s.out, s.count))) break; i++; }
@@ -250,14 +328,16 @@ public final class UraniumMultiblocks {
         }
     }
 
-    private static List<EnergyHandler> handlers(ServerLevel l, Machine m) { List<EnergyHandler> o = new ArrayList<>(); for (BlockPos p : m.ports) { EnergyHandler h = l.isLoaded(p) ? UraniumGrid.energy(l, p, null) : null; if (h != null) o.add(h); } return o; }
+    private static List<EnergyHandler> handlers(ServerLevel l, Machine m) { return handlers(l, m.ports); }
+    private static List<EnergyHandler> handlers(ServerLevel l, List<BlockPos> at) { List<EnergyHandler> o = new ArrayList<>(); for (BlockPos p : at) { EnergyHandler h = l.isLoaded(p) ? UraniumGrid.energy(l, p, null) : null; if (h != null) o.add(h); } return o; }
     static long stored(ServerLevel l, Machine m) { long n = 0; for (EnergyHandler h : handlers(l, m)) n += h.getAmountAsLong(); return n; }
     static long room(ServerLevel l, Machine m) { long n = 0; for (EnergyHandler h : handlers(l, m)) n += h.getCapacityAsLong() - h.getAmountAsLong(); return n; }
 
-    private static int move(ServerLevel l, Machine m, int fe, boolean in) {
+    private static int move(ServerLevel l, Machine m, int fe, boolean in) { return move(handlers(l, m), fe, in); }
+    private static int move(List<EnergyHandler> to, int fe, boolean in) {
         int left = fe;
         try (Transaction tx = Transaction.openRoot()) {
-            for (EnergyHandler h : handlers(l, m)) { if (left <= 0) break; left -= in ? h.insert(left, tx) : h.extract(left, tx); }
+            for (EnergyHandler h : to) { if (left <= 0) break; left -= in ? h.insert(left, tx) : h.extract(left, tx); }
             tx.commit();
         }
         return fe - left;
@@ -298,8 +378,8 @@ public final class UraniumMultiblocks {
     /** Ce qui manque, en clair. */
     static List<Component> report(Kind k, Machine m) {
         List<Component> out = new ArrayList<>();
-        out.add(Component.literal(k.title + " (" + k.width + " wide, " + k.height + " high, " + DEPTH + " deep) is not complete:").withStyle(ChatFormatting.GOLD));
-        m.missing.forEach((id, n) -> out.add(Component.literal(id.equals("chunk") ? " - " + n + " block(s) too far away" : id.equals("empty") ? " - clear " + n + " block(s) under the electrodes" : id.equals(k.port) ? " - swap one casing for a " : " - " + n + " x ")
+        out.add(Component.literal(k.title + " (" + k.width + " wide, " + k.height + " high, " + k.depth() + " deep) is not complete:").withStyle(ChatFormatting.GOLD));
+        m.missing.forEach((id, n) -> out.add(Component.literal(id.equals("chunk") ? " - " + n + " block(s) too far away" : id.equals("empty") ? " - clear " + n + (k == Kind.FUSION ? " block(s) in the plasma ring" : " block(s) under the electrodes") : n == 0 ? " - swap one casing for a " : " - " + n + " x ")
                 .append(id.equals("chunk") || id.equals("empty") ? Component.empty() : new ItemStack(item(id)).getHoverName()).withStyle(ChatFormatting.YELLOW)));
         if (m.at != null) out.add(Component.literal("First one: " + m.at.toShortString() + " (marked in orange)").withStyle(ChatFormatting.GRAY));
         return out;
@@ -317,7 +397,7 @@ public final class UraniumMultiblocks {
         final BlockPos pos;
         final Kind kind;
         final Container box;
-        /** progression en milliemes, FE stockes / 10, capacite / 10, FE par tick, formee, secondes restantes */
+        /** progression en milliemes, FE stockes / 10, capacite / 10, FE par tick, formee, secondes restantes ; fusion : chaleur, etat (0 arret, 1 allumage, 2 marche, 3 repos) */
         final ContainerData info;
         private final Level level;
 
@@ -333,17 +413,27 @@ public final class UraniumMultiblocks {
             for (int i = 0; i < kind.out.length; i++) addSlot(new Slot(box, kind.in.length + i, kind.out[i][0], kind.out[i][1]) { @Override public boolean mayPlace(ItemStack s) { return false; } });
             for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c + r * 9 + 9, 8 + c * 18, 84 + r * 18));
             for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 8 + c * 18, 142));
-            info = !(level instanceof ServerLevel l) ? new SimpleContainerData(6) : new ContainerData() {
+            info = !(level instanceof ServerLevel l) ? new SimpleContainerData(8) : new ContainerData() {
                 @Override public int get(int i) {
                     Machine m = machine(l, pos);
                     CompoundTag d = data(l, pos);
                     int left = d == null ? 0 : d.getIntOr("mbLeft", 0), total = d == null ? 1 : Math.max(1, d.getIntOr("mbTotal", 1));
-                    return switch (i) { case 0 -> left <= 0 ? 0 : 1000 - left * 1000 / total; case 1 -> (int) Math.min(32000, stored(l, m) / 10); case 2 -> (int) Math.min(32000, (stored(l, m) + room(l, m)) / 10); case 3 -> m.rate; case 4 -> m.formed ? 1 : 0; default -> Math.min(32000, left / 20); };
+                    return switch (i) { case 0 -> kind == Kind.FUSION && state(d) < 2 ? (int) (1000L * d.getIntOr("fuCharge", 0) / FU_IGNITE) : left <= 0 ? 0 : 1000 - left * 1000 / total; case 1 -> (int) Math.min(32000, stored(l, m) / 10); case 2 -> (int) Math.min(32000, (stored(l, m) + room(l, m)) / 10); case 3 -> m.rate; case 4 -> m.formed ? 1 : 0; case 6 -> d == null ? 0 : (int) d.getDoubleOr("fuHeat", 0); case 7 -> state(d); default -> Math.min(32000, left / 20); };
                 }
                 @Override public void set(int i, int v) {}
-                @Override public int getCount() { return 6; }
+                @Override public int getCount() { return 8; }
             };
             addDataSlots(info);
+        }
+
+        private static int state(CompoundTag d) { return d == null || d.getBooleanOr("fuOff", false) ? 0 : d.getIntOr("fuRest", 0) > 0 ? 3 : d.getIntOr("fuCharge", 0) >= FU_IGNITE ? 2 : 1; }
+
+        /** Bouton marche / arret de la fusion. */
+        @Override public boolean clickMenuButton(Player p, int id) {
+            CompoundTag d = kind == Kind.FUSION && level instanceof ServerLevel l ? data(l, pos) : null;
+            if (d == null) return false;
+            d.putBoolean("fuOff", !d.getBooleanOr("fuOff", false));
+            return true;
         }
 
         @Override public boolean stillValid(Player p) { return Kind.of(path(level.getBlockState(pos))) == kind && pos.closerToCenterThan(p.position(), 8); }
@@ -370,6 +460,12 @@ public final class UraniumMultiblocks {
             static final int TEXT = 0xFFC9D3DA, GREY = 0xFF8A939C;
             Screen(Menu m, Inventory inv, Component title) { super(m, inv, title, 176, 166); }
 
+            @Override
+            protected void init() {
+                super.init();
+                if (menu.kind == Kind.FUSION) addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.literal("On / Off"), b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 0)).bounds(leftPos + 122, topPos + 34, 46, 16).build());
+            }
+
             private static Identifier tex(String n) { return UraniumReactor.id("textures/screens/" + n + ".png"); }
 
             @Override
@@ -386,6 +482,13 @@ public final class UraniumMultiblocks {
             protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
                 g.text(font, menu.kind.title.toUpperCase(java.util.Locale.ROOT), 7, 5, TEXT, false);
                 g.text(font, "FE", 8, 71, TEXT, false);
+                if (menu.kind == Kind.FUSION) {
+                    int st = menu.info.get(7), h = menu.info.get(6);
+                    String s = menu.info.get(4) == 0 ? "Not complete" : st == 0 ? "Off" : st == 3 ? "Overheated, cooling" : st == 1 ? "Ignition " + menu.info.get(0) / 10 + "%" : menu.info.get(3) > 0 ? "+" + menu.info.get(3) + " FE/t" : "Storage full";
+                    g.text(font, s, 168 - font.width(s), 70, st == 2 ? 0xFF000000 | menu.kind.color : GREY, false);
+                    g.text(font, "Heat " + h + "%", 122, 22, h > 80 ? 0xFFFF5A3C : TEXT, false);
+                    return;
+                }
                 boolean on = menu.info.get(3) > 0, vault = menu.kind == Kind.VAULT;
                 String s = menu.info.get(4) == 0 ? "Not complete" : on ? (vault ? "+" : "-") + menu.info.get(3) + " FE/t" : menu.info.get(0) > 0 ? (vault ? "Storage full" : "No power") : "Idle";
                 if (menu.info.get(5) > 0) s += "  " + menu.info.get(5) / 60 + ":" + String.format("%02d", menu.info.get(5) % 60);

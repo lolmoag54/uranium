@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sXs",
+    "ECE",
+    "qWq"
+  ],
+  "key": {
+    "s": "uranium:plasticsheet",
+    "X": "uranium:eternal_escapement",
+    "E": "uranium:combustion_engine",
+    "C": "minecraft:chest",
+    "q": "uranium:radiumingot",
+    "W": "uranium:vehicle_wheel"
+  },
+  "result": {
+    "id": "uranium:fallout_mule",
+    "count": 1
+  }
+}

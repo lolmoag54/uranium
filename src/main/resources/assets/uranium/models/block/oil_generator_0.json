@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/oil_generator",
+  "textures": {
+    "0": "uranium:block/oil_generator_on",
+    "all": "uranium:block/oil_generator_on",
+    "particle": "uranium:block/oil_generator_on"
+  }
+}

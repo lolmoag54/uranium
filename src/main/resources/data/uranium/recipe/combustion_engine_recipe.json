@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ghg",
+    "SMS",
+    "ghg"
+  ],
+  "key": {
+    "g": "uranium:steel_gear",
+    "h": "uranium:hydraulic_piston",
+    "S": "uranium:steel",
+    "M": "uranium:electric_motor"
+  },
+  "result": {
+    "id": "uranium:combustion_engine",
+    "count": 1
+  }
+}

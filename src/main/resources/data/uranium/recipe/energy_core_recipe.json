@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "uQu",
+    "BIB",
+    "uUu"
+  ],
+  "key": {
+    "u": "uranium:plutoniumingot",
+    "Q": "uranium:capacitor",
+    "B": "uranium:grossebatterie",
+    "I": "uranium:containment_shell",
+    "U": "uranium:control_unit"
+  },
+  "result": {
+    "id": "uranium:energy_core",
+    "count": 1
+  }
+}

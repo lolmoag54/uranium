@@ -14,10 +14,13 @@ import net.mcreator.uranium.client.model.*;
 public class UraniumModModels {
 	@SubscribeEvent
 	public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+		event.registerLayerDefinition(ModelRustBarge.LAYER_LOCATION, ModelRustBarge::createBodyLayer);
 		event.registerLayerDefinition(Modelcerf_cristallin.LAYER_LOCATION, Modelcerf_cristallin::createBodyLayer);
 		event.registerLayerDefinition(ModelControlSpider.LAYER_LOCATION, ModelControlSpider::createBodyLayer);
 		event.registerLayerDefinition(ModelInsulatedArmor.LAYER_LOCATION, ModelInsulatedArmor::createBodyLayer);
 		event.registerLayerDefinition(ModelTrenchWorm.LAYER_LOCATION, ModelTrenchWorm::createBodyLayer);
+		event.registerLayerDefinition(ModelIsotopeTank.LAYER_LOCATION, ModelIsotopeTank::createBodyLayer);
+		event.registerLayerDefinition(ModelIsotopeCarp.LAYER_LOCATION, ModelIsotopeCarp::createBodyLayer);
 		event.registerLayerDefinition(ModelAshmane.LAYER_LOCATION, ModelAshmane::createBodyLayer);
 		event.registerLayerDefinition(Modelpoisson_chat.LAYER_LOCATION, Modelpoisson_chat::createBodyLayer);
 		event.registerLayerDefinition(Modeleolienne.LAYER_LOCATION, Modeleolienne::createBodyLayer);
@@ -27,14 +30,21 @@ public class UraniumModModels {
 		event.registerLayerDefinition(ModelHazmatArmor.LAYER_LOCATION, ModelHazmatArmor::createBodyLayer);
 		event.registerLayerDefinition(ModelCoolantEel.LAYER_LOCATION, ModelCoolantEel::createBodyLayer);
 		event.registerLayerDefinition(ModelDrumCrab.LAYER_LOCATION, ModelDrumCrab::createBodyLayer);
+		event.registerLayerDefinition(ModelDustRunner.LAYER_LOCATION, ModelDustRunner::createBodyLayer);
 		event.registerLayerDefinition(ModelTripodHen.LAYER_LOCATION, ModelTripodHen::createBodyLayer);
 		event.registerLayerDefinition(ModelElephantFoot.LAYER_LOCATION, ModelElephantFoot::createBodyLayer);
+		event.registerLayerDefinition(ModelFalloutMule.LAYER_LOCATION, ModelFalloutMule::createBodyLayer);
+		event.registerLayerDefinition(ModelGlowfin.LAYER_LOCATION, ModelGlowfin::createBodyLayer);
 		event.registerLayerDefinition(ModelPlutoniumArmor.LAYER_LOCATION, ModelPlutoniumArmor::createBodyLayer);
 		event.registerLayerDefinition(ModelSarcophagusTortoise.LAYER_LOCATION, ModelSarcophagusTortoise::createBodyLayer);
+		event.registerLayerDefinition(ModelMoonDrifter.LAYER_LOCATION, ModelMoonDrifter::createBodyLayer);
+		event.registerLayerDefinition(ModelBreakerTank.LAYER_LOCATION, ModelBreakerTank::createBodyLayer);
 		event.registerLayerDefinition(ModelTritiumFirefly.LAYER_LOCATION, ModelTritiumFirefly::createBodyLayer);
+		event.registerLayerDefinition(ModelSludgeTurtle.LAYER_LOCATION, ModelSludgeTurtle::createBodyLayer);
 		event.registerLayerDefinition(ModelRodScorpion.LAYER_LOCATION, ModelRodScorpion::createBodyLayer);
 		event.registerLayerDefinition(ModelWormwoodBoar.LAYER_LOCATION, ModelWormwoodBoar::createBodyLayer);
 		event.registerLayerDefinition(ModelIsotopeHound.LAYER_LOCATION, ModelIsotopeHound::createBodyLayer);
+		event.registerLayerDefinition(ModelAshKestrel.LAYER_LOCATION, ModelAshKestrel::createBodyLayer);
 		event.registerLayerDefinition(ModelCesiumToad.LAYER_LOCATION, ModelCesiumToad::createBodyLayer);
 		event.registerLayerDefinition(ModelVesper.LAYER_LOCATION, ModelVesper::createBodyLayer);
 		event.registerLayerDefinition(ModelThoriumArmor.LAYER_LOCATION, ModelThoriumArmor::createBodyLayer);
@@ -46,9 +56,12 @@ public class UraniumModModels {
 		event.registerLayerDefinition(ModelDosimetrist.LAYER_LOCATION, ModelDosimetrist::createBodyLayer);
 		event.registerLayerDefinition(ModelCrucible.LAYER_LOCATION, ModelCrucible::createBodyLayer);
 		event.registerLayerDefinition(ModelUnstableNucleus.LAYER_LOCATION, ModelUnstableNucleus::createBodyLayer);
+		event.registerLayerDefinition(ModelCoolantCutter.LAYER_LOCATION, ModelCoolantCutter::createBodyLayer);
+		event.registerLayerDefinition(ModelBrineCrawler.LAYER_LOCATION, ModelBrineCrawler::createBodyLayer);
 		event.registerLayerDefinition(ModelRedPine.LAYER_LOCATION, ModelRedPine::createBodyLayer);
 		event.registerLayerDefinition(ModelPoloniumArmor.LAYER_LOCATION, ModelPoloniumArmor::createBodyLayer);
 		event.registerLayerDefinition(ModelThunderer.LAYER_LOCATION, ModelThunderer::createBodyLayer);
+		event.registerLayerDefinition(ModelAshHauler.LAYER_LOCATION, ModelAshHauler::createBodyLayer);
 		event.registerLayerDefinition(Modelglock17.LAYER_LOCATION, Modelglock17::createBodyLayer);
 		event.registerLayerDefinition(ModelYellowcakeSlime.LAYER_LOCATION, ModelYellowcakeSlime::createBodyLayer);
 		event.registerLayerDefinition(ModelBoneSeeker.LAYER_LOCATION, ModelBoneSeeker::createBodyLayer);
@@ -57,7 +70,9 @@ public class UraniumModModels {
 		event.registerLayerDefinition(ModelOrlogar.LAYER_LOCATION, ModelOrlogar::createBodyLayer);
 		event.registerLayerDefinition(ModelIodineGoat.LAYER_LOCATION, ModelIodineGoat::createBodyLayer);
 		event.registerLayerDefinition(ModelTowerStrider.LAYER_LOCATION, ModelTowerStrider::createBodyLayer);
+		event.registerLayerDefinition(ModelTrenchMaw.LAYER_LOCATION, ModelTrenchMaw::createBodyLayer);
 		event.registerLayerDefinition(ModelLienThoriumUranium.LAYER_LOCATION, ModelLienThoriumUranium::createBodyLayer);
+		event.registerLayerDefinition(ModelCoolantLeech.LAYER_LOCATION, ModelCoolantLeech::createBodyLayer);
 		event.registerLayerDefinition(ModelSlagMole.LAYER_LOCATION, ModelSlagMole::createBodyLayer);
 		event.registerLayerDefinition(ModelLampMoth.LAYER_LOCATION, ModelLampMoth::createBodyLayer);
 		event.registerLayerDefinition(ModelTurbineWarden.LAYER_LOCATION, ModelTurbineWarden::createBodyLayer);
@@ -73,6 +88,7 @@ public class UraniumModModels {
 		event.registerLayerDefinition(ModelTwinVulture.LAYER_LOCATION, ModelTwinVulture::createBodyLayer);
 		event.registerLayerDefinition(ModelSporeMother.LAYER_LOCATION, ModelSporeMother::createBodyLayer);
 		event.registerLayerDefinition(ModelDemonCore.LAYER_LOCATION, ModelDemonCore::createBodyLayer);
+		event.registerLayerDefinition(ModelLeadBadger.LAYER_LOCATION, ModelLeadBadger::createBodyLayer);
 		event.registerLayerDefinition(ModelVaelkor.LAYER_LOCATION, ModelVaelkor::createBodyLayer);
 		event.registerLayerDefinition(ModelRoofRover.LAYER_LOCATION, ModelRoofRover::createBodyLayer);
 		event.registerLayerDefinition(ModelLeadGolem.LAYER_LOCATION, ModelLeadGolem::createBodyLayer);

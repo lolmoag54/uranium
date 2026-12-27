@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GOG",
+    "aCa",
+    "SaS"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "O": "uranium:poloniumingot",
+    "a": "uranium:item_cell_64k",
+    "C": "uranium:centralunit",
+    "S": "uranium:steel"
+  },
+  "result": {
+    "id": "uranium:item_cell_256k",
+    "count": 1
+  }
+}

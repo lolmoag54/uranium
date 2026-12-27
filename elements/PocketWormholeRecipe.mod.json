@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:HorizonFrame"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:HorizonFrame",
+      "CUSTOM:EternalEscapement",
+      "CUSTOM:HorizonFrame",
+      "CUSTOM:Capacitor",
+      "CUSTOM:BlackHole",
+      "CUSTOM:Capacitor",
+      "CUSTOM:HorizonFrame",
+      "CUSTOM:Teleporteur",
+      "CUSTOM:HorizonFrame"
+    ],
+    "recipeReturnStack": "CUSTOM:PocketWormhole",
+    "name": "pocket_wormhole_recipe",
+    "namespace": "mod"
+  }
+}

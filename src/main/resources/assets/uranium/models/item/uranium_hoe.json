@@ -1,6 +1,7 @@
 {
-  "parent": "item/handheld",
+  "parent": "uranium:custom/uranium_hoe",
   "textures": {
-    "layer0": "uranium:item/uranium_hoe"
+    "0": "uranium:block/uranium_hoe",
+    "particle": "uranium:item/uranium_hoe"
   }
 }

@@ -1,6 +1,7 @@
 {
-  "parent": "item/handheld",
+  "parent": "uranium:custom/polonium_sword",
   "textures": {
-    "layer0": "uranium:item/polonium_sword"
+    "0": "uranium:block/polonium_sword",
+    "particle": "uranium:item/polonium_sword"
   }
 }

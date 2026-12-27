@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "UFU",
+    " P "
+  ],
+  "key": {
+    "P": "uranium:penchblende",
+    "U": "uranium:enricheduranium",
+    "F": "minecraft:flint_and_steel"
+  },
+  "result": {
+    "id": "uranium:radioactivewasteland",
+    "count": 1
+  }
+}

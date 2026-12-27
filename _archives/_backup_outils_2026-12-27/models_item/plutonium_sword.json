@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/plutonium_sword",
+  "textures": {
+    "0": "uranium:block/plutonium_sword",
+    "particle": "uranium:item/plutonium_sword"
+  }
+}

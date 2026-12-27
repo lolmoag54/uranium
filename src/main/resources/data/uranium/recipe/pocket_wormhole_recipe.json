@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HEH",
+    "QBQ",
+    "HtH"
+  ],
+  "key": {
+    "H": "uranium:horizon_frame",
+    "E": "uranium:eternal_escapement",
+    "Q": "uranium:capacitor",
+    "B": "uranium:black_hole",
+    "t": "uranium:teleporteur"
+  },
+  "result": {
+    "id": "uranium:pocket_wormhole",
+    "count": 1
+  }
+}

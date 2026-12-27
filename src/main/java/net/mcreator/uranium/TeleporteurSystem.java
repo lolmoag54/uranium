@@ -418,7 +418,8 @@ class TeleporteurNetwork {
         }
         boolean fromSource = sourcePos != null && !sourcePos.equals(pos) && near(player, cur.dimension(), sourcePos) && findByPos(cur, sourcePos) != null
                 && TeleporteurSystem.isTeleporteurBlock(cur.getBlockState(sourcePos));
-        if (!fromSource && !(sourcePos == null && isAdmin(player))) {
+        boolean pocket = sourcePos == null && !UraniumWormhole.held(player).isEmpty() && !UraniumWormhole.forbidden(cur.dimension()); // trou de ver de poche
+        if (!fromSource && !pocket && !(sourcePos == null && isAdmin(player))) {
             refuse(player, "Approche-toi d'un téléporteur");
             return;
         }
@@ -435,6 +436,11 @@ class TeleporteurNetwork {
                 refuse(player, "Energie insuffisante");
                 return;
             }
+        }
+
+        if (pocket && !UraniumWormhole.pay(player)) {
+            refuse(player, "Il faut 1 M FE dans un coeur d'energie a portee, ou un lingot de plutonium");
+            return;
         }
 
         BlockPos fromPos = player.blockPosition();

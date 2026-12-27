@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "uranium:blocks/low_voltage_cable",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "uranium:low_voltage_cable"
+        }
+      ]
+    }
+  ]
+}

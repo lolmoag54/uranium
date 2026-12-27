@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iBi",
+    "ipi",
+    "iwi"
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "B": "minecraft:cooked_beef",
+    "p": "minecraft:baked_potato",
+    "w": "minecraft:wheat"
+  },
+  "result": {
+    "id": "uranium:field_ration",
+    "count": 4
+  }
+}

@@ -1,6 +1,7 @@
 {
-  "parent": "item/handheld",
+  "parent": "uranium:custom/polonium_shovel",
   "textures": {
-    "layer0": "uranium:item/polonium_shovel"
+    "0": "uranium:block/polonium_shovel",
+    "particle": "uranium:item/polonium_shovel"
   }
 }

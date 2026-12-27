@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "fusion_casing",
+        "particle": "fusion_casing"
+      }
+    }
+  }
+}

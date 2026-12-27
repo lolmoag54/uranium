@@ -3,12 +3,12 @@
   "_type": "tool",
   "definition": {
     "toolType": "Spade",
-    "renderType": 0,
+    "renderType": 1,
     "blockingRenderType": 0,
     "texture": "polonium_shovel",
-    "customModelName": "Normal",
+    "customModelName": "polonium_shovel:default",
     "blockingModelName": "Normal blocking",
-    "guiTexture": "",
+    "guiTexture": "polonium_shovel",
     "name": "Polonium Shovel",
     "rarity": "COMMON",
     "specialInformation": {
@@ -17,10 +17,10 @@
     "creativeTabs": [
       "CUSTOM:Poloniumcreativetab"
     ],
-    "efficiency": 36.0,
-    "attackSpeed": 1.0,
+    "efficiency": 36,
+    "attackSpeed": 1,
     "enchantability": 60,
-    "damageVsEntity": 26.0,
+    "damageVsEntity": 26,
     "usageCount": 8100,
     "glowCondition": {
       "fixedValue": false

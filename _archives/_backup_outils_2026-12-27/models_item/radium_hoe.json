@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/radium_hoe",
+  "textures": {
+    "0": "uranium:block/radium_hoe",
+    "particle": "uranium:item/radium_hoe"
+  }
+}

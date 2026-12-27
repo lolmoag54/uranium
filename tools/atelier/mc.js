@@ -17,8 +17,9 @@ function element(name, type, { reg = snake(name), files = [], path: p = '~/', me
   folder(p);
 }
 function folder(p) { let f = R.foldersRoot; for (const n of p.replace(/^~\/?/, '').split('/').filter(Boolean)) { let c = f.children.find(x => x.name === n); if (!c) f.children.push(c = { name: n, children: [] }); f = c; } }
-const LANG = {};
-function lang(k, v) { R.language_map.en_us[k] = v; LANG[k] = v; }
+const LANG = {}, FR = {};
+/** fr : texte francais, facultatif (sans lui, le jeu affiche l'anglais). */
+function lang(k, v, fr) { R.language_map.en_us[k] = v; LANG[k] = v; if (fr) { (R.language_map.fr_fr = R.language_map.fr_fr || {})[k] = fr; FR[k] = fr; } }
 /** Ajoute une ligne apres la derniere ligne qui contient « after » (une seule fois). */
 function line(file, text, after) {
   let t = read(file); const nl = t.includes('\r\n') ? '\r\n' : '\n', ls = t.split(/\r?\n/);
@@ -30,11 +31,11 @@ function line(file, text, after) {
 const procedure = (name, xml, p, java) => { write(`${J}procedures/${name}Procedure.java`, java); element(name, 'procedure', { files: [`${J}procedures/${name}Procedure.java`], path: p, meta: { dependencies: [{ name: 'entity', type: 'entity' }], return_type: 'logic' }, def: { procedurexml: xml, skipDependencyNullCheck: false } }); };
 
 /** Objet simple : element, classe, modele, langue, onglet. */
-function item(name, title, { reg = snake(name), tab = 'Uraniumcreativetab', p = '~/minerais', rarity = 'COMMON', stack = 64, tip = [], glow = false, fire = false } = {}) {
+function item(name, title, { reg = snake(name), tab = 'Uraniumcreativetab', p = '~/minerais', rarity = 'COMMON', stack = 64, tip = [], glow = false, fire = false, food } = {}) { // food : { n: faim, sat, always, drink, rest: [nom MCreator, constante Items] }
   const t = JSON.parse(read('elements/Steel.mod.json')).definition, cls = name + 'Item', esc = s => s.replace(/"/g, '\\"');
-  Object.assign(t, { texture: reg, name: title, rarity, stackSize: stack, creativeTabs: [`CUSTOM:${tab}`], specialInformation: { fixedValue: tip }, glowCondition: { fixedValue: glow }, immuneToFire: fire });
-  const props = (rarity !== 'COMMON' ? `.rarity(Rarity.${rarity})` : '') + (stack !== 64 ? `.stacksTo(${stack})` : '') + (fire ? '.fireResistant()' : '');
-  const imp = [tip.length && 'import net.minecraft.world.item.component.TooltipDisplay;', 'import net.minecraft.world.item.Item;', rarity !== 'COMMON' && 'import net.minecraft.world.item.Rarity;', tip.length && 'import net.minecraft.world.item.TooltipFlag;', (tip.length || glow) && 'import net.minecraft.world.item.ItemStack;', tip.length && 'import net.minecraft.network.chat.Component;'].filter(Boolean);
+  Object.assign(t, { texture: reg, name: title, rarity, stackSize: stack, creativeTabs: [`CUSTOM:${tab}`], specialInformation: { fixedValue: tip }, glowCondition: { fixedValue: glow }, immuneToFire: fire, ...(food ? { isFood: true, nutritionalValue: food.n, saturation: food.sat, isAlwaysEdible: !!food.always, eatResultItem: food.rest ? food.rest[0] : '', animation: food.drink ? 'drink' : 'eat' } : {}) });
+  const props = (rarity !== 'COMMON' ? `.rarity(Rarity.${rarity})` : '') + (stack !== 64 ? `.stacksTo(${stack})` : '') + (fire ? '.fireResistant()' : '') + (food ? `.food((new FoodProperties.Builder()).nutrition(${food.n}).saturationModifier(${food.sat}f)${food.always ? '.alwaysEdible()' : ''}.build()${food.drink ? ', Consumables.DEFAULT_DRINK' : ''})${food.rest ? `.usingConvertsTo(Items.${food.rest[1]})` : ''}` : '');
+  const imp = [food && 'import net.minecraft.world.food.FoodProperties;', food && food.drink && 'import net.minecraft.world.item.component.Consumables;', food && food.rest && 'import net.minecraft.world.item.Items;', tip.length && 'import net.minecraft.world.item.component.TooltipDisplay;', 'import net.minecraft.world.item.Item;', rarity !== 'COMMON' && 'import net.minecraft.world.item.Rarity;', tip.length && 'import net.minecraft.world.item.TooltipFlag;', (tip.length || glow) && 'import net.minecraft.world.item.ItemStack;', tip.length && 'import net.minecraft.network.chat.Component;'].filter(Boolean);
   write(`${J}item/${cls}.java`, `package net.mcreator.uranium.item;\n\n${imp.join('\n')}\n${tip.length ? '\nimport java.util.function.Consumer;\n' : ''}\npublic class ${cls} extends Item {\n\tpublic ${cls}(Item.Properties properties) {\n\t\tsuper(properties${props});\n\t}\n${tip.length ? `\n\t@Override\n\tpublic void appendHoverText(ItemStack itemstack, Item.TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> componentConsumer, TooltipFlag flag) {\n\t\tsuper.appendHoverText(itemstack, context, tooltipDisplay, componentConsumer, flag);\n${tip.map((s, i) => `\t\tcomponentConsumer.accept(Component.translatable("item.uranium.${reg}.description_${i}"));\n`).join('')}\t}\n` : ''}${glow ? '\n\t@Override\n\tpublic boolean isFoil(ItemStack itemstack) {\n\t\treturn true;\n\t}\n' : ''}}`);
   json(`${A}items/${reg}.json`, { model: { type: 'minecraft:model', model: `uranium:item/${reg}` } });
   json(`${A}models/item/${reg}.json`, { parent: 'item/generated', textures: { layer0: `uranium:item/${reg}` } });
@@ -57,7 +58,7 @@ function tabbed(reg, tab, kind = 'Items') {
 }
 function recipe(id, o) { json(`${D}recipe/${id}.json`, o); }
 function save() {
-  if (Object.keys(LANG).length) { const f = `${A}lang/en_us.json`, o = JSON.parse(read(f)); Object.assign(o, LANG); json(f, o); }
+  for (const [l, t] of [['en_us', LANG], ['fr_fr', FR]]) if (Object.keys(t).length) { const f = `${A}lang/${l}.json`, o = fs.existsSync(abs(f)) ? JSON.parse(read(f)) : {}; Object.assign(o, t); json(f, o); }
   const bak = REG + '.bak_chantiers'; if (!fs.existsSync(bak)) fs.copyFileSync(REG, bak);
   const names = R.mod_elements.map(e => e.name), dup = names.filter((n, i) => names.indexOf(n) !== i); if (dup.length) throw new Error('doublons ' + dup);
   fs.writeFileSync(REG, text());

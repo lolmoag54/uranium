@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "mCm",
+    "cBc",
+    " b "
+  ],
+  "key": {
+    "m": "minecraft:blaze_powder",
+    "C": "uranium:corium_crust",
+    "c": "minecraft:carrot",
+    "B": "minecraft:cooked_beef",
+    "b": "minecraft:bowl"
+  },
+  "result": {
+    "id": "uranium:corium_chili",
+    "count": 1
+  }
+}

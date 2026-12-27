@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:SteelPlate"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:SteelPlate",
+      "Blocks.CHEST",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:CombustionEngine",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:LeadPlate",
+      "CUSTOM:Steel",
+      "CUSTOM:LeadPlate"
+    ],
+    "recipeReturnStack": "CUSTOM:RustBarge",
+    "name": "rust_barge_recipe",
+    "namespace": "mod"
+  }
+}

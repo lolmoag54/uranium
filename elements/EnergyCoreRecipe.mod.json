@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:Plutoniumingot"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:Plutoniumingot",
+      "CUSTOM:Capacitor",
+      "CUSTOM:Plutoniumingot",
+      "CUSTOM:Grossebatterie",
+      "CUSTOM:ContainmentShell",
+      "CUSTOM:Grossebatterie",
+      "CUSTOM:Plutoniumingot",
+      "CUSTOM:ControlUnit",
+      "CUSTOM:Plutoniumingot"
+    ],
+    "recipeReturnStack": "CUSTOM:EnergyCore",
+    "name": "energy_core_recipe",
+    "namespace": "mod"
+  }
+}

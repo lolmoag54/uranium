@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LRL",
+    "kEk",
+    "WWW"
+  ],
+  "key": {
+    "L": "uranium:lead_plate",
+    "R": "uranium:receiver",
+    "k": "uranium:knight_plate",
+    "E": "uranium:combustion_engine",
+    "W": "uranium:vehicle_wheel"
+  },
+  "result": {
+    "id": "uranium:lead_badger",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "PEP",
+    "LSL"
+  ],
+  "key": {
+    "P": "uranium:steel_plate",
+    "C": "minecraft:chest",
+    "E": "uranium:combustion_engine",
+    "L": "uranium:lead_plate",
+    "S": "uranium:steel"
+  },
+  "result": {
+    "id": "uranium:rust_barge",
+    "count": 1
+  }
+}

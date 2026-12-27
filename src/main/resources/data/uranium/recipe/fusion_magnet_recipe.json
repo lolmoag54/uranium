@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CtC",
+    "PuP",
+    "CtC"
+  ],
+  "key": {
+    "C": "uranium:copper_coil",
+    "t": "uranium:thunder_coil",
+    "P": "uranium:steel_plate",
+    "u": "uranium:plutoniumingot"
+  },
+  "result": {
+    "id": "uranium:fusion_magnet",
+    "count": 14
+  }
+}

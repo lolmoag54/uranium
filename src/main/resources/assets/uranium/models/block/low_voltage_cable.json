@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/lv_cable_item",
+  "textures": {
+    "0": "uranium:block/lv_cable_item",
+    "all": "uranium:block/lv_cable_item",
+    "particle": "uranium:block/lv_cable_item"
+  }
+}

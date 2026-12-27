@@ -3,12 +3,12 @@
   "_type": "tool",
   "definition": {
     "toolType": "Spade",
-    "renderType": 0,
+    "renderType": 1,
     "blockingRenderType": 0,
     "texture": "uranium_shovel",
-    "customModelName": "Normal",
+    "customModelName": "uranium_shovel:default",
     "blockingModelName": "Normal blocking",
-    "guiTexture": "",
+    "guiTexture": "uranium_shovel",
     "name": "Uranium Shovel",
     "rarity": "COMMON",
     "specialInformation": {
@@ -17,8 +17,8 @@
     "creativeTabs": [
       "CUSTOM:Uraniumcreativetab"
     ],
-    "efficiency": 30.0,
-    "attackSpeed": 1.0,
+    "efficiency": 30,
+    "attackSpeed": 1,
     "enchantability": 50,
     "damageVsEntity": 21.5,
     "usageCount": 6700,

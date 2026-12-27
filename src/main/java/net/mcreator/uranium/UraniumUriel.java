@@ -1183,6 +1183,7 @@ final class UraniumUriel extends UraniumBosses.Fight {
         loot(UraniumEmpyrean.LUX, 1, c);
         loot(UraniumEmpyrean.WINGS, 1, c);
         loot("uriel_essence", Math.max(1, here().size()), c);
+        loot("first_light_prism", 2 * Math.max(1, here().size()), c);
         loot("trinitite", 16, c);
         loot("plutoniumcore", 2, c);
         for (int i = 0; i < 12; i++) l.addFreshEntity(new net.minecraft.world.entity.ExperienceOrb(l, c.x + (rnd.nextDouble() - 0.5) * 3, c.y + 0.5, c.z + (rnd.nextDouble() - 0.5) * 3, 834));

@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/coal_generator",
+  "textures": {
+    "0": "uranium:block/coal_generator",
+    "all": "uranium:block/coal_generator",
+    "particle": "uranium:block/coal_generator"
+  }
+}

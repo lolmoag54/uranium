@@ -1,16 +1,18 @@
 {
   "replace": false,
   "values": [
-    "uranium:uranium_sword",
-    "uranium:fiat_lux",
-    "uranium:axis_blade",
-    "uranium:polonium_sword",
+    "uranium:axis_dawn",
     "uranium:donar_hammer",
-    "uranium:plutonium_sword",
     "uranium:slotin_screwdriver",
     "uranium:minute_hand",
     "uranium:vaelkor_greatsword",
     "uranium:radium_sword",
-    "uranium:vesper_needle"
+    "uranium:vesper_needle",
+    "uranium:uranium_sword",
+    "uranium:fiat_lux",
+    "uranium:axis_blade",
+    "uranium:polonium_sword",
+    "uranium:plutonium_sword",
+    "uranium:axis_scythe"
   ]
 }

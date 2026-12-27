@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PlP",
+    "DgD",
+    "PlP"
+  ],
+  "key": {
+    "P": "uranium:steel_plate",
+    "l": "uranium:lead_plate",
+    "D": "uranium:depleteduranium",
+    "g": "minecraft:glass"
+  },
+  "result": {
+    "id": "uranium:containment_shell",
+    "count": 8
+  }
+}

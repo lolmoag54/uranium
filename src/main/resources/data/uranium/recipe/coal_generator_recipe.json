@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ccc",
+    "LFL",
+    "iri"
+  ],
+  "key": {
+    "c": "minecraft:copper_ingot",
+    "L": "uranium:lingotdeplomb",
+    "F": "minecraft:furnace",
+    "i": "minecraft:iron_ingot",
+    "r": "minecraft:redstone"
+  },
+  "result": {
+    "id": "uranium:coal_generator",
+    "count": 1
+  }
+}

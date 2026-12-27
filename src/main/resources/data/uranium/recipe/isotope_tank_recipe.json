@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "oBo",
+    "kXk",
+    "gEg"
+  ],
+  "key": {
+    "o": "uranium:ordnance_steel",
+    "B": "uranium:rifled_barrel",
+    "k": "uranium:knight_plate",
+    "X": "uranium:eternal_escapement",
+    "g": "uranium:steel_gear",
+    "E": "uranium:combustion_engine"
+  },
+  "result": {
+    "id": "uranium:isotope_tank",
+    "count": 1
+  }
+}

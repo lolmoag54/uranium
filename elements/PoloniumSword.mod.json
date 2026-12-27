@@ -3,12 +3,12 @@
   "_type": "tool",
   "definition": {
     "toolType": "Sword",
-    "renderType": 0,
+    "renderType": 1,
     "blockingRenderType": 0,
     "texture": "polonium_sword",
-    "customModelName": "Normal",
+    "customModelName": "polonium_sword:default",
     "blockingModelName": "Normal blocking",
-    "guiTexture": "",
+    "guiTexture": "polonium_sword",
     "name": "Polonium Sword",
     "rarity": "COMMON",
     "specialInformation": {
@@ -17,10 +17,10 @@
     "creativeTabs": [
       "CUSTOM:Poloniumcreativetab"
     ],
-    "efficiency": 36.0,
+    "efficiency": 36,
     "attackSpeed": 1.6,
     "enchantability": 60,
-    "damageVsEntity": 32.0,
+    "damageVsEntity": 32,
     "usageCount": 8100,
     "glowCondition": {
       "fixedValue": false

@@ -1,6 +1,7 @@
 {
-  "parent": "item/handheld",
+  "parent": "uranium:custom/uranium_pickaxe",
   "textures": {
-    "layer0": "uranium:item/uranium_pickaxe"
+    "0": "uranium:block/uranium_pickaxe",
+    "particle": "uranium:item/uranium_pickaxe"
   }
 }

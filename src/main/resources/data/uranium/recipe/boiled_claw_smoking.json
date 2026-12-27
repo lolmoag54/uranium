@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "experience": 0.35,
+  "cookingtime": 100,
+  "ingredient": "uranium:crawler_claw",
+  "result": {
+    "id": "uranium:boiled_claw"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/downlink_pylon",
+  "textures": {
+    "0": "uranium:block/downlink_pylon",
+    "all": "uranium:block/downlink_pylon",
+    "particle": "uranium:block/downlink_pylon"
+  }
+}

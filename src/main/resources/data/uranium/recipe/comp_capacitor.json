@@ -9,7 +9,7 @@
   "key": {
     "C": "minecraft:copper_ingot",
     "R": "minecraft:redstone",
-    "P": "uranium:plasticsheet"
+    "P": "minecraft:paper"
   },
   "result": {
     "id": "uranium:capacitor",

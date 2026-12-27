@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "fusion_magnet",
+        "particle": "fusion_magnet"
+      }
+    }
+  }
+}

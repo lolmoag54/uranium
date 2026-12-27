@@ -5,7 +5,7 @@
 // Les originaux sont dans _archives/_backup_textures_objets_2026-12-26 (copies au premier lancement, jamais remplacees).
 const fs = require('fs'), mc = require('./mc.js'), { Img, M, hex, mix, mul, clamp, h2, vn, cells, sheet } = require('./art.js'), { cube: c, quads } = require('./blocks.js'), { render } = require('./view.js');
 const T = `${mc.A}textures/item/`, OLD = '_archives/_backup_textures_objets_2026-12-26/', DRY = process.argv[3] === 'apercu';
-const PAINTED = []; // fichiers repeints par Paul, sans .png
+const PAINTED = ['sword', 'pickaxe', 'axe', 'shovel', 'hoe'].map(t => 'uranium_' + t); // refaits par outils.js ; ajouter ici les // fichiers repeints par Paul, sans .png
 const HUE = { metals: '#9aa4b0', thorium: '#4da3ff', uranium: '#7be83a', plastics: '#e8b04a', radium: '#47e5a6', polonium: '#b58cff', plutonium: '#ff6a4d' };
 
 // ------------------------------------------------------------------ toile 16x16 : degrades en 6 tons, lumiere en haut a gauche
@@ -74,6 +74,9 @@ const F = {
   /** Poincon : manche, bague, pointe chaude. */
   stylus: (s, col, hot) => { const r = ramp(col), k = new Icon(s); for (let i = 0; i < 6; i++) k.px(2 + i, 13 - i, r[3]).px(3 + i, 13 - i, r[1]).px(2 + i, 12 - i, r[4]); for (let i = 0; i < 2; i++) k.px(8 + i, 7 - i, brass[4]).px(9 + i, 7 - i, brass[2]).px(8 + i, 6 - i, brass[5]); for (let i = 0; i < 3; i++) k.px(10 + i, 5 - i, steel[4]).px(11 + i, 5 - i, steel[2]); return k.glow(hot, [13, 2], [14, 1], [13, 3]); },
 };
+
+module.exports = { F, Icon, ramp };
+if (require.main !== module) return; // les autres scripts ne prennent que les familles d'icones
 
 // ------------------------------------------------------------------ LA liste : fichier -> famille, couleur, options. Les noms de fichiers sont ceux du mod, meme les etranges.
 const U = HUE.uranium, TH = HUE.thorium, RA = HUE.radium, PO = HUE.polonium, PU = HUE.plutonium, PL = HUE.plastics;

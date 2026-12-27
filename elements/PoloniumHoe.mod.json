@@ -3,12 +3,12 @@
   "_type": "tool",
   "definition": {
     "toolType": "Hoe",
-    "renderType": 0,
+    "renderType": 1,
     "blockingRenderType": 0,
     "texture": "polonium_hoe",
-    "customModelName": "Normal",
+    "customModelName": "polonium_hoe:default",
     "blockingModelName": "Normal blocking",
-    "guiTexture": "",
+    "guiTexture": "polonium_hoe",
     "name": "Polonium Hoe",
     "rarity": "COMMON",
     "specialInformation": {
@@ -17,10 +17,10 @@
     "creativeTabs": [
       "CUSTOM:Poloniumcreativetab"
     ],
-    "efficiency": 36.0,
-    "attackSpeed": 4.0,
+    "efficiency": 36,
+    "attackSpeed": 4,
     "enchantability": 60,
-    "damageVsEntity": 3.0,
+    "damageVsEntity": 3,
     "usageCount": 8100,
     "glowCondition": {
       "fixedValue": false

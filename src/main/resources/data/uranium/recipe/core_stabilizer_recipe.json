@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PQP",
+    "CuC",
+    "PQP"
+  ],
+  "key": {
+    "P": "uranium:steel_plate",
+    "Q": "uranium:capacitor",
+    "C": "uranium:copper_coil",
+    "u": "uranium:plutoniumingot"
+  },
+  "result": {
+    "id": "uranium:core_stabilizer",
+    "count": 1
+  }
+}

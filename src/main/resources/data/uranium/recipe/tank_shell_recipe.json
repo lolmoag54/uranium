@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " U ",
+    "oGo",
+    "oGo"
+  ],
+  "key": {
+    "U": "uranium:depleteduranium",
+    "o": "uranium:ordnance_steel",
+    "G": "minecraft:gunpowder"
+  },
+  "result": {
+    "id": "uranium:tank_shell",
+    "count": 4
+  }
+}

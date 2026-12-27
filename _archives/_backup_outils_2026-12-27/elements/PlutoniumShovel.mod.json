@@ -1,0 +1,38 @@
+{
+  "_fv": 89,
+  "_type": "tool",
+  "definition": {
+    "toolType": "Spade",
+    "renderType": 1,
+    "blockingRenderType": 0,
+    "texture": "plutonium_shovel",
+    "customModelName": "plutonium_shovel:default",
+    "blockingModelName": "Normal blocking",
+    "guiTexture": "plutonium_shovel",
+    "name": "Plutonium Shovel",
+    "rarity": "COMMON",
+    "specialInformation": {
+      "fixedValue": []
+    },
+    "creativeTabs": [
+      "CUSTOM:Polonium"
+    ],
+    "efficiency": 39.0,
+    "attackSpeed": 1.0,
+    "enchantability": 65,
+    "damageVsEntity": 28.5,
+    "usageCount": 8900,
+    "glowCondition": {
+      "fixedValue": false
+    },
+    "repairItems": [
+      "CUSTOM:Plutoniumingot"
+    ],
+    "immuneToFire": false,
+    "blockDropsTier": "NETHERITE",
+    "blocksAffected": [],
+    "attributeModifiers": [],
+    "stayInGridWhenCrafting": false,
+    "damageOnCrafting": false
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:Trinitite"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:Trinitite",
+      "CUSTOM:FirstLightPrism",
+      "CUSTOM:Trinitite",
+      "CUSTOM:FluidCell256k",
+      "CUSTOM:Motherboard",
+      "CUSTOM:FluidCell256k",
+      "CUSTOM:Plutoniumingot",
+      "CUSTOM:FluidCell256k",
+      "CUSTOM:Plutoniumingot"
+    ],
+    "recipeReturnStack": "CUSTOM:FluidCell1m",
+    "name": "fluid_cell_1m_recipe",
+    "namespace": "mod"
+  }
+}

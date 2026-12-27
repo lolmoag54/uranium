@@ -3,7 +3,7 @@
   "random_sequence": "uranium:blocks/fluorite_ore",
   "pools": [
     {
-      "rolls": 1.0,
+      "rolls": 1,
       "conditions": [
         {
           "condition": "minecraft:survives_explosion"

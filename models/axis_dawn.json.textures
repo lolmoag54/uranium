@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "axis_dawn",
+        "particle": "axis_dawn"
+      }
+    }
+  }
+}

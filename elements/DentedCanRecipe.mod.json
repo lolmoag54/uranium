@@ -1,0 +1,25 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 2,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:RustedMetal"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:RustedMetal",
+      "Items.ROTTEN_FLESH",
+      "CUSTOM:RustedMetal"
+    ],
+    "recipeReturnStack": "CUSTOM:DentedCan",
+    "name": "dented_can_recipe",
+    "namespace": "mod"
+  }
+}

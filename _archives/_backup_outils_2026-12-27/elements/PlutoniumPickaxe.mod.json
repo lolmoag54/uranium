@@ -1,0 +1,38 @@
+{
+  "_fv": 89,
+  "_type": "tool",
+  "definition": {
+    "toolType": "Pickaxe",
+    "renderType": 1,
+    "blockingRenderType": 0,
+    "texture": "plutonium_pickaxe",
+    "customModelName": "plutonium_pickaxe:default",
+    "blockingModelName": "Normal blocking",
+    "guiTexture": "plutonium_pickaxe",
+    "name": "Plutonium Pickaxe",
+    "rarity": "COMMON",
+    "specialInformation": {
+      "fixedValue": []
+    },
+    "creativeTabs": [
+      "CUSTOM:Polonium"
+    ],
+    "efficiency": 39.0,
+    "attackSpeed": 1.2,
+    "enchantability": 65,
+    "damageVsEntity": 26.5,
+    "usageCount": 8900,
+    "glowCondition": {
+      "fixedValue": false
+    },
+    "repairItems": [
+      "CUSTOM:Plutoniumingot"
+    ],
+    "immuneToFire": false,
+    "blockDropsTier": "NETHERITE",
+    "blocksAffected": [],
+    "attributeModifiers": [],
+    "stayInGridWhenCrafting": false,
+    "damageOnCrafting": false
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TPT",
+    "fMf",
+    "ufu"
+  ],
+  "key": {
+    "T": "uranium:trinitite",
+    "P": "uranium:first_light_prism",
+    "f": "uranium:fluid_cell_256k",
+    "M": "uranium:motherboard",
+    "u": "uranium:plutoniumingot"
+  },
+  "result": {
+    "id": "uranium:fluid_cell_1m",
+    "count": 1
+  }
+}

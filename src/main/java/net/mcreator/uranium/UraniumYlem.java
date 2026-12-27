@@ -981,6 +981,9 @@ public final class UraniumYlem extends UraniumBosses.Fight {
         }
     }
 
+    /** L'arme laissee a chaque joueur, pour un tirage de 0 a 99 : 60 % la lame de sa premiere vie, 30 % la faux de la deuxieme, 10 % l'epee du geant. */
+    static String prize(int roll) { return roll < 10 ? "axis_dawn" : roll < 40 ? "axis_scythe" : "axis_blade"; }
+
     @Override void finish() {
         collapse();
         speak(10, 19, 6, false);
@@ -989,7 +992,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
         if (t == 164) for (String s : new String[]{"block.bamboo_wood.break", "block.note_block.snare", "entity.player.attack.crit"}) snd(s, 8, 1.7);
         if (t == 194) { fx(UraniumBosses.TITLE, pos(), 63, 0, 0, 170, 0xC8FFF8); snd("ui.toast.challenge_complete", 5, 0.6); }
         if (t < 199) return;
-        for (int i = 0; i < Math.max(1, foes(90).size()); i++) { loot("axis_blade", 1); loot("ylem_trophy", 1); } // une lame et une tete chacun ; le disque vient de UraniumDiscs
+        for (int i = 0; i < Math.max(1, foes(90).size()); i++) { loot(prize(rnd.nextInt(100)), 1); loot("ylem_trophy", 1); loot("black_hole", 1); } // une arme tiree au sort et une tete chacun ; le disque vient de UraniumDiscs
         loot("primordial_quintessence", 1);
         loot("plutoniumcore", 8);
         loot("enricheduranium", 32);

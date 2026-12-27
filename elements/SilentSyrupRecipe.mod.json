@@ -1,0 +1,28 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 2,
+    "group": "",
+    "unlockingItems": [
+      "Items.SUGAR"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "Items.SUGAR",
+      "CUSTOM:SilentExtract",
+      "Items.SUGAR",
+      "",
+      "Items.GLASS_BOTTLE",
+      ""
+    ],
+    "recipeReturnStack": "CUSTOM:SilentSyrup",
+    "name": "silent_syrup_recipe",
+    "namespace": "mod"
+  }
+}

@@ -3,7 +3,7 @@
   "random_sequence": "uranium:blocks/deepslate_fluorite_ore",
   "pools": [
     {
-      "rolls": 1.0,
+      "rolls": 1,
       "conditions": [
         {
           "condition": "minecraft:survives_explosion"
@@ -12,7 +12,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "uranium:deepslate_fluorite_ore"
+          "name": "uranium:fluoride"
         }
       ]
     }

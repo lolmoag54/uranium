@@ -22,6 +22,13 @@ import net.mcreator.uranium.UraniumMod;
 @EventBusSubscriber
 public class UraniumModBlockEntities {
 	public static final DeferredRegister<BlockEntityType<?>> REGISTRY = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, UraniumMod.MODID);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FusionControllerBlockEntity>> FUSION_CONTROLLER = register("fusion_controller", UraniumModBlocks.FUSION_CONTROLLER, FusionControllerBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DownlinkPylonBlockEntity>> DOWNLINK_PYLON = register("downlink_pylon", UraniumModBlocks.DOWNLINK_PYLON, DownlinkPylonBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<UplinkPylonBlockEntity>> UPLINK_PYLON = register("uplink_pylon", UraniumModBlocks.UPLINK_PYLON, UplinkPylonBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EnergyCoreBlockEntity>> ENERGY_CORE = register("energy_core", UraniumModBlocks.ENERGY_CORE, EnergyCoreBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OilGeneratorBlockEntity>> OIL_GENERATOR = register("oil_generator", UraniumModBlocks.OIL_GENERATOR, OilGeneratorBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoalGeneratorBlockEntity>> COAL_GENERATOR = register("coal_generator", UraniumModBlocks.COAL_GENERATOR, CoalGeneratorBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LowVoltageCableBlockEntity>> LOW_VOLTAGE_CABLE = register("low_voltage_cable", UraniumModBlocks.LOW_VOLTAGE_CABLE, LowVoltageCableBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadiumelectrolyzerBlockEntity>> RADIUMELECTROLYZER = register("radiumelectrolyzer", UraniumModBlocks.RADIUMELECTROLYZER, RadiumelectrolyzerBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FoundryControllerBlockEntity>> FOUNDRY_CONTROLLER = register("foundry_controller", UraniumModBlocks.FOUNDRY_CONTROLLER, FoundryControllerBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CascadeControllerBlockEntity>> CASCADE_CONTROLLER = register("cascade_controller", UraniumModBlocks.CASCADE_CONTROLLER, CascadeControllerBlockEntity::new);
@@ -125,6 +132,16 @@ public class UraniumModBlockEntities {
 
 	@SubscribeEvent
 	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+		event.registerBlockEntity(Capabilities.Item.BLOCK, FUSION_CONTROLLER.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, DOWNLINK_PYLON.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, DOWNLINK_PYLON.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Item.BLOCK, UPLINK_PYLON.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, UPLINK_PYLON.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Item.BLOCK, ENERGY_CORE.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, OIL_GENERATOR.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, COAL_GENERATOR.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, LOW_VOLTAGE_CABLE.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, LOW_VOLTAGE_CABLE.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, RADIUMELECTROLYZER.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Energy.BLOCK, RADIUMELECTROLYZER.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, FOUNDRY_CONTROLLER.get(), WorldlyContainerWrapper::new);

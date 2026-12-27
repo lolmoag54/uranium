@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:SteelGear"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:SteelGear",
+      "CUSTOM:HydraulicPiston",
+      "CUSTOM:SteelGear",
+      "CUSTOM:Steel",
+      "CUSTOM:ElectricMotor",
+      "CUSTOM:Steel",
+      "CUSTOM:SteelGear",
+      "CUSTOM:HydraulicPiston",
+      "CUSTOM:SteelGear"
+    ],
+    "recipeReturnStack": "CUSTOM:CombustionEngine",
+    "name": "combustion_engine_recipe",
+    "namespace": "mod"
+  }
+}

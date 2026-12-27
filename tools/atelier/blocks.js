@@ -116,10 +116,37 @@ function common(reg, title, tip = [], tier = 'IRON') {
   for (const f of ['mineable/pickaxe', ...(tier === 'IRON' ? ['needs_iron_tool'] : [])]) { const F = `src/main/resources/data/minecraft/tags/block/${f}.json`, o = JSON.parse(mc.read(F)); if (!o.values.includes(`uranium:${reg}`)) { o.values.push(`uranium:${reg}`); mc.json(F, o); } }
   mc.lang(`block.uranium.${reg}`, title); mc.lang(`item.uranium.${reg}`, title); tip.forEach((s, i) => mc.lang(`block.uranium.${reg}.description_${i}`, s));
 }
+/** Bloc avec entite : copie d'un bloc de la turbine, deja eprouve. slots : cases, ins : cases d'entree seulement, energy : reserve FE, formed : propriete « formed » (modele « on » quand elle est vraie). */
+function cloneBlock(from, name, title, tip, { slots = 0, ins = [], energy, formed, boxes, on, seed = 1, p = '~/machines', tab = 'Uraniumcreativetab' }) {
+  const reg = mc.snake(name), src = mc.snake(from), re = t => t.replace(new RegExp(from, 'g'), name).replace(new RegExp(src, 'g'), reg).replace(new RegExp(UP(src), 'g'), UP(reg));
+  let b = re(mc.read(`${J}block/${from}Block.java`)).replace(/\r\n/g, '\n'), e = re(mc.read(`${J}block/entity/${from}BlockEntity.java`)).replace(/\r\n/g, '\n');
+  b = b.replace(/(\n\t+componentConsumer\.accept\(.*\);)+/, tip.map((s, i) => `\n\t\t\tcomponentConsumer.accept(Component.translatable("block.uranium.${reg}.description_${i}"));`).join(''));
+  if (formed) b = b.replace('.requiresCorrectToolForDrops())', '.requiresCorrectToolForDrops().noOcclusion().isRedstoneConductor((bs, br, bp) -> false))').replace('\t@Override\n\tprotected void createBlockStateDefinition', '\t@Override\n\tpublic VoxelShape getVisualShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {\n\t\treturn Shapes.empty();\n\t}\n\n\t@Override\n\tprotected void createBlockStateDefinition').replace('import net.minecraft.world.level.block.state.properties.EnumProperty;', 'import net.minecraft.world.phys.shapes.VoxelShape;\nimport net.minecraft.world.phys.shapes.Shapes;\nimport net.minecraft.world.phys.shapes.CollisionContext;\nimport net.minecraft.world.level.block.state.properties.EnumProperty;').replace('import net.minecraft.world.level.Level;', 'import net.minecraft.world.level.Level;\nimport net.minecraft.world.level.BlockGetter;');
+  const old = /Component\.literal\("[^"]*"\);\n\t\}\n\n\t@Override\n\tprotected NonNullList/; e = e.replace(/NonNullList\.withSize\(\d+, ItemStack\.EMPTY\)/, `NonNullList.withSize(${slots}, ItemStack.EMPTY)`).replace(old, `Component.literal("${title}");\n\t}\n\n\t@Override\n\tprotected NonNullList`);
+  if (slots) e = e.replace(/\t@Override\n\tpublic void preRemoveSideEffects\([^)]*\) \{\n\t\}\n\n/, ''); // le contenu tombe quand on casse le bloc
+  if (ins.length) e = e.replace(/(boolean canTakeItemThroughFace\([^)]*\) \{\n)/, (m, h) => h + ins.map(i => `\t\tif (index == ${i})\n\t\t\treturn false;\n`).join('')); // un entonnoir ne reprend pas le combustible
+  if (energy) e = e.replace(/new SimpleEnergyHandler\([^)]*\)/, `new SimpleEnergyHandler(${energy}, ${energy}, ${energy}, 0)`);
+  mc.write(`${J}block/${name}Block.java`, b); mc.write(`${J}block/entity/${name}BlockEntity.java`, e);
+  const t = JSON.parse(mc.read(`elements/${from}.mod.json`)).definition;
+  Object.assign(t, { texture: reg, name: title, specialInformation: { fixedValue: tip }, inventorySize: slots, inventoryDropWhenDestroyed: !!slots, inventoryInSlotIDs: ins, inventoryOutSlotIDs: [], inventoryStackSize: 99, ...(energy ? { energyCapacity: energy, energyMaxReceive: energy, energyMaxExtract: energy } : {}) });
+  if (formed) {
+    t.customModelName = `${reg}:default`; t.states[0].texture = `${reg}_on`; t.states[0].customModelName = `${reg}:on`; Object.assign(t, { hasTransparency: true, transparencyType: 'CUTOUT' });
+    model(reg, on, seed); const lit = require('fs').readFileSync(mc.abs(`${A}textures/block/${reg}.png`)); model(reg, boxes, seed); require('fs').writeFileSync(mc.abs(`${A}textures/block/${reg}_on.png`), lit); // memes cubes, seules les matieres changent
+    mc.json(`models/${reg}.json.textures`, { mappings: { default: { name: 'default', map: { 0: reg, particle: reg } }, on: { name: 'on', map: { 0: `${reg}_on`, particle: `${reg}_on` } } } });
+    blockModel(reg, reg); blockModel(`${reg}_0`, reg, `${reg}_on`);
+    mc.json(`${A}blockstates/${reg}.json`, { variants: Object.fromEntries(FACES.flatMap(([f, y]) => [true, false].map(v => [`facing=${f},formed=${v}`, { model: `uranium:block/${reg}${v ? '_0' : ''}`, ...(y ? { y } : {}) }]))) });
+  } else { t.renderType = 2; t.customModelName = `${reg}:default`; model(reg, boxes, seed); blockModel(reg, reg); mc.json(`${A}blockstates/${reg}.json`, { variants: { '': { model: `uranium:block/${reg}` } } }); }
+  common(reg, title, tip);
+  mc.element(name, 'block', { reg, path: p, def: t, files: [`${J}block/${name}Block.java`, `${J}block/entity/${name}BlockEntity.java`, `${A}blockstates/${reg}.json`, `${D}loot_table/blocks/${reg}.json`, `${A}items/${reg}.json`, `${A}models/item/${reg}.json`, `${A}models/block/${reg}.json`] });
+  const I = `${J}init/`; mc.line(I + 'UraniumModBlocks.java', `\tpublic static final DeferredBlock<Block> ${UP(reg)};`, /^\tpublic static final DeferredBlock<Block> \w+;/); mc.line(I + 'UraniumModBlocks.java', `\t\t${UP(reg)} = register("${reg}", ${name}Block::new);`, /^\t\t[A-Z0-9_]+ = register\(/);
+  const B = I + 'UraniumModBlockEntities.java'; mc.line(B, `\tpublic static final DeferredHolder<BlockEntityType<?>, BlockEntityType<${name}BlockEntity>> ${UP(reg)} = register("${reg}", UraniumModBlocks.${UP(reg)}, ${name}BlockEntity::new);`, /^\tpublic static final DeferredHolder<BlockEntityType<\?>/); mc.line(B, `\t\tevent.registerBlockEntity(Capabilities.Item.BLOCK, ${UP(reg)}.get(), WorldlyContainerWrapper::new);`, /^\t\tevent\.registerBlockEntity\(/);
+  if (energy) mc.line(B, `\t\tevent.registerBlockEntity(Capabilities.Energy.BLOCK, ${UP(reg)}.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());`, /^\t\tevent\.registerBlockEntity\(/);
+  mc.initItem(reg, `register("${reg}", ${name}Block.Item::new)`); mc.tabbed(reg, tab, 'Blocks');
+}
 /** Recette d'etabli en trois lignes, avec son element MCreator. key : { lettre: ['CUSTOM:Steel' ou 'Items.X' ou 'TAG:planks', 'uranium:steel' ou '#minecraft:planks'] } */
 function craft(name, reg, rows, key, [outEl, out], n = 1, p = '~/machines') {
   const cells = rows.join('').split('');
   mc.element(name, 'recipe', { reg, path: p, files: [`${D}recipe/${reg}.json`], def: { recipeType: 'Crafting', recipeRetstackSize: n, group: '', unlockingItems: [key[cells.find(c => c !== ' ')][0]], cookingBookCategory: 'MISC', xpReward: 0, cookingTime: 200, craftingBookCategory: 'MISC', recipeShapeless: false, recipeSlots: cells.map(c => c === ' ' ? '' : key[c][0]), recipeReturnStack: outEl, name: reg, namespace: 'mod' } });
   mc.recipe(reg, { type: 'minecraft:crafting_shaped', category: 'misc', pattern: rows, key: Object.fromEntries(Object.entries(key).map(([k, v]) => [k, v[1]])), result: { id: out, count: n } });
 }
-module.exports = { cube, block, model, blockModel, common, craft, build, BOARD, M, FACES, sheet, quads };
+module.exports = { cube, block, cloneBlock, model, blockModel, common, craft, build, BOARD, M, FACES, sheet, quads };

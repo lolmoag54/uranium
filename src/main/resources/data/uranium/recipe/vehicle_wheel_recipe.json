@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " r ",
+    "rgr",
+    " r "
+  ],
+  "key": {
+    "r": "uranium:heavyresidue",
+    "g": "uranium:steel_gear"
+  },
+  "result": {
+    "id": "uranium:vehicle_wheel",
+    "count": 2
+  }
+}
