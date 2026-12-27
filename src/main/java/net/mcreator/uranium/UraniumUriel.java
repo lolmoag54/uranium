@@ -161,6 +161,7 @@ final class UraniumUriel extends UraniumBosses.Fight {
         b.setNoGravity(true);
         if (phase() == 0) {
             UraniumBosses.data(b, 1, 1);
+            enlist();
             life(1);
             b.setHealth(b.getMaxHealth());
             b.setPersistenceRequired();
@@ -187,7 +188,7 @@ final class UraniumUriel extends UraniumBosses.Fight {
         var a = b.getAttribute(Attributes.MAX_HEALTH);
         if (a == null) return;
         if (base <= 0) base = a.getBaseValue();
-        a.setBaseValue(Math.min(1024, base * HP[ph] * (1 + 0.5 * (Math.max(1, here().size()) - 1))));
+        a.setBaseValue(Math.min(1024, base * HP[ph]));
     }
     double base;
 
@@ -904,7 +905,7 @@ final class UraniumUriel extends UraniumBosses.Fight {
     @Override
     float incoming(float amount, Entity src) {
         float e = super.incoming(amount, src);
-        if (atk == COUNTDOWN) burn += e;
+        if (atk == COUNTDOWN) burn += e * UraniumSquad.TOUGH[squad]; // la resistance ne compte pas ici : on doit pouvoir le casser a temps
         return e;
     }
 
@@ -1182,6 +1183,7 @@ final class UraniumUriel extends UraniumBosses.Fight {
         loot(UraniumEmpyrean.LUX, 1, c);
         loot(UraniumEmpyrean.WINGS, 1, c);
         loot("uriel_essence", Math.max(1, here().size()), c);
+        loot("first_light_prism", 2 * Math.max(1, here().size()), c);
         loot("trinitite", 16, c);
         loot("plutoniumcore", 2, c);
         for (int i = 0; i < 12; i++) l.addFreshEntity(new net.minecraft.world.entity.ExperienceOrb(l, c.x + (rnd.nextDouble() - 0.5) * 3, c.y + 0.5, c.z + (rnd.nextDouble() - 0.5) * 3, 834));

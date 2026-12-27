@@ -1,0 +1,40 @@
+{
+  "_fv": 89,
+  "_type": "tool",
+  "definition": {
+    "toolType": "Sword",
+    "renderType": 1,
+    "blockingRenderType": 0,
+    "texture": "axis_scythe",
+    "customModelName": "axis_scythe:default",
+    "blockingModelName": "Normal blocking",
+    "guiTexture": "axis_scythe",
+    "name": "Axis, What Remains",
+    "rarity": "EPIC",
+    "specialInformation": {
+      "fixedValue": [
+        "Right click: harvest, a full turn that heals you for every hit (6 s cooldown)",
+        "Sneak + right click: graves burst out where you look (14 s cooldown)",
+        "Rare: 30% chance from Ylem"
+      ]
+    },
+    "creativeTabs": [
+      "CUSTOM:Bossescreativetab"
+    ],
+    "efficiency": 62,
+    "attackSpeed": 1.4,
+    "enchantability": 100,
+    "damageVsEntity": 64,
+    "usageCount": 15000,
+    "glowCondition": {
+      "fixedValue": false
+    },
+    "repairItems": [],
+    "immuneToFire": true,
+    "blockDropsTier": "NETHERITE",
+    "blocksAffected": [],
+    "attributeModifiers": [],
+    "stayInGridWhenCrafting": false,
+    "damageOnCrafting": false
+  }
+}

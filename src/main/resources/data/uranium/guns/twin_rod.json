@@ -1,0 +1,78 @@
+{
+  "ammo": "ammo_12g",
+  "magazine": 2,
+  "mode": "semi",
+  "burst": 1,
+  "cooldown": 5,
+  "range": 26,
+  "noise": 64,
+  "damage": {
+    "base": 3,
+    "pellets": 10,
+    "head": 1.2,
+    "falloff_start": 0.4,
+    "falloff_min": 0.5,
+    "penetration": 0
+  },
+  "spread": {
+    "hip": 0.15,
+    "aim": 0.11,
+    "sight": 0.11,
+    "bloom": 0,
+    "bloom_max": 1,
+    "bloom_decay": 0.1,
+    "move": 0.15,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 7,
+    "horizontal": 0.25,
+    "recovery": 0.75
+  },
+  "aim": {
+    "ticks": 4,
+    "zoom": 0.75,
+    "scope": false
+  },
+  "reload": {
+    "type": "break",
+    "load_at": 26,
+    "ticks": 38,
+    "empty_ticks": 38,
+    "rate": 1,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "hitscan"
+  },
+  "effect": "none",
+  "color": "#B45CFF",
+  "visual": {
+    "flash": 1.7,
+    "flash_color": "#ffd28a",
+    "smoke": 2,
+    "tracer": "",
+    "tracer_every": 1,
+    "casing": "ammo_12g",
+    "casing_on_reload": true
+  },
+  "sounds": {
+    "fire": "twin_rod_fire",
+    "reload": "twin_rod_reload",
+    "reload_empty": "twin_rod_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "red_dot_sight",
+    "vitrified_optic",
+    "muzzle_brake",
+    "long_barrel",
+    "skeleton_stock",
+    "coolant_module",
+    "isotope_module"
+  ]
+}

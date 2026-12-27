@@ -1,0 +1,12 @@
+{
+  "category": "grip",
+  "damage": 1,
+  "range": 1,
+  "hip": 0.65,
+  "aim": 1,
+  "recoil": 0.95,
+  "cooldown": 1,
+  "reload": 1,
+  "capacity": 1,
+  "noise": 1
+}

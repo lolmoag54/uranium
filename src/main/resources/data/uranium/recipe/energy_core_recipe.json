@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "uranium:plutoniumingot",
+    "b": "uranium:capacitor",
+    "c": "uranium:grossebatterie",
+    "d": "uranium:deleted_mod_element",
+    "e": "uranium:control_unit"
+  },
+  "result": {
+    "id": "uranium:deleted_mod_element",
+    "count": 1
+  }
+}

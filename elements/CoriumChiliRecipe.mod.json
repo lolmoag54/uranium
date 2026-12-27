@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "Items.BLAZE_POWDER"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "Items.BLAZE_POWDER",
+      "CUSTOM:CoriumCrust",
+      "Items.BLAZE_POWDER",
+      "Items.CARROT",
+      "Items.COOKED_BEEF",
+      "Items.CARROT",
+      "",
+      "Items.BOWL",
+      ""
+    ],
+    "recipeReturnStack": "CUSTOM:CoriumChili",
+    "name": "corium_chili_recipe",
+    "namespace": "mod"
+  }
+}

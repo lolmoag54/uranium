@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "efe"
+  ],
+  "key": {
+    "a": "uranium:knight_plate",
+    "b": "uranium:rifled_barrel",
+    "c": "uranium:deleted_mod_element",
+    "d": "uranium:isotope_tank",
+    "e": "uranium:plutoniumingot",
+    "f": "uranium:combustion_engine"
+  },
+  "result": {
+    "id": "uranium:breaker_tank",
+    "count": 1
+  }
+}

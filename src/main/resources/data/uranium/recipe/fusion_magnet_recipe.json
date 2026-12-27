@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aba"
+  ],
+  "key": {
+    "a": "uranium:copper_coil",
+    "b": "uranium:deleted_mod_element",
+    "c": "uranium:steel_plate",
+    "d": "uranium:plutoniumingot"
+  },
+  "result": {
+    "id": "uranium:fusion_magnet",
+    "count": 14
+  }
+}

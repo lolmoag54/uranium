@@ -1,0 +1,19 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Smelting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [],
+    "cookingBookCategory": "FOOD",
+    "xpReward": 0.35,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "smeltingInputStack": "CUSTOM:RawGlowfin",
+    "smeltingReturnStack": "CUSTOM:GrilledGlowfin",
+    "name": "grilled_glowfin_smelting",
+    "namespace": "mod"
+  }
+}

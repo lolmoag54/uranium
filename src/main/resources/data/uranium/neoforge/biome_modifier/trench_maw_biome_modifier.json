@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "plains",
+  "spawners": {
+    "type": "uranium:trench_maw",
+    "weight": 9,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

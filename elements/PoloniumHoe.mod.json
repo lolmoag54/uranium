@@ -3,12 +3,12 @@
   "_type": "tool",
   "definition": {
     "toolType": "Hoe",
-    "renderType": 0,
+    "renderType": 1,
     "blockingRenderType": 0,
     "texture": "polonium_hoe",
-    "customModelName": "Normal",
+    "customModelName": "polonium_hoe:default",
     "blockingModelName": "Normal blocking",
-    "guiTexture": "",
+    "guiTexture": "polonium_hoe",
     "name": "Polonium Hoe",
     "rarity": "COMMON",
     "specialInformation": {

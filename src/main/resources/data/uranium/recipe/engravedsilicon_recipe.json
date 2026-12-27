@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "bcb",
+    " b "
+  ],
+  "key": {
+    "a": "uranium:engravingtool",
+    "b": "uranium:silicon",
+    "c": "minecraft:redstone"
+  },
+  "result": {
+    "id": "uranium:engravedsilicon",
+    "count": 3
+  }
+}

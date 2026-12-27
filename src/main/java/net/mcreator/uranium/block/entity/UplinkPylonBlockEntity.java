@@ -1,0 +1,110 @@
+package net.mcreator.uranium.block.entity;
+
+public class UplinkPylonBlockEntity extends RandomizableContainerBlockEntity implements WorldlyContainer {
+	private NonNullList<ItemStack> stacks = NonNullList.withSize(0, ItemStack.EMPTY);
+
+	public UplinkPylonBlockEntity(BlockPos position, BlockState state) {
+		super(UraniumModBlockEntities.UPLINK_PYLON.get(), position, state);
+	}
+
+	@Override
+	public void preRemoveSideEffects(BlockPos blockpos, BlockState blockstate) {
+	}
+
+	@Override
+	public void loadAdditional(ValueInput valueInput) {
+		super.loadAdditional(valueInput);
+		if (!this.tryLoadLootTable(valueInput))
+			this.stacks = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
+		ContainerHelper.loadAllItems(valueInput, this.stacks);
+		valueInput.child("energyStorage").ifPresent(input -> energyStorage.deserialize(input));
+	}
+
+	@Override
+	public void saveAdditional(ValueOutput valueOutput) {
+		super.saveAdditional(valueOutput);
+		if (!this.trySaveLootTable(valueOutput))
+			ContainerHelper.saveAllItems(valueOutput, this.stacks);
+		energyStorage.serialize(valueOutput.child("energyStorage"));
+	}
+
+	@Override
+	public ClientboundBlockEntityDataPacket getUpdatePacket() {
+		return ClientboundBlockEntityDataPacket.create(this);
+	}
+
+	@Override
+	public CompoundTag getUpdateTag(HolderLookup.Provider lookupProvider) {
+		return this.saveWithFullMetadata(lookupProvider);
+	}
+
+	@Override
+	public int getContainerSize() {
+		return stacks.size();
+	}
+
+	@Override
+	public boolean isEmpty() {
+		for (ItemStack itemstack : this.stacks)
+			if (!itemstack.isEmpty())
+				return false;
+		return true;
+	}
+
+	@Override
+	public Component getDefaultName() {
+		return Component.literal("uplink_pylon");
+	}
+
+	@Override
+	public AbstractContainerMenu createMenu(int id, Inventory inventory) {
+		return ChestMenu.threeRows(id, inventory);
+	}
+
+	@Override
+	public Component getDisplayName() {
+		return Component.literal("Uplink Pylon");
+	}
+
+	@Override
+	protected NonNullList<ItemStack> getItems() {
+		return this.stacks;
+	}
+
+	@Override
+	protected void setItems(NonNullList<ItemStack> stacks) {
+		this.stacks = stacks;
+	}
+
+	@Override
+	public boolean canPlaceItem(int index, ItemStack stack) {
+		return true;
+	}
+
+	@Override
+	public int[] getSlotsForFace(Direction side) {
+		return IntStream.range(0, this.getContainerSize()).toArray();
+	}
+
+	@Override
+	public boolean canPlaceItemThroughFace(int index, ItemStack itemstack, @Nullable Direction direction) {
+		return this.canPlaceItem(index, itemstack);
+	}
+
+	@Override
+	public boolean canTakeItemThroughFace(int index, ItemStack itemstack, Direction direction) {
+		return true;
+	}
+
+	private final SimpleEnergyHandler energyStorage = new SimpleEnergyHandler(200000, 200000, 200000, 0) {
+		@Override
+		protected void onEnergyChanged(int previousAmount) {
+			setChanged();
+			level.sendBlockUpdated(worldPosition, level.getBlockState(worldPosition), level.getBlockState(worldPosition), 2);
+		}
+	};
+
+	public SimpleEnergyHandler getEnergyStorage() {
+		return energyStorage;
+	}
+}

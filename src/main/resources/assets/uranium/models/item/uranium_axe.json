@@ -1,6 +1,7 @@
 {
-  "parent": "item/handheld",
+  "parent": "uranium:custom/uranium_axe",
   "textures": {
-    "layer0": "uranium:item/40f1a052-2305-41d7-978f-e74e7a6e80b4-removebg-preview"
+    "0": "uranium:block/uranium_axe",
+    "particle": "uranium:item/uranium_axe"
   }
 }

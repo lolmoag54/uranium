@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "eae"
+  ],
+  "key": {
+    "a": "uranium:plasticsheet",
+    "b": "uranium:eternal_escapement",
+    "c": "uranium:steel_plate",
+    "d": "uranium:combustion_engine",
+    "e": "uranium:deleted_mod_element"
+  },
+  "result": {
+    "id": "uranium:ash_kestrel",
+    "count": 1
+  }
+}

@@ -237,6 +237,34 @@ public class UraniumModEntities {
 			EntityType.Builder.<YlemEntity>of(YlemEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3).fireImmune()
 
 					.notInPeaceful().sized(3.4f, 9.5f));
+	public static final DeferredHolder<EntityType<?>, EntityType<MoonDrifterEntity>> MOON_DRIFTER = register("moon_drifter",
+			EntityType.Builder.<MoonDrifterEntity>of(MoonDrifterEntity::new, MobCategory.WATER_CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.sized(0.8f, 1.1f));
+	public static final DeferredHolder<EntityType<?>, EntityType<GlowfinEntity>> GLOWFIN = register("glowfin",
+			EntityType.Builder.<GlowfinEntity>of(GlowfinEntity::new, MobCategory.WATER_AMBIENT).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.sized(0.5f, 0.4f));
+	public static final DeferredHolder<EntityType<?>, EntityType<SludgeTurtleEntity>> SLUDGE_TURTLE = register("sludge_turtle",
+			EntityType.Builder.<SludgeTurtleEntity>of(SludgeTurtleEntity::new, MobCategory.WATER_CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.sized(1.4f, 0.8f));
+	public static final DeferredHolder<EntityType<?>, EntityType<TrenchMawEntity>> TRENCH_MAW = register("trench_maw",
+			EntityType.Builder.<TrenchMawEntity>of(TrenchMawEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(1.6f, 1.3f));
+	public static final DeferredHolder<EntityType<?>, EntityType<IsotopeCarpEntity>> ISOTOPE_CARP = register("isotope_carp",
+			EntityType.Builder.<IsotopeCarpEntity>of(IsotopeCarpEntity::new, MobCategory.WATER_CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.sized(0.8f, 0.6f));
+	public static final DeferredHolder<EntityType<?>, EntityType<CoolantLeechEntity>> COOLANT_LEECH = register("coolant_leech",
+			EntityType.Builder.<CoolantLeechEntity>of(CoolantLeechEntity::new, MobCategory.WATER_CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.notInPeaceful().sized(0.5f, 0.35f));
+	public static final DeferredHolder<EntityType<?>, EntityType<BrineCrawlerEntity>> BRINE_CRAWLER = register("brine_crawler",
+			EntityType.Builder.<BrineCrawlerEntity>of(BrineCrawlerEntity::new, MobCategory.WATER_CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+
+					.sized(1.1f, 0.7f));
 
 	// Start of user code block custom entities
 	// End of user code block custom entities
@@ -300,6 +328,13 @@ public class UraniumModEntities {
 		SlagMoleEntity.init(event);
 		UrielEntity.init(event);
 		YlemEntity.init(event);
+		MoonDrifterEntity.init(event);
+		GlowfinEntity.init(event);
+		SludgeTurtleEntity.init(event);
+		TrenchMawEntity.init(event);
+		IsotopeCarpEntity.init(event);
+		CoolantLeechEntity.init(event);
+		BrineCrawlerEntity.init(event);
 	}
 
 	@SubscribeEvent
@@ -358,5 +393,12 @@ public class UraniumModEntities {
 		event.put(SLAG_MOLE.get(), SlagMoleEntity.createAttributes().build());
 		event.put(URIEL.get(), UrielEntity.createAttributes().build());
 		event.put(YLEM.get(), YlemEntity.createAttributes().build());
+		event.put(MOON_DRIFTER.get(), MoonDrifterEntity.createAttributes().build());
+		event.put(GLOWFIN.get(), GlowfinEntity.createAttributes().build());
+		event.put(SLUDGE_TURTLE.get(), SludgeTurtleEntity.createAttributes().build());
+		event.put(TRENCH_MAW.get(), TrenchMawEntity.createAttributes().build());
+		event.put(ISOTOPE_CARP.get(), IsotopeCarpEntity.createAttributes().build());
+		event.put(COOLANT_LEECH.get(), CoolantLeechEntity.createAttributes().build());
+		event.put(BRINE_CRAWLER.get(), BrineCrawlerEntity.createAttributes().build());
 	}
 }

@@ -1,0 +1,12 @@
+{
+  "category": "muzzle",
+  "damage": 1,
+  "range": 1,
+  "hip": 1,
+  "aim": 1,
+  "recoil": 0.6,
+  "cooldown": 1,
+  "reload": 1,
+  "capacity": 1,
+  "noise": 1.5
+}

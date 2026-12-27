@@ -1,0 +1,78 @@
+{
+  "ammo": "energy_cell",
+  "magazine": 20,
+  "mode": "semi",
+  "burst": 1,
+  "cooldown": 6,
+  "range": 50,
+  "noise": 64,
+  "damage": {
+    "base": 5,
+    "pellets": 1,
+    "head": 1.25,
+    "falloff_start": 1,
+    "falloff_min": 1,
+    "penetration": 0
+  },
+  "spread": {
+    "hip": 0.03,
+    "aim": 0.004,
+    "sight": 0.002,
+    "bloom": 0,
+    "bloom_max": 1,
+    "bloom_decay": 0.1,
+    "move": 0.3,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 1.8,
+    "horizontal": 0.15,
+    "recovery": 0.8
+  },
+  "aim": {
+    "ticks": 3,
+    "zoom": 0.75,
+    "scope": false
+  },
+  "reload": {
+    "type": "magazine",
+    "load_at": 27,
+    "ticks": 36,
+    "empty_ticks": 36,
+    "rate": 1,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "physical",
+    "speed": 3.2,
+    "gravity": 0
+  },
+  "effect": "plasma",
+  "color": "#8DFF3C",
+  "visual": {
+    "flash": 0.7,
+    "flash_color": "#8DFF3C",
+    "smoke": 0,
+    "tracer": "",
+    "tracer_every": 1,
+    "casing": "",
+    "casing_on_reload": false
+  },
+  "sounds": {
+    "fire": "radium_plasma_pistol_fire",
+    "reload": "radium_plasma_pistol_reload",
+    "reload_empty": "radium_plasma_pistol_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "red_dot_sight",
+    "vitrified_optic",
+    "skeleton_stock",
+    "coolant_module",
+    "isotope_module"
+  ]
+}

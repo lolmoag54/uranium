@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/axis_scythe",
+  "textures": {
+    "0": "uranium:block/axis_scythe",
+    "particle": "uranium:item/axis_scythe"
+  }
+}

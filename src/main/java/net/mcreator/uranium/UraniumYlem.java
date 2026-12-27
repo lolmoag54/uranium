@@ -40,6 +40,8 @@ import net.minecraft.world.phys.Vec3;
  *   11 a 16  il se ramasse en une petite boule, une tombe sort la ou il se tenait, un des six boss en emerge EN MORCEAUX (poise = UraniumBosses.WRECK) et la boule le possede :
  *            jamais les deux en meme temps. Un cadavre a sa propre resistance (Wreck.left) et une signature a lui (signature)
  *   17       il saute d'un cadavre a l'autre sans reprendre corps ; 18 : l'arene se referme encore, tout tombe
+ * Alors une grande tombe s'ouvre (FEAST) : ses six enfants en sortent, terrifies, il en sort derriere eux et les AVALE un par un. Troisieme vie, quatre phases (19 a 22) :
+ *   un seul corps a quatre pattes fait des sept (UraniumForge.TITAN), onze attaques a lui (28 a 38), et le choeur des six. En phase 22 il deborde de feu et l'arene se resserre.
  * Le butin ne tombe qu'a la vraie fin (DEATH).
  *
  * Une forme est la vraie entite du boss (poise = UraniumBosses.ASPECT) : son propre code l'anime et la fait attaquer, dans sa derniere phase (Fight.embody).
@@ -50,11 +52,18 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class UraniumYlem extends UraniumBosses.Fight {
     static final int CLEAVE = 1, IMPALE = 2, STARFALL = 3, WELL = 4, ORBIT = 5, LANCES = 6, ECHOES = 7, GENESIS = 8, BLINK = 9, SHIFT = 10, STAGGER = 11, INTRO = 12, DEATH = 13, EMBODY = 14, ABSENT = 15, REFORM = 16, CRUNCH = 17,
-            FALL = 18, RISE = 19, RAISE = 20, REAP = 21, GRAVES = 22, LAMENT = 23, POSSESS = 24, RETURN = 25;
+            FALL = 18, RISE = 19, RAISE = 20, REAP = 21, GRAVES = 22, LAMENT = 23, POSSESS = 24, RETURN = 25,
+            FEAST = 26, BIRTH = 27, SWEEP = 28, QUAKE = 29, BREATH = 30, STAMPEDE = 31, CHOIR = 32, DEVOUR = 33, POUNCE = 34, GUST = 35, DIAL = 36, NOVA = 37, SPIT = 38;
     /** Tick du rugissement dans RISE, apres son monologue. */
     static final int ROAR = 512;
     /** Releves le 2026-12-26 : les armures du mod valent maintenant 3 a 4 fois la netherite. FORCE : degats infliges ; HARD : degats recus (1024 PV au maximum dans le jeu, donc environ 2400 en vrai). */
     static final float FORCE = 2.2f, FORCE_DEAD = 2.9f, FORCE_WRECK = 2.5f, HARD = 0.42f;
+    /** Troisieme vie : degats infliges, degats recus, fins de phase, echelle de sa boite (le corps est dessine a sa taille). */
+    static final float FORCE_TITAN = 3.2f, HARD_TITAN = 0.30f, WIDE = 1.9f;
+    static final float[] NEXT_TITAN = {1, 0.75f, 0.50f, 0.22f, 0};
+    /** FEAST : la boule de lumiere eclate a FULL (les autres instants sont dans feast et dans ylem_corps.js). */
+    static final int FULL = 900;
+    static final float DMG_REAPER = 26, DMG_HAMMER = 28, DMG_BREATH = 13, DMG_CHARGE = 26, DMG_MAW = 40, DMG_FALL = 34, DMG_FEATHER = 15, DMG_HOUR = 26;
     /** Resistance d'un boss releve en morceaux (un coup compte pour 12 au plus), par joueur seul. */
     static final float CORPSE = 300;
     /** NEXT[p] : part de vie a laquelle la phase p se termine. */
@@ -62,9 +71,10 @@ public final class UraniumYlem extends UraniumBosses.Fight {
     static final float DMG_CUT = 17, DMG_SLAM = 24, DMG_STAB = 26, DMG_STAR = 16, DMG_WELL = 30, DMG_ORB = 12, DMG_LANCE = 15, DMG_BLINK = 22, DMG_GENESIS = 42, DMG_RING = 10, DMG_GRAVE = 18, DMG_TOLL = 20, DMG_SOUL = 5;
     static final int WHITE = 0xF8F4FF, SAFE = 0x7FE0FF, SOUL = 0x5DFFF0;
 
-    /** Phase ramenee a la premiere vie : 10 -> 1, 18 -> 9. */
-    static int step(int phase) { return phase > 9 ? phase - 9 : phase; }
-    static float force(Entity src) { return UraniumBosses.wreck(src) ? FORCE_WRECK : UraniumBosses.aspect(src) || UraniumBosses.phase(src) < 10 ? FORCE : FORCE_DEAD; }
+    /** Phase dans sa vie : 10 -> 1, 18 -> 9, 19 -> 1. */
+    static int step(int phase) { return phase > 18 ? phase - 18 : phase > 9 ? phase - 9 : phase; }
+    static boolean titan(int phase) { return phase > 18; }
+    static float force(Entity src) { return titan(UraniumBosses.phase(src)) ? FORCE_TITAN : UraniumBosses.wreck(src) ? FORCE_WRECK : UraniumBosses.aspect(src) || UraniumBosses.phase(src) < 10 ? FORCE : FORCE_DEAD; }
     static int blend(int a, int b) { return (a >> 16 & 255) + (b >> 16 & 255) >> 1 << 16 | (a >> 8 & 255) + (b >> 8 & 255) >> 1 << 8 | (a & 255) + (b & 255) >> 1; }
 
     /** Une forme : entite, derniere phase, couleur, titre, musique, sa capacite ultime (la premiere chose que fait son cadavre), puis ses attaques les plus fortes (toujours jouees). */
@@ -75,7 +85,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
     /** Attaque unique des echos (ombres), par boss ; Uriel n'a pas d'ombre. */
     static final int[][] ECHO = {{UraniumBosses.LEAP, UraniumBosses.WAVE, UraniumBosses.SPIN}, {UraniumDonar.LEAP, UraniumDonar.SPIN}, {UraniumOrlogar.THRUST, UraniumOrlogar.PENDULUM}, {UraniumVesper.DASHES, UraniumVesper.FAN}, {UraniumRufus.LANCE, UraniumRufus.LEAP}};
 
-    static int hue(int phase) { return phase >= 10 ? phase >= 11 && phase <= 16 ? blend(MASKS[phase - 11].color, SOUL) : phase == 18 ? 0xC8FFF8 : SOUL : phase <= 1 ? 0xFFE2A0 : phase <= 7 ? MASKS[phase - 2].color : phase == 8 ? 0xCFE2FF : 0xFF8A3C; }
+    static int hue(int phase) { return titan(phase) ? phase >= 22 ? 0xFF6A28 : 0xFFB648 : phase >= 10 ? phase >= 11 && phase <= 16 ? blend(MASKS[phase - 11].color, SOUL) : phase == 18 ? 0xC8FFF8 : SOUL : phase <= 1 ? 0xFFE2A0 : phase <= 7 ? MASKS[phase - 2].color : phase == 8 ? 0xCFE2FF : 0xFF8A3C; }
 
     // ================================================================== liens entre Ylem et ses formes
     private static final Map<Entity, UraniumYlem> MASTER = new WeakHashMap<>();
@@ -103,10 +113,12 @@ public final class UraniumYlem extends UraniumBosses.Fight {
         final List<Part> parts = new ArrayList<>();
         Part lid;
 
-        Tomb(Vec3 at, float yaw, int who) {
+        Tomb(Vec3 at, float yaw, int who) { this(at, yaw, who, who == 4 ? 1.6 : who == 5 ? 1.3 : 1.1); }
+
+        Tomb(Vec3 at, float yaw, int who, double k) {
             this.at = at;
             this.yaw = yaw;
-            k = who == 4 ? 1.6 : who == 5 ? 1.3 : 1.1;
+            this.k = k;
             var stone = Blocks.POLISHED_DEEPSLATE.defaultBlockState();
             var tile = Blocks.CHISELED_DEEPSLATE.defaultBlockState();
             var lamp = Blocks.SOUL_LANTERN.defaultBlockState();
@@ -131,6 +143,8 @@ public final class UraniumYlem extends UraniumBosses.Fight {
 
         void put(Part p, double down, double tilt, double slide, int interp) { UraniumBosses.display(l, p.e, UraniumBosses.local(at, yaw, p.f, p.r, 0), p.st, p.sx, p.sy, p.sz, p.u + down + slide, -Math.toRadians(yaw), tilt, interp, false); }
         void rise() { for (Part p : parts) put(p, 0, 0, 0, 24); }
+        /** La dalle saute d'un coup, retombe a cote et se plante de travers. */
+        void burst() { if (lid == null) return; put(lid, 11, -2.2, 0, 5); UraniumBosses.later(6, () -> UraniumBosses.display(l, lid.e, UraniumBosses.local(at, yaw, lid.f, lid.r + 8.5 * 1.0, 0), lid.st, lid.sx, lid.sy, lid.sz, 0.6, -Math.toRadians(yaw) + 0.5, -0.55, 8, false)); }
         void open() { if (lid != null) put(lid, 0, -1.15, 1.6 * k, 9); }
         void gone() { for (Part p : parts) { put(p, -7 * k, 0, 0, 22); UraniumBosses.later(26, p.e::discard); } }
     }
@@ -141,6 +155,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
     static final class Ember { Vec3 c; double r; int life, age; }
     final List<Ember> embers = new ArrayList<>();
     boolean dead() { return phase() > 9; }
+    boolean titan() { return phase() > 18; }
     /** shown : la cinematique de possession a deja ete jouee ; torn : son cadavre vient d'etre detruit par les joueurs ; hops : cadavres a enchainer. */
     boolean shown, torn;
     int hops, signCd, lent;
@@ -176,20 +191,20 @@ public final class UraniumYlem extends UraniumBosses.Fight {
     @Override int phaseId() { return SHIFT; }
     @Override int staggerId() { return STAGGER; }
     @Override int deathId() { return DEATH; }
-    @Override int length(int a) { var c = UraniumForge.YLEM.rig().clips.get(UraniumForge.YLEM.clip(a)); return c == null ? 40 : (int) c.len; }
-    @Override boolean untouchable() { return atk == INTRO || atk == SHIFT || atk == DEATH || atk == FALL || atk == RISE || atk == EMBODY || atk == REFORM && t < 17 || atk == RAISE && t > 5 || atk == RETURN && t < 28; }
+    @Override int length(int a) { if (titan()) return (int) UraniumForge.TITAN.rig().clips.get(UraniumForge.TITAN.clip(a)).len; var c = UraniumForge.YLEM.rig().clips.get(UraniumForge.YLEM.clip(a)); return c == null ? 40 : (int) c.len; }
+    @Override boolean untouchable() { return atk == INTRO || atk == SHIFT || atk == DEATH || atk == FALL || atk == RISE || atk == EMBODY || atk == REFORM && t < 17 || atk == RAISE && t > 5 || atk == RETURN && t < 28 || atk == FEAST || atk == BIRTH || atk == POUNCE && t > 23 && t < 70; }
     @Override int color() { return hue(phase()); }
-    @Override float poiseFactor() { return atk == POSSESS ? 0 : atk == GENESIS || atk == WELL ? 0.9f : 0.5f; }
+    @Override float poiseFactor() { return atk == POSSESS ? 0 : atk == GENESIS || atk == WELL || atk == DEVOUR || atk == NOVA ? 0.9f : 0.5f; }
 
     int phase() { return UraniumBosses.phase(b); }
     boolean arena() { return UraniumGenesis.in(l); }
     Vec3 floor(Vec3 p) { return new Vec3(p.x, arena() ? home.y : UraniumBosses.ground(l, p.x, p.y, p.z), p.z); }
-    Vec3 heart() { return UraniumBosses.local(pos(), yaw(), 0.6, 0, 7); }
+    Vec3 heart() { return titan() ? UraniumBosses.local(pos(), yaw(), 1.2, 0, 13.4) : UraniumBosses.local(pos(), yaw(), 0.6, 0, 7); }
     void snd(String s, double v, double p) { UraniumBosses.sound(l, pos(), s, (float) v, (float) p); }
     void fx(int k, Vec3 p, double a, double c, double d, int dur, int col) { UraniumBosses.fx(l, k, p, a, c, d, dur, col); }
     List<ServerPlayer> foes(double r) { List<ServerPlayer> o = new ArrayList<>(); for (ServerPlayer p : l.players()) if (UraniumBosses.valid(p) && p.position().subtract(home).horizontalDistance() < r) o.add(p); return o; }
     /** La phase est finie : il doit changer avant de perdre plus de vie. */
-    boolean due() { int p = step(); return p < 9 && b.getHealth() <= NEXT[p] * b.getMaxHealth(); }
+    boolean due() { int p = step(); if (titan()) return p < 4 && b.getHealth() <= NEXT_TITAN[p] * b.getMaxHealth(); return p < 9 && b.getHealth() <= NEXT[p] * b.getMaxHealth(); }
 
     // ================================================================== boucle
     @Override void tick() {
@@ -222,7 +237,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
             b.setPersistenceRequired();
             set(INTRO);
         }
-        if (lonely > 160 && atk != DEATH && atk != FALL) { giveUp(); return; }
+        if (lonely > 160 && atk != DEATH && atk != FALL && atk != FEAST) { giveUp(); return; }
         if (form == null) recast--;
         echoCd--;
         genesisCd--;
@@ -244,6 +259,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
     void finishAttack() {
         int was = atk, p = step();
         boolean dead = dead();
+        if (titan()) { end(p == 4 ? 3 + rnd.nextInt(4) : 16 - p * 4 + rnd.nextInt(8)); if (was == BIRTH || was == SHIFT) cooldown = 6; return; }
         end(p >= 9 ? 3 + rnd.nextInt(4) : p == 8 ? 4 + rnd.nextInt(7) : 12 - p + rnd.nextInt(10));
         // mort, il se sert aussi lui-meme de ce que ses six enfants savaient faire
         if (dead && (was == CLEAVE || was == IMPALE || was == REAP || was == GRAVES || was == LAMENT) && ++lent % (p == 9 ? 2 : 3) == 0) { int who = rnd.nextInt(6); fx(UraniumBosses.RAYS, heart(), 7, 0, 0, 20, MASKS[who].color); signature(who, floor(pos())); }
@@ -267,7 +283,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
     }
 
     void fence(Mob m) {
-        double x = m.getX() - home.x, z = m.getZ() - home.z, r = Math.hypot(x, z), max = Math.max(8, limit - 3);
+        double x = m.getX() - home.x, z = m.getZ() - home.z, r = Math.hypot(x, z), max = Math.max(8, limit - (m == b && titan() ? 7 : 3));
         if (r > max) m.setPos(home.x + x / r * max, m.getY(), home.z + z / r * max);
         if (m.getY() < home.y - 3) { m.setPos(m.getX(), home.y + 0.1, m.getZ()); m.setDeltaMovement(Vec3.ZERO); m.fallDistance = 0; }
     }
@@ -290,6 +306,14 @@ public final class UraniumYlem extends UraniumBosses.Fight {
         if (chain != 0 && t >= 3) { int c = chain; chain = 0; if (c == EMBODY || c == CRUNCH || c == RAISE || target != null) { start(c); return; } }
         if (target == null) { still(); return; }
         double d = dist(), sp = 0.20 + 0.018 * step() + (dead() ? 0.05 : 0);
+        if (titan()) { // il marche : lourd, mais ses pas couvrent du terrain
+            face(3.5f + step());
+            Vec3 f = UraniumBosses.dir(yaw());
+            if (d > 13) glide(f.x * (sp + 0.02), f.z * (sp + 0.02)); else glide(f.x * 0.04, f.z * 0.04);
+            if (b.tickCount % 20 == 0 && d > 13) { snd("item.mace.smash_ground", 3, 0.4); shake(0.45, 8); }
+            if (--cooldown <= 0) chooseTitan(d);
+            return;
+        }
         face(6 + step() * 0.5f + (dead() ? 2 : 0));
         Vec3 f = UraniumBosses.dir(yaw());
         if (rnd.nextInt(40) == 0) strafe = -strafe;
@@ -331,6 +355,19 @@ public final class UraniumYlem extends UraniumBosses.Fight {
 
     @Override void run() {
         switch (atk) {
+            case FEAST -> feast();
+            case BIRTH -> birth();
+            case SWEEP -> sweep();
+            case QUAKE -> quake();
+            case BREATH -> breath();
+            case STAMPEDE -> stampede();
+            case CHOIR -> choir();
+            case DEVOUR -> devour();
+            case POUNCE -> pounce();
+            case GUST -> gust();
+            case DIAL -> dial();
+            case NOVA -> nova();
+            case SPIT -> spit();
             case FALL -> fall();
             case RISE -> rise();
             case RAISE -> raise();
@@ -363,7 +400,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
     // ================================================================== degats recus
     @Override float incoming(float amount, Entity src) {
         int p = step();
-        float eff = super.incoming(amount, src) * HARD / (1 + 0.5f * (players - 1)), least = p < 9 ? NEXT[p] * b.getMaxHealth() - 1 : 0; // aucune phase ne peut etre sautee
+        float eff = super.incoming(amount, src) * (titan() ? HARD_TITAN : HARD) / (1 + 0.5f * (players - 1)), least = titan() ? p < 4 ? NEXT_TITAN[p] * b.getMaxHealth() - 1 : 0 : p < 9 ? NEXT[p] * b.getMaxHealth() - 1 : 0; // aucune phase ne peut etre sautee
         return Math.max(0, Math.min(eff, b.getHealth() - least));
     }
 
@@ -408,8 +445,8 @@ public final class UraniumYlem extends UraniumBosses.Fight {
         window(90 + t);
         area(c, r, 3.5, dmg, 1.0, 0.6, 0);
         if (wave > 0) shock(c, r * 0.6, wave, 0.68, DMG_RING, color());
-        fx(UraniumBosses.PILLAR, c, r * 0.45, 16, 0, 14, color());
-        fx(UraniumBosses.SPHERE, c.add(0, 1, 0), 0.5, r * 1.4, 0, 10, WHITE);
+        fx(UraniumBosses.PILLAR, c, Math.min(2.4, r * 0.45), 16, 0, 14, color());
+        if (titan()) fx(UraniumBosses.RING, c, 1, r * 1.5, 1.6, 12, color()); else fx(UraniumBosses.SPHERE, c.add(0, 1, 0), 0.5, r * 1.4, 0, 10, WHITE); // le geant est deja clair : pas d'eblouissement par-dessus
         UraniumBosses.rocks(l, c, r * 0.8, 14, 16, rnd);
         crash(c, 1.3);
         if (dead()) { ember(c, r * 0.7, 80); UraniumBosses.later(13, () -> { if (b.isAlive() && atk != FALL && atk != DEATH && wave > 0) shock(c, r * 0.6, wave, 0.80, DMG_RING, SOUL); }); }
@@ -501,12 +538,13 @@ public final class UraniumYlem extends UraniumBosses.Fight {
 
     void burst(int c, double k) {
         Vec3 o = heart(), g = floor(pos());
-        fx(UraniumBosses.FLASH, pos(), 0.85, 0, 0, 20, WHITE);
-        fx(UraniumBosses.SPHERE, o, 1, 20 * k, 0, 20, c);
-        fx(UraniumBosses.SPHERE, o, 0.5, 12 * k, 0, 24, WHITE);
+        boolean big = titan();
+        fx(UraniumBosses.FLASH, pos(), big ? 0.45 : 0.85, 0, 0, big ? 10 : 20, WHITE);
+        fx(UraniumBosses.SPHERE, o, 1, 20 * k, 0, big ? 14 : 20, c);
+        if (!big) fx(UraniumBosses.SPHERE, o, 0.5, 12 * k, 0, 24, WHITE);
         fx(UraniumBosses.RING, g, 2, 38, 3, 24, c);
-        fx(UraniumBosses.PILLAR, g, 3, 90, 0, 44, c);
-        fx(UraniumBosses.RAYS, o, 15 * k, 0, 0, 44, WHITE);
+        fx(UraniumBosses.PILLAR, g, big ? 1.6 : 3, 90, 0, big ? 20 : 44, c);
+        fx(UraniumBosses.RAYS, o, (big ? 9 : 15) * k, 0, 0, big ? 24 : 44, big ? c : WHITE);
         UraniumBosses.rocks(l, g, 7, 26, 30, rnd);
         for (String s : new String[]{"entity.generic.explode", "entity.ender_dragon.growl", "entity.warden.roar", "entity.lightning_bolt.thunder"}) snd(s, 6, 0.45);
         shake(2.4, 44);
@@ -672,7 +710,11 @@ public final class UraniumYlem extends UraniumBosses.Fight {
         if (t == 74 && phase() >= 7) { snd("block.beacon.deactivate", 4, 0.8); refuge(50); } // la lumiere change de place
         if (t > 28 && t < 112 && t % 9 == 0) for (ServerPlayer p : foes(50)) star(p.position().add(p.getDeltaMovement().multiply(8, 0, 8)), 2.2, 18, DMG_STAR * 0.8f, color());
         if (t > 30 && t < 122 && t % Math.max(4, 14 - t / 12) == 0) { snd("entity.warden.heartbeat", 5, 0.4 + t / 130.0); shake(0.2 + t / 160.0, 7); }
-        if (t != 124) return;
+        if (t == 124) bang(DMG_GENESIS);
+    }
+
+    /** Tout explose, sauf dans la lumiere (refuge). */
+    void bang(float dmg) {
         Vec3 g = floor(home);
         fx(UraniumBosses.FLASH, g, 1, 0, 0, 30, WHITE);
         fx(UraniumBosses.SPHERE, g.add(0, 3, 0), 2, 42, 0, 22, color());
@@ -684,7 +726,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
         for (ServerPlayer p : foes(UraniumGenesis.RADIUS + 6)) {
             if (sheltered(p)) { fx(UraniumBosses.RAYS, p.position().add(0, 1, 0), 2, 0, 0, 12, SAFE); UraniumBosses.sound(l, p.position(), "item.shield.block", 2, 0.8f); continue; }
             Vec3 k = p.position().subtract(g).multiply(1, 0, 1).normalize();
-            UraniumBosses.hurt(l, b, p, DMG_GENESIS, new Vec3(k.x * 1.2, 0.8, k.z * 1.2), 0);
+            UraniumBosses.hurt(l, b, p, dmg, new Vec3(k.x * 1.2, 0.8, k.z * 1.2), 0);
         }
         safe.clear();
     }
@@ -722,6 +764,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
 
     // ================================================================== 10 : changement de phase
     void shift() {
+        if (titan()) { swell(); return; }
         still();
         int next = Math.min(dead() ? 18 : 9, phase() + (t <= 40 ? 1 : 0)), c = hue(next), st = step(next);
         speak(4, next > 9 ? 33 + next : 34 + next, 6, st >= 8);
@@ -864,8 +907,8 @@ public final class UraniumYlem extends UraniumBosses.Fight {
 
     /** Phase 9 : le bord de l'univers avance (de 36 a 15 blocs en 50 secondes) et brule ceux qu'il touche. */
     void closing() {
-        double want = step() == 9 ? 15 : UraniumGenesis.RADIUS;
-        if (atk == DEATH || atk == FALL || atk == RISE || step() < 9) { limit = Math.min(UraniumGenesis.RADIUS, limit + 0.2); return; }
+        double want = phase() == 22 ? 25 : step() == 9 ? 15 : UraniumGenesis.RADIUS;
+        if (atk == DEATH || atk == FALL || atk == RISE || atk == FEAST || step() < 9 && phase() != 22) { limit = Math.min(UraniumGenesis.RADIUS, limit + 0.2); return; }
         if (atk != SHIFT) limit = Math.max(want, limit - 0.021);
         if (b.tickCount % 10 != 0) return;
         fx(UraniumBosses.RING, floor(home), limit - 0.3, limit, 4, 13, color());
@@ -887,7 +930,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
         again = 0;
         for (Wreck w : wrecks) dismiss(w.m);
         wrecks.clear();
-        for (Mob m : ghosts) m.discard();
+        for (Mob m : ghosts) if (m != null) { STILL.remove(m); m.discard(); }
         ghosts.clear();
         if (tomb != null) { tomb.gone(); tomb = null; }
         torn = false;
@@ -907,7 +950,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
     }
 
     /** Le coup qui tuerait : la premiere fois, il se releve. */
-    @Override void lethal() { if (atk != FALL && atk != RISE) set(dead() ? DEATH : FALL); }
+    @Override void lethal() { if (atk != FALL && atk != RISE && atk != FEAST && atk != BIRTH) set(titan() ? DEATH : FALL); }
 
     /** Le corps s'effondre et la singularite le reprend (se referme a 176) : commun aux deux morts. */
     void collapse() {
@@ -938,6 +981,9 @@ public final class UraniumYlem extends UraniumBosses.Fight {
         }
     }
 
+    /** L'arme laissee a chaque joueur, pour un tirage de 0 a 99 : 60 % la lame de sa premiere vie, 30 % la faux de la deuxieme, 10 % l'epee du geant. */
+    static String prize(int roll) { return roll < 10 ? "axis_dawn" : roll < 40 ? "axis_scythe" : "axis_blade"; }
+
     @Override void finish() {
         collapse();
         speak(10, 19, 6, false);
@@ -946,7 +992,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
         if (t == 164) for (String s : new String[]{"block.bamboo_wood.break", "block.note_block.snare", "entity.player.attack.crit"}) snd(s, 8, 1.7);
         if (t == 194) { fx(UraniumBosses.TITLE, pos(), 63, 0, 0, 170, 0xC8FFF8); snd("ui.toast.challenge_complete", 5, 0.6); }
         if (t < 199) return;
-        for (int i = 0; i < Math.max(1, foes(90).size()); i++) { loot("axis_blade", 1); loot("ylem_trophy", 1); } // une lame et une tete chacun ; le disque vient de UraniumDiscs
+        for (int i = 0; i < Math.max(1, foes(90).size()); i++) { loot(prize(rnd.nextInt(100)), 1); loot("ylem_trophy", 1); loot("black_hole", 1); } // une arme tiree au sort et une tete chacun ; le disque vient de UraniumDiscs
         loot("primordial_quintessence", 1);
         loot("plutoniumcore", 8);
         loot("enricheduranium", 32);
@@ -959,10 +1005,11 @@ public final class UraniumYlem extends UraniumBosses.Fight {
     /** 18 : la fausse fin. Tout s'arrete, le titre de victoire s'affiche, rien ne tombe. */
     void fall() {
         collapse();
-        if (t == 178) { fx(UraniumBosses.TITLE, pos(), 49, 0, 0, 50, 0xFFE2A0); snd("ui.toast.challenge_complete", 5, 0.6); }
+        if (t == 178 && !dead()) { fx(UraniumBosses.TITLE, pos(), 49, 0, 0, 50, 0xFFE2A0); snd("ui.toast.challenge_complete", 5, 0.6); }
+        speak(26, 55, 6, false);
         if (t < 196) return;
-        b.setPos(home.x, home.y, home.z);
-        set(RISE);
+        if (!dead()) b.setPos(home.x, home.y, home.z); // la deuxieme fois, la tombe s'ouvre la ou il est tombe
+        set(dead() ? FEAST : RISE);
     }
 
     /** 19 : les piliers s'eteignent, la terre se souleve, il en sort, il parle (UraniumBosses.Client.SPEECHES), puis il rugit. */
@@ -1188,7 +1235,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
     /** Entre deux possessions, il se bat lui-meme ; puis il en appelle un autre. */
     void corpses() {
         int s = step();
-        if (!dead() || s < 2 || s > 8 || !wrecks.isEmpty() || --wreckCd > 0 || atk != 0 || chain != 0 || due()) return;
+        if (!dead() || titan() || s < 2 || s > 8 || !wrecks.isEmpty() || --wreckCd > 0 || atk != 0 || chain != 0 || due()) return;
         int n = Math.min(6, s - 1), i = rnd.nextInt(n);
         mask = i == lastWreck && n > 1 ? (i + 1) % n : i;
         hops = s == 8 ? 1 : 0;
@@ -1288,5 +1335,535 @@ public final class UraniumYlem extends UraniumBosses.Fight {
             if (e.age % 4 == 0) UraniumBosses.parts(l, ParticleTypes.SOUL_FIRE_FLAME, e.c.add((rnd.nextDouble() - 0.5) * e.r, 0.2, (rnd.nextDouble() - 0.5) * e.r), 1, 0.2, 0.01);
             if (e.age % 10 == 0) for (ServerPlayer p : foes(60)) if (p.position().subtract(e.c).horizontalDistance() < e.r && p.getY() - e.c.y < 1.2) UraniumBosses.hurt(l, b, p, DMG_SOUL, Vec3.ZERO, 0);
         }
+    }
+
+    // ================================================================== 26 : la grande tombe. Les six en sortent, puis lui ; il les avale.
+    void size(LivingEntity e, double k) { var a = e.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SCALE); if (a != null) a.setBaseValue(k); }
+
+    /** Direction dans laquelle l'enfant i sort de la tombe : les deux plus grands sur les cotes. */
+    static final int[] SEAT = {0, 58, -20, 20, -104, 104};
+    /** La tombe : la ou il est mort (jamais trop pres du bord). */
+    Vec3 pit;
+    Vec3 aside(double deg, double r) { return floor(pit.add(UraniumBosses.dir((float) deg).scale(r))); }
+    Mob kid(int i) { Mob m = i < ghosts.size() ? ghosts.get(i) : null; return m == null || m.isRemoved() ? null : m; }
+    void act(int i, int state) { Mob m = kid(i); if (m != null && UraniumBosses.poise(m) != state) UraniumBosses.data(m, 2, state); }
+    static float toward(Vec3 a, Vec3 z) { return (float) Math.toDegrees(Math.atan2(-(z.x - a.x), z.z - a.z)); }
+    /** Un pas vers un point, en le regardant (back : en lui tournant le dos). */
+    void walk(Mob m, Vec3 to, double speed, boolean back) {
+        Vec3 p = m.position(), d = to.subtract(p);
+        double n = d.length();
+        if (n < 0.05) return;
+        Vec3 q = p.add(d.scale(Math.min(1, speed / n)));
+        if (d.horizontalDistance() > 0.05) m.setYRot(back ? toward(to, p) : toward(p, to));
+        m.setPos(q.x, q.y, q.z);
+    }
+    /** Point d'un os de Ylem dans le monde, a sa taille du moment. */
+    Vec3 bone(String s, double y, double z) { return b.position().add(UraniumForge.YLEM.socket(FEAST, t, s, 0, y, z, b.position(), yaw()).subtract(b.position()).scale(b.getScale())); }
+    /** L'enfant pend par le milieu du corps a ce point. */
+    void hang(Mob m, Vec3 at, double k) { size(m, k); m.setPos(at.x, at.y - m.getBbHeight() * 0.55, at.z); }
+    void cryOut(Vec3 p, int i, double pitch) { UraniumBosses.sound(l, p, i == 3 ? "entity.vex.death" : i == 5 ? "entity.allay.death" : i == 4 ? "entity.ravager.hurt" : "entity.zombie_villager.hurt", 6, (float) pitch); UraniumBosses.sound(l, p, "entity.ghast.scream", 2.4f, (float) pitch + 0.3f); }
+    /** Il l'a mange : eclat de sa couleur, et il grandit. */
+    void swallowed(int i, Vec3 at) {
+        Mob m = kid(i);
+        if (m != null) { STILL.remove(m); m.discard(); }
+        size(b, b.getScale() + 0.1);
+        fx(UraniumBosses.SPHERE, at, 0.5, 8, 0, 12, MASKS[i].color);
+        fx(UraniumBosses.RING, floor(b.position()), 2, 22, 1.4, 14, MASKS[i].color);
+        for (String q : new String[]{"entity.generic.eat", "entity.ravager.attack", "block.bone_block.break"}) snd(q, 8, 0.35);
+        snd("entity.warden.heartbeat", 8, 0.4);
+        shake(1.3 + i * 0.15, 12);
+    }
+
+    void feast() {
+        still();
+        if (t == 1) {
+            Vec3 d = b.position().subtract(home).multiply(1, 0, 1);
+            pit = floor(home.add(d.length() > 7 ? d.normalize().scale(7) : d));
+            b.setPos(pit.x, pit.y, pit.z);
+            b.setYRot(0);
+            b.setHealth(1);
+            poise = 0;
+            chain = 0;
+            b.setInvisible(false);
+            size(b, 1.5);
+            fx(UraniumBosses.BLACKOUT, pit, 0.9, 0, 0, 60, 0x030104);
+            snd("block.beacon.deactivate", 6, 0.3);
+        }
+        if (pit == null) pit = floor(home); // lance par commande
+        tombOpens();
+        first();
+        others();
+        if (t >= 300) hunt();
+        light();
+        if (t < FULL) return;
+        for (Mob m : ghosts) if (m != null) { STILL.remove(m); m.discard(); }
+        ghosts.clear();
+        b.setInvisible(false);
+        b.setPos(pit.x, home.y, pit.z);
+        UraniumBosses.data(b, 1, 19);
+        size(b, WIDE);
+        set(BIRTH);
+        fx(UraniumBosses.FLASH, pit, 1, 0, 0, 34, 0xFFFFFF);
+    }
+
+    /** 0 a 80 : la terre se souleve, ca cogne de l'interieur, et la dalle saute. */
+    void tombOpens() {
+        if (t < 60 && t % 12 == 0) { snd("entity.warden.heartbeat", 7, 0.35 + t / 300.0); shake(0.3 + t / 90.0, 10); }
+        if (t == 20) { if (tomb != null) tomb.gone(); tomb = new Tomb(pit, 0, 0, 3.0); }
+        if (t == 22) { tomb.rise(); fx(UraniumBosses.CIRCLE, pit, 11, 0, 0, 34, SOUL); snd("entity.warden.dig", 7, 0.3); }
+        if (t > 22 && t < 46 && t % 4 == 0) { UraniumBosses.rocks(l, pit, 11, 14, 14, rnd); shake(0.9, 7); snd("block.deepslate.break", 5, 0.4); }
+        if (t == 46) { crash(pit, 2); snd("block.bell.use", 8, 0.3); fx(UraniumBosses.RING, pit, 4, 34, 2, 26, SOUL); }
+        if (t == 56 || t == 62 || t == 67) { snd("entity.zombie.attack_iron_door", 7, 0.4); shake(0.8, 5); UraniumBosses.parts(l, ParticleTypes.SCULK_SOUL, pit.add(0, 3.4, 0), 14, 1.6, 0.05); if (tomb != null) { tomb.put(tomb.lid, 0.35, -0.05, 0, 2); UraniumBosses.later(3, () -> { if (tomb != null && atk == FEAST && t < 72) tomb.put(tomb.lid, 0, 0, 0, 2); }); } }
+        if (t == 72 && tomb != null) { tomb.burst(); for (String s : new String[]{"entity.generic.explode", "block.vault.open_shutter", "item.mace.smash_ground_heavy"}) snd(s, 7, 0.4); fx(UraniumBosses.PILLAR, pit, 3.2, 60, 0, 60, SOUL); fx(UraniumBosses.SPHERE, pit.add(0, 3, 0), 1, 12, 0, 14, SOUL); shake(2.2, 20); UraniumBosses.later(14, () -> { if (atk == FEAST) crash(pit.add(UraniumBosses.local(Vec3.ZERO, 0, 0, 8.5, 0)), 1.2); }); }
+    }
+
+    Mob climb(int i) {
+        Mob m = create(MASKS[i].id, pit.add(0, -9, 0), aside(SEAT[i], 20));
+        while (ghosts.size() <= i) ghosts.add(null);
+        ghosts.set(i, m);
+        if (m == null) return null;
+        UraniumBosses.data(m, 1, MASKS[i].form);
+        UraniumBosses.data(m, 2, UraniumBosses.CRAWL);
+        m.setInvulnerable(true);
+        STILL.add(m);
+        l.addFreshEntity(m);
+        return m;
+    }
+
+    /** Sortie de la tombe : il se hisse sur le bord, bascule, roule, puis rampe. u : ticks depuis son apparition. */
+    void escape(int i, int u, double far, double speed) {
+        Mob m = kid(i);
+        if (m == null) return;
+        double a = Math.toRadians(SEAT[i]), rim = Math.min(7.8 / Math.max(0.01, Math.abs(Math.cos(a))), 5.4 / Math.max(0.01, Math.abs(Math.sin(a))));
+        if (u == 1) { UraniumBosses.sound(l, pit, "particle.soul_escape", 6, 0.6f + i * 0.07f); fx(UraniumBosses.SPHERE, pit.add(0, 2.4, 0), 0.5, 4, 0, 10, blend(MASKS[i].color, SOUL)); }
+        if (u <= 12) { double k = u / 12.0; Vec3 p = pit.lerp(aside(SEAT[i], rim), k); m.setPos(p.x, pit.y - 5 + 7.6 * Math.sqrt(k), p.z); m.setYRot(SEAT[i]); }
+        else if (u <= 18) { double k = (u - 12) / 6.0; Vec3 p = aside(SEAT[i], rim + 2.2 * k); m.setPos(p.x, pit.y + 2.6 * (1 - k * k), p.z); act(i, UraniumBosses.ROLL); if (u == 18) { UraniumBosses.sound(l, p, "entity.generic.big_fall", 4, 0.6f); UraniumBosses.rocks(l, p, 1.4, 5, 10, rnd); fx(UraniumBosses.SHAKE, p, 0.5, 0, 0, 7, 0); } }
+        else if (u <= 32) { Vec3 p = aside(SEAT[i], rim + 2.2 + (1 - Math.pow(1 - (u - 18) / 14.0, 2)) * 3.4); m.setPos(p.x, p.y, p.z); }
+        else { act(i, UraniumBosses.CRAWL); walk(m, aside(SEAT[i], far), speed, false); if (u % 14 == 0) UraniumBosses.sound(l, m.position(), "block.gravel.step", 3, 0.5f); }
+    }
+
+    /** 76 a 184 : le premier s'echappe en rampant. La main de son pere jaillit, l'attrape par les jambes et le ramene au fond. */
+    void first() {
+        if (t < 76 || t > 186) return;
+        if (t == 76) climb(0);
+        Mob m = kid(0);
+        if (m == null) return;
+        if (t < 157) escape(0, t - 76, 14.6, 0.045);
+        if (t >= 147 && t < 190) { double k = t < 155 ? (t - 147) / 8.0 : t < 160 ? 1 : Math.max(0, 1 - (t - 160) / 16.0); b.setPos(pit.x, pit.y, pit.z + 4.8 * k); } // il se jette a moitie hors de la tombe
+        if (t == 120) UraniumBosses.sound(l, m.position(), "entity.zombie_villager.ambient", 4, 0.7f);
+        if (t == 147) { crash(pit.add(0, 0, 7), 1.6); for (String s : new String[]{"entity.warden.roar", "entity.evoker_fangs.attack"}) snd(s, 7, 0.5); UraniumBosses.rocks(l, pit, 8, 14, 14, rnd); }
+        Vec3 h = bone("fin_l", -6, 4);
+        if (t == 157) { act(0, UraniumBosses.DRAG); cryOut(m.position(), 0, 0.7); from = m.position(); to = h; shake(1.4, 12); fx(UraniumBosses.RING, floor(m.position()), 0.5, 6, 1, 10, SOUL); }
+        if (t >= 157 && t < 178) { // il gratte le sol, tire en arriere au rythme de la main
+            Vec3 p = from == null ? h : from.add(h.subtract(to == null ? h : to).multiply(1, 0, 1).scale(1.35));
+            double r = p.subtract(pit).horizontalDistance();
+            m.setPos(p.x, r > 7.6 ? pit.y : pit.y + 2.4 - (7.6 - r) * 1.6, p.z);
+            m.setYRot(0);
+            if (t % 3 == 0) { UraniumBosses.sound(l, p, "block.deepslate.break", 4, 0.5f); UraniumBosses.rocks(l, floor(p), 1, 3, 8, rnd); }
+        }
+        if (t == 178) {
+            STILL.remove(m);
+            m.discard();
+            cryOut(pit, 0, 0.45);
+            for (String q : new String[]{"entity.generic.eat", "block.bone_block.break", "entity.ravager.attack"}) snd(q, 8, 0.3);
+            fx(UraniumBosses.PILLAR, pit, 2.4, 22, 0, 20, MASKS[0].color);
+            UraniumBosses.parts(l, UraniumBosses.dust(MASKS[0].color, 3), pit.add(0, 3, 0), 70, 1.6, 0.3);
+            shake(1.6, 16);
+            size(b, b.getScale() + 0.1);
+        }
+    }
+
+    /** 188 a 480 : les cinq autres. Ils tombent, rampent, essaient de se relever, supplient. */
+    void others() {
+        for (int i = 1; i < 6; i++) {
+            int at = 178 + i * 10 + (i == 5 ? 4 : 0);
+            if (t == at) climb(i);
+            Mob m = kid(i);
+            if (m == null || t < at || t >= 480) continue;
+            int u = t - at;
+            double far = i == 4 ? 16 : 13.5;
+            if (u < 104) escape(i, u, far, 0.09);
+            else if (t < 392) { act(i, UraniumBosses.STAND); if (u == 104) m.setYRot(m.getYRot() + (i % 2 == 0 ? 70 : -70)); if ((t + i * 9) % 46 == 0) { UraniumBosses.sound(l, m.position(), "entity.generic.small_fall", 4, 0.5f); UraniumBosses.parts(l, ParticleTypes.SOUL, m.position(), 6, 0.6, 0.04); } }
+            else { act(i, UraniumBosses.COWER); m.setYRot(toward(m.position(), b.position())); if (t < 440) { Vec3 p = m.position().add(m.position().subtract(pit).multiply(1, 0, 1).normalize().scale(0.05)); m.setPos(p.x, p.y, p.z); } }
+        }
+        speak(236, 52, 1, false);
+        speak(342, 53, 3, false);
+        speak(418, 56, 6, false);
+    }
+
+    /** 300 a 726 : il sort, a moitie efface, et les devore. */
+    void hunt() {
+        if (t == 300 || t == 324 || t == 360) { crash(pit, 1.6); UraniumBosses.rocks(l, pit, 7, 18, 20, rnd); fx(UraniumBosses.RING, pit, 2, 18, 2, 16, SOUL); snd("entity.warden.emerge", 5, 0.5); }
+        if (t > 300 && t < 700 && t % 3 == 0) UraniumBosses.parts(l, t % 2 == 0 ? ParticleTypes.SOUL : ParticleTypes.SCULK_SOUL, b.position().add(0, 7, 0), 5, 2.6, 0.03);
+        if (t == 398) { if (tomb != null) tomb.gone(); tomb = null; snd("entity.warden.roar", 7, 0.35); snd("entity.ghast.scream", 5, 0.3); shake(1.8, 26); }
+        Vec3 left = bone("fin_l", -6, 4), right = bone("fin_r", -6, 4), mouth = bone("jawd", 2, 8);
+
+        // le deuxieme (Donar) : pris a deux mains, dechire en deux, une moitie apres l'autre
+        Mob d = kid(1);
+        if (d != null && t >= 480 && t < 500) { turnTo(d.position(), 14); if (t == 490) { cryOut(d.position(), 1, 0.7); act(1, UraniumBosses.CRAWL); } if (t > 490) walk(d, aside(SEAT[1], 20), 0.05, false); }
+        if (d != null && t >= 500 && t < 534) { if (t == 500) { from = d.position(); act(1, UraniumBosses.HELD); snd("entity.evoker_fangs.attack", 7, 0.4); shake(1, 8); } double k = Math.min(1, (t - 500) / 9.0); Vec3 mid = left.add(right).scale(0.5); hang(d, from.add(0, 2, 0).lerp(mid, k), 1); d.setYRot(yaw() + 180); if (t >= 516 && t % 5 == 0) { snd("block.bone_block.break", 6, 0.5 + (t - 516) / 40.0); shake(0.4 + (t - 516) / 18.0, 5); cryOut(mid, 1, 0.6 + (t - 516) / 30.0); } }
+        if (d != null && t == 534) { // il se rompt
+            act(1, UraniumBosses.TOP);
+            Mob half = create(MASKS[1].id, d.position(), b.position());
+            if (half != null) { UraniumBosses.data(half, 1, MASKS[1].form); UraniumBosses.data(half, 2, UraniumBosses.BOTTOM); half.setInvulnerable(true); STILL.add(half); l.addFreshEntity(half); while (ghosts.size() < 6) ghosts.add(null); ghosts.add(half); }
+            Vec3 mid = left.add(right).scale(0.5);
+            for (String q : new String[]{"entity.lightning_bolt.impact", "block.bone_block.break", "entity.ravager.hurt", "item.shield.break"}) snd(q, 8, 0.5);
+            fx(UraniumBosses.SPHERE, mid, 0.5, 4, 0, 7, MASKS[1].color);
+            for (int i = 0; i < 6; i++) UraniumBosses.bolt(l, mid, floor(pit.add(UraniumBosses.dir(rnd.nextInt(360)).scale(12))), 9, MASKS[1].color);
+            UraniumBosses.parts(l, UraniumBosses.dust(MASKS[1].color, 3), mid, 80, 1.2, 0.4);
+            UraniumBosses.parts(l, ParticleTypes.SOUL_FIRE_FLAME, mid, 40, 0.8, 0.2);
+            shake(2.2, 18);
+        }
+        Mob half = ghosts.size() > 6 ? ghosts.get(6) : null;
+        if (t >= 534 && d != null) { double k = Mth.clamp((t - 556) / 6.0, 0, 1); hang(d, t < 556 ? left : left.lerp(mouth, k), 1 - 0.75 * k); d.setYRot(yaw() + 180); if (t >= 562) swallowed(1, mouth); }
+        if (t >= 534 && half != null && !half.isRemoved()) { double k = Mth.clamp((t - 567) / 6.0, 0, 1); size(half, 1 - 0.75 * k); Vec3 p = t < 567 ? right : right.lerp(mouth, k); half.setPos(p.x, p.y - half.getBbHeight() * 0.3, p.z); half.setYRot(yaw() + 180); if (t >= 573) { STILL.remove(half); half.discard(); for (String q : new String[]{"entity.generic.eat", "block.bone_block.break"}) snd(q, 8, 0.3); shake(1, 10); } }
+
+        // la troisieme (Vesper) : gobee tout entiere, la tete en arriere
+        Mob v = kid(3);
+        if (v != null && t >= 574 && t < 594) { turnTo(v.position(), 18); if (t == 582) { act(3, UraniumBosses.CRAWL); cryOut(v.position(), 3, 0.9); } if (t > 582) walk(v, aside(SEAT[3], 24), 0.08, false); }
+        if (v != null && t >= 594) { if (t == 594) { act(3, UraniumBosses.HELD); from = v.position(); snd("entity.evoker_fangs.attack", 7, 0.5); shake(0.8, 8); } double k = Math.min(1, (t - 594) / 6.0), z = Mth.clamp((t - 609) / 7.0, 0, 1); hang(v, from.add(0, 2, 0).lerp(left, k).lerp(mouth, z), 1 - 0.8 * z); if (t == 608) cryOut(left, 3, 1.1); if (t >= 616) swallowed(3, mouth); }
+
+        // les trois autres ont compris : ils s'enfuient. Il les rattrape.
+        int[] run = {2, 4, 5}, bite = {642, 670, 702};
+        for (int j = 0; j < 3; j++) {
+            Mob m = kid(run[j]);
+            if (m == null || t < 540 + j * 6) continue;
+            if (t < bite[j] - 5) {
+                boolean fall = (t + j * 23) % 62 < 14 && t < bite[j] - 40; // ils trebuchent
+                act(run[j], fall ? UraniumBosses.ROLL : UraniumBosses.FLEE);
+                Vec3 out = m.position().subtract(b.position()).multiply(1, 0, 1).normalize(), side = new Vec3(-out.z, 0, out.x).scale(0.7 * Math.sin(t * 0.06 + j * 2)), q = m.position().add(out.add(side).scale(4)), c = q.subtract(home).multiply(1, 0, 1);
+                if (c.length() > 26) q = home.add(c.normalize().scale(26)).add(side.scale(5)); // le bord du monde
+                walk(m, new Vec3(q.x, home.y + (run[j] == 5 && t > 640 ? Math.min(6, (t - 640) * 0.2) : 0), q.z), fall ? 0.12 : run[j] == 4 ? 0.26 : 0.30, false);
+                if (run[j] == 4 && t % 9 == 0) { UraniumBosses.sound(l, m.position(), "item.mace.smash_ground", 3, 0.5f); fx(UraniumBosses.SHAKE, m.position(), 0.5, 0, 0, 6, 0); }
+            }
+            if (t >= bite[j] - 22 && t < bite[j]) { // il fond sur lui
+                Vec3 gap = m.position().subtract(b.position()).multiply(1, 0, 1);
+                double stop = 5.5 * b.getScale() / 1.8, go = Math.max(0, gap.length() - stop);
+                turnTo(m.position(), 30);
+                if (t < bite[j] - 4) { Vec3 p = b.position().add(gap.normalize().scale(Math.min(go, Math.max(0.6, go / Math.max(1, bite[j] - 5 - t))))); b.setPos(p.x, home.y, p.z); }
+                if (t == bite[j] - 18) { snd("entity.warden.roar", 7, 0.5); cryOut(m.position(), run[j], 0.8); }
+                if (t % 3 == 0) UraniumBosses.rocks(l, floor(b.position()), 3, 5, 10, rnd);
+            }
+            if (t >= bite[j] - 5) { if (t == bite[j] - 5) { act(run[j], UraniumBosses.HELD); spot = m.position(); } double k = Mth.clamp((t - bite[j] + 5) / 5.0, 0, 1); size(m, 1 - 0.8 * k); Vec3 p = spot.lerp(mouth.add(0, -m.getBbHeight() * 0.5, 0), k); m.setPos(p.x, p.y, p.z); }
+            if (t >= bite[j]) { swallowed(run[j], mouth); spot = null; }
+        }
+        speak(606, 54, 5, false); // Uriel, en fuyant
+    }
+
+    void turnTo(Vec3 p, float max) { b.setYRot(b.getYRot() + Mth.clamp(Mth.wrapDegrees(toward(b.position(), p) - b.getYRot()), -max, max)); }
+
+    /** 706 a 900 : il gonfle, encore, encore, se recroqueville, et n'est plus qu'une boule de lumiere blanche. */
+    void light() {
+        if (t < 706) return;
+        if (t < 740) turnTo(b.position().add(0, 0, 30), 9); // face a la camera
+        if (t < 728) { Vec3 v = pit.subtract(b.position()).multiply(1, 0, 1); Vec3 p = b.position().add(v.scale(0.18)); b.setPos(p.x, home.y, p.z); }
+        if (t == 728) { b.setPos(pit.x, home.y, pit.z); snd("entity.ravager.hurt", 8, 0.3); }
+        if (t > 728 && t <= 802) {
+            double k = (t - 728) / 74.0;
+            size(b, 2.1 + 0.6 * k + 0.12 * Math.sin(t * 0.7) * k);
+            if (t % 9 == 0) { int i = rnd.nextInt(6); Vec3 h = b.position().add(0, 7 * b.getScale() / 1.6, 0); fx(UraniumBosses.SPHERE, h.add(rnd.nextGaussian() * 3, rnd.nextGaussian() * 4, rnd.nextGaussian() * 3), 0.5, 5 + 5 * k, 0, 10, MASKS[i].color); UraniumBosses.bolt(l, h, floor(pit.add(UraniumBosses.dir(rnd.nextInt(360)).scale(18))), 8, MASKS[i].color); snd("entity.warden.heartbeat", 8, 0.4 + 0.7 * k); snd("entity.puffer_fish.blow_up", 7, 0.3 + 0.2 * k); shake(0.6 + 1.2 * k, 9); }
+            if (t % 14 == 0) fx(UraniumBosses.RAYS, b.position().add(0, 7 * b.getScale() / 1.6, 0), 8 + 12 * k, 0, 0, 14, WHITE);
+        }
+        Vec3 c = pit.add(0, 8, 0);
+        if (t == 803) { snd("entity.breeze.inhale", 8, 0.3); fx(UraniumBosses.IMPLODE, c, 36, 0, 0, 40, WHITE); }
+        if (t == 827) { b.setInvisible(true); snd("block.beacon.activate", 8, 0.5); fx(UraniumBosses.FLASH, pit, 0.5, 0, 0, 12, 0xFFFFFF); }
+        if (t < 818) return;
+        double k = Mth.clamp((t - 818) / 40.0, 0, 1), beat = 0.35 * Math.sin(t * 0.5), r = t < 884 ? 1 + 4.6 * k * k * (3 - 2 * k) + beat : Math.max(0.7, 5.6 - (t - 884) * 0.5);
+        for (int i = 0; i < 3; i++) fx(UraniumBosses.SPHERE, c, r * (1 - i * 0.24), r * (1 - i * 0.24), 0, 3, 0xFFFFFF);
+        if (t % 6 == 0) fx(UraniumBosses.RAYS, c, 6 + r * 2.4, 0, 0, 12, 0xFFFFFF);
+        if (t % 4 == 0) { UraniumBosses.parts(l, ParticleTypes.END_ROD, c, 10, r * 0.7, 0.12); int i = (t / 4) % 6; double a = t * 0.13; fx(UraniumBosses.SPHERE, c.add(Math.cos(a) * (r + 3), Math.sin(a * 0.7) * 2, Math.sin(a) * (r + 3)), 0.7, 0.5, 0, 6, MASKS[i].color); }
+        if (t < 884 && t % 14 == 0) { snd("entity.warden.heartbeat", 8, 0.6 + k * 0.5); snd("block.amethyst_block.resonate", 6, 0.5 + k * 0.6); fx(UraniumBosses.RING, pit, r, 26, 0.6, 18, 0xFFFFFF); shake(0.5, 8); }
+        if (t == 884) { snd("block.beacon.deactivate", 8, 1.4); fx(UraniumBosses.IMPLODE, c, 30, 0, 0, 14, 0xFFFFFF); }
+    }
+
+    // ================================================================== 27 : ce qu'il est devenu (se deploie a 46)
+    void birth() {
+        still();
+        if (t == 1) { // la lumiere eclate
+            Vec3 c = pos().add(0, 8, 0);
+            for (int i = 0; i < 6; i++) fx(UraniumBosses.SPHERE, c, 1, 14 + i * 7, 0, 18 + i * 4, i == 0 ? 0xFFFFFF : MASKS[i].color);
+            fx(UraniumBosses.RING, floor(pos()), 1, 60, 5, 34, 0xFFFFFF);
+            fx(UraniumBosses.PILLAR, floor(pos()), 3, 140, 0, 18, 0xFFFFFF);
+            for (String s : new String[]{"entity.generic.explode", "entity.warden.sonic_boom", "entity.lightning_bolt.thunder"}) snd(s, 8, 0.4);
+            shake(3, 44);
+        }
+        if (t < 44 && t % 7 == 0) { snd("block.bone_block.break", 7, 0.3); snd("entity.ravager.hurt", 5, 0.4); shake(0.9, 8); }
+        if (t == 46) {
+            fx(UraniumBosses.TITLE, pos(), 65, 0, 0, 120, 0xFFE9B8);
+            burst(0xFFE2A0, 2);
+            for (int i = 0; i < 6; i++) { Vec3 p = UraniumGenesis.pillar(i, home); fx(UraniumBosses.PILLAR, p, 2, 70, 0, 50, MASKS[i].color); UraniumBosses.bolt(l, heart(), p.add(0, 11, 0), 20, MASKS[i].color); }
+            for (String s : new String[]{"entity.ender_dragon.growl", "entity.wither.spawn", "entity.ravager.roar"}) snd(s, 8, 0.4);
+            players = Math.max(1, foes(60).size());
+            genesisCd = 500;
+            echoCd = 260;
+        }
+        if (t >= 6 && t <= 46) b.setHealth(Math.max(1, b.getMaxHealth() * (t - 6) / 40f));
+        speak(58, 57, 6, true);
+    }
+
+    /** Changement de phase de la troisieme vie (eclate a 44). */
+    void swell() {
+        still();
+        int next = Math.min(22, phase() + (t <= 44 ? 1 : 0)), c = hue(next);
+        if (t == 1) { poise = 0; chain = 0; waves.clear(); orbs.clear(); beams.clear(); safe.clear(); embers.clear(); again = 0; snd("entity.ravager.hurt", 7, 0.4); snd("entity.wither.hurt", 6, 0.4); }
+        if (t < 30) face(4);
+        speak(4, 38 + next, 6, true); // 20 -> 58
+        if (t == 8) { fx(UraniumBosses.IMPLODE, heart(), 34, 0, 0, 36, c); snd("entity.breeze.inhale", 6, 0.3); }
+        if (t < 44 && t % 5 == 0) { int i = rnd.nextInt(6); UraniumBosses.bolt(l, UraniumGenesis.pillar(i, home).add(0, 11, 0), heart(), 8, MASKS[i].color); shake(0.3 + t / 60.0, 7); }
+        if (t == 44) {
+            UraniumBosses.data(b, 1, next);
+            fx(UraniumBosses.TITLE, pos(), 49 + next, 0, 0, 90, c); // 20 -> 69
+            burst(c, next == 22 ? 2.2 : 1.7);
+            genesisCd = Math.min(genesisCd, 160);
+            echoCd = Math.min(echoCd, 80);
+        }
+        if (t > 50 && t < 92 && t % 14 == 0) signature(rnd.nextInt(6), floor(pos()));
+    }
+
+    /** Les grandes attaques d'abord quand elles sont pretes, puis selon la distance ; il enchaine de plus en plus. */
+    void chooseTitan(double d) {
+        int p = step();
+        if (p >= 3 && genesisCd <= 0) { genesisCd = p == 4 ? 620 : 800; start(rnd.nextBoolean() || last == NOVA ? DEVOUR : NOVA); return; }
+        if (p >= 2 && echoCd <= 0) { echoCd = p == 4 ? 420 : 560; start(p >= 3 && rnd.nextBoolean() ? CHOIR : DIAL); return; }
+        again = 0;
+        if (d < 15) start(pick(SWEEP, 6, QUAKE, 5, POUNCE, 2, SPIT, 2, GUST, p >= 2 ? 3 : 0, BREATH, p >= 2 ? 2 : 0));
+        else start(pick(STAMPEDE, 6, POUNCE, 4, SPIT, 2, QUAKE, 1, GUST, p >= 2 ? 2 : 0, BREATH, p >= 2 ? 4 : 0));
+        if (atk == STAMPEDE) again = p >= 3 ? 2 : p == 2 ? 1 : 0;
+        if (atk == POUNCE) again = p == 4 ? 1 : 0;
+        if (rnd.nextInt(100) < 12 + p * 16) chain = pick(SWEEP, 3, QUAKE, 3, STAMPEDE, 3, POUNCE, 2);
+    }
+
+    // ------------------------------------------------------------------ 28 : la faux rase tout, de 6 a 21 blocs. Sous lui, elle passe au-dessus.
+    void sweep() {
+        still();
+        if (t < 16) face(9);
+        if (t == 4) { fx(UraniumBosses.TITLE, pos(), 72, 0, 0, 50, color()); fx(UraniumBosses.SECTOR, floor(pos()).add(0, 0.03, 0), yaw(), 115, 21, 22, 6 << 24 | color()); snd("block.respawn_anchor.charge", 5, 0.5); }
+        if (t == 38) fx(UraniumBosses.SECTOR, floor(pos()).add(0, 0.03, 0), yaw(), 115, 21, 18, 6 << 24 | color());
+        if (t == 24 || t == 54) { swing(0.5); snd("entity.warden.sonic_boom", 4, 0.6); shake(1.1, 14); }
+        boolean one = t >= 24 && t <= 34, two = t >= 54 && t <= 64;
+        if (one || two) {
+            double k = (t - (one ? 24 : 54)) / 10.0, a = (one ? 1 : -1) * (115 - 230 * k), w = 27;
+            window(one ? 1 : 2);
+            for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, new AABB(pos(), pos()).inflate(23, 8, 23))) {
+                if (!UraniumBosses.valid(e) || hit.contains(e)) continue;
+                Vec3 v = e.position().subtract(pos()).multiply(1, 0, 1);
+                double r = v.length(), off = Mth.wrapDegrees(Math.toDegrees(Math.atan2(-v.x, v.z)) - yaw() - a);
+                if (r < 6 || r > 21.5 || Math.abs(off) > w) continue;
+                hit.add(e);
+                Vec3 q = v.normalize();
+                UraniumBosses.hurt(l, b, e, DMG_REAPER, new Vec3(q.x * 1.2, 0.5, q.z * 1.2), 0);
+            }
+            Vec3 q = floor(pos().add(UraniumBosses.dir((float) (yaw() + a)).scale(14)));
+            UraniumBosses.rocks(l, q, 1.6, 4, 10, rnd);
+            if (step() >= 2 && t % 3 == 0) UraniumBosses.fissure(l, b, floor(pos()), (float) (yaw() + a), 20, DMG_STAR * 0.8f, color());
+        }
+    }
+
+    // ------------------------------------------------------------------ 29 : le marteau de Donar (34), puis il se cabre et retombe de tout son poids (62)
+    void quake() {
+        still();
+        if (t < 26 || t > 42 && t < 54) face(7);
+        if (t == 10) { spot = floor(pos().add(UraniumBosses.dir(yaw()).scale(11))); fx(UraniumBosses.CIRCLE, spot, 7, 0, 0, 24, MASKS[1].color); snd("entity.lightning_bolt.thunder", 3, 1.6); }
+        if (t < 26 && spot != null && t > 10) spot = floor(pos().add(UraniumBosses.dir(yaw()).scale(11)));
+        if (t == 34 && spot != null) {
+            impact(spot, 7, DMG_HAMMER, 36);
+            for (int i = 0; i < 6; i++) { Vec3 g = floor(spot.add(UraniumBosses.dir(i * 60).scale(6))); UraniumBosses.bolt(l, g.add(0, 40, 0), g, 12, MASKS[1].color); }
+            for (ServerPlayer p : foes(60)) toll(p.position().add(p.getDeltaMovement().multiply(8, 0, 8)));
+            spot = null;
+        }
+        if (t == 46) { fx(UraniumBosses.CIRCLE, floor(pos()), 12, 0, 0, 16, color()); snd("entity.ravager.roar", 5, 0.5); }
+        if (t == 62) {
+            Vec3 c = floor(pos());
+            impact(c, 12, DMG_HAMMER, 0);
+            for (int i = 0; i < 2 + step() / 2; i++) UraniumBosses.later(1 + i * 9, () -> { if (b.isAlive() && atk != DEATH && atk != SHIFT) shock(c, 6, 38, 0.8, DMG_RING, color()); });
+            for (int k = 0; k < 3; k++) { int n = 12 + k * 4; for (int i = 0; i < n; i++) grave(c.add(UraniumBosses.dir(i * 360f / n + k * 11).scale(15 + k * 5)), 1.8, 8 + k * 8); }
+            shake(2.4, 26);
+        }
+    }
+
+    // ------------------------------------------------------------------ 30 : le souffle : sa tete traverse l'arene de sa droite a sa gauche (38 a 128) et creuse le sol a partir de 10 blocs
+    void breath() {
+        still();
+        if (t < 24) face(6);
+        if (t == 6) { fx(UraniumBosses.TITLE, pos(), 73, 0, 0, 60, color()); fx(UraniumBosses.IMPLODE, heart().add(0, 5, 0), 20, 0, 0, 30, color()); snd("entity.breeze.inhale", 6, 0.3); snd("entity.warden.sonic_charge", 6, 0.5); }
+        if (t == 24) fx(UraniumBosses.LINE, floor(pos()), yaw() + 85, 40, 2, 14, color());
+        if (t < 38 || t > 128) return;
+        double k = (t - 38) / 90.0 * 2 - 1;
+        float w = (float) (yaw() - 85 * k);
+        Vec3 d = UraniumBosses.dir(w), g = floor(pos()), m = g.add(d.x * 2.6, 16.4, d.z * 2.6), a = g.add(d.scale(10)).add(0, 0.7, 0), z = g.add(d.scale(44)).add(0, 0.7, 0);
+        if (t % 2 == 0) { fx(UraniumBosses.BEAM, m, a.x - m.x, a.y - m.y, a.z - m.z, 70 << 8 | 3, color()); fx(UraniumBosses.BEAM, a, z.x - a.x, 0, z.z - a.z, 110 << 8 | 3, color()); }
+        if (t % 6 == 0) { snd("entity.warden.sonic_boom", 4, 0.5); shake(0.7, 8); UraniumBosses.rocks(l, floor(g.add(d.scale(14 + rnd.nextInt(18)))), 2, 5, 14, rnd); }
+        if (t % 10 == 0) ember(g.add(d.scale(13 + rnd.nextInt(18))), 2.6, 90);
+        for (ServerPlayer p : foes(60)) {
+            Vec3 v = p.position().subtract(g);
+            double f = v.x * d.x + v.z * d.z, s = Math.abs(v.x * d.z - v.z * d.x);
+            if (f > 10 && f < 45 && s < 2.1 && cool(p, 8)) UraniumBosses.hurt(l, b, p, DMG_BREATH, new Vec3(d.x * 0.5, 0.25, d.z * 0.5), 0);
+        }
+        if (step() == 4 && t % 30 == 0) shock(g, 5, 36, 0.8, DMG_RING, color());
+    }
+
+    // ------------------------------------------------------------------ 31 : il charge a travers l'arene (24 a 50), une a trois fois
+    void stampede() {
+        if (t < 17) { still(); face(18); }
+        if (t == 4) snd("entity.ravager.roar", 6, 0.5);
+        if (t == 17) { aimYaw = yaw(); fx(UraniumBosses.LINE, floor(pos()), aimYaw, 46, 5, 12, color()); snd("block.respawn_anchor.charge", 5, 1.2); }
+        if (t < 24) { still(); return; }
+        if (t > 50) { still(); if (t == 52) { impact(floor(pos().add(UraniumBosses.dir(yaw()).scale(5))), 7, DMG_SLAM, 30); if (step() >= 3) for (int i = -2; i <= 2; i++) UraniumBosses.fissure(l, b, floor(pos()), yaw() + i * 24, 22, DMG_STAR * 0.8f, color()); } if (t == 60 && again > 0) { again--; end(3); chain = STAMPEDE; } return; }
+        b.setYRot(aimYaw);
+        Vec3 d = UraniumBosses.dir(aimYaw), c = floor(pos());
+        glide(d.x * 1.7, d.z * 1.7);
+        window(1);
+        for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(11, 5, 11))) {
+            if (!UraniumBosses.valid(e) || hit.contains(e) || !UraniumFury.inLane(e, c.subtract(d.scale(5)), aimYaw, 14, 4.6)) continue;
+            hit.add(e);
+            Vec3 v = e.position().subtract(c);
+            double side = v.x * d.z - v.z * d.x >= 0 ? 1 : -1;
+            UraniumBosses.hurt(l, b, e, DMG_CHARGE, new Vec3(d.x * 0.9 + d.z * side, 0.8, d.z * 0.9 - d.x * side), 0);
+        }
+        if (t % 4 == 0) { snd("item.mace.smash_ground_heavy", 4, 0.5); shake(1, 7); UraniumBosses.rocks(l, c, 5, 10, 14, rnd); }
+        if (t % 8 == 0) ember(c, 3, 100);
+    }
+
+    // ------------------------------------------------------------------ 32 : le choeur : chacun de ses enfants hurle a son tour (20 + 26 i) et son pouvoir sort
+    void choir() {
+        still();
+        face(2);
+        if (t == 4) { fx(UraniumBosses.TITLE, pos(), 68, 0, 0, 60, color()); snd("entity.warden.sonic_charge", 6, 0.4); }
+        for (int i = 0; i < 6; i++) if (t == 20 + i * 26) {
+            Vec3 h = UraniumForge.TITAN.socket(CHOIR, t, "h" + i, 0, 0, 0, pos(), yaw());
+            fx(UraniumBosses.RAYS, h, 7, 0, 0, 22, MASKS[i].color);
+            fx(UraniumBosses.SPHERE, h, 0.5, 9, 0, 14, MASKS[i].color);
+            for (int j = 0; j < 4; j++) UraniumBosses.bolt(l, h, floor(home.add(UraniumBosses.dir(rnd.nextInt(360)).scale(8 + rnd.nextInt(22)))), 9, MASKS[i].color);
+            snd(switch (i) { case 0 -> "entity.blaze.shoot"; case 1 -> "entity.lightning_bolt.thunder"; case 2 -> "block.bell.use"; case 3 -> "entity.vex.charge"; case 4 -> "entity.warden.roar"; default -> "block.bell.resonate"; }, 7, 0.6);
+            snd("entity.ghast.scream", 4, 0.4 + i * 0.06);
+            shake(1, 14);
+            signature(i, floor(pos()));
+        }
+        if (t == 176) shock(floor(pos()), 5, 38, 0.7, DMG_RING, color());
+    }
+
+    // ------------------------------------------------------------------ 33 : sa gueule s'ouvre, tout y tombe ; elle se referme a 100. Pris dedans, on le nourrit.
+    void devour() {
+        still();
+        if (t < 14) face(10);
+        double r = 13;
+        if (t == 6) { fx(UraniumBosses.TITLE, pos(), 66, 0, 0, 70, color()); snd("entity.ravager.roar", 7, 0.3); }
+        if (t == 18) { fx(UraniumBosses.CIRCLE, floor(pos()), r, 0, 0, 82, color()); fx(UraniumBosses.IMPLODE, heart(), 36, 0, 0, 80, color()); snd("entity.breeze.inhale", 7, 0.3); }
+        if (t >= 20 && t < 98) {
+            if (t % 9 == 0) { snd("entity.warden.heartbeat", 6, 0.4 + t / 120.0); shake(0.3 + t / 140.0, 8); }
+            if (t % 16 == 0) for (ServerPlayer p : foes(60)) star(p.position().add(p.getDeltaMovement().multiply(8, 0, 8)), 2.4, 20, DMG_STAR * 0.8f, MASKS[rnd.nextInt(6)].color);
+            for (ServerPlayer p : foes(60)) {
+                Vec3 d = pos().subtract(p.position()).multiply(1, 0, 1);
+                if (d.length() < 3) continue;
+                p.setDeltaMovement(p.getDeltaMovement().add(d.normalize().scale((0.038 + 0.0005 * t) * (p.onGround() ? 1 : 0.4))));
+                p.hurtMarked = true;
+            }
+        }
+        if (t != 100) return;
+        Vec3 g = floor(pos());
+        for (String s : new String[]{"entity.generic.eat", "entity.ravager.attack", "entity.evoker_fangs.attack"}) snd(s, 8, 0.3);
+        fx(UraniumBosses.SPHERE, heart(), 8, 0.5, 0, 9, color());
+        fx(UraniumBosses.RING, g, r, 2, 3, 10, color());
+        shake(2.4, 22);
+        int fed = 0;
+        for (ServerPlayer p : foes(60)) if (p.position().subtract(g).horizontalDistance() < r) { Vec3 k = p.position().subtract(g).multiply(1, 0, 1).normalize(); if (UraniumBosses.hurt(l, b, p, DMG_MAW, new Vec3(k.x * 1.8, 0.9, k.z * 1.8), 0)) fed++; }
+        if (fed > 0) { b.setHealth(Math.max(b.getHealth(), Math.min(b.getHealth() + 14 * fed, NEXT_TITAN[step() - 1] * b.getMaxHealth()))); fx(UraniumBosses.RAYS, heart(), 12, 0, 0, 26, 0x7CFF8A); } // jamais plus que le debut de la phase
+    }
+
+    // ------------------------------------------------------------------ 34 : il bondit hors de vue (24) et retombe sur sa proie (70)
+    void pounce() {
+        still();
+        if (t < 16) face(12);
+        if (t == 23) { crash(floor(pos()), 1.6); UraniumBosses.rocks(l, floor(pos()), 7, 20, 20, rnd); snd("entity.ender_dragon.flap", 7, 0.4); }
+        if (t == 40) snd("entity.ender_dragon.growl", 5, 0.5);
+        if (t == 44) { Vec3 q = target == null ? home : target.position().add(target.getDeltaMovement().multiply(10, 0, 10)); b.setPos(q.x, home.y, q.z); fence(b); spot = floor(pos()); fx(UraniumBosses.CIRCLE, spot, 10, 0, 0, 26, color()); fx(UraniumBosses.IMPLODE, spot.add(0, 1, 0), 14, 0, 0, 24, color()); }
+        if (t > 44 && t < 70 && t % 6 == 0) snd("entity.warden.heartbeat", 6, 0.4 + (t - 44) / 40.0);
+        if (t != 70 || spot == null) { if (t == 92 && again > 0) { again--; end(3); chain = POUNCE; } return; }
+        impact(spot, 10, DMG_FALL, 38);
+        Vec3 c = spot;
+        UraniumBosses.later(10, () -> { if (b.isAlive() && atk == POUNCE) shock(c, 6, 38, 0.62, DMG_RING, color()); });
+        for (int i = 0; i < 8; i++) UraniumBosses.fissure(l, b, c, i * 45, 24, DMG_STAR * 0.8f, color());
+        shake(2.8, 30);
+        spot = null;
+    }
+
+    // ------------------------------------------------------------------ 35 : les ailes d'Uriel : quatre battements (24, 44, 64, 84) ; le vent pousse, les plumes suivent
+    void gust() {
+        still();
+        face(4);
+        for (int i = 0; i < 4; i++) {
+            if (t == 12 + i * 20) for (int j = -2; j <= 2; j++) fx(UraniumBosses.LINE, floor(pos()), yaw() + j * 26 + (i % 2) * 13, 36, 0.9, 12, MASKS[5].color);
+            if (t != 24 + i * 20) continue;
+            snd("entity.ender_dragon.flap", 8, 0.5);
+            snd("entity.breeze.wind_burst", 6, 0.5);
+            shake(0.9, 12);
+            shock(floor(pos()), 5, 38, 0.95, DMG_RING * 0.8f, MASKS[5].color);
+            for (ServerPlayer p : foes(60)) { Vec3 v = p.position().subtract(pos()).multiply(1, 0, 1).normalize(); p.setDeltaMovement(p.getDeltaMovement().add(v.x * 0.85, 0.12, v.z * 0.85)); p.hurtMarked = true; }
+            for (int j = -2; j <= 2; j++) {
+                float w = yaw() + j * 26 + (i % 2) * 13;
+                Vec3 d = UraniumBosses.dir(w), o = floor(pos()).add(d.scale(6)).add(0, 1.1, 0);
+                for (int q = 0; q < 3; q++) fx(UraniumBosses.QUILL, o.add(0, q * 0.7, 0), d.x * 1.9, 0, d.z * 1.9, 16, 0xFFE9B0);
+                window(10 + i);
+                for (ServerPlayer p : foes(60)) if (!hit.contains(p) && UraniumFury.inLane(p, floor(pos()), w, 37, 1.0)) { hit.add(p); UraniumBosses.hurt(l, b, p, DMG_FEATHER, new Vec3(d.x * 0.6, 0.3, d.z * 0.6), 0); }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ 36 : le cadran d'Orlogar : douze heures, trois fois ; seules trois ne brillent pas (coups a 50, 80, 110)
+    int hours; // douze bits : les heures sures
+    void dial() {
+        still();
+        if (t == 4) { fx(UraniumBosses.TITLE, pos(), 67, 0, 0, 60, MASKS[2].color); snd("block.bell.use", 7, 0.5); }
+        if (t < 18) { Vec3 d = home.subtract(pos()).multiply(1, 0, 1); glide(d.x * 0.14, d.z * 0.14); }
+        for (int k = 0; k < 3; k++) {
+            int blow = 50 + k * 30;
+            if (t == blow - 27) {
+                hours = 0;
+                int first = rnd.nextInt(12);
+                for (int i = 0; i < 3; i++) hours |= 1 << (first + i * 4 + rnd.nextInt(2)) % 12;
+                for (int i = 0; i < 12; i++) if ((hours >> i & 1) == 0) fx(UraniumBosses.SECTOR, floor(home).add(0, 0.03, 0), i * 30 + 15, 15, 36, 27, 4 << 24 | MASKS[2].color);
+            }
+            if (t > blow - 27 && t < blow && t % 5 == 0) snd("block.note_block.hat", 6, 0.6 + (t - blow + 27) / 40.0);
+            if (t != blow) continue;
+            snd("block.bell.use", 8, 0.4);
+            snd("entity.generic.explode", 5, 0.7);
+            shake(1.4, 16);
+            for (int i = 0; i < 12; i++) if ((hours >> i & 1) == 0) for (int j = 0; j < 3; j++) fx(UraniumBosses.PILLAR, floor(home.add(UraniumBosses.dir(i * 30 + 15).scale(10 + j * 9))), 2.2, 16, 0, 12, MASKS[2].color);
+            for (ServerPlayer p : foes(60)) {
+                Vec3 v = p.position().subtract(home);
+                int i = Mth.floor(((Math.toDegrees(Math.atan2(-v.x, v.z)) % 360 + 360) % 360) / 30) % 12;
+                if ((hours >> i & 1) == 0 && v.horizontalDistance() > 1.5) UraniumBosses.hurt(l, b, p, DMG_HOUR, new Vec3(0, 0.7, 0), 0);
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ 37 : le noyau de Rufus passe prompt critique (130) : seule la lumiere bleue protege
+    void nova() {
+        still();
+        if (t < 24) { Vec3 d = home.subtract(pos()).multiply(1, 0, 1); glide(d.x * 0.16, d.z * 0.16); }
+        if (t == 8) { fx(UraniumBosses.TITLE, pos(), 64, 0, 0, 90, SAFE); snd("block.respawn_anchor.charge", 6, 0.3); }
+        if (t == 24) { fx(UraniumBosses.CIRCLE, floor(home), UraniumGenesis.RADIUS, 0, 0, 106, color()); fx(UraniumBosses.IMPLODE, heart(), 36, 0, 0, 102, WHITE); refuge(step() == 4 ? 52 : 106); }
+        if (t == 76 && step() == 4) { snd("block.beacon.deactivate", 5, 0.8); refuge(54); }
+        if (t > 30 && t < 118 && t % 12 == 0) for (ServerPlayer p : foes(50)) star(p.position().add(p.getDeltaMovement().multiply(8, 0, 8)), 2.2, 18, DMG_STAR * 0.8f, MASKS[4].color);
+        if (t > 30 && t < 128 && t % Math.max(4, 14 - t / 12) == 0) { snd("entity.warden.heartbeat", 7, 0.4 + t / 130.0); shake(0.3 + t / 150.0, 7); }
+        if (t == 130) bang(DMG_GENESIS * 1.1f);
+    }
+
+    // ------------------------------------------------------------------ 38 : il recrache ce qui reste d'eux : des ombres, une attaque chacune (30, 44, 58)
+    void spit() {
+        still();
+        if (t < 24) face(8);
+        if (t == 6) snd("entity.ravager.hurt", 6, 0.3);
+        if (t != 30 && t != 44 && t != 58) return;
+        for (int i = 0; i < (step() >= 3 ? 2 : 1); i++) {
+            Vec3 at = floor(home.add(UraniumBosses.dir(rnd.nextInt(360)).scale(Math.min(20, limit - 5))));
+            Vec3 v = at.add(0, 2, 0).subtract(heart());
+            fx(UraniumBosses.BEAM, heart(), v.x, v.y, v.z, 60 << 8 | 8, SOUL);
+            shade(at, rnd.nextInt(ECHO.length));
+        }
+        snd("entity.llama.spit", 8, 0.3);
+        snd("entity.warden.sonic_boom", 4, 0.8);
+        shake(0.9, 10);
+        for (ServerPlayer p : foes(60)) { star(p.position(), 2.8, 18, DMG_STAR, color()); ember(p.position(), 2.2, 90); }
     }
 }

@@ -1,0 +1,74 @@
+package net.mcreator.uranium.client.renderer;
+
+public class TrenchMawRenderer extends MobRenderer<TrenchMawEntity, LivingEntityRenderState, ModelTrenchMaw> {
+	private final Identifier entityTexture = Identifier.parse("uranium:textures/entities/trench_maw.png");
+
+	public TrenchMawRenderer(EntityRendererProvider.Context context) {
+		super(context, new AnimatedModel(context.bakeLayer(ModelTrenchMaw.LAYER_LOCATION)), 0.8f);
+		this.addLayer(new RenderLayer<>(this) {
+			final Identifier LAYER_TEXTURE = Identifier.parse("uranium:textures/entities/trench_maw_glow.png");
+			final RenderType RENDER_TYPE = RenderTypes.eyes(LAYER_TEXTURE);
+
+			@Override
+			public void submit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int light, LivingEntityRenderState state, float headYaw, float headPitch) {
+				submitNodeCollector.submitModel(this.getParentModel(), state, poseStack, RENDER_TYPE, light, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+			}
+		});
+	}
+
+	@Override
+	public LivingEntityRenderState createRenderState() {
+		return new LivingEntityRenderState();
+	}
+
+	@Override
+	public void extractRenderState(TrenchMawEntity entity, LivingEntityRenderState state, float partialTicks) {
+		super.extractRenderState(entity, state, partialTicks);
+	}
+
+	@Override
+	public Identifier getTextureLocation(LivingEntityRenderState state) {
+		return entityTexture;
+	}
+
+	private static final class AnimatedModel extends ModelTrenchMaw {
+		private final KeyframeAnimation keyframeAnimation0;
+		private final KeyframeAnimation keyframeAnimation1;
+		private final KeyframeAnimation keyframeAnimation2;
+
+		public AnimatedModel(ModelPart root) {
+			super(root);
+			this.keyframeAnimation0 = safeBake(TrenchMawAnimation.swim);
+			this.keyframeAnimation1 = safeBake(TrenchMawAnimation.bite);
+			this.keyframeAnimation2 = safeBake(TrenchMawAnimation.rush);
+		}
+
+		private KeyframeAnimation safeBake(AnimationDefinition source) {
+			try {
+				return source.bake(root);
+			} catch (IllegalArgumentException e) {
+				return new AnimationDefinition(0, false, Map.of()).bake(root);
+			}
+		}
+
+		@Override
+		public void setupAnim(LivingEntityRenderState state) {
+			this.root().getAllParts().forEach(ModelPart::resetPose);
+			TrenchMawEntity entity = state.getRenderData(ENTITY_KEY);
+			this.keyframeAnimation0.apply(entity.animationState0, state.ageInTicks, 1f);
+			this.keyframeAnimation1.apply(entity.animationState1, state.ageInTicks, 1f);
+			this.keyframeAnimation2.apply(entity.animationState2, state.ageInTicks, 1f);
+			super.setupAnim(state);
+		}
+	}
+
+	public static final ContextKey<TrenchMawEntity> ENTITY_KEY = new ContextKey<>(Identifier.parse("uranium:trench_maw_entity"));
+
+	@EventBusSubscriber(Dist.CLIENT)
+	public static class EntityStateAdder {
+		@SubscribeEvent
+		private static void registerRenderStateModifiersEvent(RegisterRenderStateModifiersEvent event) {
+			event.registerEntityModifier(TrenchMawRenderer.class, (entity, state) -> state.setRenderData(ENTITY_KEY, entity));
+		}
+	}
+}

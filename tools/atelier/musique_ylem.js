@@ -1,5 +1,6 @@
 // Musique de Ylem, entierement synthetisee (aucun echantillon). node tools/atelier/musique_ylem.js phase1|phase2|phase3|disque [ffmpeg.exe]
 // phase1 : quand il est lui-meme (phases 1 a 7) ; phase2 : phase 8 ; phase3 : The Big Crunch ; disque : les trois a la suite.
+// phase6 : sa troisieme vie, quand il a avale les six (phases 19 a 22).
 // phase4 et phase5 : sa deuxieme vie (phases 10 a 16, puis 17 et 18). Son theme y redescend au lieu de s'ouvrir (TD), sur un glas.
 // Son theme (TH) lui appartient ; QUOTE cite le debut du theme de chacun des six boss (outils/musiques_sources.zip), ramene dans sa tonalite.
 // Tout est circulaire : une note qui depasse la fin revient au debut, donc la boucle est parfaite.
@@ -187,6 +188,27 @@ function phase5() { // le dernier echo : les deux themes l'un contre l'autre, l'
   return [s, -11.6];
 }
 
+// ------------------------------------------------------------------ troisieme vie
+function phase6() { // il les a tous avales : son theme est ecrase dans le grave, et les six se debattent dessus, l'un apres l'autre, sans jamais finir leur phrase
+  const s = new Track(168, 72), k = -3, O = '0 1 0 2 0 1 0 3 0 1 0 2 4 3 2 1', stomp = { kick: ['9..99...9..99.9.', '9..99...9.99.999'], taiko: ['9..9..9.9..9..9.', '9..9..9.9.9.9999'], snare: '........9.......', metal: '9.....7...9.....' }, blast = { kick: ['99.99.9999.99.99', '9999999999999999'], snare: '....9.......9...', hat: '7.7.7.7.7.7.7.7.', taiko: '9..9..6.9..9.6.6' }, slow = TH.map(([t, d, p]) => [t * 2, d * 2, p]), C2 = TC.flatMap(c => [c, c]);
+  // la machoire se referme
+  hit(s, 'gong', 0); hit(s, 'boom', 0); hit(s, 'boom', 2, .8); ['Dm', 'Dm', 'Eb', 'Ab'].forEach((c, i) => { I.braam(s, i * 4, c, k, 1.7, 1.1); I.braam(s, i * 4 + 2, c, k, 1.7, .9); }); I.choir(s, 0, ['Dm', 'Dm', 'Eb', 'Ab'], k, 'a', 57, 1.3, 'X...X...'); drums(s, 0, 4, { taiko: ['9...9...9...9...', '9.9.9.9.99999999'], metal: '9...9...9...9...' }); rise(s, 16, 6, 1.2);
+  // il marche
+  let b = 16; hit(s, 'crash', b); I.low(s, b, C2.slice(0, 8), k, 'X..XX...X..XX.X.', 1.1); I.spic(s, b, C2.slice(0, 8), k, O, 55, .8); I.lead(s, b, slow.filter(n => n[0] < 32), 'tromb', k, 1.3); I.lead(s, b, slow.filter(n => n[0] < 32), 'men', k + 12, 1.3); drums(s, b, 8, stomp); for (let i = 0; i < 8; i += 2) I.lead(s, b + i * 4, mel('D3:4'), 'bell', k, 1.3); rise(s, b + 32, 4);
+  b = 48; hit(s, 'crash', b); hit(s, 'boom', b); I.low(s, b, C2.slice(8), k, 'X.xXX.x.X.xXX.xX', 1.1); I.spic(s, b, C2.slice(8), k, O, 60, .9); I.organ(s, b, C2.slice(8), k, 1); I.lead(s, b, slow.filter(n => n[0] >= 32).map(([t, d, p]) => [t - 32, d, p + 12]), 'brass', k, 1.2); I.lead(s, b, slow.filter(n => n[0] >= 32).map(([t, d, p]) => [t - 32, d, p]), 'tromb', k, 1.2); I.lead(s, b, slow.filter(n => n[0] >= 32).map(([t, d, p]) => [t - 32, d, p + 12]), 'choir', k, 1.4); drums(s, b, 8, { ...stomp, snare: ['....9.......9...', '....9.......9.67'] }); rise(s, b + 32, 6);
+  // les six, coupes net : chacun commence son theme, il l'ecrase d'un coup
+  b = 80; [0, 1, 2, 3, 4, 5].forEach(i => { const [m, c] = QUOTE[i], t = b + i * 8, part = m.filter(n => n[0] < 5), u = part[0][2] < 67 ? 12 : 0; I.low(s, t, c, k, 'XxXxXxXxXxXx....', 1); I.lead(s, t, up(part, u), ['edge', 'edge', 'box', 'str', 'organ', 'choir'][i], k, 1.5); I.lead(s, t, up(part, u), 'choir', k, 1); I.lead(s, t, up(part, u - 12), 'brass', k, .9); I.spic(s, t, c.slice(0, 1), k, O, 62, .9); drums(s, t, 1, blast); I.braam(s, t + 5, 'Dm', k, 2.6, 1.2); I.lead(s, t + 5, mel('D3:2'), 'men', k + 12, 1.6); hit(s, 'gong', t + 5, .9); hit(s, 'crash', t, .7); drums(s, t + 4, 1, { taiko: '....9..9..9.9999' }); });
+  // le ventre : ils chantent dedans
+  b = 128; I.pad(s, b, ['Gm', 'Dm', 'Eb', 'A'], k, 50, 1); I.choir(s, b, ['Gm', 'Dm', 'Eb', 'A'], k, 'u', 57, 1.3); [0, 2, 3, 5].forEach((i, j) => I.lead(s, b + j * 4, up(QUOTE[i][0].filter(n => n[0] < 4), 0), 'box', k + 12, 1.1)); drums(s, b, 4, { kick: '9.6.....9.6.....', tick: '5...5...5...5...' }); hit(s, 'gong', b, .7); roll(s, b + 8, 8); rise(s, b + 16, 10, 1.4); drums(s, b + 12, 1, { taiko: '9.9.9.9.99999999' });
+  // tout a la fois
+  const go = (t, q) => { hit(s, 'boom', t); hit(s, 'crash', t); I.low(s, t, TC, q, 'XxxXXxxXXxxXXxXx', 1.1); I.spic(s, t, TC, q, O, 62, .95); I.organ(s, t, TC, q, 1); I.lead(s, t, up(TH, 12), 'brass', q, 1.25); I.lead(s, t, TH, 'tromb', q, 1.2); I.lead(s, t, up(TH, 12), 'choir', q, 1.45); I.lead(s, t, TH, 'men', q + 12, 1); I.lead(s, t, TD, 'edge', q + 12, .7); I.lead(s, t, up(TH, 24), 'str', q, .9); drums(s, t, 8, { ...blast, metal: '9..7..9..7..9.7.' }); hit(s, 'crash', t + 16); };
+  go(144, k); go(176, k + 2);
+  b = 208; [[0, 1, 2], [3, 4, 5]].forEach((g, j) => { const t = b + j * 8, c = QUOTE[g[0]][1]; I.low(s, t, c, k + 2, 'XxXxXxXxXxXxXxXx', 1); g.forEach((i, n) => { const m = QUOTE[i][0], u = m[0][2] < 67 ? 12 : 0; I.lead(s, t, up(m, u), ['edge', 'choir', 'bell'][n], k + 2, 1.2); }); I.lead(s, t, QUOTE[g[0]][0], 'tromb', k + 2, 1.2); drums(s, t, 2, blast); hit(s, 'crash', t); });
+  go(224, k + 4);
+  b = 256; const z = ['Dm', 'Eb', 'Dm', 'Eb', 'Gm', 'Ab', 'A', 'A']; z.forEach((c, i) => I.braam(s, b + i * 4, c, k, 3.4, 1)); I.choir(s, b, z, k, 'a', 57, 1.3, 'X.X.X.X.'); I.spic(s, b, z, k, O, 58, 1); I.low(s, b, z, k, 'X..XX...X..XX.X.', 1); drums(s, b, 8, { ...stomp, taiko: ['9.9.9.6.9.9.9.99', '9.9.9.6.99999999'] }); roll(s, b + 24, 8); rise(s, b + 32, 8, 1.2);
+  return [s, -11.6];
+}
+
 // ------------------------------------------------------------------ mixage : [niveau vise en dB quand le pupitre joue, envoi reverb, coupe-bas, coupe-haut]
 const MIX = { low: [-14.5, .05, 34, 6000], sub: [-14.5, 0, 24, 170], str: [-15.5, .34, 150, 14000], brs: [-14.5, .26, 80, 11000], cho: [-14.5, .42, 110, 13000], bel: [-20, .5, 300, 15000], org: [-20.5, .34, 60, 11000], syn: [-19, .2, 150, 11000], brm: [-18, .22, 34, 6000], drm: [-12.5, .11, 28, 16000], cym: [-19.5, .25, 60, 17000], fx: [-26, .3, 200, 15000] };
 const DUCK = { low: .55, sub: .6, brm: .35, str: .2, cho: .15, org: .3, brs: .12 };
@@ -208,7 +230,7 @@ function save(name, y) { const n = y[0].length, b = Buffer.alloc(44 + n * 4); b.
   const w = path.join(os.tmpdir(), name + '.wav'), o = path.join(OUT, name + '.ogg'); fs.writeFileSync(w, b); execFileSync(FF, ['-y', '-v', 'error', '-i', w, '-map_metadata', '-1', '-c:a', 'vorbis', '-strict', '-2', '-q:a', '6', o]); console.log(name, (n / SR).toFixed(1) + ' s', (fs.statSync(o).size / 1024 | 0) + ' Ko'); }
 
 if (require.main === module) {
-  const what = process.argv[2] || 'phase1', make = { phase1, phase2, phase3, phase4, phase5 };
+  const what = process.argv[2] || 'phase1', make = { phase1, phase2, phase3, phase4, phase5, phase6 };
   if (make[what]) { const [s, l] = make[what](), y = mix(s, l); console.log(JSON.stringify(s.info)); save('ylem_' + what, y); }
   else { // disque : les trois morceaux, fondus l'un dans l'autre, a partir des .wav deja calcules
     const T = ['phase1', 'phase2', 'phase3'].map(n => { const b = fs.readFileSync(path.join(os.tmpdir(), `ylem_${n}.wav`)), N = (b.length - 44) / 4; return [0, 2].map(c => Float32Array.from({ length: N }, (_, i) => b.readInt16LE(44 + i * 4 + c) / 32768)); }), F = 3 * SR, total = T.reduce((a, t) => a + t[0].length, 0) + 5 * SR, y = [new Float32Array(total), new Float32Array(total)]; let at = 0;

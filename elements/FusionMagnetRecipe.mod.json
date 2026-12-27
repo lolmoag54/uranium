@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 14,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:CopperCoil"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:CopperCoil",
+      "CUSTOM:ThunderCoil",
+      "CUSTOM:CopperCoil",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:Plutoniumingot",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:CopperCoil",
+      "CUSTOM:ThunderCoil",
+      "CUSTOM:CopperCoil"
+    ],
+    "recipeReturnStack": "CUSTOM:FusionMagnet",
+    "name": "fusion_magnet_recipe",
+    "namespace": "mod"
+  }
+}

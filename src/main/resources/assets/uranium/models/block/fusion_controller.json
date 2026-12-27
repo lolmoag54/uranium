@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/fusion_controller",
+  "textures": {
+    "all": "uranium:block/fusion_controller",
+    "particle": "uranium:block/fusion_controller",
+    "0": "uranium:block/fusion_controller"
+  }
+}

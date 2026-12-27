@@ -8,27 +8,27 @@
     "underwaterBlock": "CUSTOM:ContaminatedDirt",
     "airColor": {
       "value": -9459536,
-      "falpha": 0.0
+      "falpha": 0
     },
     "fogColor": {
       "value": -9457496,
-      "falpha": 0.0
+      "falpha": 0
     },
     "grassColor": {
       "value": -11563144,
-      "falpha": 0.0
+      "falpha": 0
     },
     "foliageColor": {
       "value": -11892112,
-      "falpha": 0.0
+      "falpha": 0
     },
     "waterColor": {
       "value": -14622480,
-      "falpha": 0.0
+      "falpha": 0
     },
     "waterFogColor": {
       "value": -15163216,
-      "falpha": 0.0
+      "falpha": 0
     },
     "ambientSound": "",
     "additionsSound": "",
@@ -38,30 +38,30 @@
     "spawnParticles": true,
     "particleToSpawn": "GLOW",
     "particlesProbability": 0.08,
-    "rainingPossibility": 0.0,
+    "rainingPossibility": 0,
     "temperature": 0.8,
     "spawnBiome": false,
     "spawnInCaves": false,
     "spawnBiomeNether": false,
     "genTemperature": {
-      "min": -2.0,
-      "max": 2.0
+      "min": -2,
+      "max": 2
     },
     "genHumidity": {
-      "min": -2.0,
-      "max": 2.0
+      "min": -2,
+      "max": 2
     },
     "genContinentalness": {
       "min": -0.19,
       "max": -0.1
     },
     "genErosion": {
-      "min": -2.0,
-      "max": 2.0
+      "min": -2,
+      "max": 2
     },
     "genWeirdness": {
-      "min": -2.0,
-      "max": 2.0
+      "min": -2,
+      "max": 2
     },
     "genDepth": {
       "min": 0.2,
@@ -155,6 +155,27 @@
         "maxGroup": 6,
         "weight": 8,
         "spawnType": "ambient"
+      },
+      {
+        "entity": "CUSTOM:IsotopeCarp",
+        "minGroup": 2,
+        "maxGroup": 5,
+        "weight": 22,
+        "spawnType": "waterCreature"
+      },
+      {
+        "entity": "CUSTOM:CoolantLeech",
+        "minGroup": 2,
+        "maxGroup": 4,
+        "weight": 14,
+        "spawnType": "waterCreature"
+      },
+      {
+        "entity": "CUSTOM:SludgeTurtle",
+        "minGroup": 1,
+        "maxGroup": 2,
+        "weight": 6,
+        "spawnType": "waterCreature"
       }
     ]
   }

@@ -1,8 +1,9 @@
 {
   "replace": false,
   "values": [
-    "uranium:thorium_armor_chestplate",
     "uranium:radium_armor_chestplate",
+    "uranium:thorium_armor_chestplate",
+    "uranium:plutonium_armor_chestplate",
     "uranium:uranium_armor_chestplate",
     "uranium:polonium_armor_chestplate",
     "uranium:hazmat_suit_chestplate",

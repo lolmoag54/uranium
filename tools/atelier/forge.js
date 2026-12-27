@@ -20,7 +20,7 @@ const hx = s => [0, 2, 4].map(i => parseInt(s.slice(i, i + 2), 16)), R = s => s.
 const RAMP = {
   black: R('030304 07080a 0c0e11 13161a 1b1f25 262b32 343a43 474e58 616973 868e96'), lead: R('0b0d13 12151d 1a1f2a 242b38 303a49 3f4b5c 526173 6b7c8d 8c9ca9 b4c1c8'), iron: R('08090b 101215 191c20 24282d 31363c 41474e 555c63 70787e 929a9e bcc4c5'),
   gold: R('1c1005 38210a 5a3a10 83591a b07f28 d3a23a eac058 f7d986 fdebb4 fffae0'), brass: R('150d08 281a0e 402b14 5e411c 7d5a26 9c7533 bb9345 d6b363 edd28d fff0c2'), silver: R('14161c 282c35 414752 5f6772 7f8893 9fa8b0 bdc5ca d6dcde eaeeed fbfcfa'),
-  porc: R('1a191d 34333a 53515a 74717a 95919a b3afb6 cfcbd0 e2dfe2 f1eff0 fdfcfc'), bone: R('17120d 2b231a 443a2c 625642 81745b 9f9277 bcb096 d4cab3 e8e1cf f8f4e9'), void: R('020106 04020c 080416 0e0724 160b36 20104a 2c1762 3b2180 4d2f9c 6644b8'), navy: R('04060d 080c1a 0d142a 141e3e 1d2b55 293b6e 3a5088 526aa2 768bbb a2b2d4'),
+  porc: R('1a191d 34333a 53515a 74717a 95919a b3afb6 cfcbd0 e2dfe2 f1eff0 fdfcfc'), bone: R('17120d 2b231a 443a2c 625642 81745b 9f9277 bcb096 d4cab3 e8e1cf f8f4e9'), void: R('020106 04020c 080416 0e0724 160b36 20104a 2c1762 3b2180 4d2f9c 6644b8'), rose: R('0e0309 200614 380b23 551236 761b4c 9a2966 bd4184 d96aa4 eda2c7 fad6e7'), navy: R('04060d 080c1a 0d142a 141e3e 1d2b55 293b6e 3a5088 526aa2 768bbb a2b2d4'),
 };
 const BAY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => v / 16 - .47);
 const ramp = (n, L, x, y) => RAMP[n][clamp(Math.floor(clamp(L, 0, .999) * 10 + BAY[(y & 3) * 4 + (x & 3)] * .14), 0, 9)];
@@ -58,6 +58,7 @@ function paint(p, seed) {
     else throw new Error('matiere ' + mat);
     o.L[i] = clamp(L);
   }
+  if (p.hue) o.tint = p.hue; // une piece dont la lumiere a sa propre couleur
   return o;
 }
 /** Couleurs d'une forme : th = { glow: [bas, moyen, haut], mode, amount, swap } */
@@ -75,6 +76,12 @@ function final(o, th, seed) {
   }
   return [c, g];
 }
+/** Texture d'une greffe : celle du boss d'origine, assombrie et reteintee par la forme (th.meat = [melange, couleur], th.burn : force des lueurs). */
+function grafted(p, th) {
+  const S = source(p.src, p.ph), out = S.tex.map(() => new Uint8Array(p.w * p.h * 4)), [k, tint] = th.meat || [0, '000000'], T = hx(tint), burn = th.burn ?? 1;
+  for (let y = 0; y < p.h; y++) for (let x = 0; x < p.w; x++) { const c = S.tex[0].get(Math.min(S.T - 1, p.x0 + x), Math.min(S.T - 1, p.y0 + y)), g = S.tex[1].get(Math.min(S.T - 1, p.x0 + x), Math.min(S.T - 1, p.y0 + y)), l = (c[0] * .3 + c[1] * .55 + c[2] * .15) / 255, i = (y * p.w + x) * 4; out[0].set([0, 1, 2].map(j => c[j] * (1 - k) + T[j] * l * 1.6 * k), i); out[0][i + 3] = c[3]; out[1].set([0, 1, 2].map(j => Math.min(255, g[j] * burn)), i); out[1][i + 3] = g[3]; }
+  return out;
+}
 const mix3 = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
 
 function pack(sizes, W) {
@@ -88,6 +95,21 @@ function pack(sizes, W) {
     if (!rh) rh = h; pos[i] = [x + 1, y + 1]; if (rh - h > 3) free.push([x, y + h, w, rh - h]); x += w;
   }
   return pos;
+}
+
+// ------------------------------------------------------------------ greffe : reprendre des morceaux d'un boss deja fait (son maillage et ses textures, tels que le jeu les lit)
+const SRC = {};
+/** Lit NOM.rig, NOM.mesh et NOM_P.tex : { bones, quads: [{ P, uv (pixels d'atlas), N, ao, b, two, li, g }], tex: [couleur, lueur], T } */
+function source(name, ph) {
+  const key = name + ph; if (SRC[key]) return SRC[key];
+  const dir = mc.abs(`${mc.A}rig/`), rd = b => { let o = 0; return { u8: () => b[o++], u16: () => (o += 2, b.readUInt16BE(o - 2)), i16: () => (o += 2, b.readInt16BE(o - 2)), i32: () => (o += 4, b.readInt32BE(o - 4)), f: () => (o += 4, b.readFloatBE(o - 4)), utf() { const n = this.u16(); o += n; return b.toString('utf8', o - n, o); }, take: n => (o += n, b.subarray(o - n, o)) }; }, times = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+  const r = rd(zlib.gunzipSync(fs.readFileSync(dir + name + '.rig'))); r.i32(); const bones = times(r.u16(), () => ({ n: r.utf(), p: r.i16(), v: [r.f(), r.f(), r.f()] }));
+  const m = rd(zlib.gunzipSync(fs.readFileSync(dir + name + '.mesh'))), uriel = m.i32() === 0x55524D32, u = m.i32(), n = m.i32(), groups = times(uriel ? m.u16() : m.u8(), () => m.utf()), vis = uriel ? null : times(m.u8(), () => m.i32());
+  const P = times(u, () => [m.f(), m.f(), m.f()]), nor = m.take(u * 3), b0 = times(u, () => m.u16()); m.take(u * 2 + u + (uriel ? u : 0)); const ao = m.take(u); m.take(u);
+  const ix = times(n * 4, () => m.i32()), uv = times(n * 8, () => m.u16() / 65535), g = m.take(n), two = m.take(n), li = m.take(n), s8 = v => v > 127 ? v - 256 : v;
+  const t = fs.readFileSync(dir + `${name}_${ph}.tex`); let o = 0; const png = () => { const k = t.readInt32BE(o), f = path.join(require('os').tmpdir(), `greffe_${process.pid}.png`); fs.writeFileSync(f, t.subarray(o + 4, o + 4 + k)); o += 4 + k; const im = Img.load(f); fs.unlinkSync(f); return im; }, sheet = () => { const c = png(), a = png(); for (let i = 0; i < c.w * c.h; i++) c.d[i * 4 + 3] = a.d[i * 4]; return c; }, tex = [sheet(), sheet()], T = tex[0].w;
+  const quads = times(n, q => { const v = [0, 1, 2, 3].map(i => ix[q * 4 + i]); return { P: v.map(i => P[i]), uv: [0, 1, 2, 3].map(i => [uv[q * 8 + i * 2] * T, uv[q * 8 + i * 2 + 1] * T]), N: [0, 1, 2].map(j => s8(nor[v[0] * 3 + j]) / 127), ao: v.map(i => ao[i] / 255), b: b0[v[0]], two: two[q], li: li[q], g: groups[g[q]] }; });
+  return SRC[key] = { bones, quads, tex, T, groups, vis: vis && new Set(groups.filter((_, i) => vis[ph - 1] >> i & 1)) };
 }
 
 // ------------------------------------------------------------------ sculpture
@@ -115,6 +137,17 @@ class Boss {
   seg(b, a, c, w, d, mat, k = {}) { const { ref, ov = 0, ...o } = k, v = sub(c, a); this.obox(b, a, fram(v, ref), -w / 2, -ov, -d / 2, w, len(v) + 2 * ov, d, mat, o); }
   segs(b, a, c, w, d, mat, k = {}) { for (const [s, q] of [[1, 'l'], [-1, 'r']]) { const m = v => [v[0] * s, v[1], v[2]]; this.seg(b.replace('%', q), m(a), m(c), w, d, mat, { ...k, ...(k.ref ? { ref: m(k.ref) } : {}) }); } }
   ring(b, c, Rr, n, w, h, d, mat, k = {}) { const { R0 = E3, a0 = 0, skip, ...o } = k; for (let i = 0; i < n; i++) { if (skip && skip(i)) continue; this.obox(b, c, mm(R0, rz(a0 + 360 * i / n - 90)), -w / 2, Rr - h / 2, -d / 2, w, h, d, mat, o); } }
+  /** Greffe : les os « from » (et tout ce qui en descend, sauf « not ») de la forme ph du boss src. Le point « at » de la source arrive en « to », tourne par R0 et grossi k fois.
+   *  bone : nom du nouvel os, ou fonction (nom d'os source) -> nouvel os. groups : filtre sur les groupes de la source. */
+  graft(src, ph, { from, not = [], bone, at, to, k = 1, R0 = E3, groups }) {
+    const S = source(src, ph), ids = S.bones.map(b => b.n), inside = i => { for (; i >= 0; i = S.bones[i].p) { if (not.includes(ids[i])) return false; if (from.includes(ids[i])) return true; } return false; }, ok = ids.map((_, i) => inside(i)); let c = 0;
+    for (const q of S.quads) {
+      if (!ok[q.b] || (groups ? !groups(q.g) : S.vis && !S.vis.has(q.g))) continue;
+      const xs = q.uv.map(v => v[0]), ys = q.uv.map(v => v[1]), x0 = Math.floor(Math.min(...xs) + .01), y0 = Math.floor(Math.min(...ys) + .01), w = Math.max(1, Math.ceil(Math.max(...xs) - .01) - x0), h = Math.max(1, Math.ceil(Math.max(...ys) - .01) - y0), b = typeof bone === 'function' ? bone(ids[q.b]) : bone;
+      this.quads.push({ P: q.P.map(p => add(to, mv(R0, mul(sub(p, at), k)))), uv: q.uv.map(v => [v[0] - x0, v[1] - y0]), N: unit(mv(R0, q.N)), B: [0, 1, 2, 3].map(() => [b, b, 1]), pt: this.patch({ w, h, mat: 'img', src, ph, x0, y0 }), two: q.two, li: q.li, g: this.grp, box: -1, ao: q.ao }); c++;
+    }
+    if (!c) throw new Error('greffe vide ' + src + ' ' + from); return c;
+  }
   quad(b, P, mat, w, h, opt = {}) { this.push(b, P, mat, 'F', w, h, opt, -1, 1, 1); }
   flame(b, o, d, L, w, tone = 0, cross2 = true) { const m = fram(unit(d)), y = unit(d); for (const ax of cross2 ? [0, 2] : [0]) { const x = [m[ax], m[3 + ax], m[6 + ax]], s = mul(x, w / 2), t = add(o, mul(y, L)); this.quad(b, [sub(t, s), add(t, s), add(o, s), sub(o, s)], 'flame', w, L, { tone }); } }
   /** Nappe de tissu : top = points d'attache ; une chaine d'os par colonne ; lens = longueurs ; le jeu simule la chute. */
@@ -148,11 +181,11 @@ class Boss {
   bake() {
     this.ix = Object.fromEntries(this.names.map((n, i) => [n, i])); const sz = this.pat.map(p => [p.w, p.h]); let pos = null; for (this.T = 512; !(pos = pack(sz, this.T)); this.T *= 2); this.pos = pos; const T = this.T;
     this.tex = this.TH.map(() => [new Uint8Array(T * T * 4), new Uint8Array(T * T * 4)]);
-    this.pat.forEach((p, i) => { const seed = i * 37 + 11, o = paint(p, seed), [px, py] = pos[i]; this.TH.forEach((th, f) => final(o, th, seed).forEach((c, q) => { const D = this.tex[f][q]; for (let y = -1; y <= p.h; y++) for (let x = -1; x <= p.w; x++) { const X = px + x, Y = py + y; if (X < 0 || Y < 0 || X >= T || Y >= T) continue; const s = (clamp(y, 0, p.h - 1) * p.w + clamp(x, 0, p.w - 1)) * 4; for (let j = 0; j < 4; j++) D[(Y * T + X) * 4 + j] = c[s + j]; } })); });
+    this.pat.forEach((p, i) => { const seed = i * 37 + 11, img = p.mat === 'img', o = img ? null : paint(p, seed), [px, py] = pos[i]; this.TH.forEach((th, f) => (img ? grafted(p, th) : final(o, th, seed)).forEach((c, q) => { const D = this.tex[f][q]; for (let y = -1; y <= p.h; y++) for (let x = -1; x <= p.w; x++) { const X = px + x, Y = py + y; if (X < 0 || Y < 0 || X >= T || Y >= T) continue; const s = (clamp(y, 0, p.h - 1) * p.w + clamp(x, 0, p.w - 1)) * 4; for (let j = 0; j < 4; j++) D[(Y * T + X) * 4 + j] = c[s + j]; } })); });
     // occultation : rayons courts contre les autres boites
     const D = []; for (let i = 0; i < 48; i++) { const ph = Math.acos(1 - 2 * (i + .5) / 48), th = Math.PI * (1 + 5 ** .5) * (i + .5); D.push([Math.cos(th) * Math.sin(ph), Math.sin(th) * Math.sin(ph), Math.cos(ph)]); }
     const RG = 11, B = this.boxes.map(b => ({ ...b, r: len(b.h) }));
-    for (const q of this.quads) { const c = mul(q.P.reduce(add), .25), near = B.filter((b, i) => i !== q.box && len(sub(b.c, c)) < b.r + RG + len(sub(q.P[0], c))); q.ao = q.P.map(p => { if (q.li) return 1; const o = add(add(mul(p, .94), mul(c, .06)), mul(q.N, .15)); let s = 0, t = 0; for (const d of D) { const w = dot(d, q.N); if (w <= .05) continue; t += w; let hit = RG; for (const b of near) { const e = sub(o, b.c), m = b.m; let a = 0, z = hit, ok = true; for (let j = 0; j < 3 && ok; j++) { const f = e[0] * m[j] + e[1] * m[3 + j] + e[2] * m[6 + j], g = d[0] * m[j] + d[1] * m[3 + j] + d[2] * m[6 + j]; if (Math.abs(g) < 1e-6) { if (Math.abs(f) > b.h[j]) ok = false; continue; } let u = (-b.h[j] - f) / g, v = (b.h[j] - f) / g; if (u > v) [u, v] = [v, u]; a = Math.max(a, u); z = Math.min(z, v); if (a > z) ok = false; } if (ok && a < hit) hit = a; } s += w * Math.min(1, hit / RG); } return .25 + .75 * s / t; }); }
+    for (const q of this.quads) { if (q.ao) continue; const c = mul(q.P.reduce(add), .25), near = B.filter((b, i) => i !== q.box && len(sub(b.c, c)) < b.r + RG + len(sub(q.P[0], c))); q.ao = q.P.map(p => { if (q.li) return 1; const o = add(add(mul(p, .94), mul(c, .06)), mul(q.N, .15)); let s = 0, t = 0; for (const d of D) { const w = dot(d, q.N); if (w <= .05) continue; t += w; let hit = RG; for (const b of near) { const e = sub(o, b.c), m = b.m; let a = 0, z = hit, ok = true; for (let j = 0; j < 3 && ok; j++) { const f = e[0] * m[j] + e[1] * m[3 + j] + e[2] * m[6 + j], g = d[0] * m[j] + d[1] * m[3 + j] + d[2] * m[6 + j]; if (Math.abs(g) < 1e-6) { if (Math.abs(f) > b.h[j]) ok = false; continue; } let u = (-b.h[j] - f) / g, v = (b.h[j] - f) / g; if (u > v) [u, v] = [v, u]; a = Math.max(a, u); z = Math.min(z, v); if (a > z) ok = false; } if (ok && a < hit) hit = a; } s += w * Math.min(1, hit / RG); } return .25 + .75 * s / t; }); }
     return this;
   }
   // ---------------------------------------------------------------- fichiers du jeu
@@ -199,4 +232,4 @@ const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n+
 function pngFile(w, h, type, raw) { const ck = (t, b) => { const o = Buffer.alloc(b.length + 12); o.writeUInt32BE(b.length, 0); o.write(t, 4, 'ascii'); b.copy(o, 8); o.writeUInt32BE(CRC(o.subarray(4, b.length + 8)), b.length + 8); return o; }, H = Buffer.alloc(13); H.writeUInt32BE(w, 0); H.writeUInt32BE(h, 4); H[8] = 8; H[9] = type; return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), ck('IHDR', H), ck('IDAT', zlib.deflateSync(raw, { level: 9 })), ck('IEND', Buffer.alloc(0))]); }
 /** Planche d'images cote a cote. */
 function board(rows, file) { const w = Math.max(...rows.map(r => r.reduce((a, i) => a + i.w, 0))), h = rows.reduce((a, r) => a + r[0].h, 0), im = new Img(w, h); let y = 0; for (const r of rows) { let x = 0; for (const i of r) { im.blit(i, x, y); x += i.w; } y += r[0].h; } fs.mkdirSync(path.dirname(file), { recursive: true }); im.save(file); }
-module.exports = { Boss, board, V, add, sub, mul, mv, mm, rx, ry, rz, eul, unit, cross, E3, rad, hx };
+module.exports = { source, Boss, board, V, add, sub, mul, mv, mm, rx, ry, rz, eul, unit, cross, E3, rad, hx };

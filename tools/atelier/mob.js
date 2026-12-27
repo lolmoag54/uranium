@@ -281,4 +281,4 @@ ${run.map(x => `			this.animationState${x.i}.animateWhen(${x.cond ? x.cond + 'Pr
 function resize(s) { const f = `${J}init/UraniumModEntities.java`, t = mc.read(f), k = t.indexOf(`register("${s.reg}"`), j = t.indexOf('.sized(', k); if (k < 0 || j < 0) return; const e = t.indexOf(')', j); mc.write(f, t.slice(0, j) + `.sized(${s.size[0]}f, ${s.size[1]}f` + t.slice(e)); }
 function preview(s, im) { if (!process.env.APERCU) return; const { render, mobQuads, poseAt } = require('./view.js'), o = { w: 420, h: 420, yaw: 28, pitch: 10 }; PREVIEW.push([s.reg, render(mobQuads(s.parts, im), o)], ...Object.entries(s.anims).filter(([, a]) => a.when && !a.loop).slice(0, 4).map(([n, a]) => [n, render(mobQuads(s.parts, im, poseAt(a, a.len * .45)), o)])); while (PREVIEW.length % 5) PREVIEW.push(['', new Img(8, 8)]); }
 const PREVIEW = [];
-module.exports = { mob, box, part, settle, unwrap, modelJava, M, PREVIEW };
+module.exports = { mob, box, part, settle, unwrap, modelJava, animJava, xmlEq, M, PREVIEW };

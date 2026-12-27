@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:LeadPlate"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:LeadPlate",
+      "CUSTOM:Receiver",
+      "CUSTOM:LeadPlate",
+      "CUSTOM:KnightPlate",
+      "CUSTOM:CombustionEngine",
+      "CUSTOM:KnightPlate",
+      "CUSTOM:VehicleWheel",
+      "CUSTOM:VehicleWheel",
+      "CUSTOM:VehicleWheel"
+    ],
+    "recipeReturnStack": "CUSTOM:LeadBadger",
+    "name": "lead_badger_recipe",
+    "namespace": "mod"
+  }
+}

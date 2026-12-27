@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "plains",
+  "spawners": {
+    "type": "uranium:moon_drifter",
+    "weight": 3,
+    "minCount": 1,
+    "maxCount": 3
+  }
+}

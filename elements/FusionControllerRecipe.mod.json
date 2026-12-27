@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:SteelPlate"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:SteelPlate",
+      "CUSTOM:ControlUnit",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:CriticalShard",
+      "CUSTOM:Plutoniumingot",
+      "CUSTOM:CriticalShard",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:Capacitor",
+      "CUSTOM:SteelPlate"
+    ],
+    "recipeReturnStack": "CUSTOM:FusionController",
+    "name": "fusion_controller_recipe",
+    "namespace": "mod"
+  }
+}

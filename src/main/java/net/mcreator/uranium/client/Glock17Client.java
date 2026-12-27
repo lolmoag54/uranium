@@ -5,6 +5,7 @@ import org.lwjgl.glfw.GLFW;
 import net.mcreator.uranium.item.Glock17Item;
 import net.mcreator.uranium.item.Gun;
 import net.mcreator.uranium.item.GunContent.Attachment;
+import net.mcreator.uranium.item.GunContent.Category;
 
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -32,7 +33,7 @@ public class Glock17Client {
 	private static final KeyMapping RELOAD = new KeyMapping("Reload weapon", GLFW.GLFW_KEY_R, KeyMapping.Category.GAMEPLAY);
 	static final KeyMapping MENU = new KeyMapping("Weapon attachments", GLFW.GLFW_KEY_V, KeyMapping.Category.GAMEPLAY);
 	static final KeyMapping INSPECT = new KeyMapping("Inspect weapon", GLFW.GLFW_KEY_X, KeyMapping.Category.GAMEPLAY);
-	private static final float ZOOM = 0.75f, ZOOM_SIGHT = 0.55f, ZOOM_SCOPE = 0.16f, ZOOM_MARKSMAN = 0.25f, AIM_SPEED = 0.25f;
+	private static final float ZOOM = 0.75f, ZOOM_SCOPE = 0.16f, AIM_SPEED = 0.25f;
 	private static final Identifier SCOPE = Identifier.fromNamespaceAndPath("uranium", "textures/gui/gun_scope.png");
 	private static int cooldown;
 	private static float aim, aimOld, menu, menuOld;
@@ -97,12 +98,13 @@ public class Glock17Client {
 	}
 
 	static float zoom(ItemStack gun) {
-		return Gun.of(gun).scope() ? ZOOM_SCOPE : Attachment.SCOPE.on(gun) ? ZOOM_MARKSMAN : Attachment.SIGHT.on(gun) || Attachment.VITRIFIED.on(gun) ? ZOOM_SIGHT : ZOOM;
+		Attachment optic = Attachment.in(gun, Category.OPTIC);
+		return optic != null && optic.zoom > 0 ? (float) optic.zoom : (float) Gun.of(gun).data.num("aim", "zoom", Gun.of(gun).scope() ? ZOOM_SCOPE : ZOOM);
 	}
 
 	/** L'oeil est dans la lunette : l'arme n'est plus dessinee, le reticule plein ecran la remplace. */
 	public static boolean scoped(ItemStack gun, float partial) {
-		return gun != null && (Gun.of(gun).scope() || Attachment.SCOPE.on(gun)) && aim(partial) > 0.85f;
+		return gun != null && (Gun.of(gun).scope() || Attachment.in(gun, Category.OPTIC) instanceof Attachment a && a.scope) && aim(partial) > 0.85f;
 	}
 
 	static ItemStack gun(LocalPlayer player) {
@@ -123,7 +125,8 @@ public class Glock17Client {
 		ItemStack gun = gun(mc.player);
 		boolean reloading = gun != null && Glock17Item.isReloading(gun, mc.player.level());
 		aimOld = aim;
-		aim = Mth.clamp(aim + (gun != null && mc.player.isUsingItem() && !reloading ? AIM_SPEED : -AIM_SPEED), 0, 1);
+		aim = Mth.clamp(aim + (gun != null && mc.player.isUsingItem() && !reloading ? 1f / Gun.of(gun).data.aimTicks : -AIM_SPEED), 0, 1);
+		settle(mc.player, gun);
 		cooldown = Math.max(0, cooldown - 1);
 		menuOld = menu;
 		menu = Mth.clamp(menu + (mc.screen instanceof GunMenu ? AIM_SPEED : -AIM_SPEED), 0, 1);
@@ -156,9 +159,44 @@ public class Glock17Client {
 			ClientPacketDistributor.sendToServer(new Glock17Item.Action(Glock17Item.Action.FIRE));
 			if (loaded) {
 				cooldown = Glock17Item.cooldown(gun);
-				mc.player.setXRot(Mth.clamp(mc.player.getXRot() - Glock17Item.recoil(gun), -90, 90));
+				kick(mc.player, gun);
 			}
 		}
+	}
+
+	/** Recul : ce qui doit revenir tout seul (degres), derniere visee connue, et tirs de la rafale en cours. */
+	private static float backX, backY, seenX;
+	private static int burst, quiet;
+
+	/** Le tir leve l'arme de Gun.recoil degres et la pousse sur le cote, selon un motif qui se repete a chaque rafale : il s'apprend. */
+	private static void kick(LocalPlayer player, ItemStack gun) {
+		float up = Glock17Item.recoil(gun), side = up * (float) (Gun.of(gun).data.recoilSide * (0.8 * Math.sin(burst * 0.7 + 0.5) + 0.4 * (player.getRandom().nextFloat() - 0.5))), back = (float) Gun.of(gun).data.recoilBack;
+		player.setXRot(Mth.clamp(player.getXRot() - up, -90, 90));
+		player.setYRot(player.getYRot() + side);
+		backX += up * back;
+		backY -= side * back;
+		seenX = player.getXRot();
+		burst++;
+		quiet = 0;
+	}
+
+	/** Entre deux rafales, la visee redescend. Ce que le joueur a deja corrige a la souris est deduit. */
+	private static void settle(LocalPlayer player, ItemStack gun) {
+		if (gun == null) {
+			backX = backY = burst = 0;
+			return;
+		}
+		backX = Math.max(0, backX - Math.max(0, player.getXRot() - seenX));
+		if (++quiet > Glock17Item.cooldown(gun) + 1) {
+			burst = 0;
+			if (backX > 0.01f || Math.abs(backY) > 0.01f) {
+				player.setXRot(Mth.clamp(player.getXRot() + backX * 0.3f, -90, 90));
+				player.setYRot(player.getYRot() + backY * 0.3f);
+				backX *= 0.7f;
+				backY *= 0.7f;
+			}
+		}
+		seenX = player.getXRot();
 	}
 
 	/** Le clic gauche ne casse pas de bloc avec l'arme en main. */

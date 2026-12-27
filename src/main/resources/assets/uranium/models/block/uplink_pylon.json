@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/uplink_pylon",
+  "textures": {
+    "all": "uranium:block/uplink_pylon",
+    "particle": "uranium:block/uplink_pylon",
+    "0": "uranium:block/uplink_pylon"
+  }
+}

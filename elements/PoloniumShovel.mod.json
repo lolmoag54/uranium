@@ -3,12 +3,12 @@
   "_type": "tool",
   "definition": {
     "toolType": "Spade",
-    "renderType": 0,
+    "renderType": 1,
     "blockingRenderType": 0,
     "texture": "polonium_shovel",
-    "customModelName": "Normal",
+    "customModelName": "polonium_shovel:default",
     "blockingModelName": "Normal blocking",
-    "guiTexture": "",
+    "guiTexture": "polonium_shovel",
     "name": "Polonium Shovel",
     "rarity": "COMMON",
     "specialInformation": {

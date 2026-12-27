@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "containment_shell",
+        "particle": "containment_shell"
+      }
+    }
+  }
+}

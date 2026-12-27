@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "aba",
+    " a "
+  ],
+  "key": {
+    "a": "uranium:heavyresidue",
+    "b": "uranium:steel_gear"
+  },
+  "result": {
+    "id": "uranium:deleted_mod_element",
+    "count": 2
+  }
+}

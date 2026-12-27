@@ -137,6 +137,18 @@ const vec3 KEY = vec3(0.4600, 0.6000, 0.6200);
 const vec3 SKY = vec3(0.4400, 0.5300, 0.5700);
 const vec3 GROUND = vec3(0.1200, 0.3000, 0.3000);
 const vec3 RIM = vec3(0.3500, 1.5000, 1.4000);
+#elif LOOK == 71
+const vec3 DIR = vec3(-0.3010, 0.6220, 0.7224);
+const vec3 KEY = vec3(0.7000, 0.6400, 0.5400);
+const vec3 SKY = vec3(0.6000, 0.5800, 0.6600);
+const vec3 GROUND = vec3(0.3400, 0.2900, 0.3300);
+const vec3 RIM = vec3(1.2000, 0.9500, 0.5500);
+#elif LOOK == 72
+const vec3 DIR = vec3(0.0000, 0.3987, 0.9171);
+const vec3 KEY = vec3(0.6600, 0.5200, 0.4200);
+const vec3 SKY = vec3(0.5600, 0.4600, 0.4600);
+const vec3 GROUND = vec3(0.5000, 0.2200, 0.1200);
+const vec3 RIM = vec3(1.7000, 0.7000, 0.3000);
 #elif LOOK == 64
 const vec3 DIR = vec3(0.0000, 0.3987, 0.9171);
 const vec3 KEY = vec3(0.6200, 0.5000, 0.4400);
@@ -164,6 +176,10 @@ void main() {
     vec3 wq = floor(vRest.xyz * 1.0) + 0.5;
     float hole = vn(wq * 0.105 + 3.1) * 0.70 + vn(wq * 0.31 + 9.0) * 0.36;
     if (hole > 0.705) discard;
+#ifdef SPECTRE // Ylem sort de la grande tombe : on voit a travers lui par lambeaux qui montent
+    float veil = vn(vec3(vRest.x * 0.055, vRest.y * 0.045 - mod(GameTime * 24000.0, 24000.0) * 0.022, vRest.z * 0.055));
+    if (veil > 0.40 && mod(floor(gl_FragCoord.x) + floor(gl_FragCoord.y), 2.0) < 1.0) discard;
+#endif
 #endif
     vec4 tg = pix(Sampler1, vUv);
     vec3 N = normalize(vNor), V = vFlat == 1 ? vec3(0.0, 0.0, -1.0) : normalize(-vPos), glow = tg.rgb, q = floor(vRest.xyz * 2.0) * 0.5;

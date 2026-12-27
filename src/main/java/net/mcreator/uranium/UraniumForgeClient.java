@@ -45,8 +45,8 @@ import net.minecraft.world.phys.Vec3;
 /** Dessin des boss de UraniumForge : maillage articule, matiere et lueurs par phase, tissus simules, silhouettes de vitesse. */
 @EventBusSubscriber(modid = UraniumBosses.MODID, value = Dist.CLIENT)
 public final class UraniumForgeClient {
-    static final String[] IDS = {"vaelkor", "donar", "orlogar", "vesper", "rufus", "ylem"}, ENTITIES = {"vaelkor", "thoriumboss", "orlogar", "vesper", "demon_core", "ylem"};
-    static final int[] PHASES = {3, 3, 3, 3, 4, 5};
+    static final String[] IDS = {"vaelkor", "donar", "orlogar", "vesper", "rufus", "ylem", "titan"}, ENTITIES = {"vaelkor", "thoriumboss", "orlogar", "vesper", "demon_core", "ylem"};
+    static final int[] PHASES = {3, 3, 3, 3, 4, 5, 2};
 
     static Identifier id(String p) { return Identifier.fromNamespaceAndPath(UraniumBosses.MODID, p); }
 
@@ -59,7 +59,7 @@ public final class UraniumForgeClient {
         for (int k = 0; k < IDS.length; k++) {
             MATTER_P[k] = new RenderPipeline[PHASES[k] + 1];
             for (int p = 1; p <= PHASES[k]; p++) MATTER_P[k][p] = matter(k, p, false);
-            if (k < 5) WRECK_P[k] = matter(k, PHASES[k], true);
+            if (k < 6) WRECK_P[k] = matter(k, PHASES[k], true); // Ylem : le spectre qui sort de la grande tombe
         }
     }
 
@@ -67,6 +67,7 @@ public final class UraniumForgeClient {
         RenderPipeline.Builder b = RenderPipeline.builder().withUniform("DynamicTransforms", UniformType.UNIFORM_BUFFER).withUniform("Projection", UniformType.UNIFORM_BUFFER).withUniform("Globals", UniformType.UNIFORM_BUFFER)
                         .withLocation(id("pipeline/forge_" + IDS[k] + "_" + p + (wreck ? "_wreck" : ""))).withVertexShader(id("core/forge")).withFragmentShader(id("core/forge")).withShaderDefine("LOOK", (k + 1) * 10 + p).withSampler("Sampler0").withSampler("Sampler1")
                         .withVertexFormat(DefaultVertexFormat.ENTITY, VertexFormat.Mode.QUADS).withCull(false).withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, true));
+        if (wreck && k == 5) b.withShaderDefine("SPECTRE");
         return (wreck ? b.withShaderDefine("WRECK") : b).build();
     }
 
@@ -88,7 +89,7 @@ public final class UraniumForgeClient {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     @SuppressWarnings("unchecked")
     public static void onRenderers(EntityRenderersEvent.RegisterRenderers e) {
-        for (int k = 0; k < IDS.length; k++) {
+        for (int k = 0; k < ENTITIES.length; k++) { // « titan » est un autre corps de Ylem
             float shadow = k == 5 ? 0 : k == 4 ? 2.2f : k == 3 ? 0.6f : 1.1f;
             e.registerEntityRenderer((EntityType<Mob>) (EntityType<?>) BuiltInRegistries.ENTITY_TYPE.getValue(id(ENTITIES[k])), c -> new Renderer(c, shadow));
         }
@@ -295,7 +296,7 @@ public final class UraniumForgeClient {
 
     // ------------------------------------------------------------------ etat d'affichage d'un boss
     static final Map<Mob, Body> BODIES = new WeakHashMap<>();
-    static Body body(Mob m) { return BODIES.computeIfAbsent(m, Body::new); }
+    static Body body(Mob m) { Body b = BODIES.get(m); if (b == null || b.kind != UraniumForge.of(m)) BODIES.put(m, b = new Body(m)); return b; } // Ylem change de corps en plein combat
 
     /** Tissus : gravite, rappel, amorti, vent (0 etoffe, 1 inutilise, 2 chaine, 3 barbe). */
     static final double[][] SET = {{0.72, 0.030, 0.90, 0.075}, {0.72, 0.03, 0.9, 0.07}, {0.95, 0.010, 0.93, 0.02}, {0.50, 0.090, 0.86, 0.05}};
@@ -314,8 +315,9 @@ public final class UraniumForgeClient {
         final int[] near; // colonne voisine de la meme nappe
         boolean ready;
         final float[] vp, vn;
-        float ex, ey, ez, tint = 1, melt, shownYaw;
+        float ex, ey, ez, tint = 1, melt, shownYaw, size = 1;
         boolean flat, hidden, shade, wreck;
+        double[] plight;
         int vis, phase = 1;
         Vec3 lastPos;
         double[] root = new double[3];
@@ -385,7 +387,7 @@ public final class UraniumForgeClient {
             mesh.ahead(phase);
             build(tick, model() ? mob.tickCount : age, 0);
             simulate(tick, mob.position(), mob.yBodyRot);
-            if (kind == UraniumForge.YLEM ? atk == UraniumYlem.CLEAVE || atk == UraniumYlem.IMPALE || atk == UraniumYlem.BLINK || atk == UraniumYlem.REFORM || atk == UraniumYlem.REAP || atk == UraniumYlem.GRAVES : atk >= 14 && atk != 17 && kind != UraniumForge.RUFUS || kind == UraniumForge.RUFUS && atk >= 24) trail(atk);
+            if (kind == UraniumForge.YLEM ? atk == UraniumYlem.CLEAVE || atk == UraniumYlem.IMPALE || atk == UraniumYlem.BLINK || atk == UraniumYlem.REFORM || atk == UraniumYlem.REAP || atk == UraniumYlem.GRAVES : kind == UraniumForge.TITAN ? atk == UraniumYlem.SWEEP || atk == UraniumYlem.QUAKE : atk >= 14 && atk != 17 && kind != UraniumForge.RUFUS || kind == UraniumForge.RUFUS && atk >= 24) trail(atk);
             if (lastPos != null) {
                 double d = mob.position().distanceTo(lastPos);
                 if (d > 0.62 && d < 7 && !model()) { ghosts.addLast(new Ghost(vp.clone(), vis, phase, lastPos, UraniumBosses.Client.clock)); if (ghosts.size() > 5) ghosts.pollFirst(); }
@@ -413,6 +415,7 @@ public final class UraniumForgeClient {
         void embers() {
             if (hidden || shade || UraniumBosses.phase(mob) < 2) return;
             int n = phase >= 3 ? 2 : mob.tickCount % 3 == 0 ? 1 : 0;
+            if (kind == UraniumForge.TITAN) n = 5;
             boolean soul = kind == UraniumForge.YLEM ? phase == 5 : UraniumBosses.wreck(mob);
             ParticleOptions o = soul ? mob.tickCount % 5 == 0 ? ParticleTypes.SOUL : ParticleTypes.SOUL_FIRE_FLAME : switch (kind.id) {
                 case "vaelkor" -> phase >= 3 ? mob.tickCount % 4 == 0 ? ParticleTypes.LAVA : ParticleTypes.FLAME : ParticleTypes.SMALL_FLAME;
@@ -455,7 +458,7 @@ public final class UraniumForgeClient {
             rig.sample(clip, t, o);
             double now = UraniumBosses.Client.clock + part;
             int ph = phase();
-            if (name.equals("idle")) over(o, "walk", Mth.lerp(part, walkO, walk), Mth.clamp((Mth.lerp(part, speedO, speed) - 0.015f) / 0.07f, 0, 1));
+            if (name.equals("idle") && UraniumBosses.poise(mob) <= UraniumBosses.WRECK) over(o, "walk", Mth.lerp(part, walkO, walk), Mth.clamp((Mth.lerp(part, speedO, speed) - 0.015f) / 0.07f, 0, 1));
             if (kind == UraniumForge.RUFUS && ph >= 2) over(o, name + "_grip", t, 1);
             float ln = Mth.lerp(part, leanO, lean), rl = Mth.lerp(part, rollO, roll);
             if (Math.abs(ln) + Math.abs(rl) > 0.05) { UraniumRigClient.Body.turn(o.q, 0, 1, 0, 0, ln, true); UraniumRigClient.Body.turn(o.q, 0, 0, 0, 1, -rl, true); }
@@ -470,6 +473,12 @@ public final class UraniumForgeClient {
                 }
             }
             if (UraniumBosses.wreck(mob)) ruin(o, now);
+            int woe = UraniumBosses.poise(mob);
+            if (woe > UraniumBosses.WRECK) {
+                plight = Plight.step(plight, woe, now, mob.getId());
+                Plight.apply(plight, o, rig, new String[]{"hips", "chest", "head", "arm_l", "arm_r", "leg_l", "leg_r", "knee_l", "knee_r"}, kind == UraniumForge.RUFUS ? 20 : 9);
+                for (String s : woe == UraniumBosses.TOP ? new String[]{"leg_l", "leg_r"} : woe == UraniumBosses.BOTTOM ? new String[]{"torso"} : new String[0]) { int b = rig.bone(s) * 3; o.k[b] = o.k[b + 1] = o.k[b + 2] = 0.001f; }
+            }
             rig.fk(o);
         }
 
@@ -623,7 +632,7 @@ public final class UraniumForgeClient {
             shownYaw = yaw;
             phase = phase();
             shade = UraniumBosses.poise(mob) < 0;
-            wreck = UraniumBosses.wreck(mob);
+            wreck = UraniumBosses.wreck(mob) || kind == UraniumForge.YLEM && UraniumBosses.attack(mob) == UraniumYlem.FEAST;
             hidden = mob.isInvisible();
             build(pose, model ? mob.tickCount : age + part, part);
             if (ready && !model) cloth(pose, pos, yaw, part);
@@ -632,12 +641,14 @@ public final class UraniumForgeClient {
             boolean dying = UraniumBosses.attack(mob) == (kind == UraniumForge.RUFUS ? UraniumRufus.DEATH : UraniumBosses.DEATH);
             double end = clip.len;
             melt = dying && !model ? (float) Mth.clamp((age + part - (end - 34)) / 32, 0, 1) : 0;
+            if (kind == UraniumForge.TITAN && dying) melt = 0; // il se referme sur lui-meme
             if (kind == UraniumForge.YLEM && !model) { int a = UraniumBosses.attack(mob); melt = a == UraniumYlem.EMBODY ? (float) Mth.clamp((age + part - 12) / 22, 0, 1) : a == UraniumYlem.REFORM ? (float) Mth.clamp(1 - (age + part) / 12, 0, 1) : a == UraniumYlem.RAISE ? (float) Mth.clamp((age + part - 6) / 19, 0, 1) : a == UraniumYlem.RETURN ? (float) Mth.clamp(1 - (age + part - 12) / 18, 0, 1) : a == UraniumYlem.INTRO ? (float) Mth.clamp(1 - (age + part) / 60, 0, 1) : 0; }
             double[] rw = UraniumRigClient.Body.yawMat(yaw);
             mesh.skin(pose.m, vis, (float) rw[0], (float) rw[6], vp, vn);
-            ex = (float) (cam.x - pos.x);
-            ey = (float) (cam.y - pos.y);
-            ez = (float) (cam.z - pos.z);
+            size = model || kind == UraniumForge.TITAN ? 1 : mob.getScale();
+            ex = (float) (cam.x - pos.x) / size;
+            ey = (float) (cam.y - pos.y) / size;
+            ez = (float) (cam.z - pos.z) / size;
             flat = model;
         }
 
@@ -655,7 +666,7 @@ public final class UraniumForgeClient {
                 return;
             }
             int cl = tint < 1 ? 0xFFFFB8B8 : 0xFFFFFFFF;
-            if (wreck) { UraniumShade.put(c, ps, mesh.ruin(), (pose, vc) -> mesh.emit(pose, vc, vp, vn, v, 0, ex, ey, ez, cl, 0.06f, flat, true)); UraniumShade.put(c, ps, mesh.glow[ph], (pose, vc) -> mesh.emit(pose, vc, vp, vn, v, 1, 0, 0, 0, 0xFF1C5A55, 0.5f, false)); return; }
+            if (wreck) { UraniumShade.put(c, ps, mesh.ruin(), (pose, vc) -> mesh.emit(pose, vc, vp, vn, v, 0, ex, ey, ez, cl, 0.06f, flat, true)); UraniumShade.put(c, ps, mesh.glow[ph], (pose, vc) -> mesh.emit(pose, vc, vp, vn, v, 1, 0, 0, 0, 0xFF1C5A55, 0.5f, false)); if (kind == UraniumForge.YLEM) { double q = 0.5 + 0.5 * Math.sin((UraniumBosses.Client.clock + UraniumBosses.Client.part()) * 0.23); int g = 26 + (int) (22 * q); ps.pushPose(); ps.scale(1.02f + 0.03f * (float) q, 1.01f, 1.02f + 0.03f * (float) q); UraniumShade.put(c, ps, mesh.ghost[ph], (pose, vc) -> mesh.emit(pose, vc, vp, vn, v, 2, 0, 0, 0, 0xFF000000 | g / 4 << 16 | g << 8 | g, 0, false)); ps.popPose(); } return; }
             UraniumShade.put(c, ps, mesh.matter[ph], (pose, vc) -> mesh.emit(pose, vc, vp, vn, v, 0, ex, ey, ez, cl, mt, flat));
             double now = UraniumBosses.Client.clock + UraniumBosses.Client.part();
             int b = (int) (255 * (0.80 + 0.14 * Math.sin(now * 0.45) + 0.06 * Math.sin(now * 1.7)) * (1 - mt));
@@ -673,6 +684,59 @@ public final class UraniumForgeClient {
         }
     }
 
+    // ------------------------------------------------------------------ la detresse des enfants
+    /** Attitudes calculees, communes aux six (Uriel a un autre squelette, meme principe). Valeurs en degres, glissees d'une attitude a l'autre. */
+    static final class Plight {
+        /** 0 bascule vers l'avant, 1 roule sur lui-meme, 2 zigzag, 3 buste, 4 tete, 5-6 bras, 7 ecart des bras, 8-9 cuisses, 10-11 genoux, 12 bassin baisse (part de sa taille) ; 13 : dernier instant. */
+        static double[] want(int s, double t, int id) {
+            double w = t * 0.36 + id, r = t * 0.9 + id, j = Math.sin(t * 2.9 + id) * 3, a = Math.sin(w), b = Math.sin(r);
+            return switch (s) {
+                case UraniumBosses.CRAWL -> new double[]{80, 0, 9 * a, -14, -34, -140 + 38 * a, -140 - 38 * a, 16, -16 + 30 * a, -16 - 30 * a, 46 - 34 * a, 46 + 34 * a, 0};
+                case UraniumBosses.ROLL -> new double[]{86, t * 27 % 360, 0, 14, 24, -70, -70, 20, -50, -40, 70, 80, 0};
+                case UraniumBosses.STAND -> { // il pousse sur ses bras, y arrive presque, et retombe
+                    double u = (t * 0.022 + id * 0.37) % 1, up = u < 0.62 ? Math.pow(u / 0.62, 1.6) : u < 0.72 ? 1 : Math.pow(1 - (u - 0.72) / 0.28, 2);
+                    yield new double[]{74 - 60 * up + j, 0, 6 * a * up, 16 + 10 * up, -20 + 20 * up + j, -76 + 40 * up, -90 + 30 * up, 12, -60 + 20 * up, -20 - 30 * up, 88 - 40 * up, 70 - 10 * up, 0.18 * up};
+                }
+                case UraniumBosses.FLEE -> new double[]{22 + 8 * Math.sin(r * 0.5), 0, 10 * Math.sin(r * 0.5), 12, -16, -120 + 50 * b, -110 - 50 * b, 34, -46 * b, 46 * b, 44 + 30 * b, 44 - 30 * b, 0.06};
+                case UraniumBosses.HELD -> new double[]{-14 + 9 * a, 0, 8 * Math.sin(w * 1.3), -10, -26 + 8 * b, -60 + 50 * b, -50 - 50 * b, 40, -24 + 36 * b, -24 - 36 * b, 40 + 24 * b, 40 - 24 * b, 0};
+                case UraniumBosses.DRAG -> new double[]{84, 0, 14 * b, -22, -44, -168 + 10 * b, -168 - 10 * b, 20, 4, 8, 10, 6, 0};
+                case UraniumBosses.TOP -> new double[]{26, 0, 0, 20, 46, -20 + j, -8, 10, 0, 0, 0, 0, 0};
+                case UraniumBosses.BOTTOM -> new double[]{-10, 0, 0, 0, 0, 0, 0, 0, -10 + 3 * j, 8, 20, 30 + 4 * j, 0};
+                default -> new double[]{0, 0, 0, 34 + j, 16 + 6 * a, -118 + j * 2, -118 + j * 2, -26, -12, -4, 24, 16, 0.08};
+            };
+        }
+
+        static double[] step(double[] c, int s, double t, int id) {
+            double[] w = want(s, t, id);
+            if (c == null) { c = java.util.Arrays.copyOf(w, 14); c[13] = t; return c; }
+            double k = 1 - Math.exp(-Math.max(0, t - c[13]) * 0.2);
+            for (int i = 0; i < 13; i++) c[i] = i == 1 ? s == UraniumBosses.ROLL ? w[1] : c[1] > 180 ? c[1] + (360 - c[1]) * k : c[1] * (1 - k) : c[i] + (w[i] - c[i]) * k;
+            if (c[1] > 359.5) c[1] = 0;
+            c[13] = t;
+            return c;
+        }
+
+        /** n : bassin, buste, tete, bras g d, cuisses g d, genoux g d. thick : epaisseur du corps couche, en pixels. */
+        static void apply(double[] c, UraniumRig.Pose o, UraniumRig rig, String[] n, double thick) {
+            double hip = rig.piv[rig.bone(n[0]) * 3 + 1], lie = Math.sin(Math.toRadians(Mth.clamp(c[0], 0, 90)));
+            o.p[1] += (float) (thick * lie - hip * c[12]);
+            o.p[2] -= (float) (hip * lie * 0.8);
+            t(o, 0, 0, 1, 0, c[2]);
+            t(o, 0, 1, 0, 0, c[0]);
+            t(o, 0, 0, 1, 0, c[1]);
+            t(o, rig.bone(n[1]), 1, 0, 0, c[3]);
+            t(o, rig.bone(n[2]), 1, 0, 0, c[4]);
+            for (int i = 0; i < 2; i++) {
+                t(o, rig.bone(n[3 + i]), 0, 0, 1, (i == 0 ? 1 : -1) * c[7]);
+                t(o, rig.bone(n[3 + i]), 1, 0, 0, c[5 + i]);
+                t(o, rig.bone(n[5 + i]), 1, 0, 0, c[8 + i]);
+                t(o, rig.bone(n[7 + i]), 1, 0, 0, c[10 + i]);
+            }
+        }
+
+        private static void t(UraniumRig.Pose o, int bone, double x, double y, double z, double deg) { if (Math.abs(deg) > 0.01) UraniumRigClient.Body.turn(o.q, bone * 4, x, y, z, deg, false); }
+    }
+
     // ------------------------------------------------------------------ boucle
     @SubscribeEvent
     public static void onTick(net.neoforged.neoforge.client.event.ClientTickEvent.Post e) {
@@ -680,7 +744,7 @@ public final class UraniumForgeClient {
         if (mc.level == null) BODIES.clear();
         else if (!mc.isPaused()) {
             BODIES.keySet().removeIf(m -> m.isRemoved());
-            for (Body b : BODIES.values()) if (!b.model()) b.clientTick();
+            for (Mob m : java.util.List.copyOf(BODIES.keySet())) { Body b = body(m); if (!b.model()) b.clientTick(); }
         }
         for (Body3 b : LOOKS.values()) if (b.used > 0 && Util.getMillis() - b.used > 60000) { b.free(); b.used = 0; }
     }
@@ -704,7 +768,7 @@ public final class UraniumForgeClient {
 
         @Override
         public void submit(State s, PoseStack ps, SubmitNodeCollector c, CameraRenderState cam) {
-            if (s.body != null) s.body.submit(ps, c, s.at);
+            if (s.body != null) { ps.pushPose(); ps.scale(s.body.size, s.body.size, s.body.size); s.body.submit(ps, c, s.at); ps.popPose(); }
             super.submit(s, ps, c, cam);
         }
     }

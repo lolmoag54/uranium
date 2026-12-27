@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "lv_cable_core",
+        "particle": "lv_cable_core"
+      }
+    }
+  }
+}

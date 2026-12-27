@@ -359,16 +359,32 @@ public final class UraniumGroundZero {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getLevel() instanceof ServerLevel l) || !(e.getEntity() instanceof ServerPlayer sp)) return;
         if (in(l) || BUSY.getOrDefault(sp.getUUID(), 0L) > l.getGameTime()) return;
         if (l.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) { say(sp, "Rufus does not wake in peaceful difficulty."); return; }
+        if (!armed(l) && !UraniumBosses.holds(e.getItemStack(), CORE)) { say(sp, "It needs a Plutonium core."); return; }
+        ServerLevel gz = l.getServer().getLevel(KEY);
+        UraniumRufus f = gz == null ? null : fight(gz);
+        BlockPos at = e.getPos().immutable();
+        if (f != null && f.awake()) { start(sp, l, at); return; } // le combat a deja commence : on le rejoint
+        UraniumSquad.ask(sp, "Rufus", UraniumRufus.BLUE, UraniumArenas.PARTY, n -> {
+            if (sp.level() != l || sp.position().distanceTo(Vec3.atCenterOf(at)) > UraniumArenas.PARTY || BUSY.getOrDefault(sp.getUUID(), 0L) > l.getGameTime()) return;
+            squad = n;
+            start(sp, l, at);
+        });
+    }
+
+    /** Difficulte choisie devant l'assemblage (0 : selon les joueurs presents). */
+    static int squad;
+
+    static void start(ServerPlayer sp, ServerLevel l, BlockPos at) {
         if (!armed(l)) {
-            if (!UraniumBosses.holds(e.getItemStack(), CORE)) { say(sp, "It needs a Plutonium core."); return; }
-            if (!sp.isCreative()) e.getItemStack().shrink(1);
+            if (!UraniumBosses.holds(sp.getMainHandItem(), CORE)) { say(sp, "It needs a Plutonium core."); return; }
+            if (!sp.isCreative()) sp.getMainHandItem().shrink(1);
             arm(l, true);
         }
-        Vec3 c = Vec3.atCenterOf(e.getPos());
+        Vec3 c = Vec3.atCenterOf(at);
         BUSY.put(sp.getUUID(), l.getGameTime() + 100);
         for (ServerPlayer p : l.players()) if (p.position().distanceTo(c) <= UraniumArenas.PARTY) UraniumTechTree.TechTreeCommon.grant(p, ASSEMBLY); // il ne se ramasse plus : s'en servir suffit
-        StructureStart g = gate(l, e.getPos());
-        if (g != null) awaken(l, ring(l, g, e.getPos()));
+        StructureStart g = gate(l, at);
+        if (g != null) awaken(l, ring(l, g, at));
         depart(l, c);
     }
 

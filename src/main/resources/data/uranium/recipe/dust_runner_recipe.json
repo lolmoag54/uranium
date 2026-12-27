@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "cac"
+  ],
+  "key": {
+    "a": "uranium:steel_plate",
+    "b": "minecraft:glass",
+    "c": "uranium:deleted_mod_element",
+    "d": "uranium:combustion_engine"
+  },
+  "result": {
+    "id": "uranium:dust_runner",
+    "count": 1
+  }
+}

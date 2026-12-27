@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "ece"
+  ],
+  "key": {
+    "a": "uranium:trinitite",
+    "b": "uranium:first_light_prism",
+    "c": "uranium:fluid_cell_256k",
+    "d": "uranium:motherboard",
+    "e": "uranium:plutoniumingot"
+  },
+  "result": {
+    "id": "uranium:fluid_cell_1m",
+    "count": 1
+  }
+}

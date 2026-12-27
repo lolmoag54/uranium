@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "ded",
+    "ddd"
+  ],
+  "key": {
+    "a": "uranium:steel_plate",
+    "b": "minecraft:glass",
+    "c": "minecraft:chest",
+    "d": "uranium:deleted_mod_element",
+    "e": "uranium:combustion_engine"
+  },
+  "result": {
+    "id": "uranium:ash_hauler",
+    "count": 1
+  }
+}

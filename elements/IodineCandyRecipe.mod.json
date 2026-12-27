@@ -1,0 +1,25 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 6,
+    "group": "",
+    "unlockingItems": [
+      "Items.SUGAR"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "Items.SUGAR",
+      "CUSTOM:IodineTablets",
+      "Items.SUGAR"
+    ],
+    "recipeReturnStack": "CUSTOM:IodineCandy",
+    "name": "iodine_candy_recipe",
+    "namespace": "mod"
+  }
+}

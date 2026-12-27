@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/energy_core",
+  "textures": {
+    "all": "uranium:block/energy_core",
+    "particle": "uranium:block/energy_core",
+    "0": "uranium:block/energy_core"
+  }
+}

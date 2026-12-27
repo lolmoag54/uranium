@@ -1,43 +1,25 @@
 package net.mcreator.uranium.entity;
 
-import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
-
-import net.minecraft.world.level.storage.ValueOutput;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.AnimationState;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.util.Mth;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerBossEvent;
-import net.minecraft.resources.Identifier;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.BlockPos;
 
 public class YlemEntity extends Monster {
+
 	public static final EntityDataAccessor<Integer> DATA_attack = SynchedEntityData.defineId(YlemEntity.class, EntityDataSerializers.INT);
 	public static final EntityDataAccessor<Integer> DATA_phase = SynchedEntityData.defineId(YlemEntity.class, EntityDataSerializers.INT);
 	public static final EntityDataAccessor<Integer> DATA_poise = SynchedEntityData.defineId(YlemEntity.class, EntityDataSerializers.INT);
+
 	public final AnimationState animationState0 = new AnimationState();
+
 	private final ServerBossEvent bossInfo = new ServerBossEvent(Mth.createInsecureUUID(this.random), this.getDisplayName(), ServerBossEvent.BossBarColor.WHITE, ServerBossEvent.BossBarOverlay.PROGRESS);
 
 	public YlemEntity(EntityType<YlemEntity> type, Level world) {
 		super(type, world);
 		xpReward = 0;
 		setNoAi(false);
+
 		setPersistenceRequired();
+
 	}
 
 	@Override
@@ -111,6 +93,7 @@ public class YlemEntity extends Monster {
 	@Override
 	public void tick() {
 		super.tick();
+
 		if (this.level().isClientSide()) {
 			this.animationState0.animateWhen(true, this.tickCount);
 		}
@@ -144,8 +127,12 @@ public class YlemEntity extends Monster {
 		builder = builder.add(Attributes.ARMOR, 0);
 		builder = builder.add(Attributes.ATTACK_DAMAGE, 20);
 		builder = builder.add(Attributes.FOLLOW_RANGE, 64);
+
 		builder = builder.add(Attributes.STEP_HEIGHT, 1.25);
+
 		builder = builder.add(Attributes.KNOCKBACK_RESISTANCE, 1);
+
 		return builder;
 	}
+
 }

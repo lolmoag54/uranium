@@ -506,6 +506,7 @@ public final class UraniumRigClient {
             for (int i = 0; i < a.p.length; i++) { o.p[i] = a.p[i] + (b.p[i] - a.p[i]) * t; o.k[i] = a.k[i] + (b.k[i] - a.k[i]) * t; }
         }
 
+        double[] plight;
         void build(UraniumRig.Pose o, double t, float part) {
             rig.sample(clip, t, o);
             if (name.equals("idle1")) {
@@ -532,6 +533,11 @@ public final class UraniumRigClient {
                 double now = UraniumBosses.Client.clock + part, j = Math.sin(now * 2.7) * Math.pow(Math.max(0, Math.sin(now * 0.13)), 18);
                 turn(o.q, rig.bone("head") * 4, 0, 0, 1, 26 + 12 * j, false);
                 turn(o.q, rig.bone("chest") * 4, 0, 0, 1, -8 + 5 * j, false);
+                int woe = UraniumBosses.poise(mob);
+                if (woe > UraniumBosses.WRECK) { // devant son pere
+                    plight = UraniumForgeClient.Plight.step(plight, woe, now, mob.getId());
+                    UraniumForgeClient.Plight.apply(plight, o, rig, new String[]{"hips", "chest", "head", "uaL", "uaR", "thL", "thR", "shL", "shR"}, 9);
+                }
             }
             rig.fk(o);
         }
@@ -814,9 +820,10 @@ public final class UraniumRigClient {
             if (an >= 0 && (groups >> an & 1) != 0) for (int e : rig.eyes) gaze(pose, e, eye);
             for (int i = 0; i < 6; i++) bow[i] = Mth.lerp(part, bendO[i], bend[i]);
             m.skin(pose.m, groups, bow, (float) rw[0], (float) rw[6], vp, vn);
-            ex = (float) (cam.x - pos.x);
-            ey = (float) (cam.y - pos.y);
-            ez = (float) (cam.z - pos.z);
+            float sc = mob.isAddedToLevel() ? mob.getScale() : 1;
+            ex = (float) (cam.x - pos.x) / sc;
+            ey = (float) (cam.y - pos.y) / sc;
+            ez = (float) (cam.z - pos.z) / sc;
             flat = model;
         }
 
@@ -1084,7 +1091,7 @@ public final class UraniumRigClient {
     static final java.util.function.Supplier<Body> WORN = com.google.common.base.Suppliers.memoize(() -> new Body(null));
 
     // ------------------------------------------------------------------ rendu de l'entite
-    static final class State extends EntityRenderState { Body body; Vec3 at = Vec3.ZERO; }
+    static final class State extends EntityRenderState { Body body; Vec3 at = Vec3.ZERO; float scale = 1; }
 
     static final class Renderer extends EntityRenderer<UrielEntity, State> {
         Renderer(EntityRendererProvider.Context c) { super(c); shadowRadius = 1.4f; UraniumActor.equipment = c.getEquipmentAssets(); }
@@ -1097,6 +1104,7 @@ public final class UraniumRigClient {
             super.extractRenderState(e, s, part);
             s.body = body(e);
             s.at = e.getPosition(part);
+            s.scale = e.isAddedToLevel() ? e.getScale() : 1;
             if (s.body.name.isEmpty()) s.body.clientTick();
             s.body.frame = frame;
             s.body.prepare(part, entityRenderDispatcher.camera == null ? s.at : entityRenderDispatcher.camera.position());
@@ -1108,6 +1116,8 @@ public final class UraniumRigClient {
                 Vec3 d = s.body.shown.subtract(s.at); // une cinematique place le boss sur sa marque
                 ps.pushPose();
                 ps.translate(d.x, d.y, d.z);
+                float k = s.scale;
+                ps.scale(k, k, k);
                 s.body.submit(ps, c, s.body.shown);
                 ps.popPose();
             }

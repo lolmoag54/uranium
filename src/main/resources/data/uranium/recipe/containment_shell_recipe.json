@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aba"
+  ],
+  "key": {
+    "a": "uranium:steel_plate",
+    "b": "uranium:lead_plate",
+    "c": "uranium:depleteduranium",
+    "d": "minecraft:glass"
+  },
+  "result": {
+    "id": "uranium:deleted_mod_element",
+    "count": 8
+  }
+}

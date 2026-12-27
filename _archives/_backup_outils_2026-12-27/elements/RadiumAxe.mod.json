@@ -1,0 +1,38 @@
+{
+  "_fv": 89,
+  "_type": "tool",
+  "definition": {
+    "toolType": "Axe",
+    "renderType": 1,
+    "blockingRenderType": 0,
+    "texture": "radium_axe",
+    "customModelName": "radium_axe:default",
+    "blockingModelName": "Normal blocking",
+    "guiTexture": "radium_axe",
+    "name": "Radium Axe",
+    "rarity": "COMMON",
+    "specialInformation": {
+      "fixedValue": []
+    },
+    "creativeTabs": [
+      "CUSTOM:Radiumcreativetab"
+    ],
+    "efficiency": 33.0,
+    "attackSpeed": 1.0,
+    "enchantability": 55,
+    "damageVsEntity": 36.0,
+    "usageCount": 7400,
+    "glowCondition": {
+      "fixedValue": false
+    },
+    "repairItems": [
+      "CUSTOM:Radiumingot"
+    ],
+    "immuneToFire": false,
+    "blockDropsTier": "NETHERITE",
+    "blocksAffected": [],
+    "attributeModifiers": [],
+    "stayInGridWhenCrafting": false,
+    "damageOnCrafting": false
+  }
+}

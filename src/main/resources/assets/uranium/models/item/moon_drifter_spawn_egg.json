@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "uranium:item/moon_drifter_spawn_egg"
+  }
+}

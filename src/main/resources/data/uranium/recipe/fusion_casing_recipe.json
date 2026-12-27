@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "c c",
+    "aba"
+  ],
+  "key": {
+    "a": "uranium:steel_plate",
+    "b": "uranium:thoriumingot",
+    "c": "uranium:lead_plate"
+  },
+  "result": {
+    "id": "uranium:fusion_casing",
+    "count": 8
+  }
+}

@@ -1,8 +1,9 @@
 {
   "replace": false,
   "values": [
-    "uranium:hazmat_suit_helmet",
+    "uranium:plutonium_armor_helmet",
     "uranium:uranium_armor_helmet",
+    "uranium:hazmat_suit_helmet",
     "uranium:radium_armor_helmet",
     "uranium:enriched_uranium_armor_armor_helmet",
     "uranium:polonium_armor_helmet",

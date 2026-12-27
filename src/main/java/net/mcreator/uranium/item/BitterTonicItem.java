@@ -1,0 +1,13 @@
+package net.mcreator.uranium.item;
+
+public class BitterTonicItem extends Item {
+	public BitterTonicItem(Item.Properties properties) {
+		super(properties.food((new FoodProperties.Builder()).nutrition(1).saturationModifier(0.1f).alwaysEdible().build(), Consumables.defaultDrink().consumeSeconds(0F).build()).usingConvertsTo(Items.GLASS_BOTTLE));
+	}
+
+	@Override
+	public void appendHoverText(ItemStack itemstack, Item.TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> componentConsumer, TooltipFlag flag) {
+		super.appendHoverText(itemstack, context, tooltipDisplay, componentConsumer, flag);
+		componentConsumer.accept(Component.translatable("item.uranium.bitter_tonic.description_0"));
+	}
+}

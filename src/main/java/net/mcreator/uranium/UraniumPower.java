@@ -1,0 +1,433 @@
+package net.mcreator.uranium;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.WeakHashMap;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.SimpleContainerData;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.phys.Vec3;
+
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.neoforged.neoforge.registries.RegisterEvent;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
+
+import static net.mcreator.uranium.UraniumReactor.item;
+import static net.mcreator.uranium.UraniumReactor.live;
+import static net.mcreator.uranium.UraniumReactor.path;
+import static net.mcreator.uranium.UraniumReactor.sound;
+
+/**
+ * Generateurs a combustible et coeur d'energie (2026-12-27, demande de Paul). Code personnalise verrouille ; blocs et recettes : tools/atelier/energie.js.
+ *
+ *  - Generateur a charbon (des le plomb) et a petrole (avec le radium) : brulent un objet, gardent un peu d'energie, la poussent dans les cables qui les touchent.
+ *    Reserve pleine : le feu attend, le combustible n'est pas perdu.
+ *  - Coeur d'energie (plutonium) : un bloc au centre d'un cube creux de blindage, et quatre stabilisateurs. Trois tailles, trois capacites. Les pylones y versent ou
+ *    y puisent sans fil. L'energie est rangee avec le monde (CORES), pas dans le bloc : un pylone marche meme si le coeur est dans une zone dechargee.
+ *    Structure ouverte ou trop pleine : le coeur fuit et mord les joueurs proches, mais ne casse aucun bloc. Casser le coeur perd tout.
+ *
+ * La fusion est dans UraniumMultiblocks. Pour equilibrer : Kind, FUEL, CAPACITY, RANGE.
+ */
+@EventBusSubscriber(modid = UraniumMultiblocks.MODID)
+public final class UraniumPower {
+    enum Kind {
+        COAL("coal_generator", "Coal Generator", 40, 20_000, 0xFFB84A), OIL("oil_generator", "Oil Generator", 160, 120_000, 0xFF7A3C), CORE("energy_core", "Energy Core", 0, 0, 0x6AE8FF);
+
+        final String id, title;
+        /** FE/t et reserve du generateur. */
+        final int rate, buffer, color;
+        Kind(String id, String title, int rate, int buffer, int color) { this.id = id; this.title = title; this.rate = rate; this.buffer = buffer; this.color = color; }
+        static Kind of(String id) { for (Kind k : values()) if (k.id.equals(id)) return k; return null; }
+    }
+
+    /** FE par objet. Le petrole rend plus que ce que coutent son extraction (8 000) et sa distillation (18 000). */
+    static final Map<Kind, Map<String, Integer>> FUEL = Map.of(
+            Kind.COAL, Map.of("minecraft:coal", 1600, "minecraft:charcoal", 1600, "minecraft:coal_block", 16000),
+            Kind.OIL, Map.of("uranium:bitumen", 24000, "uranium:heavyresidue", 40000, "uranium:naphtha", 48000));
+
+    // coeur, par palier (0 = structure incomplete)
+    static final long[] CAPACITY = {0, 200_000_000L, 2_000_000_000L, 20_000_000_000L};
+    /** Portee des pylones en blocs ; le dernier palier passe aussi les dimensions. */
+    static final double[] RANGE = {0, 64, 192, Double.MAX_VALUE};
+    static final String SHELL = "containment_shell", STABILIZER = "core_stabilizer";
+
+    // ================================================================== generateurs
+    static int fuel(Kind k, ItemStack s) {
+        for (Map.Entry<String, Integer> e : FUEL.getOrDefault(k, Map.of()).entrySet()) if (UraniumArmory.matches(s, e.getKey())) return e.getValue();
+        return 0;
+    }
+
+    /** « pwLeft » : ticks restants, « pwTotal » : duree de l'objet, « pwFe » : reserve. */
+    private static void burn(ServerLevel l, BlockPos p, Kind k) {
+        if (!(l.getBlockEntity(p) instanceof Container inv)) return;
+        BlockEntity be = (BlockEntity) inv;
+        UraniumGrid.acceptCables(be);
+        CompoundTag d = be.getPersistentData();
+        int left = d.getIntOr("pwLeft", 0), fe = d.getIntOr("pwFe", 0), was = fe;
+        boolean room = fe + k.rate <= k.buffer, lit = false;
+        if (left <= 0 && room) {
+            int f = fuel(k, inv.getItem(0));
+            if (f > 0) {
+                inv.getItem(0).shrink(1);
+                left = f / k.rate;
+                d.putInt("pwTotal", left);
+            }
+        }
+        if (left > 0 && room) { left--; fe += k.rate; lit = true; }
+        fe -= UraniumGrid.feed(l, p, Math.min(fe, k.rate * 4));
+        if (lit || fe != was) {
+            d.putInt("pwLeft", left);
+            d.putInt("pwFe", fe);
+            be.setChanged();
+        }
+        UraniumReactor.set(l, p, "formed", lit); // « formed » est la propriete des controleurs : ici, « allume »
+        if (!lit) return;
+        long now = l.getGameTime() + p.hashCode();
+        if (now % 8 == 0) l.sendParticles(k == Kind.OIL ? ParticleTypes.LARGE_SMOKE : ParticleTypes.CAMPFIRE_COSY_SMOKE, p.getX() + 0.5, p.getY() + 1.15, p.getZ() + 0.5, 0, 0, 0.06, 0, 1);
+        if (Math.floorMod(now, 40) == 0) sound(l, p, k == Kind.OIL ? "minecraft:entity.minecart.riding" : "minecraft:block.blastfurnace.fire_crackle", SoundSource.BLOCKS, k == Kind.OIL ? 0.25f : 0.8f, k == Kind.OIL ? 0.5f : 0.9f);
+    }
+
+    // ================================================================== coeurs, ranges avec le monde
+    static final class Core {
+        static final Codec<Core> CODEC = RecordCodecBuilder.create(i -> i.group(GlobalPos.CODEC.fieldOf("at").forGetter(c -> c.at), Codec.LONG.fieldOf("fe").forGetter(c -> c.fe), Codec.INT.fieldOf("tier").forGetter(c -> c.tier)).apply(i, Core::new));
+        final GlobalPos at;
+        long fe;
+        int tier;
+        // compteurs du tick en cours et du precedent : ce que les pylones ont verse et pris
+        long in, out, lastIn, lastOut, tick;
+        Core(GlobalPos at, long fe, int tier) { this.at = at; this.fe = fe; this.tier = tier; }
+
+        long capacity() { return CAPACITY[tier]; }
+        void roll(long now) { if (tick == now) return; tick = now; lastIn = in; lastOut = out; in = out = 0; }
+        long give(long n, long now) { roll(now); long g = Math.max(0, Math.min(n, capacity() - fe)); fe += g; in += g; return g; }
+        long take(long n, long now) { roll(now); long g = tier == 0 ? 0 : Math.min(n, fe); fe -= g; out += g; return g; }
+    }
+
+    static final AttachmentType<List<Core>> CORES = AttachmentType.<List<Core>>builder(() -> new ArrayList<>()).serialize(Core.CODEC.listOf().<List<Core>>xmap(ArrayList::new, x -> x).fieldOf("cores")).build();
+
+    static List<Core> cores(ServerLevel l) { return l.getServer().overworld().getData(CORES); }
+
+    static Core core(ServerLevel l, BlockPos p, boolean create) {
+        GlobalPos at = GlobalPos.of(l.dimension(), p.immutable());
+        for (Core c : cores(l)) if (c.at.equals(at)) return c;
+        if (!create) return null;
+        Core c = new Core(at, 0, 0);
+        cores(l).add(c);
+        return c;
+    }
+
+    /** Ce qui manque au palier t ; vide s'il est complet. at[0] : premier endroit. */
+    static Map<String, Integer> missing(ServerLevel l, BlockPos c, int t, BlockPos[] at) {
+        Map<String, Integer> out = new LinkedHashMap<>();
+        for (BlockPos q : BlockPos.betweenClosed(c.offset(-t, -t, -t), c.offset(t, t, t))) {
+            BlockPos d = q.subtract(c);
+            if (Math.max(Math.abs(d.getX()), Math.max(Math.abs(d.getY()), Math.abs(d.getZ()))) == t) need(l, q, SHELL, out, at);
+        }
+        for (BlockPos q : pillars(c, t)) need(l, q, STABILIZER, out, at);
+        return out;
+    }
+
+    static List<BlockPos> pillars(BlockPos c, int t) { List<BlockPos> o = new ArrayList<>(); for (Direction d : Direction.Plane.HORIZONTAL) o.add(c.relative(d, t + 2)); return o; }
+
+    private static void need(ServerLevel l, BlockPos q, String want, Map<String, Integer> out, BlockPos[] at) {
+        String has = l.isLoaded(q) ? path(l.getBlockState(q)) : "";
+        if (has.equals(want) || want.equals(SHELL) && has.equals("turbine_glass")) return;
+        out.merge(want, 1, Integer::sum);
+        if (at[0] == null) at[0] = q.immutable();
+    }
+
+    private static void coreTick(ServerLevel l, BlockPos p, long now) {
+        if (Math.floorMod(now + p.hashCode(), 20) != 0) return;
+        Core c = core(l, p, true);
+        int was = c.tier;
+        c.tier = 0;
+        for (int t = 3; t > 0 && c.tier == 0; t--) if (missing(l, p, t, new BlockPos[1]).isEmpty()) c.tier = t;
+        UraniumReactor.set(l, p, "formed", c.tier > 0);
+        if (c.tier > was) sound(l, p, "minecraft:block.beacon.activate", SoundSource.BLOCKS, 2, 0.6f);
+        else if (c.tier < was) sound(l, p, "minecraft:block.beacon.deactivate", SoundSource.BLOCKS, 2, 0.6f);
+        Vec3 o = Vec3.atCenterOf(p);
+        if (c.tier > 0) {
+            for (BlockPos q : pillars(p, c.tier)) { Vec3 a = Vec3.atCenterOf(q), v = o.subtract(a).normalize().scale(1.6); UraniumBosses.fx(l, UraniumBosses.BEAM, a, v.x, v.y, v.z, 22 << 8 | 3, Kind.CORE.color); }
+            if (now % 80 < 20) sound(l, p, "minecraft:block.beacon.ambient", SoundSource.BLOCKS, 1, 0.7f + 0.2f * c.tier);
+        }
+        if (c.fe <= c.capacity()) return;
+        // structure ouverte, ou retrecie alors qu'elle etait pleine : il fuit
+        c.fe -= Math.max(Math.min(1000, c.fe), c.fe / 200);
+        l.sendParticles(ParticleTypes.ELECTRIC_SPARK, o.x, o.y, o.z, 40, 1.5, 1.5, 1.5, 0.4);
+        sound(l, p, "minecraft:entity.lightning_bolt.impact", SoundSource.BLOCKS, 0.6f, 1.6f);
+        for (ServerPlayer s : l.players()) if (s.distanceToSqr(o) < 36 && UraniumBosses.valid(s)) { UraniumBosses.bolt(l, o, s.position().add(0, 1, 0), 8, Kind.CORE.color); s.hurtServer(l, l.damageSources().lightningBolt(), 2); }
+    }
+
+    // ================================================================== pylones
+    private static final Map<Level, Map<BlockPos, Core>> LINKS = new WeakHashMap<>();
+
+    @SubscribeEvent
+    public static void stopped(ServerStoppedEvent e) { LINKS.clear(); INFO.clear(); }
+
+    /** Le coeur complet le plus proche, dans sa portee. Ceux d'une autre dimension passent en dernier. */
+    static Core nearest(ServerLevel l, BlockPos p) {
+        Core best = null;
+        double bd = Double.MAX_VALUE;
+        for (Core c : cores(l)) {
+            boolean here = c.at.dimension().equals(l.dimension());
+            double d = here ? Math.sqrt(c.at.pos().distSqr(p)) : 1e9;
+            if (c.tier == 0 || d > RANGE[c.tier] || d >= bd) continue;
+            best = c;
+            bd = d;
+        }
+        return best;
+    }
+
+    private static void pylon(ServerLevel l, BlockPos p, boolean up, long now) {
+        BlockEntity be = l.getBlockEntity(p);
+        EnergyHandler h = be == null ? null : UraniumGrid.energy(l, p, null);
+        if (h == null) return;
+        UraniumGrid.acceptCables(be);
+        Map<BlockPos, Core> links = LINKS.computeIfAbsent(l, k -> new HashMap<>());
+        if (Math.floorMod(now + p.hashCode(), 20) == 0 || !links.containsKey(p)) links.put(p, nearest(l, p));
+        Core c = links.get(p);
+        long moved = 0;
+        if (c != null) try (Transaction tx = Transaction.openRoot()) {
+            if (up) {
+                int n = (int) Math.min(h.getAmountAsLong(), Math.max(0, c.capacity() - c.fe));
+                moved = n > 0 ? c.give(h.extract(n, tx), now) : 0;
+            } else {
+                int n = h.insert((int) Math.min(Integer.MAX_VALUE, c.tier == 0 ? 0 : c.fe), tx);
+                moved = n > 0 ? c.take(n, now) : 0;
+            }
+            tx.commit();
+        }
+        if (!up) { // meme sortie qu'un Turbine Power Port
+            int sent = UraniumGrid.feed(l, p, (int) Math.min(4096, h.getAmountAsLong()));
+            if (sent > 0) try (Transaction tx = Transaction.openRoot()) { h.extract(sent, tx); tx.commit(); }
+        }
+        if (moved > 0 && Math.floorMod(now + p.hashCode(), 10) == 0) {
+            Vec3 a = Vec3.atBottomCenterOf(p.above());
+            for (int i = 0; i < 6; i++) l.sendParticles(new DustParticleOptions(Kind.CORE.color, 1), a.x, a.y + (up ? i : 5 - i) * 0.35, a.z, 1, 0.03, 0.05, 0.03, 0);
+        }
+    }
+
+    /** Appele par UraniumReactor.tick, une fois par tick et par monde. */
+    static void tick(ServerLevel l) {
+        long now = l.getGameTime();
+        for (BlockPos p : live(l, Kind.COAL.id)) burn(l, p, Kind.COAL);
+        for (BlockPos p : live(l, Kind.OIL.id)) burn(l, p, Kind.OIL);
+        for (BlockPos p : live(l, "uplink_pylon")) pylon(l, p, true, now);
+        for (BlockPos p : live(l, "downlink_pylon")) pylon(l, p, false, now);
+        for (BlockPos p : live(l, Kind.CORE.id)) coreTick(l, p, now);
+        if (now % 20 != 0) return;
+        cores(l).removeIf(c -> c.at.dimension().equals(l.dimension()) && l.isLoaded(c.at.pos()) && !path(l.getBlockState(c.at.pos())).equals(Kind.CORE.id));
+        Map<BlockPos, Core> links = LINKS.get(l);
+        if (links != null) links.keySet().removeIf(p -> !l.isLoaded(p) || !path(l.getBlockState(p)).endsWith("link_pylon"));
+    }
+
+    // ================================================================== clic droit
+    /** Priorite basse : le verrou de l'arbre technologique passe avant. */
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void use(PlayerInteractEvent.RightClickBlock e) {
+        String id = path(e.getLevel().getBlockState(e.getPos()));
+        boolean shell = id.equals(SHELL) || id.equals(STABILIZER), pylon = id.endsWith("link_pylon");
+        Kind k = shell ? Kind.CORE : Kind.of(id);
+        if (e.isCanceled() || k == null && !pylon || e.getEntity().isShiftKeyDown() && !e.getItemStack().isEmpty()) return;
+        if (shell && !e.getItemStack().isEmpty()) return; // en train de construire
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.SUCCESS);
+        if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p) || !(e.getLevel() instanceof ServerLevel l)) return;
+        BlockPos at = e.getPos().immutable();
+        if (pylon) {
+            Core c = nearest(l, at);
+            p.sendSystemMessage(c == null ? Component.literal("No energy core in range. A core reaches 64 blocks, then 192, then everywhere.").withStyle(ChatFormatting.YELLOW)
+                    : Component.literal("Linked to the core at " + c.at.pos().toShortString() + ": " + amount(c.fe) + " / " + amount(c.capacity()) + " FE").withStyle(ChatFormatting.AQUA));
+            return;
+        }
+        if (k == Kind.CORE) {
+            if (shell) at = live(l, Kind.CORE.id).stream().filter(q -> q.closerThan(e.getPos(), 9)).min((a, b) -> Double.compare(a.distSqr(e.getPos()), b.distSqr(e.getPos()))).orElse(null);
+            if (at == null) { p.sendOverlayMessage(Component.literal("No energy core nearby")); return; }
+            Core c = core(l, at, true);
+            if (c.tier == 0 || p.isShiftKeyDown() && c.tier < 3) { report(l, p, at, c.tier + 1); return; }
+        }
+        BlockPos pos = at;
+        p.openMenu(new SimpleMenuProvider((i, inv, who) -> new Menu(i, inv, pos), Component.literal(k.title)), b -> b.writeBlockPos(pos));
+    }
+
+    private static void report(ServerLevel l, ServerPlayer p, BlockPos c, int t) {
+        BlockPos[] at = new BlockPos[1];
+        p.sendSystemMessage(Component.literal("Energy Core, size " + t + ": a hollow cube " + (2 * t + 1) + " blocks wide around it, and 4 stabilizers one block away from its sides (" + amount(CAPACITY[t]) + " FE). Missing:").withStyle(ChatFormatting.GOLD));
+        missing(l, c, t, at).forEach((id, n) -> p.sendSystemMessage(Component.literal(" - " + n + " x ").append(new ItemStack(item(id)).getHoverName()).withStyle(ChatFormatting.YELLOW)));
+        if (at[0] != null) UraniumReactor.mark(l, p, at[0]);
+    }
+
+    /** 12 345 678 -> 12.3 M */
+    static String amount(long n) {
+        String[] u = {"", " k", " M", " G"};
+        int i = 0;
+        double v = n;
+        while (v >= 1000 && i < 3) { v /= 1000; i++; }
+        return i == 0 ? String.valueOf(n) : String.format(Locale.ROOT, v < 100 ? "%.1f" : "%.0f", v) + u[i];
+    }
+
+    // ================================================================== interface
+    static MenuType<Menu> MENU;
+
+    @SubscribeEvent
+    public static void register(RegisterEvent e) {
+        e.register(Registries.MENU, h -> h.register(UraniumReactor.id("power"), MENU = IMenuTypeExtension.create((id, inv, buf) -> new Menu(id, inv, buf.readBlockPos()))));
+        e.register(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, h -> h.register(UraniumReactor.id("energy_cores"), CORES));
+    }
+
+    /** Valeurs affichees : stock, capacite, FE/t entrants, FE/t sortants, feu en milliemes ou palier. Chacune part en 4 morceaux de 15 bits : le jeu n'envoie que des entiers courts. */
+    static final int VALUES = 5;
+    private static final Map<GlobalPos, long[]> INFO = new HashMap<>(); // cache d'un tick : [heure, valeurs...]
+
+    static long[] values(ServerLevel l, BlockPos p, Kind k) {
+        long now = l.getGameTime();
+        GlobalPos key = GlobalPos.of(l.dimension(), p);
+        long[] v = INFO.get(key);
+        if (v != null && v[0] == now) return v;
+        CompoundTag d = UraniumReactor.data(l, p);
+        Core c = k == Kind.CORE ? core(l, p, false) : null;
+        if (c != null) { c.roll(now); v = new long[]{now, c.fe, c.capacity(), c.lastIn, c.lastOut, c.tier}; }
+        else if (d == null || k == Kind.CORE) v = new long[]{now, 0, 0, 0, 0, 0};
+        else { int left = d.getIntOr("pwLeft", 0); v = new long[]{now, d.getIntOr("pwFe", 0), k.buffer, UraniumReactor.is(l.getBlockState(p), "formed") ? k.rate : 0, 0, left <= 0 ? 0 : Math.max(1, left * 1000L / Math.max(1, d.getIntOr("pwTotal", 1)))}; }
+        INFO.put(key, v);
+        return v;
+    }
+
+    public static final class Menu extends AbstractContainerMenu {
+        final BlockPos pos;
+        final Kind kind;
+        final ContainerData info;
+        private final Level level;
+        private final int own;
+
+        Menu(int id, Inventory inv, BlockPos pos) {
+            super(MENU, id);
+            this.pos = pos;
+            level = inv.player.level();
+            Kind k = Kind.of(path(level.getBlockState(pos)));
+            kind = k == null ? Kind.COAL : k;
+            own = kind == Kind.CORE ? 0 : 1;
+            if (own == 1) addSlot(new Slot(level instanceof ServerLevel && level.getBlockEntity(pos) instanceof Container c && c.getContainerSize() >= 1 ? c : new SimpleContainer(1), 0, 66, 37) { @Override public boolean mayPlace(ItemStack s) { return fuel(kind, s) > 0; } });
+            for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c + r * 9 + 9, 8 + c * 18, 84 + r * 18));
+            for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 8 + c * 18, 142));
+            info = !(level instanceof ServerLevel l) ? new SimpleContainerData(VALUES * 4) : new ContainerData() {
+                @Override public int get(int i) { return (int) (values(l, pos, kind)[1 + i / 4] >> 15 * (i % 4) & 0x7FFF); }
+                @Override public void set(int i, int v) {}
+                @Override public int getCount() { return VALUES * 4; }
+            };
+            addDataSlots(info);
+        }
+
+        long value(int i) { long v = 0; for (int k = 3; k >= 0; k--) v = v << 15 | info.get(i * 4 + k) & 0x7FFF; return v; }
+
+        @Override public boolean stillValid(Player p) { return Kind.of(path(level.getBlockState(pos))) == kind && pos.closerToCenterThan(p.position(), 12); }
+
+        @Override
+        public ItemStack quickMoveStack(Player p, int index) {
+            Slot s = slots.get(index);
+            if (!s.hasItem()) return ItemStack.EMPTY;
+            ItemStack now = s.getItem(), old = now.copy();
+            if (index < own ? !moveItemStackTo(now, own, slots.size(), true) : own == 0 || fuel(kind, now) == 0 || !moveItemStackTo(now, 0, own, false)) return ItemStack.EMPTY;
+            if (now.isEmpty()) s.setByPlayer(ItemStack.EMPTY); else s.setChanged();
+            return old;
+        }
+    }
+
+    @EventBusSubscriber(modid = UraniumMultiblocks.MODID, value = Dist.CLIENT)
+    public static final class Client {
+        @SubscribeEvent
+        public static void screens(RegisterMenuScreensEvent e) { e.register(MENU, Screen::new); }
+
+        /** Meme cadre que les autres machines. */
+        static final class Screen extends AbstractContainerScreen<Menu> {
+            static final int TEXT = 0xFFC9D3DA, GREY = 0xFF8A939C;
+            Screen(Menu m, Inventory inv, Component title) { super(m, inv, title, 176, 166); }
+
+            @Override
+            public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float partial) {
+                super.extractBackground(g, mx, my, partial);
+                long cap = Math.max(1, menu.value(1));
+                int fe = (int) Math.min(20, 20 * menu.value(0) / cap);
+                g.blit(RenderPipelines.GUI_TEXTURED, UraniumReactor.id("textures/screens/crushergui.png"), leftPos, topPos, 0, 0, 176, 166, 176, 166);
+                g.blit(RenderPipelines.GUI_TEXTURED, UraniumReactor.id("textures/screens/rc_m_" + menu.kind.name().toLowerCase(Locale.ROOT) + ".png"), leftPos - 1, topPos, 0, 0, 176, 176, 176, 176);
+                g.blit(RenderPipelines.GUI_TEXTURED, UraniumReactor.id("textures/screens/rc_bar_energy.png"), leftPos + 7, topPos + 20, 0, fe * 50, 50, 50, 50, 1050);
+                if (menu.kind == Kind.CORE) return;
+                int fire = (int) (14 * menu.value(4) / 1000); // le feu baisse, comme dans un four
+                g.fill(leftPos + 88, topPos + 38, leftPos + 104, topPos + 54, 0xFF1A1E22);
+                g.fillGradient(leftPos + 89, topPos + 53 - fire, leftPos + 103, topPos + 53, 0xFFFFD35A, 0xFFE2560E);
+            }
+
+            @Override
+            protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
+                g.text(font, menu.kind.title.toUpperCase(Locale.ROOT), 7, 5, TEXT, false);
+                g.text(font, "FE", 8, 71, TEXT, false);
+                int hue = 0xFF000000 | menu.kind.color;
+                if (menu.kind == Kind.CORE) {
+                    int tier = (int) menu.value(4);
+                    g.text(font, amount(menu.value(0)) + " / " + amount(menu.value(1)) + " FE", 62, 24, TEXT, false);
+                    g.text(font, "In  +" + amount(menu.value(2)) + " FE/t", 62, 36, 0xFF7DFF5A, false);
+                    g.text(font, "Out -" + amount(menu.value(3)) + " FE/t", 62, 47, 0xFFFF8A5A, false);
+                    String s = tier == 0 ? "OPEN: leaking" : "Size " + tier + (menu.value(0) > menu.value(1) ? ": too full, leaking" : ": stable");
+                    g.text(font, s, 168 - font.width(s), 70, tier == 0 || menu.value(0) > menu.value(1) ? 0xFFFF5A3C : hue, false);
+                    return;
+                }
+                boolean on = menu.value(2) > 0;
+                String s = on ? "+" + menu.value(2) + " FE/t" : menu.value(4) > 0 ? "Storage full" : "No fuel";
+                g.text(font, s, 168 - font.width(s), 70, on ? hue : GREY, false);
+            }
+
+            @Override
+            public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float partial) {
+                super.extractRenderState(g, mx, my, partial);
+                if (mx >= leftPos + 7 && mx < leftPos + 22 && my >= topPos + 20 && my < topPos + 70) g.setTooltipForNextFrame(font, Component.literal(String.format(Locale.ROOT, "%,d / %,d FE", menu.value(0), menu.value(1))), mx, my);
+            }
+        }
+    }
+
+    private UraniumPower() {}
+}

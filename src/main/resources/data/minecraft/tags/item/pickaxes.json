@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "uranium:plutonium_pickaxe",
     "uranium:uranium_pickaxe",
     "uranium:polonium_pickaxe",
     "uranium:radium_pickaxe"

@@ -56,7 +56,7 @@ final class UraniumRufus extends UraniumBosses.Fight {
 
     /** Attaque choisie pendant la marche : il s'arrete d'abord (sinon les jambes sautent d'une pose a l'autre). */
     int next, brake;
-    int terrainCd = 200, shadowCd = 160, novaCd = 260, crossCd = 420, guardCd = 160, chain, chainLeft, shade, stuck, players = 1, lastTerrain;
+    int terrainCd = 200, shadowCd = 160, novaCd = 260, crossCd = 420, guardCd = 160, chain, chainLeft, shade, stuck, lastTerrain;
     boolean arena, shadowsAlt;
     Vec3 home;
     final List<Rotor> rotors = new ArrayList<>();
@@ -214,8 +214,8 @@ final class UraniumRufus extends UraniumBosses.Fight {
 
     void wake() {
         UraniumBosses.data(b, 1, 1);
-        players = 0;
-        for (ServerPlayer p : l.players()) if (p.distanceToSqr(b) < 90 * 90 && !p.isSpectator()) players++;
+        if (arena && UraniumGroundZero.squad > 0) UraniumSquad.mark(b, UraniumGroundZero.squad);
+        enlist();
         b.setHealth(b.getMaxHealth());
         b.setPersistenceRequired();
         terrainCd = 200;
@@ -348,7 +348,7 @@ final class UraniumRufus extends UraniumBosses.Fight {
         }
         float eff = super.incoming(amount, src);
         if (atk == NOVA && t >= 146) eff *= 1.7f; // epuise apres la nova : c'est le moment de frapper
-        return eff / (1 + 0.5f * (players - 1));
+        return eff;
     }
 
     boolean inArc(Entity e, double half) {
@@ -1130,6 +1130,7 @@ final class UraniumRufus extends UraniumBosses.Fight {
         m.setInvulnerable(true);
         UraniumBosses.Fight f = UraniumBosses.fight(m);
         f.plan = move;
+        f.squad = squad;
         l.addFreshEntity(m);
         UraniumBosses.fx(l, UraniumBosses.SPHERE, at.add(0, 2.5, 0), 0.5, 5, 0, 12, 0x7A5AA8);
         UraniumBosses.fx(l, UraniumBosses.PILLAR, at, 1.6, 14, 0, 16, 0x7A5AA8);

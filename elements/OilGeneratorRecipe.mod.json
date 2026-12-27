@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:Steel"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:Steel",
+      "CUSTOM:Radiumingot",
+      "CUSTOM:Steel",
+      "CUSTOM:Lingotdeplomb",
+      "CUSTOM:CoalGenerator",
+      "CUSTOM:Lingotdeplomb",
+      "CUSTOM:Steel",
+      "CUSTOM:ElectricMotor",
+      "CUSTOM:Steel"
+    ],
+    "recipeReturnStack": "CUSTOM:OilGenerator",
+    "name": "oil_generator_recipe",
+    "namespace": "mod"
+  }
+}

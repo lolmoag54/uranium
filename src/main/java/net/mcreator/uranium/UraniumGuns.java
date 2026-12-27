@@ -3,24 +3,52 @@ package net.mcreator.uranium;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.WeakHashMap;
 
+import net.mcreator.uranium.GunBehaviors.Shot;
+import net.mcreator.uranium.item.Gun;
+import net.mcreator.uranium.item.GunData;
+
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.NeutralMob;
 import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-/** Tirs des armes a feu : trajectoire, degats et effets speciaux. Les reglages de chaque arme sont dans item/Gun, le reste (munitions, rechargement) dans item/Glock17Item. */
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
+
+/**
+ * Moteur de tir : trajectoire (instantanee ou projectile physique), degats, tete, distance, impacts, dispersion, bruit. Ce que fait chaque effet est dans GunBehaviors,
+ * les reglages dans les fiches JSON (item/GunData, item/Gun), les munitions et le rechargement dans item/Glock17Item.
+ */
+@net.neoforged.fml.common.EventBusSubscriber(modid = UraniumBosses.MODID)
 public final class UraniumGuns {
     /** Ce que fait le projectile, en plus des degats. */
     public enum Effect {
@@ -52,7 +80,7 @@ public final class UraniumGuns {
         try { return t.hurtServer(l, l.damageSources().playerAttack(p), dmg); } finally { shooting = false; }
     }
 
-    private static boolean friend(ServerPlayer p, Entity e) { return e == p || e instanceof TamableAnimal a && a.isTame() || p.isPassengerOfSameVehicle(e); }
+    static boolean friend(ServerPlayer p, Entity e) { return e == p || e instanceof TamableAnimal a && a.isTame() || p.isPassengerOfSameVehicle(e); }
 
     private record Target(Entity e, Vec3 at, double d) {}
 
@@ -63,123 +91,200 @@ public final class UraniumGuns {
                 .min(Comparator.comparingDouble(e -> e.distanceToSqr(p))).ifPresent(e -> e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 40, 0, false, false), p));
     }
 
-    /** Un projectile. « aim » : l'arme est a l'oeil, le rayon part donc du centre de l'ecran. */
-    public static void shoot(ServerLevel l, ServerPlayer p, double spread, double range, float dmg, Effect fx, int color, boolean aim, boolean isotope) {
+    /** D'ou partent les effets visuels : le bout du canon, vu du joueur. */
+    static Vec3 muzzle(ServerPlayer p, boolean aim) {
+        Vec3 look = p.getLookAngle(), side = look.cross(new Vec3(0, 1, 0)).normalize();
+        return p.getEyePosition().add(look.scale(1.5)).add(side.scale(aim ? 0 : 0.28)).add(0, aim ? -0.12 : -0.22, 0);
+    }
+
+    /**
+     * Un projectile. « aim » : l'arme est a l'oeil, le rayon part donc du centre de l'ecran. « first » : premier plomb du tir, le seul qui sonne a l'impact.
+     * Une fiche avec une vitesse (projectile.speed) lance un projectile physique, tenu par le serveur ; sinon le tir est instantane.
+     */
+    public static void shoot(ServerLevel l, ServerPlayer p, Gun gun, double spread, double range, float dmg, boolean aim, boolean isotope, boolean tracer, boolean first) {
         var r = p.getRandom();
-        Vec3 from = p.getEyePosition(), look = p.getLookAngle();
-        Vec3 dir = look.add(r.nextGaussian() * spread / 2, r.nextGaussian() * spread / 2, r.nextGaussian() * spread / 2).normalize(), to = from.add(dir.scale(range));
-        BlockHitResult block = l.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
-        boolean wall = block.getType() != HitResult.Type.MISS;
-        if (wall) to = block.getLocation();
+        Vec3 from = p.getEyePosition(), dir = p.getLookAngle().add(r.nextGaussian() * spread / 2, r.nextGaussian() * spread / 2, r.nextGaussian() * spread / 2).normalize();
+        Shot s = new Shot(l, p, gun, dir, muzzle(p, aim), range, dmg, isotope);
+        if (gun.data.speed > 0) {
+            if (SHELLS.size() < 64) SHELLS.add(new Shell(s, from.add(dir.scale(0.4)), dir.scale(gun.data.speed)));
+            return;
+        }
+        Hit h = travel(s, from, from.add(dir.scale(range)), 0, first);
+        if (tracer && gun.data.tracer >= 0) { Vec3 v = h.to.subtract(s.muzzle()); UraniumBosses.fx(l, UraniumBosses.BEAM, s.muzzle(), v.x, v.y, v.z, 4 << 8 | 2, gun.data.tracer); }
+        GunBehaviors.of(gun).onImpact(s, h.to, h.first);
+    }
+
+    /** stopped : le projectile finit la, sur un bloc ou une creature. */
+    private record Hit(Vec3 to, LivingEntity first, boolean stopped) {}
+
+    /** Trajet en ligne droite de from a to : blocs, creatures, degats. gone : distance deja parcourue (projectile physique). */
+    private static Hit travel(Shot s, Vec3 from, Vec3 to, double gone, boolean loud) {
+        ServerLevel l = s.l();
+        ServerPlayer p = s.p();
+        GunData k = s.gun().data;
+        GunBehaviors.Behavior b = GunBehaviors.of(s.gun());
+        // Blocs : le tir s'arrete au premier, sauf vitres et feuilles si la fiche le permet.
+        List<BlockHitResult> blocks = new ArrayList<>();
+        boolean wall = false;
+        for (Vec3 at = from; !wall;) {
+            BlockHitResult block = l.clip(new ClipContext(at, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+            if (block.getType() == HitResult.Type.MISS) break;
+            blocks.add(block);
+            if (blocks.size() > k.penetration || !fragile(l.getBlockState(block.getBlockPos()))) { wall = true; to = block.getLocation(); break; }
+            at = block.getLocation();
+            for (int i = 0; i < 20 && BlockPos.containing(at).equals(block.getBlockPos()); i++) at = at.add(s.dir().scale(0.1)); // ressort de l'autre cote
+            if (at.distanceToSqr(from) >= to.distanceToSqr(from)) break;
+        }
+        Vec3 end = to;
         List<Target> hits = new ArrayList<>();
-        for (Entity e : l.getEntities(p, new AABB(from, to).inflate(1), e -> !e.isSpectator() && e.isPickable() && !p.isPassengerOfSameVehicle(e))) {
-            AABB b = e.getBoundingBox().inflate(0.1);
-            Vec3 at = b.contains(from) ? from : b.clip(from, to).orElse(null);
+        for (Entity e : l.getEntities(p, new AABB(from, end).inflate(1), e -> !e.isSpectator() && e.isPickable() && !p.isPassengerOfSameVehicle(e))) {
+            AABB box = e.getBoundingBox().inflate(0.1);
+            Vec3 at = box.contains(from) ? from : box.clip(from, end).orElse(null);
             if (at != null) hits.add(new Target(e, at, at.distanceToSqr(from)));
         }
         hits.sort(Comparator.comparingDouble(Target::d));
-        int max = fx == Effect.RAIL ? 12 : fx == Effect.PIERCE ? 4 : fx == Effect.FLAME ? 3 : 1;
+        int max = b.pierce();
         if (hits.size() > max) hits = hits.subList(0, max);
         if (max == 1 && !hits.isEmpty()) to = hits.getFirst().at;
-        float d = dmg;
+        float d = s.damage();
         for (Target t : hits) {
-            boolean unaware = fx == Effect.SILENT && t.e instanceof Mob m && m.getTarget() == null;
-            boolean hurt = hit(l, p, t.e, unaware ? d * 2 : d);
-            if (unaware && hurt) l.sendParticles(ParticleTypes.ENCHANTED_HIT, t.at.x, t.at.y, t.at.z, 12, 0.2, 0.2, 0.2, 0.2);
-            if (hurt && t.e instanceof LivingEntity x) {
-                if (isotope) { x.addEffect(new MobEffectInstance(MobEffects.WITHER, 80, 1), p); UraniumBosses.parts(l, UraniumBosses.dust(0x9DFF2E, 1), t.at, 5, 0.15, 0); }
-                if (fx == Effect.GUST && !UraniumBosses.isBoss(x)) { x.push(dir.x * 0.45, 0.08, dir.z * 0.45); x.hurtMarked = true; }
-                if (fx == Effect.FLAME) { x.igniteForSeconds(5); x.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 1), p); }
+            double way = Math.sqrt(t.d);
+            float dealt = (float) (d * falloff(k, s.range(), gone + way));
+            for (BlockHitResult block : blocks) if (block.getLocation().distanceToSqr(from) < t.d) dealt *= 0.7f; // freine par la vitre
+            boolean head = k.head > 1 && t.e instanceof LivingEntity x && !UraniumBosses.isBoss(x) && head(x, from, end);
+            if (head) dealt *= (float) k.head;
+            if (hit(l, p, t.e, b.damage(s, t.e, dealt)) && t.e instanceof LivingEntity x) {
+                if (s.isotope()) { x.addEffect(new MobEffectInstance(MobEffects.WITHER, 80, 1), p); UraniumBosses.parts(l, UraniumBosses.dust(0x9DFF2E, 1), t.at, 5, 0.15, 0); }
+                b.onHit(s, x, t.at);
+                if (head) p.connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ARROW_HIT_PLAYER), SoundSource.PLAYERS, p.getX(), p.getEyeY(), p.getZ(), 0.35f, 1.5f, 0));
             }
             d *= 0.8f; // un peu moins a chaque creature traversee
-            l.sendParticles(ParticleTypes.CRIT, t.at.x, t.at.y, t.at.z, 6, 0.1, 0.1, 0.1, 0.1);
+            l.sendParticles(ParticleTypes.CRIT, t.at.x, t.at.y, t.at.z, head ? 14 : 6, 0.1, 0.1, 0.1, head ? 0.3 : 0.1);
         }
-        if (wall && (hits.isEmpty() || max > 1)) l.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, l.getBlockState(block.getBlockPos())), to.x, to.y, to.z, 8, 0.05, 0.05, 0.05, 0.05);
-        if (fx == Effect.NONE || fx == Effect.SILENT) return;
-        Vec3 side = look.cross(new Vec3(0, 1, 0)).normalize(), muzzle = from.add(look.scale(1.5)).add(side.scale(aim ? 0 : 0.28)).add(0, aim ? -0.12 : -0.22, 0), v = to.subtract(muzzle);
-        LivingEntity first = !hits.isEmpty() && hits.getFirst().e instanceof LivingEntity x ? x : null;
-        switch (fx) {
-            case PIERCE -> UraniumBosses.fx(l, UraniumBosses.BEAM, muzzle, v.x, v.y, v.z, 6 << 8 | 5, color);
-            case RAIL -> {
-                UraniumBosses.fx(l, UraniumBosses.BEAM, muzzle, v.x, v.y, v.z, 22 << 8 | 9, color);
-                UraniumBosses.fx(l, UraniumBosses.SPHERE, to, 0.2, 1.8, 0, 8, color);
-                UraniumBosses.fx(l, UraniumBosses.SHAKE, p.position(), 0.35, 0, 0, 7, 0);
-            }
-            case PLASMA -> {
-                UraniumBosses.fx(l, UraniumBosses.BEAM, muzzle, v.x, v.y, v.z, 11 << 8 | 4, color);
-                UraniumBosses.fx(l, UraniumBosses.SPHERE, to, 0.1, 0.6, 0, 6, color);
-                if (first != null) { first.igniteForSeconds(3); first.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0), p); }
-            }
-            case CHAIN -> {
-                UraniumBosses.bolt(l, muzzle, to, 6, color);
-                UraniumBosses.fx(l, UraniumBosses.SPHERE, to, 0.1, 0.8, 0, 6, color);
-                List<Entity> done = new ArrayList<>();
-                LivingEntity last = first;
-                for (int i = 0; i < 3 && last != null; i++) {
-                    done.add(last);
-                    Vec3 c = last.position().add(0, last.getBbHeight() * 0.6, 0);
-                    LivingEntity next = l.getEntitiesOfClass(LivingEntity.class, last.getBoundingBox().inflate(6), e -> e.isAlive() && !done.contains(e) && !friend(p, e) && !(e instanceof net.minecraft.world.entity.player.Player)).stream().min(Comparator.comparingDouble(e -> e.position().distanceToSqr(c))).orElse(null);
-                    if (next == null) break;
-                    UraniumBosses.bolt(l, c, next.position().add(0, next.getBbHeight() * 0.6, 0), 7, color);
-                    hit(l, p, next, dmg * 0.6f);
-                    last = next;
-                }
-            }
-            case BLAST -> {
-                Vec3 c = to.subtract(dir.scale(0.2));
-                l.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y, c.z, 4, 0.8, 0.5, 0.8, 0);
-                l.sendParticles(ParticleTypes.LAVA, c.x, c.y, c.z, 26, 0.7, 0.4, 0.7, 0);
-                l.sendParticles(ParticleTypes.LARGE_SMOKE, c.x, c.y, c.z, 18, 0.9, 0.5, 0.9, 0.03);
-                UraniumBosses.fx(l, UraniumBosses.SPHERE, c, 0.4, BLAST_RADIUS, 0, 10, color);
-                UraniumBosses.fx(l, UraniumBosses.RING, c, 0.5, BLAST_RADIUS + 1, 0.8, 9, color);
-                UraniumBosses.fx(l, UraniumBosses.SHAKE, c, 0.5, 0, 0, 9, 0);
-                UraniumBosses.sound(l, c, "entity.generic.explode", 2.2f, 0.8f);
-                UraniumBosses.sound(l, c, "block.lava.extinguish", 1.2f, 0.6f);
-                for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(BLAST_RADIUS))) {
-                    Vec3 m = e.position().add(0, e.getBbHeight() * 0.5, 0);
-                    double q = Math.max(0, m.distanceTo(c) - e.getBbWidth() * 0.5) / BLAST_RADIUS;
-                    if (q >= 1 || !e.isAlive() || e != p && friend(p, e) || l.clip(new ClipContext(c, m, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p)).getType() != HitResult.Type.MISS) continue;
-                    float k = (float) (1 - 0.6 * q);
-                    if (e == first) k *= 0.35f; // le coup direct l'a deja touche
-                    if (e == p) { e.hurtServer(l, l.damageSources().explosion(null, null), dmg * k * 0.4f); continue; }
-                    if (!hit(l, p, e, dmg * k)) continue;
-                    e.igniteForSeconds(4);
-                    Vec3 u = m.subtract(c).multiply(1, 0, 1).normalize().scale(0.45);
-                    e.push(u.x, 0.3, u.z);
-                    e.hurtMarked = true;
-                }
-            }
-            case GUST -> l.sendParticles(ParticleTypes.CLOUD, muzzle.x, muzzle.y, muzzle.z, 0, dir.x, dir.y, dir.z, 0.9);
-            case FLAME -> {
-                for (int i = 0; i < 7; i++) { Vec3 q = dir.add((r.nextDouble() - 0.5) * 0.3, (r.nextDouble() - 0.5) * 0.24, (r.nextDouble() - 0.5) * 0.3); l.sendParticles(ParticleTypes.FLAME, muzzle.x, muzzle.y, muzzle.z, 0, q.x, q.y, q.z, 0.45 + r.nextDouble() * 0.3); }
-                l.sendParticles(ParticleTypes.LAVA, to.x, to.y, to.z, 1, 0.1, 0.1, 0.1, 0);
-            }
-            case PRISM -> {
-                UraniumBosses.fx(l, UraniumBosses.BEAM, muzzle, v.x, v.y, v.z, 9 << 8 | 5, color);
-                UraniumBosses.fx(l, UraniumBosses.SPHERE, to, 0.1, 0.9, 0, 7, color);
-                Vec3 o = to.subtract(dir.scale(0.3));
-                l.getEntitiesOfClass(LivingEntity.class, new AABB(o, o).inflate(9), e -> e != first && e.isAlive() && !friend(p, e) && !(e instanceof net.minecraft.world.entity.player.Player)).stream()
-                        .filter(e -> l.clip(new ClipContext(o, e.position().add(0, e.getBbHeight() * 0.5, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p)).getType() == HitResult.Type.MISS)
-                        .sorted(Comparator.comparingDouble(e -> e.position().distanceToSqr(o))).limit(3).toList().forEach(e -> {
-                            Vec3 w = e.position().add(0, e.getBbHeight() * 0.5, 0).subtract(o);
-                            UraniumBosses.fx(l, UraniumBosses.BEAM, o, w.x, w.y, w.z, 6 << 8 | 7, color);
-                            hit(l, p, e, dmg * 0.6f);
-                        });
-            }
-            case SPORE -> {
-                Vec3 c = to.subtract(dir.scale(0.3));
-                var cloud = new net.minecraft.world.entity.AreaEffectCloud(l, c.x, UraniumBosses.ground(l, c.x, c.y, c.z), c.z);
-                cloud.setOwner(p);
-                cloud.setRadius(3.4f);
-                cloud.setDuration(140);
-                cloud.setWaitTime(4);
-                cloud.setRadiusPerTick(-0.008f);
-                cloud.setPotionContents(new net.minecraft.world.item.alchemy.PotionContents(java.util.Optional.empty(), java.util.Optional.of(color), List.of(new MobEffectInstance(MobEffects.POISON, 100, 1), new MobEffectInstance(MobEffects.WITHER, 60, 0), new MobEffectInstance(MobEffects.SLOWNESS, 60, 1)), java.util.Optional.empty()));
-                l.addFreshEntity(cloud);
-                UraniumBosses.fx(l, UraniumBosses.CLOUD, new Vec3(cloud.getX(), cloud.getY() + 0.05, cloud.getZ()), 3.2, 0, 0, 140, color);
-                UraniumBosses.sound(l, c, "entity.puffer_fish.blow_out", 1.6f, 0.6f);
-            }
-            default -> {}
-        }
+        for (BlockHitResult block : blocks) if (block.getLocation().distanceToSqr(from) <= to.distanceToSqr(from) + 1e-4) { impact(l, block, loud); loud = false; }
+        return new Hit(to, !hits.isEmpty() && hits.getFirst().e instanceof LivingEntity x ? x : null, wall || max == 1 && !hits.isEmpty());
+    }
+
+    private static boolean fragile(BlockState st) { return st.is(BlockTags.LEAVES) || st.getSoundType() == SoundType.GLASS; }
+
+    private static double falloff(GunData k, double range, double way) {
+        double start = k.falloffStart * range;
+        return way <= start || range <= start ? 1 : Mth.lerp(Math.min(1, (way - start) / (range - start)), 1, k.falloffMin);
+    }
+
+    /** La balle passe-t-elle par la tete ? Seulement pour les creatures debout : une vache ou une araignee n'a pas de tete distincte dans sa boite. */
+    private static boolean head(LivingEntity x, Vec3 from, Vec3 to) {
+        if (x.getBbHeight() < 1.6 * x.getBbWidth()) return false;
+        AABB b = x.getBoundingBox();
+        double h = 0.25 * Math.max(1, x.getBbHeight() / 1.8), eye = x.getEyeY();
+        return new AABB(b.minX, eye - h, b.minZ, b.maxX, Math.min(b.maxY, eye + h * 1.3), b.maxZ).inflate(0.05).clip(from, to).isPresent();
+    }
+
+    /** Eclats et bruit selon la matiere du bloc. */
+    private static void impact(ServerLevel l, BlockHitResult hit, boolean loud) {
+        BlockState st = l.getBlockState(hit.getBlockPos());
+        SoundType t = st.getSoundType();
+        Vec3 at = hit.getLocation(), n = hit.getDirection().getUnitVec3();
+        l.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, st), at.x, at.y, at.z, 8, 0.05, 0.05, 0.05, 0.05);
+        if (METALS.contains(t)) for (int i = 0; i < 3; i++) l.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 0, n.x + l.getRandom().nextGaussian() * 0.5, n.y + l.getRandom().nextGaussian() * 0.5, n.z + l.getRandom().nextGaussian() * 0.5, 0.5);
+        else if (t != SoundType.GLASS && !st.is(BlockTags.LEAVES)) l.sendParticles(ParticleTypes.SMOKE, at.x + n.x * 0.1, at.y + n.y * 0.1, at.z + n.z * 0.1, 1, 0.02, 0.02, 0.02, 0.01);
+        if (loud) l.playSound(null, at.x, at.y, at.z, t.getBreakSound(), SoundSource.BLOCKS, 0.35f, t.getPitch() * (1.3f + l.getRandom().nextFloat() * 0.3f));
+    }
+
+    private static final Set<SoundType> METALS = Set.of(SoundType.METAL, SoundType.IRON, SoundType.COPPER, SoundType.NETHERITE_BLOCK, SoundType.ANVIL, SoundType.CHAIN);
+
+    // ------------------------------------------------------------------ projectiles physiques : obus, spores, plasma. Rien n'est sauvegarde ; 64 au plus.
+    private static final class Shell {
+        final Shot shot;
+        Vec3 at, speed;
+        double gone;
+
+        Shell(Shot shot, Vec3 at, Vec3 speed) { this.shot = shot; this.at = at; this.speed = speed; }
+    }
+
+    private static final List<Shell> SHELLS = new ArrayList<>();
+
+    @SubscribeEvent
+    public static void onLevelTick(LevelTickEvent.Post e) {
+        if (!SHELLS.isEmpty() && e.getLevel() instanceof ServerLevel l) SHELLS.removeIf(x -> x.shot.l() == l && !fly(x, l));
+    }
+
+    @SubscribeEvent
+    public static void onServerStopped(ServerStoppedEvent e) { SHELLS.clear(); STATES.clear(); }
+
+    /** Faux quand le projectile est fini. */
+    private static boolean fly(Shell x, ServerLevel l) {
+        Vec3 a = x.at, b = a.add(x.speed);
+        if (x.shot.p().isRemoved() || x.shot.p().level() != l || !l.isLoaded(BlockPos.containing(b))) return false;
+        Vec3 seen = x.gone == 0 ? x.shot.muzzle() : a;
+        Shot s = x.shot.moved(x.speed.normalize(), seen);
+        Hit h = travel(s, a, b, x.gone, true);
+        GunBehaviors.Behavior k = GunBehaviors.of(s.gun());
+        k.onFlight(s, x.gone == 0 ? seen.lerp(h.to, 0.6) : seen, h.to); // pas de trainee devant les yeux du tireur
+        x.gone += x.speed.length();
+        if (h.stopped || x.gone >= s.range()) { k.onImpact(s, h.to, h.first); return false; }
+        x.at = b;
+        x.speed = x.speed.add(0, -s.gun().data.gravity, 0);
+        return true;
+    }
+
+    // ------------------------------------------------------------------ tireur : dispersion qui monte, bruit, douilles
+    private static final class State { double bloom; long at, heard = -100; boolean sprint; }
+
+    private static final Map<ServerPlayer, State> STATES = new WeakHashMap<>();
+
+    private static State state(ServerPlayer p) { return STATES.computeIfAbsent(p, k -> new State()); }
+
+    /** Facteur de dispersion de ce tir : 1 a l'arret pour le premier tir. Le tir suivant sera un peu moins precis. */
+    public static double bloom(ServerPlayer p, Gun gun) {
+        State s = state(p);
+        GunData k = gun.data;
+        long now = p.level().getGameTime();
+        double held = Math.max(0, s.bloom - k.bloomDecay * (now - s.at)), f = 1 + held;
+        s.bloom = Math.min(k.bloomMax, held + k.bloom);
+        s.at = now;
+        if (p.getKnownMovement().horizontalDistanceSqr() > 0.0025) f += k.moveSpread * (p.isSprinting() ? 2 : 1);
+        if (!p.onGround()) f += k.moveSpread;
+        return p.isCrouching() ? f * k.crouchSpread : f;
+    }
+
+    /** Une fois par tir, apres les projectiles. */
+    public static void fired(ServerLevel l, ServerPlayer p, Gun gun, boolean aim, boolean silenced, int noise) {
+        GunBehaviors.of(gun).onFire(l, p, gun);
+        if (gun.data.smoke > 0) { Vec3 m = muzzle(p, aim), v = p.getLookAngle(); for (int i = 0; i < Math.ceil(gun.data.smoke * (silenced ? 1 : 2)); i++) l.sendParticles(ParticleTypes.SMOKE, m.x, m.y, m.z, 0, v.x, v.y + 0.3, v.z, 0.03 + 0.05 * i); }
+        if (!gun.data.casingOnReload) casing(l, p, gun, aim, 1);
+        alert(l, p, noise);
+    }
+
+    public static void reloading(ServerLevel l, ServerPlayer p, Gun gun, int spent) {
+        GunBehaviors.reload(l, p, gun);
+        if (gun.data.casingOnReload) casing(l, p, gun, false, Math.min(spent, 8));
+    }
+
+    /** Douilles : des miettes de l'objet nomme par la fiche, jetees a droite de l'arme. */
+    private static void casing(ServerLevel l, ServerPlayer p, Gun gun, boolean aim, int n) {
+        if (gun.data.casing.isEmpty()) return;
+        var o = new ItemParticleOption(ParticleTypes.ITEM, BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(UraniumBosses.MODID, gun.data.casing)));
+        Vec3 look = p.getLookAngle(), side = look.cross(new Vec3(0, 1, 0)).normalize(), at = p.getEyePosition().add(look.scale(1.15)).add(side.scale(aim ? 0.2 : 0.42)).add(0, -0.2, 0);
+        var r = p.getRandom();
+        for (int i = 0; i < n; i++) { Vec3 v = side.scale(0.14 + r.nextDouble() * 0.06).add(look.scale(-0.03)).add(0, 0.12 + r.nextDouble() * 0.06, 0); l.sendParticles(o, at.x, at.y, at.z, 0, v.x, v.y, v.z, 1); }
+    }
+
+    /** Les monstres proches entendent le tir : ceux qui voient le tireur l'attaquent, les autres viennent voir. Rayon : la moitie du bruit, une fois par seconde au plus. */
+    private static void alert(ServerLevel l, ServerPlayer p, int noise) {
+        State s = state(p);
+        if (l.getGameTime() - s.heard < 20 || p.hasInfiniteMaterials()) return;
+        s.heard = l.getGameTime();
+        double r = Math.min(48, noise * 0.5);
+        l.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(r), m -> m instanceof Enemy && !(m instanceof NeutralMob) && m.isAlive() && !m.isNoAi() && m.getTarget() == null && m.getMaxHealth() < 100 && m.distanceToSqr(p) <= r * r).stream()
+                .sorted(Comparator.comparingDouble(m -> m.distanceToSqr(p))).limit(12).forEach(m -> { if (m.hasLineOfSight(p) && m.canAttack(p)) m.setTarget(p); else m.getNavigation().moveTo(p.getX(), p.getY(), p.getZ(), 1); });
+    }
+
+    /** Vrai au tick ou le joueur se met a courir. */
+    public static boolean startedSprint(ServerPlayer p) {
+        State s = state(p);
+        boolean was = s.sprint;
+        s.sprint = p.isSprinting();
+        return s.sprint && !was;
     }
 }

@@ -1,0 +1,15 @@
+{
+  "category": "optic",
+  "damage": 1,
+  "range": 1,
+  "hip": 1.15,
+  "aim": 0.15,
+  "recoil": 1,
+  "cooldown": 1,
+  "reload": 1,
+  "capacity": 1,
+  "noise": 1,
+  "zoom": 0.25,
+  "sight_y": 4.9,
+  "scope": true
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "aca",
+    "ded"
+  ],
+  "key": {
+    "a": "uranium:steel_plate",
+    "b": "minecraft:chest",
+    "c": "uranium:deleted_mod_element",
+    "d": "uranium:lead_plate",
+    "e": "uranium:steel"
+  },
+  "result": {
+    "id": "uranium:deleted_mod_element",
+    "count": 1
+  }
+}

@@ -3,12 +3,12 @@
   "_type": "tool",
   "definition": {
     "toolType": "Spade",
-    "renderType": 0,
+    "renderType": 1,
     "blockingRenderType": 0,
-    "texture": "fa16457b-7ff1-442a-b733-4c73cbd37d91-removebg-preview",
-    "customModelName": "Normal",
+    "texture": "uranium_shovel",
+    "customModelName": "uranium_shovel:default",
     "blockingModelName": "Normal blocking",
-    "guiTexture": "",
+    "guiTexture": "uranium_shovel",
     "name": "Uranium Shovel",
     "rarity": "COMMON",
     "specialInformation": {

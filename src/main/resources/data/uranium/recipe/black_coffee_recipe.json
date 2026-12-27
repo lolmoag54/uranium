@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bcb",
+    " d "
+  ],
+  "key": {
+    "a": "minecraft:cocoa_beans",
+    "b": "uranium:ash_shrub",
+    "c": "minecraft:blaze_powder",
+    "d": "minecraft:glass_bottle"
+  },
+  "result": {
+    "id": "uranium:black_coffee",
+    "count": 1
+  }
+}

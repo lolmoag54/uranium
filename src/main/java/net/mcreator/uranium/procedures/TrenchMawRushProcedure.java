@@ -1,0 +1,11 @@
+package net.mcreator.uranium.procedures;
+
+import net.neoforged.bus.api.Event;
+
+public class TrenchMawRushProcedure {
+	public static boolean execute(Entity entity) {
+		if (entity == null)
+			return false;
+		return (entity instanceof TrenchMawEntity _datEntI ? _datEntI.getEntityData().get(TrenchMawEntity.DATA_attack) : 0) == 2;
+	}
+}

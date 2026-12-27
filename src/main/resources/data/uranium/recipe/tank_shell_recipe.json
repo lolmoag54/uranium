@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "bcb",
+    "bcb"
+  ],
+  "key": {
+    "a": "uranium:depleteduranium",
+    "b": "uranium:ordnance_steel",
+    "c": "minecraft:gunpowder"
+  },
+  "result": {
+    "id": "uranium:deleted_mod_element",
+    "count": 4
+  }
+}

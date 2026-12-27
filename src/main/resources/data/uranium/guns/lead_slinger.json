@@ -1,0 +1,78 @@
+{
+  "ammo": "ammo_12g",
+  "magazine": 5,
+  "mode": "semi",
+  "burst": 1,
+  "cooldown": 18,
+  "range": 70,
+  "noise": 64,
+  "damage": {
+    "base": 14,
+    "pellets": 1,
+    "head": 1.4,
+    "falloff_start": 0.5,
+    "falloff_min": 0.6,
+    "penetration": 0
+  },
+  "spread": {
+    "hip": 0.06,
+    "aim": 0.008,
+    "sight": 0.005,
+    "bloom": 0,
+    "bloom_max": 1,
+    "bloom_decay": 0.1,
+    "move": 0.15,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 5,
+    "horizontal": 0.25,
+    "recovery": 0.75
+  },
+  "aim": {
+    "ticks": 4,
+    "zoom": 0.75,
+    "scope": false
+  },
+  "reload": {
+    "type": "shells",
+    "load_at": 14,
+    "ticks": 14,
+    "empty_ticks": 14,
+    "rate": 1,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "hitscan"
+  },
+  "effect": "none",
+  "color": "#B45CFF",
+  "visual": {
+    "flash": 1.4,
+    "flash_color": "#ffd28a",
+    "smoke": 2,
+    "tracer": "#ffd08a",
+    "tracer_every": 1,
+    "casing": "ammo_12g",
+    "casing_on_reload": false
+  },
+  "sounds": {
+    "fire": "lead_slinger_fire",
+    "reload": "lead_slinger_reload",
+    "reload_empty": "lead_slinger_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "red_dot_sight",
+    "marksman_scope",
+    "vitrified_optic",
+    "muzzle_brake",
+    "long_barrel",
+    "heavy_stock",
+    "isotope_module"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:DrifterGel"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:DrifterGel",
+      "Items.SUGAR",
+      "CUSTOM:DrifterGel",
+      "CUSTOM:CoolantReed",
+      "Items.GLASS_BOTTLE",
+      "CUSTOM:CoolantReed"
+    ],
+    "recipeReturnStack": "CUSTOM:CoolantJelly",
+    "name": "coolant_jelly_recipe",
+    "namespace": "mod"
+  }
+}

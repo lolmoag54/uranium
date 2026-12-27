@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aka",
+    " o "
+  ],
+  "key": {
+    "a": "uranium:ash_shrub",
+    "k": "minecraft:dried_kelp_block",
+    "o": "minecraft:glass_bottle"
+  },
+  "result": {
+    "id": "uranium:bitter_tonic",
+    "count": 1
+  }
+}

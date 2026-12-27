@@ -68,5 +68,12 @@ public class UraniumModEntityRenderers {
 		event.registerEntityRenderer(UraniumModEntities.SLAG_MOLE.get(), SlagMoleRenderer::new);
 		event.registerEntityRenderer(UraniumModEntities.URIEL.get(), UrielRenderer::new);
 		event.registerEntityRenderer(UraniumModEntities.YLEM.get(), YlemRenderer::new);
+		event.registerEntityRenderer(UraniumModEntities.MOON_DRIFTER.get(), MoonDrifterRenderer::new);
+		event.registerEntityRenderer(UraniumModEntities.GLOWFIN.get(), GlowfinRenderer::new);
+		event.registerEntityRenderer(UraniumModEntities.SLUDGE_TURTLE.get(), SludgeTurtleRenderer::new);
+		event.registerEntityRenderer(UraniumModEntities.TRENCH_MAW.get(), TrenchMawRenderer::new);
+		event.registerEntityRenderer(UraniumModEntities.ISOTOPE_CARP.get(), IsotopeCarpRenderer::new);
+		event.registerEntityRenderer(UraniumModEntities.COOLANT_LEECH.get(), CoolantLeechRenderer::new);
+		event.registerEntityRenderer(UraniumModEntities.BRINE_CRAWLER.get(), BrineCrawlerRenderer::new);
 	}
 }

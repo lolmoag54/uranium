@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  a",
+    " b ",
+    "c  "
+  ],
+  "key": {
+    "a": "minecraft:diamond",
+    "b": "uranium:steel",
+    "c": "minecraft:stick"
+  },
+  "result": {
+    "id": "uranium:engravingtool",
+    "count": 1
+  }
+}

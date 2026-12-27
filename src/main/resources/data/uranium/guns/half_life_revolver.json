@@ -1,0 +1,78 @@
+{
+  "ammo": "ammo_762",
+  "magazine": 6,
+  "mode": "semi",
+  "burst": 1,
+  "cooldown": 10,
+  "range": 90,
+  "noise": 64,
+  "damage": {
+    "base": 9,
+    "pellets": 1,
+    "head": 1.6,
+    "falloff_start": 0.5,
+    "falloff_min": 0.7,
+    "penetration": 1
+  },
+  "spread": {
+    "hip": 0.03,
+    "aim": 0.003,
+    "sight": 0.0015,
+    "bloom": 0.1,
+    "bloom_max": 1,
+    "bloom_decay": 0.1,
+    "move": 0.25,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 4,
+    "horizontal": 0.3,
+    "recovery": 0.7
+  },
+  "aim": {
+    "ticks": 3,
+    "zoom": 0.75,
+    "scope": false
+  },
+  "reload": {
+    "type": "revolver",
+    "load_at": 33,
+    "ticks": 44,
+    "empty_ticks": 44,
+    "rate": 1,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "hitscan"
+  },
+  "effect": "none",
+  "color": "#B45CFF",
+  "visual": {
+    "flash": 1.2,
+    "flash_color": "#ffd28a",
+    "smoke": 1,
+    "tracer": "#ffdca0",
+    "tracer_every": 1,
+    "casing": "ammo_762",
+    "casing_on_reload": true
+  },
+  "sounds": {
+    "fire": "half_life_revolver_fire",
+    "reload": "half_life_revolver_reload",
+    "reload_empty": "half_life_revolver_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "red_dot_sight",
+    "vitrified_optic",
+    "muzzle_brake",
+    "long_barrel",
+    "skeleton_stock",
+    "coolant_module",
+    "isotope_module"
+  ]
+}

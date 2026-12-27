@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    " e "
+  ],
+  "key": {
+    "a": "minecraft:blaze_powder",
+    "b": "uranium:corium_crust",
+    "c": "minecraft:carrot",
+    "d": "minecraft:cooked_beef",
+    "e": "minecraft:bowl"
+  },
+  "result": {
+    "id": "uranium:deleted_mod_element",
+    "count": 1
+  }
+}

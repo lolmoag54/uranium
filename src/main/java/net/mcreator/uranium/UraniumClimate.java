@@ -548,7 +548,7 @@ public final class UraniumClimate {
         Identifier i = BuiltInRegistries.BLOCK.getKey(b);
         String n = i.getPath();
         if (n.endsWith("glass_pane")) return true;
-        return MODID.equals(i.getNamespace()) && (kind(s) != null || UraniumStorage.role(s) != null || n.startsWith("cable") || n.startsWith("coolantpipe"));
+        return MODID.equals(i.getNamespace()) && (kind(s) != null || UraniumStorage.role(s) != null || n.startsWith("cable") || n.equals("low_voltage_cable") || n.startsWith("coolantpipe"));
     }
 
     record Alert(int level, String text, long since, BlockPos where) {}

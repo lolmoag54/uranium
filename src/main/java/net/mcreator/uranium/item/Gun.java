@@ -7,7 +7,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-/** Reglages de chaque arme. Durees en ticks (20 = 1 s) ; un coeur = 2 points de degats, comptes par projectile. */
+/** Reglages de chaque arme. LA source est la fiche data/uranium/guns/<arme>.json (voir GunData) ; les nombres ci-dessous servent de repli si elle manque. Durees en ticks (20 = 1 s) ; un coeur = 2 points de degats, comptes par projectile. */
 public enum Gun {
 	// Degats : volontairement proches d'une epee vanilla. Une arme automatique ne doit pas depasser 30 a 40 points par seconde.
 	//      sons       munition     balles degats projectiles portee | dispersion : hanche, visee, point rouge | cadence, rafale, recul | insertion, reload, reload_empty, une par une
@@ -41,40 +41,51 @@ public enum Gun {
 	/** « automatic » : tire tant que le clic est maintenu. « shells » : rechargement cartouche par cartouche, qu'un tir interrompt. */
 	public final boolean automatic, shells;
 	public final float recoil;
+	/** Fiche JSON : tout ce qui n'a pas de colonne ci-dessus. */
+	public final GunData data;
 	/** Remplis a l'enregistrement, par GunContent. */
 	public SoundEvent fire, reload, reloadEmpty;
 
 	Gun(String id, String ammoId, int magazine, float damage, int pellets, double range, double spreadHip, double spreadAim, double spreadSight, int cooldown, boolean automatic, float recoil, int loadAt, int reloadTicks, int reloadEmptyTicks,
 			boolean shells) {
 		this.id = id;
-		this.ammoId = ammoId;
-		this.magazine = magazine;
-		this.damage = damage;
-		this.pellets = pellets;
-		this.range = range;
-		this.spreadHip = spreadHip;
-		this.spreadAim = spreadAim;
-		this.spreadSight = spreadSight;
-		this.cooldown = cooldown;
-		this.automatic = automatic;
-		this.recoil = recoil;
-		this.loadAt = loadAt;
-		this.reloadTicks = reloadTicks;
-		this.reloadEmptyTicks = reloadEmptyTicks;
-		this.shells = shells;
+		data = GunData.read("guns", id.equals("glock") ? "glock17" : id);
+		this.ammoId = data.text(null, "ammo", ammoId);
+		this.magazine = (int) data.num(null, "magazine", magazine);
+		this.damage = (float) data.num("damage", "base", damage);
+		this.pellets = (int) data.num("damage", "pellets", pellets);
+		this.range = data.num(null, "range", range);
+		this.spreadHip = data.num("spread", "hip", spreadHip);
+		this.spreadAim = data.num("spread", "aim", spreadAim);
+		this.spreadSight = data.num("spread", "sight", spreadSight);
+		this.cooldown = (int) data.num(null, "cooldown", cooldown);
+		this.automatic = data.text(null, "mode", automatic ? "auto" : "semi").equals("auto");
+		this.recoil = (float) data.num("recoil", "vertical", recoil);
+		this.loadAt = (int) data.num("reload", "load_at", loadAt);
+		this.reloadTicks = (int) data.num("reload", "ticks", reloadTicks);
+		this.reloadEmptyTicks = (int) data.num("reload", "empty_ticks", reloadEmptyTicks);
+		this.shells = data.text("reload", "type", shells ? "shells" : "magazine").equals("shells");
 	}
 
 	/** Balles tirees par pression : trois pour la carabine. */
 	public int burst() {
-		return this == FALLOUT_CARBINE || this == ISOTOPE_PISTOL ? 3 : 1;
+		return (int) data.num(null, "burst", this == FALLOUT_CARBINE || this == ISOTOPE_PISTOL ? 3 : 1);
 	}
 
 	/** Lunette : la visee remplit l'ecran. */
 	public boolean scope() {
-		return this == CHERENKOV_RIFLE;
+		return data.flag("aim", "scope", this == CHERENKOV_RIFLE);
 	}
 
+	private Effect effect;
+
 	public Effect effect() {
+		if (effect == null)
+			effect = Effect.valueOf(data.text(null, "effect", defaultEffect().name()).toUpperCase(java.util.Locale.ROOT));
+		return effect;
+	}
+
+	private Effect defaultEffect() {
 		return switch (this) {
 			case CHERENKOV_RIFLE -> Effect.PIERCE;
 			case THORIUM_COIL_GUN -> Effect.CHAIN;
@@ -92,6 +103,10 @@ public enum Gun {
 
 	/** Couleur des effets speciaux. */
 	public int color() {
+		return data.color(null, "color", defaultColor());
+	}
+
+	private int defaultColor() {
 		return switch (this) {
 			case THORIUM_COIL_GUN, CHERENKOV_RIFLE -> 0x5AC8FF;
 			case CORIUM_LAUNCHER -> 0xFF7A18;
@@ -120,11 +135,26 @@ public enum Gun {
 
 	/** Durees de rechargement divisees par ce nombre (l'animation suit). */
 	public double reloadRate() {
-		return this == PIPE_RIFLE ? 1.6 : this == CYCLONE_LMG ? 0.65 : 1;
+		return data.num("reload", "rate", this == PIPE_RIFLE ? 1.6 : this == CYCLONE_LMG ? 0.65 : 1);
 	}
 
 	/** Compatibilite des accessoires. Les points de montage dessines sont dans gun_meshes/mounts.json (tools/atelier/guns.js). */
 	public boolean fits(Attachment a) {
+		if (attachments == null) {
+			attachments = data.list("attachments");
+			if (attachments == null) {
+				attachments = new java.util.HashSet<>();
+				for (Attachment x : Attachment.values())
+					if (defaultFits(x))
+						attachments.add(x.id);
+			}
+		}
+		return attachments.contains(a.id);
+	}
+
+	private java.util.Set<String> attachments;
+
+	private boolean defaultFits(Attachment a) {
 		boolean pump = this == SHOTGUN || this == LEAD_SLINGER || this == BLIGHT_LAUNCHER, optic = switch (this) {
 			case CHERENKOV_RIFLE, CENTRIFUGE_MINIGUN, THORIUM_COIL_GUN, POLONIUM_RAILGUN -> false;
 			default -> true;

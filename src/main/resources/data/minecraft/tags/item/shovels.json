@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "uranium:plutonium_shovel",
     "uranium:radium_shovel",
     "uranium:polonium_shovel",
     "uranium:uranium_shovel"

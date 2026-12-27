@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "efe"
+  ],
+  "key": {
+    "a": "uranium:plasticsheet",
+    "b": "uranium:eternal_escapement",
+    "c": "uranium:deleted_mod_element",
+    "d": "minecraft:chest",
+    "e": "uranium:radiumingot",
+    "f": "uranium:deleted_mod_element"
+  },
+  "result": {
+    "id": "uranium:deleted_mod_element",
+    "count": 1
+  }
+}

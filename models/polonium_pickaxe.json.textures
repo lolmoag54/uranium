@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "polonium_pickaxe",
+        "particle": "polonium_pickaxe"
+      }
+    }
+  }
+}

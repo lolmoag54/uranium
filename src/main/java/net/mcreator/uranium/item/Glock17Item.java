@@ -2,6 +2,7 @@ package net.mcreator.uranium.item;
 
 import java.util.function.Consumer;
 
+import net.mcreator.uranium.GunBehaviors;
 import net.mcreator.uranium.UraniumGuns;
 import net.mcreator.uranium.UraniumMod;
 import net.mcreator.uranium.item.GunContent.Attachment;
@@ -120,7 +121,7 @@ public class Glock17Item extends Item {
 
 	/** Distance a laquelle on entend un tir, en blocs. */
 	public static int noise(ItemStack stack) {
-		return (int) Math.round((Gun.of(stack) == Gun.WHISPER_CARBINE ? 10 : 64) * Attachment.product(stack, a -> a.noise));
+		return (int) Math.round(Gun.of(stack).data.num(null, "noise", Gun.of(stack) == Gun.WHISPER_CARBINE ? 10 : 64) * Attachment.product(stack, a -> a.noise));
 	}
 
 	public static double range(ItemStack stack) {
@@ -287,10 +288,12 @@ public class Glock17Item extends Item {
 		// Au-dela de 1, le volume augmente la portee du son : 4 = 64 blocs, contre 16 avec le silencieux.
 		sound(level, player, Attachment.SILENCER.on(stack) ? GunContent.FIRE_SILENCED : gun.fire, noise(stack) <= 16 ? 0.6f : noise(stack) / 16f, 0.96f + player.getRandom().nextFloat() * 0.08f);
 
-		double spread = spread(stack, player.isUsingItem());
+		boolean aiming = player.isUsingItem(), silenced = Attachment.SILENCER.on(stack);
+		double spread = spread(stack, aiming) * UraniumGuns.bloom(player, gun);
 		boolean isotope = gun == Gun.ISOTOPE_PISTOL || Attachment.ISOTOPE.on(stack);
 		for (int i = 0; i < gun.pellets; i++)
-			UraniumGuns.shoot(level, player, spread, range(stack), damage(stack), gun.effect(), gun.color(), player.isUsingItem(), isotope);
+			UraniumGuns.shoot(level, player, gun, spread, range(stack), damage(stack), aiming, isotope, i == 0 && ammo(stack) % gun.data.tracerEvery == 0, i == 0);
+		UraniumGuns.fired(level, player, gun, aiming, silenced, noise(stack));
 	}
 
 	/** « chained » : cartouche suivante d'un rechargement une par une ; l'arme est deja inclinee, alors que « reload_empty » part du repos. */
@@ -307,6 +310,8 @@ public class Glock17Item extends Item {
 		player.stopUsingItem();
 		play(stack, level, (gun.shells ? !chained : ammo == 0) ? RELOAD_EMPTY : RELOAD, ammo, level.getGameTime() + Math.max(1, Math.round(gun.loadAt / reloadRate(stack))));
 		// Le son dure tout le rechargement, cale sur l'animation.
+		if (!chained)
+			UraniumGuns.reloading(level, player, gun, gun.magazine - ammo);
 		sound(level, player, ammo == 0 ? gun.reloadEmpty : gun.reload, 0.8f, (float) Math.clamp(reloadRate(stack), 0.6, 1.8));
 	}
 
@@ -315,11 +320,14 @@ public class Glock17Item extends Item {
 	public void inventoryTick(ItemStack stack, ServerLevel level, Entity owner, EquipmentSlot slot) {
 		if (slot == EquipmentSlot.MAINHAND && level.getGameTime() % 5 == 0 && owner instanceof ServerPlayer seer && seer.isUsingItem() && Attachment.VITRIFIED.on(stack))
 			UraniumGuns.mark(level, seer);
+		if (slot == EquipmentSlot.MAINHAND && level.getGameTime() % 10 == 0 && owner instanceof ServerPlayer holder)
+			GunBehaviors.tick(level, holder, stack);
+		boolean dash = slot == EquipmentSlot.MAINHAND && owner instanceof ServerPlayer runner && UraniumGuns.startedSprint(runner);
 		long loadAt = data(stack).getLongOr("gunLoad", 0);
 		if (loadAt == 0 || !(owner instanceof Player player))
 			return;
 		int ammo = ammo(stack);
-		if (slot != EquipmentSlot.MAINHAND) {
+		if (slot != EquipmentSlot.MAINHAND || dash && level.getGameTime() < loadAt && Gun.of(stack).data.sprintCancels) { // partir en courant annule aussi
 			play(stack, level, 0, ammo, 0);
 		} else if (level.getGameTime() >= loadAt) {
 			Gun gun = Gun.of(stack);

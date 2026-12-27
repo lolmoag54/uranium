@@ -1,0 +1,18 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "fusion_controller",
+        "particle": "fusion_controller"
+      }
+    },
+    "on": {
+      "name": "on",
+      "map": {
+        "0": "fusion_controller_on",
+        "particle": "fusion_controller_on"
+      }
+    }
+  }
+}

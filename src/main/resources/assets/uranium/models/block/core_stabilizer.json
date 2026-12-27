@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/core_stabilizer",
+  "textures": {
+    "all": "uranium:block/core_stabilizer",
+    "particle": "uranium:block/core_stabilizer",
+    "0": "uranium:block/core_stabilizer"
+  }
+}

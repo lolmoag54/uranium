@@ -132,7 +132,8 @@ public final class UraniumReactor {
 
     // ================================================================== suivi des blocs qui travaillent
     static final Set<String> TRACKED = Set.of("reactor", "turbine_controller", "turbine_condenser", "turbine_power_port", "reactor_alarm", "waste_cask",
-            "decontamination_shower", "vault_controller", "cascade_controller", "foundry_controller", "machine_port"); // les quatre derniers : UraniumMultiblocks
+            "decontamination_shower", "vault_controller", "cascade_controller", "foundry_controller", "machine_port", "fusion_controller", // les cinq derniers : UraniumMultiblocks
+            "coal_generator", "oil_generator", "energy_core", "uplink_pylon", "downlink_pylon"); // UraniumPower
 
     record Pending(Level level, ChunkPos pos) {}
 
@@ -191,6 +192,7 @@ public final class UraniumReactor {
             if (l.getGameTime() % 10 == 0) for (BlockPos p : live(l, "reactor_alarm")) alarmTick(l, p);
             UraniumNuclear.tick(l);
             UraniumMultiblocks.tick(l);
+            UraniumPower.tick(l);
         }
     }
 

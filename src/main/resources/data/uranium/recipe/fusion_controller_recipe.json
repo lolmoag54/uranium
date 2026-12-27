@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "uranium:steel_plate",
+    "b": "uranium:control_unit",
+    "c": "uranium:critical_shard",
+    "d": "uranium:plutoniumingot",
+    "e": "uranium:capacitor"
+  },
+  "result": {
+    "id": "uranium:fusion_controller",
+    "count": 1
+  }
+}

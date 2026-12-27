@@ -1,0 +1,28 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 4,
+    "group": "",
+    "unlockingItems": [
+      "Items.WHEAT"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "Items.WHEAT",
+      "CUSTOM:Yellowcake",
+      "Items.WHEAT",
+      "Items.SUGAR",
+      "Items.EGG",
+      "Items.SUGAR"
+    ],
+    "recipeReturnStack": "CUSTOM:YellowcakeSlice",
+    "name": "yellowcake_slice_recipe",
+    "namespace": "mod"
+  }
+}

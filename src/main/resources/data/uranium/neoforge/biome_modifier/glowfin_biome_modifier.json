@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "plains",
+  "spawners": {
+    "type": "uranium:glowfin",
+    "weight": 8,
+    "minCount": 3,
+    "maxCount": 6
+  }
+}

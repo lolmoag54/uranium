@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "cdc",
+    "ece"
+  ],
+  "key": {
+    "a": "uranium:receiver",
+    "b": "minecraft:glass",
+    "c": "uranium:steel_plate",
+    "d": "uranium:deleted_mod_element",
+    "e": "uranium:lead_plate"
+  },
+  "result": {
+    "id": "uranium:deleted_mod_element",
+    "count": 1
+  }
+}

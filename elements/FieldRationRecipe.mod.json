@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 4,
+    "group": "",
+    "unlockingItems": [
+      "Items.IRON_INGOT"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "Items.IRON_INGOT",
+      "Items.COOKED_BEEF",
+      "Items.IRON_INGOT",
+      "Items.IRON_INGOT",
+      "Items.BAKED_POTATO",
+      "Items.IRON_INGOT",
+      "Items.IRON_INGOT",
+      "Items.WHEAT",
+      "Items.IRON_INGOT"
+    ],
+    "recipeReturnStack": "CUSTOM:FieldRation",
+    "name": "field_ration_recipe",
+    "namespace": "mod"
+  }
+}

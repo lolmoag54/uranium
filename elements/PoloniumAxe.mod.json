@@ -3,12 +3,12 @@
   "_type": "tool",
   "definition": {
     "toolType": "Axe",
-    "renderType": 0,
+    "renderType": 1,
     "blockingRenderType": 0,
     "texture": "polonium_axe",
-    "customModelName": "Normal",
+    "customModelName": "polonium_axe:default",
     "blockingModelName": "Normal blocking",
-    "guiTexture": "",
+    "guiTexture": "polonium_axe",
     "name": "Polonium Axe",
     "rarity": "COMMON",
     "specialInformation": {

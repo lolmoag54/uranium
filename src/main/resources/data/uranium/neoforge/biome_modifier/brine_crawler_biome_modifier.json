@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "plains",
+  "spawners": {
+    "type": "uranium:brine_crawler",
+    "weight": 4,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}

@@ -1,8 +1,6 @@
 package net.mcreator.uranium.procedures;
 
-import net.minecraft.world.entity.Entity;
-
-import net.mcreator.uranium.entity.GlassWidowEntity;
+import net.neoforged.bus.api.Event;
 
 public class GlassWidowAttackStabProcedure {
 	public static boolean execute(Entity entity) {

@@ -1,0 +1,82 @@
+{
+  "ammo": "ammo_762",
+  "magazine": 30,
+  "mode": "burst",
+  "burst": 3,
+  "cooldown": 11,
+  "range": 120,
+  "noise": 64,
+  "damage": {
+    "base": 3.5,
+    "pellets": 1,
+    "head": 1.5,
+    "falloff_start": 0.55,
+    "falloff_min": 0.7,
+    "penetration": 1
+  },
+  "spread": {
+    "hip": 0.04,
+    "aim": 0.004,
+    "sight": 0.002,
+    "bloom": 0.09,
+    "bloom_max": 1,
+    "bloom_decay": 0.1,
+    "move": 0.4,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 0.9,
+    "horizontal": 0.2,
+    "recovery": 0.55
+  },
+  "aim": {
+    "ticks": 4,
+    "zoom": 0.75,
+    "scope": false
+  },
+  "reload": {
+    "type": "magazine",
+    "load_at": 33,
+    "ticks": 46,
+    "empty_ticks": 60,
+    "rate": 1,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "hitscan"
+  },
+  "effect": "none",
+  "color": "#B45CFF",
+  "visual": {
+    "flash": 1,
+    "flash_color": "#ffd28a",
+    "smoke": 1,
+    "tracer": "#ffd08a",
+    "tracer_every": 1,
+    "casing": "ammo_762",
+    "casing_on_reload": false
+  },
+  "sounds": {
+    "fire": "fallout_carbine_fire",
+    "reload": "fallout_carbine_reload",
+    "reload_empty": "fallout_carbine_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "red_dot_sight",
+    "marksman_scope",
+    "vitrified_optic",
+    "muzzle_brake",
+    "long_barrel",
+    "drum_magazine",
+    "vertical_grip",
+    "angled_grip",
+    "heavy_stock",
+    "coolant_module",
+    "isotope_module"
+  ]
+}

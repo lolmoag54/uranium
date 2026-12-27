@@ -66,7 +66,7 @@ import net.minecraft.world.phys.Vec3;
  *  - Horizon Gate : un rectangle complet de Horizon Frames (5 x 7 a l'interieur, 28 blocs) et un clic droit dessus avec la Horizon Key. Le cadre s'allume bloc
  *    par bloc, six eclairs le frappent (Ignition), puis UraniumBossPortal dessine la porte. Elle reste ouverte tant que le cadre est entier, meme apres un
  *    redemarrage (OPENED) ; un second clic la referme. S'il manque des blocs, leurs places brillent.
- *  - Axis, la lame de Ylem : pluie d'etoiles et horizon des evenements (onBlade).
+ *  - Axis, la lame de Ylem : pluie d'etoiles et horizon des evenements ; sa faux (axis_scythe) : moisson et tombes ; l'epee du geant (axis_dawn) : mur de lumiere et boule blanche (onBlade).
  *  - Temple : temple(x, y, z) donne chaque bloc ; la feature « uranium:first_second_terrain » le pose. Arene plate de rayon RADIUS, autel au centre.
  *  - Invocation (Rite) : le germe pose sur l'autel monte, les six piliers s'allument, puis Ylem nait. Tous morts : le germe revient sur l'autel.
  *  - Mort : affaires et experience retournent la d'ou le joueur est parti (regles de UraniumArenas).
@@ -78,7 +78,7 @@ public final class UraniumGenesis {
     static final double RADIUS = 36;
     static final Vec3 CENTER = new Vec3(0.5, FLOOR, 0.5), ENTRY = new Vec3(0.5, FLOOR, 57.5), RIFT = new Vec3(0.5, FLOOR, 65.5);
     static final BlockPos ALTAR = new BlockPos(0, FLOOR, 0);
-    static final String HORIZON = "horizon_key", SEED = "singularity_seed", ALTAR_ID = "genesis_altar", FRAME = "horizon_frame", BLADE = "axis_blade";
+    static final String HORIZON = "horizon_key", SEED = "singularity_seed", ALTAR_ID = "genesis_altar", FRAME = "horizon_frame", BLADE = "axis_blade", SCYTHE = "axis_scythe", DAWN = "axis_dawn";
 
     static Identifier id(String s) { return Identifier.fromNamespaceAndPath(UraniumBosses.MODID, s); }
     static boolean in(Level l) { return l.dimension().equals(KEY); }
@@ -92,13 +92,18 @@ public final class UraniumGenesis {
     }
 
     // ================================================================== essences
-    /** Une essence par joueur present, comme l'arme du boss. */
+    /** Materiau propre a chaque boss, et combien par joueur (2026-12-27). Uriel et Ylem donnent le leur dans leur propre code. */
+    static final Map<String, Map.Entry<String, Integer>> RELIC = Map.of("donar", Map.entry("thunder_coil", 3), "vaelkor", Map.entry("knight_plate", 4), "orlogar", Map.entry("eternal_escapement", 2), "vesper", Map.entry("silent_extract", 3), "rufus", Map.entry("critical_shard", 3));
+
+    /** Une essence par joueur present, comme l'arme du boss, et le materiau du boss. */
     static void essence(UraniumBosses.Fight f) {
         UraniumForge.Kind k = UraniumForge.of(f.b);
         if (k == null || k == UraniumForge.YLEM) return; // Uriel la donne dans UraniumUriel.rewards
         int n = 0;
         for (ServerPlayer p : f.l.players()) if (p.distanceToSqr(f.b) < 80 * 80 && !p.isSpectator()) n++;
         f.loot(k.id + "_essence", Math.max(1, n));
+        Map.Entry<String, Integer> r = RELIC.get(k.id);
+        if (r != null) f.loot(r.getKey(), r.getValue() * Math.max(1, n));
     }
 
     // ================================================================== temple
@@ -370,9 +375,10 @@ public final class UraniumGenesis {
     public static void onBlade(PlayerInteractEvent.RightClickItem e) {
         ItemStack s = e.getItemStack();
         Player p = e.getEntity();
-        if (e.getHand() != InteractionHand.MAIN_HAND || !UraniumBosses.holds(s, BLADE) || p.getCooldowns().isOnCooldown(s)) return;
+        boolean scythe = UraniumBosses.holds(s, SCYTHE), dawn = UraniumBosses.holds(s, DAWN);
+        if (e.getHand() != InteractionHand.MAIN_HAND || !scythe && !dawn && !UraniumBosses.holds(s, BLADE) || p.getCooldowns().isOnCooldown(s)) return;
         boolean hole = p.isSecondaryUseActive();
-        p.getCooldowns().addCooldown(s, hole ? 300 : 120);
+        p.getCooldowns().addCooldown(s, !hole ? 120 : dawn ? 400 : scythe ? 280 : 300);
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         p.swing(InteractionHand.MAIN_HAND);
@@ -380,7 +386,82 @@ public final class UraniumGenesis {
         s.hurtAndBreak(hole ? 4 : 2, p, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
         Vec3 eye = p.getEyePosition(), hit = l.clip(new net.minecraft.world.level.ClipContext(eye, eye.add(p.getLookAngle().scale(32)), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getLocation();
         Vec3 c = new Vec3(hit.x, UraniumBosses.ground(l, hit.x, hit.y, hit.z), hit.z);
-        if (hole) horizon(l, p, c); else stars(l, p, c);
+        if (scythe) { if (hole) graves(l, p, c); else harvest(l, p); }
+        else if (dawn) { if (hole) whiteSphere(l, p); else wall(l, p); }
+        else if (hole) horizon(l, p, c); else stars(l, p, c);
+    }
+
+    static void strike(ServerLevel l, Player p, LivingEntity t, float dmg, Vec3 push) { t.invulnerableTime = 0; UraniumBosses.hurt(l, p, t, dmg, push, 0); }
+
+    /** Faux, clic droit : un tour complet. Chaque cible touchee rend un coeur, six au plus. */
+    static void harvest(ServerLevel l, Player p) {
+        Vec3 c = p.position();
+        for (int i = 0; i < 6; i++) { int k = i; UraniumBosses.later(1 + i, () -> { Vec3 a = c.add(0, 1.1, 0), v = UraniumBosses.dir(p.getYRot() + k * 60).scale(6.2); UraniumBosses.fx(l, UraniumBosses.BEAM, a, v.x, v.y, v.z, 30 << 8 | 4, UraniumYlem.SOUL); }); }
+        UraniumBosses.fx(l, UraniumBosses.RING, c, 1, 7, 1.4, 9, UraniumYlem.SOUL);
+        UraniumBosses.fx(l, UraniumBosses.SHAKE, c, 0.4, 0, 0, 8, 0);
+        UraniumBosses.sound(l, c, "entity.player.attack.sweep", 2, 0.5f);
+        UraniumBosses.sound(l, c, "particle.soul_escape", 3, 0.7f);
+        int n = 0;
+        for (LivingEntity t : UraniumEmpyrean.foes(l, p, new AABB(c, c).inflate(6.5, 3, 6.5))) {
+            Vec3 d = t.position().subtract(c).multiply(1, 0, 1);
+            if (d.length() > 6.5 + t.getBbWidth() / 2) continue;
+            strike(l, p, t, 24, (d.length() < 0.1 ? Vec3.ZERO : d.normalize().scale(0.7)).add(0, 0.3, 0));
+            UraniumBosses.parts(l, net.minecraft.core.particles.ParticleTypes.SOUL, t.position().add(0, t.getBbHeight() * 0.6, 0), 8, 0.4, 0.05);
+            n++;
+        }
+        if (n > 0) p.heal(Math.min(12, n * 2));
+    }
+
+    /** Faux, accroupi : des pics d'os sortent en trois cercles la ou l'on regarde. */
+    static void graves(ServerLevel l, Player p, Vec3 c) {
+        java.util.Set<LivingEntity> once = new java.util.HashSet<>();
+        UraniumBosses.fx(l, UraniumBosses.CIRCLE, c, 6, 0, 0, 14, UraniumYlem.SOUL);
+        UraniumBosses.sound(l, c, "block.bell.use", 3, 0.4f);
+        for (int k = 0; k < 3; k++) {
+            int ring = k;
+            UraniumBosses.later(10 + k * 5, () -> {
+                Random rnd = new Random();
+                int n = ring == 0 ? 1 : ring * 6;
+                for (int i = 0; i < n; i++) { Vec3 q = c.add(UraniumBosses.dir(i * 360f / n + ring * 20).scale(ring * 2.6)), g = new Vec3(q.x, UraniumBosses.ground(l, q.x, q.y, q.z), q.z); UraniumBosses.spike(l, g, Blocks.BONE_BLOCK.defaultBlockState(), 0.8, 2.6 + rnd.nextDouble() * 1.4, rnd.nextDouble() * 6, 0.2, 16, false); UraniumBosses.parts(l, net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, g.add(0, 0.5, 0), 6, 0.4, 0.05); }
+                UraniumBosses.sound(l, c, "entity.evoker_fangs.attack", 2, 0.6f);
+                UraniumBosses.fx(l, UraniumBosses.SHAKE, c, 0.4, 0, 0, 7, 0);
+                for (LivingEntity t : UraniumEmpyrean.foes(l, p, new AABB(c, c).inflate(6.5, 4, 6.5))) if (t.position().subtract(c).horizontalDistance() < 1.4 + ring * 2.6 + t.getBbWidth() / 2 && once.add(t)) strike(l, p, t, 38, new Vec3(0, 0.9, 0));
+            });
+        }
+    }
+
+    /** Epee du geant, clic droit : un mur de lumiere qui s'elargit, aux couleurs de ses six enfants. */
+    static void wall(ServerLevel l, Player p) {
+        Vec3 d = p.getLookAngle(), from = p.getEyePosition().add(0, -0.4, 0), side = d.cross(new Vec3(0, 1, 0)).lengthSqr() < 0.01 ? new Vec3(1, 0, 0) : d.cross(new Vec3(0, 1, 0)).normalize();
+        java.util.Set<LivingEntity> once = new java.util.HashSet<>();
+        UraniumBosses.sound(l, p.position(), "entity.player.attack.sweep", 2, 0.5f);
+        UraniumBosses.sound(l, p.position(), "entity.warden.sonic_boom", 1, 1.5f);
+        for (int i = 0; i < 14; i++) {
+            int k = i;
+            UraniumBosses.later(1 + i, () -> {
+                Vec3 c = from.add(d.scale(1.6 + k * 1.8)), a = c.add(side.scale(1.8 + k * 0.2)), z = c.subtract(side.scale(1.8 + k * 0.2)), v = z.subtract(a);
+                UraniumBosses.fx(l, UraniumBosses.BEAM, a, v.x, v.y, v.z, 22 << 8 | 5, k % 2 == 0 ? 0xFFF3D0 : UraniumYlem.MASKS[k / 2 % 6].color());
+                for (LivingEntity t : UraniumEmpyrean.foes(l, p, new AABB(a, z).inflate(1.5))) if (once.add(t)) strike(l, p, t, 34, new Vec3(d.x * 0.9, 0.3, d.z * 0.9));
+            });
+        }
+    }
+
+    /** Epee du geant, accroupi : la boule blanche d'ou il est ne. Deux secondes a l'abri dedans, puis tout eclate autour. */
+    static void whiteSphere(ServerLevel l, Player p) {
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.RESISTANCE, 50, 4, false, false, true));
+        UraniumBosses.sound(l, p.position(), "block.beacon.activate", 2, 0.6f);
+        for (int i = 0; i < 40; i++) { int k = i; UraniumBosses.later(1 + i, () -> { if (!p.isAlive() || p.level() != l) return; Vec3 o = p.position().add(0, 1.1, 0); double r = 1.4 + k * 0.05; UraniumBosses.fx(l, UraniumBosses.SPHERE, o, r, r, 0, 3, 0xFFF6E0); if (k % 10 == 0) UraniumBosses.fx(l, UraniumBosses.IMPLODE, o, 9, 0, 0, 12, UraniumYlem.MASKS[k / 10 % 6].color()); }); }
+        UraniumBosses.later(42, () -> {
+            if (!p.isAlive() || p.level() != l) return;
+            Vec3 o = p.position().add(0, 1.1, 0);
+            for (int i = 0; i < 6; i++) UraniumBosses.fx(l, UraniumBosses.SPHERE, o, 1, 6 + i, 0, 10 + i * 2, UraniumYlem.MASKS[i].color());
+            UraniumBosses.fx(l, UraniumBosses.FLASH, o, 0.35, 0, 0, 8, 0xFFFFFF);
+            UraniumBosses.fx(l, UraniumBosses.RING, p.position(), 1, 14, 2, 14, 0xFFF3D0);
+            UraniumBosses.fx(l, UraniumBosses.SHAKE, o, 1.1, 0, 0, 14, 0);
+            UraniumBosses.sound(l, o, "entity.generic.explode", 3, 0.6f);
+            UraniumBosses.sound(l, o, "entity.lightning_bolt.thunder", 2, 1.4f);
+            for (LivingEntity t : UraniumEmpyrean.foes(l, p, new AABB(o, o).inflate(10, 6, 10))) { Vec3 d = t.position().subtract(o).multiply(1, 0, 1); if (d.length() < 10 + t.getBbWidth() / 2) strike(l, p, t, 60, (d.length() < 0.1 ? Vec3.ZERO : d.normalize().scale(1.4)).add(0, 0.6, 0)); }
+        });
     }
 
     /** Une etoile par boss, en cercle puis au centre. */
@@ -591,6 +672,7 @@ public final class UraniumGenesis {
             g += ((c >> 8 & 255) / 255f - g) * 0.05f;
             b += ((c & 255) / 255f - b) * 0.05f;
             int st = UraniumYlem.step(ph);
+            if (UraniumYlem.titan(ph)) { power += (1.7f + st * 0.18f - power) * 0.04f; return; } // troisieme vie : tout le ciel brule
             power += ((ph <= 0 ? 0 : (st <= 7 ? 0.35f + st * 0.06f : st == 8 ? 1 : 1.5f) + (ph > 9 ? 0.35f : 0)) - power) * 0.04f;
         }
 
@@ -639,8 +721,8 @@ public final class UraniumGenesis {
             // colonnes de lumiere sur les six piliers : elles brulent quand Ylem porte leur boss
             Mob m = boss();
             int ph = m == null ? 0 : UraniumBosses.phase(m);
-            boolean dead = ph > 9;
-            ph = UraniumYlem.step(ph);
+            boolean titan = UraniumYlem.titan(ph), dead = ph > 9 && !titan;
+            ph = titan ? 9 : UraniumYlem.step(ph);
             for (int i = 0; i < 6; i++) {
                 Vec3 o = pillar(i, CENTER).add(0, 11.8, 0);
                 double on = ph == i + 2 || ph >= 8 ? 1 : ph > i + 2 ? 0.45 : 0.22, h = 10 + 46 * on, f = 0.85 + 0.15 * Math.sin(now * 0.3 + i);
@@ -683,8 +765,10 @@ public final class UraniumGenesis {
 
         /** Barre de vie : neuf segments, un astre par boss repris (fendu en deux dans sa deuxieme vie). */
         static boolean bar(GuiGraphicsExtractor q, Font f, Mob m, UraniumBosses.Client.Seen s, int x, int y) {
-            int real = Mth.clamp(UraniumBosses.phase(m), 1, 18), ph = UraniumYlem.step(real), c = UraniumYlem.hue(real);
-            boolean dead = real > 9;
+            int real = Mth.clamp(UraniumBosses.phase(m), 1, 22), c = UraniumYlem.hue(real);
+            boolean titan = UraniumYlem.titan(real), dead = real > 9 && !titan;
+            int ph = titan ? 9 : UraniumYlem.step(real); // il les a tous repris
+            if (s.atk == UraniumYlem.FEAST) return false;
             boolean dying = s.atk == UraniumYlem.DEATH || s.atk == UraniumYlem.FALL, stun = s.atk == UraniumYlem.STAGGER;
             if (dying && s.since > 40) return false;
             double now = UraniumBosses.Client.clock + UraniumBosses.Client.part();
@@ -698,7 +782,8 @@ public final class UraniumGenesis {
             for (int i = 0; i < 16; i++) { int px = sx + i; if (px >= 0 && px < full) q.fill(x + px, y, x + px + 1, y + 5, (int) (120 * (1 - Math.abs(i - 8) / 8f)) << 24 | 0xFFFFFF); }
             double hit = 1 - (now - s.sumAt) / 5;
             if (hit > 0 && hit <= 1 && full > 0) q.fill(x, y, x + full, y + 5, (int) (120 * hit) << 24 | 0xFFFFFF);
-            for (int i = 1; i < 9; i++) { int px = x + Math.round(182 * UraniumYlem.NEXT[i]); q.fill(px, y - 1, px + 1, y + 6, 0xA0000000); }
+            float[] marks = titan ? UraniumYlem.NEXT_TITAN : UraniumYlem.NEXT;
+            for (int i = 1; i < marks.length - 1; i++) { int px = x + Math.round(182 * marks[i]); q.fill(px, y - 1, px + 1, y + 6, 0xA0000000); }
             int pw = stun ? 91 : (int) (91 * Mth.clamp(UraniumBosses.poise(m) / 100f, 0, 1));
             if (pw > 0) q.fill(x + 91 - pw, y + 10, x + 91 + pw, y + 12, stun ? 0xFFFFF3B0 : 0xFFC0902C);
             for (int i = 0; i < 6; i++) { // eteint, en cours, repris

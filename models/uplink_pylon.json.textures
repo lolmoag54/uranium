@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "uplink_pylon",
+        "particle": "uplink_pylon"
+      }
+    }
+  }
+}

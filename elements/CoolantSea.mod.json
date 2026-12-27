@@ -8,27 +8,27 @@
     "underwaterBlock": "Blocks.GRAVEL",
     "airColor": {
       "value": -10511688,
-      "falpha": 0.0
+      "falpha": 0
     },
     "fogColor": {
       "value": -9787720,
-      "falpha": 0.0
+      "falpha": 0
     },
     "grassColor": {
       "value": -11563144,
-      "falpha": 0.0
+      "falpha": 0
     },
     "foliageColor": {
       "value": -11892112,
-      "falpha": 0.0
+      "falpha": 0
     },
     "waterColor": {
       "value": -15152897,
-      "falpha": 0.0
+      "falpha": 0
     },
     "waterFogColor": {
       "value": -15761488,
-      "falpha": 0.0
+      "falpha": 0
     },
     "ambientSound": "",
     "additionsSound": "",
@@ -36,31 +36,31 @@
     "moodSound": "",
     "moodSoundDelay": 6000,
     "spawnParticles": false,
-    "particlesProbability": 0.0,
-    "rainingPossibility": 0.0,
+    "particlesProbability": 0,
+    "rainingPossibility": 0,
     "temperature": 0.6,
     "spawnBiome": false,
     "spawnInCaves": false,
     "spawnBiomeNether": false,
     "genTemperature": {
-      "min": -2.0,
-      "max": 2.0
+      "min": -2,
+      "max": 2
     },
     "genHumidity": {
-      "min": -2.0,
-      "max": 2.0
+      "min": -2,
+      "max": 2
     },
     "genContinentalness": {
-      "min": -2.0,
+      "min": -2,
       "max": -0.19
     },
     "genErosion": {
-      "min": -2.0,
-      "max": 2.0
+      "min": -2,
+      "max": 2
     },
     "genWeirdness": {
-      "min": -2.0,
-      "max": 2.0
+      "min": -2,
+      "max": 2
     },
     "genDepth": {
       "min": 0.2,
@@ -126,6 +126,27 @@
         "maxGroup": 2,
         "weight": 8,
         "spawnType": "monster"
+      },
+      {
+        "entity": "CUSTOM:IsotopeCarp",
+        "minGroup": 2,
+        "maxGroup": 5,
+        "weight": 22,
+        "spawnType": "waterCreature"
+      },
+      {
+        "entity": "CUSTOM:CoolantLeech",
+        "minGroup": 2,
+        "maxGroup": 4,
+        "weight": 14,
+        "spawnType": "waterCreature"
+      },
+      {
+        "entity": "CUSTOM:SludgeTurtle",
+        "minGroup": 1,
+        "maxGroup": 2,
+        "weight": 6,
+        "spawnType": "waterCreature"
       }
     ]
   }

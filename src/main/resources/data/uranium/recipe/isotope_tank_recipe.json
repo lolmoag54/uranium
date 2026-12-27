@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "efe"
+  ],
+  "key": {
+    "a": "uranium:ordnance_steel",
+    "b": "uranium:rifled_barrel",
+    "c": "uranium:knight_plate",
+    "d": "uranium:eternal_escapement",
+    "e": "uranium:steel_gear",
+    "f": "uranium:deleted_mod_element"
+  },
+  "result": {
+    "id": "uranium:deleted_mod_element",
+    "count": 1
+  }
+}

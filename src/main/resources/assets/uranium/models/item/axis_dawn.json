@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/axis_dawn",
+  "textures": {
+    "0": "uranium:block/axis_dawn",
+    "particle": "uranium:item/axis_dawn"
+  }
+}

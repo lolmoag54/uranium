@@ -1,0 +1,78 @@
+{
+  "ammo": "ammo_9mm",
+  "magazine": 18,
+  "mode": "burst",
+  "burst": 3,
+  "cooldown": 9,
+  "range": 60,
+  "noise": 64,
+  "damage": {
+    "base": 2.6,
+    "pellets": 1,
+    "head": 1.5,
+    "falloff_start": 0.5,
+    "falloff_min": 0.7,
+    "penetration": 0
+  },
+  "spread": {
+    "hip": 0.035,
+    "aim": 0.006,
+    "sight": 0.004,
+    "bloom": 0.1,
+    "bloom_max": 1,
+    "bloom_decay": 0.1,
+    "move": 0.25,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 1.2,
+    "horizontal": 0.3,
+    "recovery": 0.7
+  },
+  "aim": {
+    "ticks": 3,
+    "zoom": 0.75,
+    "scope": false
+  },
+  "reload": {
+    "type": "magazine",
+    "load_at": 27,
+    "ticks": 36,
+    "empty_ticks": 36,
+    "rate": 1,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "hitscan"
+  },
+  "effect": "none",
+  "color": "#B45CFF",
+  "visual": {
+    "flash": 0.8,
+    "flash_color": "#ffd28a",
+    "smoke": 1,
+    "tracer": "#9dff2e",
+    "tracer_every": 1,
+    "casing": "ammo_9mm",
+    "casing_on_reload": false
+  },
+  "sounds": {
+    "fire": "isotope_pistol_fire",
+    "reload": "isotope_pistol_reload",
+    "reload_empty": "isotope_pistol_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "red_dot_sight",
+    "vitrified_optic",
+    "silencer_9mm",
+    "muzzle_brake",
+    "long_barrel",
+    "skeleton_stock",
+    "coolant_module"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/containment_shell",
+  "textures": {
+    "all": "uranium:block/containment_shell",
+    "particle": "uranium:block/containment_shell",
+    "0": "uranium:block/containment_shell"
+  }
+}

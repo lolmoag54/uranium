@@ -3,12 +3,12 @@
   "_type": "tool",
   "definition": {
     "toolType": "Axe",
-    "renderType": 0,
+    "renderType": 1,
     "blockingRenderType": 0,
-    "texture": "40f1a052-2305-41d7-978f-e74e7a6e80b4-removebg-preview",
-    "customModelName": "Normal",
+    "texture": "uranium_axe",
+    "customModelName": "uranium_axe:default",
     "blockingModelName": "Normal blocking",
-    "guiTexture": "",
+    "guiTexture": "uranium_axe",
     "name": "Uranium Axe",
     "rarity": "COMMON",
     "specialInformation": {

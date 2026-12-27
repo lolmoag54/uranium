@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/fusion_magnet",
+  "textures": {
+    "all": "uranium:block/fusion_magnet",
+    "particle": "uranium:block/fusion_magnet",
+    "0": "uranium:block/fusion_magnet"
+  }
+}

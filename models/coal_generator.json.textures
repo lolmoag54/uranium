@@ -1,0 +1,18 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "coal_generator",
+        "particle": "coal_generator"
+      }
+    },
+    "on": {
+      "name": "on",
+      "map": {
+        "0": "coal_generator_on",
+        "particle": "coal_generator_on"
+      }
+    }
+  }
+}
