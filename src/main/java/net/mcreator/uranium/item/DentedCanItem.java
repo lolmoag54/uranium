@@ -1,5 +1,16 @@
 package net.mcreator.uranium.item;
 
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.network.chat.Component;
+
+import java.util.function.Consumer;
+
 public class DentedCanItem extends Item {
 	public DentedCanItem(Item.Properties properties) {
 		super(properties.food((new FoodProperties.Builder()).nutrition(5).saturationModifier(0.3f).build(), Consumables.defaultFood().consumeSeconds(0F).build()).usingConvertsTo(Items.IRON_NUGGET));

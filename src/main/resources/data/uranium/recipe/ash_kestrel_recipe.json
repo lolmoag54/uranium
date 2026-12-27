@@ -11,7 +11,7 @@
     "b": "uranium:eternal_escapement",
     "c": "uranium:steel_plate",
     "d": "uranium:combustion_engine",
-    "e": "uranium:deleted_mod_element"
+    "e": "uranium:vehicle_wheel"
   },
   "result": {
     "id": "uranium:ash_kestrel",

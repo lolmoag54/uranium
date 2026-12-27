@@ -1,12 +1,47 @@
 package net.mcreator.uranium.entity;
 
-import net.minecraft.nbt.Tag;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.neoforged.neoforge.common.NeoForgeMod;
+
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.control.MoveControl;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.Difficulty;
+import net.minecraft.util.Mth;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.resources.Identifier;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.core.registries.BuiltInRegistries;
+
+import net.mcreator.uranium.procedures.TrenchMawRushProcedure;
+import net.mcreator.uranium.procedures.TrenchMawBiteProcedure;
+import net.mcreator.uranium.init.UraniumModEntities;
 
 public class TrenchMawEntity extends Monster {
-
 	public static final EntityDataAccessor<Integer> DATA_attack = SynchedEntityData.defineId(TrenchMawEntity.class, EntityDataSerializers.INT);
-
 	public final AnimationState animationState0 = new AnimationState();
 	public final AnimationState animationState1 = new AnimationState();
 	public final AnimationState animationState2 = new AnimationState();
@@ -15,34 +50,27 @@ public class TrenchMawEntity extends Monster {
 		super(type, world);
 		xpReward = 15;
 		setNoAi(false);
-
 		this.setPathfindingMalus(PathType.WATER, 0);
 		this.moveControl = new MoveControl(this) {
 			@Override
 			public void tick() {
 				if (TrenchMawEntity.this.isInWater())
 					TrenchMawEntity.this.setDeltaMovement(TrenchMawEntity.this.getDeltaMovement().add(0, 0.005, 0));
-
 				if (this.operation == MoveControl.Operation.MOVE_TO && !TrenchMawEntity.this.getNavigation().isDone()) {
 					double dx = this.wantedX - TrenchMawEntity.this.getX();
 					double dy = this.wantedY - TrenchMawEntity.this.getY();
 					double dz = this.wantedZ - TrenchMawEntity.this.getZ();
-
 					float f = (float) (Mth.atan2(dz, dx) * (double) (180 / Math.PI)) - 90;
 					float f1 = (float) (this.speedModifier * TrenchMawEntity.this.getAttribute(Attributes.MOVEMENT_SPEED).getValue());
-
 					TrenchMawEntity.this.setYRot(this.rotlerp(TrenchMawEntity.this.getYRot(), f, 10));
 					TrenchMawEntity.this.yBodyRot = TrenchMawEntity.this.getYRot();
 					TrenchMawEntity.this.yHeadRot = TrenchMawEntity.this.getYRot();
-
 					if (TrenchMawEntity.this.isInWater()) {
 						TrenchMawEntity.this.setSpeed((float) TrenchMawEntity.this.getAttribute(Attributes.MOVEMENT_SPEED).getValue());
-
 						float f2 = -(float) (Mth.atan2(dy, (float) Math.sqrt(dx * dx + dz * dz)) * (180 / Math.PI));
 						f2 = Mth.clamp(Mth.wrapDegrees(f2), -85, 85);
 						TrenchMawEntity.this.setXRot(this.rotlerp(TrenchMawEntity.this.getXRot(), f2, 5));
 						float f3 = Mth.cos(TrenchMawEntity.this.getXRot() * (float) (Math.PI / 180.0));
-
 						TrenchMawEntity.this.setZza(f3 * f1);
 						TrenchMawEntity.this.setYya((float) (f1 * dy));
 					} else {
@@ -55,7 +83,6 @@ public class TrenchMawEntity extends Monster {
 				}
 			}
 		};
-
 	}
 
 	@Override
@@ -72,20 +99,16 @@ public class TrenchMawEntity extends Monster {
 	@Override
 	protected void registerGoals() {
 		super.registerGoals();
-
 		this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.2, true) {
-
 			@Override
 			protected boolean canPerformAttack(LivingEntity entity) {
 				return this.isTimeToAttack() && this.mob.distanceToSqr(entity) < (this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth()) && this.mob.getSensing().hasLineOfSight(entity);
 			}
-
 		});
 		this.targetSelector.addGoal(2, new HurtByTargetGoal(this));
 		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, Player.class, true, false));
 		this.goalSelector.addGoal(4, new RandomSwimmingGoal(this, 1.0, 40));
 		this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
-
 	}
 
 	@Override
@@ -122,7 +145,6 @@ public class TrenchMawEntity extends Monster {
 	@Override
 	public void tick() {
 		super.tick();
-
 		if (this.level().isClientSide()) {
 			this.animationState0.animateWhen(true, this.tickCount);
 			this.animationState1.animateWhen(TrenchMawBiteProcedure.execute(this), this.tickCount);
@@ -177,12 +199,8 @@ public class TrenchMawEntity extends Monster {
 		builder = builder.add(Attributes.ARMOR, 4);
 		builder = builder.add(Attributes.ATTACK_DAMAGE, 7);
 		builder = builder.add(Attributes.FOLLOW_RANGE, 24);
-
 		builder = builder.add(Attributes.STEP_HEIGHT, 1);
-
 		builder = builder.add(NeoForgeMod.SWIM_SPEED, 1.1);
-
 		return builder;
 	}
-
 }

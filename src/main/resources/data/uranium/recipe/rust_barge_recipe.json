@@ -9,12 +9,12 @@
   "key": {
     "a": "uranium:steel_plate",
     "b": "minecraft:chest",
-    "c": "uranium:deleted_mod_element",
+    "c": "uranium:combustion_engine",
     "d": "uranium:lead_plate",
     "e": "uranium:steel"
   },
   "result": {
-    "id": "uranium:deleted_mod_element",
+    "id": "uranium:rust_barge",
     "count": 1
   }
 }

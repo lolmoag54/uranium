@@ -8,27 +8,27 @@
     "underwaterBlock": "CUSTOM:ContaminatedDirt",
     "airColor": {
       "value": -9459536,
-      "falpha": 0
+      "falpha": 0.0
     },
     "fogColor": {
       "value": -9457496,
-      "falpha": 0
+      "falpha": 0.0
     },
     "grassColor": {
       "value": -11563144,
-      "falpha": 0
+      "falpha": 0.0
     },
     "foliageColor": {
       "value": -11892112,
-      "falpha": 0
+      "falpha": 0.0
     },
     "waterColor": {
       "value": -14622480,
-      "falpha": 0
+      "falpha": 0.0
     },
     "waterFogColor": {
       "value": -15163216,
-      "falpha": 0
+      "falpha": 0.0
     },
     "ambientSound": "",
     "additionsSound": "",
@@ -38,30 +38,30 @@
     "spawnParticles": true,
     "particleToSpawn": "GLOW",
     "particlesProbability": 0.08,
-    "rainingPossibility": 0,
+    "rainingPossibility": 0.0,
     "temperature": 0.8,
     "spawnBiome": false,
     "spawnInCaves": false,
     "spawnBiomeNether": false,
     "genTemperature": {
-      "min": -2,
-      "max": 2
+      "min": -2.0,
+      "max": 2.0
     },
     "genHumidity": {
-      "min": -2,
-      "max": 2
+      "min": -2.0,
+      "max": 2.0
     },
     "genContinentalness": {
       "min": -0.19,
       "max": -0.1
     },
     "genErosion": {
-      "min": -2,
-      "max": 2
+      "min": -2.0,
+      "max": 2.0
     },
     "genWeirdness": {
-      "min": -2,
-      "max": 2
+      "min": -2.0,
+      "max": 2.0
     },
     "genDepth": {
       "min": 0.2,

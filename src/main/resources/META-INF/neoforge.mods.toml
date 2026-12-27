@@ -1,14 +1,16 @@
 modLoader="javafml"
 loaderVersion="[4,)"
-license="Not specified"
+license="GNU General Public License version 3 (GPLv3)"
 
 [[mods]]
 modId="uranium"
-version="0.1.1"
-displayName="uranium"
+version="0.2.1"
+displayName="radiocraftica"
 displayURL="https://mcreator.net"
+logoFile="logo.png"
 credits="Created using mod maker MCreator - https://mcreator.net/about"
-authors="moddeurs"
+authors="radioteam"
+description="RadioCraftica is a nuclear industry mod for Minecraft. You start with raw ore and end up running a reactor, enriching uranium, reprocessing spent fuel \u2014 and trying not to irradiate yourself doing it.  The chain. Seven tech tiers unlock in order through an in-game tech tree: Metals, Thorium, Uranium, Plastics, Radium, Polonium, Plutonium. You can't skip ahead, and you wouldn't want to \u2014 every step has its own machines, recipes and headaches. Crush ore into yellowcake, turn it into hexafluoride, centrifuge it into U-235 and U-238, press fuel pellets, build rods. From there, plastic made from oil sands gives you a hazmat suit and a Geiger counter, bismuth gets irradiated into polonium, and spent fuel goes through PUREX reprocessing into MOX fuel that boosts your reactor.  Machines and power. Around twenty FE-powered machines plus the Shaper, a 5\u00D75 crafting station that builds the rest of them. Solar panels, wind turbines and batteries keep things running. The reactor is the star: control rod depth, heat, water cooling, and a very real chance of meltdown if you get careless.  Radiation. Radioactive items in your inventory slowly dose you. The meter goes to 1000, and the symptoms get ugly fast. Build a hazmat suit, carry a Geiger counter.  The Wasteland. A full post-nuclear dimension with 11 biomes, 15 structures (a randomly generated Dead City, a melted reactor, a sunken submarine, fallout shelters\u2026), and 40 creatures \u2014 Isotope Hounds, Lost Liquidators, the Elephant's Foot, rideable Ashmane horses, Lead Golems that protect you, and a hen that lays raw uranium.  Six bosses. Vaelkor, Donar, Orlogar, Vesper, Rufus the Demon Core and Uriel the First Light. Multi-phase fights with telegraphed attacks, stagger mechanics, arenas, cutscenes, original music and unique loot. Health scales with party size.  The rest. A storage network with autocrafting, 13 guns with their own ammo and magazines, tiered armor and tools, waystones, enchantments."
 
 # Start of user code block mod configuration
 # End of user code block mod configuration

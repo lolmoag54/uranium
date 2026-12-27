@@ -2,8 +2,8 @@
   "replace": false,
   "values": [
     "uranium:refrigerant_line_nswd",
-    "uranium:zicron_ore",
     "uranium:refrigerant_line_ed",
+    "uranium:zicron_ore",
     "uranium:coolantpipelt",
     "uranium:steamcracker",
     "uranium:coolantpipelcc",

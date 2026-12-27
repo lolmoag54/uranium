@@ -10,11 +10,11 @@
     "a": "uranium:steel",
     "b": "uranium:radiumingot",
     "c": "uranium:lingotdeplomb",
-    "d": "uranium:deleted_mod_element",
+    "d": "uranium:coal_generator",
     "e": "uranium:electric_motor"
   },
   "result": {
-    "id": "uranium:deleted_mod_element",
+    "id": "uranium:oil_generator",
     "count": 1
   }
 }

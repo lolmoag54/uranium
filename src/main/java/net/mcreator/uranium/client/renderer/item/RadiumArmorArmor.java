@@ -1,15 +1,31 @@
 package net.mcreator.uranium.client.renderer.item;
 
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.api.distmarker.Dist;
+
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.resources.model.EquipmentClientInfo;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.Model;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.Minecraft;
+
+import net.mcreator.uranium.init.UraniumModItems;
+import net.mcreator.uranium.client.model.ModelRadiumArmor;
+
+import java.util.Map;
+import java.util.Collections;
 
 @EventBusSubscriber(Dist.CLIENT)
 public class RadiumArmorArmor {
-
 	@SubscribeEvent
 	public static void registerItemExtensions(RegisterClientExtensionsEvent event) {
 		event.registerItem(new IClientItemExtensions() {
 			private final Identifier armorTexture = Identifier.parse("uranium:textures/entities/radium_armor.png");
-
 			private HumanoidModel<?> armorModel = null;
 
 			@Override
@@ -29,10 +45,8 @@ public class RadiumArmorArmor {
 				return armorTexture;
 			}
 		}, UraniumModItems.RADIUM_ARMOR_HELMET.get());
-
 		event.registerItem(new IClientItemExtensions() {
 			private final Identifier armorTexture = Identifier.parse("uranium:textures/entities/radium_armor.png");
-
 			private HumanoidModel<?> armorModel = null;
 
 			@Override
@@ -51,10 +65,8 @@ public class RadiumArmorArmor {
 				return armorTexture;
 			}
 		}, UraniumModItems.RADIUM_ARMOR_CHESTPLATE.get());
-
 		event.registerItem(new IClientItemExtensions() {
 			private final Identifier armorTexture = Identifier.parse("uranium:textures/entities/radium_armor.png");
-
 			private HumanoidModel<?> armorModel = null;
 
 			@Override
@@ -74,10 +86,8 @@ public class RadiumArmorArmor {
 				return armorTexture;
 			}
 		}, UraniumModItems.RADIUM_ARMOR_LEGGINGS.get());
-
 		event.registerItem(new IClientItemExtensions() {
 			private final Identifier armorTexture = Identifier.parse("uranium:textures/entities/radium_armor.png");
-
 			private HumanoidModel<?> armorModel = null;
 
 			@Override
@@ -98,5 +108,4 @@ public class RadiumArmorArmor {
 			}
 		}, UraniumModItems.RADIUM_ARMOR_BOOTS.get());
 	}
-
 }

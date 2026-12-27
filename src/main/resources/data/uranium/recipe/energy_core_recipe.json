@@ -10,11 +10,11 @@
     "a": "uranium:plutoniumingot",
     "b": "uranium:capacitor",
     "c": "uranium:grossebatterie",
-    "d": "uranium:deleted_mod_element",
+    "d": "uranium:containment_shell",
     "e": "uranium:control_unit"
   },
   "result": {
-    "id": "uranium:deleted_mod_element",
+    "id": "uranium:energy_core",
     "count": 1
   }
 }

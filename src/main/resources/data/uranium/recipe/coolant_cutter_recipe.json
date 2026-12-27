@@ -10,11 +10,11 @@
     "a": "uranium:receiver",
     "b": "minecraft:glass",
     "c": "uranium:steel_plate",
-    "d": "uranium:deleted_mod_element",
+    "d": "uranium:combustion_engine",
     "e": "uranium:lead_plate"
   },
   "result": {
-    "id": "uranium:deleted_mod_element",
+    "id": "uranium:coolant_cutter",
     "count": 1
   }
 }

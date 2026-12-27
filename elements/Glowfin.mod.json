@@ -16,10 +16,10 @@
       "fixedValue": false
     },
     "visualScale": {
-      "fixedValue": 1
+      "fixedValue": 1.0
     },
     "boundingBoxScale": {
-      "fixedValue": 1
+      "fixedValue": 1.0
     },
     "modelLayers": [
       {
@@ -32,23 +32,23 @@
     "animations": [
       {
         "animation": "CUSTOM:GlowfinAnimation.swim",
-        "speed": 1,
+        "speed": 1.0,
         "walking": false,
-        "amplitude": 1
+        "amplitude": 1.0
       }
     ],
     "modelWidth": 0.5,
     "modelHeight": 0.4,
     "modelShadowSize": 0.2,
-    "mountedYOffset": 0,
+    "mountedYOffset": 0.0,
     "hasSpawnEgg": true,
     "spawnEggBaseColor": {
       "value": -1,
-      "falpha": 0
+      "falpha": 0.0
     },
     "spawnEggDotColor": {
       "value": -1,
-      "falpha": 0
+      "falpha": 0.0
     },
     "spawnEggTexture": "glowfin_spawn_egg",
     "creativeTabs": [
@@ -66,11 +66,11 @@
     "mobBehaviourType": "Creature",
     "mobCreatureType": "UNDEFINED",
     "attackStrength": 1,
-    "attackKnockback": 0,
-    "knockbackResistance": 0,
-    "movementSpeed": 1,
-    "stepHeight": 1,
-    "armorBaseValue": 0,
+    "attackKnockback": 0.0,
+    "knockbackResistance": 0.0,
+    "movementSpeed": 1.0,
+    "stepHeight": 1.0,
+    "armorBaseValue": 0.0,
     "trackingRange": 64,
     "followRange": 14,
     "health": 4,
@@ -127,7 +127,7 @@
     "rangedAttackItem": "",
     "rangedItemType": "Default item",
     "rangedAttackInterval": 20,
-    "rangedAttackRadius": 10,
+    "rangedAttackRadius": 10.0,
     "spawnThisMob": true,
     "doesDespawnWhenIdle": true,
     "spawningProbability": 8,
@@ -150,7 +150,7 @@
     "sensitiveToVibration": false,
     "vibrationalEvents": [],
     "vibrationSensitivityRadius": {
-      "fixedValue": 7
+      "fixedValue": 7.0
     }
   }
 }

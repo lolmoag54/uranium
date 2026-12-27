@@ -17,7 +17,7 @@
     "stackSize": 1,
     "enchantability": 0,
     "useDuration": 0,
-    "toolType": 1,
+    "toolType": 1.0,
     "damageCount": 0,
     "recipeRemainder": "",
     "destroyAnyBlock": false,
@@ -27,7 +27,7 @@
     "stayInGridWhenCrafting": false,
     "damageOnCrafting": false,
     "enableMeleeDamage": false,
-    "damageVsEntity": 4,
+    "damageVsEntity": 4.0,
     "attackSpeed": 1.2,
     "specialInformation": {
       "fixedValue": [

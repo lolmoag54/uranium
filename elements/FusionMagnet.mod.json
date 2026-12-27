@@ -19,7 +19,7 @@
     "itemTexture": "",
     "particleTexture": "",
     "blockSetType": "OAK",
-    "leavesParticleChance": 0,
+    "leavesParticleChance": 0.0,
     "tintType": "No tint",
     "isItemTinted": false,
     "hasTransparency": true,
@@ -28,12 +28,12 @@
     "disableOffset": false,
     "boundingBoxes": [
       {
-        "mx": 0,
-        "my": 0,
-        "mz": 0,
-        "Mx": 16,
-        "My": 16,
-        "Mz": 16,
+        "mx": 0.0,
+        "my": 0.0,
+        "mz": 0.0,
+        "Mx": 16.0,
+        "My": 16.0,
+        "Mz": 16.0,
         "subtract": false
       }
     ],
@@ -44,8 +44,8 @@
         "41 of them hold the plasma of a fusion reactor."
       ]
     },
-    "hardness": 5,
-    "resistance": 60,
+    "hardness": 5.0,
+    "resistance": 60.0,
     "hasGravity": false,
     "isWaterloggable": false,
     "hasBlockItem": true,
@@ -62,7 +62,7 @@
     "xpAmountMax": 0,
     "useLootTableForDrops": false,
     "requiresCorrectTool": true,
-    "enchantPowerBonus": 0,
+    "enchantPowerBonus": 0.0,
     "plantsGrowOn": false,
     "canRedstoneConnect": false,
     "hasCustomOpacity": true,
@@ -72,7 +72,7 @@
     "isReplaceable": false,
     "canProvidePower": false,
     "emittedRedstonePower": {
-      "fixedValue": 15
+      "fixedValue": 15.0
     },
     "colorOnMap": "DEFAULT",
     "noteBlockInstrument": "harp",
@@ -85,8 +85,8 @@
     "fireSpreadSpeed": 0,
     "isLadder": false,
     "slipperiness": 0.6,
-    "speedFactor": 1,
-    "jumpFactor": 1,
+    "speedFactor": 1.0,
+    "jumpFactor": 1.0,
     "reactionToPushing": "NORMAL",
     "isNotColidable": false,
     "soundOnStep": "METAL",
@@ -97,7 +97,7 @@
     "placeSound": "",
     "stepSound": "",
     "luminance": {
-      "fixedValue": 4
+      "fixedValue": 4.0
     },
     "unbreakable": false,
     "vanillaToolTier": "IRON",
@@ -105,7 +105,7 @@
     "sensitiveToVibration": false,
     "vibrationalEvents": [],
     "vibrationSensitivityRadius": {
-      "fixedValue": 7
+      "fixedValue": 7.0
     },
     "hasInventory": false,
     "guiBoundTo": "",

@@ -1,46 +1,68 @@
 package net.mcreator.uranium.entity;
 
-import net.minecraft.nbt.Tag;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.neoforged.neoforge.common.NeoForgeMod;
+
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
+import net.minecraft.world.entity.ai.goal.PanicGoal;
+import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
+import net.minecraft.world.entity.ai.control.MoveControl;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.util.Mth;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.resources.Identifier;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.core.registries.BuiltInRegistries;
+
+import net.mcreator.uranium.init.UraniumModEntities;
 
 public class GlowfinEntity extends PathfinderMob {
-
 	public static final EntityDataAccessor<Integer> DATA_attack = SynchedEntityData.defineId(GlowfinEntity.class, EntityDataSerializers.INT);
-
 	public final AnimationState animationState0 = new AnimationState();
 
 	public GlowfinEntity(EntityType<GlowfinEntity> type, Level world) {
 		super(type, world);
 		xpReward = 1;
 		setNoAi(false);
-
 		this.setPathfindingMalus(PathType.WATER, 0);
 		this.moveControl = new MoveControl(this) {
 			@Override
 			public void tick() {
 				if (GlowfinEntity.this.isInWater())
 					GlowfinEntity.this.setDeltaMovement(GlowfinEntity.this.getDeltaMovement().add(0, 0.005, 0));
-
 				if (this.operation == MoveControl.Operation.MOVE_TO && !GlowfinEntity.this.getNavigation().isDone()) {
 					double dx = this.wantedX - GlowfinEntity.this.getX();
 					double dy = this.wantedY - GlowfinEntity.this.getY();
 					double dz = this.wantedZ - GlowfinEntity.this.getZ();
-
 					float f = (float) (Mth.atan2(dz, dx) * (double) (180 / Math.PI)) - 90;
 					float f1 = (float) (this.speedModifier * GlowfinEntity.this.getAttribute(Attributes.MOVEMENT_SPEED).getValue());
-
 					GlowfinEntity.this.setYRot(this.rotlerp(GlowfinEntity.this.getYRot(), f, 10));
 					GlowfinEntity.this.yBodyRot = GlowfinEntity.this.getYRot();
 					GlowfinEntity.this.yHeadRot = GlowfinEntity.this.getYRot();
-
 					if (GlowfinEntity.this.isInWater()) {
 						GlowfinEntity.this.setSpeed((float) GlowfinEntity.this.getAttribute(Attributes.MOVEMENT_SPEED).getValue());
-
 						float f2 = -(float) (Mth.atan2(dy, (float) Math.sqrt(dx * dx + dz * dz)) * (180 / Math.PI));
 						f2 = Mth.clamp(Mth.wrapDegrees(f2), -85, 85);
 						GlowfinEntity.this.setXRot(this.rotlerp(GlowfinEntity.this.getXRot(), f2, 5));
 						float f3 = Mth.cos(GlowfinEntity.this.getXRot() * (float) (Math.PI / 180.0));
-
 						GlowfinEntity.this.setZza(f3 * f1);
 						GlowfinEntity.this.setYya((float) (f1 * dy));
 					} else {
@@ -53,7 +75,6 @@ public class GlowfinEntity extends PathfinderMob {
 				}
 			}
 		};
-
 	}
 
 	@Override
@@ -70,11 +91,9 @@ public class GlowfinEntity extends PathfinderMob {
 	@Override
 	protected void registerGoals() {
 		super.registerGoals();
-
 		this.goalSelector.addGoal(1, new PanicGoal(this, 2));
 		this.goalSelector.addGoal(2, new AvoidEntityGoal<>(this, Player.class, (float) 6, 1.4, 1.8));
 		this.goalSelector.addGoal(3, new RandomSwimmingGoal(this, 1.0, 40));
-
 	}
 
 	@Override
@@ -111,7 +130,6 @@ public class GlowfinEntity extends PathfinderMob {
 	@Override
 	public void tick() {
 		super.tick();
-
 		if (this.level().isClientSide()) {
 			this.animationState0.animateWhen(true, this.tickCount);
 		}
@@ -159,12 +177,8 @@ public class GlowfinEntity extends PathfinderMob {
 		builder = builder.add(Attributes.ARMOR, 0);
 		builder = builder.add(Attributes.ATTACK_DAMAGE, 1);
 		builder = builder.add(Attributes.FOLLOW_RANGE, 14);
-
 		builder = builder.add(Attributes.STEP_HEIGHT, 1);
-
 		builder = builder.add(NeoForgeMod.SWIM_SPEED, 1);
-
 		return builder;
 	}
-
 }

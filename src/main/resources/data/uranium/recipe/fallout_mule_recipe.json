@@ -9,13 +9,13 @@
   "key": {
     "a": "uranium:plasticsheet",
     "b": "uranium:eternal_escapement",
-    "c": "uranium:deleted_mod_element",
+    "c": "uranium:combustion_engine",
     "d": "minecraft:chest",
     "e": "uranium:radiumingot",
-    "f": "uranium:deleted_mod_element"
+    "f": "uranium:vehicle_wheel"
   },
   "result": {
-    "id": "uranium:deleted_mod_element",
+    "id": "uranium:fallout_mule",
     "count": 1
   }
 }

@@ -9,12 +9,12 @@
   "key": {
     "a": "uranium:trinitite",
     "b": "uranium:plutoniumingot",
-    "c": "uranium:deleted_mod_element",
+    "c": "uranium:fluid_cell_64k",
     "d": "uranium:motherboard",
     "e": "uranium:steel"
   },
   "result": {
-    "id": "uranium:deleted_mod_element",
+    "id": "uranium:fluid_cell_256k",
     "count": 1
   }
 }

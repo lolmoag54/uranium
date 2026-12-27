@@ -1,5 +1,28 @@
 package net.mcreator.uranium.item;
 
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.tags.TagKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.Identifier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
+
+import net.mcreator.uranium.procedures.EnricheduraniumarmorArmorEvenementDeTickDuPlastronProcedure;
+import net.mcreator.uranium.procedures.EnricheduraniumarmorArmorEvenementDeTickDuCasqueProcedure;
+import net.mcreator.uranium.procedures.EnricheduraniumarmorArmorEvenementDeTickDesJambieresProcedure;
+import net.mcreator.uranium.procedures.EnricheduraniumarmorArmorEvenementDeTickDesBottesProcedure;
+
+import javax.annotation.Nullable;
+
 import java.util.Map;
 
 public abstract class Enriched_uranium_armorArmorItem extends Item {

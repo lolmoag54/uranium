@@ -3,8 +3,8 @@
   "category": "food",
   "experience": 0.35,
   "cookingtime": 200,
-  "ingredient": "uranium:deleted_mod_element",
+  "ingredient": "uranium:irradiated_fillet",
   "result": {
-    "id": "uranium:deleted_mod_element"
+    "id": "uranium:seared_fillet"
   }
 }

@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "uranium:deleted_mod_element_chestplate"
+      "id": "uranium:plutonium_armor_chestplate"
     },
     "title": {
       "translate": "advancements.adv_plutonium_armor.title"
@@ -20,7 +20,7 @@
       "conditions": {
         "items": [
           {
-            "items": "uranium:deleted_mod_element_chestplate",
+            "items": "uranium:plutonium_armor_chestplate",
             "count": {
               "min": 1,
               "max": 64

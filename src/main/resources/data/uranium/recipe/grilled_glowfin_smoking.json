@@ -3,7 +3,7 @@
   "category": "food",
   "experience": 0.35,
   "cookingtime": 100,
-  "ingredient": "uranium:deleted_mod_element",
+  "ingredient": "uranium:raw_glowfin",
   "result": {
     "id": "uranium:grilled_glowfin"
   }

@@ -12,10 +12,10 @@
     "c": "uranium:knight_plate",
     "d": "uranium:eternal_escapement",
     "e": "uranium:steel_gear",
-    "f": "uranium:deleted_mod_element"
+    "f": "uranium:combustion_engine"
   },
   "result": {
-    "id": "uranium:deleted_mod_element",
+    "id": "uranium:isotope_tank",
     "count": 1
   }
 }
