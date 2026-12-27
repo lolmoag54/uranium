@@ -85,14 +85,14 @@
   "sidearm": true,
   "style": "pistol",
   "view": {
-    "texture": "gunsmith2",
+    "texture": "armes",
     "sight_y": 5.1,
     "mount_y": 0.95,
-    "mount_z": -4.5,
-    "aim_z": 0.2,
-    "mid_z": 0.41875,
-    "menu_z": -0.127,
+    "mount_z": -2,
+    "aim_z": 0.1,
+    "mid_z": 0.25,
+    "menu_z": -0.37,
     "arm": 1,
-    "hip": 0.38462
+    "back": 13
   }
 }

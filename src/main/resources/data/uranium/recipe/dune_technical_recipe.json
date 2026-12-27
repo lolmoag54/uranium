@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ab ",
+    "cdc",
+    "efe"
+  ],
+  "key": {
+    "a": "minecraft:glass",
+    "b": "uranium:receiver",
+    "c": "uranium:steel_plate",
+    "d": "uranium:combustion_engine",
+    "e": "uranium:vehicle_wheel",
+    "f": "uranium:steel_gear"
+  },
+  "result": {
+    "id": "uranium:dune_technical",
+    "count": 1
+  }
+}

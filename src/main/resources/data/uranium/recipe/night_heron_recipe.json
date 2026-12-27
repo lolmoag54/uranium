@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bcb",
+    "ded"
+  ],
+  "key": {
+    "a": "uranium:electric_motor",
+    "b": "uranium:steel_plate",
+    "c": "uranium:combustion_engine",
+    "d": "uranium:radiumingot",
+    "e": "uranium:receiver"
+  },
+  "result": {
+    "id": "uranium:night_heron",
+    "count": 1
+  }
+}

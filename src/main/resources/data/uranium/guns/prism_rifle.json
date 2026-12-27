@@ -79,5 +79,16 @@
     "tactical_stock",
     "laser_grip",
     "overclock_module"
-  ]
+  ],
+  "view": {
+    "texture": "armes",
+    "sight_y": 7.2,
+    "mount_y": 3.05,
+    "mount_z": -4.5,
+    "aim_z": 0.2,
+    "mid_z": -0.05156,
+    "menu_z": -2.18575,
+    "arm": 2.5,
+    "back": 28.35
+  }
 }

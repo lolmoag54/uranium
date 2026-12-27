@@ -12,7 +12,7 @@
     "name": "Lead Badger",
     "rarity": "RARE",
     "creativeTabs": [
-      "CUSTOM:Uraniumcreativetab"
+      "CUSTOM:Vehiclescreativetab"
     ],
     "stackSize": 1,
     "enchantability": 0,

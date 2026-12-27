@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bcd",
+    "efe"
+  ],
+  "key": {
+    "a": "uranium:rifled_barrel",
+    "b": "uranium:enricheduranium",
+    "c": "uranium:combustion_engine",
+    "d": "uranium:circuit_board",
+    "e": "uranium:steel_gear",
+    "f": "uranium:steel_plate"
+  },
+  "result": {
+    "id": "uranium:needle_aa",
+    "count": 1
+  }
+}

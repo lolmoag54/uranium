@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "ded",
+    "fgf"
+  ],
+  "key": {
+    "a": "uranium:rifled_barrel",
+    "b": "uranium:precision_optics",
+    "c": "uranium:receiver",
+    "d": "uranium:enricheduranium",
+    "e": "uranium:combustion_engine",
+    "f": "uranium:steel_gear",
+    "g": "uranium:steel_plate"
+  },
+  "result": {
+    "id": "uranium:warden_ifv",
+    "count": 1
+  }
+}

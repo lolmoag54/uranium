@@ -12,7 +12,7 @@
     "name": "Roentgen Carrier",
     "rarity": "RARE",
     "creativeTabs": [
-      "CUSTOM:Uraniumcreativetab"
+      "CUSTOM:Vehiclescreativetab"
     ],
     "stackSize": 1,
     "enchantability": 0,

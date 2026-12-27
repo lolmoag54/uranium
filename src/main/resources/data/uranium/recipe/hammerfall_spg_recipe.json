@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abb",
+    "cdc",
+    "efe"
+  ],
+  "key": {
+    "a": "uranium:ordnance_steel",
+    "b": "uranium:rifled_barrel",
+    "c": "uranium:radiumingot",
+    "d": "uranium:combustion_engine",
+    "e": "uranium:steel_gear",
+    "f": "uranium:hydraulic_piston"
+  },
+  "result": {
+    "id": "uranium:hammerfall_spg",
+    "count": 1
+  }
+}

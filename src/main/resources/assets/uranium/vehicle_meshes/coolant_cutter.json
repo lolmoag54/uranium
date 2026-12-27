@@ -1,0 +1,1 @@
+{"paint":"naval","exhaust":[0,0.5,-2.7],"mount":[1.62,1.62,1.35],"bones":{"hull":["",0,0,0],"turret":["hull",0,17,-26],"gun":["turret",0,26,-26],"rudder":["hull",0,4,40]}}

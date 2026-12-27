@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "efe"
+  ],
+  "key": {
+    "a": "uranium:knight_plate",
+    "b": "uranium:rifled_barrel",
+    "c": "uranium:radiumingot",
+    "d": "uranium:combustion_engine",
+    "e": "uranium:steel_gear",
+    "f": "uranium:lead_plate"
+  },
+  "result": {
+    "id": "uranium:bastion_mbt",
+    "count": 1
+  }
+}

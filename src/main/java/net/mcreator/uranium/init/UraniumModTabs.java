@@ -47,35 +47,6 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.ENRICHED_URANIUM_ARMOR_ARMOR_CHESTPLATE.get());
 				tabData.accept(UraniumModItems.ENRICHED_URANIUM_ARMOR_ARMOR_LEGGINGS.get());
 				tabData.accept(UraniumModItems.ENRICHED_URANIUM_ARMOR_ARMOR_BOOTS.get());
-				tabData.accept(UraniumModItems.THORN_DRIFTER.get());
-				tabData.accept(UraniumModItems.CINDER_WASP.get());
-				tabData.accept(UraniumModItems.GLOW_HORNET.get());
-				tabData.accept(UraniumModItems.MARSH_LANDER.get());
-				tabData.accept(UraniumModItems.FALLOUT_HOVER.get());
-				tabData.accept(UraniumModItems.IODINE_GUNBOAT.get());
-				tabData.accept(UraniumModItems.RAD_SKIFF.get());
-				tabData.accept(UraniumModItems.CHERENKOV_HEAVY.get());
-				tabData.accept(UraniumModItems.MORTAR_MOLE.get());
-				tabData.accept(UraniumModItems.HAIL_SPITTER.get());
-				tabData.accept(UraniumModItems.TRINITITE_IFV.get());
-				tabData.accept(UraniumModItems.ROENTGEN_CARRIER.get());
-				tabData.accept(UraniumModItems.GAMMA_SCOUT.get());
-				tabData.accept(UraniumModItems.SLUDGE_TANKER.get());
-				tabData.accept(UraniumModItems.SCRAP_TECHNICAL.get());
-				tabData.accept(UraniumModItems.ASH_JACKAL.get());
-				tabData.accept(UraniumModItems.BREAKER_TANK.get());
-				tabData.accept(UraniumModItems.TANK_SHELL.get());
-				tabData.accept(UraniumModItems.COOLANT_CUTTER.get());
-				tabData.accept(UraniumModItems.DUST_RUNNER.get());
-				tabData.accept(UraniumModItems.ASH_KESTREL.get());
-				tabData.accept(UraniumModItems.ASH_HAULER.get());
-				tabData.accept(UraniumModItems.COMBUSTION_ENGINE.get());
-				tabData.accept(UraniumModItems.ISOTOPE_TANK.get());
-				tabData.accept(UraniumModItems.RUST_BARGE.get());
-				tabData.accept(UraniumModItems.FALLOUT_MULE.get());
-				tabData.accept(UraniumModItems.JERRYCAN.get());
-				tabData.accept(UraniumModItems.VEHICLE_WHEEL.get());
-				tabData.accept(UraniumModItems.LEAD_BADGER.get());
 			}).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> METALSCREATIVETAB = REGISTRY.register("metalscreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.metalscreativetab")).icon(() -> new ItemStack(UraniumModItems.CIRCUIT_BOARD.get())).displayItems((parameters, tabData) -> {
@@ -481,6 +452,67 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.CRUCIBLE_HEART.get());
 				tabData.accept(UraniumModItems.MATRIARCH_SPORE.get());
 			}).withTabsBefore(WASTELANDCREATIVETAB.getId()).build());
+	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> VEHICLESCREATIVETAB = REGISTRY.register("vehiclescreativetab",
+			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.vehiclescreativetab")).icon(() -> new ItemStack(UraniumModItems.DUST_RUNNER.get())).displayItems((parameters, tabData) -> {
+				tabData.accept(UraniumModItems.DUST_RUNNER.get());
+				tabData.accept(UraniumModItems.ASH_HAULER.get());
+				tabData.accept(UraniumModItems.LEAD_BADGER.get());
+				tabData.accept(UraniumModItems.ISOTOPE_TANK.get());
+				tabData.accept(UraniumModItems.BREAKER_TANK.get());
+				tabData.accept(UraniumModItems.COOLANT_CUTTER.get());
+				tabData.accept(UraniumModItems.RUST_BARGE.get());
+				tabData.accept(UraniumModItems.ASH_KESTREL.get());
+				tabData.accept(UraniumModItems.FALLOUT_MULE.get());
+				tabData.accept(UraniumModItems.ASH_JACKAL.get());
+				tabData.accept(UraniumModItems.SCRAP_TECHNICAL.get());
+				tabData.accept(UraniumModItems.SLUDGE_TANKER.get());
+				tabData.accept(UraniumModItems.GAMMA_SCOUT.get());
+				tabData.accept(UraniumModItems.ROENTGEN_CARRIER.get());
+				tabData.accept(UraniumModItems.TRINITITE_IFV.get());
+				tabData.accept(UraniumModItems.HAIL_SPITTER.get());
+				tabData.accept(UraniumModItems.MORTAR_MOLE.get());
+				tabData.accept(UraniumModItems.CHERENKOV_HEAVY.get());
+				tabData.accept(UraniumModItems.RAD_SKIFF.get());
+				tabData.accept(UraniumModItems.IODINE_GUNBOAT.get());
+				tabData.accept(UraniumModItems.FALLOUT_HOVER.get());
+				tabData.accept(UraniumModItems.MARSH_LANDER.get());
+				tabData.accept(UraniumModItems.GLOW_HORNET.get());
+				tabData.accept(UraniumModItems.CINDER_WASP.get());
+				tabData.accept(UraniumModItems.THORN_DRIFTER.get());
+				tabData.accept(UraniumModItems.TAIGA_TRUCK.get());
+				tabData.accept(UraniumModItems.DUNE_TECHNICAL.get());
+				tabData.accept(UraniumModItems.TRAIL_BOSS.get());
+				tabData.accept(UraniumModItems.FIELD_WRECKER.get());
+				tabData.accept(UraniumModItems.ATLAS_HAULER.get());
+				tabData.accept(UraniumModItems.OUTBACK_CARRIER.get());
+				tabData.accept(UraniumModItems.RIDGE_RUNNER.get());
+				tabData.accept(UraniumModItems.BOULDER_MRAP.get());
+				tabData.accept(UraniumModItems.TIN_OX.get());
+				tabData.accept(UraniumModItems.STEPPE_APC.get());
+				tabData.accept(UraniumModItems.SURF_APC.get());
+				tabData.accept(UraniumModItems.DROVER_APC.get());
+				tabData.accept(UraniumModItems.BULWARK_APC.get());
+				tabData.accept(UraniumModItems.WARDEN_IFV.get());
+				tabData.accept(UraniumModItems.MARMOT_IFV.get());
+				tabData.accept(UraniumModItems.BOREAL_IFV.get());
+				tabData.accept(UraniumModItems.NEEDLE_AA.get());
+				tabData.accept(UraniumModItems.HAMMERFALL_SPG.get());
+				tabData.accept(UraniumModItems.PARAGON_SPG.get());
+				tabData.accept(UraniumModItems.TUNDRA_MBT.get());
+				tabData.accept(UraniumModItems.VANGUARD_MBT.get());
+				tabData.accept(UraniumModItems.SABLE_MBT.get());
+				tabData.accept(UraniumModItems.BASTION_MBT.get());
+				tabData.accept(UraniumModItems.CITADEL_MBT.get());
+				tabData.accept(UraniumModItems.FJORD_RUNNER.get());
+				tabData.accept(UraniumModItems.STORM_PETREL.get());
+				tabData.accept(UraniumModItems.NIGHT_HERON.get());
+				tabData.accept(UraniumModItems.IRON_DRAKE.get());
+				tabData.accept(UraniumModItems.THUNDER_ASP.get());
+				tabData.accept(UraniumModItems.COMBUSTION_ENGINE.get());
+				tabData.accept(UraniumModItems.VEHICLE_WHEEL.get());
+				tabData.accept(UraniumModItems.JERRYCAN.get());
+				tabData.accept(UraniumModItems.TANK_SHELL.get());
+			}).withTabsBefore(BOSSESCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FOODCREATIVETAB = REGISTRY.register("foodcreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.foodcreativetab")).icon(() -> new ItemStack(UraniumModItems.WASTELAND_STEW.get())).displayItems((parameters, tabData) -> {
 				tabData.accept(UraniumModItems.RAW_GLOWFIN.get());
@@ -503,7 +535,7 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.CORIUM_CHILI.get());
 				tabData.accept(UraniumModItems.BLACK_COFFEE.get());
 				tabData.accept(UraniumModItems.SILENT_SYRUP.get());
-			}).withTabsBefore(BOSSESCREATIVETAB.getId()).build());
+			}).withTabsBefore(VEHICLESCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> CREATURESCREATIVETAB = REGISTRY.register("creaturescreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.creaturescreativetab")).icon(() -> new ItemStack(UraniumModItems.ISOTOPE_HOUND_SPAWN_EGG.get())).displayItems((parameters, tabData) -> {
 				tabData.accept(UraniumModItems.VAELKOR_SPAWN_EGG.get());

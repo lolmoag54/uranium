@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "ded",
+    "faf"
+  ],
+  "key": {
+    "a": "uranium:knight_plate",
+    "b": "uranium:rifled_barrel",
+    "c": "uranium:precision_optics",
+    "d": "uranium:poloniumingot",
+    "e": "uranium:combustion_engine",
+    "f": "uranium:steel_gear"
+  },
+  "result": {
+    "id": "uranium:citadel_mbt",
+    "count": 1
+  }
+}

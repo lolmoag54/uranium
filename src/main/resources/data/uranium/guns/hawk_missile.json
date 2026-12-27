@@ -1,0 +1,98 @@
+{
+  "ammo": "missile",
+  "magazine": 1,
+  "mode": "semi",
+  "burst": 1,
+  "cooldown": 40,
+  "range": 260,
+  "noise": 64,
+  "damage": {
+    "base": 40,
+    "pellets": 1,
+    "head": 1,
+    "falloff_start": 1,
+    "falloff_min": 1,
+    "penetration": 0
+  },
+  "spread": {
+    "hip": 0.03,
+    "aim": 0.002,
+    "sight": 0.0012,
+    "bloom": 0,
+    "bloom_max": 1,
+    "bloom_decay": 0.1,
+    "move": 0.4,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 4,
+    "horizontal": 0.15,
+    "recovery": 0.8
+  },
+  "aim": {
+    "ticks": 10,
+    "zoom": 0.16,
+    "scope": true
+  },
+  "reload": {
+    "type": "shells",
+    "load_at": 16,
+    "ticks": 16,
+    "empty_ticks": 16,
+    "rate": 0.3,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "physical",
+    "speed": 1.7,
+    "gravity": 0,
+    "radius": 4.6,
+    "guided": true
+  },
+  "effect": "blast",
+  "color": "#FFC070",
+  "irradiate": false,
+  "visual": {
+    "flash": 1.5,
+    "flash_color": "#FFC070",
+    "smoke": 7,
+    "tracer": "",
+    "tracer_every": 1,
+    "casing": "",
+    "casing_on_reload": false,
+    "hide_empty": true
+  },
+  "sounds": {
+    "fire": "hawk_missile_fire",
+    "reload": "hawk_missile_reload",
+    "reload_empty": "hawk_missile_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "red_dot_sight",
+    "vitrified_optic",
+    "thermal_optic",
+    "marksman_scope",
+    "heavy_stock",
+    "tactical_stock",
+    "laser_grip",
+    "isotope_module"
+  ],
+  "sidearm": false,
+  "style": "heavy",
+  "view": {
+    "texture": "armes",
+    "sight_y": 9.6,
+    "mount_y": 4.6,
+    "mount_z": -4.5,
+    "aim_z": 0.2,
+    "mid_z": 0.24063,
+    "menu_z": -1.6075,
+    "arm": 2.5,
+    "back": 26.6
+  }
+}

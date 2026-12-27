@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "ded",
+    "fff"
+  ],
+  "key": {
+    "a": "uranium:rifled_barrel",
+    "b": "uranium:precision_optics",
+    "c": "uranium:circuit_board",
+    "d": "uranium:radiumingot",
+    "e": "uranium:combustion_engine",
+    "f": "uranium:steel_plate"
+  },
+  "result": {
+    "id": "uranium:storm_petrel",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "bdb",
+    "eee"
+  ],
+  "key": {
+    "a": "uranium:thoriumingot",
+    "b": "uranium:steel_plate",
+    "c": "minecraft:chest",
+    "d": "uranium:combustion_engine",
+    "e": "uranium:vehicle_wheel"
+  },
+  "result": {
+    "id": "uranium:atlas_hauler",
+    "count": 1
+  }
+}

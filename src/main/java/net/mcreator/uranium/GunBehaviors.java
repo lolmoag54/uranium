@@ -102,7 +102,7 @@ public final class GunBehaviors {
             if (e == first) k *= 0.35f; // le coup direct l'a deja touche
             if (e == p) { e.hurtServer(l, l.damageSources().explosion(null, null), dmg * k * 0.4f); continue; }
             if (!UraniumGuns.hit(l, p, e, dmg * k)) continue;
-            e.igniteForSeconds(s.round == Round.INC ? 9 : 4);
+            e.igniteForSeconds(s.round == Round.INC || s.gun.data.burn ? 9 : 4);
             Vec3 u = m.subtract(c).multiply(1, 0, 1).normalize().scale(0.45);
             e.push(u.x, 0.3, u.z);
             e.hurtMarked = true;

@@ -1,0 +1,105 @@
+{
+  "ammo": "ammo_380",
+  "magazine": 7,
+  "mode": "semi",
+  "burst": 1,
+  "cooldown": 4,
+  "range": 45,
+  "noise": 64,
+  "damage": {
+    "base": 3,
+    "pellets": 1,
+    "head": 1.5,
+    "falloff_start": 0.5,
+    "falloff_min": 0.7,
+    "penetration": 0
+  },
+  "spread": {
+    "hip": 0.036,
+    "aim": 0.006,
+    "sight": 0.0036,
+    "bloom": 0.1,
+    "bloom_max": 1,
+    "bloom_decay": 0.1,
+    "move": 0.25,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 1.1,
+    "horizontal": 0.3,
+    "recovery": 0.7
+  },
+  "aim": {
+    "ticks": 3,
+    "zoom": 0.75,
+    "scope": false
+  },
+  "reload": {
+    "type": "magazine",
+    "load_at": 27,
+    "ticks": 36,
+    "empty_ticks": 36,
+    "rate": 1,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "hitscan"
+  },
+  "effect": "none",
+  "color": "#B45CFF",
+  "irradiate": false,
+  "visual": {
+    "flash": 0.8,
+    "flash_color": "#ffd28a",
+    "smoke": 1,
+    "tracer": "#ffdca0",
+    "tracer_every": 1,
+    "casing": "ammo_380",
+    "casing_on_reload": false,
+    "hide_empty": false
+  },
+  "sounds": {
+    "fire": "agent380_fire",
+    "reload": "agent380_reload",
+    "reload_empty": "agent380_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "red_dot_sight",
+    "vitrified_optic",
+    "thermal_optic",
+    "silencer_9mm",
+    "muzzle_brake",
+    "compensator",
+    "long_barrel",
+    "match_barrel",
+    "extended_magazine",
+    "quick_magazine",
+    "skeleton_stock",
+    "tactical_stock",
+    "laser_grip",
+    "coolant_module",
+    "isotope_module",
+    "kit_ap",
+    "kit_he",
+    "kit_inc",
+    "kit_op"
+  ],
+  "sidearm": true,
+  "style": "pistol",
+  "view": {
+    "texture": "armes",
+    "sight_y": 5.6,
+    "mount_y": 1.45,
+    "mount_z": -2,
+    "aim_z": 0.1,
+    "mid_z": 0.41406,
+    "menu_z": 0.40625,
+    "arm": 1,
+    "back": 7
+  }
+}

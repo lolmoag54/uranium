@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:RifledBarrel"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:RifledBarrel",
+      "CUSTOM:RifledBarrel",
+      "CUSTOM:RifledBarrel",
+      "CUSTOM:Enricheduranium",
+      "CUSTOM:CombustionEngine",
+      "CUSTOM:CircuitBoard",
+      "CUSTOM:SteelGear",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:SteelGear"
+    ],
+    "recipeReturnStack": "CUSTOM:NeedleAa",
+    "name": "needle_aa_recipe",
+    "namespace": "mod"
+  }
+}

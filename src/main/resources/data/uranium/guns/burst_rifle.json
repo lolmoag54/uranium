@@ -98,14 +98,14 @@
   "sidearm": false,
   "style": "rifle",
   "view": {
-    "texture": "gunsmith2",
+    "texture": "armes",
     "sight_y": 8.6,
     "mount_y": 4.4,
     "mount_z": -4.5,
     "aim_z": 0.2,
-    "mid_z": -0.14062,
-    "menu_z": -2.4715,
+    "mid_z": -0.13281,
+    "menu_z": -2.50075,
     "arm": 2.5,
-    "hip": 1.7
+    "back": 30.55
   }
 }

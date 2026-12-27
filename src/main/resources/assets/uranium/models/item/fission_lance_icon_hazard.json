@@ -1,6 +1,0 @@
-{
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "uranium:item/fission_lance_icon_hazard"
-  }
-}

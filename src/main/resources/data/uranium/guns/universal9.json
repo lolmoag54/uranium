@@ -1,0 +1,106 @@
+{
+  "ammo": "ammo_9mm",
+  "magazine": 15,
+  "mode": "semi",
+  "burst": 1,
+  "cooldown": 4,
+  "range": 70,
+  "noise": 64,
+  "damage": {
+    "base": 4,
+    "pellets": 1,
+    "head": 1.5,
+    "falloff_start": 0.5,
+    "falloff_min": 0.7,
+    "penetration": 0
+  },
+  "spread": {
+    "hip": 0.032,
+    "aim": 0.004,
+    "sight": 0.0024,
+    "bloom": 0.1,
+    "bloom_max": 1,
+    "bloom_decay": 0.1,
+    "move": 0.25,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 1.5,
+    "horizontal": 0.3,
+    "recovery": 0.7
+  },
+  "aim": {
+    "ticks": 3,
+    "zoom": 0.75,
+    "scope": false
+  },
+  "reload": {
+    "type": "magazine",
+    "load_at": 27,
+    "ticks": 36,
+    "empty_ticks": 36,
+    "rate": 1,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "hitscan"
+  },
+  "effect": "none",
+  "color": "#B45CFF",
+  "irradiate": false,
+  "visual": {
+    "flash": 0.8,
+    "flash_color": "#ffd28a",
+    "smoke": 1,
+    "tracer": "#ffdca0",
+    "tracer_every": 1,
+    "casing": "ammo_9mm",
+    "casing_on_reload": false,
+    "hide_empty": false
+  },
+  "sounds": {
+    "fire": "universal9_fire",
+    "reload": "universal9_reload",
+    "reload_empty": "universal9_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "red_dot_sight",
+    "vitrified_optic",
+    "thermal_optic",
+    "silencer_9mm",
+    "muzzle_brake",
+    "compensator",
+    "long_barrel",
+    "match_barrel",
+    "extended_magazine",
+    "quick_magazine",
+    "skeleton_stock",
+    "tactical_stock",
+    "laser_grip",
+    "coolant_module",
+    "isotope_module",
+    "kit_ap",
+    "kit_he",
+    "kit_inc",
+    "kit_op",
+    "kit_sub"
+  ],
+  "sidearm": true,
+  "style": "pistol",
+  "view": {
+    "texture": "armes",
+    "sight_y": 5.6,
+    "mount_y": 1.45,
+    "mount_z": -2,
+    "aim_z": 0.1,
+    "mid_z": 0.32031,
+    "menu_z": 0.27125,
+    "arm": 1,
+    "back": 7
+  }
+}

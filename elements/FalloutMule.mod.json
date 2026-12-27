@@ -12,7 +12,7 @@
     "name": "Fallout Mule",
     "rarity": "RARE",
     "creativeTabs": [
-      "CUSTOM:Uraniumcreativetab"
+      "CUSTOM:Vehiclescreativetab"
     ],
     "stackSize": 1,
     "enchantability": 0,

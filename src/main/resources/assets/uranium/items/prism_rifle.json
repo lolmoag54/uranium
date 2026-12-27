@@ -18,28 +18,119 @@
               "when": "hazard",
               "model": {
                 "type": "minecraft:model",
-                "model": "uranium:item/prism_rifle_icon_hazard"
+                "model": "uranium:item/prism_rifle_icon_paint",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 14723100
+                  }
+                ]
               }
             },
             {
               "when": "trinitite",
               "model": {
                 "type": "minecraft:model",
-                "model": "uranium:item/prism_rifle_icon_trinitite"
+                "model": "uranium:item/prism_rifle_icon_paint",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 4173682
+                  }
+                ]
               }
             },
             {
               "when": "corium",
               "model": {
                 "type": "minecraft:model",
-                "model": "uranium:item/prism_rifle_icon_corium"
+                "model": "uranium:item/prism_rifle_icon_paint",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 16742954
+                  }
+                ]
               }
             },
             {
               "when": "overgrown",
               "model": {
                 "type": "minecraft:model",
-                "model": "uranium:item/prism_rifle_icon_overgrown"
+                "model": "uranium:item/prism_rifle_icon_paint",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 10111626
+                  }
+                ]
+              }
+            },
+            {
+              "when": "desert",
+              "model": {
+                "type": "minecraft:model",
+                "model": "uranium:item/prism_rifle_icon_paint",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 12757112
+                  }
+                ]
+              }
+            },
+            {
+              "when": "arctic",
+              "model": {
+                "type": "minecraft:model",
+                "model": "uranium:item/prism_rifle_icon_paint",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 14212836
+                  }
+                ]
+              }
+            },
+            {
+              "when": "cobalt",
+              "model": {
+                "type": "minecraft:model",
+                "model": "uranium:item/prism_rifle_icon_paint",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 4093128
+                  }
+                ]
               }
             }
           ],

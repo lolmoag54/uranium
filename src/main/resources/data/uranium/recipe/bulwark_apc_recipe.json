@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "ded",
+    "fff"
+  ],
+  "key": {
+    "a": "uranium:knight_plate",
+    "b": "uranium:receiver",
+    "c": "uranium:precision_optics",
+    "d": "uranium:radiumingot",
+    "e": "uranium:combustion_engine",
+    "f": "uranium:vehicle_wheel"
+  },
+  "result": {
+    "id": "uranium:bulwark_apc",
+    "count": 1
+  }
+}

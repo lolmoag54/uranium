@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "ded",
+    "fgf"
+  ],
+  "key": {
+    "a": "uranium:precision_optics",
+    "b": "uranium:rifled_barrel",
+    "c": "uranium:knight_plate",
+    "d": "uranium:radiumingot",
+    "e": "uranium:combustion_engine",
+    "f": "uranium:steel_gear",
+    "g": "uranium:ordnance_steel"
+  },
+  "result": {
+    "id": "uranium:sable_mbt",
+    "count": 1
+  }
+}

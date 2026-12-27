@@ -123,7 +123,7 @@ public final class UraniumGuns {
         Vec3 from = p.getEyePosition(), dir = p.getLookAngle().add(r.nextGaussian() * spread / 2, r.nextGaussian() * spread / 2, r.nextGaussian() * spread / 2).normalize();
         Shot s = new Shot(l, p, gun, dir, muzzle(p, aim), range, dmg, isotope || round == Round.DU, round);
         if (gun.data.speed > 0) {
-            if (SHELLS.size() < 64) SHELLS.add(new Shell(s, from.add(dir.scale(0.4)), dir.scale(gun.data.speed)));
+            if (SHELLS.size() < 64) SHELLS.add(new Shell(s, from.add(dir.scale(0.4)), dir.scale(gun.data.speed), gun.data.guided ? aimed(l, p, range) : null));
             return;
         }
         Hit h = travel(s, from, from.add(dir.scale(range)), 0, first);
@@ -226,9 +226,11 @@ public final class UraniumGuns {
     private static final class Shell {
         final Shot shot;
         Vec3 at, speed;
+        /** Missile guide : ce que visait le tireur, ou null. */
+        final Entity target;
         double gone;
 
-        Shell(Shot shot, Vec3 at, Vec3 speed) { this.shot = shot; this.at = at; this.speed = speed; }
+        Shell(Shot shot, Vec3 at, Vec3 speed, Entity target) { this.shot = shot; this.at = at; this.speed = speed; this.target = target; }
     }
 
     private static final List<Shell> SHELLS = new ArrayList<>();
@@ -241,8 +243,24 @@ public final class UraniumGuns {
     @SubscribeEvent
     public static void onServerStopped(ServerStoppedEvent e) { SHELLS.clear(); STATES.clear(); }
 
+    /** La creature ou le vehicule vise, a moins de trois degres du centre et en vue ; null sinon. */
+    static Entity aimed(ServerLevel l, ServerPlayer p, double range) {
+        Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
+        Entity best = null;
+        double near = 0.9985;
+        for (Entity e : l.getEntities(p, new AABB(eye, eye.add(look.scale(Math.min(range, 200)))).inflate(6), e -> e.isAlive() && e.isPickable() && !friend(p, e))) {
+            double c = e.getBoundingBox().getCenter().subtract(eye).normalize().dot(look);
+            if (c > near && p.hasLineOfSight(e)) { near = c; best = e; }
+        }
+        return best;
+    }
+
     /** Faux quand le projectile est fini. */
     private static boolean fly(Shell x, ServerLevel l) {
+        if (x.target != null && x.target.isAlive() && x.gone > 3) { // il tourne d'une part de l'ecart a chaque tick et prend de la vitesse : une cible rapide peut encore l'esquiver
+            Vec3 to = x.target.getBoundingBox().getCenter().subtract(x.at).normalize();
+            x.speed = x.speed.normalize().lerp(to, 0.22).normalize().scale(Math.min(3, x.speed.length() * 1.04));
+        }
         Vec3 a = x.at, b = a.add(x.speed);
         if (x.shot.p().isRemoved() || x.shot.p().level() != l || !l.isLoaded(BlockPos.containing(b))) return false;
         Vec3 seen = x.gone == 0 ? x.shot.muzzle() : a;

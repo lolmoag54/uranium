@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:OrdnanceSteel"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:OrdnanceSteel",
+      "CUSTOM:RifledBarrel",
+      "CUSTOM:RifledBarrel",
+      "CUSTOM:Radiumingot",
+      "CUSTOM:CombustionEngine",
+      "CUSTOM:Radiumingot",
+      "CUSTOM:SteelGear",
+      "CUSTOM:HydraulicPiston",
+      "CUSTOM:SteelGear"
+    ],
+    "recipeReturnStack": "CUSTOM:HammerfallSpg",
+    "name": "hammerfall_spg_recipe",
+    "namespace": "mod"
+  }
+}

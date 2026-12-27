@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "e e"
+  ],
+  "key": {
+    "a": "uranium:thoriumingot",
+    "b": "uranium:receiver",
+    "c": "uranium:steel_plate",
+    "d": "uranium:combustion_engine",
+    "e": "uranium:vehicle_wheel"
+  },
+  "result": {
+    "id": "uranium:outback_carrier",
+    "count": 1
+  }
+}

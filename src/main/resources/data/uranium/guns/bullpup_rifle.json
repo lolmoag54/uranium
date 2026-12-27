@@ -82,7 +82,6 @@
     "heavy_barrel",
     "extended_magazine",
     "quick_magazine",
-    "drum_magazine",
     "heavy_stock",
     "tactical_stock",
     "vertical_grip",
@@ -100,14 +99,14 @@
   "sidearm": false,
   "style": "rifle",
   "view": {
-    "texture": "gunsmith2",
+    "texture": "armes",
     "sight_y": 8.2,
     "mount_y": 4.1,
     "mount_z": -4.5,
     "aim_z": 0.2,
-    "mid_z": 0.33125,
-    "menu_z": -1.621,
+    "mid_z": 0.325,
+    "menu_z": -1.63,
     "arm": 2.5,
-    "hip": 1.55385
+    "back": 28.2
   }
 }

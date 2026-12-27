@@ -12,7 +12,7 @@
     "name": "Jerrycan",
     "rarity": "COMMON",
     "creativeTabs": [
-      "CUSTOM:Uraniumcreativetab"
+      "CUSTOM:Vehiclescreativetab"
     ],
     "stackSize": 16,
     "enchantability": 0,

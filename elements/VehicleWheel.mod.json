@@ -12,7 +12,7 @@
     "name": "Vehicle Wheel",
     "rarity": "COMMON",
     "creativeTabs": [
-      "CUSTOM:Uraniumcreativetab"
+      "CUSTOM:Vehiclescreativetab"
     ],
     "stackSize": 64,
     "enchantability": 0,

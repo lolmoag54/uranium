@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cde",
+    "fgf"
+  ],
+  "key": {
+    "a": "uranium:electric_motor",
+    "b": "uranium:eternal_escapement",
+    "c": "uranium:precision_optics",
+    "d": "uranium:combustion_engine",
+    "e": "uranium:rifled_barrel",
+    "f": "uranium:poloniumingot",
+    "g": "uranium:knight_plate"
+  },
+  "result": {
+    "id": "uranium:thunder_asp",
+    "count": 1
+  }
+}

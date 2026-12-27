@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "bdb",
+    "e e"
+  ],
+  "key": {
+    "a": "uranium:receiver",
+    "b": "uranium:steel_plate",
+    "c": "minecraft:glass",
+    "d": "uranium:combustion_engine",
+    "e": "uranium:vehicle_wheel"
+  },
+  "result": {
+    "id": "uranium:trail_boss",
+    "count": 1
+  }
+}

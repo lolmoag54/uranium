@@ -1,0 +1,103 @@
+{
+  "ammo": "ammo_23",
+  "magazine": 3,
+  "mode": "semi",
+  "burst": 1,
+  "cooldown": 24,
+  "range": 42,
+  "noise": 64,
+  "damage": {
+    "base": 3.4,
+    "pellets": 9,
+    "head": 1.2,
+    "falloff_start": 0.4,
+    "falloff_min": 0.5,
+    "penetration": 1
+  },
+  "spread": {
+    "hip": 0.12,
+    "aim": 0.075,
+    "sight": 0.045,
+    "bloom": 0.05,
+    "bloom_max": 1,
+    "bloom_decay": 0.1,
+    "move": 0.15,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 8.5,
+    "horizontal": 0.25,
+    "recovery": 0.75
+  },
+  "aim": {
+    "ticks": 4,
+    "zoom": 0.75,
+    "scope": false
+  },
+  "reload": {
+    "type": "shells",
+    "load_at": 14,
+    "ticks": 14,
+    "empty_ticks": 14,
+    "rate": 1,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "hitscan"
+  },
+  "effect": "none",
+  "color": "#B45CFF",
+  "irradiate": false,
+  "visual": {
+    "flash": 1.8,
+    "flash_color": "#ffd28a",
+    "smoke": 3,
+    "tracer": "",
+    "tracer_every": 1,
+    "casing": "ammo_23",
+    "casing_on_reload": false,
+    "hide_empty": false
+  },
+  "sounds": {
+    "fire": "crusher23_fire",
+    "reload": "crusher23_reload",
+    "reload_empty": "crusher23_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "red_dot_sight",
+    "vitrified_optic",
+    "thermal_optic",
+    "marksman_scope",
+    "muzzle_brake",
+    "compensator",
+    "long_barrel",
+    "match_barrel",
+    "heavy_barrel",
+    "heavy_stock",
+    "tactical_stock",
+    "laser_grip",
+    "isotope_module",
+    "kit_ap",
+    "kit_he",
+    "kit_inc",
+    "kit_op"
+  ],
+  "sidearm": false,
+  "style": "rifle",
+  "view": {
+    "texture": "armes",
+    "sight_y": 6.2,
+    "mount_y": 2.05,
+    "mount_z": -4.5,
+    "aim_z": 0.2,
+    "mid_z": 0.01094,
+    "menu_z": -2.36575,
+    "arm": 2.5,
+    "back": 31.35
+  }
+}

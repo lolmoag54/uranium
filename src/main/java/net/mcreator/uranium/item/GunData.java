@@ -33,6 +33,8 @@ public final class GunData {
 	public final double radius;
 	/** Chaque coup irradie, sans module ; le projectile monte sur l'arme (roquette) disparait quand elle est vide. */
 	public final boolean irradiate, hideEmpty;
+	/** Le projectile suit ce que visait le tireur ; ses explosions mettent le feu plus longtemps. */
+	public final boolean guided, burn;
 	public final boolean sprintCancels, casingOnReload;
 	public final double flash, smoke;
 	/** Couleur de la traceuse, -1 = aucune ; une balle sur « tracerEvery » en laisse une. */
@@ -57,6 +59,8 @@ public final class GunData {
 		speed = num("projectile", "speed", 0);
 		gravity = num("projectile", "gravity", 0);
 		radius = num("projectile", "radius", 3.6);
+		guided = flag("projectile", "guided", false);
+		burn = flag(null, "burn", false);
 		irradiate = flag(null, "irradiate", false);
 		hideEmpty = flag("visual", "hide_empty", false);
 		sprintCancels = flag("reload", "sprint_cancels", false);

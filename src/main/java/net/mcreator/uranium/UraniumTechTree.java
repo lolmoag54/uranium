@@ -710,6 +710,35 @@ public final class UraniumTechTree {
             bonus("ve_fa_cinder_wasp", "cinder_wasp", "Cinder Wasp", "Attack helicopter: chin autocannon and rocket pods. Left click fires.", 3, 25, EQUIPEMENT, SYS_POLONIUM, "po_ingot", "ve_fa_glow_hornet");
             bonus("ve_fa_cherenkov_heavy", "cherenkov_heavy", "Cherenkov Heavy Tank", "The heaviest tank, with its own reactor: two fuel rods fill it.", 24, 18, EQUIPEMENT, SYS_PLUTONIUM, "pu_component", "ve_breaker");
             bonus("ve_fa_thorn_drifter", "thorn_drifter", "Thorn Drifter", "Tilt-rotor transport: takes off straight up, flies like a plane. 8 seats, 54 slots.", 25, 18, EQUIPEMENT, SYS_PLUTONIUM, "pu_component", "ve_mule");
+            bonus("ve_fa_taiga_truck", "taiga_truck", "Taiga Truck", "6x6 truck with a canvas top. 6 seats, 54 slots.", 2, 26, EQUIPEMENT, SYS_PLASTICS, "ve_hauler");
+            bonus("ve_fa_dune_technical", "dune_technical", "Dune Technical", "Fast pickup, heavy machine gun in the bed. 3 seats, 27 slots.", 3, 26, EQUIPEMENT, SYS_PLASTICS, "ve_fa_scrap_technical");
+            bonus("ve_fa_trail_boss", "trail_boss", "Trail Boss", "Wide 4x4 with a heavy machine gun on the roof. 5 seats, 53 km/h.", 4, 26, EQUIPEMENT, SYS_PLASTICS, "ve_fa_ash_jackal", "ar_receiver");
+            bonus("ve_fa_field_wrecker", "field_wrecker", "Field Wrecker", "Parked, it repairs and refuels the vehicles next to it. 2 seats.", 5, 26, EQUIPEMENT, SYS_PLASTICS, "ve_fa_sludge_tanker");
+            bonus("ve_fa_atlas_hauler", "atlas_hauler", "Atlas Hauler", "Eight-wheel heavy truck: armored cab, 54 slots, big tank.", 2, 27, EQUIPEMENT, SYS_PLASTICS, "ve_fa_taiga_truck", "th_ingot");
+            bonus("ve_fa_outback_carrier", "outback_carrier", "Outback Carrier", "Armored bus: 9 seats, machine gun on the roof.", 3, 27, EQUIPEMENT, SYS_PLASTICS, "ve_fa_trail_boss", "th_ingot");
+            bonus("ve_fa_ridge_runner", "ridge_runner", "Ridge Runner", "Mine-proof 4x4. Heavy machine gun in a shielded ring, 5 seats.", 4, 27, EQUIPEMENT, SYS_PLASTICS, "ve_fa_trail_boss", "th_ingot");
+            bonus("ve_fa_boulder_mrap", "boulder_mrap", "Boulder", "Heavy mine-proof truck. The driver fires the remote gun, 7 seats.", 5, 27, EQUIPEMENT, SYS_PLASTICS, "ve_fa_ridge_runner");
+            bonus("ve_fa_tin_ox", "tin_ox", "Tin Ox", "Tracked box: 7 seats, 27 slots, heavy machine gun. Cheap and handy.", 2, 28, EQUIPEMENT, SYS_PLASTICS, "ve_badger", "th_ingot");
+            bonus("ve_fa_steppe_apc", "steppe_apc", "Steppe Carrier", "Eight wheels, autocannon and machine gun. 7 seats.", 3, 28, EQUIPEMENT, SYS_PLASTICS, "ve_fa_roentgen_carrier");
+            bonus("ve_fa_surf_apc", "surf_apc", "Surf Carrier", "The fastest eight-wheeler, autocannon in a small turret. 6 seats.", 4, 28, EQUIPEMENT, SYS_PLASTICS, "ve_fa_roentgen_carrier");
+            bonus("ve_fa_drover_apc", "drover_apc", "Drover Carrier", "Eight wheels in cage armor, remote heavy machine gun. 8 seats.", 5, 28, EQUIPEMENT, SYS_PLASTICS, "ve_fa_roentgen_carrier");
+            bonus("ve_fa_warden_ifv", "warden_ifv", "Warden IFV", "Autocannon, guided missiles and a machine gun. 6 seats.", 2, 29, EQUIPEMENT, SYS_PLASTICS, "ve_fa_tin_ox", "enriched");
+            bonus("ve_fa_marmot_ifv", "marmot_ifv", "Marmot IFV", "Low and fast: a tank gun and an autocannon side by side. 5 seats.", 3, 29, EQUIPEMENT, SYS_PLASTICS, "ve_fa_tin_ox", "enriched");
+            bonus("ve_fa_needle_aa", "needle_aa", "Needle Storm", "Anti-air tracks: four barrels and a radar that sees 120 blocks away.", 4, 29, EQUIPEMENT, SYS_PLASTICS, "ve_fa_tin_ox", "enriched");
+            bonus("ve_fa_boreal_ifv", "boreal_ifv", "Boreal IFV", "Snow tracks, heavy autocannon. The fastest on tracks, 6 seats.", 5, 29, EQUIPEMENT, SYS_PLASTICS, "ve_fa_warden_ifv");
+            bonus("ve_fa_fjord_runner", "fjord_runner", "Fjord Runner", "Fast assault boat: 8 seats, 27 slots, heavy machine gun aft.", 1, 26, EQUIPEMENT, SYS_PLASTICS, "ve_cutter");
+            bonus("ve_fa_night_heron", "night_heron", "Night Heron", "Transport helicopter: 8 seats, 27 slots, a gunner at the right door.", 14, 24, EQUIPEMENT, SYS_RADIUM, "ra_ingot", "ve_fa_glow_hornet");
+            bonus("ve_fa_bulwark_apc", "bulwark_apc", "Bulwark Carrier", "The heaviest eight-wheeler, armor in blocks. 8 seats, 27 slots.", 13, 25, EQUIPEMENT, SYS_RADIUM, "ra_ingot", "ve_fa_drover_apc");
+            bonus("ve_fa_storm_petrel", "storm_petrel", "Storm Petrel", "Missile boat: guided missiles and an autocannon. 5 seats, 27 slots.", 14, 25, EQUIPEMENT, SYS_RADIUM, "ra_ingot", "ve_fa_iodine_gunboat");
+            bonus("ve_fa_tundra_mbt", "tundra_mbt", "Tundra Battle Tank", "Low, quick for its size, covered in reactive bricks. 3 seats.", 12, 26, EQUIPEMENT, SYS_RADIUM, "ra_ingot", "ve_fa_warden_ifv");
+            bonus("ve_fa_vanguard_mbt", "vanguard_mbt", "Vanguard Battle Tank", "Depleted uranium armor, long gun, heavy machine gun. Very thirsty.", 13, 26, EQUIPEMENT, SYS_RADIUM, "ra_ingot", "ve_fa_warden_ifv");
+            bonus("ve_fa_sable_mbt", "sable_mbt", "Sable Battle Tank", "Arrow-shaped turret and the hardest hitting gun of its class. 3 seats.", 14, 26, EQUIPEMENT, SYS_RADIUM, "ra_ingot", "ve_fa_warden_ifv");
+            bonus("ve_fa_bastion_mbt", "bastion_mbt", "Bastion Battle Tank", "Slow and stubborn: the thickest armor before the reactor tank.", 12, 27, EQUIPEMENT, SYS_RADIUM, "ve_fa_tundra_mbt");
+            bonus("ve_fa_hammerfall_spg", "hammerfall_spg", "Hammerfall Howitzer", "Self-propelled howitzer: huge shells, very long range, thin skin.", 13, 27, EQUIPEMENT, SYS_RADIUM, "ra_ingot", "ve_fa_warden_ifv");
+            bonus("ve_fa_paragon_spg", "paragon_spg", "Paragon Howitzer", "Self-propelled howitzer, quicker than the Hammerfall. 3 seats.", 14, 27, EQUIPEMENT, SYS_RADIUM, "ra_ingot", "ve_fa_warden_ifv");
+            bonus("ve_fa_citadel_mbt", "citadel_mbt", "Citadel Battle Tank", "Engine in front, crew behind it, a door at the back. 4 seats.", 4, 23, EQUIPEMENT, SYS_POLONIUM, "po_ingot", "ve_isotope");
+            bonus("ve_fa_iron_drake", "iron_drake", "Iron Drake", "Flying tank: autocannon, rockets, guided missiles, and 4 passengers.", 4, 25, EQUIPEMENT, SYS_POLONIUM, "po_ingot", "ve_fa_night_heron");
+            bonus("ve_fa_thunder_asp", "thunder_asp", "Thunder Asp", "Tank hunter helicopter: guided missiles, rockets, chin autocannon.", 5, 25, EQUIPEMENT, SYS_POLONIUM, "po_ingot", "ve_fa_cinder_wasp");
 
             bonus("fd_glowfin", "raw_glowfin", "Raw glowfin", "Schools of them swim in the oceans. Night vision, 15 seconds.", 0, 11, MATIERE, SYS_METALS, "start");
             bonus("fd_grilled", "grilled_glowfin", "Grilled glowfin", "Night vision, 2 minutes.", 1, 11, MATIERE, SYS_METALS, "fd_glowfin");
@@ -1053,6 +1082,7 @@ public final class UraniumTechTree {
 
     static final class RecipeIndex {
         static final String[] RECIPE_FILES = {
+                "taiga_truck_recipe", "dune_technical_recipe", "trail_boss_recipe", "field_wrecker_recipe", "atlas_hauler_recipe", "outback_carrier_recipe", "ridge_runner_recipe", "boulder_mrap_recipe", "tin_ox_recipe", "steppe_apc_recipe", "surf_apc_recipe", "drover_apc_recipe", "warden_ifv_recipe", "marmot_ifv_recipe", "needle_aa_recipe", "boreal_ifv_recipe", "fjord_runner_recipe", "night_heron_recipe", "bulwark_apc_recipe", "storm_petrel_recipe", "tundra_mbt_recipe", "vanguard_mbt_recipe", "sable_mbt_recipe", "bastion_mbt_recipe", "hammerfall_spg_recipe", "paragon_spg_recipe", "citadel_mbt_recipe", "iron_drake_recipe", "thunder_asp_recipe",
                 "ash_jackal_recipe", "scrap_technical_recipe", "sludge_tanker_recipe", "gamma_scout_recipe", "roentgen_carrier_recipe", "rad_skiff_recipe", "fallout_hover_recipe", "marsh_lander_recipe", "trinitite_ifv_recipe", "hail_spitter_recipe", "iodine_gunboat_recipe", "glow_hornet_recipe", "mortar_mole_recipe", "cinder_wasp_recipe", "cherenkov_heavy_recipe", "thorn_drifter_recipe",
             "iodine_tablets_recipe", "dosimeter_recipe",
             "gunsmith_bench_recipe", "industrial_casing_recipe", "machine_port_recipe", "decay_core_recipe", "cascade_rotor_recipe",

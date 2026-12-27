@@ -13,8 +13,10 @@ import java.util.function.Supplier;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
+import net.mcreator.uranium.client.MeshFile;
 import net.mcreator.uranium.item.Gun;
 import net.mcreator.uranium.item.GunContent.Round;
+import net.mcreator.uranium.item.GunContent.Skin;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.DeltaTracker;
@@ -22,7 +24,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
@@ -77,6 +82,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -101,14 +108,14 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 /**
- * Vehicules (2026-12-27, demandes de Paul) : vingt-cinq, sur terre, sur l'eau et en l'air. Code personnalise verrouille ; modeles, objets et recettes :
- * tools/atelier/vehicules.js et vehicules_plus.js. Silhouettes generiques, aucune marque.
+ * Vehicules (2026-12-27, demandes de Paul) : cinquante-quatre, sur terre, sur l'eau et en l'air. Code personnalise verrouille ; modeles, objets et recettes :
+ * tools/atelier/engins.js. Silhouettes inspirees de vrais vehicules, noms et marquages du mod.
  *
  * Une seule entite, reglee par Spec. Comme un bateau du jeu, c'est le client du conducteur qui calcule le mouvement et le serveur qui le verifie.
  * Le serveur garde tout ce qui compte : carburant, solidite, tirs, chocs, ecrasements, soute, places. Un seul petit paquet a nous (Act) : changer de place, de munition, tirer au clic.
- * Commandes : ZQSD ; saut ou clic gauche = tirer ; accroupi = descendre ; N = changer de place ; B = changer de munition. Avion : on monte et on descend au regard.
+ * Commandes : ZQSD ; saut ou clic gauche = tirer ; accroupi = descendre ; N = changer de place ; B = changer de munition ; J = klaxon ; O = phares. Avion : on monte et on descend au regard.
  * Helicoptere : saut = monter, sprint = descendre, clic gauche = tirer.
- * Clic droit : monter. Avec du carburant : le plein. Plaque d'acier, roue ou moteur : reparer. Accroupi : la soute, ou l'etat. Accroupi avec le marteau en acier : ranger.
+ * Clic droit : monter. Avec un kit de peinture : repeindre. Avec du carburant : le plein. Plaque d'acier, roue ou moteur : reparer. Accroupi : la soute, ou l'etat. Accroupi avec le marteau en acier : ranger.
  * Detruit, il explose (sans casser de bloc) et laisse une epave, qu'on demonte au marteau en acier.
  */
 @EventBusSubscriber(modid = UraniumBosses.MODID)
@@ -127,7 +134,8 @@ public final class UraniumVehicles {
     /** Armes de bord. ammo : objet de base ; ses variantes (perforante, incendiaire...) sont celles de GunContent.Round. every : ticks entre deux tirs ; heat : chaleur par tir, 1 = blocage. */
     enum Arm {
         NONE("", "ammo_762", 20, 0, 0, 0), GUN("Machine gun", "ammo_762", 4, 0.02, 90, 0.06f), HMG("Heavy MG", "ammo_127", 5, 0.016, 130, 0.075f), AUTO("Autocannon", "autocannon_round", 7, 0.012, 140, 0.1f),
-        FLAK("Flak cannons", "autocannon_round", 4, 0.03, 160, 0.055f), CANNON("Cannon", "tank_shell", 50, 0.004, 120, 0), HOWITZER("Siege gun", "tank_shell", 90, 0.002, 170, 0), ROCKET("Rockets", "rocket", 16, 0.018, 160, 0);
+        FLAK("Flak cannons", "autocannon_round", 4, 0.03, 160, 0.055f), CANNON("Cannon", "tank_shell", 50, 0.004, 120, 0), HOWITZER("Siege gun", "tank_shell", 90, 0.002, 170, 0), ROCKET("Rockets", "rocket", 16, 0.018, 160, 0),
+        MISSILE("Guided missiles", "missile", 80, 0.002, 220, 0);
 
         final String title, ammo;
         final int every;
@@ -145,12 +153,12 @@ public final class UraniumVehicles {
 
     /**
      * Le reste des reglages. tank : reservoir ; thirst : appetit du moteur ; gunner : place du tireur ; arc : debattement de la tourelle en degres (180 = tour complet) ;
-     * front : part du blindage de face (1 sur les flancs, 0,45 derriere) ; mount : hauteur, avancee et longueur du canon, en blocs ; exhaust : pot, a droite, en haut, vers l'avant.
+     * front : part du blindage de face (1 sur les flancs, 0,45 derriere). La bouche du canon et le pot d'echappement sont dans la fiche du modele (Client.Rig).
      */
-    record Extra(Motor motor, int tank, double thirst, int gunner, float arc, float front, double[] mount, double[] exhaust, Mounted... arms) {}
+    record Extra(Motor motor, int tank, double thirst, int gunner, float arc, float front, Mounted... arms) {}
 
-    private static Extra x(Motor m, int tank, double thirst, double[] exhaust) { return new Extra(m, tank, thirst, 0, 180, 1.35f, null, exhaust); }
-    private static Extra x(Motor m, int tank, double thirst, int gunner, double[] mount, double[] exhaust, Mounted... arms) { return new Extra(m, tank, thirst, gunner, 180, 1.35f, mount, exhaust, arms); }
+    private static Extra x(Motor m, int tank, double thirst) { return new Extra(m, tank, thirst, 0, 180, 1.35f); }
+    private static Extra x(Motor m, int tank, double thirst, int gunner, Mounted... arms) { return new Extra(m, tank, thirst, gunner, 180, 1.35f, arms); }
     private static Mounted arm(Arm a, double shot) { return new Mounted(a, (float) shot); }
     private static double[] at(double... v) { return v; }
     private static double[][] seats(double[]... v) { return v; }
@@ -158,32 +166,62 @@ public final class UraniumVehicles {
     /** Vitesse et acceleration en blocs par tick (0,5 = 36 km/h), braquage en degres par tick, places : droite, hauteur, avant. */
     enum Spec {
         //                                       largeur hauteur  PV  blindage  vitesse accel  braquage soute
-        DUST_RUNNER("Dust Runner", Kind.LAND, 2.2f, 1.7f, 60, 0, 0.80, 0.020, 4.2, 0, x(Motor.PETROL, 24000, 1, at(0.5, 0.5, -1.6)), seats(at(-0.38, 0.72, 0.1), at(0.38, 0.72, 0.1), at(-0.38, 0.72, -0.85), at(0.38, 0.72, -0.85))),
-        ASH_HAULER("Ash Hauler", Kind.LAND, 2.7f, 2.6f, 110, 1, 0.55, 0.012, 2.8, 54, x(Motor.PETROL, 24000, 1, at(0.95, 2.8, 0.8)), seats(at(-0.5, 1.15, 1.5), at(0.5, 1.15, 1.5), at(-0.6, 1.1, -0.3), at(0.6, 1.1, -0.3))),
-        LEAD_BADGER("Lead Badger", Kind.LAND, 2.6f, 2.3f, 150, 4, 0.60, 0.014, 3.4, 0, x(Motor.PETROL, 24000, 1, 0, at(1.95, 0, 1.75), at(0, 1.1, -1.7), arm(Arm.GUN, 6)), seats(at(0, 1.55, 0), at(-0.6, 1.2, -1.2), at(0.6, 1.2, -1.2))),
-        ISOTOPE_TANK("Isotope Light Tank", Kind.TRACKED, 3.0f, 2.4f, 240, 7, 0.42, 0.012, 3.4, 0, x(Motor.PETROL, 24000, 1, 0, at(1.65, 0.05, 3), at(0.5, 1.1, -2), arm(Arm.CANNON, 26)), seats(at(0, 1.8, 0.1), at(0, 1.3, -1.5))),
-        BREAKER_TANK("Breaker Medium Tank", Kind.TRACKED, 3.6f, 2.8f, 420, 11, 0.32, 0.008, 2.4, 0, x(Motor.PETROL, 24000, 1, 0, at(2, 0.1, 3.9), at(0.7, 1.4, -2.5), arm(Arm.CANNON, 42)), seats(at(0, 2.15, 0.1), at(-0.8, 1.6, -1.8), at(0.8, 1.6, -1.8))),
-        COOLANT_CUTTER("Coolant Cutter", Kind.SEA, 2.6f, 1.8f, 100, 1, 0.75, 0.014, 3.2, 0, x(Motor.PETROL, 24000, 1, 0, at(1.55, 1.6, 1.25), at(0, 0.6, -2.6), arm(Arm.GUN, 6)), seats(at(0, 1.0, 0.3), at(-0.5, 0.75, -1.1), at(0.5, 0.75, -1.1), at(0, 0.75, -1.9))),
-        RUST_BARGE("Rust Barge", Kind.SEA, 3.4f, 1.8f, 180, 3, 0.34, 0.006, 1.8, 54, x(Motor.PETROL, 24000, 1, at(0.5, 3.3, -2.5)), seats(at(0, 1.5, -2.4), at(-0.9, 0.7, 0), at(0.9, 0.7, 0), at(-0.9, 0.7, 1.4), at(0.9, 0.7, 1.4))),
-        ASH_KESTREL("Ash Kestrel", Kind.AIR, 2.4f, 2.0f, 55, 0, 1.15, 0.016, 2.6, 0, x(Motor.PETROL, 24000, 1, at(0.55, 1.1, 1.3)), seats(at(0, 0.95, -0.1), at(0, 0.95, -1.1))),
-        FALLOUT_MULE("Fallout Mule", Kind.AIR, 3.6f, 3.0f, 140, 2, 0.95, 0.010, 1.7, 27, x(Motor.PETROL, 24000, 1, at(1.8, 2, 0.7)), seats(at(-0.45, 1.5, 2.0), at(0.45, 1.5, 2.0), at(-0.5, 1.4, 0.2), at(0.5, 1.4, 0.2), at(-0.5, 1.4, -0.9), at(0.5, 1.4, -0.9))),
+        DUST_RUNNER("Dust Runner", Kind.LAND, 2.2f, 1.7f, 60, 0, 0.80, 0.020, 4.2, 0, x(Motor.PETROL, 24000, 1), seats(at(-0.38, 0.72, 0.1), at(0.38, 0.72, 0.1), at(-0.38, 0.72, -0.85), at(0.38, 0.72, -0.85))),
+        ASH_HAULER("Ash Hauler", Kind.LAND, 2.7f, 2.6f, 110, 1, 0.55, 0.012, 2.8, 54, x(Motor.PETROL, 24000, 1), seats(at(-0.5, 1.15, 1.5), at(0.5, 1.15, 1.5), at(-0.6, 1.1, -0.3), at(0.6, 1.1, -0.3))),
+        LEAD_BADGER("Lead Badger", Kind.LAND, 2.6f, 2.3f, 150, 4, 0.60, 0.014, 3.4, 0, x(Motor.PETROL, 24000, 1, 0, arm(Arm.GUN, 6)), seats(at(0, 1.55, 0), at(-0.6, 1.2, -1.2), at(0.6, 1.2, -1.2))),
+        ISOTOPE_TANK("Isotope Light Tank", Kind.TRACKED, 3.0f, 2.4f, 240, 7, 0.42, 0.012, 3.4, 0, x(Motor.PETROL, 24000, 1, 0, arm(Arm.CANNON, 26)), seats(at(0, 1.8, 0.1), at(0, 1.3, -1.5))),
+        BREAKER_TANK("Breaker Medium Tank", Kind.TRACKED, 3.6f, 2.8f, 420, 11, 0.32, 0.008, 2.4, 0, x(Motor.PETROL, 24000, 1, 0, arm(Arm.CANNON, 42)), seats(at(0, 2.15, 0.1), at(-0.8, 1.6, -1.8), at(0.8, 1.6, -1.8))),
+        COOLANT_CUTTER("Coolant Cutter", Kind.SEA, 2.6f, 1.8f, 100, 1, 0.75, 0.014, 3.2, 0, x(Motor.PETROL, 24000, 1, 0, arm(Arm.GUN, 6)), seats(at(0, 1.0, 0.3), at(-0.5, 0.75, -1.1), at(0.5, 0.75, -1.1), at(0, 0.75, -1.9))),
+        RUST_BARGE("Rust Barge", Kind.SEA, 3.4f, 1.8f, 180, 3, 0.34, 0.006, 1.8, 54, x(Motor.PETROL, 24000, 1), seats(at(0, 1.5, -2.4), at(-0.9, 0.7, 0), at(0.9, 0.7, 0), at(-0.9, 0.7, 1.4), at(0.9, 0.7, 1.4))),
+        ASH_KESTREL("Ash Kestrel", Kind.AIR, 2.4f, 2.0f, 55, 0, 1.15, 0.016, 2.6, 0, x(Motor.PETROL, 24000, 1), seats(at(0, 0.95, -0.1), at(0, 0.95, -1.1))),
+        FALLOUT_MULE("Fallout Mule", Kind.AIR, 3.6f, 3.0f, 140, 2, 0.95, 0.010, 1.7, 27, x(Motor.PETROL, 24000, 1), seats(at(-0.45, 1.5, 2.0), at(0.45, 1.5, 2.0), at(-0.5, 1.4, 0.2), at(0.5, 1.4, 0.2), at(-0.5, 1.4, -0.9), at(0.5, 1.4, -0.9))),
         // deuxieme serie
-        ASH_JACKAL("Ash Jackal", Kind.LAND, 2.1f, 1.9f, 70, 0, 0.72, 0.018, 3.9, 27, x(Motor.PETROL, 24000, 0.5, at(0.55, 0.5, -1.9)), seats(at(-0.32, 0.72, 0), at(0.32, 0.72, 0), at(-0.32, 0.72, -1), at(0.32, 0.72, -1))),
-        SCRAP_TECHNICAL("Scrap Technical", Kind.LAND, 2.3f, 2.1f, 90, 1, 0.68, 0.016, 3.6, 27, x(Motor.PETROL, 24000, 0.9, 1, at(2.45, -1.1, 1.95), at(-0.55, 0.5, -2.5), arm(Arm.GUN, 5.5)), seats(at(-0.32, 0.85, 0.25), at(0, 1.7, -1.75), at(0.32, 0.85, 0.25))),
-        SLUDGE_TANKER("Sludge Tanker", Kind.LAND, 2.7f, 2.7f, 130, 1, 0.50, 0.010, 2.6, 0, x(Motor.DIESEL, 96000, 1.2, at(0.85, 3.1, 1.5)), seats(at(-0.45, 1.35, 2.1), at(0.45, 1.35, 2.1))),
-        GAMMA_SCOUT("Gamma Scout", Kind.LAND, 2.6f, 2.4f, 170, 5, 0.69, 0.016, 3.4, 0, x(Motor.DIESEL, 30000, 1, 0, at(2, -0.1, 2.7), at(0.8, 1.9, -1), arm(Arm.AUTO, 7)), seats(at(0, 1.6, -0.1), at(-0.5, 1.2, -1), at(0.5, 1.2, -1))),
-        ROENTGEN_CARRIER("Roentgen Carrier", Kind.LAND, 3.0f, 2.6f, 280, 7, 0.56, 0.011, 2.6, 27, x(Motor.DIESEL, 40000, 1.1, 0, at(2.55, 0.5, 2.1), at(1.1, 2.3, 1.3), arm(Arm.HMG, 8)), seats(at(0, 2.05, 0.5), at(-0.5, 1.3, -0.2), at(0.5, 1.3, -0.2), at(-0.5, 1.3, -1), at(0.5, 1.3, -1), at(-0.5, 1.3, -1.8), at(0.5, 1.3, -1.8), at(0, 1.3, -2.5))),
-        TRINITITE_IFV("Trinitite IFV", Kind.TRACKED, 3.1f, 2.6f, 320, 9, 0.46, 0.011, 3.0, 0, x(Motor.DIESEL, 36000, 1.2, 0, at(2.1, -0.25, 3.3), at(1.4, 1.2, -2.2), arm(Arm.AUTO, 9), arm(Arm.ROCKET, 26)), seats(at(0, 1.8, -0.2), at(-0.55, 1.2, -1.2), at(0.55, 1.2, -1.2), at(-0.55, 1.2, -2), at(0.55, 1.2, -2), at(0, 1.2, -1.6))),
-        HAIL_SPITTER("Hail Spitter", Kind.TRACKED, 3.1f, 2.6f, 260, 6, 0.44, 0.011, 3.0, 0, x(Motor.DIESEL, 36000, 1.2, 0, at(1.85, 0, 2.7), at(1.2, 1.4, -2), arm(Arm.FLAK, 6)), seats(at(0, 1.8, 0), at(0, 1.2, -1.5))),
-        MORTAR_MOLE("Mortar Mole", Kind.TRACKED, 3.6f, 2.8f, 380, 12, 0.30, 0.007, 2.0, 0, new Extra(Motor.DIESEL, 36000, 1.3, 0, 14, 1.7f, at(1.9, 0.9, 4.2), at(1.3, 1.5, -2.7), arm(Arm.HOWITZER, 62)), seats(at(-0.6, 1.95, -0.6), at(0.6, 1.95, -0.6), at(0, 1.6, -1.6))),
-        CHERENKOV_HEAVY("Cherenkov Heavy Tank", Kind.TRACKED, 4.0f, 3.2f, 640, 14, 0.30, 0.006, 1.9, 0, x(Motor.FISSION, 96000, 1, 0, at(2.4, 0.4, 5.4), at(1.6, 1.9, -3), arm(Arm.CANNON, 56), arm(Arm.HMG, 9)), seats(at(-0.5, 2.5, 0.1), at(0.5, 2.5, 0.1), at(-0.8, 1.7, -1.8), at(0.8, 1.7, -1.8))),
-        RAD_SKIFF("Rad Skiff", Kind.SEA, 2.0f, 1.4f, 60, 0, 1.0, 0.018, 3.6, 0, x(Motor.PETROL, 24000, 1.2, at(0, 0.6, -2)), seats(at(-0.32, 0.85, -0.2), at(0.32, 0.85, -0.2))),
-        IODINE_GUNBOAT("Iodine Gunboat", Kind.SEA, 3.4f, 2.4f, 300, 5, 0.50, 0.009, 2.2, 27, x(Motor.DIESEL, 48000, 1.3, 1, at(1.6, 2.1, 3), at(0.6, 3.1, -1.4), arm(Arm.CANNON, 36), arm(Arm.HMG, 8)), seats(at(0, 1.85, 0.1), at(0, 1.35, 2.1), at(-0.9, 1.3, -2.2), at(0.9, 1.3, -2.2), at(0, 1.3, -3))),
-        FALLOUT_HOVER("Fallout Hovercraft", Kind.HOVER, 3.2f, 2.2f, 140, 2, 0.78, 0.013, 3.0, 27, x(Motor.PETROL, 30000, 1.4, 1, at(2.25, 0.9, 1.75), at(0, 1.4, -1.2), arm(Arm.HMG, 8)), seats(at(-0.4, 1.0, 0.9), at(0, 1.6, 0.4), at(0.4, 1.0, 0.9), at(0, 1.0, 0.2))),
-        MARSH_LANDER("Marsh Lander", Kind.SEA, 3.6f, 2.0f, 260, 4, 0.40, 0.007, 1.9, 54, x(Motor.DIESEL, 48000, 1.2, at(1, 2.2, -3)), seats(at(0, 1.75, -2.4), at(-1.2, 1.15, 2.1), at(1.2, 1.15, 2.1), at(-1.2, 1.15, 1.1), at(1.2, 1.15, 1.1), at(-1.2, 1.15, 0.1), at(1.2, 1.15, 0.1), at(-1.2, 1.15, -0.9), at(1.2, 1.15, -0.9))),
-        GLOW_HORNET("Glow Hornet", Kind.HELI, 2.3f, 2.4f, 75, 0, 1.10, 0.014, 3.4, 0, x(Motor.PETROL, 24000, 1, at(0, 1.6, -0.8)), seats(at(-0.25, 0.75, 0.75), at(0.25, 0.75, 0.75), at(0, 0.75, -0.1))),
-        CINDER_WASP("Cinder Wasp", Kind.HELI, 2.6f, 2.9f, 180, 4, 1.20, 0.013, 3.0, 0, x(Motor.DIESEL, 36000, 1.4, 0, at(0.6, 2.4, 1.6), at(0.6, 2, -1.3), arm(Arm.AUTO, 8), arm(Arm.ROCKET, 24)), seats(at(0, 1.55, 0.8), at(0, 1.3, 1.8))),
-        THORN_DRIFTER("Thorn Drifter", Kind.HELI, 3.8f, 3.0f, 260, 3, 1.35, 0.011, 2.0, 54, x(Motor.FISSION, 96000, 1, null), seats(at(-0.45, 1.5, 3), at(0.45, 1.5, 3), at(-0.6, 1.35, 1.6), at(0.6, 1.35, 1.6), at(-0.6, 1.35, 0.6), at(0.6, 1.35, 0.6), at(-0.6, 1.35, -0.4), at(0.6, 1.35, -0.4)));
+        ASH_JACKAL("Ash Jackal", Kind.LAND, 2.1f, 1.9f, 70, 0, 0.72, 0.018, 3.9, 27, x(Motor.PETROL, 24000, 0.5), seats(at(-0.32, 0.72, 0), at(0.32, 0.72, 0), at(-0.32, 0.72, -1), at(0.32, 0.72, -1))),
+        SCRAP_TECHNICAL("Scrap Technical", Kind.LAND, 2.3f, 2.1f, 90, 1, 0.68, 0.016, 3.6, 27, x(Motor.PETROL, 24000, 0.9, 1, arm(Arm.GUN, 5.5)), seats(at(-0.32, 0.85, 0.25), at(0, 1.7, -1.75), at(0.32, 0.85, 0.25))),
+        SLUDGE_TANKER("Sludge Tanker", Kind.LAND, 2.7f, 2.7f, 130, 1, 0.50, 0.010, 2.6, 0, x(Motor.DIESEL, 96000, 1.2), seats(at(-0.45, 1.35, 2.1), at(0.45, 1.35, 2.1))),
+        GAMMA_SCOUT("Gamma Scout", Kind.LAND, 2.6f, 2.4f, 170, 5, 0.69, 0.016, 3.4, 0, x(Motor.DIESEL, 30000, 1, 0, arm(Arm.AUTO, 7)), seats(at(0, 1.6, -0.1), at(-0.5, 1.2, -1), at(0.5, 1.2, -1))),
+        ROENTGEN_CARRIER("Roentgen Carrier", Kind.LAND, 3.0f, 2.6f, 280, 7, 0.56, 0.011, 2.6, 27, x(Motor.DIESEL, 40000, 1.1, 0, arm(Arm.HMG, 8)), seats(at(0, 2.05, 0.5), at(-0.5, 1.3, -0.2), at(0.5, 1.3, -0.2), at(-0.5, 1.3, -1), at(0.5, 1.3, -1), at(-0.5, 1.3, -1.8), at(0.5, 1.3, -1.8), at(0, 1.3, -2.5))),
+        TRINITITE_IFV("Trinitite IFV", Kind.TRACKED, 3.1f, 2.6f, 320, 9, 0.46, 0.011, 3.0, 0, x(Motor.DIESEL, 36000, 1.2, 0, arm(Arm.AUTO, 9), arm(Arm.ROCKET, 26)), seats(at(0, 1.8, -0.2), at(-0.55, 1.2, -1.2), at(0.55, 1.2, -1.2), at(-0.55, 1.2, -2), at(0.55, 1.2, -2), at(0, 1.2, -1.6))),
+        HAIL_SPITTER("Hail Spitter", Kind.TRACKED, 3.1f, 2.6f, 260, 6, 0.44, 0.011, 3.0, 0, x(Motor.DIESEL, 36000, 1.2, 0, arm(Arm.FLAK, 6)), seats(at(0, 1.8, 0), at(0, 1.2, -1.5))),
+        MORTAR_MOLE("Mortar Mole", Kind.TRACKED, 3.6f, 2.8f, 380, 12, 0.30, 0.007, 2.0, 0, new Extra(Motor.DIESEL, 36000, 1.3, 0, 14, 1.7f, arm(Arm.HOWITZER, 62)), seats(at(-0.6, 1.95, -0.6), at(0.6, 1.95, -0.6), at(0, 1.6, -1.6))),
+        CHERENKOV_HEAVY("Cherenkov Heavy Tank", Kind.TRACKED, 4.0f, 3.2f, 640, 14, 0.30, 0.006, 1.9, 0, x(Motor.FISSION, 96000, 1, 0, arm(Arm.CANNON, 56), arm(Arm.HMG, 9)), seats(at(-0.5, 2.5, 0.1), at(0.5, 2.5, 0.1), at(-0.8, 1.7, -1.8), at(0.8, 1.7, -1.8))),
+        RAD_SKIFF("Rad Skiff", Kind.SEA, 2.0f, 1.4f, 60, 0, 1.0, 0.018, 3.6, 0, x(Motor.PETROL, 24000, 1.2), seats(at(-0.32, 0.85, -0.2), at(0.32, 0.85, -0.2))),
+        IODINE_GUNBOAT("Iodine Gunboat", Kind.SEA, 3.4f, 2.4f, 300, 5, 0.50, 0.009, 2.2, 27, x(Motor.DIESEL, 48000, 1.3, 1, arm(Arm.CANNON, 36), arm(Arm.HMG, 8)), seats(at(0, 1.85, 0.1), at(0, 1.35, 2.1), at(-0.9, 1.3, -2.2), at(0.9, 1.3, -2.2), at(0, 1.3, -3))),
+        FALLOUT_HOVER("Fallout Hovercraft", Kind.HOVER, 3.2f, 2.2f, 140, 2, 0.78, 0.013, 3.0, 27, x(Motor.PETROL, 30000, 1.4, 1, arm(Arm.HMG, 8)), seats(at(-0.4, 1.0, 0.9), at(0, 1.6, 0.4), at(0.4, 1.0, 0.9), at(0, 1.0, 0.2))),
+        MARSH_LANDER("Marsh Lander", Kind.SEA, 3.6f, 2.0f, 260, 4, 0.40, 0.007, 1.9, 54, x(Motor.DIESEL, 48000, 1.2), seats(at(0, 1.75, -2.4), at(-1.2, 1.15, 2.1), at(1.2, 1.15, 2.1), at(-1.2, 1.15, 1.1), at(1.2, 1.15, 1.1), at(-1.2, 1.15, 0.1), at(1.2, 1.15, 0.1), at(-1.2, 1.15, -0.9), at(1.2, 1.15, -0.9))),
+        GLOW_HORNET("Glow Hornet", Kind.HELI, 2.3f, 2.4f, 75, 0, 1.10, 0.014, 3.4, 0, x(Motor.PETROL, 24000, 1), seats(at(-0.25, 0.75, 0.75), at(0.25, 0.75, 0.75), at(0, 0.75, -0.1))),
+        CINDER_WASP("Cinder Wasp", Kind.HELI, 2.6f, 2.9f, 180, 4, 1.20, 0.013, 3.0, 0, x(Motor.DIESEL, 36000, 1.4, 0, arm(Arm.AUTO, 8), arm(Arm.ROCKET, 24)), seats(at(0, 1.55, 0.8), at(0, 1.3, 1.8))),
+        THORN_DRIFTER("Thorn Drifter", Kind.HELI, 3.8f, 3.0f, 260, 3, 1.35, 0.011, 2.0, 54, x(Motor.FISSION, 96000, 1), seats(at(-0.45, 1.5, 3), at(0.45, 1.5, 3), at(-0.6, 1.35, 1.6), at(0.6, 1.35, 1.6), at(-0.6, 1.35, 0.6), at(0.6, 1.35, 0.6), at(-0.6, 1.35, -0.4), at(0.6, 1.35, -0.4))),
+        // troisieme serie, inspiree de vrais vehicules militaires
+        TAIGA_TRUCK("Taiga Truck", Kind.LAND, 2.7f, 2.7f, 130, 1f, 0.55, 0.012, 2.8, 54, x(Motor.DIESEL, 36000, 1.1), seats(at(-0.45, 1.1, 1.35), at(0.45, 1.1, 1.35), at(-0.7, 1, -0.6), at(0.7, 1, -0.6), at(-0.7, 1, -1.6), at(0.7, 1, -1.6))),
+        DUNE_TECHNICAL("Dune Technical", Kind.LAND, 2.3f, 2.1f, 85, 1f, 0.76, 0.018, 3.7, 27, x(Motor.PETROL, 24000, 1, 1, arm(Arm.HMG, 6.5)), seats(at(-0.34, 0.85, 0.25), at(0, 1.7, -1.75), at(0.34, 0.85, 0.25))),
+        TRAIL_BOSS("Trail Boss", Kind.LAND, 2.4f, 2.1f, 115, 2f, 0.74, 0.018, 3.6, 27, x(Motor.PETROL, 30000, 1, 1, arm(Arm.HMG, 7)), seats(at(-0.44, 0.78, 0.1), at(0, 1.5, -0.05), at(0.44, 0.78, 0.1), at(-0.44, 0.78, -1), at(0.44, 0.78, -1))),
+        FIELD_WRECKER("Field Wrecker", Kind.LAND, 2.7f, 2.7f, 180, 2f, 0.5, 0.01, 2.6, 0, x(Motor.DIESEL, 80000, 1.2), seats(at(-0.5, 1.2, 2.55), at(0.5, 1.2, 2.55))),
+        ATLAS_HAULER("Atlas Hauler", Kind.LAND, 2.8f, 2.8f, 190, 3f, 0.5, 0.01, 2.5, 54, x(Motor.DIESEL, 64000, 1.3), seats(at(-0.5, 1.25, 2.95), at(0.5, 1.25, 2.95))),
+        OUTBACK_CARRIER("Outback Carrier", Kind.LAND, 2.6f, 2.7f, 200, 5f, 0.61, 0.013, 3, 0, x(Motor.DIESEL, 40000, 1.1, 1, arm(Arm.GUN, 6.5)), seats(at(-0.5, 1.23, 0.95), at(0, 2.05, 0.6), at(0.5, 1.23, 0.95), at(-0.55, 1.1, 0), at(0.55, 1.1, 0), at(-0.55, 1.1, -0.9), at(0.55, 1.1, -0.9), at(-0.55, 1.1, -1.8), at(0.55, 1.1, -1.8))),
+        RIDGE_RUNNER("Ridge Runner", Kind.LAND, 2.5f, 2.6f, 190, 5f, 0.67, 0.016, 3.4, 0, x(Motor.DIESEL, 34000, 1.1, 1, arm(Arm.HMG, 8)), seats(at(-0.5, 1.1, 0.4), at(0, 2.1, -0.1), at(0.5, 1.1, 0.4), at(-0.5, 1.1, -0.6), at(0.5, 1.1, -0.6))),
+        BOULDER_MRAP("Boulder", Kind.LAND, 2.7f, 2.8f, 250, 7f, 0.55, 0.012, 2.9, 0, x(Motor.DIESEL, 40000, 1.2, 0, arm(Arm.HMG, 8)), seats(at(-0.55, 1.4, 0.6), at(0.55, 1.4, 0.6), at(-0.55, 1.2, -0.6), at(0.55, 1.2, -0.6), at(-0.55, 1.2, -1.4), at(0.55, 1.2, -1.4), at(0, 1.2, -2))),
+        TIN_OX("Tin Ox", Kind.TRACKED, 2.7f, 2f, 180, 4f, 0.48, 0.013, 3.4, 27, x(Motor.DIESEL, 32000, 1, 1, arm(Arm.HMG, 8)), seats(at(-0.62, 1.2, 1), at(0, 1.45, 0), at(-0.6, 0.6, -0.9), at(0.6, 0.6, -0.9), at(-0.6, 0.6, -1.7), at(0.6, 0.6, -1.7), at(0, 1.15, -1.25))),
+        STEPPE_APC("Steppe Carrier", Kind.LAND, 2.9f, 2.3f, 240, 5f, 0.6, 0.012, 2.7, 0, x(Motor.DIESEL, 42000, 1.1, 0, arm(Arm.AUTO, 7), arm(Arm.GUN, 5.5)), seats(at(-0.44, 1.35, 1.62), at(0.44, 1.35, 1.62), at(-0.12, 1.8, 0.3), at(-0.5, 0.7, -0.5), at(0.5, 0.7, -0.5), at(-0.5, 0.7, -1.2), at(0.5, 0.7, -1.2))),
+        SURF_APC("Surf Carrier", Kind.LAND, 2.8f, 2.4f, 230, 5f, 0.65, 0.013, 2.8, 0, x(Motor.DIESEL, 42000, 1.1, 0, arm(Arm.AUTO, 7.5), arm(Arm.GUN, 5.5)), seats(at(-0.56, 1.4, 1.12), at(0.28, 1.95, -0.38), at(-0.45, 0.75, -1), at(0.45, 0.75, -1), at(-0.45, 0.75, -1.8), at(0.45, 0.75, -1.8))),
+        DROVER_APC("Drover Carrier", Kind.LAND, 2.9f, 2.4f, 270, 6f, 0.62, 0.012, 2.7, 0, x(Motor.DIESEL, 42000, 1.1, 0, arm(Arm.HMG, 8.5)), seats(at(-0.56, 1.52, 1.38), at(-0.44, 1.5, -2), at(-0.5, 0.9, -0.6), at(0.5, 0.9, -0.6), at(-0.5, 0.9, -1.4), at(0.5, 0.9, -1.4), at(-0.5, 0.9, -2.2), at(0.5, 0.9, -2.2))),
+        WARDEN_IFV("Warden IFV", Kind.TRACKED, 3.1f, 2.7f, 330, 8f, 0.45, 0.011, 3, 0, x(Motor.DIESEL, 40000, 1.3, 0, arm(Arm.AUTO, 8), arm(Arm.MISSILE, 48), arm(Arm.GUN, 6)), seats(at(0.31, 2.02, -0.25), at(-0.31, 1.9, -0.25), at(-0.5, 0.6, -1.3), at(0.5, 0.6, -1.3), at(-0.5, 0.6, -2), at(0.5, 0.6, -2))),
+        MARMOT_IFV("Marmot IFV", Kind.TRACKED, 3.1f, 2.1f, 300, 7f, 0.47, 0.012, 3.1, 0, x(Motor.DIESEL, 40000, 1.3, 0, arm(Arm.CANNON, 28), arm(Arm.AUTO, 8), arm(Arm.GUN, 6)), seats(at(0.31, 1.35, -0.12), at(-0.31, 1.35, -0.12), at(0, 0.75, 1.44), at(-0.81, 0.75, 1.38), at(0.81, 0.75, 1.38))),
+        NEEDLE_AA("Needle Storm", Kind.TRACKED, 3.1f, 2.4f, 230, 5f, 0.43, 0.011, 3, 0, x(Motor.DIESEL, 36000, 1.2, 0, arm(Arm.FLAK, 5)), seats(at(0.56, 1.6, 0), at(-0.62, 1.55, -0.12), at(-0.75, 0.67, 1.75))),
+        BOREAL_IFV("Boreal IFV", Kind.TRACKED, 3.1f, 2.6f, 350, 9f, 0.5, 0.012, 3.1, 0, x(Motor.DIESEL, 40000, 1.3, 0, arm(Arm.AUTO, 11), arm(Arm.GUN, 6)), seats(at(0.31, 1.9, -0.38), at(-0.31, 1.78, -0.38), at(-0.5, 0.5, -1.6), at(0.5, 0.5, -1.6), at(-0.5, 0.5, -2.3), at(0.5, 0.5, -2.3))),
+        FJORD_RUNNER("Fjord Runner", Kind.SEA, 2.8f, 2.2f, 190, 4f, 0.85, 0.014, 2.8, 27, x(Motor.DIESEL, 40000, 1.3, 1, arm(Arm.HMG, 8)), seats(at(0, 1.12, 0.3), at(0, 1.85, -1.75), at(-0.45, 0.4, -0.3), at(0.45, 0.4, -0.3), at(-0.45, 0.4, -1.1), at(0.45, 0.4, -1.1), at(-0.45, 0.4, -1.9), at(0.45, 0.4, -1.9))),
+        NIGHT_HERON("Night Heron", Kind.HELI, 2.8f, 2.9f, 170, 2f, 1.15, 0.012, 2.7, 27, x(Motor.DIESEL, 40000, 1.4, 2, arm(Arm.HMG, 7)), seats(at(-0.38, 0.8, 2.1), at(0.38, 0.8, 2.1), at(0.55, 0.85, 0.9), at(-0.5, 0.85, 0.9), at(-0.4, 0.85, 0), at(0.4, 0.85, 0), at(-0.4, 0.85, -0.9), at(0.4, 0.85, -0.9))),
+        BULWARK_APC("Bulwark Carrier", Kind.LAND, 3.2f, 2.7f, 420, 10f, 0.55, 0.01, 2.4, 27, x(Motor.DIESEL, 50000, 1.4, 0, arm(Arm.HMG, 10)), seats(at(-0.56, 1.72, 1.38), at(-0.56, 1.95, -2.1), at(-0.6, 1.1, 0), at(0.6, 1.1, 0), at(-0.6, 1.1, -0.9), at(0.6, 1.1, -0.9), at(-0.6, 1.1, -1.8), at(0.6, 1.1, -1.8))),
+        STORM_PETREL("Storm Petrel", Kind.SEA, 3.8f, 2.8f, 380, 6f, 0.62, 0.01, 2.2, 27, x(Motor.DIESEL, 60000, 1.5, 0, arm(Arm.AUTO, 11), arm(Arm.MISSILE, 60)), seats(at(0, 1.85, 0.55), at(-0.5, 1.1, 0), at(0.5, 1.1, 0), at(-0.5, 1.1, -0.9), at(0.5, 1.1, -0.9))),
+        TUNDRA_MBT("Tundra Battle Tank", Kind.TRACKED, 3.6f, 2.3f, 460, 11f, 0.4, 0.009, 2.6, 0, x(Motor.DIESEL, 48000, 1.5, 0, arm(Arm.CANNON, 44), arm(Arm.HMG, 8)), seats(at(0.5, 1.42, -0.06), at(-0.5, 1.3, -0.12), at(0, 0.55, 1.7))),
+        VANGUARD_MBT("Vanguard Battle Tank", Kind.TRACKED, 3.6f, 2.6f, 560, 12f, 0.37, 0.008, 2.3, 0, x(Motor.DIESEL, 60000, 2, 0, arm(Arm.CANNON, 48), arm(Arm.HMG, 9), arm(Arm.GUN, 6)), seats(at(0.56, 1.82, -0.38), at(-0.56, 1.7, -0.38), at(0, 0.8, 2.1))),
+        SABLE_MBT("Sable Battle Tank", Kind.TRACKED, 3.6f, 2.6f, 530, 12f, 0.39, 0.009, 2.4, 0, x(Motor.DIESEL, 56000, 1.7, 0, arm(Arm.CANNON, 51), arm(Arm.GUN, 6)), seats(at(0.56, 1.78, -0.25), at(-0.56, 1.65, -0.3), at(0, 0.8, 2.2))),
+        BASTION_MBT("Bastion Battle Tank", Kind.TRACKED, 3.8f, 2.6f, 610, 13.5f, 0.32, 0.007, 2.1, 0, x(Motor.DIESEL, 56000, 1.7, 0, arm(Arm.CANNON, 48), arm(Arm.GUN, 6)), seats(at(0.5, 1.85, -0.19), at(-0.5, 1.72, -0.25), at(0, 0.82, 2.1))),
+        HAMMERFALL_SPG("Hammerfall Howitzer", Kind.TRACKED, 3.6f, 2.8f, 340, 6f, 0.33, 0.008, 2.2, 0, x(Motor.DIESEL, 44000, 1.4, 0, arm(Arm.HOWITZER, 66), arm(Arm.HMG, 8)), seats(at(0.62, 2.28, -0.12), at(-0.62, 2.12, -0.38), at(-0.88, 0.72, 2.1))),
+        PARAGON_SPG("Paragon Howitzer", Kind.TRACKED, 3.1f, 2.8f, 320, 6f, 0.37, 0.009, 2.4, 0, x(Motor.DIESEL, 44000, 1.4, 0, arm(Arm.HOWITZER, 60), arm(Arm.HMG, 8)), seats(at(0.56, 2.18, -0.88), at(-0.5, 2.02, -1), at(-0.75, 0.8, 1.25))),
+        CITADEL_MBT("Citadel Battle Tank", Kind.TRACKED, 3.8f, 2.6f, 600, 13f, 0.34, 0.008, 2.3, 0, x(Motor.DIESEL, 56000, 1.8, 0, arm(Arm.CANNON, 50), arm(Arm.HMG, 9), arm(Arm.GUN, 6)), seats(at(0.56, 1.84, -0.88), at(-0.81, 0.82, 1.1), at(-0.4, 0.36, -2.4), at(0.4, 0.36, -2.4))),
+        IRON_DRAKE("Iron Drake", Kind.HELI, 2.8f, 3f, 260, 5f, 1.1, 0.011, 2.6, 0, x(Motor.DIESEL, 44000, 1.7, 0, arm(Arm.AUTO, 8), arm(Arm.ROCKET, 24), arm(Arm.MISSILE, 45)), seats(at(0, 1.25, 1.7), at(0, 0.88, 2.88), at(-0.4, 0.8, 0.3), at(0.4, 0.8, 0.3), at(-0.4, 0.8, -0.5), at(0.4, 0.8, -0.5))),
+        THUNDER_ASP("Thunder Asp", Kind.HELI, 2.6f, 2.9f, 220, 5f, 1.2, 0.013, 3, 0, x(Motor.DIESEL, 40000, 1.6, 0, arm(Arm.AUTO, 9), arm(Arm.MISSILE, 52), arm(Arm.ROCKET, 22)), seats(at(0, 1.55, 0.8), at(0, 1.3, 1.8)));
 
         final String id = name().toLowerCase(Locale.ROOT), title;
         final Kind kind;
@@ -196,6 +234,7 @@ public final class UraniumVehicles {
         Spec(String title, Kind kind, float w, float h, float hp, float armor, double speed, double accel, double steer, int cargo, Extra x, double[][] seats) {
             this.title = title; this.kind = kind; this.w = w; this.h = h; this.hp = hp; this.armor = armor; this.speed = speed; this.accel = accel; this.steer = steer; this.cargo = cargo; this.x = x; this.seats = seats;
         }
+        boolean rolls() { return kind == Kind.LAND || kind == Kind.TRACKED; }
         boolean armed() { return x.arms.length > 0; }
         boolean flies() { return kind == Kind.AIR || kind == Kind.HELI; }
         /** Toutes les combinaisons arme et munition, dans l'ordre de la touche B. */
@@ -209,9 +248,9 @@ public final class UraniumVehicles {
     static final float PLATE = 25; // solidite rendue par plaque d'acier
     static final int WRECK_LIFE = 12000; // dix minutes
 
-    /** Demande d'un occupant : changer de place, de munition, commencer ou cesser de tirer au clic. Tout est verifie par le serveur. */
+    /** Demande d'un occupant : changer de place, de munition, commencer ou cesser de tirer au clic, klaxon, phares. Tout est verifie par le serveur. */
     public record Act(int kind) implements CustomPacketPayload {
-        static final int SEAT = 0, AMMO = 1, FIRE = 2, CEASE = 3;
+        static final int SEAT = 0, AMMO = 1, FIRE = 2, CEASE = 3, HORN = 4, LIGHTS = 5;
         public static final Type<Act> TYPE = new Type<>(id("vehicle_act"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Act> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Act::kind, Act::new);
         @Override public Type<Act> type() { return TYPE; }
@@ -269,6 +308,8 @@ public final class UraniumVehicles {
         var t = e.getItemStack().getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         v.setHp(t.getFloatOr("hp", s.hp));
         v.setFuel(t.getIntOr("fuel", 0));
+        v.setGear(t.getFloatOr("gear", 1));
+        v.setPaint(t.getStringOr("paint", ""));
         l.addFreshEntity(v);
         e.getItemStack().consume(1, p);
         UraniumBosses.sound(l, v.position(), "block.anvil.land", 0.5f, 0.7f);
@@ -284,6 +325,10 @@ public final class UraniumVehicles {
         private static final EntityDataAccessor<String> SEATS = SynchedEntityData.defineId(Vehicle.class, EntityDataSerializers.STRING);
         private static final EntityDataAccessor<Integer> LOAD = SynchedEntityData.defineId(Vehicle.class, EntityDataSerializers.INT), READY = SynchedEntityData.defineId(Vehicle.class, EntityDataSerializers.INT), SHOTS = SynchedEntityData.defineId(Vehicle.class, EntityDataSerializers.INT);
         private static final EntityDataAccessor<Float> HEAT = SynchedEntityData.defineId(Vehicle.class, EntityDataSerializers.FLOAT);
+        /** Etat du train de roulement, 1 neuf, 0 casse ; phares ; peinture (nom du kit, vide pour celle d'origine). */
+        private static final EntityDataAccessor<Float> GEAR = SynchedEntityData.defineId(Vehicle.class, EntityDataSerializers.FLOAT);
+        private static final EntityDataAccessor<Boolean> LIGHTS = SynchedEntityData.defineId(Vehicle.class, EntityDataSerializers.BOOLEAN);
+        private static final EntityDataAccessor<String> PAINT = SynchedEntityData.defineId(Vehicle.class, EntityDataSerializers.STRING);
 
         final Spec spec;
         final SimpleContainer cargo;
@@ -298,7 +343,7 @@ public final class UraniumVehicles {
         private int age, strikes;
         private final ArrayDeque<Vec3> trail = new ArrayDeque<>();
         private double burnt;
-        private int reload, bump;
+        private int reload, bump, horn;
         // client : images
         float wheel, wheelO, steer, steerO, bank, bankO, prop, propO, turret, turretO, gun, gunO, lean, leanO, roll, rollO, bob, bobO, kick, kickO, door, doorO, ramp, rampO, tilt, tiltO;
         private float bobV, propV;
@@ -313,7 +358,7 @@ public final class UraniumVehicles {
             blocksBuilding = true;
         }
 
-        @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(HP, 1f); b.define(FUEL_LEFT, 0); b.define(SEATS, ""); b.define(LOAD, 0); b.define(READY, 0); b.define(SHOTS, 0); b.define(HEAT, 0f); }
+        @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(HP, 1f); b.define(FUEL_LEFT, 0); b.define(SEATS, ""); b.define(LOAD, 0); b.define(READY, 0); b.define(SHOTS, 0); b.define(HEAT, 0f); b.define(GEAR, 1f); b.define(LIGHTS, false); b.define(PAINT, ""); }
         float hp() { return entityData.get(HP); }
         void setHp(float v) { entityData.set(HP, Mth.clamp(v, 0, spec.hp)); }
         int fuel() { return entityData.get(FUEL_LEFT); }
@@ -321,11 +366,16 @@ public final class UraniumVehicles {
         /** Epave : plus rien ne marche, on la demonte au marteau. */
         boolean wreck() { return hp() <= 0; }
         float heat() { return entityData.get(HEAT); }
+        float gear() { return entityData.get(GEAR); }
+        void setGear(float v) { entityData.set(GEAR, Mth.clamp(v, 0, 1)); }
+        boolean lights() { return entityData.get(LIGHTS) && !wreck(); }
+        String paint() { return entityData.get(PAINT); }
+        void setPaint(String v) { entityData.set(PAINT, v); }
         int ready() { return entityData.get(READY); }
         Load load() { List<Load> l = spec.loads(); return l.isEmpty() ? null : l.get(Mth.clamp(entityData.get(LOAD), 0, l.size() - 1)); }
 
-        @Override protected void addAdditionalSaveData(ValueOutput o) { o.putFloat("Hp", hp()); o.putInt("Load", entityData.get(LOAD)); o.putInt("Age", age); o.putInt("Fuel", fuel()); if (spec.cargo > 0) ContainerHelper.saveAllItems(o, cargo.getItems()); }
-        @Override protected void readAdditionalSaveData(ValueInput i) { setHp(i.getFloatOr("Hp", spec.hp)); setFuel(i.getIntOr("Fuel", 0)); entityData.set(LOAD, i.getIntOr("Load", 0)); age = i.getIntOr("Age", 0); if (spec.cargo > 0) ContainerHelper.loadAllItems(i, cargo.getItems()); }
+        @Override protected void addAdditionalSaveData(ValueOutput o) { o.putFloat("Hp", hp()); o.putInt("Load", entityData.get(LOAD)); o.putInt("Age", age); o.putInt("Fuel", fuel()); o.putFloat("Gear", gear()); o.putBoolean("Lights", entityData.get(LIGHTS)); o.putString("Paint", paint()); if (spec.cargo > 0) ContainerHelper.saveAllItems(o, cargo.getItems()); }
+        @Override protected void readAdditionalSaveData(ValueInput i) { setHp(i.getFloatOr("Hp", spec.hp)); setFuel(i.getIntOr("Fuel", 0)); entityData.set(LOAD, i.getIntOr("Load", 0)); age = i.getIntOr("Age", 0); setGear(i.getFloatOr("Gear", 1)); entityData.set(LIGHTS, i.getBooleanOr("Lights", false)); setPaint(i.getStringOr("Paint", "")); if (spec.cargo > 0) ContainerHelper.loadAllItems(i, cargo.getItems()); }
 
         @Override protected Item getDropItem() { return UraniumReactor.item(spec.id); }
         @Override public ItemStack getPickResult() { return new ItemStack(getDropItem()); }
@@ -383,6 +433,10 @@ public final class UraniumVehicles {
                     return;
                 }
                 p.sendOverlayMessage(Component.literal("No free seat").withStyle(ChatFormatting.RED));
+            } else if (kind == Act.HORN || kind == Act.LIGHTS) {
+                if (seat(p) != 0) return;
+                if (kind == Act.LIGHTS) { entityData.set(LIGHTS, !entityData.get(LIGHTS)); UraniumBosses.sound(p.level(), position(), "block.lever.click", 0.5f, 1.2f); }
+                else if (horn == 0) horn = spec.armor >= 4 && spec.kind != Kind.SEA ? 48 : 14;
             } else if (p == gunner()) switch (kind) {
                 case Act.FIRE -> trigger = true;
                 case Act.CEASE -> trigger = false;
@@ -455,9 +509,16 @@ public final class UraniumVehicles {
                 status(p);
                 return InteractionResult.SUCCESS;
             }
+            for (Skin k : Skin.values()) if (UraniumBosses.holds(s, "paint_kit_" + k.id)) { // le meme kit une deuxieme fois : retour a la peinture d'origine
+                setPaint(paint().equals(k.id) ? "" : k.id);
+                s.consume(1, p);
+                UraniumBosses.sound(l, position(), "item.dye.use", 1, 0.8f);
+                return InteractionResult.SUCCESS;
+            }
             float fix = UraniumBosses.holds(s, "steel_plate") ? PLATE : UraniumBosses.holds(s, "combustion_engine") && spec.x.motor != Motor.FISSION ? spec.hp * 0.4f : UraniumBosses.holds(s, "vehicle_wheel") && spec.kind == Kind.LAND ? spec.hp * 0.12f + 10 : 0;
-            if (fix > 0 && hp() < spec.hp) {
+            if (fix > 0 && (hp() < spec.hp || gear() < 1)) {
                 setHp(hp() + fix);
+                setGear(1);
                 s.consume(1, p);
                 UraniumBosses.sound(l, position(), "block.smithing_table.use", 1, 0.9f);
                 status(p);
@@ -496,7 +557,7 @@ public final class UraniumVehicles {
         /** Range le vehicule dans un objet qui garde son carburant et son etat. */
         private void stow(ServerLevel l, ServerPlayer p) {
             ItemStack out = new ItemStack(getDropItem());
-            CustomData.update(DataComponents.CUSTOM_DATA, out, t -> { t.putFloat("hp", hp()); t.putInt("fuel", fuel()); });
+            CustomData.update(DataComponents.CUSTOM_DATA, out, t -> { t.putFloat("hp", hp()); t.putInt("fuel", fuel()); t.putFloat("gear", gear()); t.putString("paint", paint()); });
             Containers.dropContents(l, this, cargo);
             if (!p.getInventory().add(out)) spawnAtLocation(l, out);
             UraniumBosses.sound(l, position(), "block.anvil.use", 0.6f, 0.8f);
@@ -513,6 +574,10 @@ public final class UraniumVehicles {
             if (wreck()) { age += (int) (dmg * 120); if (src.isDirect() || dmg > 6) UraniumBosses.sound(l, position(), "block.netherite_block.hit", 0.6f, 0.6f); return true; } // les coups l'usent
             float plate = spec.armor * facing(src) * (UraniumGuns.piercing() ? 0.5f : 1);
             if (dmg > plate && spec.armor > 0) UraniumVfx.play(l, UraniumVfx.HULL, hitPoint(src), away(src), 1, UraniumVfx.FIRE);
+            if (dmg > plate && spec.rolls() && (facing(src) == 1 || src.is(DamageTypeTags.IS_EXPLOSION)) && gear() > 0) {
+                setGear(gear() - (dmg - plate) / (spec.hp * 0.4f));
+                if (gear() <= 0) { UraniumBosses.sound(l, position(), "entity.item.break", 1.5f, 0.5f); UraniumVfx.play(l, UraniumVfx.METAL, position().add(0, 0.4, 0), new Vec3(0, 1, 0), 2, UraniumVfx.FIRE); }
+            }
             damage(l, dmg - plate);
             return true;
         }
@@ -573,7 +638,7 @@ public final class UraniumVehicles {
 
         private void physics(Input in, LivingEntity driver) {
             boolean power = driver != null && fuel() > 0, ground = onGround();
-            double max = spec.speed * (hp() < spec.hp * 0.35f ? 0.7 : 1); // moteur touche
+            double max = spec.speed * (hp() < spec.hp * 0.35f ? 0.7 : 1) * (gear() <= 0 ? 0.2 : 1); // moteur touche ; chenille ou roue cassee : il se traine
             int turn = (in.right() ? 1 : 0) - (in.left() ? 1 : 0);
             double gas = !power ? 0 : in.forward() ? 1 : in.backward() ? -0.45 : 0, share = Math.min(1, Math.abs(speed) / spec.speed), yaw = 0, vy = getDeltaMovement().y;
             if (horizontalCollision) speed *= 0.4;
@@ -677,7 +742,8 @@ public final class UraniumVehicles {
             if (wreck()) { trail.clear(); if (++age > WRECK_LIFE) discard(); return; }
             if (reload > 0) reload--;
             if (heat > 0) { heat = Math.max(0, heat - 0.008f); if (heat < 0.35f) hot = false; if (Math.abs(heat - heat()) > 0.04f || heat == 0) entityData.set(HEAT, hot ? Math.max(heat, 0.01f) + 1 : heat); }
-            if (spec == Spec.SLUDGE_TANKER && tickCount % 10 == 0 && fuel() > 2000 && pace(0) < 0.02) top(l);
+            if (horn > 0) honk(l);
+            if ((spec == Spec.SLUDGE_TANKER || spec == Spec.FIELD_WRECKER) && tickCount % 10 == 0 && fuel() > 2000 && pace(0) < 0.02) { top(l); if (spec == Spec.FIELD_WRECKER && tickCount % 40 == 0) mend(l); }
             if (bump > 0) bump--;
             double now = pace(0), lost = bump == 0 ? crash(l) : 0;
             if (lost > 0) { bump = 20; damage(l, (float) (lost * 55)); }
@@ -704,6 +770,24 @@ public final class UraniumVehicles {
             }
         }
 
+        /** Klaxon grave pour les civils et les bateaux, sirene a deux tons pour les blindes et les gros helicopteres. */
+        private void honk(ServerLevel l) {
+            boolean siren = spec.armor >= 4 && spec.kind != Kind.SEA;
+            if (siren ? horn % 8 == 0 : horn % 2 == 0) l.playSound(null, getX(), getY() + 1, getZ(), (siren ? SoundEvents.NOTE_BLOCK_BIT : SoundEvents.NOTE_BLOCK_DIDGERIDOO).value(), SoundSource.NEUTRAL, 4, siren ? horn % 16 == 0 ? 0.9f : 0.67f : spec.kind == Kind.SEA ? 0.5f : 0.84f);
+            horn--;
+        }
+
+        /** Depanneuse a l'arret : elle rend 2 % de coque toutes les deux secondes a ses voisins et remonte leurs chenilles, sur son propre carburant. */
+        private void mend(ServerLevel l) {
+            for (Vehicle v : l.getEntitiesOfClass(Vehicle.class, getBoundingBox().inflate(4, 1.5, 4), v -> v != this && !v.wreck() && (v.hp() < v.spec.hp || v.gear() < 1))) {
+                if (fuel() < 2000) return;
+                setFuel(fuel() - 80);
+                v.setHp(v.hp() + v.spec.hp * 0.02f);
+                v.setGear(1);
+                UraniumBosses.sound(l, v.position(), "block.smithing_table.use", 0.6f, 0.9f);
+            }
+        }
+
         private void fire(ServerLevel l, ServerPlayer p) {
             Load k = load();
             Arm a = k.arm;
@@ -723,12 +807,12 @@ public final class UraniumVehicles {
             }
             // le moteur des armes fait le reste ; il ignore deja tout ce qui est dans le meme vehicule
             boolean ap = k.round == Round.AP;
-            Gun gun = a == Arm.GUN ? Gun.AK47 : a == Arm.ROCKET ? Gun.ROCKET_LAUNCHER : a.big() ? ap ? Gun.ANTI_MATERIEL_RIFLE : Gun.CORIUM_LAUNCHER : Gun.HEAVY_MG;
+            Gun gun = a == Arm.GUN ? Gun.AK47 : a == Arm.ROCKET ? Gun.ROCKET_LAUNCHER : a == Arm.MISSILE ? Gun.HAWK_MISSILE : a.big() ? ap ? Gun.ANTI_MATERIEL_RIFLE : Gun.CORIUM_LAUNCHER : Gun.HEAVY_MG;
             Round round = (a == Arm.AUTO || a == Arm.FLAK) && k.round == Round.STANDARD ? Round.HE : k.round; // l'obus ordinaire de l'autocanon eclate
             UraniumGuns.shoot(l, p, gun, a.spread, a.range, k.shot * (a.big() && ap ? 1.2f : 1), true, false, true, true, round);
             if (a == Arm.FLAK) burst(l, p, k.shot);
             Vec3 m = p.getEyePosition().add(p.getLookAngle().scale(a.big() ? 4 : 2.2));
-            if (a.big() || a == Arm.ROCKET) UraniumBosses.sound(l, m, "entity.generic.explode", 2.5f, a == Arm.HOWITZER ? 1.1f : 1.5f);
+            if (a.big() || a == Arm.ROCKET || a == Arm.MISSILE) UraniumBosses.sound(l, m, "entity.generic.explode", 2.5f, a == Arm.HOWITZER ? 1.1f : 1.5f);
             else l.playSound(null, m.x, m.y, m.z, a == Arm.GUN ? Gun.GENERAL_MG.fire : a == Arm.HMG ? Gun.HEAVY_MG.fire : Gun.ANTI_MATERIEL_RIFLE.fire, SoundSource.PLAYERS, 4, a == Arm.FLAK ? 1.35f : a == Arm.AUTO ? 1.1f : 1);
         }
 
@@ -806,11 +890,12 @@ public final class UraniumVehicles {
         /** Fumees, poussiere, sillage, eclair du canon : calcules ici, sans paquet. UraniumVfx.Client regle le detail selon la distance et l'option « Particules ». */
         private void effects(Vec3 d, Vec3 f, double along, boolean on) {
             int shots = entityData.get(SHOTS);
-            if (shotsSeen >= 0 && shots != shotsSeen && spec.x.mount != null) {
+            double[] mount = Client.rig(spec).mount, exhaust = Client.rig(spec).exhaust;
+            if (shotsSeen >= 0 && shots != shotsSeen && mount != null) {
                 Arm a = load().arm;
                 kick = 1;
-                Vec3 dir = Vec3.directionFromRotation(gun, getYRot() + turret), at = point(0, spec.x.mount[0], spec.x.mount[1]).add(dir.scale(spec.x.mount[2]));
-                UraniumVfx.Client.play(UraniumVfx.MUZZLE, at, dir, a.big() ? 3 : a == Arm.ROCKET ? 2 : a == Arm.GUN ? 1 : 1.5, 0xFFC070);
+                Vec3 dir = Vec3.directionFromRotation(gun, getYRot() + turret), at = point(mount.length > 3 ? mount[3] : 0, mount[0], mount[1]).add(dir.scale(mount[2]));
+                UraniumVfx.Client.play(UraniumVfx.MUZZLE, at, dir, a.big() ? 3 : a == Arm.ROCKET || a == Arm.MISSILE ? 2 : a == Arm.GUN ? 1 : 1.5, 0xFFC070);
             }
             shotsSeen = shots;
             if (wreck()) {
@@ -819,7 +904,7 @@ public final class UraniumVehicles {
                 return;
             }
             double v = Math.abs(along);
-            if (on && spec.x.exhaust != null && tickCount % (v > 0.1 ? 3 : 7) == 0) UraniumVfx.Client.play(spec.x.motor == Motor.FISSION ? UraniumVfx.VAPOR : UraniumVfx.EXHAUST, point(spec.x.exhaust[0], spec.x.exhaust[1], spec.x.exhaust[2]), spec.x.exhaust[1] > 1.6 ? new Vec3(0, 1, 0) : f.scale(-1), spec.x.motor == Motor.PETROL ? 0.7 : 1.1, spec.x.motor == Motor.FISSION ? 0xBFE8FF : hp() < spec.hp * 0.35f ? 0x26241F : spec.x.motor == Motor.DIESEL ? 0x4A4844 : 0x8E9296);
+            if (on && exhaust != null && tickCount % (v > 0.1 ? 3 : 7) == 0) UraniumVfx.Client.play(spec.x.motor == Motor.FISSION ? UraniumVfx.VAPOR : UraniumVfx.EXHAUST, point(exhaust[0], exhaust[1], exhaust[2]), exhaust[1] > 2.2 ? new Vec3(0, 1, 0) : f.scale(-1), spec.x.motor == Motor.PETROL ? 0.7 : 1.1, spec.x.motor == Motor.FISSION ? 0xBFE8FF : hp() < spec.hp * 0.35f ? 0x26241F : spec.x.motor == Motor.DIESEL ? 0x4A4844 : 0x8E9296);
             boolean wet = isInWater() || spec.kind == Kind.HOVER && level().getFluidState(blockPosition().below()).is(FluidTags.WATER);
             if (v > 0.12 && tickCount % 2 == 0) {
                 if (wet) UraniumVfx.Client.play(UraniumVfx.WAKE, point(0, 0.35, -spec.w * 0.75), f.scale(-v), spec.w * 0.4, 0xDCEEF4);
@@ -845,24 +930,22 @@ public final class UraniumVehicles {
         }
 
         @SubscribeEvent
-        public static void layers(EntityRenderersEvent.RegisterLayerDefinitions e) { UraniumVehicleModels.layers(e); }
-
-        @SubscribeEvent
         public static void hud(RegisterGuiLayersEvent e) { e.registerAboveAll(id("vehicle_hud"), Client::panel); }
 
         /** Les gros vehicules cacheraient l'ecran a la distance normale. */
         @SubscribeEvent
         public static void camera(CalculateDetachedCameraDistanceEvent e) {
             var p = Minecraft.getInstance().player;
-            if (p != null && p.getVehicle() instanceof Vehicle v) e.setDistance(e.getDistance() + v.spec.w * (v.spec.flies() ? 2 : 1.1f));
+            if (p != null && p.getVehicle() instanceof Vehicle v) e.setDistance(e.getDistance() + v.spec.w * (v.spec.flies() ? 2 : v.spec.kind == Kind.SEA ? 1.7f : 1.1f));
         }
 
-        private static final KeyMapping SEAT = new KeyMapping("Vehicle: change seat", org.lwjgl.glfw.GLFW.GLFW_KEY_N, KeyMapping.Category.GAMEPLAY), AMMO = new KeyMapping("Vehicle: change ammo", org.lwjgl.glfw.GLFW.GLFW_KEY_B, KeyMapping.Category.GAMEPLAY);
+        private static final KeyMapping SEAT = new KeyMapping("Vehicle: change seat", org.lwjgl.glfw.GLFW.GLFW_KEY_N, KeyMapping.Category.GAMEPLAY), AMMO = new KeyMapping("Vehicle: change ammo", org.lwjgl.glfw.GLFW.GLFW_KEY_B, KeyMapping.Category.GAMEPLAY),
+                HORN = new KeyMapping("Vehicle: horn", org.lwjgl.glfw.GLFW.GLFW_KEY_J, KeyMapping.Category.GAMEPLAY), LIGHTS = new KeyMapping("Vehicle: headlights", org.lwjgl.glfw.GLFW.GLFW_KEY_O, KeyMapping.Category.GAMEPLAY);
         private static boolean firing;
         private static Entity target;
 
         @SubscribeEvent
-        public static void keys(RegisterKeyMappingsEvent e) { e.register(SEAT); e.register(AMMO); }
+        public static void keys(RegisterKeyMappingsEvent e) { e.register(SEAT); e.register(AMMO); e.register(HORN); e.register(LIGHTS); }
 
         @SubscribeEvent
         public static void tick(ClientTickEvent.Post e) {
@@ -870,9 +953,27 @@ public final class UraniumVehicles {
             Vehicle v = m.player != null && m.player.getVehicle() instanceof Vehicle x ? x : null;
             while (SEAT.consumeClick()) if (v != null) ClientPacketDistributor.sendToServer(new Act(Act.SEAT));
             while (AMMO.consumeClick()) if (v != null) ClientPacketDistributor.sendToServer(new Act(Act.AMMO));
+            while (HORN.consumeClick()) if (v != null) ClientPacketDistributor.sendToServer(new Act(Act.HORN));
+            while (LIGHTS.consumeClick()) if (v != null) ClientPacketDistributor.sendToServer(new Act(Act.LIGHTS));
+            if (m.level != null && m.level.getGameTime() % 4 == 0) beams(m);
             boolean gunner = v != null && v.gunner() == m.player, down = gunner && m.screen == null && m.options.keyAttack.isDown();
             if (down != firing) { firing = down; if (v != null) ClientPacketDistributor.sendToServer(new Act(down ? Act.FIRE : Act.CEASE)); }
             target = v != null && m.player.tickCount % 4 == 0 ? aimed(m, v) : v == null ? null : target;
+        }
+
+        private static final Map<BlockPos, BlockState> BEAMS = new HashMap<>();
+        private static Level beamsIn;
+        /** Phares : des blocs de lumiere poses devant les vehicules, dans le monde du client seulement. Le serveur et la sauvegarde n'en savent rien ; l'air d'avant revient quand ils bougent. */
+        private static void beams(Minecraft m) {
+            if (beamsIn != m.level) { BEAMS.clear(); beamsIn = m.level; }
+            java.util.Set<BlockPos> want = new java.util.HashSet<>();
+            if (m.player != null) for (Vehicle v : m.level.getEntitiesOfClass(Vehicle.class, m.player.getBoundingBox().inflate(48), Vehicle::lights)) {
+                Vec3 a = v.point(0, v.spec.h * 0.5, v.spec.w * 0.8), dir = Vec3.directionFromRotation(v.spec.flies() ? v.getXRot() + 12 : 0, v.getYRot());
+                double far = Math.sqrt(m.level.clip(new ClipContext(a, a.add(dir.scale(18)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, v)).getLocation().distanceToSqr(a)) - 0.6;
+                for (double d : new double[]{4, 10, 17}) want.add(BlockPos.containing(a.add(dir.scale(Math.max(0, Math.min(d, far))))));
+            }
+            BEAMS.entrySet().removeIf(b -> { if (want.contains(b.getKey())) return false; if (m.level.getBlockState(b.getKey()).is(Blocks.LIGHT)) m.level.setBlock(b.getKey(), b.getValue(), 18); return true; });
+            for (BlockPos p : want) { BlockState was = m.level.getBlockState(p); if (!BEAMS.containsKey(p) && was.isAir()) { BEAMS.put(p, was); m.level.setBlock(p, Blocks.LIGHT.defaultBlockState(), 18); } }
         }
 
         /** Le clic gauche du tireur tire : il ne frappe pas et ne casse pas de bloc. */
@@ -920,7 +1021,9 @@ public final class UraniumVehicles {
                 g.fill(x, top + 22, x + w, top + 25, 0xFF23282E);
                 g.fill(x, top + 22, x + Math.round(w * (load.arm.heat > 0 ? Mth.clamp(jam ? hot - 1 : hot, 0, 1) : 1 - wait)), top + 25, jam ? 0xFFFF3A24 : load.arm.heat > 0 ? hot > 0.7f ? 0xFFFF9A30 : 0xFFFFD860 : wait > 0 ? 0xFFE8B04A : 0xFF7DFF5A);
             }
+            if (v.lights()) g.fill(x + w - 5, y + 1, x + w, y + 6, 0xFFFFE9A8); // phares allumes
             if (v.fuel() == 0) g.text(m.font, "Out of fuel", x, top - 11, 0xFFFF5A3C, true);
+            if (v.gear() < 0.5f) g.text(m.font, (v.spec.kind == Kind.TRACKED ? "Track " : "Wheels ") + (v.gear() <= 0 ? "broken" : "damaged"), x, top - (v.fuel() == 0 ? 22 : 11), v.gear() <= 0 ? 0xFFFF5A3C : 0xFFFFB04A, true);
             radar(g, m, v);
             if (target != null && target.isAlive()) {
                 String name = target.getDisplayName().getString() + "  " + Math.round(target.distanceTo(m.player)) + " m";
@@ -935,7 +1038,7 @@ public final class UraniumVehicles {
         /** Petit radar, en haut a gauche : l'avant du vehicule est en haut. Rouge : monstres ; jaune : vehicules ; bleu : joueurs ; gris : le reste. */
         private static void radar(GuiGraphicsExtractor g, Minecraft m, Vehicle v) {
             int r = 26, cx = 8 + r, cy = 8 + r;
-            double range = v.spec == Spec.HAIL_SPITTER ? 120 : 64;
+            double range = v.spec == Spec.HAIL_SPITTER || v.spec == Spec.NEEDLE_AA ? 120 : 64;
             for (int i = -r; i <= r; i++) { int half = (int) Math.sqrt(r * r - i * i); g.fill(cx - half, cy + i, cx + half, cy + i + 1, 0xA0101418); }
             g.fill(cx - r, cy, cx + r, cy + 1, 0x30FFFFFF);
             g.fill(cx, cy - r, cx + 1, cy + r, 0x30FFFFFF);
@@ -954,18 +1057,62 @@ public final class UraniumVehicles {
             g.fill(x + 26, y + 1, x + 26 + Math.round((w - 26) * Mth.clamp(k, 0, 1)), y + 7, color);
         }
 
-        static final class State extends EntityRenderState { float yaw, pitch, bank, hurt, damage, wheel, steer, prop, turret, gun, lean, roll, bob, kick, door, ramp, tilt; int dir; boolean wreck, lit, inside; }
+        static final class State extends EntityRenderState { float yaw, pitch, bank, hurt, damage, wheel, steer, prop, turret, gun, lean, roll, bob, kick, door, ramp, tilt; int dir; boolean wreck, lit, lamps, inside; String paint; }
 
-        /** Les pieces mobiles sont reconnues a leur nom, ou qu'elles pendent : voir l'en-tete de tools/atelier/vehicules_plus.js. */
+        /** Un os du modele : sa piece, et les objets du maillage qu'elle porte (caisse, ecrans, lampes ; « glass » : ce que l'occupant ne voit pas de l'interieur). */
+        private record Bone(String name, ModelPart part, List<Bone> kids) {}
+
+        /** Fiche et maillage d'un vehicule (assets/uranium/vehicle_meshes), ecrits par tools/atelier/engins.js ; lus a la premiere image. mount : hauteur, avancee et longueur du canon, et son decalage a droite ; exhaust : pot, a droite, en haut, vers l'avant. */
+        static final class Rig {
+            final String paint;
+            final double[] mount, exhaust;
+            final Map<String, float[]> meshes;
+            final Body model;
+            final Bone hull;
+
+            Rig(Spec s) {
+                com.google.gson.JsonObject o;
+                try (var in = Minecraft.getInstance().getResourceManager().openAsReader(id("vehicle_meshes/" + s.id + ".json"))) { o = com.google.gson.JsonParser.parseReader(in).getAsJsonObject(); } catch (java.io.IOException e) { throw new java.io.UncheckedIOException(e); }
+                paint = o.get("paint").getAsString();
+                mount = numbers(o, "mount");
+                exhaust = numbers(o, "exhaust");
+                meshes = MeshFile.read("vehicle_meshes/" + s.id);
+                Map<String, Bone> all = new HashMap<>();
+                Map<String, Map<String, ModelPart>> kids = new HashMap<>();
+                var bones = o.getAsJsonObject("bones");
+                for (String n : bones.keySet()) { // un parent est toujours avant ses enfants ; x et y du jeu sont retournes
+                    var b = bones.getAsJsonArray(n);
+                    String up = b.get(0).getAsString();
+                    var p = up.isEmpty() ? null : bones.getAsJsonArray(up);
+                    float[] at = new float[3];
+                    for (int i = 0; i < 3; i++) at[i] = b.get(i + 1).getAsFloat() - (p == null ? 0 : p.get(i + 1).getAsFloat());
+                    Map<String, ModelPart> under = new HashMap<>();
+                    ModelPart part = new ModelPart(List.of(), under);
+                    part.setInitialPose(PartPose.offset(-at[0], (p == null ? 24 : 0) - at[1], at[2]));
+                    kids.put(n, under);
+                    all.put(n, new Bone(n, part, new ArrayList<>()));
+                    if (p != null) { kids.get(up).put(n, part); all.get(up).kids.add(all.get(n)); }
+                }
+                hull = all.get("hull");
+                model = new Body(new ModelPart(List.of(), Map.of("hull", hull.part)));
+            }
+
+            private static double[] numbers(com.google.gson.JsonObject o, String k) { return o.has(k) ? o.getAsJsonArray(k).asList().stream().mapToDouble(com.google.gson.JsonElement::getAsDouble).toArray() : null; }
+        }
+
+        private static final Map<Spec, Rig> RIGS = new HashMap<>(); // pas EnumMap : Client se charge parfois avant Spec
+        static Rig rig(Spec s) { return RIGS.computeIfAbsent(s, Rig::new); }
+
+        /** Les pieces mobiles sont reconnues a leur nom : wheelN, steerN (roues), treadT et treadB (maillons du haut et du bas), propN (axe z), rotorN (axe y), tailN (axe x), tiltN (nacelle), doorN (pair a gauche), ramp0, radarN, turret > gun, rudder. */
         static final class Body extends EntityModel<State> {
-            private static final String[] KINDS = {"wheel", "steer", "prop", "rotor", "tail", "tilt", "door", "ramp", "radar", "glass"};
+            private static final String[] KINDS = {"wheel", "steer", "prop", "rotor", "tail", "tilt", "door", "ramp", "radar"};
             private final Map<String, List<ModelPart>> many = new HashMap<>();
             private final Map<String, ModelPart> one = new HashMap<>();
             private final ModelPart hull;
             Body(ModelPart root) { super(root); hull = root.getChild("hull"); find(hull); }
 
             private void find(ModelPart p) {
-                for (String k : KINDS) for (int i = 0; i < 16; i++) if (p.hasChild(k + i)) { ModelPart c = p.getChild(k + i); many.computeIfAbsent(k + (k.equals("door") ? i % 2 : ""), n -> new ArrayList<>()).add(c); find(c); }
+                for (String k : KINDS) for (int i = 0; i < 24; i++) if (p.hasChild(k + i)) { ModelPart c = p.getChild(k + i); many.computeIfAbsent(k + (k.equals("door") ? i % 2 : ""), n -> new ArrayList<>()).add(c); find(c); }
                 for (String k : List.of("turret", "gun", "rudder", "treadT", "treadB")) if (p.hasChild(k)) { one.put(k, p.getChild(k)); find(p.getChild(k)); }
             }
 
@@ -977,7 +1124,6 @@ public final class UraniumVehicles {
                 hull.y += s.bob; // la caisse bouge, les roues restent au sol
                 for (ModelPart p : all("wheel")) { p.xRot = s.wheel; p.y -= s.bob; }
                 for (ModelPart p : all("steer")) { p.xRot = s.wheel; p.yRot = s.steer * Mth.DEG_TO_RAD; p.y -= s.bob; }
-                for (ModelPart p : all("glass")) p.visible = !s.inside; // cabine et pare-brise : caches a l'occupant en vue interieure
                 for (ModelPart p : all("prop")) p.zRot = s.prop;
                 for (ModelPart p : all("rotor")) p.yRot = s.prop;
                 for (ModelPart p : all("tail")) p.xRot = s.prop * 1.7f;
@@ -994,18 +1140,16 @@ public final class UraniumVehicles {
         }
 
         static final class Draw extends EntityRenderer<Vehicle, State> {
-            private final Body model;
-            private final Identifier texture, glow;
+            private final Spec spec;
             Draw(EntityRendererProvider.Context c, Spec s) {
                 super(c);
-                model = new Body(c.bakeLayer(UraniumVehicleModels.layer(s.id)));
-                texture = id("textures/entities/" + s.id + ".png");
-                glow = id("textures/entities/" + s.id + "_glow.png");
+                spec = s;
+                RIGS.remove(s); // les ressources viennent d'etre rechargees
                 shadowRadius = s.w * 0.5f;
             }
 
             @Override public State createRenderState() { return new State(); }
-            @Override protected AABB getBoundingBoxForCulling(Vehicle v) { return v.getBoundingBox().inflate(5, 3, 5); } // les ailes depassent de la boite
+            @Override protected AABB getBoundingBoxForCulling(Vehicle v) { return v.getBoundingBox().inflate(7, 4, 7); } // les ailes depassent de la boite
 
             @Override
             public void extractRenderState(Vehicle v, State s, float t) {
@@ -1032,6 +1176,8 @@ public final class UraniumVehicles {
                 Minecraft m = Minecraft.getInstance();
                 s.inside = m.options.getCameraType().isFirstPerson() && m.player != null && m.player.getVehicle() == v;
                 s.lit = !s.wreck && v.fuel() > 0 && !v.getPassengers().isEmpty();
+                s.lamps = v.lights();
+                s.paint = v.paint();
             }
 
             @Override
@@ -1043,10 +1189,25 @@ public final class UraniumVehicles {
                 if (s.hurt > 0) pose.mulPose(Axis.XP.rotationDegrees(Mth.sin(s.hurt) * s.hurt * s.damage / 60 * s.dir));
                 pose.scale(-1, -1, 1);
                 pose.translate(0, -1.501, 0);
-                out.submitModel(model, s, pose, model.renderType(texture), s.lightCoords, OverlayTexture.NO_OVERLAY, s.wreck ? 0xFF46403A : -1, null, s.outlineColor, null); // une epave est noircie
-                if (s.lit) out.submitModel(model, s, pose, net.minecraft.client.renderer.rendertype.RenderTypes.eyes(glow), s.lightCoords, OverlayTexture.NO_OVERLAY, s.outlineColor, null);
+                Rig r = rig(spec);
+                Identifier texture = id("textures/entities/engins_" + (s.paint.isEmpty() ? r.paint : s.paint) + ".png");
+                r.model.setupAnim(s);
+                bone(r, r.hull, s, pose, out, RenderTypes.entityCutout(texture), RenderTypes.eyes(texture), s.distanceToCameraSq < 1600 ? 1 : s.distanceToCameraSq < 6400 ? 0.55f : 0.3f);
                 pose.popPose();
                 super.submit(s, pose, out, camera);
+            }
+
+            /** Un os et ce qui y pend. Une epave est noircie ; de loin (share), seules les grosses pieces sont dessinees. */
+            private static void bone(Rig r, Bone b, State s, PoseStack pose, SubmitNodeCollector out, RenderType solid, RenderType shine, float share) {
+                pose.pushPose();
+                b.part.translateAndRotate(pose);
+                for (String glass : s.inside ? new String[]{""} : new String[]{"", "glass_"}) for (String k : new String[]{"", "glow_", "lamp_"}) {
+                    float[] mesh = r.meshes.get(glass + k + b.name);
+                    MeshFile.draw(mesh, share, solid, pose, out, s.lightCoords, OverlayTexture.NO_OVERLAY, s.wreck ? 0xFF46403A : -1);
+                    if (k.equals("glow_") && s.lit || k.equals("lamp_") && s.lamps) MeshFile.draw(mesh, share, shine, pose, out, s.lightCoords, OverlayTexture.NO_OVERLAY, -1);
+                }
+                for (Bone c : b.kids) bone(r, c, s, pose, out, solid, shine, share);
+                pose.popPose();
             }
         }
 

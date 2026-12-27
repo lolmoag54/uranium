@@ -1,6 +1,0 @@
-{
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "uranium:item/battle_rifle_icon_trinitite"
-  }
-}

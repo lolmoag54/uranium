@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "ded",
+    "fgf"
+  ],
+  "key": {
+    "a": "uranium:ordnance_steel",
+    "b": "uranium:rifled_barrel",
+    "c": "uranium:precision_optics",
+    "d": "uranium:enricheduranium",
+    "e": "uranium:combustion_engine",
+    "f": "uranium:steel_gear",
+    "g": "uranium:steel_plate"
+  },
+  "result": {
+    "id": "uranium:boreal_ifv",
+    "count": 1
+  }
+}

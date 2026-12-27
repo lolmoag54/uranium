@@ -1,0 +1,106 @@
+{
+  "ammo": "ammo_939",
+  "magazine": 20,
+  "mode": "auto",
+  "burst": 1,
+  "cooldown": 3,
+  "range": 120,
+  "noise": 9,
+  "damage": {
+    "base": 5.2,
+    "pellets": 1,
+    "head": 1.6,
+    "falloff_start": 1,
+    "falloff_min": 1,
+    "penetration": 1
+  },
+  "spread": {
+    "hip": 0.05,
+    "aim": 0.002,
+    "sight": 0.0012,
+    "bloom": 0.06,
+    "bloom_max": 1,
+    "bloom_decay": 0.1,
+    "move": 0.8,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 0.9,
+    "horizontal": 0.15,
+    "recovery": 0.75
+  },
+  "aim": {
+    "ticks": 4,
+    "zoom": 0.75,
+    "scope": false
+  },
+  "reload": {
+    "type": "magazine",
+    "load_at": 33,
+    "ticks": 46,
+    "empty_ticks": 60,
+    "rate": 1,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "hitscan"
+  },
+  "effect": "silent",
+  "color": "#B45CFF",
+  "irradiate": false,
+  "visual": {
+    "flash": 0.1,
+    "flash_color": "#ffd28a",
+    "smoke": 0.3,
+    "tracer": "",
+    "tracer_every": 1,
+    "casing": "ammo_939",
+    "casing_on_reload": false,
+    "hide_empty": false
+  },
+  "sounds": {
+    "fire": "silent39_fire",
+    "reload": "silent39_reload",
+    "reload_empty": "silent39_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "red_dot_sight",
+    "vitrified_optic",
+    "thermal_optic",
+    "marksman_scope",
+    "precision_scope",
+    "extended_magazine",
+    "quick_magazine",
+    "drum_magazine",
+    "heavy_stock",
+    "tactical_stock",
+    "vertical_grip",
+    "angled_grip",
+    "laser_grip",
+    "coolant_module",
+    "overclock_module",
+    "isotope_module",
+    "kit_ap",
+    "kit_he",
+    "kit_inc",
+    "kit_op"
+  ],
+  "sidearm": false,
+  "style": "rifle",
+  "view": {
+    "texture": "armes",
+    "sight_y": 6.8,
+    "mount_y": 2.65,
+    "mount_z": -4.5,
+    "aim_z": 0.2,
+    "mid_z": 0.13906,
+    "menu_z": -1.99225,
+    "arm": 2.5,
+    "back": 29.25
+  }
+}

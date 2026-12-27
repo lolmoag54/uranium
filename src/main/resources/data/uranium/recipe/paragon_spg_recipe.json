@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abb",
+    "cde",
+    "fgf"
+  ],
+  "key": {
+    "a": "uranium:knight_plate",
+    "b": "uranium:rifled_barrel",
+    "c": "uranium:radiumingot",
+    "d": "uranium:combustion_engine",
+    "e": "uranium:hydraulic_piston",
+    "f": "uranium:steel_gear",
+    "g": "uranium:steel_plate"
+  },
+  "result": {
+    "id": "uranium:paragon_spg",
+    "count": 1
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:RifledBarrel"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:RifledBarrel",
+      "CUSTOM:RifledBarrel",
+      "CUSTOM:Receiver",
+      "CUSTOM:Enricheduranium",
+      "CUSTOM:CombustionEngine",
+      "CUSTOM:Enricheduranium",
+      "CUSTOM:SteelGear",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:SteelGear"
+    ],
+    "recipeReturnStack": "CUSTOM:MarmotIfv",
+    "name": "marmot_ifv_recipe",
+    "namespace": "mod"
+  }
+}

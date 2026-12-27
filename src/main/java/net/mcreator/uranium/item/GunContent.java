@@ -210,18 +210,15 @@ public class GunContent {
 		}
 	}
 
-	/** Peintures : purement cosmetiques. Le motif est calcule par client/GunSkins a partir de la texture de l'arme. */
+	/** Peintures : purement cosmetiques. Une image par peinture : textures/entities/armes_<id>.png, faite par tools/atelier/armes_pieces.js (FINISH). */
 	public enum Skin {
-		HAZARD("hazard", 0xD3A017, 0x1B1C1F), TRINITITE("trinitite", 0x2F8F5B, 0xC9FFE0), CORIUM("corium", 0x2A201C, 0xFF8A2A), OVERGROWN("overgrown", 0x7A2F6A, 0xE8F5C0);
+		HAZARD("hazard"), TRINITITE("trinitite"), CORIUM("corium"), OVERGROWN("overgrown"), DESERT("desert"), ARCTIC("arctic"), COBALT("cobalt");
 
 		public static final String KEY = "gunSkin";
 		public final String id;
-		public final int base, accent;
 
-		Skin(String id, int base, int accent) {
+		Skin(String id) {
 			this.id = id;
-			this.base = base;
-			this.accent = accent;
 		}
 
 		public Item item() {
@@ -261,7 +258,7 @@ public class GunContent {
 				if (gun.second)
 					helper.register(id(gun.item()), new Glock17Item(properties(gun.item()), gun));
 			for (String id : net.mcreator.uranium.UraniumFirearms.ITEMS)
-				helper.register(id(id), new Plain(properties(id).stacksTo(id.startsWith("ammo_") || id.startsWith("energy_cell") || id.startsWith("autocannon_round") ? 64 : id.startsWith("grenade_40") || id.startsWith("rocket") || id.startsWith("tank_shell") ? 16 : 1)));
+				helper.register(id(id), new Plain(properties(id).stacksTo(id.startsWith("ammo_") || id.startsWith("energy_cell") || id.startsWith("autocannon_round") ? 64 : id.startsWith("grenade_40") || id.startsWith("rocket") || id.startsWith("tank_shell") || id.startsWith("shell_84") || id.startsWith("paint_kit") ? 16 : id.equals("missile") ? 4 : 1)));
 		});
 		event.register(Registries.SOUND_EVENT, helper -> {
 			for (Gun gun : Gun.values()) {

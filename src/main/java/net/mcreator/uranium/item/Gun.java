@@ -41,7 +41,28 @@ public enum Gun {
 	ANTI_MATERIEL_RIFLE("anti_materiel_rifle"), SAWED_OFF("sawed_off"), COMBAT_SHOTGUN("combat_shotgun"), DRUM_SHOTGUN("drum_shotgun"), //
 	SQUAD_LMG("squad_lmg"), GENERAL_MG("general_mg"), HEAVY_MG("heavy_mg"), GRENADE_LAUNCHER("grenade_launcher"), //
 	REVOLVING_LAUNCHER("revolving_launcher"), ROCKET_LAUNCHER("rocket_launcher"), ARC_SMG("arc_smg"), GAMMA_RIFLE("gamma_rifle"), //
-	FISSION_LANCE("fission_lance");
+	FISSION_LANCE("fission_lance"), //
+	// 2026-12-27, troisieme serie : cent armes inspirees d'armes reelles (tools/atelier/armes_reelles.js). Ajouter a la fin.
+	CENTURION("centurion"), LIBERTY45("liberty45"), NEEDLE57("needle57"), COMPACT19("compact19"), MODULAR320("modular320"), //
+	MARINER226("mariner226"), BOHEMIAN75("bohemian75"), POWER35("power35"), TOGGLE08("toggle08"), BROOMHANDLE("broomhandle"), //
+	AGENT380("agent380"), BOULDER50("boulder50"), OFFICER18("officer18"), VOLLEY18("volley18"), TACTICAL45("tactical45"), //
+	UNIVERSAL9("universal9"), TEMPEST9("tempest9"), SILENT_ROD("silent_rod"), VIPER357("viper357"), DRAGON44("dragon44"), //
+	BEHEMOTH500("behemoth500"), FRONTIER45("frontier45"), GAS_SEAL95("gas_seal95"), BULL454("bull454"), HORNET9("hornet9"), //
+	CLASSIC5("classic5"), WASP46("wasp46"), CROSSFLOW57("crossflow57"), KRAKEN45("kraken45"), BREATH10("breath10"), //
+	TRENCH45("trench45"), BISON19("bison19"), DRUMFIRE41("drumfire41"), SIDEWINDER9("sidewinder9"), PIPEWORKS9("pipeworks9"), //
+	QUARTER45("quarter45"), STINGER_EVO("stinger_evo"), FIELD40("field40"), STEPPE74("steppe74"), STEPPE12("steppe12"), //
+	SHORTY74U("shorty74u"), DUPLEX94("duplex94"), BALANCE971("balance971"), COLUMN2("column2"), LONGLINE4("longline4"), //
+	CAVALIER4("cavalier4"), SENTINEL416("sentinel416"), SCOUT_LIGHT("scout_light"), ALPINE_PUP("alpine_pup"), CLARION("clarion"), //
+	SHORT36("short36"), JADE95("jade95"), DESERT_FOX("desert_fox"), ADRIATIC_PUP("adriatic_pup"), HELVETIA550("helvetia550"), //
+	MORAVIA2("moravia2"), ALBION85("albion85"), RISING89("rising89"), SCOUT_HEAVY("scout_heavy"), RIGHT_ARM("right_arm"), //
+	ROLLER3("roller3"), CLASSIC14("classic14"), PATHFINDER14("pathfinder14"), TAIGA_DMR("taiga_dmr"), PRECISION1("precision1"), //
+	BOLT98("bolt98"), BOLT1903("bolt1903"), BOLT1891("bolt1891"), BOLT303("bolt303"), LONGSIGHT_AW("longsight_aw"), //
+	FIFTY82("fifty82"), OUTREACH200("outreach200"), PUMP870("pump870"), PUMP500("pump500"), AUTO1014("auto1014"), //
+	VERSATILE12("versatile12"), AUTO_AA12("auto_aa12"), CRUSHER23("crusher23"), TAIGA12("taiga12"), COACHGUN("coachgun"), //
+	SUPPORT249("support249"), GENERALIST240("generalist240"), VETERAN60("veteran60"), REAPER54("reaper54"), SQUAD47("squad47"), //
+	CADENCE3("cadence3"), HEAVY_FIFTY("heavy_fifty"), TWELVE_SEVEN("twelve_seven"), BLEEDER7("bleeder7"), LAUNCHER320("launcher320"), //
+	THUMPER79("thumper79"), SHOULDER4("shoulder4"), RECOILLESS84("recoilless84"), HAWK_MISSILE("hawk_missile"), FURNACE202("furnace202"), //
+	AUTO_GRENADE19("auto_grenade19"), POCKET_ROCKET("pocket_rocket"), CLIP_RIFLE1("clip_rifle1"), CARBINE39("carbine39"), SILENT39("silent39");
 
 	public final String id, ammoId;
 	public final float damage;

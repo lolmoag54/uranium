@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "dec",
+    "fff"
+  ],
+  "key": {
+    "a": "uranium:hydraulic_piston",
+    "b": "uranium:steel_gear",
+    "c": "uranium:steel_plate",
+    "d": "uranium:jerrycan",
+    "e": "uranium:combustion_engine",
+    "f": "uranium:vehicle_wheel"
+  },
+  "result": {
+    "id": "uranium:field_wrecker",
+    "count": 1
+  }
+}

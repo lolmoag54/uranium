@@ -22,13 +22,15 @@ Contrôle : `node tools/atelier/guns_data.js` (noms, types, sons, munitions, dur
 | `reload.load_at`, `.ticks`, `.empty_ticks`, `.rate` | munitions en place, durée normale, durée chargeur vide, vitesse |
 | `reload.sprint_cancels` | se mettre à courir annule tant que les munitions ne sont pas en place |
 | `projectile` | `hitscan`, ou `physical` avec `speed` (blocs par tick) et `gravity` |
+| `projectile.guided` | `true` : le projectile suit la cible visee au depart du tir |
+| `burn` | `true` : l'explosion brule 9 s au lieu de 4 |
 | `projectile.radius` | rayon de l'explosion pour `blast` et `fission` (3,6 par défaut) |
 | `irradiate` | chaque coup irradie, sans module |
 | `effect`, `color` | comportement (`GunBehaviors.java`) et couleur de ses effets |
 | `visual.*` | flash de bouche, fumée, traçante (`tracer_every` : une balle sur N), douille |
 | `visual.hide_empty` | le projectile monté (roquette) disparaît quand l'arme est vide |
 | `sidearm`, `style` | arme de poing ; famille de gestes : `pistol`, `rifle`, `heavy`, `energy` |
-| `view.*` | deuxième série : placement à l'écran, calculé par `tools/atelier/guns.js plus` |
+| `view.*` | deuxième série : placement à l'écran, calculé par `tools/atelier/armes.js` |
 | `sounds`, `animations` | sons de `assets/uranium_guns/sounds.json`, animations de `gun_meshes/<arme>.json` |
 | `attachments` | accessoires acceptés (points de montage : `gun_meshes/mounts.json`) |
 

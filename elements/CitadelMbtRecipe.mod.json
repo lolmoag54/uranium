@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:KnightPlate"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:KnightPlate",
+      "CUSTOM:RifledBarrel",
+      "CUSTOM:PrecisionOptics",
+      "CUSTOM:Poloniumingot",
+      "CUSTOM:CombustionEngine",
+      "CUSTOM:Poloniumingot",
+      "CUSTOM:SteelGear",
+      "CUSTOM:KnightPlate",
+      "CUSTOM:SteelGear"
+    ],
+    "recipeReturnStack": "CUSTOM:CitadelMbt",
+    "name": "citadel_mbt_recipe",
+    "namespace": "mod"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:ElectricMotor"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:ElectricMotor",
+      "CUSTOM:ElectricMotor",
+      "CUSTOM:ElectricMotor",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:CombustionEngine",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:Radiumingot",
+      "CUSTOM:Receiver",
+      "CUSTOM:Radiumingot"
+    ],
+    "recipeReturnStack": "CUSTOM:NightHeron",
+    "name": "night_heron_recipe",
+    "namespace": "mod"
+  }
+}

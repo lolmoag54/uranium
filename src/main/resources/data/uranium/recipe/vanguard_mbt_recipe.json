@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "ded",
+    "fgf"
+  ],
+  "key": {
+    "a": "uranium:knight_plate",
+    "b": "uranium:rifled_barrel",
+    "c": "uranium:precision_optics",
+    "d": "uranium:depleteduranium",
+    "e": "uranium:combustion_engine",
+    "f": "uranium:steel_gear",
+    "g": "uranium:radiumingot"
+  },
+  "result": {
+    "id": "uranium:vanguard_mbt",
+    "count": 1
+  }
+}

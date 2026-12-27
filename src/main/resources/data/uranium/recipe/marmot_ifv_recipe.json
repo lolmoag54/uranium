@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aab",
+    "cdc",
+    "efe"
+  ],
+  "key": {
+    "a": "uranium:rifled_barrel",
+    "b": "uranium:receiver",
+    "c": "uranium:enricheduranium",
+    "d": "uranium:combustion_engine",
+    "e": "uranium:steel_gear",
+    "f": "uranium:steel_plate"
+  },
+  "result": {
+    "id": "uranium:marmot_ifv",
+    "count": 1
+  }
+}

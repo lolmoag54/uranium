@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "ded",
+    "fff"
+  ],
+  "key": {
+    "a": "uranium:receiver",
+    "b": "uranium:rifled_barrel",
+    "c": "uranium:thoriumingot",
+    "d": "uranium:steel_plate",
+    "e": "uranium:combustion_engine",
+    "f": "uranium:vehicle_wheel"
+  },
+  "result": {
+    "id": "uranium:steppe_apc",
+    "count": 1
+  }
+}

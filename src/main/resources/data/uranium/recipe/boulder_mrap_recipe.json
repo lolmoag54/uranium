@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "ded",
+    "f f"
+  ],
+  "key": {
+    "a": "uranium:receiver",
+    "b": "uranium:precision_optics",
+    "c": "uranium:thoriumingot",
+    "d": "uranium:lead_plate",
+    "e": "uranium:combustion_engine",
+    "f": "uranium:vehicle_wheel"
+  },
+  "result": {
+    "id": "uranium:boulder_mrap",
+    "count": 1
+  }
+}

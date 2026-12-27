@@ -96,7 +96,7 @@
   "sidearm": false,
   "style": "heavy",
   "view": {
-    "texture": "gunsmith2",
+    "texture": "armes",
     "sight_y": 8.1,
     "mount_y": 4,
     "mount_z": -4.5,
@@ -104,6 +104,6 @@
     "mid_z": -0.59375,
     "menu_z": -2.575,
     "arm": 2.5,
-    "hip": 1.23077
+    "back": 24
   }
 }

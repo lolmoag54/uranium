@@ -89,5 +89,16 @@
     "kit_inc",
     "kit_op",
     "kit_sub"
-  ]
+  ],
+  "view": {
+    "texture": "armes",
+    "sight_y": 5.95,
+    "mount_y": 1.8,
+    "mount_z": -4.5,
+    "aim_z": 0.2,
+    "mid_z": 0.13594,
+    "menu_z": -2.23975,
+    "arm": 2.5,
+    "back": 31.95
+  }
 }

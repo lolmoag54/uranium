@@ -1,0 +1,1 @@
+{"paint":"gray","bones":{"hull":["",0,0,0],"wheel0":["hull",18,5.4,6],"wheel1":["hull",-18,5.4,6],"wheel2":["hull",0,5,-50],"ramp0":["hull",0,14,42],"tilt0":["hull",64,46,-1],"rotor0":["tilt0",64,63,-1],"tilt1":["hull",-64,46,-1],"rotor1":["tilt1",-64,63,-1]}}
