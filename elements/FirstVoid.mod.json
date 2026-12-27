@@ -8,27 +8,27 @@
     "underwaterBlock": "Blocks.GRAVEL",
     "airColor": {
       "value": -16185320,
-      "falpha": 0
+      "falpha": 0.0
     },
     "fogColor": {
       "value": -16185320,
-      "falpha": 0
+      "falpha": 0.0
     },
     "grassColor": {
       "value": -4606836,
-      "falpha": 0
+      "falpha": 0.0
     },
     "foliageColor": {
       "value": -4606836,
-      "falpha": 0
+      "falpha": 0.0
     },
     "waterColor": {
       "value": -9789216,
-      "falpha": 0
+      "falpha": 0.0
     },
     "waterFogColor": {
       "value": -14665632,
-      "falpha": 0
+      "falpha": 0.0
     },
     "ambientSound": "",
     "additionsSound": "",
@@ -37,8 +37,8 @@
     "moodSoundDelay": 6000,
     "spawnParticles": false,
     "particleToSpawn": "WHITE_ASH",
-    "particlesProbability": 0,
-    "rainingPossibility": 0,
+    "particlesProbability": 0.0,
+    "rainingPossibility": 0.0,
     "temperature": 0.8,
     "spawnBiome": false,
     "spawnInCaves": false,
@@ -53,15 +53,15 @@
     },
     "genContinentalness": {
       "min": 0.3,
-      "max": 1
+      "max": 1.0
     },
     "genErosion": {
       "min": -0.5,
       "max": 0.5
     },
     "genWeirdness": {
-      "min": -1,
-      "max": 1
+      "min": -1.0,
+      "max": 1.0
     },
     "genDepth": {
       "min": 0.2,

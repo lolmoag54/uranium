@@ -11,14 +11,14 @@
     "b": "uranium:zicronium",
     "c": "uranium:thoriumingot",
     "d": "uranium:enricheduranium",
-    "e": "uranium:deleted_mod_element",
+    "e": "uranium:primordial_quintessence",
     "f": "uranium:bismuthingot",
     "g": "uranium:isolatedradiumingot",
     "h": "uranium:poloniumingot",
     "i": "uranium:plutoniumingot"
   },
   "result": {
-    "id": "uranium:deleted_mod_element",
+    "id": "uranium:singularity_seed",
     "count": 1
   }
 }

@@ -16,7 +16,7 @@
           "sprite": "rc_m_xtal.png",
           "spritesCount": 1,
           "spriteIndex": {
-            "fixedValue": 0
+            "fixedValue": 0.0
           },
           "x": 126,
           "y": 38,
@@ -32,7 +32,7 @@
           },
           "color": {
             "value": -3550246,
-            "falpha": 0
+            "falpha": 0.0
           },
           "hasShadow": false,
           "x": 133,
@@ -46,7 +46,7 @@
           "sprite": "rc_bar_energy.png",
           "spritesCount": 21,
           "spriteIndex": {
-            "fixedValue": 0,
+            "fixedValue": 0.0,
             "name": "Rcsplitpower"
           },
           "x": 133,
@@ -63,7 +63,7 @@
           },
           "color": {
             "value": -3550246,
-            "falpha": 0
+            "falpha": 0.0
           },
           "hasShadow": false,
           "x": 134,
@@ -99,7 +99,7 @@
           },
           "color": {
             "value": -3550246,
-            "falpha": 0
+            "falpha": 0.0
           },
           "hasShadow": false,
           "x": 159,
@@ -135,7 +135,7 @@
           },
           "color": {
             "value": -3550246,
-            "falpha": 0
+            "falpha": 0.0
           },
           "hasShadow": false,
           "x": 166,
@@ -149,7 +149,7 @@
           "sprite": "rc_arrow.png",
           "spritesCount": 9,
           "spriteIndex": {
-            "fixedValue": 0,
+            "fixedValue": 0.0,
             "name": "Rcxtalprogress"
           },
           "x": 211,

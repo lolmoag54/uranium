@@ -16,7 +16,7 @@
           "sprite": "rc_m_raelec.png",
           "spritesCount": 1,
           "spriteIndex": {
-            "fixedValue": 0
+            "fixedValue": 0.0
           },
           "x": 125,
           "y": 37,
@@ -32,7 +32,7 @@
           },
           "color": {
             "value": -3550246,
-            "falpha": 0
+            "falpha": 0.0
           },
           "hasShadow": false,
           "x": 133,
@@ -46,7 +46,7 @@
           "sprite": "rc_bar_energy.png",
           "spritesCount": 21,
           "spriteIndex": {
-            "fixedValue": 0,
+            "fixedValue": 0.0,
             "name": "Rcreppower"
           },
           "x": 133,
@@ -63,7 +63,7 @@
           },
           "color": {
             "value": -3550246,
-            "falpha": 0
+            "falpha": 0.0
           },
           "hasShadow": false,
           "x": 134,
@@ -96,7 +96,7 @@
           "sprite": "rc_arrow.png",
           "spritesCount": 9,
           "spriteIndex": {
-            "fixedValue": 0,
+            "fixedValue": 0.0,
             "name": "Radiumelectrolyzerprogress"
           },
           "x": 211,

@@ -7,16 +7,16 @@
     "efg"
   ],
   "key": {
-    "a": "uranium:deleted_mod_element",
-    "b": "uranium:deleted_mod_element",
-    "c": "uranium:deleted_mod_element",
+    "a": "uranium:vaelkor_essence",
+    "b": "uranium:donar_essence",
+    "c": "uranium:orlogar_essence",
     "d": "uranium:steel",
-    "e": "uranium:deleted_mod_element",
+    "e": "uranium:vesper_essence",
     "f": "uranium:rufus_essence",
     "g": "uranium:uriel_essence"
   },
   "result": {
-    "id": "uranium:deleted_mod_element",
+    "id": "uranium:primordial_quintessence",
     "count": 1
   }
 }

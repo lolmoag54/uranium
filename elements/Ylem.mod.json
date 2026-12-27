@@ -16,10 +16,10 @@
       "fixedValue": false
     },
     "visualScale": {
-      "fixedValue": 1
+      "fixedValue": 1.0
     },
     "boundingBoxScale": {
-      "fixedValue": 1
+      "fixedValue": 1.0
     },
     "modelLayers": [
       {
@@ -32,23 +32,23 @@
     "animations": [
       {
         "animation": "CUSTOM:YlemAnimation.idle",
-        "speed": 1,
+        "speed": 1.0,
         "walking": false,
-        "amplitude": 1
+        "amplitude": 1.0
       }
     ],
     "modelWidth": 3.4,
     "modelHeight": 9.5,
-    "modelShadowSize": 0,
-    "mountedYOffset": 0,
+    "modelShadowSize": 0.0,
+    "mountedYOffset": 0.0,
     "hasSpawnEgg": true,
     "spawnEggBaseColor": {
       "value": -1,
-      "falpha": 0
+      "falpha": 0.0
     },
     "spawnEggDotColor": {
       "value": -1,
-      "falpha": 0
+      "falpha": 0.0
     },
     "spawnEggTexture": "ylem_spawn_egg",
     "creativeTabs": [
@@ -66,11 +66,11 @@
     "mobBehaviourType": "Mob",
     "mobCreatureType": "UNDEFINED",
     "attackStrength": 20,
-    "attackKnockback": 0,
-    "knockbackResistance": 1,
+    "attackKnockback": 0.0,
+    "knockbackResistance": 1.0,
     "movementSpeed": 0.3,
     "stepHeight": 1.25,
-    "armorBaseValue": 0,
+    "armorBaseValue": 0.0,
     "trackingRange": 80,
     "followRange": 64,
     "health": 1024,
@@ -141,7 +141,7 @@
     "rangedAttackItem": "",
     "rangedItemType": "Default item",
     "rangedAttackInterval": 20,
-    "rangedAttackRadius": 10,
+    "rangedAttackRadius": 10.0,
     "spawnThisMob": false,
     "doesDespawnWhenIdle": false,
     "spawningProbability": 1,
@@ -162,7 +162,7 @@
     "sensitiveToVibration": false,
     "vibrationalEvents": [],
     "vibrationSensitivityRadius": {
-      "fixedValue": 7
+      "fixedValue": 7.0
     }
   }
 }
