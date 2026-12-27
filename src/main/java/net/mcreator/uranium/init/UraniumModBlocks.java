@@ -16,9 +16,6 @@ import java.util.function.Function;
 
 public class UraniumModBlocks {
 	public static final DeferredRegister.Blocks REGISTRY = DeferredRegister.createBlocks(UraniumMod.MODID);
-	public static final DeferredBlock<Block> PC_MONITOR;
-	public static final DeferredBlock<Block> PC_BENCH;
-	public static final DeferredBlock<Block> PC_CASE;
 	public static final DeferredBlock<Block> RELAY_BASE;
 	public static final DeferredBlock<Block> RELAY_MAST;
 	public static final DeferredBlock<Block> RADIUMELECTROLYZER;
@@ -210,9 +207,6 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> LOW_VOLTAGE_CABLE;
 	public static final DeferredBlock<Block> CORE_STABILIZER;
 	static {
-		PC_MONITOR = register("pc_monitor", PcMonitorBlock::new);
-		PC_BENCH = register("pc_bench", PcBenchBlock::new);
-		PC_CASE = register("pc_case", PcCaseBlock::new);
 		RELAY_BASE = register("relay_base", RelayBaseBlock::new);
 		RELAY_MAST = register("relay_mast", RelayMastBlock::new);
 		RADIUMELECTROLYZER = register("radiumelectrolyzer", RadiumelectrolyzerBlock::new);
