@@ -87,7 +87,7 @@ public class Glock17Client {
 			return;
 		}
 		int total = inspectTicks(Gun.of(gun));
-		if (inspect == total * 22 / 100 || inspect == total * 58 / 100 || inspect == total * 86 / 100)
+		if (inspect == total * 34 / 100 || inspect == total * 65 / 100 || inspect == total * 84 / 100)
 			mc.player.playSound(net.mcreator.uranium.item.GunContent.ATTACH, 0.3f, inspect < total / 2 ? 1.25f : 0.95f);
 		if (++inspect > total)
 			inspect = -1;
@@ -183,6 +183,7 @@ public class Glock17Client {
 		backY -= side * back;
 		seenX = player.getXRot();
 		burst++;
+		GunMotion.shot(gun, up);
 		quiet = 0;
 	}
 

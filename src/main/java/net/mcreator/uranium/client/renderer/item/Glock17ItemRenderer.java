@@ -20,9 +20,9 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.mcreator.uranium.client.Glock17Client;
 import net.mcreator.uranium.client.GunMenu;
+import net.mcreator.uranium.client.GunMotion;
 import net.mcreator.uranium.client.MeshFile;
 import net.mcreator.uranium.client.model.Modelglock17;
-import net.mcreator.uranium.client.model.animations.glock17Animation;
 import net.mcreator.uranium.item.Glock17Item;
 import net.mcreator.uranium.item.Gun;
 import net.mcreator.uranium.item.GunContent.Attachment;
@@ -69,9 +69,9 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 /**
  * Rendu des armes a feu. Code personnalise verrouille.
  *
- * L'arme affichee est un maillage a facettes (client/MeshFile, tools/atelier/armes.js). Squelette et animations : Modelglock17 et glock17Animation pour le Glock,
- * le fichier gun_meshes/<arme>.json pour les autres.
- * Taille et position a l'ecran : bloc « display » de assets/uranium/models/item/<arme>.json.
+ * L'arme affichee est un maillage a facettes (client/MeshFile, tools/atelier/armes.js). Squelette et gestes : gun_meshes/<arme>.json, calcules par tools/atelier/armes_gestes.js.
+ * Place a l'ecran : bloc « view » de data/uranium/guns/<arme>.json (hip_x... : place devant la camera, en blocs). Balancement, course, recul : client/GunMotion.
+ * Apercu hors du jeu : tools/atelier/vue_main.js, qui refait les memes calculs.
  * En premiere personne, les vrais bras du joueur (son skin) suivent les os « arm_right » et « arm_left » des animations.
  * Les bras en cubes du modele Blockbench ne servent que de reperes : ils ne sont jamais affiches en jeu.
  */
@@ -83,32 +83,36 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 	private static final Map<Gun, Data> DATA = new EnumMap<>(Gun.class);
 	/** Decalage (en blocs, avant l'echelle 0,55 du bloc « display ») qui amene au centre de l'ecran un point de visee a la hauteur 0 de Blockbench. A recalculer si « display » change. */
 	private static final float AIM_X = -0.2795f, AIM_Y = 0.2339f;
-	/** Tenue a la hanche : lacet, tangage, roulis (degres), puis x, y, z (blocs) ; chaque paire a droite s'ajoute pour une crosse longue. */
-	public static final float[] HIP = {9, 11, 3, 3, 0.17f, 0.22f, -0.15f, -0.14f, 0, 0.10f};
+	/** Place de l'os « frame » devant la camera sans aucun reglage, en blocs : bras de Minecraft (0,56 -0,52 -0,72) et bloc « display ». */
+	private static final float FRAME_X = 0.15375f, FRAME_Y = -0.12625f, FRAME_Z = -1.06375f, SCALE = 0.55f;
 	private static final Identifier FLASH = Identifier.fromNamespaceAndPath("uranium", "textures/entities/muzzle_flash.png");
 	/** Menu des accessoires : milieu de l'arme, puis position de ce point devant la camera (en blocs, compte tenu du bloc « display »). */
 	private static final float MID_X = 0.5f, MID_Y = 0.40625f, MENU_X = 0.2205f, MENU_Y = 0.75f;
 	/** Largeur du bras repere (5,5) / largeur d'un bras de joueur (4). */
-	private static final float ARM_SCALE = 5.5f / 4;
+	private static final float ARM_SCALE = 5.5f / 4, ARM_RIGHT = 1.35f;
 
 	/**
 	 * Placement propre a chaque arme, en unites Blockbench ou en blocs. sightY : hauteur des organes de visee ; mountY, mountZ : place des optiques (dessinees avec le dessus du rail a y = 3) ;
-	 * aimZ : rapprochement pendant la visee ; midZ, menuZ : milieu de l'arme et distance dans le menu ; armLength : allongement du bras gauche ; back : bout de la crosse.
+	 * aimZ : rapprochement pendant la visee ; midZ, menuZ : milieu de l'arme et distance dans le menu ; armLength : allongement du bras gauche ; hip... : place a la hanche (blocs devant la camera, puis degres).
 	 */
-	private record View(String id, float sightY, float mountY, float mountZ, float aimZ, float midZ, float menuZ, float armLength, float back) {
+	private record View(String id, float sightY, float mountY, float mountZ, float aimZ, float midZ, float menuZ, float armLength, float hipX, float hipY, float hipZ, float yaw, float pitch, float roll) {
 		/** Le bloc « view » de la fiche, calcule sur le maillage par tools/atelier/armes.js. */
 		static View of(Gun gun) {
 			var d = gun.data;
-			return new View(gun.item(), (float) d.num("view", "sight_y", 6), (float) d.num("view", "mount_y", 2), (float) d.num("view", "mount_z", -4.5), (float) d.num("view", "aim_z", 0.2), (float) d.num("view", "mid_z", 0), (float) d.num("view", "menu_z", -2.2), (float) d.num("view", "arm", 2.5), (float) d.num("view", "back", 20));
+			return new View(gun.item(), (float) d.num("view", "sight_y", 6), (float) d.num("view", "mount_y", 2), (float) d.num("view", "mount_z", -4.5), (float) d.num("view", "aim_z", 0.2), (float) d.num("view", "mid_z", 0), (float) d.num("view", "menu_z", -2.2), (float) d.num("view", "arm", 2.1),
+					(float) d.num("view", "hip_x", 0.19), (float) d.num("view", "hip_y", -0.215), (float) d.num("view", "hip_z", -0.72), (float) d.num("view", "hip_yaw", 0), (float) d.num("view", "hip_pitch", 0), (float) d.num("view", "hip_roll", 0));
 		}
 	}
 
-	/** gun_meshes/<arme>.mesh (faces) et gun_meshes/<arme>.json (os et animations ; « rig » : ceux d'une autre arme). */
-	private record Data(Map<String, float[]> meshes, Map<String, float[]> bones, Map<String, Anim> animations) {
+	/** gun_meshes/<arme>.mesh (faces) et gun_meshes/<arme>.json (os et gestes ; « lock » : la culasse reste ouverte de tant d'unites quand l'arme est vide). */
+	private record Data(Map<String, float[]> meshes, Map<String, float[]> bones, Map<String, Anim> animations, float lock) {
 	}
 
-	private record Rig(Map<String, float[]> bones, Map<String, Anim> animations, String rig) {
+	private record Rig(Map<String, float[]> bones, Map<String, Anim> animations, float lock) {
 	}
+
+	/** Depart et arrivee doux : lissage 2. */
+	private static final AnimationChannel.Interpolation SMOOTH = (vector, alpha, keys, prev, next, scale) -> AnimationChannel.Interpolations.LINEAR.apply(vector, alpha * alpha * (3 - 2 * alpha), keys, prev, next, scale);
 
 	/** bones : os -> « rotation » ou « position » -> cles « temps x y z lissage ». */
 	private record Anim(float length, Map<String, Map<String, float[][]>> bones) {
@@ -118,7 +122,7 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 				boolean rotation = channel.equals("rotation");
 				builder.addAnimation(bone, new AnimationChannel(rotation ? AnimationChannel.Targets.ROTATION : AnimationChannel.Targets.POSITION,
 						Arrays.stream(keys).map(k -> new Keyframe(k[0], rotation ? KeyframeAnimations.degreeVec(k[1], k[2], k[3]) : KeyframeAnimations.posVec(k[1], k[2], k[3]),
-								k[4] == 1 ? AnimationChannel.Interpolations.CATMULLROM : AnimationChannel.Interpolations.LINEAR)).toArray(Keyframe[]::new)));
+								k[4] == 2 ? SMOOTH : k[4] == 1 ? AnimationChannel.Interpolations.CATMULLROM : AnimationChannel.Interpolations.LINEAR)).toArray(Keyframe[]::new)));
 			}));
 			return builder.build();
 		}
@@ -158,8 +162,6 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 		poseStack.popPose();
 	}
 
-	private long flashShot, flashAt;
-
 	private static long tagTime(ItemStack gun) {
 		return Glock17Item.data(gun).getLongOr("gunStart", 0);
 	}
@@ -193,47 +195,15 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 
 	private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath("uranium", "textures/entities/armes.png");
 
-	/** Inspection : cles « avancement, x y z (blocs), rotation x y z (degres) » autour du milieu de l'arme, une suite par famille. */
-	private static final float[][] LOOK_PISTOL = {{0, 0, 0, 0, 0, 0, 0}, {.16f, -.10f, .10f, .05f, 8, 38, 12}, {.40f, -.12f, .12f, .05f, 4, 44, -22}, {.52f, -.06f, .16f, .02f, -26, 6, -8}, {.62f, .02f, .12f, .05f, 6, -34, 30}, {.84f, .02f, .10f, .05f, 2, -38, 44}, {1, 0, 0, 0, 0, 0, 0}},
-			LOOK_RIFLE = {{0, 0, 0, 0, 0, 0, 0}, {.18f, -.22f, .16f, -.10f, 10, 34, 14}, {.42f, -.24f, .18f, -.10f, 6, 40, 30}, {.60f, .05f, .16f, -.05f, 12, -20, -34}, {.82f, .06f, .14f, -.05f, 6, -24, -46}, {1, 0, 0, 0, 0, 0, 0}},
-			LOOK_HEAVY = {{0, 0, 0, 0, 0, 0, 0}, {.22f, -.18f, .20f, -.12f, 16, 24, 8}, {.50f, -.20f, .22f, -.12f, 12, 28, 20}, {.72f, .04f, .16f, -.06f, 4, -14, -16}, {.86f, .02f, .02f, 0, -5, -4, -4}, {1, 0, 0, 0, 0, 0, 0}},
-			LOOK_ENERGY = {{0, 0, 0, 0, 0, 0, 0}, {.20f, -.20f, .18f, -.10f, 26, 30, 0}, {.38f, -.20f, .20f, -.10f, 30, 34, 0}, {.56f, 0, .22f, -.10f, -18, 0, 0}, {.80f, .04f, .18f, -.06f, 8, -26, -30}, {1, 0, 0, 0, 0, 0, 0}};
-
-	private void inspect(PoseStack poseStack, float t, float hold) {
-		if (hold <= 0)
-			return;
-		float[][] keys = switch (gun.style()) {
-			case "pistol" -> LOOK_PISTOL;
-			case "energy" -> LOOK_ENERGY;
-			case "heavy" -> LOOK_HEAVY;
-			default -> LOOK_RIFLE;
-		};
-		int i = 1;
-		while (i < keys.length - 1 && keys[i][0] < t)
-			i++;
-		float[] a = keys[i - 1], b = keys[i], v = new float[7];
-		float k = Math.clamp((t - a[0]) / (b[0] - a[0]), 0, 1);
-		k = k * k * (3 - 2 * k);
-		for (int j = 1; j < 7; j++)
-			v[j] = (a[j] + (b[j] - a[j]) * k) * hold * (leftHanded && (j == 1 || j > 4) ? -1 : 1);
-		poseStack.translate(MID_X + v[1], MID_Y + v[2], view.midZ + v[3]);
-		poseStack.mulPose(Axis.YP.rotationDegrees(v[5]));
-		poseStack.mulPose(Axis.XP.rotationDegrees(v[4]));
-		poseStack.mulPose(Axis.ZP.rotationDegrees(v[6]));
-		poseStack.translate(-MID_X, -MID_Y, -view.midZ);
-	}
-
 	private final Gun gun;
 	private final View view;
-	private final ModelPart glockRoot;
 	/** Construit au premier affichage : les donnees des armes viennent des ressources, pas encore toutes pretes pendant leur chargement. */
 	private AnimatedModel model;
 	private final boolean firstPerson, leftHanded;
 
-	private Glock17ItemRenderer(Gun gun, ModelPart glockRoot, ItemDisplayContext display) {
+	private Glock17ItemRenderer(Gun gun, ItemDisplayContext display) {
 		this.gun = gun;
 		this.view = View.of(gun);
-		this.glockRoot = glockRoot;
 		this.firstPerson = display.firstPerson();
 		this.leftHanded = display == ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
 	}
@@ -263,11 +233,24 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 		if (stack != null && mc.level != null) {
 			CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
 			state.animation = tag.getIntOr("gunAnim", 0);
-			state.empty = gun == Gun.GLOCK17 && Glock17Item.ammo(stack) == 0;
+			state.empty = data(gun).lock > 0 && Glock17Item.ammo(stack) == 0;
 			float ticks = mc.level.getGameTime() - tag.getLongOr("gunStart", 0) + mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 			if (state.animation == Glock17Item.RELOAD || state.animation == Glock17Item.RELOAD_EMPTY)
 				ticks *= (float) Glock17Item.reloadRate(stack);
 			state.millis = (long) (Math.max(0, ticks) * 50);
+		}
+		float partialTick = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+		if (firstPerson && stack != null && mc.player != null) {
+			GunMotion.frame(mc.player, gun, partialTick);
+			long shot = GunMotion.sinceShot(state.animation, tagTime(stack));
+			if (shot >= 0) { // le tir se voit des le clic, sans attendre le serveur
+				state.animation = Glock17Item.FIRE;
+				state.millis = shot;
+			} else if (state.animation == Glock17Item.FIRE)
+				state.animation = 0;
+			state.draw = GunMotion.sinceDraw();
+			state.inspect = Glock17Client.inspecting(gun, partialTick);
+			state.hold = Glock17Client.inspectHold(partialTick);
 		}
 		if (firstPerson && Glock17Client.scoped(stack, mc.getDeltaTracker().getGameTimeDeltaPartialTick(false)))
 			return;
@@ -281,20 +264,24 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 			poseStack.mulPose(Axis.YP.rotationDegrees(menu * (78 + GunMenu.yaw())));
 			poseStack.translate(-MID_X, -MID_Y, -view.midZ);
 			float aim = Glock17Client.aim(partial);
-			inspect(poseStack, Glock17Client.inspecting(gun, partial), Glock17Client.inspectHold(partial) * (1 - aim) * (1 - menu));
-			// A la hanche : l'arme est en bas a droite, un peu de trois quarts pour montrer son flanc, et la crosse passe a cote de la camera.
-			float hip = (1 - aim) * (1 - menu), side = leftHanded ? -1 : 1, away = Math.clamp((view.back - 2) / 22, 0, 1.3f);
-			poseStack.translate(MID_X, MID_Y, 0.2f);
-			poseStack.mulPose(Axis.YP.rotationDegrees(side * hip * (HIP[0] + HIP[1] * away)));
-			poseStack.mulPose(Axis.XP.rotationDegrees(hip * HIP[2]));
-			poseStack.mulPose(Axis.ZP.rotationDegrees(-side * hip * HIP[3]));
-			poseStack.translate(-MID_X + side * hip * (HIP[4] + HIP[5] * away), -MID_Y + hip * (HIP[6] + HIP[7] * away), -0.2f + hip * (HIP[8] + HIP[9] * away));
+			state.hold *= (1 - aim) * (1 - menu);
+			// A la hanche, l'arme est decalee en bas a droite mais presque parallele au regard : le canon fuit vers le viseur.
+			float hip = (1 - aim) * (1 - menu), side = leftHanded ? -1 : 1;
+			poseStack.translate((side * hip * (view.hipX - FRAME_X) + (leftHanded ? 2 * hip * view.hipX * GunMotion.cross() : 0)) / SCALE, hip * (view.hipY - FRAME_Y) / SCALE, hip * (view.hipZ - FRAME_Z) / SCALE);
 			poseStack.translate(leftHanded ? -AIM_X * aim : AIM_X * aim, (AIM_Y - (stack != null && Attachment.in(stack, Category.OPTIC) instanceof Attachment sight ? (float) sight.sightY + view.mountY : view.sightY) / 16) * aim, view.aimZ * aim);
+			poseStack.translate(0.5f, 0.5f, 0.5f);
+			GunMotion.apply(poseStack, aim, menu, side, gun.sidearm());
+			poseStack.mulPose(Axis.YP.rotationDegrees(side * hip * view.yaw));
+			poseStack.mulPose(Axis.XP.rotationDegrees(hip * view.pitch));
+			poseStack.mulPose(Axis.ZP.rotationDegrees(-side * hip * view.roll));
+			poseStack.translate(-0.5f, -0.5f, -0.5f);
 		}
 		// Origine Blockbench au centre de l'item. Le modele exporte a X et Y inverses : on les remet a l'endroit (sinon l'arme est en miroir).
 		poseStack.translate(0.5, 2, 0.5);
 		poseStack.scale(-1, -1, 1);
 		model.setupAnim(state);
+		if (!firstPerson) // vue de l'exterieur : l'arme reste dans les mains, seules ses pieces bougent
+			model.glock17.resetPose();
 		if (gun == Gun.CENTRIFUGE_MINIGUN || gun == Gun.CYCLONE_LMG)
 			model.barrel.zRot = spin(state.animation == Glock17Item.FIRE && state.millis < 250);
 		ItemStack gun = stack == null ? ItemStack.EMPTY : stack;
@@ -303,13 +290,14 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 		boolean drum = Attachment.DRUM.on(gun), spent = this.gun.data.hideEmpty && Glock17Item.ammo(gun) == 0 && state.animation != Glock17Item.RELOAD && state.animation != Glock17Item.RELOAD_EMPTY;
 		for (String name : BONES) {
 			ModelPart bone = switch (name) {
+				case "cover" -> model.cover;
 				case "slide" -> model.slide;
 				case "barrel" -> model.barrel;
 				case "trigger" -> model.trigger;
 				case "magazine" -> model.magazine;
 				default -> model.frame;
 			};
-			if (name.equals("magazine") && (drum || spent))
+			if (bone == null || name.equals("magazine") && (drum || spent))
 				continue;
 			draw(name, body, poseStack, collector, light, overlay, bone);
 			draw("glow_" + name, glow, poseStack, collector, FULL_BRIGHT, overlay, bone);
@@ -319,11 +307,7 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 		Attachment longer = Attachment.in(gun, Category.BARREL);
 		float added = longer == null ? 0 : (float) longer.length / 16; // la bouche recule d'autant
 		float[] muzzleAt = mount("muzzle") == null ? null : new float[]{mount("muzzle")[0], mount("muzzle")[1], mount("muzzle")[2] - added};
-		if (state.animation == Glock17Item.FIRE && state.millis < 250 && tagTime(gun) != flashShot) { // premier affichage de ce tir : l'heure du serveur a deja un ou deux ticks de retard
-			flashShot = tagTime(gun);
-			flashAt = System.nanoTime();
-		}
-		if (state.animation == Glock17Item.FIRE && System.nanoTime() - flashAt < 50_000_000L)
+		if (state.animation == Glock17Item.FIRE && state.millis < 65)
 			flash(poseStack, collector, overlay, Attachment.in(gun, Category.MUZZLE), added, tagTime(gun));
 		Attachment optic = Attachment.in(gun, Category.OPTIC);
 		for (Attachment a : Attachment.on(Glock17Item.data(gun)))
@@ -339,9 +323,9 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 				}
 			}
 		if (optic != null) {
-			ModelPart mount = new ModelPart(List.of(), Map.of());
-			mount.setPos(model.frame.x, model.frame.y - view.mountY, model.frame.z + view.mountZ);
-			part(optic.id, poseStack, collector, light, overlay, mount, ORIGIN);
+			ModelPart on = model.cover == null ? model.frame : model.cover; // mitrailleuse : l'optique suit le couvercle
+			PartPose at = on.getInitialPose();
+			part(optic.id, poseStack, collector, light, overlay, on, new float[]{(model.frame.x - at.x()) / 16, (model.frame.y - view.mountY - at.y()) / 16, (model.frame.z + view.mountZ - at.z()) / 16});
 		}
 		if (firstPerson && menu < 0.3f && mc.player != null && !mc.player.isInvisible()) {
 			submitArm(mc, mc.player, poseStack, collector, light, true);
@@ -363,7 +347,7 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 		return spin = (spin + spinSpeed * dt) % (float) (Math.PI * 2);
 	}
 
-	private static final String[] BONES = {"frame", "slide", "barrel", "trigger", "magazine"};
+	private static final String[] BONES = {"frame", "slide", "barrel", "trigger", "magazine", "cover"};
 
 	/** Dessine un objet du maillage, attache a un os du modele anime. */
 	private void draw(String name, RenderType type, PoseStack poseStack, SubmitNodeCollector collector, int light, int overlay, ModelPart bone) {
@@ -381,12 +365,8 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 		Data data = DATA.get(gun);
 		if (data == null) {
 			Map<String, float[]> meshes = MeshFile.read("gun_meshes/" + gun.item());
-			if (gun == Gun.GLOCK17) {
-				data = new Data(meshes, Map.of(), Map.of());
-			} else {
-				Rig rig = read(gun.item(), Rig.class);
-				data = new Data(meshes, rig.bones, rig.animations != null ? rig.animations : ((Rig) read(rig.rig, Rig.class)).animations);
-			}
+			Rig rig = read(gun.item(), Rig.class);
+			data = new Data(meshes, rig.bones, rig.animations, rig.lock);
 			DATA.put(gun, data);
 		}
 		return data;
@@ -394,19 +374,15 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 
 	private AnimatedModel model() {
 		if (model == null) {
-			if (gun == Gun.GLOCK17) {
-				model = new AnimatedModel(glockRoot, glock17Animation.fire, glock17Animation.reload, glock17Animation.reload_empty);
-			} else {
-				Data data = data(gun);
-				MeshDefinition mesh = new MeshDefinition();
-				PartDefinition root = mesh.getRoot().addOrReplaceChild("glock17", CubeListBuilder.create(), pose(data.bones.get("glock17")));
-				data.bones.forEach((name, bone) -> {
-					if (!name.equals("glock17"))
-						root.addOrReplaceChild(name, CubeListBuilder.create(), pose(bone));
-				});
-				Map<String, Anim> a = data.animations;
-				model = new AnimatedModel(LayerDefinition.create(mesh, 16, 16).bakeRoot(), a.get(gun.data.text("animations", "fire", "fire")).definition(), a.get(gun.data.text("animations", "reload", "reload")).definition(), a.get(gun.data.text("animations", "reload_empty", "reload_empty")).definition());
-			}
+			Data data = data(gun);
+			MeshDefinition mesh = new MeshDefinition();
+			PartDefinition root = mesh.getRoot().addOrReplaceChild("glock17", CubeListBuilder.create(), pose(data.bones.get("glock17")));
+			data.bones.forEach((name, bone) -> {
+				if (!name.equals("glock17"))
+					root.addOrReplaceChild(name, CubeListBuilder.create(), pose(bone));
+			});
+			Map<String, Anim> a = data.animations;
+			model = new AnimatedModel(LayerDefinition.create(mesh, 16, 16).bakeRoot(), data.lock, a.get(gun.data.text("animations", "fire", "fire")), a.get(gun.data.text("animations", "reload", "reload")), a.get(gun.data.text("animations", "reload_empty", "reload_empty")), a.get("inspect"), a.get("draw"));
 		}
 		return model;
 	}
@@ -423,9 +399,8 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 		poseStack.pushPose();
 		model.glock17.translateAndRotate(poseStack);
 		(right ? model.arm_right : model.arm_left).translateAndRotate(poseStack);
-		(right ? model.armRightAxis : model.armLeftAxis).translateAndRotate(poseStack);
 		poseStack.translate(0, 0, (right ? -3f : -2.7f) / 16);
-		poseStack.scale(ARM_SCALE, ARM_SCALE, ARM_SCALE * (right ? 1 : view.armLength));
+		poseStack.scale(ARM_SCALE, ARM_SCALE, ARM_SCALE * (right ? ARM_RIGHT : view.armLength));
 		poseStack.mulPose(Axis.XP.rotationDegrees(-90));
 		// Annule la pose que renderHand donne au bras (epaule en +-5, 2, 0 et inclinaison de 0,1 rad) ; la main finit a y = 10.
 		poseStack.translate(-side / 16f, -10 / 16f, 0);
@@ -452,25 +427,28 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 		int animation;
 		long millis;
 		boolean empty;
+		/** Millisecondes depuis la sortie de l'arme (-1 : deja en main) ; inspection : avancement et amplitude. */
+		long draw = -1;
+		float inspect, hold;
 	}
 
 	private static final class AnimatedModel extends Modelglock17 {
-		private final KeyframeAnimation fire, reload, reloadEmpty;
-		/** Le Glock porte l'inclinaison des bras dans un sous-os cree par l'export Blockbench ; les autres armes, dans l'os lui-meme. */
-		final ModelPart armRightAxis, armLeftAxis;
+		private final KeyframeAnimation fire, reload, reloadEmpty, inspect, draw;
+		private final float inspectLength, lock;
+		/** Couvercle d'alimentation, ou null : seules les mitrailleuses a bande en ont un. */
+		final ModelPart cover;
 
-		AnimatedModel(ModelPart root, AnimationDefinition fire, AnimationDefinition reload, AnimationDefinition reloadEmpty) {
+		AnimatedModel(ModelPart root, float lock, Anim fire, Anim reload, Anim reloadEmpty, Anim inspect, Anim draw) {
 			super(root);
-			this.fire = fire.bake(root);
-			this.reload = reload.bake(root);
-			this.reloadEmpty = reloadEmpty.bake(root);
-			armRightAxis = axis(arm_right, "sleeve_right_r1");
-			armLeftAxis = axis(arm_left, "sleeve_left_r1");
+			this.lock = lock;
+			this.fire = fire.definition().bake(root);
+			this.reload = reload.definition().bake(root);
+			this.reloadEmpty = reloadEmpty.definition().bake(root);
+			this.inspect = inspect.definition().bake(root);
+			this.draw = draw.definition().bake(root);
+			inspectLength = inspect.length;
+			cover = glock17.hasChild("cover") ? glock17.getChild("cover") : null;
 			arm_right.visible = arm_left.visible = false;
-		}
-
-		private static ModelPart axis(ModelPart arm, String name) {
-			return arm.hasChild(name) ? arm.getChild(name) : new ModelPart(List.of(), Map.of());
 		}
 
 		@Override
@@ -485,9 +463,13 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 				default -> {
 				}
 			}
-			// Glock, chargeur vide : la culasse reste en arriere apres le dernier tir (recul de 3,9 comme au debut de « reload_empty »).
-			if (gun.empty && (gun.animation == 0 || gun.animation == Glock17Item.FIRE && gun.millis >= 90))
-				slide.z = slide.getInitialPose().z() + 3.9f;
+			if (gun.hold > 0)
+				inspect.apply((long) (gun.inspect * inspectLength * 1000), gun.hold);
+			if (gun.draw >= 0 && gun.animation != Glock17Item.FIRE)
+				draw.apply(gun.draw, 1);
+			// Chargeur vide : la culasse reste en arriere apres le dernier tir, comme au debut de « reload_empty ».
+			if (gun.empty && (gun.animation == 0 || gun.animation == Glock17Item.FIRE && gun.millis >= 45))
+				slide.z = slide.getInitialPose().z() + lock;
 		}
 	}
 
@@ -506,7 +488,7 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 			DATA.clear();
 			mounts = null;
 			parts = null;
-			return new Glock17ItemRenderer(gun, context.entityModelSet().bakeLayer(Modelglock17.LAYER_LOCATION), display);
+			return new Glock17ItemRenderer(gun, display);
 		}
 	}
 }

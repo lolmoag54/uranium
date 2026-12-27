@@ -55,7 +55,7 @@ for (const [k, a] of Object.entries(ATT)) put(`${D}attachments/${k}.json`, a);
 
 // ------------------------------------------------------------------ controle
 const bad = [], say = (k, t) => bad.push(`${k} : ${t}`), EFFECTS = [...mc.read(`${J}UraniumGuns.java`).match(/enum Effect \{([\s\S]*?)\n    \}/)[1].matchAll(/^\s+([A-Z]+)[,\s]/gm)].map(m => m[1].toLowerCase()), sounds = JSON.parse(mc.read('src/main/resources/assets/uranium_guns/sounds.json')), GUNS = {};
-const itemExists = n => fs.existsSync(mc.abs(`${A}items/${n}.json`)), glockAnim = [...mc.read(`${J}client/model/animations/glock17Animation.java`).matchAll(/AnimationDefinition (\w+) = AnimationDefinition\.Builder\.withLength\(([\d.]+)F?\)/g)].reduce((o, m) => (o[m[1]] = { length: +m[2] }, o), {});
+const itemExists = n => fs.existsSync(mc.abs(`${A}items/${n}.json`));
 const extra = ['guided', 'burn', 'speed', 'gravity', 'radius', 'irradiate', 'sidearm', 'style', 'view', 'hide_empty'];
 for (const k of [...Object.keys(BASE), ...SECOND]) {
   const o = GUNS[k] = JSON.parse(mc.read(`${D}guns/${k}.json`)), like = gun(BASE[k] ? k : 'ak47', BASE[k] || BASE.ak47), walk = (a, b, p) => { for (const q of Object.keys(b)) if (!(q in a)) say(k, `champ manquant ${p}${q}`); else if (typeof a[q] !== typeof b[q]) say(k, `type de ${p}${q}`); for (const q of Object.keys(a)) if (!(q in b) && !extra.includes(q)) say(k, `champ inconnu ${p}${q}`); else if (b[q] && typeof b[q] === 'object' && !Array.isArray(b[q])) walk(a[q], b[q], p + q + '.'); };
@@ -65,7 +65,7 @@ for (const k of [...Object.keys(BASE), ...SECOND]) {
   for (const a of o.attachments) if (!ATT[a]) say(k, 'accessoire inconnu ' + a); for (const c of [o.color, o.visual.flash_color, o.visual.tracer]) if (c && !/^#[0-9a-f]{6}$/i.test(c)) say(k, 'couleur ' + c);
   for (const s of ['fire', 'reload', ...(o.reload.type === 'shells' ? [] : ['reload_empty'])]) if (!sounds[o.sounds[s]]) say(k, 'son absent ' + o.sounds[s]);
   if (o.projectile.type === 'physical' !== (o.projectile.speed || 0) > 0) say(k, 'projectile physique sans vitesse');
-  const anim = k === 'glock17' ? glockAnim : (q => q.animations || JSON.parse(mc.read(`${A}gun_meshes/${q.rig}.json`)).animations)(JSON.parse(mc.read(`${A}gun_meshes/${k}.json`))), len = n => anim[n] ? anim[n].length * 20 : NaN; // les durees suivent les animations (les armes a cartouches enchainent avant la fin du geste)
+  const anim = JSON.parse(mc.read(`${A}gun_meshes/${k}.json`)).animations, len = n => anim[n] ? anim[n].length * 20 : NaN; // les durees suivent les animations (les armes a cartouches enchainent avant la fin du geste)
   if (o.reload.type !== 'shells') { if (Math.abs(len(o.animations.reload) - o.reload.ticks) > 1) say(k, `rechargement ${o.reload.ticks} ticks, animation ${len(o.animations.reload)}`); if (Math.abs(len(o.animations.reload_empty) - o.reload.empty_ticks) > 1) say(k, `rechargement a vide ${o.reload.empty_ticks} ticks, animation ${len(o.animations.reload_empty)}`); }
   if (o.reload.load_at > Math.min(o.reload.ticks, o.reload.empty_ticks)) say(k, 'load_at apres la fin'); if (!anim[o.animations.fire]) say(k, 'animation de tir absente');
 }
