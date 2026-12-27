@@ -93,10 +93,16 @@
     "sight_y": 3.07,
     "mount_y": -1.08,
     "mount_z": -2,
-    "aim_z": 0.1,
+    "aim_z": 0.5,
     "mid_z": 0.35156,
     "menu_z": 0.31625,
-    "arm": 1,
+    "arm": 1.5,
+    "hip_x": 0.12,
+    "hip_y": -0.185,
+    "hip_z": -0.72,
+    "hip_yaw": 2.5,
+    "hip_pitch": 1.5,
+    "hip_roll": 2,
     "back": 7
   }
 }

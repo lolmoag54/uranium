@@ -30,7 +30,7 @@ Contrôle : `node tools/atelier/guns_data.js` (noms, types, sons, munitions, dur
 | `visual.*` | flash de bouche, fumée, traçante (`tracer_every` : une balle sur N), douille |
 | `visual.hide_empty` | le projectile monté (roquette) disparaît quand l'arme est vide |
 | `sidearm`, `style` | arme de poing ; famille de gestes : `pistol`, `rifle`, `heavy`, `energy` |
-| `view.*` | deuxième série : placement à l'écran, calculé par `tools/atelier/armes.js` |
+| `view.*` | placement à l'écran, réécrit par `tools/atelier/armes.js`. `hip_x`, `hip_y`, `hip_z` : place à la hanche, en blocs devant la caméra ; `hip_yaw`, `hip_pitch`, `hip_roll` : degrés ; `aim_z` : rapprochement en visée ; `arm` : longueur du bras gauche. Valeurs par famille : tableau `HIP` d'`armes.js` |
 | `sounds`, `animations` | sons de `assets/uranium_guns/sounds.json`, animations de `gun_meshes/<arme>.json` |
 | `attachments` | accessoires acceptés (points de montage : `gun_meshes/mounts.json`) |
 
