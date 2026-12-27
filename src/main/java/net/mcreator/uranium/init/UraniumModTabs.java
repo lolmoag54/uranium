@@ -313,6 +313,48 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModBlocks.CLIMATE_PANEL.get().asItem());
 				tabData.accept(UraniumModItems.CLIMATE_REMOTE.get());
 			}).withTabsBefore(POLONIUM.getId()).build());
+	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> COMPUTERSCREATIVETAB = REGISTRY.register("computerscreativetab",
+			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.computerscreativetab")).icon(() -> new ItemStack(UraniumModBlocks.PC_MONITOR.get())).displayItems((parameters, tabData) -> {
+				tabData.accept(UraniumModBlocks.PC_BENCH.get().asItem());
+				tabData.accept(UraniumModBlocks.PC_CASE.get().asItem());
+				tabData.accept(UraniumModBlocks.PC_MONITOR.get().asItem());
+				tabData.accept(UraniumModItems.VIDEO_CABLE.get());
+				tabData.accept(UraniumModItems.THORIUM_MAINBOARD.get());
+				tabData.accept(UraniumModItems.THORIUM_CPU.get());
+				tabData.accept(UraniumModItems.THORIUM_COOLER.get());
+				tabData.accept(UraniumModItems.THORIUM_RAM.get());
+				tabData.accept(UraniumModItems.THORIUM_GPU.get());
+				tabData.accept(UraniumModItems.THORIUM_SSD.get());
+				tabData.accept(UraniumModItems.THORIUM_PSU.get());
+				tabData.accept(UraniumModItems.URANIUM_MAINBOARD.get());
+				tabData.accept(UraniumModItems.URANIUM_CPU.get());
+				tabData.accept(UraniumModItems.URANIUM_COOLER.get());
+				tabData.accept(UraniumModItems.URANIUM_RAM.get());
+				tabData.accept(UraniumModItems.URANIUM_GPU.get());
+				tabData.accept(UraniumModItems.URANIUM_SSD.get());
+				tabData.accept(UraniumModItems.URANIUM_PSU.get());
+				tabData.accept(UraniumModItems.RADIUM_MAINBOARD.get());
+				tabData.accept(UraniumModItems.RADIUM_CPU.get());
+				tabData.accept(UraniumModItems.RADIUM_COOLER.get());
+				tabData.accept(UraniumModItems.RADIUM_RAM.get());
+				tabData.accept(UraniumModItems.RADIUM_GPU.get());
+				tabData.accept(UraniumModItems.RADIUM_SSD.get());
+				tabData.accept(UraniumModItems.RADIUM_PSU.get());
+				tabData.accept(UraniumModItems.POLONIUM_MAINBOARD.get());
+				tabData.accept(UraniumModItems.POLONIUM_CPU.get());
+				tabData.accept(UraniumModItems.POLONIUM_COOLER.get());
+				tabData.accept(UraniumModItems.POLONIUM_RAM.get());
+				tabData.accept(UraniumModItems.POLONIUM_GPU.get());
+				tabData.accept(UraniumModItems.POLONIUM_SSD.get());
+				tabData.accept(UraniumModItems.POLONIUM_PSU.get());
+				tabData.accept(UraniumModItems.PLUTONIUM_MAINBOARD.get());
+				tabData.accept(UraniumModItems.PLUTONIUM_CPU.get());
+				tabData.accept(UraniumModItems.PLUTONIUM_COOLER.get());
+				tabData.accept(UraniumModItems.PLUTONIUM_RAM.get());
+				tabData.accept(UraniumModItems.PLUTONIUM_GPU.get());
+				tabData.accept(UraniumModItems.PLUTONIUM_SSD.get());
+				tabData.accept(UraniumModItems.PLUTONIUM_PSU.get());
+			}).withTabsBefore(URANIUMSTORAGE.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> WEAPONSCREATIVETAB = REGISTRY.register("weaponscreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.weaponscreativetab")).icon(() -> new ItemStack(UraniumModItems.AK47.get())).displayItems((parameters, tabData) -> {
 				tabData.accept(UraniumModBlocks.GUNSMITH_BENCH.get().asItem());
@@ -367,7 +409,7 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.PAINT_KIT_TRINITITE.get());
 				tabData.accept(UraniumModItems.PAINT_KIT_CORIUM.get());
 				tabData.accept(UraniumModItems.PAINT_KIT_OVERGROWN.get());
-			}).withTabsBefore(URANIUMSTORAGE.getId()).build());
+			}).withTabsBefore(COMPUTERSCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> WASTELANDCREATIVETAB = REGISTRY.register("wastelandcreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.wastelandcreativetab")).icon(() -> new ItemStack(UraniumModBlocks.GLOW_SPROUT.get())).displayItems((parameters, tabData) -> {
 				tabData.accept(UraniumModItems.RADIOACTIVEWASTELAND.get());

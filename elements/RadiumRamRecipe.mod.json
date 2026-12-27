@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 2,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:Engravedsilicon"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:Engravedsilicon",
+      "CUSTOM:Engravedsilicon",
+      "CUSTOM:Engravedsilicon",
+      "CUSTOM:Radiumingot",
+      "CUSTOM:UraniumRam",
+      "CUSTOM:Radiumingot",
+      "CUSTOM:CircuitBoard",
+      "CUSTOM:CircuitBoard",
+      "CUSTOM:CircuitBoard"
+    ],
+    "recipeReturnStack": "CUSTOM:RadiumRam",
+    "name": "radium_ram_recipe",
+    "namespace": "mod"
+  }
+}

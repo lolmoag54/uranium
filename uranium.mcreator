@@ -1,6 +1,1309 @@
 {
   "mod_elements": [
     {
+      "name": "Uraniumcreativetab",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uraniumcreativetab",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/creative tab"
+    },
+    {
+      "name": "Metalscreativetab",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "metalscreativetab",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/creative tab"
+    },
+    {
+      "name": "Machinescreativetab",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "machinescreativetab",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/creative tab"
+    },
+    {
+      "name": "Energycreativetab",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "energycreativetab",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/creative tab"
+    },
+    {
+      "name": "Thoriumcreativetab",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thoriumcreativetab",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/creative tab"
+    },
+    {
+      "name": "Plasticcreativetab",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plasticcreativetab",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/creative tab"
+    },
+    {
+      "name": "Radiumcreativetab",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radiumcreativetab",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/creative tab"
+    },
+    {
+      "name": "Poloniumcreativetab",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "poloniumcreativetab",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/creative tab"
+    },
+    {
+      "name": "Polonium",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/creative tab"
+    },
+    {
+      "name": "Uraniumstorage",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uraniumstorage",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/computing/stockage"
+    },
+    {
+      "name": "Computerscreativetab",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "computerscreativetab",
+      "metadata": {
+        "files": []
+      }
+    },
+    {
+      "name": "Weaponscreativetab",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "weaponscreativetab",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/creative tab"
+    },
+    {
+      "name": "Wastelandcreativetab",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "wastelandcreativetab",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/creative tab"
+    },
+    {
+      "name": "Bossescreativetab",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "bossescreativetab",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/creative tab"
+    },
+    {
+      "name": "Vehiclescreativetab",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "vehiclescreativetab",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/creative tab"
+    },
+    {
+      "name": "Foodcreativetab",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "foodcreativetab",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/creative tab"
+    },
+    {
+      "name": "Creaturescreativetab",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "creaturescreativetab",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/creative tab"
+    },
+    {
+      "name": "UraniumComputer",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_computer",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumComputer.java"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "VideoCableRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "video_cable_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/video_cable_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "PcMonitorRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "pc_monitor_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/pc_monitor_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "PcCaseRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "pc_case_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/pc_case_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "PcBenchRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "pc_bench_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/pc_bench_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "VideoCable",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "video_cable",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/video_cable.json",
+          "src/main/java/net/mcreator/uranium/item/VideoCableItem.java",
+          "src/main/resources/assets/uranium/models/item/video_cable.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "PcMonitor",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "pc_monitor",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/PcMonitorBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/PcMonitorBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/pc_monitor.json",
+          "src/main/resources/data/uranium/loot_table/blocks/pc_monitor.json",
+          "src/main/resources/assets/uranium/items/pc_monitor.json",
+          "src/main/resources/assets/uranium/models/item/pc_monitor.json",
+          "src/main/resources/assets/uranium/models/block/pc_monitor.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "PcBench",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "pc_bench",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/PcBenchBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/PcBenchBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/pc_bench.json",
+          "src/main/resources/data/uranium/loot_table/blocks/pc_bench.json",
+          "src/main/resources/assets/uranium/items/pc_bench.json",
+          "src/main/resources/assets/uranium/models/item/pc_bench.json",
+          "src/main/resources/assets/uranium/models/block/pc_bench.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "PcCase",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "pc_case",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/PcCaseBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/PcCaseBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/pc_case.json",
+          "src/main/resources/data/uranium/loot_table/blocks/pc_case.json",
+          "src/main/resources/assets/uranium/items/pc_case.json",
+          "src/main/resources/assets/uranium/models/item/pc_case.json",
+          "src/main/resources/assets/uranium/models/block/pc_case.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "PlutoniumPsuRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_psu_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutonium_psu_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "PlutoniumPsu",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_psu",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/plutonium_psu.json",
+          "src/main/java/net/mcreator/uranium/item/PlutoniumPsuItem.java",
+          "src/main/resources/assets/uranium/models/item/plutonium_psu.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "PoloniumPsuRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_psu_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polonium_psu_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "PoloniumPsu",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_psu",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/polonium_psu.json",
+          "src/main/java/net/mcreator/uranium/item/PoloniumPsuItem.java",
+          "src/main/resources/assets/uranium/models/item/polonium_psu.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "RadiumPsuRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_psu_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/radium_psu_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "RadiumPsu",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_psu",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/radium_psu.json",
+          "src/main/java/net/mcreator/uranium/item/RadiumPsuItem.java",
+          "src/main/resources/assets/uranium/models/item/radium_psu.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "UraniumPsuRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_psu_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/uranium_psu_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "UraniumPsu",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_psu",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/uranium_psu.json",
+          "src/main/java/net/mcreator/uranium/item/UraniumPsuItem.java",
+          "src/main/resources/assets/uranium/models/item/uranium_psu.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "ThoriumPsuRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_psu_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/thorium_psu_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "ThoriumPsu",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_psu",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/thorium_psu.json",
+          "src/main/java/net/mcreator/uranium/item/ThoriumPsuItem.java",
+          "src/main/resources/assets/uranium/models/item/thorium_psu.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "PlutoniumSsdRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_ssd_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutonium_ssd_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "PlutoniumSsd",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_ssd",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/plutonium_ssd.json",
+          "src/main/java/net/mcreator/uranium/item/PlutoniumSsdItem.java",
+          "src/main/resources/assets/uranium/models/item/plutonium_ssd.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "PoloniumSsdRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_ssd_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polonium_ssd_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "PoloniumSsd",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_ssd",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/polonium_ssd.json",
+          "src/main/java/net/mcreator/uranium/item/PoloniumSsdItem.java",
+          "src/main/resources/assets/uranium/models/item/polonium_ssd.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "RadiumSsdRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_ssd_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/radium_ssd_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "RadiumSsd",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_ssd",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/radium_ssd.json",
+          "src/main/java/net/mcreator/uranium/item/RadiumSsdItem.java",
+          "src/main/resources/assets/uranium/models/item/radium_ssd.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "UraniumSsdRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_ssd_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/uranium_ssd_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "UraniumSsd",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_ssd",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/uranium_ssd.json",
+          "src/main/java/net/mcreator/uranium/item/UraniumSsdItem.java",
+          "src/main/resources/assets/uranium/models/item/uranium_ssd.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "ThoriumSsdRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_ssd_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/thorium_ssd_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "ThoriumSsd",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_ssd",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/thorium_ssd.json",
+          "src/main/java/net/mcreator/uranium/item/ThoriumSsdItem.java",
+          "src/main/resources/assets/uranium/models/item/thorium_ssd.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "PlutoniumGpuRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_gpu_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutonium_gpu_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "PlutoniumGpu",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_gpu",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/plutonium_gpu.json",
+          "src/main/java/net/mcreator/uranium/item/PlutoniumGpuItem.java",
+          "src/main/resources/assets/uranium/models/item/plutonium_gpu.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "PoloniumGpuRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_gpu_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polonium_gpu_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "PoloniumGpu",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_gpu",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/polonium_gpu.json",
+          "src/main/java/net/mcreator/uranium/item/PoloniumGpuItem.java",
+          "src/main/resources/assets/uranium/models/item/polonium_gpu.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "RadiumGpuRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_gpu_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/radium_gpu_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "RadiumGpu",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_gpu",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/radium_gpu.json",
+          "src/main/java/net/mcreator/uranium/item/RadiumGpuItem.java",
+          "src/main/resources/assets/uranium/models/item/radium_gpu.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "UraniumGpuRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_gpu_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/uranium_gpu_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "UraniumGpu",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_gpu",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/uranium_gpu.json",
+          "src/main/java/net/mcreator/uranium/item/UraniumGpuItem.java",
+          "src/main/resources/assets/uranium/models/item/uranium_gpu.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "ThoriumGpuRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_gpu_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/thorium_gpu_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "ThoriumGpu",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_gpu",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/thorium_gpu.json",
+          "src/main/java/net/mcreator/uranium/item/ThoriumGpuItem.java",
+          "src/main/resources/assets/uranium/models/item/thorium_gpu.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "PlutoniumRamRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_ram_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutonium_ram_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "PlutoniumRam",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_ram",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/plutonium_ram.json",
+          "src/main/java/net/mcreator/uranium/item/PlutoniumRamItem.java",
+          "src/main/resources/assets/uranium/models/item/plutonium_ram.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "PoloniumRamRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_ram_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polonium_ram_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "PoloniumRam",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_ram",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/polonium_ram.json",
+          "src/main/java/net/mcreator/uranium/item/PoloniumRamItem.java",
+          "src/main/resources/assets/uranium/models/item/polonium_ram.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "RadiumRamRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_ram_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/radium_ram_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "RadiumRam",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_ram",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/radium_ram.json",
+          "src/main/java/net/mcreator/uranium/item/RadiumRamItem.java",
+          "src/main/resources/assets/uranium/models/item/radium_ram.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "UraniumRamRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_ram_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/uranium_ram_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "UraniumRam",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_ram",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/uranium_ram.json",
+          "src/main/java/net/mcreator/uranium/item/UraniumRamItem.java",
+          "src/main/resources/assets/uranium/models/item/uranium_ram.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "ThoriumRamRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_ram_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/thorium_ram_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "ThoriumRam",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_ram",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/thorium_ram.json",
+          "src/main/java/net/mcreator/uranium/item/ThoriumRamItem.java",
+          "src/main/resources/assets/uranium/models/item/thorium_ram.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "PlutoniumCoolerRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_cooler_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutonium_cooler_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "PlutoniumCooler",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_cooler",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/plutonium_cooler.json",
+          "src/main/java/net/mcreator/uranium/item/PlutoniumCoolerItem.java",
+          "src/main/resources/assets/uranium/models/item/plutonium_cooler.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "PoloniumCoolerRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_cooler_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polonium_cooler_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "PoloniumCooler",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_cooler",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/polonium_cooler.json",
+          "src/main/java/net/mcreator/uranium/item/PoloniumCoolerItem.java",
+          "src/main/resources/assets/uranium/models/item/polonium_cooler.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "RadiumCoolerRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_cooler_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/radium_cooler_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "RadiumCooler",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_cooler",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/radium_cooler.json",
+          "src/main/java/net/mcreator/uranium/item/RadiumCoolerItem.java",
+          "src/main/resources/assets/uranium/models/item/radium_cooler.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "UraniumCoolerRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_cooler_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/uranium_cooler_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "UraniumCooler",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_cooler",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/uranium_cooler.json",
+          "src/main/java/net/mcreator/uranium/item/UraniumCoolerItem.java",
+          "src/main/resources/assets/uranium/models/item/uranium_cooler.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "ThoriumCoolerRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_cooler_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/thorium_cooler_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "ThoriumCooler",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_cooler",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/thorium_cooler.json",
+          "src/main/java/net/mcreator/uranium/item/ThoriumCoolerItem.java",
+          "src/main/resources/assets/uranium/models/item/thorium_cooler.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "PlutoniumCpuRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_cpu_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutonium_cpu_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "PlutoniumCpu",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_cpu",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/plutonium_cpu.json",
+          "src/main/java/net/mcreator/uranium/item/PlutoniumCpuItem.java",
+          "src/main/resources/assets/uranium/models/item/plutonium_cpu.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "PoloniumCpuRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_cpu_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polonium_cpu_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "PoloniumCpu",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_cpu",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/polonium_cpu.json",
+          "src/main/java/net/mcreator/uranium/item/PoloniumCpuItem.java",
+          "src/main/resources/assets/uranium/models/item/polonium_cpu.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "RadiumCpuRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_cpu_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/radium_cpu_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "RadiumCpu",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_cpu",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/radium_cpu.json",
+          "src/main/java/net/mcreator/uranium/item/RadiumCpuItem.java",
+          "src/main/resources/assets/uranium/models/item/radium_cpu.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "UraniumCpuRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_cpu_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/uranium_cpu_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "UraniumCpu",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_cpu",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/uranium_cpu.json",
+          "src/main/java/net/mcreator/uranium/item/UraniumCpuItem.java",
+          "src/main/resources/assets/uranium/models/item/uranium_cpu.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "ThoriumCpuRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_cpu_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/thorium_cpu_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "ThoriumCpu",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_cpu",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/thorium_cpu.json",
+          "src/main/java/net/mcreator/uranium/item/ThoriumCpuItem.java",
+          "src/main/resources/assets/uranium/models/item/thorium_cpu.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "PlutoniumMainboardRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_mainboard_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutonium_mainboard_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "PlutoniumMainboard",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_mainboard",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/plutonium_mainboard.json",
+          "src/main/java/net/mcreator/uranium/item/PlutoniumMainboardItem.java",
+          "src/main/resources/assets/uranium/models/item/plutonium_mainboard.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "PoloniumMainboardRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_mainboard_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polonium_mainboard_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "PoloniumMainboard",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_mainboard",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/polonium_mainboard.json",
+          "src/main/java/net/mcreator/uranium/item/PoloniumMainboardItem.java",
+          "src/main/resources/assets/uranium/models/item/polonium_mainboard.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "RadiumMainboardRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_mainboard_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/radium_mainboard_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "RadiumMainboard",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_mainboard",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/radium_mainboard.json",
+          "src/main/java/net/mcreator/uranium/item/RadiumMainboardItem.java",
+          "src/main/resources/assets/uranium/models/item/radium_mainboard.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "UraniumMainboardRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_mainboard_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/uranium_mainboard_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "UraniumMainboard",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_mainboard",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/uranium_mainboard.json",
+          "src/main/java/net/mcreator/uranium/item/UraniumMainboardItem.java",
+          "src/main/resources/assets/uranium/models/item/uranium_mainboard.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
+      "name": "ThoriumMainboardRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_mainboard_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/thorium_mainboard_recipe.json"
+        ]
+      },
+      "path": "~/computing/pc"
+    },
+    {
+      "name": "ThoriumMainboard",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_mainboard",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/thorium_mainboard.json",
+          "src/main/java/net/mcreator/uranium/item/ThoriumMainboardItem.java",
+          "src/main/resources/assets/uranium/models/item/thorium_mainboard.json"
+        ]
+      },
+      "path": "~/computing/pc/pieces"
+    },
+    {
       "name": "ThunderAspRecipe",
       "type": "recipe",
       "compiles": true,
@@ -1959,182 +3262,6 @@
         ]
       },
       "path": "~/minerais/Radium/armor"
-    },
-    {
-      "name": "Uraniumcreativetab",
-      "type": "tab",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "uraniumcreativetab",
-      "metadata": {
-        "files": []
-      },
-      "path": "~/creative tab"
-    },
-    {
-      "name": "Metalscreativetab",
-      "type": "tab",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "metalscreativetab",
-      "metadata": {
-        "files": []
-      },
-      "path": "~/creative tab"
-    },
-    {
-      "name": "Machinescreativetab",
-      "type": "tab",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "machinescreativetab",
-      "metadata": {
-        "files": []
-      },
-      "path": "~/creative tab"
-    },
-    {
-      "name": "Energycreativetab",
-      "type": "tab",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "energycreativetab",
-      "metadata": {
-        "files": []
-      },
-      "path": "~/creative tab"
-    },
-    {
-      "name": "Thoriumcreativetab",
-      "type": "tab",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "thoriumcreativetab",
-      "metadata": {
-        "files": []
-      },
-      "path": "~/creative tab"
-    },
-    {
-      "name": "Plasticcreativetab",
-      "type": "tab",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "plasticcreativetab",
-      "metadata": {
-        "files": []
-      },
-      "path": "~/creative tab"
-    },
-    {
-      "name": "Radiumcreativetab",
-      "type": "tab",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "radiumcreativetab",
-      "metadata": {
-        "files": []
-      },
-      "path": "~/creative tab"
-    },
-    {
-      "name": "Poloniumcreativetab",
-      "type": "tab",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "poloniumcreativetab",
-      "metadata": {
-        "files": []
-      },
-      "path": "~/creative tab"
-    },
-    {
-      "name": "Polonium",
-      "type": "tab",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "polonium",
-      "metadata": {
-        "files": []
-      },
-      "path": "~/creative tab"
-    },
-    {
-      "name": "Uraniumstorage",
-      "type": "tab",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "uraniumstorage",
-      "metadata": {
-        "files": []
-      },
-      "path": "~/computing/stockage"
-    },
-    {
-      "name": "Weaponscreativetab",
-      "type": "tab",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "weaponscreativetab",
-      "metadata": {
-        "files": []
-      },
-      "path": "~/creative tab"
-    },
-    {
-      "name": "Wastelandcreativetab",
-      "type": "tab",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "wastelandcreativetab",
-      "metadata": {
-        "files": []
-      },
-      "path": "~/creative tab"
-    },
-    {
-      "name": "Bossescreativetab",
-      "type": "tab",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "bossescreativetab",
-      "metadata": {
-        "files": []
-      },
-      "path": "~/creative tab"
-    },
-    {
-      "name": "Vehiclescreativetab",
-      "type": "tab",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "vehiclescreativetab",
-      "metadata": {
-        "files": []
-      },
-      "path": "~/creative tab"
-    },
-    {
-      "name": "Foodcreativetab",
-      "type": "tab",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "foodcreativetab",
-      "metadata": {
-        "files": []
-      },
-      "path": "~/creative tab"
-    },
-    {
-      "name": "Creaturescreativetab",
-      "type": "tab",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "creaturescreativetab",
-      "metadata": {
-        "files": []
-      },
-      "path": "~/creative tab"
     },
     {
       "name": "GunSkins",
@@ -25490,7 +26617,10 @@
       "~FoundryController@CUSTOM:FoundryController",
       "~Radiumelectrolyzer@CUSTOM:Radiumelectrolyzer",
       "~RelayMast@CUSTOM:RelayMast",
-      "~RelayBase@CUSTOM:RelayBase"
+      "~RelayBase@CUSTOM:RelayBase",
+      "CUSTOM:PcCase",
+      "CUSTOM:PcBench",
+      "CUSTOM:PcMonitor"
     ],
     "BLOCKS:minecraft:needs_stone_tool": [
       "~Thoriumgrinder@CUSTOM:Thoriumgrinder",
@@ -25969,6 +27099,47 @@
       "RefrigerantLine",
       "ClimatePanel",
       "ClimateRemote"
+    ],
+    "CUSTOM:Computerscreativetab": [
+      "PcBench",
+      "PcCase",
+      "PcMonitor",
+      "VideoCable",
+      "ThoriumMainboard",
+      "ThoriumCpu",
+      "ThoriumCooler",
+      "ThoriumRam",
+      "ThoriumGpu",
+      "ThoriumSsd",
+      "ThoriumPsu",
+      "UraniumMainboard",
+      "UraniumCpu",
+      "UraniumCooler",
+      "UraniumRam",
+      "UraniumGpu",
+      "UraniumSsd",
+      "UraniumPsu",
+      "RadiumMainboard",
+      "RadiumCpu",
+      "RadiumCooler",
+      "RadiumRam",
+      "RadiumGpu",
+      "RadiumSsd",
+      "RadiumPsu",
+      "PoloniumMainboard",
+      "PoloniumCpu",
+      "PoloniumCooler",
+      "PoloniumRam",
+      "PoloniumGpu",
+      "PoloniumSsd",
+      "PoloniumPsu",
+      "PlutoniumMainboard",
+      "PlutoniumCpu",
+      "PlutoniumCooler",
+      "PlutoniumRam",
+      "PlutoniumGpu",
+      "PlutoniumSsd",
+      "PlutoniumPsu"
     ],
     "CUSTOM:Weaponscreativetab": [
       "GunsmithBench",
@@ -28483,7 +29654,92 @@
       "item.uranium.thunder_asp": "Thunder Asp",
       "item.uranium.thunder_asp.description_0": "Tank hunter helicopter: guided missiles, rockets, chin autocannon.",
       "item.uranium.thunder_asp.description_1": "Fuel: jerrycan or naphtha. Repair: steel plate. Repaint: paint kit. Put away: sneak + steel hammer.",
-      "entity.uranium.thunder_asp": "Thunder Asp"
+      "entity.uranium.thunder_asp": "Thunder Asp",
+      "item.uranium.thorium_mainboard": "Thorium Motherboard",
+      "item.uranium.thorium_mainboard.description_0": "2 memory slots.",
+      "item.uranium.uranium_mainboard": "Uranium Motherboard",
+      "item.uranium.uranium_mainboard.description_0": "2 memory slots.",
+      "item.uranium.radium_mainboard": "Radium Motherboard",
+      "item.uranium.radium_mainboard.description_0": "3 memory slots.",
+      "item.uranium.polonium_mainboard": "Polonium Motherboard",
+      "item.uranium.polonium_mainboard.description_0": "4 memory slots.",
+      "item.uranium.plutonium_mainboard": "Plutonium Motherboard",
+      "item.uranium.plutonium_mainboard.description_0": "4 memory slots.",
+      "item.uranium.thorium_cpu": "Thorium Processor",
+      "item.uranium.thorium_cpu.description_0": "Runs machines up to the thorium tier.",
+      "item.uranium.uranium_cpu": "Uranium Processor",
+      "item.uranium.uranium_cpu.description_0": "Runs machines up to the uranium tier.",
+      "item.uranium.radium_cpu": "Radium Processor",
+      "item.uranium.radium_cpu.description_0": "Runs machines up to the radium tier.",
+      "item.uranium.polonium_cpu": "Polonium Processor",
+      "item.uranium.polonium_cpu.description_0": "Runs machines up to the polonium tier.",
+      "item.uranium.plutonium_cpu": "Plutonium Processor",
+      "item.uranium.plutonium_cpu.description_0": "Runs machines up to the plutonium tier.",
+      "item.uranium.thorium_cooler": "Thorium CPU Cooler",
+      "item.uranium.thorium_cooler.description_0": "Cools processors up to the thorium tier.",
+      "item.uranium.uranium_cooler": "Uranium CPU Cooler",
+      "item.uranium.uranium_cooler.description_0": "Cools processors up to the uranium tier.",
+      "item.uranium.radium_cooler": "Radium CPU Cooler",
+      "item.uranium.radium_cooler.description_0": "Cools processors up to the radium tier.",
+      "item.uranium.polonium_cooler": "Polonium CPU Cooler",
+      "item.uranium.polonium_cooler.description_0": "Cools processors up to the polonium tier.",
+      "item.uranium.plutonium_cooler": "Plutonium CPU Cooler",
+      "item.uranium.plutonium_cooler.description_0": "Cools processors up to the plutonium tier.",
+      "item.uranium.thorium_ram": "Thorium Memory Stick",
+      "item.uranium.thorium_ram.description_0": "4 more machines on the screen.",
+      "item.uranium.uranium_ram": "Uranium Memory Stick",
+      "item.uranium.uranium_ram.description_0": "6 more machines on the screen.",
+      "item.uranium.radium_ram": "Radium Memory Stick",
+      "item.uranium.radium_ram.description_0": "10 more machines on the screen.",
+      "item.uranium.polonium_ram": "Polonium Memory Stick",
+      "item.uranium.polonium_ram.description_0": "20 more machines on the screen.",
+      "item.uranium.plutonium_ram": "Plutonium Memory Stick",
+      "item.uranium.plutonium_ram.description_0": "40 more machines on the screen.",
+      "item.uranium.thorium_gpu": "Thorium Graphics Card",
+      "item.uranium.thorium_gpu.description_0": "Scans 16 blocks around the PC.",
+      "item.uranium.uranium_gpu": "Uranium Graphics Card",
+      "item.uranium.uranium_gpu.description_0": "Scans 24 blocks around the PC.",
+      "item.uranium.radium_gpu": "Radium Graphics Card",
+      "item.uranium.radium_gpu.description_0": "Scans 32 blocks around the PC.",
+      "item.uranium.polonium_gpu": "Polonium Graphics Card",
+      "item.uranium.polonium_gpu.description_0": "Scans 48 blocks around the PC.",
+      "item.uranium.plutonium_gpu": "Plutonium Graphics Card",
+      "item.uranium.plutonium_gpu.description_0": "Scans 64 blocks around the PC.",
+      "item.uranium.thorium_ssd": "Thorium SSD",
+      "item.uranium.thorium_ssd.description_0": "The screen updates every 2 s.",
+      "item.uranium.uranium_ssd": "Uranium SSD",
+      "item.uranium.uranium_ssd.description_0": "The screen updates every 1.5 s.",
+      "item.uranium.radium_ssd": "Radium SSD",
+      "item.uranium.radium_ssd.description_0": "The screen updates every 1 s.",
+      "item.uranium.polonium_ssd": "Polonium SSD",
+      "item.uranium.polonium_ssd.description_0": "The screen updates every 0.5 s.",
+      "item.uranium.plutonium_ssd": "Plutonium SSD",
+      "item.uranium.plutonium_ssd.description_0": "The screen updates every 0.25 s.",
+      "item.uranium.thorium_psu": "Thorium Power Supply",
+      "item.uranium.thorium_psu.description_0": "A full PC runs 16 min without a cable.",
+      "item.uranium.uranium_psu": "Uranium Power Supply",
+      "item.uranium.uranium_psu.description_0": "A full PC runs 33 min without a cable.",
+      "item.uranium.radium_psu": "Radium Power Supply",
+      "item.uranium.radium_psu.description_0": "A full PC runs 1 h 06 without a cable.",
+      "item.uranium.polonium_psu": "Polonium Power Supply",
+      "item.uranium.polonium_psu.description_0": "A full PC runs 2 h 13 without a cable.",
+      "item.uranium.plutonium_psu": "Plutonium Power Supply",
+      "item.uranium.plutonium_psu.description_0": "A full PC runs 4 h 26 without a cable.",
+      "block.uranium.pc_case": "PC Case",
+      "item.uranium.pc_case": "PC Case",
+      "block.uranium.pc_case.description_0": "Fill it on a PC bench. It keeps its parts when you break it.",
+      "block.uranium.pc_case.description_1": "Feed it with a cable. Right-click: on / off.",
+      "block.uranium.pc_bench": "PC Bench",
+      "item.uranium.pc_bench": "PC Bench",
+      "block.uranium.pc_bench.description_0": "Right-click: put a PC case, then its parts. Empty hand: take the last part out.",
+      "block.uranium.pc_bench.description_1": "Sneak + empty hand: take the case back.",
+      "block.uranium.pc_monitor": "PC Screen",
+      "item.uranium.pc_monitor": "PC Screen",
+      "block.uranium.pc_monitor.description_0": "Link it to a PC with a video cable, up to 16 blocks away.",
+      "block.uranium.pc_monitor.description_1": "Shows the machines around the PC, and opens them from here.",
+      "item.uranium.video_cable": "Video Cable",
+      "item.uranium.video_cable.description_0": "Right-click the PC, then the screen.",
+      "item_group.uranium.computerscreativetab": "Computers"
     },
     "fr_fr": {
       "block.uranium.low_voltage_cable": "Câble basse tension",
@@ -30113,7 +31369,91 @@
       "item.uranium.thunder_asp.description_1": "Plein : jerrican ou naphta. Réparer : plaque d\u0027acier. Repeindre : kit de peinture. Ranger : accroupi + marteau en acier.",
       "item.uranium.paint_kit_desert.description_0": "Finition cosmétique pour toute arme ou tout véhicule.",
       "item.uranium.paint_kit_arctic.description_0": "Finition cosmétique pour toute arme ou tout véhicule.",
-      "item.uranium.paint_kit_cobalt.description_0": "Finition cosmétique pour toute arme ou tout véhicule."
+      "item.uranium.paint_kit_cobalt.description_0": "Finition cosmétique pour toute arme ou tout véhicule.",
+      "item.uranium.thorium_mainboard": "Carte mère au thorium",
+      "item.uranium.thorium_mainboard.description_0": "2 emplacements de mémoire.",
+      "item.uranium.uranium_mainboard": "Carte mère à l\u0027uranium",
+      "item.uranium.uranium_mainboard.description_0": "2 emplacements de mémoire.",
+      "item.uranium.radium_mainboard": "Carte mère au radium",
+      "item.uranium.radium_mainboard.description_0": "3 emplacements de mémoire.",
+      "item.uranium.polonium_mainboard": "Carte mère au polonium",
+      "item.uranium.polonium_mainboard.description_0": "4 emplacements de mémoire.",
+      "item.uranium.plutonium_mainboard": "Carte mère au plutonium",
+      "item.uranium.plutonium_mainboard.description_0": "4 emplacements de mémoire.",
+      "item.uranium.thorium_cpu": "Processeur au thorium",
+      "item.uranium.thorium_cpu.description_0": "Pilote les machines jusqu\u0027au palier thorium.",
+      "item.uranium.uranium_cpu": "Processeur à l\u0027uranium",
+      "item.uranium.uranium_cpu.description_0": "Pilote les machines jusqu\u0027au palier uranium.",
+      "item.uranium.radium_cpu": "Processeur au radium",
+      "item.uranium.radium_cpu.description_0": "Pilote les machines jusqu\u0027au palier radium.",
+      "item.uranium.polonium_cpu": "Processeur au polonium",
+      "item.uranium.polonium_cpu.description_0": "Pilote les machines jusqu\u0027au palier polonium.",
+      "item.uranium.plutonium_cpu": "Processeur au plutonium",
+      "item.uranium.plutonium_cpu.description_0": "Pilote les machines jusqu\u0027au palier plutonium.",
+      "item.uranium.thorium_cooler": "Ventirad au thorium",
+      "item.uranium.thorium_cooler.description_0": "Refroidit les processeurs jusqu\u0027au palier thorium.",
+      "item.uranium.uranium_cooler": "Ventirad à l\u0027uranium",
+      "item.uranium.uranium_cooler.description_0": "Refroidit les processeurs jusqu\u0027au palier uranium.",
+      "item.uranium.radium_cooler": "Ventirad au radium",
+      "item.uranium.radium_cooler.description_0": "Refroidit les processeurs jusqu\u0027au palier radium.",
+      "item.uranium.polonium_cooler": "Ventirad au polonium",
+      "item.uranium.polonium_cooler.description_0": "Refroidit les processeurs jusqu\u0027au palier polonium.",
+      "item.uranium.plutonium_cooler": "Ventirad au plutonium",
+      "item.uranium.plutonium_cooler.description_0": "Refroidit les processeurs jusqu\u0027au palier plutonium.",
+      "item.uranium.thorium_ram": "Barrette de mémoire au thorium",
+      "item.uranium.thorium_ram.description_0": "4 machines de plus à l\u0027écran.",
+      "item.uranium.uranium_ram": "Barrette de mémoire à l\u0027uranium",
+      "item.uranium.uranium_ram.description_0": "6 machines de plus à l\u0027écran.",
+      "item.uranium.radium_ram": "Barrette de mémoire au radium",
+      "item.uranium.radium_ram.description_0": "10 machines de plus à l\u0027écran.",
+      "item.uranium.polonium_ram": "Barrette de mémoire au polonium",
+      "item.uranium.polonium_ram.description_0": "20 machines de plus à l\u0027écran.",
+      "item.uranium.plutonium_ram": "Barrette de mémoire au plutonium",
+      "item.uranium.plutonium_ram.description_0": "40 machines de plus à l\u0027écran.",
+      "item.uranium.thorium_gpu": "Carte graphique au thorium",
+      "item.uranium.thorium_gpu.description_0": "Scanne 16 blocs autour du PC.",
+      "item.uranium.uranium_gpu": "Carte graphique à l\u0027uranium",
+      "item.uranium.uranium_gpu.description_0": "Scanne 24 blocs autour du PC.",
+      "item.uranium.radium_gpu": "Carte graphique au radium",
+      "item.uranium.radium_gpu.description_0": "Scanne 32 blocs autour du PC.",
+      "item.uranium.polonium_gpu": "Carte graphique au polonium",
+      "item.uranium.polonium_gpu.description_0": "Scanne 48 blocs autour du PC.",
+      "item.uranium.plutonium_gpu": "Carte graphique au plutonium",
+      "item.uranium.plutonium_gpu.description_0": "Scanne 64 blocs autour du PC.",
+      "item.uranium.thorium_ssd": "SSD au thorium",
+      "item.uranium.thorium_ssd.description_0": "L\u0027écran se met à jour toutes les 2 s.",
+      "item.uranium.uranium_ssd": "SSD à l\u0027uranium",
+      "item.uranium.uranium_ssd.description_0": "L\u0027écran se met à jour toutes les 1,5 s.",
+      "item.uranium.radium_ssd": "SSD au radium",
+      "item.uranium.radium_ssd.description_0": "L\u0027écran se met à jour toutes les 1 s.",
+      "item.uranium.polonium_ssd": "SSD au polonium",
+      "item.uranium.polonium_ssd.description_0": "L\u0027écran se met à jour toutes les 0,5 s.",
+      "item.uranium.plutonium_ssd": "SSD au plutonium",
+      "item.uranium.plutonium_ssd.description_0": "L\u0027écran se met à jour toutes les 0,25 s.",
+      "item.uranium.thorium_psu": "Alimentation au thorium",
+      "item.uranium.thorium_psu.description_0": "Un PC chargé tient 16 min sans câble.",
+      "item.uranium.uranium_psu": "Alimentation à l\u0027uranium",
+      "item.uranium.uranium_psu.description_0": "Un PC chargé tient 33 min sans câble.",
+      "item.uranium.radium_psu": "Alimentation au radium",
+      "item.uranium.radium_psu.description_0": "Un PC chargé tient 1 h 06 sans câble.",
+      "item.uranium.polonium_psu": "Alimentation au polonium",
+      "item.uranium.polonium_psu.description_0": "Un PC chargé tient 2 h 13 sans câble.",
+      "item.uranium.plutonium_psu": "Alimentation au plutonium",
+      "item.uranium.plutonium_psu.description_0": "Un PC chargé tient 4 h 26 sans câble.",
+      "block.uranium.pc_case": "Boîtier de PC",
+      "item.uranium.pc_case": "Boîtier de PC",
+      "block.uranium.pc_case.description_0": "À remplir sur un établi de PC. Il garde ses pièces quand on le casse.",
+      "block.uranium.pc_case.description_1": "Se branche sur un câble. Clic droit : marche / arrêt.",
+      "block.uranium.pc_bench": "Établi de PC",
+      "item.uranium.pc_bench": "Établi de PC",
+      "block.uranium.pc_bench.description_0": "Clic droit : poser un boîtier, puis ses pièces. Main vide : retirer la dernière.",
+      "block.uranium.pc_bench.description_1": "Accroupi, main vide : reprendre le boîtier.",
+      "block.uranium.pc_monitor": "Écran de PC",
+      "item.uranium.pc_monitor": "Écran de PC",
+      "block.uranium.pc_monitor.description_0": "À relier à un PC avec un câble vidéo, jusqu\u0027à 16 blocs.",
+      "block.uranium.pc_monitor.description_1": "Montre les machines autour du PC, et les ouvre d\u0027ici.",
+      "item.uranium.video_cable": "Câble vidéo",
+      "item.uranium.video_cable.description_0": "Clic droit sur le PC, puis sur l\u0027écran."
     }
   },
   "metadata": {
@@ -30754,6 +32094,15 @@
           {
             "name": "teleporteur",
             "children": []
+          },
+          {
+            "name": "pc",
+            "children": [
+              {
+                "name": "pieces",
+                "children": []
+              }
+            ]
           }
         ]
       },

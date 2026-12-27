@@ -22,6 +22,9 @@ import net.mcreator.uranium.UraniumMod;
 @EventBusSubscriber
 public class UraniumModBlockEntities {
 	public static final DeferredRegister<BlockEntityType<?>> REGISTRY = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, UraniumMod.MODID);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PcMonitorBlockEntity>> PC_MONITOR = register("pc_monitor", UraniumModBlocks.PC_MONITOR, PcMonitorBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PcBenchBlockEntity>> PC_BENCH = register("pc_bench", UraniumModBlocks.PC_BENCH, PcBenchBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PcCaseBlockEntity>> PC_CASE = register("pc_case", UraniumModBlocks.PC_CASE, PcCaseBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadiumelectrolyzerBlockEntity>> RADIUMELECTROLYZER = register("radiumelectrolyzer", UraniumModBlocks.RADIUMELECTROLYZER, RadiumelectrolyzerBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FoundryControllerBlockEntity>> FOUNDRY_CONTROLLER = register("foundry_controller", UraniumModBlocks.FOUNDRY_CONTROLLER, FoundryControllerBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CascadeControllerBlockEntity>> CASCADE_CONTROLLER = register("cascade_controller", UraniumModBlocks.CASCADE_CONTROLLER, CascadeControllerBlockEntity::new);
@@ -132,6 +135,9 @@ public class UraniumModBlockEntities {
 
 	@SubscribeEvent
 	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+		event.registerBlockEntity(Capabilities.Item.BLOCK, PC_MONITOR.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, PC_BENCH.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, PC_CASE.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, RADIUMELECTROLYZER.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Energy.BLOCK, RADIUMELECTROLYZER.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, FOUNDRY_CONTROLLER.get(), WorldlyContainerWrapper::new);

@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:SteelPlate"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:SteelPlate",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:SteelPlate",
+      "Blocks.GLASS",
+      "CUSTOM:Thoriumingot",
+      "Blocks.GLASS",
+      "CUSTOM:CircuitBoard",
+      "CUSTOM:Steel",
+      "CUSTOM:CircuitBoard"
+    ],
+    "recipeReturnStack": "CUSTOM:PcMonitor",
+    "name": "pc_monitor_recipe",
+    "namespace": "mod"
+  }
+}

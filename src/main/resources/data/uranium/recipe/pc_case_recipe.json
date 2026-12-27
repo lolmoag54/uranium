@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PTP",
+    "G P",
+    "PTP"
+  ],
+  "key": {
+    "P": "uranium:steel_plate",
+    "T": "uranium:thoriumingot",
+    "G": "minecraft:glass"
+  },
+  "result": {
+    "id": "uranium:pc_case",
+    "count": 1
+  }
+}

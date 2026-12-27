@@ -134,7 +134,8 @@ public final class UraniumReactor {
     // ================================================================== suivi des blocs qui travaillent
     static final Set<String> TRACKED = Set.of("reactor", "turbine_controller", "turbine_condenser", "turbine_power_port", "reactor_alarm", "waste_cask",
             "decontamination_shower", "vault_controller", "cascade_controller", "foundry_controller", "machine_port", "fusion_controller", // les cinq derniers : UraniumMultiblocks
-            "coal_generator", "oil_generator", "energy_core", "uplink_pylon", "downlink_pylon"); // UraniumPower
+            "coal_generator", "oil_generator", "energy_core", "uplink_pylon", "downlink_pylon", // UraniumPower
+            UraniumComputer.CASE, UraniumComputer.MONITOR);
 
     record Pending(Level level, ChunkPos pos) {}
 
@@ -194,6 +195,7 @@ public final class UraniumReactor {
             UraniumNuclear.tick(l);
             UraniumMultiblocks.tick(l);
             UraniumPower.tick(l);
+            UraniumComputer.tick(l);
         }
     }
 
@@ -523,7 +525,10 @@ public final class UraniumReactor {
 
     record Session(int kind, BlockPos from, BlockPos target) {}
 
-    private static final Map<UUID, Session> SESSIONS = new HashMap<>();
+    static final Map<UUID, Session> SESSIONS = new HashMap<>();
+
+    /** Devant l'ecran, ou depuis un PC (UraniumComputer). */
+    private static boolean near(ServerPlayer p, BlockPos from) { return from.closerToCenterThan(p.position(), 8) || UraniumComputer.reaches(p, from); }
 
     public record View(int kind, boolean open, long pos, CompoundTag data) implements CustomPacketPayload {
         public static final Type<View> TYPE = new Type<>(id("reactor_view"));
@@ -628,7 +633,7 @@ public final class UraniumReactor {
 
     private static void send(ServerPlayer p, Session s, boolean open) {
         ServerLevel l = (ServerLevel) p.level();
-        boolean ok = p.isAlive() && s.from.closerToCenterThan(p.position(), 8) && l.isLoaded(s.target)
+        boolean ok = p.isAlive() && near(p, s.from) && l.isLoaded(s.target)
                 && path(l.getBlockState(s.target)).equals(s.kind == V_REACTOR ? "reactor" : "turbine_controller");
         CompoundTag v = !ok ? new CompoundTag() : s.kind == V_REACTOR ? reactorView(l, s.target, s.from) : turbineView(l, s.target);
         if (!ok) {
@@ -644,7 +649,7 @@ public final class UraniumReactor {
         Session s = SESSIONS.get(p.getUUID());
         // la cible vient du serveur, jamais du paquet
         BlockPos at = p.containerMenu instanceof ReactorcontrolguiMenu m && m.stillValid(p) ? new BlockPos(m.x, m.y, m.z)
-                : s != null && s.from.closerToCenterThan(p.position(), 8) ? s.target : null;
+                : s != null && near(p, s.from) ? s.target : null;
         if (at == null || !l.isLoaded(at)) return;
         if (o.op == SHOW && s != null && s.kind == V_TURBINE) {
             Turbine t = turbine(l, at);

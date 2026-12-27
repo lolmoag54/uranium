@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/pc_case",
+  "textures": {
+    "0": "uranium:block/pc_case",
+    "all": "uranium:block/pc_case",
+    "particle": "uranium:block/pc_case"
+  }
+}

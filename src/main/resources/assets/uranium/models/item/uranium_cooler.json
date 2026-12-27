@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/uranium_cooler",
+  "textures": {
+    "0": "uranium:block/uranium_cooler",
+    "particle": "uranium:item/uranium_cooler"
+  }
+}

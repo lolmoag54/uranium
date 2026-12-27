@@ -2232,7 +2232,7 @@ public final class UraniumStorage {
             Level l = p.level();
             if (!l.isLoaded(pos)) return false;
             if (wireless) return role(l.getBlockState(pos)) == Role.ACCESS_POINT && l.getBlockEntity(pos) instanceof Container be && UraniumRelay.reaches(p, pos, be);
-            return role(l.getBlockState(pos)) == Role.TERMINAL && p.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64;
+            return role(l.getBlockState(pos)) == Role.TERMINAL && (p.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64 || UraniumComputer.reaches(p, pos));
         }
 
         // Synchronisation : toutes les 10 ticks, seulement si le contenu a change (hash).

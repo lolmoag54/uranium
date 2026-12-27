@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PoP",
+    "mXm",
+    "qMq"
+  ],
+  "key": {
+    "P": "uranium:steel_plate",
+    "o": "uranium:copper_coil",
+    "m": "uranium:radiumingot",
+    "X": "uranium:uranium_psu",
+    "q": "uranium:capacitor",
+    "M": "uranium:electric_motor"
+  },
+  "result": {
+    "id": "uranium:radium_psu",
+    "count": 1
+  }
+}

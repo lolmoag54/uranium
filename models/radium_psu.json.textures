@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "radium_psu",
+        "particle": "radium_psu"
+      }
+    }
+  }
+}

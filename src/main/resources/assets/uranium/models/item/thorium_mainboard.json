@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/thorium_mainboard",
+  "textures": {
+    "0": "uranium:block/thorium_mainboard",
+    "particle": "uranium:item/thorium_mainboard"
+  }
+}

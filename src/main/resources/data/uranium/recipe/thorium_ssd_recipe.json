@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PsP",
+    "mXm",
+    "PcP"
+  ],
+  "key": {
+    "P": "uranium:steel_plate",
+    "s": "uranium:engravedsilicon",
+    "m": "uranium:thoriumingot",
+    "X": "uranium:engravedsilicon",
+    "c": "uranium:circuit_board"
+  },
+  "result": {
+    "id": "uranium:thorium_ssd",
+    "count": 1
+  }
+}

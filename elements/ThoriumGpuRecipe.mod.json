@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:Engravedsilicon"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:Engravedsilicon",
+      "CUSTOM:Capacitor",
+      "CUSTOM:Engravedsilicon",
+      "CUSTOM:Thoriumingot",
+      "CUSTOM:Engravedsilicon",
+      "CUSTOM:Thoriumingot",
+      "CUSTOM:ElectricMotor",
+      "CUSTOM:HeatSink",
+      "CUSTOM:ElectricMotor"
+    ],
+    "recipeReturnStack": "CUSTOM:ThoriumGpu",
+    "name": "thorium_gpu_recipe",
+    "namespace": "mod"
+  }
+}

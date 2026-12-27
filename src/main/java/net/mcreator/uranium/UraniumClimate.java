@@ -1148,7 +1148,7 @@ public final class UraniumClimate {
     static Session session(ServerPlayer p) {
         Session s = SESSIONS.get(p.getUUID());
         if (s == null) return null;
-        if (s.dim() == p.level().dimension() && p.level().isLoaded(s.pos()) && p.blockPosition().distSqr(s.anchor()) <= (double) s.range() * s.range()) return s;
+        if (s.dim() == p.level().dimension() && p.level().isLoaded(s.pos()) && (p.blockPosition().distSqr(s.anchor()) <= (double) s.range() * s.range() || UraniumComputer.reaches(p, s.anchor()))) return s;
         SESSIONS.remove(p.getUUID());
         return null;
     }

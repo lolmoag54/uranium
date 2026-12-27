@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sqs",
+    "mXm",
+    "MhM"
+  ],
+  "key": {
+    "s": "uranium:engravedsilicon",
+    "q": "uranium:capacitor",
+    "m": "uranium:radiumingot",
+    "X": "uranium:uranium_gpu",
+    "M": "uranium:electric_motor",
+    "h": "uranium:heat_sink"
+  },
+  "result": {
+    "id": "uranium:radium_gpu",
+    "count": 1
+  }
+}

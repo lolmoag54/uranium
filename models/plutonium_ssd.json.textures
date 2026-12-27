@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "plutonium_ssd",
+        "particle": "plutonium_ssd"
+      }
+    }
+  }
+}

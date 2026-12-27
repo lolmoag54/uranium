@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "uranium_mainboard",
+        "particle": "uranium_mainboard"
+      }
+    }
+  }
+}

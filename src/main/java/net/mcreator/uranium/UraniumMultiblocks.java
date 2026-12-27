@@ -439,7 +439,7 @@ public final class UraniumMultiblocks {
             return true;
         }
 
-        @Override public boolean stillValid(Player p) { return Kind.of(path(level.getBlockState(pos))) == kind && pos.closerToCenterThan(p.position(), 8); }
+        @Override public boolean stillValid(Player p) { return Kind.of(path(level.getBlockState(pos))) == kind && (pos.closerToCenterThan(p.position(), 8) || UraniumComputer.reaches(p, pos)); }
 
         @Override
         public ItemStack quickMoveStack(Player p, int index) {

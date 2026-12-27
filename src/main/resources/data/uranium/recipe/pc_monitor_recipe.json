@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "GTG",
+    "cSc"
+  ],
+  "key": {
+    "P": "uranium:steel_plate",
+    "G": "minecraft:glass",
+    "T": "uranium:thoriumingot",
+    "c": "uranium:circuit_board",
+    "S": "uranium:steel"
+  },
+  "result": {
+    "id": "uranium:pc_monitor",
+    "count": 1
+  }
+}
