@@ -740,6 +740,46 @@ public final class UraniumTechTree {
             bonus("ve_fa_iron_drake", "iron_drake", "Iron Drake", "Flying tank: autocannon, rockets, guided missiles, and 4 passengers.", 4, 25, EQUIPEMENT, SYS_POLONIUM, "po_ingot", "ve_fa_night_heron");
             bonus("ve_fa_thunder_asp", "thunder_asp", "Thunder Asp", "Tank hunter helicopter: guided missiles, rockets, chin autocannon.", 5, 25, EQUIPEMENT, SYS_POLONIUM, "po_ingot", "ve_fa_cinder_wasp");
 
+            // PC de gestion (tools/atelier/computer.js, moteur : UraniumComputer) : une ligne par metal, tout en bonus
+            bonus("pc_thorium_mainboard", "thorium_mainboard", "Thorium motherboard", "2 memory slots.", 0, 52, MATIERE, SYS_THORIUM, "th_ingot", "pc_bench");
+            bonus("pc_uranium_mainboard", "uranium_mainboard", "Uranium motherboard", "2 memory slots.", 0, 52, MATIERE, SYS_URANIUM, "enriched", "pc_thorium_mainboard");
+            bonus("pc_radium_mainboard", "radium_mainboard", "Radium motherboard", "3 memory slots.", 0, 52, MATIERE, SYS_RADIUM, "ra_ingot", "pc_uranium_mainboard");
+            bonus("pc_polonium_mainboard", "polonium_mainboard", "Polonium motherboard", "4 memory slots.", 0, 52, MATIERE, SYS_POLONIUM, "po_ingot", "pc_radium_mainboard");
+            bonus("pc_plutonium_mainboard", "plutonium_mainboard", "Plutonium motherboard", "4 memory slots.", 12, 52, MATIERE, SYS_PLUTONIUM, "pu_ingot", "pc_polonium_mainboard");
+            bonus("pc_thorium_cpu", "thorium_cpu", "Thorium processor", "Runs machines up to the thorium tier.", 1, 52, MATIERE, SYS_THORIUM, "th_ingot", "pc_bench");
+            bonus("pc_uranium_cpu", "uranium_cpu", "Uranium processor", "Runs machines up to the uranium tier.", 1, 52, MATIERE, SYS_URANIUM, "enriched", "pc_thorium_cpu");
+            bonus("pc_radium_cpu", "radium_cpu", "Radium processor", "Runs machines up to the radium tier.", 1, 52, MATIERE, SYS_RADIUM, "ra_ingot", "pc_uranium_cpu");
+            bonus("pc_polonium_cpu", "polonium_cpu", "Polonium processor", "Runs machines up to the polonium tier.", 1, 52, MATIERE, SYS_POLONIUM, "po_ingot", "pc_radium_cpu");
+            bonus("pc_plutonium_cpu", "plutonium_cpu", "Plutonium processor", "Runs machines up to the plutonium tier.", 13, 52, MATIERE, SYS_PLUTONIUM, "pu_ingot", "pc_polonium_cpu");
+            bonus("pc_thorium_cooler", "thorium_cooler", "Thorium CPU cooler", "Cools processors up to the thorium tier.", 2, 52, MATIERE, SYS_THORIUM, "th_ingot", "pc_bench");
+            bonus("pc_uranium_cooler", "uranium_cooler", "Uranium CPU cooler", "Cools processors up to the uranium tier.", 2, 52, MATIERE, SYS_URANIUM, "enriched", "pc_thorium_cooler");
+            bonus("pc_radium_cooler", "radium_cooler", "Radium CPU cooler", "Cools processors up to the radium tier.", 2, 52, MATIERE, SYS_RADIUM, "ra_ingot", "pc_uranium_cooler");
+            bonus("pc_polonium_cooler", "polonium_cooler", "Polonium CPU cooler", "Cools processors up to the polonium tier.", 2, 52, MATIERE, SYS_POLONIUM, "po_ingot", "pc_radium_cooler");
+            bonus("pc_plutonium_cooler", "plutonium_cooler", "Plutonium CPU cooler", "Cools processors up to the plutonium tier.", 14, 52, MATIERE, SYS_PLUTONIUM, "pu_ingot", "pc_polonium_cooler");
+            bonus("pc_thorium_ram", "thorium_ram", "Thorium memory stick", "4 more machines on the screen.", 3, 52, MATIERE, SYS_THORIUM, "th_ingot", "pc_bench");
+            bonus("pc_uranium_ram", "uranium_ram", "Uranium memory stick", "6 more machines on the screen.", 3, 52, MATIERE, SYS_URANIUM, "enriched", "pc_thorium_ram");
+            bonus("pc_radium_ram", "radium_ram", "Radium memory stick", "10 more machines on the screen.", 3, 52, MATIERE, SYS_RADIUM, "ra_ingot", "pc_uranium_ram");
+            bonus("pc_polonium_ram", "polonium_ram", "Polonium memory stick", "20 more machines on the screen.", 3, 52, MATIERE, SYS_POLONIUM, "po_ingot", "pc_radium_ram");
+            bonus("pc_plutonium_ram", "plutonium_ram", "Plutonium memory stick", "40 more machines on the screen.", 15, 52, MATIERE, SYS_PLUTONIUM, "pu_ingot", "pc_polonium_ram");
+            bonus("pc_thorium_gpu", "thorium_gpu", "Thorium graphics card", "Scans 16 blocks around the PC.", 4, 52, MATIERE, SYS_THORIUM, "th_ingot", "pc_bench");
+            bonus("pc_uranium_gpu", "uranium_gpu", "Uranium graphics card", "Scans 24 blocks around the PC.", 4, 52, MATIERE, SYS_URANIUM, "enriched", "pc_thorium_gpu");
+            bonus("pc_radium_gpu", "radium_gpu", "Radium graphics card", "Scans 32 blocks around the PC.", 4, 52, MATIERE, SYS_RADIUM, "ra_ingot", "pc_uranium_gpu");
+            bonus("pc_polonium_gpu", "polonium_gpu", "Polonium graphics card", "Scans 48 blocks around the PC.", 4, 52, MATIERE, SYS_POLONIUM, "po_ingot", "pc_radium_gpu");
+            bonus("pc_plutonium_gpu", "plutonium_gpu", "Plutonium graphics card", "Scans 64 blocks around the PC.", 16, 52, MATIERE, SYS_PLUTONIUM, "pu_ingot", "pc_polonium_gpu");
+            bonus("pc_thorium_ssd", "thorium_ssd", "Thorium SSD", "The screen updates every 2 s.", 5, 52, MATIERE, SYS_THORIUM, "th_ingot", "pc_bench");
+            bonus("pc_uranium_ssd", "uranium_ssd", "Uranium SSD", "The screen updates every 1.5 s.", 5, 52, MATIERE, SYS_URANIUM, "enriched", "pc_thorium_ssd");
+            bonus("pc_radium_ssd", "radium_ssd", "Radium SSD", "The screen updates every 1 s.", 5, 52, MATIERE, SYS_RADIUM, "ra_ingot", "pc_uranium_ssd");
+            bonus("pc_polonium_ssd", "polonium_ssd", "Polonium SSD", "The screen updates every 0.5 s.", 5, 52, MATIERE, SYS_POLONIUM, "po_ingot", "pc_radium_ssd");
+            bonus("pc_plutonium_ssd", "plutonium_ssd", "Plutonium SSD", "The screen updates every 0.25 s.", 17, 52, MATIERE, SYS_PLUTONIUM, "pu_ingot", "pc_polonium_ssd");
+            bonus("pc_thorium_psu", "thorium_psu", "Thorium power supply", "A full PC runs 16 min without a cable.", 6, 52, MATIERE, SYS_THORIUM, "th_ingot", "pc_bench");
+            bonus("pc_uranium_psu", "uranium_psu", "Uranium power supply", "A full PC runs 33 min without a cable.", 6, 52, MATIERE, SYS_URANIUM, "enriched", "pc_thorium_psu");
+            bonus("pc_radium_psu", "radium_psu", "Radium power supply", "A full PC runs 1 h 06 without a cable.", 6, 52, MATIERE, SYS_RADIUM, "ra_ingot", "pc_uranium_psu");
+            bonus("pc_polonium_psu", "polonium_psu", "Polonium power supply", "A full PC runs 2 h 13 without a cable.", 6, 52, MATIERE, SYS_POLONIUM, "po_ingot", "pc_radium_psu");
+            bonus("pc_plutonium_psu", "plutonium_psu", "Plutonium power supply", "A full PC runs 4 h 26 without a cable.", 18, 52, MATIERE, SYS_PLUTONIUM, "pu_ingot", "pc_polonium_psu");
+            bonus("pc_bench", "pc_bench", "PC bench", "Put a PC case on it, then its parts one by one: motherboard, processor, cooler, memory, graphics card, SSD, power supply. Everything you add shows in the case.", 0, 53, MACHINE, SYS_THORIUM, "th_ingot", "cp_circuit");
+            bonus("pc_case", "pc_case", "PC case", "Finished on the bench, it stands anywhere near a cable. It keeps its parts when you break it.", 1, 53, MACHINE, SYS_THORIUM, "pc_bench");
+            bonus("pc_monitor", "pc_monitor", "PC screen", "Every machine around the PC on one screen: what it does, its power, and its own interface, opened from here. Better parts reach further and run higher tiers.", 2, 53, MACHINE, SYS_THORIUM, "pc_bench");
+            bonus("pc_cable", "video_cable", "Video cable", "Right-click the PC, then the screen. 16 blocks at most. You get it back with the screen.", 3, 53, MATIERE, SYS_THORIUM, "pc_monitor");
             bonus("fd_glowfin", "raw_glowfin", "Raw glowfin", "Schools of them swim in the oceans. Night vision, 15 seconds.", 0, 11, MATIERE, SYS_METALS, "start");
             bonus("fd_grilled", "grilled_glowfin", "Grilled glowfin", "Night vision, 2 minutes.", 1, 11, MATIERE, SYS_METALS, "fd_glowfin");
             bonus("fd_claw", "crawler_claw", "Brine crawler claw", "From the crabs of the ocean floor. Raw, it slows you.", 0, 12, MATIERE, SYS_METALS, "start");
@@ -1082,6 +1122,7 @@ public final class UraniumTechTree {
 
     static final class RecipeIndex {
         static final String[] RECIPE_FILES = {
+                "thorium_mainboard_recipe", "uranium_mainboard_recipe", "radium_mainboard_recipe", "polonium_mainboard_recipe", "plutonium_mainboard_recipe", "thorium_cpu_recipe", "uranium_cpu_recipe", "radium_cpu_recipe", "polonium_cpu_recipe", "plutonium_cpu_recipe", "thorium_cooler_recipe", "uranium_cooler_recipe", "radium_cooler_recipe", "polonium_cooler_recipe", "plutonium_cooler_recipe", "thorium_ram_recipe", "uranium_ram_recipe", "radium_ram_recipe", "polonium_ram_recipe", "plutonium_ram_recipe", "thorium_gpu_recipe", "uranium_gpu_recipe", "radium_gpu_recipe", "polonium_gpu_recipe", "plutonium_gpu_recipe", "thorium_ssd_recipe", "uranium_ssd_recipe", "radium_ssd_recipe", "polonium_ssd_recipe", "plutonium_ssd_recipe", "thorium_psu_recipe", "uranium_psu_recipe", "radium_psu_recipe", "polonium_psu_recipe", "plutonium_psu_recipe", "pc_bench_recipe", "pc_case_recipe", "pc_monitor_recipe", "video_cable_recipe",
                 "taiga_truck_recipe", "dune_technical_recipe", "trail_boss_recipe", "field_wrecker_recipe", "atlas_hauler_recipe", "outback_carrier_recipe", "ridge_runner_recipe", "boulder_mrap_recipe", "tin_ox_recipe", "steppe_apc_recipe", "surf_apc_recipe", "drover_apc_recipe", "warden_ifv_recipe", "marmot_ifv_recipe", "needle_aa_recipe", "boreal_ifv_recipe", "fjord_runner_recipe", "night_heron_recipe", "bulwark_apc_recipe", "storm_petrel_recipe", "tundra_mbt_recipe", "vanguard_mbt_recipe", "sable_mbt_recipe", "bastion_mbt_recipe", "hammerfall_spg_recipe", "paragon_spg_recipe", "citadel_mbt_recipe", "iron_drake_recipe", "thunder_asp_recipe",
                 "ash_jackal_recipe", "scrap_technical_recipe", "sludge_tanker_recipe", "gamma_scout_recipe", "roentgen_carrier_recipe", "rad_skiff_recipe", "fallout_hover_recipe", "marsh_lander_recipe", "trinitite_ifv_recipe", "hail_spitter_recipe", "iodine_gunboat_recipe", "glow_hornet_recipe", "mortar_mole_recipe", "cinder_wasp_recipe", "cherenkov_heavy_recipe", "thorn_drifter_recipe",
             "iodine_tablets_recipe", "dosimeter_recipe",

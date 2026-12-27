@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "cWc",
+    "STS"
+  ],
+  "key": {
+    "P": "uranium:steel_plate",
+    "c": "uranium:circuit_board",
+    "W": "minecraft:crafting_table",
+    "S": "uranium:steel",
+    "T": "uranium:thoriumingot"
+  },
+  "result": {
+    "id": "uranium:pc_bench",
+    "count": 1
+  }
+}

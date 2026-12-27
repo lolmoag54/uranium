@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sms",
+    "mXm",
+    "cqc"
+  ],
+  "key": {
+    "s": "uranium:engravedsilicon",
+    "m": "uranium:radiumingot",
+    "X": "uranium:uranium_cpu",
+    "c": "uranium:circuit_board",
+    "q": "uranium:capacitor"
+  },
+  "result": {
+    "id": "uranium:radium_cpu",
+    "count": 1
+  }
+}

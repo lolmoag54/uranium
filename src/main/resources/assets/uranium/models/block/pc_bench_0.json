@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/pc_bench",
+  "textures": {
+    "0": "uranium:block/pc_bench_on",
+    "all": "uranium:block/pc_bench_on",
+    "particle": "uranium:block/pc_bench_on"
+  }
+}

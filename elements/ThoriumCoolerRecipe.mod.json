@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:HeatSink"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:HeatSink",
+      "CUSTOM:ElectricMotor",
+      "CUSTOM:HeatSink",
+      "CUSTOM:Thoriumingot",
+      "CUSTOM:HeatSink",
+      "CUSTOM:Thoriumingot",
+      "CUSTOM:CopperCoil",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:CopperCoil"
+    ],
+    "recipeReturnStack": "CUSTOM:ThoriumCooler",
+    "name": "thorium_cooler_recipe",
+    "namespace": "mod"
+  }
+}

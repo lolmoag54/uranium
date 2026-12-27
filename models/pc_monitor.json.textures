@@ -1,0 +1,18 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "pc_monitor",
+        "particle": "pc_monitor"
+      }
+    },
+    "on": {
+      "name": "on",
+      "map": {
+        "0": "pc_monitor_on",
+        "particle": "pc_monitor_on"
+      }
+    }
+  }
+}

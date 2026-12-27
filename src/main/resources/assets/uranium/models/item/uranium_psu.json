@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/uranium_psu",
+  "textures": {
+    "0": "uranium:block/uranium_psu",
+    "particle": "uranium:item/uranium_psu"
+  }
+}

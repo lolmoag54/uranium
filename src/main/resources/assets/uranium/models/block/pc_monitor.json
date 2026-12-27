@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/pc_monitor",
+  "textures": {
+    "0": "uranium:block/pc_monitor",
+    "all": "uranium:block/pc_monitor",
+    "particle": "uranium:block/pc_monitor"
+  }
+}

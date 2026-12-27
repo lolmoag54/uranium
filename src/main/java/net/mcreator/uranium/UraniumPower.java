@@ -366,7 +366,7 @@ public final class UraniumPower {
 
         long value(int i) { long v = 0; for (int k = 3; k >= 0; k--) v = v << 15 | info.get(i * 4 + k) & 0x7FFF; return v; }
 
-        @Override public boolean stillValid(Player p) { return Kind.of(path(level.getBlockState(pos))) == kind && pos.closerToCenterThan(p.position(), 12); }
+        @Override public boolean stillValid(Player p) { return Kind.of(path(level.getBlockState(pos))) == kind && (pos.closerToCenterThan(p.position(), 12) || UraniumComputer.reaches(p, pos)); }
 
         @Override
         public ItemStack quickMoveStack(Player p, int index) {

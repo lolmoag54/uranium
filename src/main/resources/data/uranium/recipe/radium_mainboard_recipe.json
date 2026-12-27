@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cqc",
+    "mXm",
+    "PoP"
+  ],
+  "key": {
+    "c": "uranium:circuit_board",
+    "q": "uranium:capacitor",
+    "m": "uranium:radiumingot",
+    "X": "uranium:uranium_mainboard",
+    "P": "uranium:steel_plate",
+    "o": "uranium:copper_coil"
+  },
+  "result": {
+    "id": "uranium:radium_mainboard",
+    "count": 1
+  }
+}

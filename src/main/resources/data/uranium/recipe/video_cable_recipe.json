@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "oRo"
+  ],
+  "key": {
+    "o": "uranium:copper_coil",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "uranium:video_cable",
+    "count": 2
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "hMh",
+    "mXm",
+    "oPo"
+  ],
+  "key": {
+    "h": "uranium:heat_sink",
+    "M": "uranium:electric_motor",
+    "m": "uranium:enricheduranium",
+    "X": "uranium:thorium_cooler",
+    "o": "uranium:copper_coil",
+    "P": "uranium:steel_plate"
+  },
+  "result": {
+    "id": "uranium:uranium_cooler",
+    "count": 1
+  }
+}

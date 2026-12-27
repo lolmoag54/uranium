@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/plutonium_ssd",
+  "textures": {
+    "0": "uranium:block/plutonium_ssd",
+    "particle": "uranium:item/plutonium_ssd"
+  }
+}
