@@ -128,7 +128,8 @@ public final class UraniumPower {
         UraniumReactor.set(l, p, "formed", lit); // « formed » est la propriete des controleurs : ici, « allume »
         if (!lit) return;
         long now = l.getGameTime() + p.hashCode();
-        if (now % 8 == 0) l.sendParticles(k == Kind.OIL ? ParticleTypes.LARGE_SMOKE : ParticleTypes.CAMPFIRE_COSY_SMOKE, p.getX() + 0.5, p.getY() + 1.15, p.getZ() + 0.5, 0, 0, 0.06, 0, 1);
+        if (now % 6 == 0) UraniumVfx.play(l, UraniumVfx.EXHAUST, new Vec3(p.getX() + 0.5, p.getY() + 1.15, p.getZ() + 0.5), new Vec3(0, 1, 0), k == Kind.OIL ? 1.8 : 1.4, k == Kind.OIL ? 0x2E3034 : 0x6E7176);
+        if (now % 24 == 0) UraniumVfx.play(l, UraniumVfx.EMBERS, new Vec3(p.getX() + 0.5, p.getY() + 1.1, p.getZ() + 0.5), Vec3.ZERO, 0.2, UraniumVfx.FIRE);
         if (Math.floorMod(now, 40) == 0) sound(l, p, k == Kind.OIL ? "minecraft:entity.minecart.riding" : "minecraft:block.blastfurnace.fire_crackle", SoundSource.BLOCKS, k == Kind.OIL ? 0.25f : 0.8f, k == Kind.OIL ? 0.5f : 0.9f);
     }
 
@@ -198,7 +199,7 @@ public final class UraniumPower {
         if (c.fe <= c.capacity()) return;
         // structure ouverte, ou retrecie alors qu'elle etait pleine : il fuit
         c.fe -= Math.max(Math.min(1000, c.fe), c.fe / 200);
-        l.sendParticles(ParticleTypes.ELECTRIC_SPARK, o.x, o.y, o.z, 40, 1.5, 1.5, 1.5, 0.4);
+        for (int i = 0; i < 4; i++) UraniumVfx.play(l, UraniumVfx.CRACKLE, o.add(l.getRandom().nextGaussian(), l.getRandom().nextGaussian(), l.getRandom().nextGaussian()), Vec3.ZERO, 3, UraniumVfx.FAULT);
         sound(l, p, "minecraft:entity.lightning_bolt.impact", SoundSource.BLOCKS, 0.6f, 1.6f);
         for (ServerPlayer s : l.players()) if (s.distanceToSqr(o) < 36 && UraniumBosses.valid(s)) { UraniumBosses.bolt(l, o, s.position().add(0, 1, 0), 8, Kind.CORE.color); s.hurtServer(l, l.damageSources().lightningBolt(), 2); }
     }
@@ -248,7 +249,7 @@ public final class UraniumPower {
         }
         if (moved > 0 && Math.floorMod(now + p.hashCode(), 10) == 0) {
             Vec3 a = Vec3.atBottomCenterOf(p.above());
-            for (int i = 0; i < 6; i++) l.sendParticles(new DustParticleOptions(Kind.CORE.color, 1), a.x, a.y + (up ? i : 5 - i) * 0.35, a.z, 1, 0.03, 0.05, 0.03, 0);
+            UraniumVfx.play(l, UraniumVfx.STREAM, up ? a : a.add(0, 2.4, 0), new Vec3(0, up ? 2.4 : -2.4, 0), 3, Kind.CORE.color);
         }
     }
 

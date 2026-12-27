@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "ded",
+    "f f"
+  ],
+  "key": {
+    "a": "uranium:ordnance_steel",
+    "b": "uranium:receiver",
+    "c": "uranium:precision_optics",
+    "d": "uranium:lead_plate",
+    "e": "uranium:combustion_engine",
+    "f": "uranium:vehicle_wheel"
+  },
+  "result": {
+    "id": "uranium:gamma_scout",
+    "count": 1
+  }
+}

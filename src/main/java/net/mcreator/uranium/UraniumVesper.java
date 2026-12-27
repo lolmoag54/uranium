@@ -863,10 +863,9 @@ final class UraniumVesper extends UraniumBosses.Fight {
     }
 
     // ================================================================== recompenses
-    /** Charme antidote : dans l'inventaire, ni poison ni wither, moins de dose, et les radiations s'eliminent doucement. */
+    /** Charme antidote, dans son emplacement de relique : ni poison ni wither, moins de dose, et les radiations s'eliminent doucement. */
     static boolean carries(Player p) {
-        for (int i = 0; i < p.getInventory().getContainerSize(); i++) if (UraniumBosses.holds(p.getInventory().getItem(i), CHARM)) return true;
-        return false;
+        return UraniumRelics.wears(p, CHARM);
     }
 
     @SubscribeEvent

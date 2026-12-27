@@ -31,8 +31,8 @@
     "attackSpeed": 1.2,
     "specialInformation": {
       "fixedValue": [
-        "Carry it: when you should die, it takes you",
-        "4 seconds back. Winds up again in 5 minutes."
+        "Worn in its relic slot.",
+        "It no longer works from the inventory."
       ]
     },
     "glowCondition": {

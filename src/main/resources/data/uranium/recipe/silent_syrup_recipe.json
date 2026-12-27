@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    " c "
+  ],
+  "key": {
+    "a": "minecraft:sugar",
+    "b": "uranium:silent_extract",
+    "c": "minecraft:glass_bottle"
+  },
+  "result": {
+    "id": "uranium:silent_syrup",
+    "count": 2
+  }
+}

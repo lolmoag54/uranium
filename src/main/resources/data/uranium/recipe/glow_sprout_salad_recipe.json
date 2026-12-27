@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    " c "
+  ],
+  "key": {
+    "a": "uranium:glow_sprout",
+    "b": "minecraft:carrot",
+    "c": "minecraft:bowl"
+  },
+  "result": {
+    "id": "uranium:glow_sprout_salad",
+    "count": 1
+  }
+}

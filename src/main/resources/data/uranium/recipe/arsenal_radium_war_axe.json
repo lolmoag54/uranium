@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "II ",
+    "ISL",
+    " S "
+  ],
+  "key": {
+    "I": "uranium:radiumingot",
+    "S": "minecraft:stick",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "uranium:radium_war_axe",
+    "count": 1
+  }
+}

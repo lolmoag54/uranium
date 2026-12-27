@@ -1,7 +1,10 @@
 // Armes, accessoires et materiaux de l'armurerie : maillages, atlas unique, icones, sons, elements MCreator.
-// node tools/atelier/guns.js [planche.png]   (MCreator ferme). Squelettes et animations repris d'armes existantes : les mains tombent juste.
+// node tools/atelier/guns.js [planche.png]        premiere serie (elements MCreator)
+// node tools/atelier/guns.js plus [planche.png]   deuxieme serie : guns_plus.js (ajouter « fiches » pour reecrire ses fiches JSON). MCreator ferme. Squelettes et animations repris d'armes existantes : les mains tombent juste.
 // Repere : x droite, y haut, z arriere (la bouche est vers -z), en unites Blockbench ; l'origine est l'os « frame ».
 const fs = require('fs'), { Img, icon, sheet, hex, mix, mul, clamp, h2, vn, fbm, cells } = require('./art.js'), { render } = require('./view.js'), mc = require('./mc.js'), { A, D, J } = mc;
+const ORDER = ['steel', 'thorium', 'uranium', 'plastics', 'radium', 'polonium', 'plutonium'];
+const PLUS = process.argv.includes('plus'), OUT = process.argv.find(a => /\.png$/i.test(a)), old = o => PLUS ? {} : o; // PLUS : ne touche a rien de la premiere serie
 const MESH = `${A}gun_meshes/`, load = n => JSON.parse(mc.read(`${MESH}${n}.json`));
 
 // ------------------------------------------------------------------ atlas : 16 matieres de 256 px (16 unites)
@@ -23,7 +26,13 @@ const MATS = {
   cap: (x, y) => { const [e, id] = cells(x / 34, y / 34, 19); return id > .6 && e > .28 ? mul(hex('#e8f5c0'), .85 + .2 * h2(x, y, 20)) : mul(hex('#7a2f6a'), .7 + .5 * fbm(x / 22, y / 22, 21)); },
   olive: metal('#5a6142', 22, { brush: .1, wear: .09 }), rust: (x, y) => { const n = fbm(x / 16, y / 16, 23); return mul(mix(hex('#4d5258'), hex('#8a4a20'), clamp(n * 2.4 - .7)), .8 + .35 * h2(x, y, 24)); },
 };
-const NAMES = Object.keys(MATS), atlas = () => { const im = new Img(1024, 1024); NAMES.forEach((n, i) => { for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) im.set((i % 4) * T + x, (i >> 2) * T + y, [...MATS[n](x, y), 255]); }); return im; };
+// deuxieme atlas (gunsmith2.png), pour guns_plus.js : quatre matieres changent de place
+Object.assign(MATS, {
+  tan: (x, y) => { const d = (x % 6 < 3) === (y % 6 < 3), c = mul(hex('#8d7a58'), (d ? 1.06 : .93) * (.94 + .12 * h2(x, y, 30))); return scratch(c, x, y, 31, .72); },
+  walnut: (x, y) => { const g = Math.sin((y + 18 * fbm(x / 70, y / 16, 32)) / 3.6), c = mix(hex('#4a2414'), hex('#84432a'), .5 + .38 * g + .3 * (fbm(x / 90, y / 5, 33) - .5)); return scratch(c, x, y, 34, 1.3); }, violet: glow('#7d3cff', '#f0dcff', 35),
+});
+const FIRST = ['gun', 'park', 'steel', 'brass', 'copper', 'wood', 'poly', 'black', 'glass', 'cyan', 'melt', 'lime', 'hazard', 'cap', 'olive', 'rust'], SECOND = FIRST.map(n => ({ glass: 'tan', wood: 'walnut', cap: 'violet' })[n] || n);
+let NAMES = FIRST; const atlas = () => { const im = new Img(1024, 1024); NAMES.forEach((n, i) => { for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) im.set((i % 4) * T + x, (i >> 2) * T + y, [...MATS[n](x, y), 255]); }); return im; };
 
 // ------------------------------------------------------------------ maillage
 const sub = (a, b) => a.map((v, i) => v - b[i]), cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };
@@ -154,7 +163,8 @@ const PARTS = {
 };
 
 /** Points de montage calcules sur le maillage : bouche, crosse, poignee, module (en blocs, repere « frame »). */
-const SIDEARM = ['glock17', 'half_life_revolver', 'radium_plasma_pistol', 'isotope_pistol', 'twin_rod'];
+const SECONDS = require('./guns_plus.js')({ trigger, guard, grip, rail, irons, stock, screws, org }), family = s => ({ ...SECONDS.F[s.f], ...s.x });
+const SIDEARM = ['glock17', 'half_life_revolver', 'radium_plasma_pistol', 'isotope_pistol', 'twin_rod', ...Object.keys(SECONDS.G).filter(k => family(SECONDS.G[k]).side)];
 function mounts(d, id) {
   const pts = n => { const v = d.meshes[n] || [], o = []; for (let i = 0; i < v.length; i += 8) o.push([v[i], v[i + 1], v[i + 2]]); return o; }, mid = (l, i) => (Math.min(...l.map(p => p[i])) + Math.max(...l.map(p => p[i]))) / 2;
   const br = pts('barrel').concat(pts('glow_barrel')), bz = Math.min(...br.map(p => p[2])), tip = br.filter(p => p[2] < bz + .04), body = pts('frame').concat(pts('slide')), back = Math.max(...pts('frame').map(p => p[2])), butt = pts('frame').filter(p => p[2] > back - .12);
@@ -162,20 +172,22 @@ function mounts(d, id) {
   const hand = span(pts('frame'), -1.45, -1.25).concat(span(pts('barrel'), -1.45, -1.25)), side = span(pts('frame'), -.4, -.2).filter(p => p[1] > -.36 && p[1] < .06);
   if (SIDEARM.includes(id)) { const top = pts('frame').filter(p => p[1] > -.12 && p[1] < .16), z = Math.max(...top.map(p => p[2])); butt.length = 0; butt.push([0, -.02, z]); } // derriere la culasse, pas au bas de la poignee
   const o = { muzzle: [mid(tip, 0), mid(tip, 1), bz], stock: [0, Math.min(...butt.map(p => p[1])) + .04, SIDEARM.includes(id) ? butt[0][2] : back] };
+  if (SIDEARM.includes(id) && !hand.length) { const low = span(pts('frame'), -.62, -.42).filter(p => p[1] < .2); if (low.length) o.grip = [0, Math.max(...low.map(p => p[1])), -.52]; } // sous le canon d'un pistolet
+  const box = pts('magazine'), deep = Math.max(...box.map(p => p[1])), foot = box.filter(p => p[1] > deep - .05); if (foot.length) o.magazine = [mid(foot, 0), deep - .02, mid(foot, 2)];
   if (hand.length) o.grip = [0, Math.max(...hand.map(p => p[1])), -1.35]; if (side.length) o.module = [Math.min(...side.map(p => p[0])), -.13, -.3];
   return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v.map(f3)]));
 }
 
 // ------------------------------------------------------------------ construction
-const tex = atlas(), quads = (meshes, t, bones, only) => { // maillages -> quads de view.js (y haut)
+NAMES = PLUS ? SECOND : FIRST; const tex2 = PLUS && atlas(); NAMES = FIRST; const tex = atlas(), quads = (meshes, t, bones, only) => { // maillages -> quads de view.js (y haut)
   const o = [], S = t.w; for (const [n, v] of Object.entries(meshes)) { if (only && !only(n)) continue; const b = bones ? sub(bones[n.replace(/^glow_/, '').replace(/_(round|ext|base)$/, '')] || bones.frame, bones.frame) : [0, 0, 0]; for (let i = 0; i < v.length; i += 32) { const p = [0, 1, 2, 3].map(k => i + k * 8); o.push({ v: p.map(k => [-(v[k] + b[0] / 16), -(v[k + 1] + b[1] / 16), v[k + 2] + b[2] / 16]), uvs: p.map(k => [v[k + 3] * S, v[k + 4] * S]), tex: t }); } } return o; };
 const outline = im => { const o = new Img(im.w, im.h); for (let y = 0; y < im.h; y++) for (let x = 0; x < im.w; x++) { const c = im.get(x, y); if (c[3] > 100) o.set(x, y, [c[0], c[1], c[2], 255]); else if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => x + a >= 0 && y + b >= 0 && x + a < im.w && y + b < im.h && im.get(x + a, y + b)[3] > 100)) o.set(x, y, [16, 17, 20, 255]); } return o; };
 const shot = (q, o = {}) => outline(render(q, { w: 64, h: 64, pad: 3, yaw: -90, pitch: 0, roll: 32, bg: null, ...o }));
 const board = [], WEAR = 'Weaponscreativetab', P = '~/armes', all = {};
 module.exports = { shot, quads, outline };
 
-tex.save(mc.abs(`${A}textures/entities/gunsmith.png`));
-for (const [id, s] of Object.entries(GUNS)) {
+if (PLUS) plus(); else tex.save(mc.abs(`${A}textures/entities/gunsmith.png`));
+for (const [id, s] of Object.entries(old(GUNS))) {
   const base = load(s.base), bones = { ...base.bones, ...(s.bones || {}) }, g = new Mesh(); trigger(g, bones); s.build(g, bones);
   const d = { meshes: Object.fromEntries(Object.entries(g.m).map(([k, v]) => [k, v.map(f3)])), bones, animations: base.animations }; mc.write(`${MESH}${id}.json`, JSON.stringify(d)); all[id] = d;
   const q = quads(d.meshes, tex, bones), im = shot(q); im.save(mc.abs(`${A}textures/item/${id}_icon.png`)); board.push([id, render(q, { w: 400, h: 200, yaw: -62, pitch: 12 })], [id, im]);
@@ -186,7 +198,79 @@ for (const [id, s] of Object.entries(GUNS)) {
   mc.element(name, 'item', { reg: id, path: P, locked: true, def, files: [`${J}item/${name}Item.java`, `${A}models/item/${id}.json`, `${A}items/${id}.json`, `${A}models/item/${id}_icon.json`] });
   mc.lang(`item.uranium.${id}`, s.title); s.tip.forEach((t, i) => mc.lang(`item.uranium.${id}.description_${i}`, t)); mc.initItem(id, `register("${id}", ${name}Item::new)`); mc.tabbed(id, WEAR);
 }
-const pg = new Mesh(); for (const f of Object.values(PARTS)) f(pg); const parts = Object.fromEntries(Object.entries(pg.m).map(([k, v]) => [k, v.map(f3)]));
+// ------------------------------------------------------------------ deuxieme serie : maillage, icone, fiche JSON, langue ; accessoires et munitions ; recettes et noeuds dans UraniumFirearms.java
+function plus() {
+  const { G, ATT, CAL, VAR, shape, animate } = SECONDS, FORCE = process.argv.includes('fiches'), one = (id, m) => mc.json(`${A}items/${id}.json`, { model: m }), plain = id => { mc.json(`${A}models/item/${id}.json`, { parent: 'item/generated', textures: { layer0: `uranium:item/${id}` } }); one(id, { type: 'minecraft:model', model: `uranium:item/${id}` }); }, name = (id, en, fr, tip) => { mc.lang(`item.uranium.${id}`, en, fr); if (tip) mc.lang(`item.uranium.${id}.description_0`, tip); };
+  const put = (f, o) => { if (FORCE || !fs.existsSync(mc.abs(f))) mc.json(f, o); }, kits = a => ['ap', 'he', 'inc', 'op', ...(CAL[a] && CAL[a][5].includes('sub') ? ['sub'] : [])].map(k => 'kit_' + k);
+  tex2.save(mc.abs(`${A}textures/entities/gunsmith2.png`));
+  for (const [id, s] of Object.entries(G)) {
+    const f = family(s), base = load(s.base), bones = { ...base.bones, ...(s.bones || {}) }, g = new Mesh(); NAMES = SECOND; trigger(g, bones); s.build(g, bones); NAMES = FIRST;
+    const d = { meshes: Object.fromEntries(Object.entries(g.m).filter(([, v]) => v.length).map(([k, v]) => [k, v.map(f3)])), bones, animations: animate(base.animations, s.anim) }; mc.write(`${MESH}${id}.json`, JSON.stringify(d));
+    const q = quads(d.meshes, tex2, bones), im = shot(q); im.save(mc.abs(`${A}textures/item/${id}_icon.png`)); board.push([id, render(q, { w: 400, h: 200, yaw: -62, pitch: 12 })], [id, im]);
+    if (!fs.existsSync(mc.abs(`${A}items/${id}.json`))) mc.write(`${A}items/${id}.json`, mc.read(`${A}items/ak47.json`).replace(/ak47/g, id).replace(/AK47/g, id.toUpperCase())); mc.write(`${A}models/item/${id}.json`, mc.read(`${A}models/item/ak47.json`).replace(/ak47/g, id)); mc.write(`${A}models/item/${id}_icon.json`, mc.read(`${A}models/item/ak47_icon.json`).replace(/ak47/g, id));
+    name(id, ...s.t);
+    const [ammo, magazine, mode, cooldown, dmg, pellets, range, hip, aim, recoil] = s.s, r = JSON.parse(mc.read(`${D}guns/${s.base}.json`)).reload, bullets = ammo.startsWith('ammo_'), type = f.type || r.type, shells = type === 'shells', real = bullets && !['ammo_12g'].includes(ammo), z = Object.entries(d.meshes).flatMap(([, v]) => v.filter((_, i) => i % 8 === 2)), lo = Math.min(...z), hi = Math.max(...z);
+    const can = { red_dot_sight: 1, vitrified_optic: 1, thermal_optic: 1, marksman_scope: !f.side, precision_scope: s.f === 'sniper' || s.f === 'rifle', silencer_9mm: f.side && real && ammo !== 'ammo_357', rifle_silencer: !f.side && real && ammo !== 'ammo_127', muzzle_brake: bullets, compensator: bullets, long_barrel: bullets && id !== 'sawed_off', match_barrel: bullets && id !== 'sawed_off', heavy_barrel: bullets && !f.side,
+      extended_magazine: bullets && type === 'magazine' && magazine <= 60 && id !== 'bullpup_pdw', quick_magazine: bullets && type === 'magazine' && id !== 'bullpup_pdw', drum_magazine: s.base === 'ak47' && f.cls !== 'heavy' && bullets && mode === 'auto', skeleton_stock: f.side, heavy_stock: !f.side, tactical_stock: 1, vertical_grip: !f.side && !shells && s.f !== 'heavy', angled_grip: !f.side && !shells && s.f !== 'heavy', laser_grip: type !== 'break' && s.f !== 'heavy' && id !== 'lever_rifle', coolant_module: !shells && type !== 'break', overclock_module: mode === 'auto' || s.f === 'beam', isotope_module: !f.irradiate };
+    put(`${D}guns/${id}.json`, { ammo, magazine, mode, burst: mode === 'burst' ? 3 : 1, cooldown, range, noise: f.noise ?? (s.f === 'mg' || s.f === 'sniper' ? 80 : 64), damage: { base: dmg, pellets, head: f.head, falloff_start: f.fall[0], falloff_min: f.fall[1], penetration: f.pen || 0 },
+      spread: { hip, aim, sight: +(aim * .6).toFixed(4), bloom: f.bloom, bloom_max: f.max ?? 1, bloom_decay: .1, move: f.move, crouch: .75 }, recoil: { vertical: recoil, horizontal: f.h, recovery: f.back }, aim: { ticks: f.ticks, zoom: .75, scope: false }, reload: { ...r, type, rate: s.rate || 1 },
+      projectile: f.speed ? { type: 'physical', speed: f.speed, gravity: f.gravity, radius: f.radius } : { type: 'hitscan', ...(f.radius ? { radius: f.radius } : {}) }, effect: f.effect || 'none', color: f.color || '#B45CFF', irradiate: !!f.irradiate,
+      visual: { flash: f.flash, flash_color: f.color || '#ffd28a', smoke: f.smoke ?? 1, tracer: f.tracer, tracer_every: f.every || 1, casing: f.casing ?? (bullets ? ammo : ''), casing_on_reload: !!f.onReload || s.base === 'half_life_revolver', hide_empty: !!f.hideEmpty },
+      sounds: { fire: id + '_fire', reload: id + '_reload', reload_empty: id + '_reload_empty' }, animations: { fire: 'fire', reload: 'reload', reload_empty: 'reload_empty' }, attachments: [...Object.keys(can).filter(k => can[k]), ...(bullets ? kits(ammo) : [])],
+      sidearm: !!f.side, style: f.cls || 'rifle', view: { texture: 'gunsmith2', sight_y: s.sy, mount_y: f3((s.top ?? s.sy - 1.15) - 3), mount_z: f.mz ?? -4.5, aim_z: f.aimZ ?? .2, mid_z: f3((lo + hi) / 2 + .5), menu_z: f3(1.16 - .72 * (hi - lo)), arm: f.arm ?? (f.side ? 1 : 2.5), hip: f3(Math.max(0, Math.min(1.75, (hi * 16 - 8) / 13))) } }); // plus la crosse est longue, plus l'arme s'eloigne a la hanche
+  }
+  // accessoires neufs, et leur place sur les armes de la premiere serie (deduite de ce qu'elles acceptaient deja)
+  const pa = new Mesh(); for (const [id, [en, fr, category, tip, stats, , , build]] of Object.entries(ATT)) { build(pa); const im = shot(quads(Object.fromEntries(Object.entries(pa.m).filter(([k]) => k === id || k === id + '_glow')), tex), { yaw: id.startsWith('kit_') ? 118 : id === 'thermal_optic' ? -24 : -58, pitch: 14, roll: 0 }); im.save(mc.abs(`${A}textures/item/${id}.png`)); board.push([id, im]); plain(id); name(id, en, fr, tip); put(`${D}attachments/${id}.json`, { category, ...stats }); }
+  for (const f of fs.readdirSync(mc.abs(`${D}guns`)).filter(f => f.endsWith('.json') && !G[f.slice(0, -5)])) {
+    const p = `${D}guns/${f}`, o = JSON.parse(mc.read(p)), has = x => o.attachments.includes(x), side = SIDEARM.includes(f.slice(0, -5)), shells = o.reload.type === 'shells', clip = o.reload.type === 'magazine', real = has('muzzle_brake'), add = { precision_scope: has('marksman_scope') && real, thermal_optic: has('red_dot_sight'), compensator: real, rifle_silencer: real && !side && o.ammo !== 'ammo_12g', match_barrel: real, heavy_barrel: real && !side, extended_magazine: real && clip && !has('extended_magazine_9mm') && o.magazine <= 60, quick_magazine: real && clip, tactical_stock: has('heavy_stock') || has('skeleton_stock'), laser_grip: has('vertical_grip') || side && clip, overclock_module: has('coolant_module') && (o.mode === 'auto' || o.ammo === 'energy_cell'), ...(o.ammo.startsWith('ammo_') ? Object.fromEntries(kits(o.ammo).map(k => [k, 1])) : {}) };
+    o.attachments = [...o.attachments.filter(a => !ATT[a]), ...Object.keys(add).filter(k => add[k])]; mc.json(p, o);
+  }
+  // munitions : une icone par calibre et par variante, avec une pastille de couleur
+  const AMMO = [], long = { ammo_9mm: '9 mm', ammo_762: '7.62', ammo_12g: '12 Gauge', energy_cell: 'Energy Cell' };
+  for (const [id, [en, fr, form, make, tier, vars]] of Object.entries(CAL)) for (const v of [null, ...vars]) {
+    if (!v && !make) continue; const reg = v ? `${id}_${v}` : id, m = new Mesh(), solo = ['grenade_40', 'rocket', 'energy_cell', 'tank_shell'].includes(id); shape(m.on('x'), form, v); const im = shot(quads(m.m, tex), { yaw: -50, pitch: 18, roll: solo ? 24 : 0 });
+    if (v) { const c = hex(VAR[v][3]); for (let y = -7; y <= 7; y++) for (let x = -7; x <= 7; x++) { const r = Math.hypot(x, y); if (r <= 7) im.set(55 + x, 55 + y, [...(r > 5.4 ? [16, 17, 20] : c), 255]); } } im.save(mc.abs(`${A}textures/item/${reg}.png`)); board.push([reg, im]); plain(reg);
+    const what = solo ? '' : id === 'ammo_12g' ? ' Shells' : ' Rounds', frWhat = solo ? fr || 'Cellule d\'énergie' : (id === 'ammo_12g' ? 'Cartouches de 12' : 'Balles ' + (fr || en.replace('.', ','))), tag = v && (id === 'ammo_12g' && v === 'ap' ? 'Slug' : id === 'ammo_12g' && v === 'inc' ? 'Dragon' : VAR[v][0]);
+    name(reg, v ? (solo ? `${tag} ${en}` : `${en} ${tag}${what}`) : en + what, v ? `${frWhat} ${VAR[v][1]}${solo || v === 'du' ? '' : 's'}` : frWhat, v ? VAR[v][4] : solo ? (id === 'rocket' ? 'For the rocket launcher.' : 'For grenade launchers. Never breaks blocks.') : null);
+    const n = solo ? 2 : 8; AMMO.push([reg, ...(v ? [n, `${n} ${id}, ${VAR[v][5]}`] : make), v ? ORDER[Math.max(ORDER.indexOf(tier), ORDER.indexOf(VAR[v][6]))] : tier, v ? `${en} ${tag}` : en + what.toLowerCase(), v ? VAR[v][4] : id === 'autocannon_round' ? 'For the autocannons of vehicles. Special variants are made from these at the gunsmith bench.' : 'Ammunition. Special variants are made from these at the gunsmith bench.']);
+  }
+  java(G, ATT, AMMO);
+}
+/** Ordre de l'arbre ; pour chaque systeme : colonne, ligne et largeur du pave, et le noeud qui l'ouvre. */
+function java(G, ATT, AMMO) {
+  const PLACE = { steel: ['METALS', 0, 39, 6, 'ar_bench'], thorium: ['THORIUM', 2, 39, 8, 'ar_receiver'], uranium: ['URANIUM', 0, 39, 12, 'enriched'], plastics: ['PLASTICS', 0, 39, 10, 'ar_polymer'], radium: ['RADIUM', 0, 39, 12, 'gate_radium'], polonium: ['POLONIUM', 0, 39, 6, 'po_ingot'], plutonium: ['PLUTONIUM', 6, 39, 6, 'pu_component'] }, esc = s => s.replace(/"/g, '\\"');
+  const all = [...Object.entries(G).map(([id, s]) => ({ id, group: 'WEAPONS', n: 1, make: s.make, tier: s.tier, title: s.t[0], text: s.t[2] })), ...AMMO.map(([id, n, make, tier, title, text]) => ({ id, group: 'AMMO', n, make, tier, title, text })), ...Object.entries(ATT).map(([id, a]) => ({ id, group: 'PARTS', n: 1, make: a[5], tier: a[6], title: a[0], text: 'Attachment. ' + a[3] }))], nodes = [];
+  for (const t of ORDER) { const [sys, c, r, w, root] = PLACE[t]; all.filter(x => x.tier === t).forEach((x, i) => nodes.push(`        bonus("fa_${x.id}", "${x.id}", "${esc(x.title)}", "${esc(x.text)}", ${c + i % w}, ${r + Math.floor(i / w)}, EQUIPEMENT, SYS_${sys}, "${root}");`)); }
+  mc.write(`${J}UraniumFirearms.java`, `package net.mcreator.uranium;
+
+import static net.mcreator.uranium.UraniumArmory.add;
+import static net.mcreator.uranium.UraniumTechTree.TechTree.*;
+
+import net.mcreator.uranium.UraniumArmory.Group;
+
+/** Genere par « node tools/atelier/guns.js plus » : ne pas modifier a la main. Objets, recettes d'etabli et noeuds de la deuxieme serie d'armes. */
+public final class UraniumFirearms {
+    /** Munitions et accessoires : objets simples, enregistres par item/GunContent. Les armes, elles, viennent de l'enumeration Gun. */
+    public static final String[] ITEMS = {
+${[...AMMO.map(a => a[0]), ...Object.keys(ATT)].map(r => `"${r}"`).reduce((o, r, i) => o + (i % 8 ? ' ' : (i ? '\n' : '') + '            ') + r + ',', '')}
+    };
+
+    static void recipes() {
+${all.map(x => `        add(Group.${x.group}, "${x.id}", ${x.n}, "${x.make}");`).join('\n')}
+    }
+
+    static void nodes() {
+${nodes.join('\n')}
+    }
+
+    private UraniumFirearms() {}
+}
+`);
+  mc.element('UraniumFirearms', 'code', { reg: 'uranium_firearms', locked: true, path: '~/armes', files: [`${J}UraniumFirearms.java`] });
+  console.log(`${Object.keys(G).length} armes, ${AMMO.length} munitions, ${Object.keys(ATT).length} accessoires, ${nodes.length} noeuds`);
+}
+
+const pg = new Mesh(); for (const f of [...Object.values(PARTS), ...Object.values(SECONDS.ATT).map(a => a[7])]) f(pg); const parts = Object.fromEntries(Object.entries(pg.m).map(([k, v]) => [k, v.map(f3)]));
 mc.write(`${MESH}parts.json`, JSON.stringify({ meshes: parts, bones: {}, animations: {} }));
 const M2 = {}; for (const f of fs.readdirSync(mc.abs(MESH))) { const n = f.slice(0, -5); if (n !== 'parts' && n !== 'mounts') M2[n] = mounts(load(n), n); } mc.write(`${MESH}mounts.json`, JSON.stringify(M2));
 
@@ -196,7 +280,7 @@ const ACC = {
   drum_magazine: ['Drum Magazine', 'Magazine. +60% rounds, slower reload.'], skeleton_stock: ['Skeleton Stock', 'Stock for sidearms. Recoil -30%, tighter aim.'], heavy_stock: ['Weighted Stock', 'Stock. Recoil -45%, tighter aim, wider hip fire.'], vertical_grip: ['Vertical Grip', 'Grip. Hip fire spread -35%.'], angled_grip: ['Angled Grip', 'Grip. Recoil -15%, reload 20% faster.'],
   coolant_module: ['Coolant Module', 'Module. Fires 18% faster.'], isotope_module: ['Isotope Module', 'Module. Hits irradiate the target for 4 seconds.'],
 };
-for (const [id, [t, tip]] of Object.entries(ACC)) { const q = quads(Object.fromEntries(Object.entries(parts).filter(([k]) => k === id || k === id + '_glow')), tex); const im = shot(q, { yaw: id === 'vitrified_optic' ? -24 : -58, pitch: 14, roll: 0 }); im.save(mc.abs(`${A}textures/item/${id}.png`)); mc.item(id.split('_').map(w => w[0].toUpperCase() + w.slice(1)).join(''), t, { tab: WEAR, p: P + '/accessoires', stack: 1, tip: [tip] }); board.push([id, im]); }
+for (const [id, [t, tip]] of Object.entries(old(ACC))) { const q = quads(Object.fromEntries(Object.entries(parts).filter(([k]) => k === id || k === id + '_glow')), tex); const im = shot(q, { yaw: id === 'vitrified_optic' ? -24 : -58, pitch: 14, roll: 0 }); im.save(mc.abs(`${A}textures/item/${id}.png`)); mc.item(id.split('_').map(w => w[0].toUpperCase() + w.slice(1)).join(''), t, { tab: WEAR, p: P + '/accessoires', stack: 1, tip: [tip] }); board.push([id, im]); }
 const solid = f => { const g = new Mesh(); f(g.on('x')); return quads(g.m, tex); };
 const MAT = {
   ordnance_steel: ['OrdnanceSteel', 'Ordnance Steel', 'Hardened with thorium. Barrels and receivers start here.', g => g.poly([[-5, 0], [5, 0], [4, 3], [-4, 3]], 5, 'gun', { b: .5 }).box(-1.4, 2.9, -2.4, 1.4, 3.1, 2.4, 'steel', .05)],
@@ -207,22 +291,22 @@ const MAT = {
   slag_charge: ['SlagCharge', 'Slag Charge', 'Ammunition for the Slagthrower.', g => { g.cyl(-3, 3, 1.6, 1.6, 'rust', { axis: 'y', n: 14 }).cyl(2.8, 3.6, 1.8, 1.8, 'steel', { axis: 'y', n: 14 }).cyl(-3.6, -2.8, 1.8, 1.8, 'steel', { axis: 'y', n: 14 }).cyl(-1.2, 1.2, 1.66, 1.66, 'melt', { axis: 'y', n: 14 }); }],
   spore_shell: ['SporeShell', 'Spore Shell', 'Ammunition for the Blight Launcher.', g => { g.cyl(-3, 1.4, 1.5, 1.5, 'cap', { axis: 'y', n: 14 }).cyl(-3.8, -2.8, 1.7, 1.7, 'brass', { axis: 'y', n: 14 }).cyl(1.4, 3.6, 1.5, .3, 'lime', { axis: 'y', n: 14 }); }],
 };
-for (const [id, [n, t, tip, f]] of Object.entries(MAT)) { const im = shot(solid(f), { yaw: id === 'precision_optics' ? 148 : -50, pitch: 24, roll: 0 }); im.save(mc.abs(`${A}textures/item/${id}.png`)); const ammo = /charge|shell/.test(id); mc.item(n, t, { tab: WEAR, p: ammo ? P : P + '/materiaux', tip: [tip] }); board.push([id, im]); }
+for (const [id, [n, t, tip, f]] of Object.entries(old(MAT))) { const im = shot(solid(f), { yaw: id === 'precision_optics' ? 148 : -50, pitch: 24, roll: 0 }); im.save(mc.abs(`${A}textures/item/${id}.png`)); const ammo = /charge|shell/.test(id); mc.item(n, t, { tab: WEAR, p: ammo ? P : P + '/materiaux', tip: [tip] }); board.push([id, im]); }
 const KIT = { hazard: ['Hazard', '#d3a017', '#1b1c1f'], trinitite: ['Trinitite', '#2f8f5b', '#c9ffe0'], corium: ['Corium', '#2a201c', '#ff8a2a'], overgrown: ['Overgrown', '#7a2f6a', '#e8f5c0'] };
-for (const [k, [t, a, b]] of Object.entries(KIT)) {
+for (const [k, [t, a, b]] of Object.entries(old(KIT))) {
   const im = icon(['...kkkk.....', '...kaak.....', '..mmmmmm....', '.mhaaaaam...', '.mhabaaam.ww', '.mhaabaamwww', '.mhaaabam.ww', '.mhabaaam...', '.mhaabaam...', '.mhaaabam...', '..mmmmmm....'], { k: '#3a3f46', m: '#59626c', h: '#c4ccd2', a, b, w: b }); im.save(mc.abs(`${A}textures/item/paint_kit_${k}.png`));
   mc.item('PaintKit' + t, `Paint Kit: ${t}`, { reg: 'paint_kit_' + k, tab: WEAR, p: P + '/skins', stack: 16, rarity: 'UNCOMMON', tip: ['Cosmetic finish for any weapon.', 'Fit it from the weapon menu (V).'] }); board.push([k, im]);
 }
 
 // ------------------------------------------------------------------ sons : les enregistrements CC0 deja presents, a une autre hauteur
 const sf = 'src/main/resources/assets/uranium_guns/sounds.json', snd = JSON.parse(mc.read(sf)), pit = (from, p) => from.sounds.map(x => ({ name: typeof x === 'string' ? x : x.name, pitch: p }));
-for (const [id, s] of Object.entries(GUNS)) {
+for (const [id, s] of Object.entries(PLUS ? Object.fromEntries(Object.entries(SECONDS.G).map(([k, v]) => [k, { sound: v.snd, shells: JSON.parse(mc.read(`${D}guns/${k}.json`)).reload.type === 'shells' }])) : GUNS)) {
   const [f, p, r] = s.sound; snd[id + '_fire'] = { sounds: f === 'silenced' ? pit(snd.glock_fire_silenced, p) : f === 'slag' ? [{ name: 'minecraft:mob/blaze/breathe1', pitch: .6 }, { name: 'minecraft:mob/blaze/breathe2', pitch: .6 }] : pit(snd[f + '_fire'], p) };
-  snd[id + '_reload'] = { sounds: pit(snd[r + '_reload'], .95) }; if (!['lead_slinger', 'blight_launcher'].includes(id)) snd[id + '_reload_empty'] = { sounds: pit(snd[r + '_reload_empty'] || snd[r + '_reload'], .95) };
+  snd[id + '_reload'] = { sounds: pit(snd[r + '_reload'], .95) }; if (!s.shells && !['lead_slinger', 'blight_launcher'].includes(id)) snd[id + '_reload_empty'] = { sounds: pit(snd[r + '_reload_empty'] || snd[r + '_reload'], .95) };
 }
 mc.write(sf, JSON.stringify(snd));
 
 mc.save();
 for (const [id, d] of Object.entries(all)) { const z = Object.entries(d.meshes).flatMap(([n, v]) => v.filter((_, i) => i % 8 === 2)), lo = Math.min(...z), hi = Math.max(...z); console.log(`case ${id.toUpperCase()} -> midZ ${f3((lo + hi) / 2 + .5)} menuZ ${f3(1.16 - .72 * (hi - lo))} sight ${GUNS[id].sight} ; ${Object.values(d.meshes).reduce((n, v) => n + v.length / 32, 0)} faces ; ${JSON.stringify(M2[id])}`); }
-if (process.argv[2]) sheet(board, process.argv[2], { cols: 6, cell: 210 });
+if (OUT) sheet(board, OUT, { cols: 6, cell: 210 });
 require('child_process').execFileSync(process.execPath, [__dirname + '/guns_data.js'], { stdio: 'inherit' }); // fiches JSON : cree celles qui manquent, controle les autres

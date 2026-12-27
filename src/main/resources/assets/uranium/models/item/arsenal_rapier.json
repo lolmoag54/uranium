@@ -1,0 +1,73 @@
+{
+  "parent": "item/generated",
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        55
+      ],
+      "translation": [
+        0,
+        4.834,
+        0.353
+      ],
+      "scale": [
+        1.063,
+        1.063,
+        1.063
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -55
+      ],
+      "translation": [
+        0,
+        4.834,
+        0.353
+      ],
+      "scale": [
+        1.063,
+        1.063,
+        1.063
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        60
+      ],
+      "translation": [
+        1.13,
+        3.363,
+        1.086
+      ],
+      "scale": [
+        0.765,
+        0.765,
+        0.765
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -60
+      ],
+      "translation": [
+        1.13,
+        3.363,
+        1.086
+      ],
+      "scale": [
+        0.765,
+        0.765,
+        0.765
+      ]
+    }
+  }
+}

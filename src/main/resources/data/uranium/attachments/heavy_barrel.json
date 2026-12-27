@@ -1,0 +1,8 @@
+{
+  "category": "barrel",
+  "damage": 1.05,
+  "range": 1.1,
+  "recoil": 0.75,
+  "hip": 1.35,
+  "length": 6
+}

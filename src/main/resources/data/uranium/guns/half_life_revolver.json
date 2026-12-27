@@ -73,6 +73,15 @@
     "long_barrel",
     "skeleton_stock",
     "coolant_module",
-    "isotope_module"
+    "isotope_module",
+    "thermal_optic",
+    "compensator",
+    "match_barrel",
+    "tactical_stock",
+    "kit_ap",
+    "kit_he",
+    "kit_inc",
+    "kit_op",
+    "kit_sub"
   ]
 }

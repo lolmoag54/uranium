@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/arsenal_halberd",
+  "textures": {
+    "layer0": "uranium:item/radium_halberd"
+  }
+}

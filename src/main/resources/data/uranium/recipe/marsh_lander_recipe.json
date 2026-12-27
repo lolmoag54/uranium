@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "a a",
+    "aba",
+    "cdc"
+  ],
+  "key": {
+    "a": "uranium:steel_plate",
+    "b": "uranium:combustion_engine",
+    "c": "uranium:lead_plate",
+    "d": "uranium:hydraulic_piston"
+  },
+  "result": {
+    "id": "uranium:marsh_lander",
+    "count": 1
+  }
+}

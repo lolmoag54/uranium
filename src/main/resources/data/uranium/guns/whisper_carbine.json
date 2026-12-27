@@ -74,6 +74,14 @@
     "vertical_grip",
     "angled_grip",
     "coolant_module",
-    "isotope_module"
+    "isotope_module",
+    "thermal_optic",
+    "laser_grip",
+    "overclock_module",
+    "kit_ap",
+    "kit_he",
+    "kit_inc",
+    "kit_op",
+    "kit_sub"
   ]
 }

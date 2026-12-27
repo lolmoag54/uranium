@@ -9,7 +9,7 @@
       "Items.SUGAR"
     ],
     "cookingBookCategory": "MISC",
-    "xpReward": 0,
+    "xpReward": 0.0,
     "cookingTime": 200,
     "craftingBookCategory": "MISC",
     "recipeShapeless": false,
@@ -19,6 +19,9 @@
       "Items.SUGAR",
       "",
       "Items.GLASS_BOTTLE",
+      "",
+      "",
+      "",
       ""
     ],
     "recipeReturnStack": "CUSTOM:SilentSyrup",

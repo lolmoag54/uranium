@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/arsenal_glaive",
+  "textures": {
+    "layer0": "uranium:item/bismuth_glaive"
+  }
+}

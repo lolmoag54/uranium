@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc"
+  ],
+  "key": {
+    "a": "minecraft:wheat",
+    "b": "uranium:yellowcake",
+    "c": "minecraft:sugar",
+    "d": "minecraft:egg"
+  },
+  "result": {
+    "id": "uranium:yellowcake_slice",
+    "count": 4
+  }
+}

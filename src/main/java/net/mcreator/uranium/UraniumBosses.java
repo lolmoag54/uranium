@@ -134,7 +134,7 @@ public final class UraniumBosses {
     /** Effets d'Uriel : plume lancee, epee de lumiere, aureole, arret du temps, compte a rebours, main qui saisit. */
     /** Duree de chaque replique en ticks, ecrite par tools/atelier/voix.js. */
     static final int[] TALK = {50, 131, 120, 68, 67, 110, 123, 97, 108, 125, 125, 127, 132, 91, 111, 157, 114, 83, 60, 93, 77, 23, 114, 89, 103, 61, 73, 93, 77, 61, 62, 71, 49, 74, 73, 61, 78, 94, 84, 53, 53, 55, 78, 74, 68, 57, 86, 86, 61, 62, 52, 73, 102, 71, 90, 97, 59, 50, 79, 50, 102};
-    static final int QUILL = 20, SWORD = 21, HALO = 22, STOP = 23, COUNT = 24, HAND = 25, SPEECH = 26;
+    static final int QUILL = 20, SWORD = 21, HALO = 22, STOP = 23, COUNT = 24, HAND = 25, SPEECH = 26, SCAN = 27; // SCAN : portee du relais sans fil, dessinee par UraniumRelay
 
     public record Fx(int kind, double x, double y, double z, float a, float b, float c, int dur, int color) implements CustomPacketPayload {
         public static final Type<Fx> TYPE = new Type<>(Identifier.fromNamespaceAndPath(MODID, "boss_fx"));
@@ -1301,7 +1301,7 @@ public final class UraniumBosses {
                 case STOP -> UraniumCinema.Client.freeze(f.dur);
                 case COUNT -> UraniumCinema.Client.count((int) f.a, f.dur, f.color);
                 case BLACKOUT -> { darkAt = clock; darkDur = Math.max(1, f.dur); darkColor = f.color; darkPower = f.a; }
-                default -> LIVE.add(new Live(f, clock, RND.nextLong()));
+                default -> { LIVE.add(new Live(f, clock, RND.nextLong())); UraniumVfx.Client.accent(f); }
             }
         }
 
@@ -1713,6 +1713,7 @@ public final class UraniumBosses {
                         prev = z;
                     }
                 }
+                case SCAN -> UraniumRelay.Client.scan(p, c, f, age, dur);
                 case CLOUD -> { // nuage de poison : disque au sol et volutes basses
                     double al = Math.min(1, age / 8) * Math.min(1, (dur - age) / 14.0);
                     band(p, c, f.a - 0.16, f.a, col(rgb, al * 0.75), col(rgb, al * 0.75), 36, 0.07);

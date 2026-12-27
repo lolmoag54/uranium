@@ -1,0 +1,99 @@
+{
+  "ammo": "energy_cell",
+  "magazine": 4,
+  "mode": "semi",
+  "burst": 1,
+  "cooldown": 46,
+  "range": 170,
+  "noise": 64,
+  "damage": {
+    "base": 24,
+    "pellets": 1,
+    "head": 1.25,
+    "falloff_start": 1,
+    "falloff_min": 1,
+    "penetration": 3
+  },
+  "spread": {
+    "hip": 0.05,
+    "aim": 0.001,
+    "sight": 0.0006,
+    "bloom": 0,
+    "bloom_max": 1,
+    "bloom_decay": 0.1,
+    "move": 0.3,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 7,
+    "horizontal": 0.15,
+    "recovery": 0.8
+  },
+  "aim": {
+    "ticks": 8,
+    "zoom": 0.75,
+    "scope": false
+  },
+  "reload": {
+    "type": "magazine",
+    "load_at": 33,
+    "ticks": 46,
+    "empty_ticks": 60,
+    "rate": 0.8,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "hitscan",
+    "radius": 3.4
+  },
+  "effect": "fission",
+  "color": "#FF9A3C",
+  "irradiate": false,
+  "visual": {
+    "flash": 1.6,
+    "flash_color": "#FF9A3C",
+    "smoke": 0,
+    "tracer": "",
+    "tracer_every": 1,
+    "casing": "",
+    "casing_on_reload": false,
+    "hide_empty": false
+  },
+  "sounds": {
+    "fire": "fission_lance_fire",
+    "reload": "fission_lance_reload",
+    "reload_empty": "fission_lance_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "red_dot_sight",
+    "vitrified_optic",
+    "thermal_optic",
+    "marksman_scope",
+    "heavy_stock",
+    "tactical_stock",
+    "vertical_grip",
+    "angled_grip",
+    "laser_grip",
+    "coolant_module",
+    "overclock_module",
+    "isotope_module"
+  ],
+  "sidearm": false,
+  "style": "energy",
+  "view": {
+    "texture": "gunsmith2",
+    "sight_y": 8.3,
+    "mount_y": 4.2,
+    "mount_z": -4.5,
+    "aim_z": 0.2,
+    "mid_z": -0.22188,
+    "menu_z": -2.4805,
+    "arm": 2.5,
+    "hip": 1.60769
+  }
+}

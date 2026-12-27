@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  I",
+    " SI",
+    "S  "
+  ],
+  "key": {
+    "I": "uranium:lingotdeplomb",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "uranium:lead_glaive",
+    "count": 1
+  }
+}

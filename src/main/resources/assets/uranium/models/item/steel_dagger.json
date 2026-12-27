@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/arsenal_dagger",
+  "textures": {
+    "layer0": "uranium:item/steel_dagger"
+  }
+}

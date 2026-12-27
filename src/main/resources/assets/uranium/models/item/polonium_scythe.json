@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/arsenal_scythe",
+  "textures": {
+    "layer0": "uranium:item/polonium_scythe"
+  }
+}

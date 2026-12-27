@@ -9,7 +9,7 @@
       "Items.WHEAT"
     ],
     "cookingBookCategory": "MISC",
-    "xpReward": 0,
+    "xpReward": 0.0,
     "cookingTime": 200,
     "craftingBookCategory": "MISC",
     "recipeShapeless": false,
@@ -19,7 +19,10 @@
       "Items.WHEAT",
       "Items.SUGAR",
       "Items.EGG",
-      "Items.SUGAR"
+      "Items.SUGAR",
+      "",
+      "",
+      ""
     ],
     "recipeReturnStack": "CUSTOM:YellowcakeSlice",
     "name": "yellowcake_slice_recipe",

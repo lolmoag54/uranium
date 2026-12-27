@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/arsenal_mace",
+  "textures": {
+    "layer0": "uranium:item/thorium_mace"
+  }
+}

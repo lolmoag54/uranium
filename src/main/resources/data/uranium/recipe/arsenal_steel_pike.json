@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  I",
+    " S ",
+    "S  "
+  ],
+  "key": {
+    "I": "uranium:steel",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "uranium:steel_pike",
+    "count": 1
+  }
+}

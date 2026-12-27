@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/arsenal_rapier",
+  "textures": {
+    "layer0": "uranium:item/radium_rapier"
+  }
+}

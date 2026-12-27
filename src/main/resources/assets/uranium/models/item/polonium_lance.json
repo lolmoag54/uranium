@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/arsenal_lance",
+  "textures": {
+    "layer0": "uranium:item/polonium_lance"
+  }
+}

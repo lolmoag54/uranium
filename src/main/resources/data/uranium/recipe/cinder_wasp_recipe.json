@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cde",
+    "fgf"
+  ],
+  "key": {
+    "a": "uranium:electric_motor",
+    "b": "uranium:eternal_escapement",
+    "c": "uranium:precision_optics",
+    "d": "uranium:combustion_engine",
+    "e": "uranium:receiver",
+    "f": "uranium:knight_plate",
+    "g": "uranium:poloniumingot"
+  },
+  "result": {
+    "id": "uranium:cinder_wasp",
+    "count": 1
+  }
+}

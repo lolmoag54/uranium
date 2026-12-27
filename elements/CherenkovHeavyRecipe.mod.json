@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:ThunderCoil"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:ThunderCoil",
+      "CUSTOM:RifledBarrel",
+      "CUSTOM:ThunderCoil",
+      "CUSTOM:KnightPlate",
+      "CUSTOM:BreakerTank",
+      "CUSTOM:KnightPlate",
+      "CUSTOM:Plutoniumingot",
+      "CUSTOM:Plutoniumcomponent",
+      "CUSTOM:Plutoniumingot"
+    ],
+    "recipeReturnStack": "CUSTOM:CherenkovHeavy",
+    "name": "cherenkov_heavy_recipe",
+    "namespace": "mod"
+  }
+}

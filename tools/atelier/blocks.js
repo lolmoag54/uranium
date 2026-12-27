@@ -145,7 +145,7 @@ function cloneBlock(from, name, title, tip, { slots = 0, ins = [], energy, forme
 }
 /** Recette d'etabli en trois lignes, avec son element MCreator. key : { lettre: ['CUSTOM:Steel' ou 'Items.X' ou 'TAG:planks', 'uranium:steel' ou '#minecraft:planks'] } */
 function craft(name, reg, rows, key, [outEl, out], n = 1, p = '~/machines') {
-  const cells = rows.join('').split('');
+  const cells = rows.map(r => r.padEnd(3)).join('').padEnd(9).split(''); // MCreator supprime la recette a la regeneration s'il n'a pas ses 9 cases
   mc.element(name, 'recipe', { reg, path: p, files: [`${D}recipe/${reg}.json`], def: { recipeType: 'Crafting', recipeRetstackSize: n, group: '', unlockingItems: [key[cells.find(c => c !== ' ')][0]], cookingBookCategory: 'MISC', xpReward: 0, cookingTime: 200, craftingBookCategory: 'MISC', recipeShapeless: false, recipeSlots: cells.map(c => c === ' ' ? '' : key[c][0]), recipeReturnStack: outEl, name: reg, namespace: 'mod' } });
   mc.recipe(reg, { type: 'minecraft:crafting_shaped', category: 'misc', pattern: rows, key: Object.fromEntries(Object.entries(key).map(([k, v]) => [k, v[1]])), result: { id: out, count: n } });
 }

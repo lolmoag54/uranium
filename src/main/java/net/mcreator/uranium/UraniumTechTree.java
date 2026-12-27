@@ -120,9 +120,7 @@ public final class UraniumTechTree {
         public static final TechSystem SYS_PLUTONIUM = new TechSystem("plutonium", "Plutonium", 0xFFFF6A4D, "plutoniumdioxide",  7);
         public static final TechSystem SYS_POLONIUM  = new TechSystem("polonium",  "Polonium",  0xFFB58CFF, "poloniumingot",     6);
         public static final TechSystem SYS_PLASTICS  = new TechSystem("plastics",  "Plastics",  0xFFE8B04A, "plasticsheet",      4);
-        /** Recettes du jeu de base (2026-12-27) : noeuds de famille, tous facultatifs et toujours visibles. Listes et regles : UraniumBaseTree. */
-        public static final TechSystem SYS_BASE      = new TechSystem("base",      "Vanilla",   0xFF8FBF5A, "minecraft:crafting_table", 0);
-        public static final List<TechSystem> SYSTEMS = List.of(SYS_BASE, SYS_METALS, SYS_THORIUM, SYS_URANIUM, SYS_PLASTICS, SYS_RADIUM, SYS_POLONIUM, SYS_PLUTONIUM);
+        public static final List<TechSystem> SYSTEMS = List.of(SYS_METALS, SYS_THORIUM, SYS_URANIUM, SYS_PLASTICS, SYS_RADIUM, SYS_POLONIUM, SYS_PLUTONIUM);
 
         static final Category MINERAI    = new Category("ores",       "Ores",      0xFF2FC4B2);
         static final Category MATIERE    = new Category("materials",  "Materials", 0xFF6FCF3A);
@@ -151,8 +149,6 @@ public final class UraniumTechTree {
             // SYSTÈME METALS (acier et plomb) : colonnes locales 0..3
             // SYSTÈME THORIUM (2026-12-08, ticket UM-2) : colonnes locales 0..9. Tous les noeuds non bonus sont obligatoires pour ouvrir Uranium.
             // =========================================================================
-            for (UraniumBaseTree.Family f : UraniumBaseTree.FAMILIES) bonus(f.id(), f.icon(), f.title(), f.desc(), f.col(), f.row(), MATIERE, SYS_BASE, f.parents());
-
             auto("start", "enricheduranium", "Welcome", "Thanks for using our mod.", 0, 4, NUCLEAIRE, SYS_METALS);
 
             // Chaine du thorium (sans energie FE, c'est le palier d'avant l'uranium) :
@@ -216,7 +212,7 @@ public final class UraniumTechTree {
             bonus("winding_key", "winding_key", "Winding key", "Use it to leave for Orlogar's clock. Everyone in the circle comes along. You get it back if you lose.", 13, 4, NUCLEAIRE, SYS_RADIUM, "pitch_ore");
             kill("gate_radium", "orlogar_spawn_egg", "Orlogar", "The Radium Clockmaker, boss of this tier. Call him with a winding key and defeat him to unlock the polonium tier. Three forms: the ceiling opens for the last one.", 14, 2, NUCLEAIRE, SYS_RADIUM, "orlogar", "winding_key");
             bonus("minute_hand", "minute_hand", "Orlogar's minute hand", "Dropped by Orlogar, one per player. Right click: stops time around you.", 15, 2, EQUIPEMENT, SYS_RADIUM, "gate_radium");
-            bonus("stopped_watch", "stopped_watch", "Stopped watch", "Dropped by Orlogar, one per player. Carry it: it undoes your death once every 5 minutes.", 14, 4, EQUIPEMENT, SYS_RADIUM, "gate_radium");
+            bonus("stopped_watch", "stopped_watch", "Stopped watch", "Dropped by Orlogar, one per player. In its relic slot (H), it undoes your death once every 5 minutes.", 14, 4, EQUIPEMENT, SYS_RADIUM, "gate_radium");
             add("ra_electrolyzer", "radiumelectrolyzer", "Radium electrolyzer", "Input: raw radium ore. Output: 1 radium ingot in 10 seconds, for 120 FE per tick. Electrolysis, the way radium metal was first isolated in 1910. Made in the shaper.", 14, 1, MACHINE, SYS_RADIUM, "pitch_ore");
             add("ra_ingot", "radiumingot", "Radium ingot", "Comes out of the radium electrolyzer. Makes the radium armor and tools, and the isolated ingot.", 15, 1, METAL, SYS_RADIUM, "ra_electrolyzer");
             bonus("ra_isolated", "isolatedradiumingot", "Isolated radium ingot", "Smithing table: a lead ingot, the radium ingot, then another lead ingot.", 16, 1, METAL, SYS_RADIUM, "ra_ingot");
@@ -241,7 +237,9 @@ public final class UraniumTechTree {
             bonus("st_terminal", "storage_terminal", "Storage terminal", "Search (@mod, #tag), sort, take and store everything. Built-in 3x3 crafting grid fed by the network.", 12, 5, MACHINE, SYS_RADIUM, "st_drive");
             bonus("st_bus", "import_bus", "Import bus", "Pulls from the block it touches into the network, with filters.", 12, 6, MACHINE, SYS_RADIUM, "st_drive");
             bonus("st_workbench", "cell_workbench", "Cell workbench", "Partition a cell, add equal distribution or overflow void cards.", 12, 7, MACHINE, SYS_RADIUM, "st_cell");
-            bonus("st_wireless", "wireless_access_point", "Wireless access", "Access point + wireless terminal. Range cards add 16 blocks each.", 13, 5, MACHINE, SYS_RADIUM, "st_terminal");
+            bonus("st_wireless", "wireless_access_point", "Wireless access", "Foot of the wireless relay. Range cards add 16 blocks each. Works alone; masts on top deploy its dish.", 13, 5, MACHINE, SYS_RADIUM, "st_terminal");
+            bonus("st_mast", "relay_mast", "Relay mast", "Two on an access point, or three with base plates: the dish opens, and height no longer counts in the range.", 13, 9, METAL, SYS_RADIUM, "st_wireless");
+            bonus("st_plate", "relay_base", "Relay base plate", "Eight around an access point with three masts. Storage cables connect to it.", 14, 9, METAL, SYS_RADIUM, "st_mast");
             // Autocraft (2026-12-17)
             bonus("st_pattern", "blank_pattern", "Crafting patterns", "Blank patterns hold one crafting recipe once encoded.", 13, 6, MATIERE, SYS_RADIUM, "st_terminal");
             bonus("st_encoder", "pattern_encoder", "Pattern encoder", "Ghost 3x3 grid: press Encode to write the recipe on a blank pattern.", 14, 6, MACHINE, SYS_RADIUM, "st_pattern");
@@ -412,7 +410,7 @@ public final class UraniumTechTree {
             bonus("masked_invitation", "masked_invitation", "Masked invitation", "Use it to leave for Vesper's salon. Everyone in the circle comes along. You get it back if you lose.", 9, 6, NUCLEAIRE, SYS_POLONIUM, "po_ingot");
             kill("vesper", "vesper_spawn_egg", "Vesper", "The Silent Dose, boss of this tier. Call her with a masked invitation and defeat her to unlock the plutonium tier. Watch your dose, and step into the green circles to drink the antidote. Three forms: the ceiling opens for the last one.", 9, 8, NUCLEAIRE, SYS_POLONIUM, "vesper", "masked_invitation");
             bonus("vesper_needle", "vesper_needle", "Vesper's needle", "Dropped by Vesper, one per player. Right click: vanish; your next hit is a backstab.", 8, 10, EQUIPEMENT, SYS_POLONIUM, "vesper");
-            bonus("antidote_charm", "antidote_charm", "Antidote charm", "Dropped by Vesper, one per player. Carry it: no poison, no wither, and radiation slowly leaves you.", 10, 10, EQUIPEMENT, SYS_POLONIUM, "vesper");
+            bonus("antidote_charm", "antidote_charm", "Antidote charm", "Dropped by Vesper, one per player. In its relic slot (H): no poison, no wither, and radiation slowly leaves you.", 10, 10, EQUIPEMENT, SYS_POLONIUM, "vesper");
 
             // =========================================================================
             // 5. SYSTÈME PLUTONIUM (colonnes 12..23, rangées 7..14)
@@ -596,17 +594,17 @@ public final class UraniumTechTree {
             bonus("ar_revolver", "half_life_revolver", "Half-Life revolver", "Six heavy rounds.", 13, 11, EQUIPEMENT, SYS_RADIUM, "gate_radium");
             bonus("ar_plasma", "radium_plasma_pistol", "Radium plasma pistol", "Burns the target and makes it glow.", 14, 11, EQUIPEMENT, SYS_RADIUM, "gate_radium");
             // materiaux des mini-boss du Wasteland, puis l'arme et l'accessoire qu'ils permettent
-            bonus("mn_rotor", "warden_rotor", "Warden rotor", "Dropped by the Turbine Warden (Coolant Marsh, Dead City). Hit it from behind, or when its rotor stalls.", 2, 11, MATIERE, SYS_RADIUM, "portal");
+            bonus("mn_rotor", "warden_rotor", "Warden rotor", "Dropped by the Turbine Warden (Coolant Marsh, Dead City). Hit it from behind, or when its rotor stalls. Relic: 12% faster.", 2, 11, MATIERE, SYS_RADIUM, "portal");
             bonus("ar_cyclone", "cyclone_lmg", "Cyclone LMG", "Every round pushes the target back.", 3, 11, EQUIPEMENT, SYS_RADIUM, "mn_rotor");
-            bonus("mn_dosimeter", "resonant_dosimeter", "Resonant dosimeter", "Dropped by the Dosimetrist (Nuclear Winter, Red Forest): do not move when it pulses. Sneak with it to see every creature nearby.", 2, 12, EQUIPEMENT, SYS_RADIUM, "portal");
+            bonus("mn_dosimeter", "resonant_dosimeter", "Resonant dosimeter", "Dropped by the Dosimetrist (Nuclear Winter, Red Forest): do not move when it pulses. Relic: sneak to see every creature nearby.", 2, 12, EQUIPEMENT, SYS_RADIUM, "portal");
             bonus("ar_whisper", "whisper_carbine", "Whisper carbine", "Almost silent. Double damage on a creature that has not seen you.", 3, 12, EQUIPEMENT, SYS_RADIUM, "mn_dosimeter");
-            bonus("mn_lens", "vitrified_lens", "Vitrified lens", "Dropped by the Glass Widow (Trinitite Desert). Break her plates up close before you shoot.", 2, 13, MATIERE, SYS_RADIUM, "portal");
+            bonus("mn_lens", "vitrified_lens", "Vitrified lens", "Dropped by the Glass Widow (Trinitite Desert). Break her plates up close before you shoot. Relic: guns hit 12% harder.", 2, 13, MATIERE, SYS_RADIUM, "portal");
             bonus("ar_prism", "prism_rifle", "Prism rifle", "The beam splits towards three other creatures.", 3, 13, EQUIPEMENT, SYS_RADIUM, "mn_lens");
             bonus("at_vitrified", "vitrified_optic", "Vitrified optic", "Attachment, optic. Whatever you aim at glows, even behind a wall.", 4, 13, EQUIPEMENT, SYS_RADIUM, "mn_lens");
-            bonus("mn_heart", "crucible_heart", "Crucible heart", "Dropped by the Crucible (Corium Badlands). Bring water buckets.", 2, 14, MATIERE, SYS_RADIUM, "portal");
+            bonus("mn_heart", "crucible_heart", "Crucible heart", "Dropped by the Crucible (Corium Badlands). Bring water buckets. Relic: attackers burn.", 2, 14, MATIERE, SYS_RADIUM, "portal");
             bonus("ar_slag", "slagthrower", "Slagthrower", "Pours molten slag. Short range, burns and slows.", 3, 14, EQUIPEMENT, SYS_RADIUM, "mn_heart");
             bonus("ar_charge", "slag_charge", "Slag charge", "Ammunition of the Slagthrower.", 4, 14, EQUIPEMENT, SYS_RADIUM, "ar_slag");
-            bonus("mn_spore", "matriarch_spore", "Matriarch spore", "Dropped by the Spore Mother (Mutant Grove). Kill her nurses first.", 2, 15, MATIERE, SYS_RADIUM, "portal");
+            bonus("mn_spore", "matriarch_spore", "Matriarch spore", "Dropped by the Spore Mother (Mutant Grove). Kill her nurses first. Relic: 2 hearts, and your hits poison.", 2, 15, MATIERE, SYS_RADIUM, "portal");
             bonus("ar_blight", "blight_launcher", "Blight launcher", "Leaves a poisonous cloud where the spore lands.", 3, 15, EQUIPEMENT, SYS_RADIUM, "mn_spore");
             bonus("ar_spore", "spore_shell", "Spore shell", "Ammunition of the Blight Launcher.", 4, 15, EQUIPEMENT, SYS_RADIUM, "ar_blight");
             bonus("sk_overgrown", "paint_kit_overgrown", "Paint kit: Overgrown", "A finish for any weapon, grown rather than painted.", 5, 15, EQUIPEMENT, SYS_RADIUM, "mn_spore");
@@ -659,6 +657,14 @@ public final class UraniumTechTree {
             bonus("st_overflow", "overflow_card", "Overflow card", "What no longer fits is destroyed.", 11, 10, MATIERE, SYS_RADIUM, "st_workbench");
             bonus("st_range", "range_card", "Range card", "16 more blocks for an access point.", 12, 10, MATIERE, SYS_RADIUM, "st_wireless");
 
+            UraniumFirearms.nodes(); // deuxieme serie d'armes a feu, sous les lames
+            UraniumArsenalTree.nodes(); // armes et boucliers par metal : un pave par metal, en bas de l'arbre
+            // reliques portees (UraniumRelics) : une par boss, touche H
+            bonus("wr_storm", "storm_band", "Storm band", "Relic of Donar. 8% faster, and your melee hits arc to three monsters.", 11, 5, EQUIPEMENT, SYS_THORIUM, "thorium_boss");
+            bonus("wr_visor", "vaelkor_visor", "Vaelkor's visor", "Relic of Vaelkor. 12% less damage taken, and fire no longer hurts.", 12, 12, EQUIPEMENT, SYS_URANIUM, "gate_uranium");
+            bonus("wr_dial", "critical_dial", "Critical dial", "Relic of Rufus. The lower your health, the harder you hit: up to 30% more.", 22, 14, EQUIPEMENT, SYS_PLUTONIUM, "rufus");
+            bonus("wr_feather", "seraph_feather", "Seraph feather", "Relic of Uriel. No fall damage, and your wounds close when nothing hits you.", 26, 12, EQUIPEMENT, SYS_PLUTONIUM, "uriel");
+            bonus("wr_ember", "first_ember", "The first ember", "Relic of Ylem. 5 hearts, 10% damage, and the percentages of your other relics count half as much again.", 30, 12, EQUIPEMENT, SYS_PLUTONIUM, "ylem");
             bonus("rl_coil", "thunder_coil", "Thunder coil", "Dropped by Donar, 3 per player. For fusion magnets and heavy engines.", 11, 3, MATIERE, SYS_THORIUM, "thorium_boss");
             bonus("rl_plate", "knight_plate", "Meltdown plate", "Dropped by Vaelkor, 4 per player. Armor of the fighting vehicles.", 12, 10, MATIERE, SYS_URANIUM, "gate_uranium");
             bonus("rl_escapement", "eternal_escapement", "Eternal escapement", "Dropped by Orlogar, 2 per player. For turrets, aircraft and wormholes.", 15, 3, MATIERE, SYS_RADIUM, "gate_radium");
@@ -688,6 +694,22 @@ public final class UraniumTechTree {
             bonus("ve_kestrel", "ash_kestrel", "Ash Kestrel", "Biplane, 2 seats. Forward for the throttle, look up to climb, down to dive. Needs about 40 blocks of runway.", 1, 25, EQUIPEMENT, SYS_POLONIUM, "rl_escapement", "ve_runner");
             bonus("ve_mule", "fallout_mule", "Fallout Mule", "Cargo plane, 6 seats, 27 slots. Needs a longer runway.", 2, 25, EQUIPEMENT, SYS_POLONIUM, "ve_kestrel");
             bonus("ve_breaker", "breaker_tank", "Breaker medium tank", "Slow and very thick. Its shells hurt almost twice as much.", 23, 18, EQUIPEMENT, SYS_PLUTONIUM, "pu_ingot", "ve_isotope", "rl_coil");
+            bonus("ve_fa_ash_jackal", "ash_jackal", "Ash Jackal", "Light 4x4, 4 seats, 27 slots. Goes twice as far on a tank.", 3, 23, EQUIPEMENT, SYS_PLASTICS, "ve_runner");
+            bonus("ve_fa_scrap_technical", "scrap_technical", "Scrap Technical", "Pickup with a machine gun in the bed: one drives, one shoots. Press N to change seat.", 3, 24, EQUIPEMENT, SYS_PLASTICS, "ve_runner", "ar_receiver");
+            bonus("ve_fa_sludge_tanker", "sludge_tanker", "Sludge Tanker", "Holds four tanks of fuel, and fills the vehicles parked next to it.", 4, 23, EQUIPEMENT, SYS_PLASTICS, "ve_hauler", "ve_jerrycan");
+            bonus("ve_fa_gamma_scout", "gamma_scout", "Gamma Scout", "Fast armored scout, 20 mm autocannon. Armor is thick in front and thin behind.", 4, 24, EQUIPEMENT, SYS_PLASTICS, "ve_badger", "ar_optics");
+            bonus("ve_fa_roentgen_carrier", "roentgen_carrier", "Roentgen Carrier", "Eight wheels, 8 seats, 27 slots, 12.7 machine gun. The crew is sheltered.", 5, 24, EQUIPEMENT, SYS_PLASTICS, "ve_badger");
+            bonus("ve_fa_rad_skiff", "rad_skiff", "Rad Skiff", "The fastest boat, 72 km/h, 2 seats. No armor at all.", 3, 25, EQUIPEMENT, SYS_PLASTICS, "ve_barge");
+            bonus("ve_fa_fallout_hover", "fallout_hover", "Fallout Hovercraft", "Crosses water, marsh and flat ground. It drifts in turns.", 4, 25, EQUIPEMENT, SYS_PLASTICS, "ve_barge");
+            bonus("ve_fa_marsh_lander", "marsh_lander", "Marsh Lander", "Beaches itself and drops its ramp. 9 seats, 54 slots.", 5, 25, EQUIPEMENT, SYS_PLASTICS, "ve_barge");
+            bonus("ve_fa_trinitite_ifv", "trinitite_ifv", "Trinitite IFV", "Tracked, 6 seats, autocannon and rockets. Press B to change ammo.", 12, 23, EQUIPEMENT, SYS_RADIUM, "ra_ingot", "ve_fa_gamma_scout");
+            bonus("ve_fa_hail_spitter", "hail_spitter", "Hail Spitter", "Anti-air tank: its shells burst near anything that flies.", 13, 23, EQUIPEMENT, SYS_RADIUM, "ra_ingot", "ve_fa_gamma_scout");
+            bonus("ve_fa_iodine_gunboat", "iodine_gunboat", "Iodine Gunboat", "Tank gun and heavy machine gun, 5 seats. The gunner sits in the bow.", 12, 24, EQUIPEMENT, SYS_RADIUM, "ra_ingot", "ve_cutter");
+            bonus("ve_fa_glow_hornet", "glow_hornet", "Glow Hornet", "Scout helicopter, 3 seats. Jump climbs, Sprint goes down. No runway needed.", 13, 24, EQUIPEMENT, SYS_RADIUM, "ra_ingot", "ve_runner");
+            bonus("ve_fa_mortar_mole", "mortar_mole", "Mortar Mole", "Tank destroyer. The gun is fixed: turn the hull to aim. Nearly immune from the front.", 3, 23, EQUIPEMENT, SYS_POLONIUM, "po_ingot", "ve_isotope");
+            bonus("ve_fa_cinder_wasp", "cinder_wasp", "Cinder Wasp", "Attack helicopter: chin autocannon and rocket pods. Left click fires.", 3, 25, EQUIPEMENT, SYS_POLONIUM, "po_ingot", "ve_fa_glow_hornet");
+            bonus("ve_fa_cherenkov_heavy", "cherenkov_heavy", "Cherenkov Heavy Tank", "The heaviest tank, with its own reactor: two fuel rods fill it.", 24, 18, EQUIPEMENT, SYS_PLUTONIUM, "pu_component", "ve_breaker");
+            bonus("ve_fa_thorn_drifter", "thorn_drifter", "Thorn Drifter", "Tilt-rotor transport: takes off straight up, flies like a plane. 8 seats, 54 slots.", 25, 18, EQUIPEMENT, SYS_PLUTONIUM, "pu_component", "ve_mule");
 
             bonus("fd_glowfin", "raw_glowfin", "Raw glowfin", "Schools of them swim in the oceans. Night vision, 15 seconds.", 0, 11, MATIERE, SYS_METALS, "start");
             bonus("fd_grilled", "grilled_glowfin", "Grilled glowfin", "Night vision, 2 minutes.", 1, 11, MATIERE, SYS_METALS, "fd_glowfin");
@@ -823,19 +845,19 @@ public final class UraniumTechTree {
             mob("sludge_turtle", "Sludge Turtle", "sludge_turtle_spawn_egg", "Waters of the Wasteland. Peaceful. Hit once, it hides, and almost nothing hurts it.",
                     drop("minecraft:turtle_scute", 1, 2, 100), drop("lingotdeplomb", 1, 3, 60), drop("coolant_reed", 1, 2, 60));
             mob("vaelkor", "Vaelkor", "vaelkor_spawn_egg", "Boss, opens plastics. Called with a meltdown sigil.",
-                    drop("vaelkor_greatsword", 1, 1, 100), drop("disc_vaelkor", 1, 1, 100), drop("enricheduranium", 8, 8, 100), drop("fuelrod", 2, 2, 100), drop("vaelkor_essence", 1, 1, 100), drop("knight_plate", 4, 4, 100));
+                    drop("vaelkor_greatsword", 1, 1, 100), drop("disc_vaelkor", 1, 1, 100), drop("enricheduranium", 8, 8, 100), drop("fuelrod", 2, 2, 100), drop("vaelkor_essence", 1, 1, 100), drop("knight_plate", 4, 4, 100), drop("vaelkor_visor", 1, 1, 100));
             mob("thoriumboss", "Donar", "thoriumboss_spawn_egg", "Boss, opens uranium. Called with a fusion beacon.",
-                    drop("donar_hammer", 1, 1, 100), drop("disc_donar", 1, 1, 100), drop("enricheduranium", 4, 4, 100), drop("donar_essence", 1, 1, 100), drop("thunder_coil", 3, 3, 100));
+                    drop("donar_hammer", 1, 1, 100), drop("disc_donar", 1, 1, 100), drop("enricheduranium", 4, 4, 100), drop("donar_essence", 1, 1, 100), drop("thunder_coil", 3, 3, 100), drop("storm_band", 1, 1, 100));
             mob("orlogar", "Orlogar", "orlogar_spawn_egg", "Boss, opens polonium. Called with a winding key.",
                     drop("minute_hand", 1, 1, 100), drop("disc_orlogar", 1, 1, 100), drop("stopped_watch", 1, 1, 100), drop("orlogar_essence", 1, 1, 100), drop("eternal_escapement", 2, 2, 100));
             mob("vesper", "Vesper", "vesper_spawn_egg", "Boss, opens plutonium. Called with a masked invitation.",
                     drop("vesper_needle", 1, 1, 100), drop("disc_vesper", 1, 1, 100), drop("antidote_charm", 1, 1, 100), drop("poloniumingot", 6, 6, 100), drop("vesper_essence", 1, 1, 100), drop("silent_extract", 3, 3, 100));
             mob("demon_core", "Rufus, the Demon Core", "demon_core_spawn_egg", "Boss, opens fusion. Sleeps in Ground Zero, reached with a critical assembly.",
-                    drop("slotin_screwdriver", 1, 1, 100), drop("disc_rufus", 1, 1, 100), drop("sleeping_core", 1, 1, 100), drop("trinitite", 8, 8, 100), drop("plutoniumcore", 4, 4, 100), drop("enricheduranium", 24, 24, 100), drop("rufus_essence", 1, 1, 100), drop("critical_shard", 3, 3, 100));
+                    drop("slotin_screwdriver", 1, 1, 100), drop("disc_rufus", 1, 1, 100), drop("sleeping_core", 1, 1, 100), drop("trinitite", 8, 8, 100), drop("plutoniumcore", 4, 4, 100), drop("enricheduranium", 24, 24, 100), drop("rufus_essence", 1, 1, 100), drop("critical_shard", 3, 3, 100), drop("critical_dial", 1, 1, 100));
             mob("uriel", "Uriel, the First Light", "uriel_spawn_egg", "Boss. Waits in the Empyrean, reached with a Halo of Trinity.",
-                    drop("fiat_lux", 1, 1, 100), drop("disc_uriel", 1, 1, 100), drop("wings_of_uriel", 1, 1, 100), drop("trinitite", 16, 16, 100), drop("plutoniumcore", 2, 2, 100), drop("uriel_essence", 1, 1, 100), drop("first_light_prism", 2, 2, 100));
+                    drop("fiat_lux", 1, 1, 100), drop("disc_uriel", 1, 1, 100), drop("wings_of_uriel", 1, 1, 100), drop("trinitite", 16, 16, 100), drop("plutoniumcore", 2, 2, 100), drop("uriel_essence", 1, 1, 100), drop("first_light_prism", 2, 2, 100), drop("seraph_feather", 1, 1, 100));
             mob("ylem", "Ylem, the First Matter", "ylem_spawn_egg", "Ultimate boss. Born in the Temple of the First Second, from a singularity seed.",
-                    drop("axis_blade", 1, 1, 60), drop("axis_scythe", 1, 1, 30), drop("axis_dawn", 1, 1, 10), drop("ylem_trophy", 1, 1, 100), drop("black_hole", 1, 1, 100), drop("disc_ylem", 1, 1, 100), drop("primordial_quintessence", 1, 1, 100), drop("plutoniumcore", 8, 8, 100), drop("enricheduranium", 32, 32, 100));
+                    drop("axis_blade", 1, 1, 60), drop("axis_scythe", 1, 1, 30), drop("axis_dawn", 1, 1, 10), drop("ylem_trophy", 1, 1, 100), drop("black_hole", 1, 1, 100), drop("first_ember", 1, 1, 100), drop("disc_ylem", 1, 1, 100), drop("primordial_quintessence", 1, 1, 100), drop("plutoniumcore", 8, 8, 100), drop("enricheduranium", 32, 32, 100));
             MOBS.sort(java.util.Comparator.comparingInt(TechTree::rank));
         }
 
@@ -868,7 +890,7 @@ public final class UraniumTechTree {
         }
 
         // Noeud bonus sans combat : se debloque comme un noeud normal, mais n'est pas requis pour finir son systeme.
-        private static void bonus(String id, String item, String title, String desc, int col, int row, Category cat, TechSystem sys, String... parents) {
+        static void bonus(String id, String item, String title, String desc, int col, int row, Category cat, TechSystem sys, String... parents) {
             BY_ID.put(id, new TechNode(id, item, title, desc, col + off(sys), row, cat, sys, List.of(parents), false, null, true));
         }
 
@@ -908,7 +930,7 @@ public final class UraniumTechTree {
             Map<String, TechNode> m = byItem;
             if (m == null) {
                 m = new HashMap<>();
-                for (TechNode n : BY_ID.values()) if (!n.auto() && n.system() != SYS_BASE) m.putIfAbsent(full(n.itemId()), n);
+                for (TechNode n : BY_ID.values()) if (!n.auto()) m.putIfAbsent(full(n.itemId()), n);
                 byItem = m;
             }
             return m.get(full(itemId));
@@ -921,21 +943,6 @@ public final class UraniumTechTree {
             RecipeIndex.load();
             List<Recipe> j = RecipeIndex.BY_NODE.get(nodeId);
             if (j != null) l.addAll(j);
-            return l;
-        }
-
-        /** Le noeud d'un objet, sinon sa famille s'il vient du jeu de base. */
-        public static TechNode homeOf(String itemId) {
-            TechNode n = nodeOfItem(itemId);
-            return n != null ? n : BY_ID.get(UraniumBaseTree.of(full(itemId)));
-        }
-
-        /** Objets fabriques d'une famille, dans l'ordre des noms. */
-        static List<String> members(String family) {
-            RecipeIndex.load();
-            List<String> l = new ArrayList<>();
-            for (String id : RecipeIndex.BY_ITEM.keySet()) if (family.equals(UraniumBaseTree.of(id))) l.add(id);
-            java.util.Collections.sort(l);
             return l;
         }
 
@@ -1046,6 +1053,7 @@ public final class UraniumTechTree {
 
     static final class RecipeIndex {
         static final String[] RECIPE_FILES = {
+                "ash_jackal_recipe", "scrap_technical_recipe", "sludge_tanker_recipe", "gamma_scout_recipe", "roentgen_carrier_recipe", "rad_skiff_recipe", "fallout_hover_recipe", "marsh_lander_recipe", "trinitite_ifv_recipe", "hail_spitter_recipe", "iodine_gunboat_recipe", "glow_hornet_recipe", "mortar_mole_recipe", "cinder_wasp_recipe", "cherenkov_heavy_recipe", "thorn_drifter_recipe",
             "iodine_tablets_recipe", "dosimeter_recipe",
             "gunsmith_bench_recipe", "industrial_casing_recipe", "machine_port_recipe", "decay_core_recipe", "cascade_rotor_recipe",
             "arc_electrode_recipe", "vault_controller_recipe", "cascade_controller_recipe", "foundry_controller_recipe",
@@ -1109,7 +1117,7 @@ public final class UraniumTechTree {
             "jerrycan_recipe", "lead_badger_recipe", "low_voltage_cable_recipe", "mutant_skewer_recipe", "oil_generator_recipe",
             "pocket_wormhole_recipe", "rust_barge_recipe", "seared_fillet_smelting", "seared_fillet_smoking", "silent_syrup_recipe",
             "tank_shell_recipe", "uplink_pylon_recipe", "vehicle_wheel_recipe",
-            "wasteland_stew_recipe", "yellowcake_slice_recipe", "lead_ingot_smelting", "lead_ingot_blasting", "silicon_blasting", "engravingtool_recipe", "engravedsilicon_recipe", "wasteland_igniter_recipe"
+            "wasteland_stew_recipe", "yellowcake_slice_recipe", "relay_mast_recipe", "relay_base_recipe", "lead_ingot_smelting", "lead_ingot_blasting", "silicon_blasting", "engravingtool_recipe", "engravedsilicon_recipe", "wasteland_igniter_recipe"
         };
 
         private static final Map<String, String> TAG_REP = Map.ofEntries(
@@ -1133,13 +1141,9 @@ public final class UraniumTechTree {
         static synchronized void load() {
             if (loaded) return;
             loaded = true;
-            // un objet du jeu de base mene a sa famille
-            Map<String, String> itemToNode = new HashMap<>() {
-                @Override public String get(Object id) { String n = super.get(id); return n != null ? n : UraniumBaseTree.of((String) id); }
-            };
-            for (TechNode n : TechTree.BY_ID.values()) if (!n.auto() && n.system() != TechTree.SYS_BASE) itemToNode.put(TechTree.full(n.itemId()), n.id());
-            if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) Vanilla.load(itemToNode);
-            for (String f : RECIPE_FILES) {
+            Map<String, String> itemToNode = new HashMap<>();
+            for (TechNode n : TechTree.BY_ID.values()) if (!n.auto()) itemToNode.put(TechTree.full(n.itemId()), n.id());
+            for (String[] l : new String[][] { RECIPE_FILES, UraniumArsenalTree.RECIPES }) for (String f : l) {
                 try {
                     parseRecipe(Json.parse(read("data/" + TechTree.MODID + "/recipe/" + f + ".json")), itemToNode);
                 } catch (RuntimeException ignored) {}
@@ -1164,18 +1168,6 @@ public final class UraniumTechTree {
                         USED_IN.computeIfAbsent(ore.id(), k -> new LinkedHashSet<>()).add(nid);
                     }
                 } catch (RuntimeException ignored) {}
-            }
-        }
-
-        /** Toutes les recettes du jeu, lues dans ses propres fichiers : rien n'est recopie dans le mod. Client seulement. */
-        private static final class Vanilla {
-            static void load(Map<String, String> itemToNode) {
-                var pack = Minecraft.getInstance().getVanillaPackResources();
-                pack.listResources(net.minecraft.server.packs.PackType.SERVER_DATA, "minecraft", "recipe", (id, file) -> {
-                    try (InputStream in = file.get()) {
-                        parseRecipe(Json.parse(new String(in.readAllBytes(), StandardCharsets.UTF_8)), itemToNode);
-                    } catch (IOException | RuntimeException ignored) {}
-                });
             }
         }
 
@@ -1230,8 +1222,7 @@ public final class UraniumTechTree {
             if (r == null) return;
             String type = Json.str(r.get("type"));
             type = type == null ? "" : type.substring(type.indexOf(':') + 1);
-            // un motif d'armure ne change pas l'objet : on range la recette avec son modele de forge
-            String[] res = result(type.equals("smithing_trim") ? r.get("template") : r.get("result"));
+            String[] res = result(r.get("result"));
             if (res == null) return;
             String nodeId = itemToNode.get(res[0]);
             Item resultItem = TechTree.resolve(res[0]);
@@ -1297,17 +1288,6 @@ public final class UraniumTechTree {
                     String id = ingredient(r.get(k));
                     if (id != null) tot.merge(id, 1, Integer::sum);
                 }
-            } else if (type.startsWith("crafting_") || type.equals("smithing_trim")) {
-                // recettes speciales (teinture, copie, feux d'artifice, motifs) : leurs ingredients sont des champs a part
-                boolean trim = type.equals("smithing_trim");
-                station = trim ? "Smithing table" : "Crafting table";
-                stationItem = trim ? "minecraft:smithing_table" : "minecraft:crafting_table";
-                note = trim ? "Adds a pattern to any armor piece." : "Special recipe: put the ingredients anywhere in the grid.";
-                for (String k : new String[] { "input", "target", "base", "source", "map", "banner", "template", "material", "addition", "dye", "fuel", "shell", "star", "back", "front", "left", "right" }) {
-                    String id = ingredient(r.get(k));
-                    if (id != null) tot.merge(id, 1, Integer::sum);
-                }
-                if (tot.isEmpty()) return;
             } else {
                 return;
             }
@@ -1523,7 +1503,7 @@ public final class UraniumTechTree {
 
         // true si le noeud est deja decouvert, ou si son systeme est ouvert et tous ses parents sont decouverts
         public static boolean canUse(Set<String> have, TechNode n) {
-            if (n == null || n.auto() || have.contains(n.id()) || n.system() == TechTree.SYS_BASE) return true;
+            if (n == null || n.auto() || have.contains(n.id())) return true;
             if (!systemOpen(have, n.system())) return false;
             for (String p : n.parents()) if (!have.contains(p)) return false;
             return true;
@@ -1565,7 +1545,10 @@ public final class UraniumTechTree {
         public static final class GameBus {
             @SubscribeEvent
             public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
-                if (e.getEntity() instanceof ServerPlayer sp) sync(sp);
+                if (!(e.getEntity() instanceof ServerPlayer sp)) return;
+                Set<String> have = new LinkedHashSet<>(sp.getData(UNLOCKED));
+                if (have.removeIf(id -> id.startsWith("vb_"))) sp.setData(UNLOCKED, have); // familles vanilla, retirees de l'arbre
+                sync(sp);
             }
 
             // /uranium unlockall <joueurs> : tout l'arbre decouvert (donc toutes les machines et tous les crafts utilisables).
@@ -1659,13 +1642,8 @@ public final class UraniumTechTree {
                 if (!(e.getEntity() instanceof ServerPlayer sp) || sp.tickCount % 20 != 0) return;
                 Set<String> have = new LinkedHashSet<>(sp.getData(UNLOCKED));
                 boolean changed = false;
-                for (int i = 0; i < sp.getInventory().getContainerSize(); i++) {
-                    ItemStack st = sp.getInventory().getItem(i);
-                    String family = st.isEmpty() ? null : UraniumBaseTree.of(BuiltInRegistries.ITEM.getKey(st.getItem()).toString());
-                    if (family != null && have.add(family)) changed = true;
-                }
                 for (TechNode n : TechTree.BY_ID.values()) {
-                    if (have.contains(n.id()) || n.system() == TechTree.SYS_BASE) continue;
+                    if (have.contains(n.id())) continue;
                     Item it = TechTree.resolve(TechTree.PROOF.getOrDefault(n.id(), n.itemId()));
                     if (n.kill() == null && canUse(have, n) && (n.auto() || (it != null && sp.getInventory().contains(st -> st.is(it))))) {
                         have.add(n.id());
@@ -1694,6 +1672,14 @@ public final class UraniumTechTree {
         private TechTreeCommon() {}
     }
 
+    /** Plan de montage (UraniumBlueprints) d'un noeud : son controleur, ou une piece de la structure. */
+    static boolean hasPlan(TechNode n) { return n != null && !UraniumBlueprints.of(n.itemId()).isEmpty(); }
+
+    static void openPlan(Screen parent, TechNode n) {
+        List<UraniumBlueprints.Plan> p = UraniumBlueprints.of(n.itemId());
+        if (!p.isEmpty()) Minecraft.getInstance().setScreen(new PonderScreen(parent, TechTree.BY_ID.get(p.getFirst().node()), p, 0, 0));
+    }
+
     public static final class TechTreeClient {
         // Touche configurable dans MCreator : element Techtreekey (categorie Inventaire, K par defaut).
         static final KeyMapping KEY = UraniumModKeyMappings.TECHTREEKEY;
@@ -1712,7 +1698,7 @@ public final class UraniumTechTree {
             return Component.literal((flash ? "§e" : "§a") + "\u2622");
         }
 
-        private static int[] anchor(Screen s) {
+        static int[] anchor(Screen s) {
             if (s instanceof CreativeModeInventoryScreen) {
                 return new int[] { (s.width - 195) / 2 - 24, (s.height - 136) / 2 + 4 };
             }
@@ -2031,7 +2017,7 @@ public final class UraniumTechTree {
             }
             if (active != null) return active;
             if (any != null) return any;
-            for (TechNode n : TechTree.BY_ID.values()) if (available(n) && n.system() != TechTree.SYS_BASE) return n;
+            for (TechNode n : TechTree.BY_ID.values()) if (available(n)) return n;
             return null;
         }
 
@@ -2284,7 +2270,7 @@ public final class UraniumTechTree {
 
         // N'affiche que ce qui est déjà débloqué ou directement accessible ensuite (pas la suite après)
         private static boolean isRevealed(TechNode n) {
-            return unlocked(n) || available(n) || n.system() == TechTree.SYS_BASE;
+            return unlocked(n) || available(n);
         }
 
         // Brouillard de guerre : uniquement la frontiere directe, pas tout le systeme.
@@ -2645,6 +2631,7 @@ public final class UraniumTechTree {
                 else if (d <= cats.size()) { filter = cats.get(d - 1); frameFilter(); }
                 return true;
             }
+            if (k == InputConstants.KEY_G && shown != null && isRevealed(shown) && hasPlan(shown)) { openPlan(this, shown); return true; }
             // P : guide anime pour les machines, sinon la fiche de fabrication.
             if (k == InputConstants.KEY_P && shown != null && isRevealed(shown)) {
                 if (PonderScreen.hasPonder(shown)) openPonder(shown); else openCraft(shown.itemId());
@@ -2745,7 +2732,7 @@ public final class UraniumTechTree {
             }
         }
 
-        private static final String[] BG_BLOCKS = { "oak_planks", "stone_bricks", "deepslate_tiles", "polished_blackstone_bricks", "smooth_basalt", "mud_bricks", "tuff_bricks", "nether_bricks" };
+        private static final String[] BG_BLOCKS = { "stone_bricks", "deepslate_tiles", "polished_blackstone_bricks", "smooth_basalt", "mud_bricks", "tuff_bricks", "nether_bricks" };
         private final Map<String, Identifier> bgIds = new HashMap<>();
 
         private Identifier bgTexture() {
@@ -2944,7 +2931,7 @@ public final class UraniumTechTree {
                 }
                 for (String pid : n.parents()) {
                     TechNode p = TechTree.BY_ID.get(pid);
-                    if (p == null || !isVisible(p)) continue;
+                    if (p == null || !isVisible(p) || pid.startsWith("ws_") || n.id().startsWith("fa_") && !n.id().equals(selected == null ? null : selected.id())) continue; // paves d'armes : pas de fils, sauf vers le noeud choisi
                     // Lien long venant d'un autre systeme (2026-12-17) : il traversait tout l'arbre et frolait les autres lignes.
                     // On dessine seulement un court talon avec l'icone du parent ; la ligne complete revient quand le chemin est selectionne.
                     if (farLink(p, n) && !(selected != null && path.contains(n.id()) && path.contains(pid))) {
@@ -3109,7 +3096,7 @@ public final class UraniumTechTree {
                 g.outline(x - 1, y - 1, BOX + 2, BOX + 2,
                         Draw.alpha(0xFFFFFFFF, Math.max(an.hover, an.sel) * 0.75f * al));
             }
-            if ((n.bonus() || n.kill() != null) && n.system() != TechTree.SYS_BASE) {
+            if (n.bonus() || n.kill() != null) {
                 boolean gate = n.kill() != null && !n.bonus(); // boss a vaincre pour ouvrir la suite
                 String b = gate ? "BOSS GATE" : n.kill() != null ? "BOSS" : "BONUS";
                 Draw.text(g, font, b, x + BOX / 2 - font.width(b) / 2, y - 10, Draw.alpha(gate && !un ? 0xFFFF6A5A : GOLD, al), true);
@@ -3138,17 +3125,39 @@ public final class UraniumTechTree {
             });
         }
 
+        private final float[] spot = new float[2];
+
         private void drawFx(GuiGraphicsExtractor g) {
-            // Une seule onde courte au deverrouillage, pas de particules permanentes.
+            // Au deverrouillage : la lumiere court depuis les parents, puis une onde et des eclats. Pas de particules permanentes.
             for (TechNode n : TechTree.BY_ID.values()) {
                 Anim a = anims.get(n.id());
                 if (a == null) continue;
                 float t = time - a.unlock;
-                if (t < 0f || t > 0.8f) continue;
+                if (t < 0f || t > 1.5f) continue;
                 int cx = nx(n) + BOX / 2, cy = ny(n) + BOX / 2;
-                float u = t / 0.8f;
-                int r = Math.round(BOX / 2f + 5f + 28f * Draw.easeOut(u));
-                Draw.ring(g, cx, cy, r, Draw.alpha(n.color(), (1f - u) * 0.55f));
+                if (t < 0.5f) for (String pid : n.parents()) {
+                    TechNode p = TechTree.BY_ID.get(pid);
+                    if (p == null || !isVisible(p) || farLink(p, n)) continue;
+                    Route w = new Route(nx(p) + BOX, ny(p) + BOX / 2, nx(n), ny(n) + BOX / 2);
+                    for (int k = 0; k < 6; k++) { // comete : tete claire, queue qui s'efface
+                        float q = Draw.easeOut(t / 0.5f) - k * 0.045f;
+                        if (q <= 0f) break;
+                        w.at(q * w.len, spot);
+                        int s = Math.max(1, 4 - k / 2);
+                        Draw.rect(g, Math.round(spot[0]) - s, Math.round(spot[1]) - s, Math.round(spot[0]) + s, Math.round(spot[1]) + s, Draw.alpha(k == 0 ? 0xFFFFFFFF : n.color(), 1f - k * 0.16f));
+                    }
+                    continue;
+                }
+                float u = Draw.clamp((t - 0.35f) / 0.9f), glow = (1f - u) * 0.5f;
+                if (u <= 0f) continue;
+                for (int k = 3; k > 0; k--) Draw.round(g, cx - BOX / 2 - k * 4, cy - BOX / 2 - k * 4, cx + BOX / 2 + k * 4, cy + BOX / 2 + k * 4, Draw.alpha(n.color(), glow * 0.22f));
+                Draw.ring(g, cx, cy, Math.round(BOX / 2f + 5f + 34f * Draw.easeOut(u)), Draw.alpha(n.color(), (1f - u) * 0.6f));
+                for (int k = 0; k < 12; k++) {
+                    double an = k * Math.PI / 6 + n.col();
+                    float d = BOX * 0.6f + (26f + 12f * (k % 3)) * Draw.easeOut(u);
+                    int px = cx + (int) Math.round(Math.cos(an) * d), pz = cy + (int) Math.round(Math.sin(an) * d + 10f * u * u), s = u < 0.5f ? 2 : 1;
+                    Draw.rect(g, px - s, pz - s, px + s, pz + s, Draw.alpha(k % 2 == 0 ? 0xFFFFFFFF : n.color(), 1f - u));
+                }
             }
 
             if (beacon != null && beaconT > 0f) {
@@ -3166,11 +3175,10 @@ public final class UraniumTechTree {
             Draw.rect(g, 0, HEADER - 2 + off, width, HEADER - 1 + off, Draw.alpha(ambientCol(), 0.55f * open));
             Draw.item(g, stackOf("uranium:enricheduranium"), 12, 7 + off);
             Draw.text(g, font, "Uranium Research", 32, 8 + off, Draw.alpha(TXT, open), true);
-            int sector = activeSystem == null ? 0 : TechTree.SYSTEMS.indexOf(activeSystem);
+            int sector = activeSystem == null ? 0 : TechTree.SYSTEMS.indexOf(activeSystem) + 1;
             String sub;
             if (activeSystem == null) sub = "All tiers, from left to right";
-            else if (activeSystem == TechTree.SYS_BASE) sub = "Every recipe of the base game, by family";
-            else { int[] st = systemStat(activeSystem); sub = "Tier " + sector + " of " + (TechTree.SYSTEMS.size() - 1) + " - " + st[0] + " of " + st[1] + " discovered"; }
+            else { int[] st = systemStat(activeSystem); sub = "Tier " + sector + " of " + TechTree.SYSTEMS.size() + " - " + st[0] + " of " + st[1] + " discovered"; }
             Draw.push(g, 32, 20 + off, 0.5f);
             Draw.text(g, font, sub, 0, 0, Draw.alpha(TXT3, open), false);
             Draw.pop(g);
@@ -3290,7 +3298,7 @@ public final class UraniumTechTree {
                     tabTip.add(Component.literal("All systems"));
                     tabTip.add(Component.literal("§7View revealed nodes across unlocked tiers"));
                 } else {
-                    tabTip.add(Component.literal(sys == TechTree.SYS_BASE ? "Vanilla recipes" : "Tier " + (i - 1) + ": " + sys.label()));
+                    tabTip.add(Component.literal("Tier " + i + ": " + sys.label()));
                     if (sst[1] > 0) tabTip.add(Component.literal("§7Progress: §f" + sst[0] + "/" + sst[1]));
                     if (bst[1] > 0) tabTip.add(Component.literal("§7Bonus: §f" + bst[0] + "/" + bst[1]));
                     if (!sysUnlocked) {
@@ -3322,18 +3330,6 @@ public final class UraniumTechTree {
         }
 
         private int searchX, searchY, searchW, searchSel;
-        private final Map<String, List<String>> familyItems = new HashMap<>();
-        /** Objets sans noeud mais avec une recette : trouvables par leur nom, leur fiche s'ouvre directement. */
-        private static List<TechNode> loose;
-
-        private static List<TechNode> loose() {
-            if (loose != null) return loose;
-            RecipeIndex.load();
-            List<TechNode> l = new ArrayList<>();
-            for (String id : RecipeIndex.BY_ITEM.keySet()) if (TechTree.nodeOfItem(id) == null && TechTree.resolve(id) != null) l.add(new TechNode("item:" + id, id, TechTree.nameOf(id), "", 0, 0, TechTree.MATIERE, TechTree.SYS_BASE, List.of(), false, null, true));
-            l.sort(java.util.Comparator.comparingInt((TechNode n) -> n.title().length()).thenComparing(TechNode::title));
-            return loose = l;
-        }
 
         // Resultats de la recherche : le nom d'abord, puis l'identifiant et le palier.
         private List<TechNode> searchResults() {
@@ -3346,14 +3342,12 @@ public final class UraniumTechTree {
                     String t = n.title().toLowerCase(Locale.ROOT);
                     if (pass == 0 ? t.startsWith(q) : pass == 1 ? t.contains(q) : n.itemId().contains(q) || n.system().label().toLowerCase(Locale.ROOT).startsWith(q)) out.add(n);
                 }
-            for (TechNode n : loose()) if (out.size() < 8 && n.title().toLowerCase(Locale.ROOT).contains(q)) out.add(n);
             return out.size() > 8 ? out.subList(0, 8) : out;
         }
 
         private void pickResult(TechNode n) {
             searchFocused = false;
             searchQuery = "";
-            if (n.id().startsWith("item:")) { openCraft(n.itemId()); return; }
             tZoom = Math.max(tZoom, snap(0.75f));
             focusNode(n);
             beacon = n;
@@ -3516,7 +3510,7 @@ public final class UraniumTechTree {
                     if (sysDone) Draw.rect(g, cx + 3, cy + 3, cx + 6, cy + 6, Draw.alpha(GREEN, open));
                     final TechSystem target = s;
                     hits.add(new Hit(cx, cy, cx + 9, cy + 9, () -> selectSystem(target),
-                            List.of(Component.literal(i == 0 ? "Vanilla recipes" : "Tier " + i + ": " + s.label()),
+                            List.of(Component.literal("Tier " + (i + 1) + ": " + s.label()),
                                     Component.literal("§7Progress: §f" + have + "/" + tot + (bonusOnly ? " (bonus)" : "")),
                                     Component.literal(sysDone ? "§aComplete" : active ? "§eShown now" : "§8Click to show this tier"))));
                     ringsEnd += 13;
@@ -3552,6 +3546,7 @@ public final class UraniumTechTree {
                     ? new String[][] { {"C", "Recipe"}, {"P", PonderScreen.hasPonder(selected) ? "How it works" : "Recipe"}, {"Backspace", "Back"}, {"Esc", "Close"}, {"F", "Search"}, {"N", "Next step"} }
                     : new String[][] { {"F", "Search"}, {"N", "Next step"}, {"O", "Overview"}, {"M", "Mobs"}, {"Wheel", "Zoom"}, {"Esc", "Close"}, {"<- ->", "Tiers"} };
             if (selected != null && !PonderScreen.hasPonder(selected)) hints = new String[][] { hints[0], hints[2], hints[3], hints[4], hints[5] };
+            if (selected != null && hasPlan(selected)) { hints = Arrays.copyOf(hints, hints.length + 1); System.arraycopy(hints, 1, hints, 2, hints.length - 2); hints[1] = new String[] { "G", "How to build" }; }
             int x = 12;
             for (String[] h : hints) {
                 int kw = font.width(h[0]) + 8, lw = font.width(h[1]);
@@ -3631,9 +3626,8 @@ public final class UraniumTechTree {
             py += 32;
 
             if (vis(py, 12)) {
-                boolean vanilla = n.system() == TechTree.SYS_BASE;
-                String st = un ? "UNLOCKED" : vanilla ? "VANILLA" : av ? "NEXT STEP" : "LOCKED";
-                int sc = un ? GREEN : av || vanilla ? GOLD : RED, w = font.width(st) + 10;
+                String st = un ? "UNLOCKED" : av ? "NEXT STEP" : "LOCKED";
+                int sc = un ? GREEN : av ? GOLD : RED, w = font.width(st) + 10;
                 Draw.round(g, pX, py, pX + w, py + 12, Draw.alpha(sc, 0.78f * pA));
                 Draw.round(g, pX + 1, py + 1, pX + w - 1, py + 11, Draw.alpha(Draw.mix(0xFF11161B, sc, 0.16f), pA));
                 Draw.text(g, font, st, pX + 5, py + 2, Draw.alpha(sc, pA), false);
@@ -3643,7 +3637,7 @@ public final class UraniumTechTree {
             py += 15;
 
             // Boutons : fiche de fabrication, guide anime (machines), chemin depuis le debut.
-            boolean known2 = un || av || n.system() == TechTree.SYS_BASE, ponder = PonderScreen.hasPonder(n);
+            boolean known2 = un || av, ponder = PonderScreen.hasPonder(n);
             String[] bl = ponder ? new String[] { "Recipe", "How it works", "Path" } : new String[] { "Recipe", "Path" };
             int gapB = 4, wide = 0;
             for (String b : bl) wide += font.width(b);
@@ -3666,6 +3660,15 @@ public final class UraniumTechTree {
                 bx0 += bw + gapB;
             }
             py += 19;
+            if (hasPlan(n)) {
+                if (vis(py, 14)) {
+                    boolean hv = known2 && mx >= pX && mx < pX + pW && my >= py && my < py + 14;
+                    Draw.button(g, font, "How to build", pX, py, pW, 14, hv, known2 ? pA : pA * 0.45f);
+                    final TechNode fn = n;
+                    if (known2) hits.add(new Hit(pX, py, pX + pW, py + 14, () -> openPlan(this, fn), List.of(Component.literal("How to build (G)"), Component.literal("§8Layer by layer, with every block to craft"))));
+                }
+                py += 19;
+            }
 
             if (vis(py, 1)) Draw.rect(g, pX, py, pX + pW, py + 1, Draw.alpha(PANEL_LINE, pA));
             py += 6;
@@ -3676,20 +3679,8 @@ public final class UraniumTechTree {
             }
             py += 4;
 
-            pSection(g, n, n.system() == TechTree.SYS_BASE ? "CRAFTS" : "HOW TO GET", "");
-            if (n.system() == TechTree.SYS_BASE) {
-                int x = pX;
-                for (String id : familyItems.computeIfAbsent(n.id(), TechTree::members)) {
-                    if (x + 18 > pX + pW) { x = pX; py += 20; }
-                    if (vis(py, 18)) {
-                        boolean hv = mx >= x && mx < x + 18 && my >= py && my < py + 18;
-                        pSlot(g, stackOf(id), x, py, null, hv);
-                        hits.add(new Hit(x, py, x + 18, py + 18, () -> openCraft(id), List.of(Component.literal(TechTree.nameOf(id)), Component.literal("§8Click for its recipes"))));
-                    }
-                    x += 20;
-                }
-                py += 24;
-            } else if (n.auto()) {
+            pSection(g, n, "HOW TO GET", "");
+            if (n.auto()) {
                 pText(g, "Unlocked from the start.", TXT2);
                 py += 12;
             } else if (!un && !av) {
@@ -4527,6 +4518,7 @@ public final class UraniumTechTree {
             int bx = 12 + button(g, history.isEmpty() ? "Close" : "Back", 12, by, 16, mx, my, 1f, this::back, history.isEmpty() ? "Back (Esc)" : "Back to " + TechTree.nameOf(history.peek()) + " (Backspace)") + 4;
             if (node != null) bx += button(g, "Show in tree", bx, by, 16, mx, my, 1f, this::showOnTree, "Find it on the tech tree (T)") + 4;
             if (PonderScreen.hasPonder(node)) bx += button(g, "How it works", bx, by, 16, mx, my, 1f, this::openGuide, "Animated guide (P)") + 4;
+            if (hasPlan(node)) bx += button(g, "How to build", bx, by, 16, mx, my, 1f, () -> openPlan(this, node), "Layer by layer (G)") + 4;
             String hint = "Click an ingredient to open its recipe";
             if (rc != null && bx + font.width(hint) + 20 < width) Draw.text(g, font, hint, width - font.width(hint) - 12, by + 4, TechTreeScreen.TXT3, false);
 
@@ -4690,6 +4682,7 @@ public final class UraniumTechTree {
             if (k == InputConstants.KEY_DOWN) { change(-1); return true; }
             if (k == InputConstants.KEY_S) { scratch = !scratch; scroll = tScroll = 0f; return true; }
             if (k == InputConstants.KEY_P) { openGuide(); return true; }
+            if (k == InputConstants.KEY_G && hasPlan(TechTree.nodeOfItem(item))) { openPlan(this, TechTree.nodeOfItem(item)); return true; }
             if (k == InputConstants.KEY_T && TechTree.nodeOfItem(item) != null) { showOnTree(); return true; }
             return super.keyPressed(e);
         }
@@ -5755,6 +5748,145 @@ public final class UraniumTechTree {
             return s;
         }
 
+        // ---------- plan de montage : la scene est deduite des cases du plan (UraniumBlueprints) ----------
+        /** Etape ou une case est posee : 0 sol, 1 murs, 2 interieur, 3 ports, 4 controleur, 5 toit. */
+        private static int stage(UraniumBlueprints.Plan p, UraniumBlueprints.Cell c) {
+            if (c.role() == UraniumBlueprints.Role.CONTROLLER) return 4;
+            return c.y() == 0 ? 0 : c.y() == p.height() - 1 ? 5 : c.role().port() ? 3 : c.role().wall() ? 1 : 2;
+        }
+
+        private static Scene planScene(UraniumBlueprints.Plan p) {
+            Scene s = new Scene();
+            int top = p.height();
+            String[] head = { "Layer 1, the floor", top > 3 ? "The walls, layers 2 to " + (top - 1) : "The walls, layer 2", "", "", "The controller", "Layer " + top + ", the roof" };
+            for (int st = 0; st < 6; st++) {
+                Map<String, Integer> n = new LinkedHashMap<>();
+                List<UraniumBlueprints.Cell> here = new ArrayList<>();
+                for (UraniumBlueprints.Cell c : p.cells()) if (stage(p, c) == st) { here.add(c); if (!c.id().isEmpty()) n.merge(c.id(), 1, Integer::sum); }
+                if (here.isEmpty()) continue;
+                StringBuilder b = new StringBuilder();
+                for (Map.Entry<String, Integer> e : n.entrySet()) b.append(b.isEmpty() ? "" : ", ").append(e.getValue()).append(" x ").append(TechTree.nameOf(e.getKey()));
+                String text = st == 2 ? p.inside() + (b.isEmpty() ? "" : " " + b + ".") : st == 3 ? p.ports() + " " + b + "." : head[st] + ": " + b + "." + (st == 0 ? " The small blocks show what comes later." : "");
+                UraniumBlueprints.Cell a = here.get(here.size() / 2);
+                s.step(text).at(a.x(), a.y() + 1, a.z());
+                float gap = Math.min(0.08f, 2.4f / here.size());
+                int k = 0;
+                for (UraniumBlueprints.Cell c : here) if (!c.id().isEmpty()) s.put(c.id(), c.x(), c.y() + 1, c.z(), gap * k++);
+            }
+            UraniumBlueprints.Cell main = p.cells().stream().filter(c -> c.role() == UraniumBlueprints.Role.CONTROLLER).findFirst().orElse(p.cells().getFirst());
+            s.step(main.role() == UraniumBlueprints.Role.CONTROLLER ? "Within a second a bell rings: it is complete. If it stays silent, right click the controller: it lists what is missing and marks the first place in orange." : "The structure is complete.").at(main.x(), main.y() + 1, main.z());
+            s.step(p.done()).at(main.x(), main.y() + 1, main.z());
+            for (UraniumBlueprints.Cell c : p.cells()) if (c.role().port()) { // vers l'exterieur, par le cote le plus proche
+                float x = c.x(), y = c.y() + 1, z = c.z(), dx = c.x() == 0 ? -2 : c.x() == p.width() - 1 ? 2 : 0, dz = dx != 0 && c.z() != p.depth() - 1 ? 0 : c.z() == p.depth() - 1 ? 2 : 0;
+                if (dz != 0) dx = 0;
+                if (c.role() == UraniumBlueprints.Role.WATER || c.role() == UraniumBlueprints.Role.STEAM) s.pipe(x + dx, y, z + dz, x, y, z); else if (c.role() == UraniumBlueprints.Role.IN) s.cable(x + dx, y, z + dz, x, y, z); else s.cable(x, y, z, x + dx, y, z + dz);
+            }
+            return s;
+        }
+
+        private float planUp(float ox, float oz, float sin, float cos) {
+            float up = 0;
+            for (UraniumBlueprints.Cell c : plan.cells()) if (mode == 2 || c.y() <= layer + 1) up = Math.max(up, ((float) Math.hypot(c.x() + 0.5f - ox, c.z() + 0.5f - oz) + 0.5f) * sin + (c.y() + 2f) * cos);
+            return up;
+        }
+
+        /** Blocs du plan : pleins s'ils sont poses, minuscules s'ils restent a poser, verre rouge la ou rien ne doit se trouver. */
+        private void planBoxes(List<UraniumPonderPip.Box> boxes) {
+            int last = scene.steps.size() - 1;
+            for (UraniumBlueprints.Cell c : plan.cells()) {
+                if (c.role() == UraniumBlueprints.Role.EMPTY) {
+                    boolean seen = mode == 2 || mode == 1 && c.y() <= layer || mode == 0 && stepIdx >= 1 && stepIdx < last;
+                    float k = 0.34f + 0.05f * (float) Math.sin(time * 4f);
+                    if (seen) boxes.add(mini(Blocks.RED_STAINED_GLASS.defaultBlockState(), c, k));
+                    continue;
+                }
+                BlockState bs = stateOf(c.id());
+                if (bs == null) continue;
+                if (c.role() == UraniumBlueprints.Role.CONTROLLER) bs = UraniumReactor.with(bs, "formed", mode > 0 || stepIdx >= last - 1);
+                if (mode == 0) {
+                    boolean there = false;
+                    for (Obj o : scene.objs) if (o.x == c.x() && o.y == c.y() + 1 && o.z == c.z()) { there = appearT(o) >= 0f; break; }
+                    if (!there) boxes.add(mini(bs, c, 0.24f));
+                } else if (mode == 2 || c.y() <= layer) {
+                    float in = mode == 1 && c.y() == layer ? Draw.easeOut(layerT / 0.35f) : 1f; // la couche choisie se pose
+                    boxes.add(new UraniumPonderPip.Box(bs, c.x(), c.y() + 1 + (1f - in) * 1.2f, c.z(), 1f, 1f, 1f));
+                } else if (c.y() == layer + 1) boxes.add(mini(bs, c, 0.24f));
+            }
+        }
+
+        private static UraniumPonderPip.Box mini(BlockState bs, UraniumBlueprints.Cell c, float k) { return new UraniumPonderPip.Box(bs, c.x() + (1f - k) / 2f, c.y() + 1 + (1f - k) / 2f, c.z() + (1f - k) / 2f, k, k, k); }
+
+        private void setMode(int m) { mode = m; layerT = 0f; }
+        private void setLayer(int l) { layer = Math.max(0, Math.min(plan.height() - 1, l)); layerT = 0f; }
+        private void swap(int newSize) { Minecraft.getInstance().setScreen(new PonderScreen(parent, node, plans, newSize, mode)); }
+
+        /** Colonne de droite des modes « Layers » et « Parts ». */
+        private void drawPlan(GuiGraphicsExtractor g, int mx, int my, float a) {
+            int x = width - 10 - txtW, y = HEAD + 6, w = txtW, bot = height - FOOT - 6;
+            Draw.round(g, x - 1, y - 1, x + w + 1, bot + 1, Draw.alpha(0xFF566877, a));
+            Draw.round(g, x, y, x + w, bot, Draw.alpha(0xFF0E1317, 0.97f * a));
+            int ty = y + 6, ix = x + 7;
+            Map<String, Integer> need = plan.parts(mode == 1 ? layer : -1);
+            List<String> order = new ArrayList<>(plan.parts(-1).keySet());
+            int sum = 0;
+            for (int v : need.values()) sum += v;
+            Draw.text(g, font, mode == 1 ? "Layer " + (layer + 1) + " of " + plan.height() + (layer == 0 ? ", the floor" : layer == plan.height() - 1 ? ", the top" : "") : plan.width() + " x " + plan.height() + " x " + plan.depth() + (plan.size().isEmpty() ? "" : "  -  " + plan.size()), ix, ty, Draw.alpha(TechTreeScreen.TXT, a), true);
+            String blocks = sum + (sum == 1 ? " block" : " blocks");
+            Draw.text(g, font, blocks, x + w - 7 - font.width(blocks), ty, Draw.alpha(ACCENT, a), false);
+            ty += 14;
+            if (mode == 1) { // vue de dessus, la face avant en bas
+                int cell = Math.max(8, Math.min(20, Math.min((w - 14) / plan.width(), (bot - ty - 70) / plan.depth()))), gx = x + (w - cell * plan.width()) / 2;
+                for (UraniumBlueprints.Cell c : plan.cells()) {
+                    if (c.y() != layer) continue;
+                    int cx = gx + (plan.width() - 1 - c.x()) * cell, cy = ty + (plan.depth() - 1 - c.z()) * cell;
+                    boolean hv = mx >= cx && mx < cx + cell && my >= cy && my < cy + cell;
+                    Draw.rect(g, cx, cy, cx + cell - 1, cy + cell - 1, Draw.alpha(hv ? 0xFF2B3A46 : 0xFF182027, a));
+                    Draw.frame(g, cx, cy, cx + cell - 1, cy + cell - 1, 1, Draw.alpha(c.role().color, (c.role().wall() ? 0.35f : 1f) * a));
+                    if (!c.id().isEmpty()) drawItem(g, st(c.id()), cx + (cell - 1) / 2f, cy + (cell - 1) / 2f, (cell - 3) / 16f);
+                    else Draw.text(g, font, "x", cx + cell / 2 - 3, cy + cell / 2 - 5, Draw.alpha(c.role().color, a), false);
+                    zones.add(new Zone(cx, cy, cx + cell, cy + cell, () -> {}, c.id().isEmpty() ? List.of(Component.literal("Leave this block empty")) : List.of(Component.literal(TechTree.nameOf(c.id())), Component.literal("§8" + c.role().label))));
+                }
+                ty += cell * plan.depth() + 3;
+                String f = "FRONT";
+                Draw.text(g, font, f, x + (w - font.width(f)) / 2, ty, Draw.alpha(TechTreeScreen.TXT3, a), false);
+                ty += 13;
+            }
+            for (Map.Entry<String, Integer> e : need.entrySet()) {
+                if (ty + 18 > bot) break;
+                UraniumBlueprints.Role r = plan.role(e.getKey());
+                Item it = TechTree.resolve(e.getKey());
+                int have = it == null || Minecraft.getInstance().player == null ? 0 : Minecraft.getInstance().player.getInventory().countItem(it);
+                boolean hv = mx >= ix && mx < x + w - 4 && my >= ty && my < ty + 18;
+                if (hv) Draw.rect(g, ix - 2, ty, x + w - 5, ty + 18, Draw.alpha(0xFF1D262E, a));
+                Draw.item(g, st(e.getKey()), ix, ty + 1);
+                if (!r.wall()) drawNum(g, ix + 11, ty - 1, order.indexOf(e.getKey()) + 1, r.color, a);
+                String c = mode == 1 ? "x" + e.getValue() : have + "/" + e.getValue();
+                Draw.text(g, font, font.plainSubstrByWidth(TechTree.nameOf(e.getKey()), w - 42 - font.width(c)), ix + 25, ty + 1, Draw.alpha(TechTreeScreen.TXT, a), false);
+                Draw.text(g, font, r.label, ix + 25, ty + 10, Draw.alpha(r.color, 0.85f * a), false);
+                Draw.text(g, font, c, x + w - 8 - font.width(c), ty + 1, Draw.alpha(mode == 1 ? TechTreeScreen.TXT2 : have >= e.getValue() ? TechTreeScreen.GREEN : TechTreeScreen.GOLD, a), false);
+                final String id = e.getKey();
+                zones.add(new Zone(ix - 2, ty, x + w - 5, ty + 18, () -> Minecraft.getInstance().setScreen(new CraftScreen(this, id)), List.of(Component.literal(TechTree.nameOf(id)), Component.literal("§8Click for its recipe"))));
+                ty += 20;
+            }
+            if (mode == 2) {
+                ty += 2;
+                for (String rule : plan.rules()) {
+                    List<String> ls = wrap(rule, w - 24);
+                    if (ty + ls.size() * 10 > bot) break;
+                    Draw.rect(g, ix, ty + 3, ix + 3, ty + 6, Draw.alpha(ACCENT, a));
+                    for (String ln : ls) { Draw.text(g, font, ln, ix + 8, ty, Draw.alpha(TechTreeScreen.TXT2, a), false); ty += 10; }
+                    ty += 3;
+                }
+            }
+            // reperes sur la vue 3D : memes numeros que la liste
+            float[] pp = new float[3];
+            for (UraniumBlueprints.Cell c : plan.cells()) {
+                if (c.role().wall() || c.id().isEmpty() || mode == 1 && c.y() != layer || need.getOrDefault(c.id(), 0) > 8) continue;
+                project(c.x() + 0.5f, c.y() + 1.5f, c.z() + 0.5f, pp);
+                drawNum(g, Math.round(pp[0]) - 5, Math.round(pp[1]) - 5, order.indexOf(c.id()) + 1, c.role().color, a * (0.75f + 0.25f * (float) Math.sin(time * 4f)));
+            }
+        }
+
         private static void along(float[][] p, float t, float[] out) {
             if (p.length == 1) { out[0] = p[0][0]; out[1] = p[0][1]; out[2] = p[0][2]; return; }
             float total = 0f;
@@ -5803,11 +5935,24 @@ public final class UraniumTechTree {
         private final Quaternionf camRot = new Quaternionf();
         private final Vector3f tmpV = new Vector3f();
 
-        public PonderScreen(Screen parent, TechNode node) {
+        // Plan de montage (« How to build ») : null pour un guide « How it works ». mode : 0 etapes, 1 couches, 2 pieces et regles.
+        private final List<UraniumBlueprints.Plan> plans;
+        private final UraniumBlueprints.Plan plan;
+        private final int size;
+        private int mode, layer;
+        private float layerT;
+
+        public PonderScreen(Screen parent, TechNode node) { this(parent, node, List.of(), 0, 0); }
+
+        PonderScreen(Screen parent, TechNode node, List<UraniumBlueprints.Plan> plans, int size, int mode) {
             super(Component.literal("Ponder"));
             this.parent = parent;
             this.node = node;
-            this.scene = sceneFor(node);
+            this.plans = plans;
+            this.size = size;
+            this.mode = mode;
+            this.plan = plans.isEmpty() ? null : plans.get(size);
+            this.scene = plan == null ? sceneFor(node) : planScene(plan);
             // La plateforme et le cadrage suivent la scene etape par etape (avant : tout etait cadre sur la scene finale, donc minuscule).
             ext = new float[Math.max(1, scene.steps.size())][];
             for (int k = 0; k < ext.length; k++) {
@@ -6112,6 +6257,7 @@ public final class UraniumTechTree {
             time += dt;
             sceneT += dt;
             stepT += dt;
+            layerT += dt;
             lastMx = mx;
             lastMy = my;
             zones.clear();
@@ -6121,7 +6267,7 @@ public final class UraniumTechTree {
             }
             float open = openAmount();
             int last = scene.steps.size() - 1;
-            if (auto && stepIdx < last && stepT >= scene.steps.get(stepIdx).dur) { stepIdx++; stepT = 0f; }
+            if (auto && mode == 0 && stepIdx < last && stepT >= scene.steps.get(stepIdx).dur) { stepIdx++; stepT = 0f; }
             yaw += (yawTarget - yaw) * Math.min(1f, dt * 10f);
 
             g.fillGradient(0, 0, width, height,
@@ -6133,8 +6279,8 @@ public final class UraniumTechTree {
             // donc les dimensions "de base" sont bonnes quelle que soit la fenetre ou l'echelle GUI.
             Step curStep = last >= 0 ? scene.steps.get(stepIdx) : null;
             // Colonne de texte des que l'ecran est assez large OU nettement en paysage (GUI scale eleve sur 16:9).
-            sideText = width >= 520 || (width >= 330 && width > height * 1.3f);
-            txtW = sideText ? Math.round(Draw.clamp(width * 0.30f, 150f, 230f)) : 0;
+            sideText = mode > 0 || width >= 520 || (width >= 330 && width > height * 1.3f);
+            txtW = sideText ? Math.round(Draw.clamp(width * (mode > 0 ? 0.36f : 0.30f), 150f, 230f)) : 0;
             if (sideText) capH = 0;
             else {
                 int cw0 = Math.min(width - 32, 420);
@@ -6158,7 +6304,8 @@ public final class UraniumTechTree {
             double pr = Math.toRadians(camPitch);
             float sin = (float) Math.sin(pr), cos = (float) Math.cos(pr), hd = 0.5f * (float) Math.sqrt(cw * cw + cd * cd);
             float ox = (want[0] + want[2] + 1f) / 2f, oz = (want[1] + want[3] + 1f) / 2f, up = hd * sin + cos;
-            for (Obj o : scene.objs) if (o.step <= stepIdx) up = Math.max(up, ((float) Math.hypot(o.x + 0.5f - ox, o.z + 0.5f - oz) + 0.5f) * sin + (o.y + 1f) * cos);
+            if (plan != null) up = Math.max(up, mode == 0 ? (plan.height() + 1.6f) * cos + hd * sin * 0.7f : planUp(ox, oz, sin, cos));
+            if (mode == 0) for (Obj o : scene.objs) if (o.step <= stepIdx) up = Math.max(up, ((float) Math.hypot(o.x + 0.5f - ox, o.z + 0.5f - oz) + 0.5f) * sin + (o.y + 1f) * cos);
             for (Flow f : scene.flows) if (f.step == stepIdx) for (float[] q : f.pts) up = Math.max(up, (float) Math.hypot(q[0] + 0.5f - ox, q[2] + 0.5f - oz) * sin + (q[1] + 1.2f) * cos);
             if (curStep != null) up = Math.max(up, (float) Math.hypot(curStep.ax + 0.5f - ox, curStep.az + 0.5f - oz) * sin + (curStep.ay + 1.55f) * cos);
             fh = fh < 0f ? up : fh + (up - fh) * ck;
@@ -6184,7 +6331,8 @@ public final class UraniumTechTree {
             }
             List<Fl> flat = new ArrayList<>();
             List<float[]> dust = new ArrayList<>();
-            for (Obj o : scene.objs) {
+            if (plan != null) planBoxes(boxes);
+            if (mode == 0) for (Obj o : scene.objs) {
                 float lt = appearT(o);
                 if (lt < 0f) continue;
                 // Chute acceleree (0.32 s) puis petit ecrasement a l'atterrissage (0.3 s) et poussiere.
@@ -6194,10 +6342,11 @@ public final class UraniumTechTree {
                 float hh = 1f - sq, ww = 1f + sq * 0.5f;
                 if (lt > 0.32f && lt < 0.9f) dust.add(new float[] { o.x + 0.5f, o.y, o.z + 0.5f, (lt - 0.32f) / 0.58f });
                 BlockState bs = stateOf(o.key);
+                if (plan != null && bs != null && stepIdx >= last - 1 && o.key.equals(plan.main())) bs = UraniumReactor.with(bs, "formed", true);
                 if (bs != null) boxes.add(new UraniumPonderPip.Box(bs, o.x + (1f - ww) / 2f, o.y + yOff, o.z + (1f - ww) / 2f, ww, hh, ww));
                 else flat.add(new Fl(st(o.key), o.x + 0.5f, o.y + 0.5f + yOff, o.z + 0.5f));
             }
-            for (Cond c : scene.conds) {
+            if (mode == 0) for (Cond c : scene.conds) {
                 if (c.step > stepIdx) continue;
                 float t = c.step < stepIdx ? 1f : Draw.clamp((stepT - c.delay - 0.1f) / 0.6f);
                 if (t > 0f) condBoxes(boxes, c, Draw.easeOut(t));
@@ -6239,7 +6388,8 @@ public final class UraniumTechTree {
                 }
             }
             Step cur = curStep;
-            if (cur != null && cur.gui != null) drawGuiStep(g, cur, Draw.clamp(stepT / 0.35f) * open, mx, my);
+            if (mode > 0) drawPlan(g, mx, my, open);
+            else if (cur != null && cur.gui != null) drawGuiStep(g, cur, Draw.clamp(stepT / 0.35f) * open, mx, my);
             else if (cur != null) drawCaption(g, cur, Draw.easeOut(stepT / 0.4f) * open);
             drawUi(g, mx, my, open);
         }
@@ -6378,7 +6528,18 @@ public final class UraniumTechTree {
             // Guide precedent / suivant, sans repasser par l'arbre.
             List<TechNode> all = guides();
             int gi = all.indexOf(node), rx = width - 10;
-            if (all.size() > 1 && gi >= 0) {
+            if (plan != null) {
+                String[] tabs = { "Steps", "Layers", "Parts" }, tips = { "Watch it being built (1)", "One layer at a time, seen from above (2)", "Everything to craft, and the rules (3)" };
+                for (int i = 2; i >= 0; i--) {
+                    final int m = i;
+                    int w = font.width(tabs[i]) + 14;
+                    rx -= w;
+                    button(g, tabs[i], rx, 7, mx, my, mode == i ? open : open * 0.6f, () -> setMode(m), tips[i]);
+                    if (mode == i) Draw.rect(g, rx + 2, 23, rx + w - 2, 25, Draw.alpha(ACCENT, open));
+                    rx -= 4;
+                }
+                if (plans.size() > 1) { rx -= font.width(plan.size()) + 20; button(g, plan.size(), rx, 7, mx, my, open, () -> swap((size + 1) % plans.size()), "Next size (S)"); }
+            } else if (all.size() > 1 && gi >= 0) {
                 TechNode nx = all.get((gi + 1) % all.size()), pv = all.get((gi + all.size() - 1) % all.size());
                 rx -= font.width("Next guide") + 14;
                 button(g, "Next guide", rx, 7, mx, my, open, () -> openGuide(nx), nx.title() + " (Page down)");
@@ -6386,11 +6547,26 @@ public final class UraniumTechTree {
                 button(g, "Previous guide", rx, 7, mx, my, open, () -> openGuide(pv), pv.title() + " (Page up)");
             }
             Draw.text(g, font, font.plainSubstrByWidth(node.title(), Math.max(40, rx - 50)), 41, 5, Draw.alpha(TechTreeScreen.TXT, open), true);
-            Draw.text(g, font, "How it works - step " + (stepIdx + 1) + " of " + scene.steps.size(), 41, 16, Draw.alpha(TechTreeScreen.TXT2, open), false);
+            Draw.text(g, font, mode == 1 ? "How to build - layer " + (layer + 1) + " of " + plan.height() : mode == 2 ? "How to build - parts and rules" : (plan == null ? "How it works" : "How to build") + " - step " + (stepIdx + 1) + " of " + scene.steps.size(), 41, 16, Draw.alpha(TechTreeScreen.TXT2, open), false);
 
             int by = height - FOOT + 6;
             int bx = 12 + button(g, "Close", 12, by, mx, my, open, this::onClose, "Back (Esc)") + 4;
-            button(g, "Recipe", bx, by, mx, my, open, this::openRecipe, "How to craft it (C)");
+            bx += button(g, "Recipe", bx, by, mx, my, open, this::openRecipe, "How to craft it (C)") + 4;
+            if (plan == null ? hasPlan(node) : hasPonder(node)) bx += button(g, plan == null ? "How to build" : "How it works", bx, by, mx, my, open, this::other, plan == null ? "Layer by layer (G)" : "The machine at work (P)") + 4;
+            if (mode > 0) {
+                String turn = "Turn";
+                button(g, turn, width - 26 - font.width(turn), by, mx, my, open, () -> rotateView(1), "Quarter turn (E). You can also drag the scene and zoom with the wheel.");
+                if (mode == 1) { bx += button(g, "< Down", bx, by, mx, my, layer == 0 ? open * 0.45f : open, () -> setLayer(layer - 1), "Layer below (Left)") + 4; button(g, "Up >", bx, by, mx, my, layer == plan.height() - 1 ? open * 0.45f : open, () -> setLayer(layer + 1), "Layer above (Right)"); }
+                int n = mode == 1 ? plan.height() : 0, gap = 3, segW = n == 0 ? 0 : (width - 24 - gap * (n - 1)) / n;
+                for (int i = 0; i < n; i++) {
+                    final int at = i;
+                    int sx = 12 + i * (segW + gap);
+                    Draw.rect(g, sx, height - 14, sx + segW, height - 9, Draw.alpha(i == layer ? ACCENT : i < layer ? 0xFF4E7F2A : 0xFF1A2229, open));
+                    zones.add(new Zone(sx, height - 17, sx + segW, height - 6, () -> setLayer(at), List.of(Component.literal("Layer " + (at + 1)))));
+                }
+                tips(g, mx, my);
+                return;
+            }
             String turn = "Turn";
             int tw = font.width(turn) + 14;
             button(g, turn, width - 12 - tw, by, mx, my, open, () -> rotateView(1), "Quarter turn (E). You can also drag the scene and zoom with the wheel.");
@@ -6398,7 +6574,7 @@ public final class UraniumTechTree {
             String[] lbl = {"< Prev", auto ? "Pause" : "Play", "Next >", "Replay"};
             int total = 3 * 4;
             for (String s : lbl) total += font.width(s) + 14;
-            bx = Math.max(100, (width - total) / 2);
+            bx = Math.max(bx + 6, (width - total) / 2);
             bx += button(g, lbl[0], bx, by, mx, my, stepIdx == 0 ? open * 0.45f : open, () -> goTo(stepIdx - 1), "Previous step (Left)") + 4;
             bx += button(g, lbl[1], bx, by, mx, my, open, () -> auto = !auto, auto ? "Stay on this step (Space)" : "Go on by itself (Space)") + 4;
             bx += button(g, lbl[2], bx, by, mx, my, end ? open * 0.45f : open, () -> goTo(stepIdx + 1), "Next step (Right)") + 4;
@@ -6415,10 +6591,17 @@ public final class UraniumTechTree {
                 final int idx = i;
                 zones.add(new Zone(sx, barY - 3, sx + segW, barY + 8, () -> goTo(idx), List.of(Component.literal("Step " + (idx + 1)))));
             }
+            tips(g, mx, my);
+        }
+
+        private void tips(GuiGraphicsExtractor g, int mx, int my) {
             for (Zone z : zones) {
                 if (z.tip() != null && z.has(mx, my)) { Draw.tooltip(g, font, z.tip(), mx, my); break; }
             }
         }
+
+        /** Passe de « How it works » a « How to build », et retour. */
+        private void other() { if (plan == null) openPlan(parent, node); else if (hasPonder(node)) openGuide(node); }
 
         @Override public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
             if (e.button() == 0) {
@@ -6434,6 +6617,14 @@ public final class UraniumTechTree {
         @Override public boolean keyPressed(KeyEvent e) {
             int k = Draw.letter(e);
             if (closing) return true;
+            if (plan != null) {
+                if (k == InputConstants.KEY_P && hasPonder(node)) { other(); return true; }
+                if (UraniumBlueprints.Client.KEY.matches(e) || k == InputConstants.KEY_G) { onClose(); return true; }
+                if (k >= InputConstants.KEY_1 && k <= InputConstants.KEY_3) { setMode(k - InputConstants.KEY_1); return true; }
+                if (k == InputConstants.KEY_TAB) { setMode((mode + 1) % 3); return true; }
+                if (k == InputConstants.KEY_S && plans.size() > 1) { swap((size + 1) % plans.size()); return true; }
+                if (mode == 1 && (k == InputConstants.KEY_RIGHT || k == InputConstants.KEY_LEFT)) { setLayer(layer + (k == InputConstants.KEY_RIGHT ? 1 : -1)); return true; }
+            } else if (k == InputConstants.KEY_G && hasPlan(node)) { other(); return true; }
             if (k == InputConstants.KEY_P || TechTreeClient.KEY.matches(e)) { onClose(); return true; }
             if (k == InputConstants.KEY_C) { openRecipe(); return true; }
             if (k == InputConstants.KEY_PAGEDOWN) { cycleGuide(1); return true; }

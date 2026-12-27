@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/arsenal_greatsword",
+  "textures": {
+    "layer0": "uranium:item/steel_greatsword"
+  }
+}

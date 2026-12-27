@@ -31,8 +31,8 @@
     "attackSpeed": 1.2,
     "specialInformation": {
       "fixedValue": [
-        "While you sneak, it reveals every living thing within 24 blocks.",
-        "Keep it anywhere in your inventory."
+        "Worn in its relic slot.",
+        "It no longer works from the inventory."
       ]
     },
     "glowCondition": {

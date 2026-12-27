@@ -75,6 +75,17 @@
     "extended_magazine_9mm",
     "skeleton_stock",
     "coolant_module",
-    "isotope_module"
+    "isotope_module",
+    "thermal_optic",
+    "compensator",
+    "match_barrel",
+    "quick_magazine",
+    "tactical_stock",
+    "laser_grip",
+    "kit_ap",
+    "kit_he",
+    "kit_inc",
+    "kit_op",
+    "kit_sub"
   ]
 }

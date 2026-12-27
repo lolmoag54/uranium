@@ -54,7 +54,7 @@ public class Glock17Client {
 	private static net.minecraft.world.item.Item inspected;
 
 	static int inspectTicks(Gun gun) {
-		return gun.sidearm() ? 64 : gun == Gun.CENTRIFUGE_MINIGUN || gun == Gun.CYCLONE_LMG || gun == Gun.CORIUM_LAUNCHER || gun == Gun.BLIGHT_LAUNCHER || gun == Gun.POLONIUM_RAILGUN ? 96 : 80;
+		return gun.sidearm() ? 64 : gun.style().equals("heavy") || gun == Gun.POLONIUM_RAILGUN ? 96 : 80;
 	}
 
 	/** Lance l'inspection : seul le joueur la voit, elle ne change rien a l'arme. */
@@ -107,6 +107,10 @@ public class Glock17Client {
 		return gun != null && (Gun.of(gun).scope() || Attachment.in(gun, Category.OPTIC) instanceof Attachment a && a.scope) && aim(partial) > 0.85f;
 	}
 
+	static String reloadKey() {
+		return RELOAD.getTranslatedKeyMessage().getString();
+	}
+
 	static ItemStack gun(LocalPlayer player) {
 		return player != null && player.getMainHandItem().getItem() instanceof Glock17Item ? player.getMainHandItem() : null;
 	}
@@ -144,7 +148,7 @@ public class Glock17Client {
 		if (mc.screen != null || mc.player.isSpectator())
 			return;
 		while (RELOAD.consumeClick())
-			ClientPacketDistributor.sendToServer(new Glock17Item.Action(Glock17Item.Action.RELOAD));
+			ClientPacketDistributor.sendToServer(new Glock17Item.Action(mc.player.isShiftKeyDown() ? Glock17Item.Action.NEXT_ROUND : Glock17Item.Action.RELOAD)); // accroupi + R : type de balles suivant
 		while (MENU.consumeClick())
 			if (!reloading && mc.screen == null)
 				mc.setScreen(new GunMenu());
@@ -155,6 +159,8 @@ public class Glock17Client {
 		boolean loaded = Glock17Item.ammo(gun) > 0, shoot = type.automatic && loaded && mc.options.keyAttack.isDown();
 		while (mc.options.keyAttack.consumeClick())
 			shoot = true;
+		if (mc.player.getVehicle() instanceof net.mcreator.uranium.UraniumVehicles.Vehicle v && v.gunner() == mc.player)
+			shoot = false; // au poste de tir d'un vehicule, le clic sert a l'arme de bord
 		if (shoot && cooldown == 0 && Glock17Item.canFire(gun, mc.player.level())) {
 			ClientPacketDistributor.sendToServer(new Glock17Item.Action(Glock17Item.Action.FIRE));
 			if (loaded) {
@@ -170,7 +176,7 @@ public class Glock17Client {
 
 	/** Le tir leve l'arme de Gun.recoil degres et la pousse sur le cote, selon un motif qui se repete a chaque rafale : il s'apprend. */
 	private static void kick(LocalPlayer player, ItemStack gun) {
-		float up = Glock17Item.recoil(gun), side = up * (float) (Gun.of(gun).data.recoilSide * (0.8 * Math.sin(burst * 0.7 + 0.5) + 0.4 * (player.getRandom().nextFloat() - 0.5))), back = (float) Gun.of(gun).data.recoilBack;
+		float up = Glock17Item.recoil(gun), side = up * (float) (Glock17Item.recoilSide(gun) * (0.8 * Math.sin(burst * 0.7 + 0.5) + 0.4 * (player.getRandom().nextFloat() - 0.5))), back = (float) Gun.of(gun).data.recoilBack;
 		player.setXRot(Mth.clamp(player.getXRot() - up, -90, 90));
 		player.setYRot(player.getYRot() + side);
 		backX += up * back;
@@ -239,8 +245,21 @@ public class Glock17Client {
 			}
 		} else if (event.getName().equals(VanillaGuiLayers.HOTBAR) && !mc.player.isSpectator()) {
 			int ammo = Glock17Item.ammo(gun);
-			String text = ammo + " / " + (mc.player.hasInfiniteMaterials() ? "∞" : Glock17Item.reserve(mc.player, Gun.of(gun)));
+			String text = ammo + " / " + (mc.player.hasInfiniteMaterials() ? "∞" : Glock17Item.reserve(mc.player, gun));
 			event.getGuiGraphics().text(mc.font, text, event.getGuiGraphics().guiWidth() - mc.font.width(text) - 10, event.getGuiGraphics().guiHeight() - 20, ammo == 0 ? 0xFFFF5555 : 0xFFFFFFFF);
+			var g = event.getGuiGraphics();
+			int right = g.guiWidth() - 10, y = g.guiHeight() - 30;
+			var round = Glock17Item.round(gun);
+			if (round != net.mcreator.uranium.item.GunContent.Round.STANDARD) {
+				g.text(mc.font, round.title, right - mc.font.width(round.title), y, 0xFF000000 | round.color);
+				y -= 8;
+			}
+			float heat = Glock17Item.heat(gun, mc.player.level());
+			if (Glock17Item.overheated(gun, mc.player.level()) || heat > 0) {
+				boolean hot = Glock17Item.overheated(gun, mc.player.level());
+				g.fill(right - 52, y + 2, right, y + 6, 0xA0000000);
+				g.fill(right - 51, y + 3, right - 51 + Math.round(50 * (hot ? 1 : heat)), y + 5, hot ? 0xFFFF4030 : heat > 0.7f ? 0xFFFF9A30 : 0xFFFFD860);
+			}
 		}
 	}
 }

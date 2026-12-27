@@ -75,6 +75,19 @@
     "vertical_grip",
     "angled_grip",
     "heavy_stock",
-    "isotope_module"
+    "isotope_module",
+    "precision_scope",
+    "thermal_optic",
+    "compensator",
+    "rifle_silencer",
+    "match_barrel",
+    "heavy_barrel",
+    "tactical_stock",
+    "laser_grip",
+    "kit_ap",
+    "kit_he",
+    "kit_inc",
+    "kit_op",
+    "kit_sub"
   ]
 }

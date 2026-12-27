@@ -32,7 +32,16 @@ public enum Gun {
 	WHISPER_CARBINE("whisper_carbine", "ammo_9mm", 24, 4, 1, 70, 0.04, 0.004, 0.002, 4, true, 0.7f, 33, 46, 60, false), //
 	PRISM_RIFLE("prism_rifle", "energy_cell", 12, 8, 1, 90, 0.03, 0.002, 0.002, 14, false, 2, 33, 46, 60, false), //
 	SLAGTHROWER("slagthrower", "slag_charge", 60, 1.6f, 1, 10, 0.12, 0.1, 0.1, 2, true, 0.15f, 33, 46, 60, false), //
-	BLIGHT_LAUNCHER("blight_launcher", "spore_shell", 4, 8, 1, 60, 0.03, 0.006, 0.003, 24, false, 6, 16, 16, 16, true);
+	BLIGHT_LAUNCHER("blight_launcher", "spore_shell", 4, 8, 1, 60, 0.03, 0.006, 0.003, 24, false, 6, 16, 16, 16, true), //
+	// 2026-12-27 : deuxieme serie. Tout est dans la fiche JSON ; objets, recettes et noeuds : UraniumFirearms. Formes : tools/atelier/guns_plus.js.
+	SERVICE_PISTOL("service_pistol"), HEAVY_PISTOL("heavy_pistol"), SNUB_REVOLVER("snub_revolver"), MAGNUM_REVOLVER("magnum_revolver"), //
+	MACHINE_PISTOL("machine_pistol"), STAMPED_SMG("stamped_smg"), COMPACT_SMG("compact_smg"), BULLPUP_PDW("bullpup_pdw"), //
+	MARSH_RIFLE("marsh_rifle"), FIELD_CARBINE("field_carbine"), BURST_RIFLE("burst_rifle"), BATTLE_RIFLE("battle_rifle"), //
+	BULLPUP_RIFLE("bullpup_rifle"), LEVER_RIFLE("lever_rifle"), HUNTING_RIFLE("hunting_rifle"), MARKSMAN_RIFLE("marksman_rifle"), //
+	ANTI_MATERIEL_RIFLE("anti_materiel_rifle"), SAWED_OFF("sawed_off"), COMBAT_SHOTGUN("combat_shotgun"), DRUM_SHOTGUN("drum_shotgun"), //
+	SQUAD_LMG("squad_lmg"), GENERAL_MG("general_mg"), HEAVY_MG("heavy_mg"), GRENADE_LAUNCHER("grenade_launcher"), //
+	REVOLVING_LAUNCHER("revolving_launcher"), ROCKET_LAUNCHER("rocket_launcher"), ARC_SMG("arc_smg"), GAMMA_RIFLE("gamma_rifle"), //
+	FISSION_LANCE("fission_lance");
 
 	public final String id, ammoId;
 	public final float damage;
@@ -41,14 +50,27 @@ public enum Gun {
 	/** « automatic » : tire tant que le clic est maintenu. « shells » : rechargement cartouche par cartouche, qu'un tir interrompt. */
 	public final boolean automatic, shells;
 	public final float recoil;
+	/** Deuxieme serie : l'objet est enregistre par GunContent, pas par MCreator. */
+	public final boolean second;
 	/** Fiche JSON : tout ce qui n'a pas de colonne ci-dessus. */
 	public final GunData data;
 	/** Remplis a l'enregistrement, par GunContent. */
 	public SoundEvent fire, reload, reloadEmpty;
 
+	/** Arme de la deuxieme serie : la fiche est obligatoire, les nombres ici ne servent qu'a demarrer si elle est illisible. */
+	Gun(String id) {
+		this(id, "ammo_9mm", 10, 1, 1, 40, 0.05, 0.01, 0.006, 6, false, 1, 33, 46, 60, false, true);
+	}
+
 	Gun(String id, String ammoId, int magazine, float damage, int pellets, double range, double spreadHip, double spreadAim, double spreadSight, int cooldown, boolean automatic, float recoil, int loadAt, int reloadTicks, int reloadEmptyTicks,
 			boolean shells) {
+		this(id, ammoId, magazine, damage, pellets, range, spreadHip, spreadAim, spreadSight, cooldown, automatic, recoil, loadAt, reloadTicks, reloadEmptyTicks, shells, false);
+	}
+
+	Gun(String id, String ammoId, int magazine, float damage, int pellets, double range, double spreadHip, double spreadAim, double spreadSight, int cooldown, boolean automatic, float recoil, int loadAt, int reloadTicks, int reloadEmptyTicks,
+			boolean shells, boolean second) {
 		this.id = id;
+		this.second = second;
 		data = GunData.read("guns", id.equals("glock") ? "glock17" : id);
 		this.ammoId = data.text(null, "ammo", ammoId);
 		this.magazine = (int) data.num(null, "magazine", magazine);
@@ -119,13 +141,23 @@ public enum Gun {
 		};
 	}
 
+	/** Nom de l'objet dans le registre. */
+	public String item() {
+		return this == GLOCK17 ? "glock17" : id;
+	}
+
 	public Item ammo() {
 		return GunContent.item(ammoId);
 	}
 
 	/** Tient dans une main : crosse a monter, pas de poignee avant ni de lunette. */
 	public boolean sidearm() {
-		return this == GLOCK17 || this == HALF_LIFE_REVOLVER || this == RADIUM_PLASMA_PISTOL || this == ISOTOPE_PISTOL || this == TWIN_ROD;
+		return second ? data.flag(null, "sidearm", false) : this == GLOCK17 || this == HALF_LIFE_REVOLVER || this == RADIUM_PLASMA_PISTOL || this == ISOTOPE_PISTOL || this == TWIN_ROD;
+	}
+
+	/** Famille de gestes : pistol, rifle, heavy ou energy. */
+	public String style() {
+		return data.text(null, "style", sidearm() ? "pistol" : ammoId.equals("energy_cell") ? "energy" : this == CENTRIFUGE_MINIGUN || this == CYCLONE_LMG || this == CORIUM_LAUNCHER || this == BLIGHT_LAUNCHER ? "heavy" : "rifle");
 	}
 
 	/** Tire de vraies balles : la bouche du canon accepte un accessoire. */
@@ -171,6 +203,7 @@ public enum Gun {
 			case HEAVY_STOCK -> !sidearm() && this != CENTRIFUGE_MINIGUN && this != WHISPER_CARBINE;
 			case COOLANT -> !shells && this != PIPE_RIFLE;
 			case ISOTOPE -> this != ISOTOPE_PISTOL && this != SLAGTHROWER;
+			default -> false; // accessoires de 2026-12-27 : seulement par la fiche
 		};
 	}
 

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  S",
+    " I ",
+    "S  "
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "I": "uranium:thoriumingot"
+  },
+  "result": {
+    "id": "uranium:thorium_quarterstaff",
+    "count": 1
+  }
+}

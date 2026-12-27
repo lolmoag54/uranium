@@ -68,6 +68,12 @@
   },
   "attachments": [
     "coolant_module",
-    "isotope_module"
+    "isotope_module",
+    "overclock_module",
+    "kit_ap",
+    "kit_he",
+    "kit_inc",
+    "kit_op",
+    "kit_sub"
   ]
 }

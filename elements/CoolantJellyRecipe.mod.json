@@ -9,7 +9,7 @@
       "CUSTOM:DrifterGel"
     ],
     "cookingBookCategory": "MISC",
-    "xpReward": 0,
+    "xpReward": 0.0,
     "cookingTime": 200,
     "craftingBookCategory": "MISC",
     "recipeShapeless": false,
@@ -19,7 +19,10 @@
       "CUSTOM:DrifterGel",
       "CUSTOM:CoolantReed",
       "Items.GLASS_BOTTLE",
-      "CUSTOM:CoolantReed"
+      "CUSTOM:CoolantReed",
+      "",
+      "",
+      ""
     ],
     "recipeReturnStack": "CUSTOM:CoolantJelly",
     "name": "coolant_jelly_recipe",

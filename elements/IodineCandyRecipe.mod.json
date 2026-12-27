@@ -9,14 +9,20 @@
       "Items.SUGAR"
     ],
     "cookingBookCategory": "MISC",
-    "xpReward": 0,
+    "xpReward": 0.0,
     "cookingTime": 200,
     "craftingBookCategory": "MISC",
     "recipeShapeless": false,
     "recipeSlots": [
       "Items.SUGAR",
       "CUSTOM:IodineTablets",
-      "Items.SUGAR"
+      "Items.SUGAR",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     "recipeReturnStack": "CUSTOM:IodineCandy",
     "name": "iodine_candy_recipe",

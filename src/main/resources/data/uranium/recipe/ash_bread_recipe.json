@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba"
+  ],
+  "key": {
+    "a": "minecraft:wheat",
+    "b": "uranium:fallout_ash"
+  },
+  "result": {
+    "id": "uranium:ash_bread",
+    "count": 2
+  }
+}

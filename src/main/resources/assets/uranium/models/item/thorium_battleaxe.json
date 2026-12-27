@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/arsenal_battleaxe",
+  "textures": {
+    "layer0": "uranium:item/thorium_battleaxe"
+  }
+}

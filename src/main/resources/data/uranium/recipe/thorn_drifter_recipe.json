@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "e e"
+  ],
+  "key": {
+    "a": "uranium:electric_motor",
+    "b": "uranium:plutoniumcomponent",
+    "c": "uranium:plasticsheet",
+    "d": "uranium:fallout_mule",
+    "e": "uranium:plutoniumingot"
+  },
+  "result": {
+    "id": "uranium:thorn_drifter",
+    "count": 1
+  }
+}

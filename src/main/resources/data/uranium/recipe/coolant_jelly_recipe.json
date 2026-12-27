@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc"
+  ],
+  "key": {
+    "a": "uranium:drifter_gel",
+    "b": "minecraft:sugar",
+    "c": "uranium:coolant_reed",
+    "d": "minecraft:glass_bottle"
+  },
+  "result": {
+    "id": "uranium:coolant_jelly",
+    "count": 1
+  }
+}

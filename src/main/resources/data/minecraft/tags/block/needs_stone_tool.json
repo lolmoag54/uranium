@@ -2,7 +2,9 @@
   "replace": false,
   "values": [
     "uranium:leachingvat",
+    "uranium:relay_base",
     "uranium:metallurgicalfurnace",
+    "uranium:relay_mast",
     "uranium:thoriumore",
     "uranium:precipitationdryer",
     "uranium:thoriumore_deepslate",

@@ -2,11 +2,15 @@
   "replace": false,
   "values": [
     "uranium:cherenkov_stride",
+    "uranium:firebrand",
     "uranium:gamma_edge",
+    "uranium:deflect",
     "uranium:lead_lining",
     "uranium:thermal_core",
     "uranium:chain_reaction",
+    "uranium:spikes",
     "uranium:geiger_sense",
+    "uranium:payback",
     "uranium:iodine_weave",
     "uranium:contamination"
   ]

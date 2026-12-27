@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "III",
+    "IPI",
+    "III"
+  ],
+  "key": {
+    "I": "uranium:steel",
+    "P": "#minecraft:planks"
+  },
+  "result": {
+    "id": "uranium:steel_tower_shield",
+    "count": 1
+  }
+}

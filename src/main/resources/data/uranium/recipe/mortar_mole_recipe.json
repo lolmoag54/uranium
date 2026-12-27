@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bcb",
+    "ded"
+  ],
+  "key": {
+    "a": "uranium:rifled_barrel",
+    "b": "uranium:knight_plate",
+    "c": "uranium:eternal_escapement",
+    "d": "uranium:poloniumingot",
+    "e": "uranium:combustion_engine"
+  },
+  "result": {
+    "id": "uranium:mortar_mole",
+    "count": 1
+  }
+}

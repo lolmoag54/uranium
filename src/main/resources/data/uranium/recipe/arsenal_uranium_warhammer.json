@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "III",
+    "III",
+    " S "
+  ],
+  "key": {
+    "I": "uranium:insulateduranium",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "uranium:uranium_warhammer",
+    "count": 1
+  }
+}

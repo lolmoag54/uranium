@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/arsenal_war_axe",
+  "textures": {
+    "layer0": "uranium:item/plutonium_war_axe"
+  }
+}

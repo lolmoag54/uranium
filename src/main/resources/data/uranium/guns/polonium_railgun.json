@@ -71,6 +71,9 @@
     "angled_grip",
     "heavy_stock",
     "coolant_module",
-    "isotope_module"
+    "isotope_module",
+    "tactical_stock",
+    "laser_grip",
+    "overclock_module"
   ]
 }

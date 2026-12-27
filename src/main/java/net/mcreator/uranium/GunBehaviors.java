@@ -10,6 +10,7 @@ import java.util.Optional;
 import net.mcreator.uranium.UraniumGuns.Effect;
 import net.mcreator.uranium.item.Glock17Item;
 import net.mcreator.uranium.item.Gun;
+import net.mcreator.uranium.item.GunContent.Round;
 
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -35,9 +36,9 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class GunBehaviors {
     /** Un projectile. dir : sa direction ; muzzle : d'ou partent les effets visuels. */
-    record Shot(ServerLevel l, ServerPlayer p, Gun gun, Vec3 dir, Vec3 muzzle, double range, float damage, boolean isotope) {
+    record Shot(ServerLevel l, ServerPlayer p, Gun gun, Vec3 dir, Vec3 muzzle, double range, float damage, boolean isotope, Round round) {
         int color() { return gun.color(); }
-        Shot moved(Vec3 dir, Vec3 muzzle) { return new Shot(l, p, gun, dir, muzzle, range, damage, isotope); }
+        Shot moved(Vec3 dir, Vec3 muzzle) { return new Shot(l, p, gun, dir, muzzle, range, damage, isotope, round); }
     }
 
     interface Behavior {
@@ -82,6 +83,31 @@ public final class GunBehaviors {
 
     /** Creatures que les effets de zone peuvent viser : ni allies, ni joueurs. */
     private static boolean prey(Shot s, LivingEntity e) { return e.isAlive() && !UraniumGuns.friend(s.p, e) && !(e instanceof Player); }
+
+    /** Explosion sans aucun bloc casse : degats qui baissent avec la distance, arretes par les murs ; le tireur n'en prend que 40 %. */
+    static void blast(Shot s, Vec3 to, LivingEntity first, double radius, float dmg) {
+        ServerLevel l = s.l;
+        ServerPlayer p = s.p;
+        Vec3 c = to.subtract(s.dir.scale(0.2));
+        UraniumVfx.play(l, UraniumVfx.BLAST, c, Vec3.ZERO, radius, s.color());
+        UraniumBosses.fx(l, UraniumBosses.RING, c, 0.5, radius + 1, 0.8, 9, s.color());
+        if (radius >= 2.5) UraniumBosses.fx(l, UraniumBosses.SHAKE, c, 0.5, 0, 0, 9, 0);
+        UraniumBosses.sound(l, c, "entity.generic.explode", radius < 2.5 ? 0.7f : 2.2f, radius < 2.5 ? 1.5f : 0.8f);
+        UraniumBosses.sound(l, c, "block.lava.extinguish", 1.2f, 0.6f);
+        for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(radius))) {
+            Vec3 m = middle(e, 0.5);
+            double q = Math.max(0, m.distanceTo(c) - e.getBbWidth() * 0.5) / radius;
+            if (q >= 1 || !e.isAlive() || e != p && UraniumGuns.friend(p, e) || !clear(s, c, m)) continue;
+            float k = (float) (1 - 0.6 * q);
+            if (e == first) k *= 0.35f; // le coup direct l'a deja touche
+            if (e == p) { e.hurtServer(l, l.damageSources().explosion(null, null), dmg * k * 0.4f); continue; }
+            if (!UraniumGuns.hit(l, p, e, dmg * k)) continue;
+            e.igniteForSeconds(s.round == Round.INC ? 9 : 4);
+            Vec3 u = m.subtract(c).multiply(1, 0, 1).normalize().scale(0.45);
+            e.push(u.x, 0.3, u.z);
+            e.hurtMarked = true;
+        }
+    }
 
     static {
         ALL.put(Effect.NONE, new Behavior() {});
@@ -129,37 +155,19 @@ public final class GunBehaviors {
             }
         });
         ALL.put(Effect.BLAST, new Behavior() {
-            @Override public void onImpact(Shot s, Vec3 to, LivingEntity first) {
-                ServerLevel l = s.l;
-                ServerPlayer p = s.p;
-                double radius = UraniumGuns.BLAST_RADIUS;
-                Vec3 c = to.subtract(s.dir.scale(0.2));
-                l.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y, c.z, 4, 0.8, 0.5, 0.8, 0);
-                l.sendParticles(ParticleTypes.LAVA, c.x, c.y, c.z, 26, 0.7, 0.4, 0.7, 0);
-                l.sendParticles(ParticleTypes.LARGE_SMOKE, c.x, c.y, c.z, 18, 0.9, 0.5, 0.9, 0.03);
-                UraniumBosses.fx(l, UraniumBosses.SPHERE, c, 0.4, radius, 0, 10, s.color());
-                UraniumBosses.fx(l, UraniumBosses.RING, c, 0.5, radius + 1, 0.8, 9, s.color());
-                UraniumBosses.fx(l, UraniumBosses.SHAKE, c, 0.5, 0, 0, 9, 0);
-                UraniumBosses.sound(l, c, "entity.generic.explode", 2.2f, 0.8f);
-                UraniumBosses.sound(l, c, "block.lava.extinguish", 1.2f, 0.6f);
-                for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(radius))) {
-                    Vec3 m = middle(e, 0.5);
-                    double q = Math.max(0, m.distanceTo(c) - e.getBbWidth() * 0.5) / radius;
-                    if (q >= 1 || !e.isAlive() || e != p && UraniumGuns.friend(p, e) || !clear(s, c, m)) continue;
-                    float k = (float) (1 - 0.6 * q);
-                    if (e == first) k *= 0.35f; // le coup direct l'a deja touche
-                    if (e == p) { e.hurtServer(l, l.damageSources().explosion(null, null), s.damage * k * 0.4f); continue; }
-                    if (!UraniumGuns.hit(l, p, e, s.damage * k)) continue;
-                    e.igniteForSeconds(4);
-                    Vec3 u = m.subtract(c).multiply(1, 0, 1).normalize().scale(0.45);
-                    e.push(u.x, 0.3, u.z);
-                    e.hurtMarked = true;
-                }
-            }
+            @Override public void onImpact(Shot s, Vec3 to, LivingEntity first) { blast(s, to, first, s.gun.data.radius, s.damage); }
             @Override public void onFlight(Shot s, Vec3 a, Vec3 b) {
                 trail(s, a, b, UraniumBosses.dust(s.color(), 2.2f), 5);
                 s.l.sendParticles(ParticleTypes.LAVA, b.x, b.y, b.z, 1, 0, 0, 0, 0);
                 s.l.sendParticles(ParticleTypes.SMOKE, a.x, a.y, a.z, 2, 0.05, 0.05, 0.05, 0.01);
+            }
+        });
+        ALL.put(Effect.FISSION, new Behavior() {
+            @Override public int pierce() { return 6; }
+            @Override public void onImpact(Shot s, Vec3 to, LivingEntity first) {
+                beam(s, to, 20, 10);
+                UraniumBosses.fx(s.l, UraniumBosses.SPHERE, to, 0.3, s.gun.data.radius, 0, 10, s.color());
+                blast(s, to, first, s.gun.data.radius, s.damage * 0.6f);
             }
         });
         ALL.put(Effect.GUST, new Behavior() {

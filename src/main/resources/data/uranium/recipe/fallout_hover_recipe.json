@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "eee"
+  ],
+  "key": {
+    "a": "uranium:electric_motor",
+    "b": "minecraft:glass",
+    "c": "uranium:plasticsheet",
+    "d": "uranium:combustion_engine",
+    "e": "uranium:heavyresidue"
+  },
+  "result": {
+    "id": "uranium:fallout_hover",
+    "count": 1
+  }
+}

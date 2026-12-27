@@ -535,9 +535,7 @@ public final class UraniumMinibosses {
     @SubscribeEvent
     public static void listen(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 20 != 0 || !p.isCrouching() || !(p.level() instanceof ServerLevel l)) return;
-        boolean has = false;
-        for (ItemStack s : p.getInventory()) if (UraniumBosses.holds(s, "resonant_dosimeter")) { has = true; break; }
-        if (!has) return;
+        if (!UraniumRelics.wears(p, "resonant_dosimeter")) return;
         for (LivingEntity x : l.getEntitiesOfClass(LivingEntity.class, new AABB(p.position(), p.position()).inflate(24))) if (x != p && !(x instanceof Player) && x.isAlive()) x.addEffect(new MobEffectInstance(MobEffects.GLOWING, 30, 0, false, false));
         UraniumBosses.sound(l, p.position(), "block.note_block.hat", 0.4f, 1.8f);
     }

@@ -30,5 +30,4 @@ for (const [kind, l] of [['block', BLOCS], ['item', OBJETS]]) for (const [id, [n
 for (const id of ['dust_runner', 'ash_hauler', 'lead_badger', 'isotope_tank', 'breaker_tank', 'coolant_cutter', 'rust_barge', 'ash_kestrel', 'fallout_mule']) mc.lang(`entity.uranium.${id}`, EN[`item.uranium.${id}`], OBJETS[id][0]);
 for (const [id, fr] of Object.entries(MOBS)) { put(`entity.uranium.${id}`, fr); put(`item.uranium.${id}_spawn_egg`, 'Œuf d\'apparition : ' + fr.toLowerCase()); }
 put('item_group.uranium.foodcreativetab', 'Nourriture'); put('item_group.uranium.vehiclescreativetab', 'Véhicules');
-mc.element('UraniumBaseTree', 'code', { reg: 'uranium_base_tree', locked: true, path: R.mod_elements.find(e => e.name === 'UraniumTechTree').path, files: [`${J}UraniumBaseTree.java`] });
 mc.save();

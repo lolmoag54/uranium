@@ -145,7 +145,7 @@ public final class UraniumStorage {
 
     static final int IMPORT = 0, EXPORT = 1, STORAGE = 2;
 
-    enum Role { CONTROLLER, CABLE, DRIVE, TERMINAL, BUS, WORKBENCH, IO_PORT, ACCESS_POINT, ENCODER, ASSEMBLER }
+    enum Role { CONTROLLER, CABLE, DRIVE, TERMINAL, BUS, WORKBENCH, IO_PORT, ACCESS_POINT, ENCODER, ASSEMBLER, PLATE } // PLATE : plaque du relais, conduit le reseau comme un cable
 
     static Block block(String n) {
         Block b = BuiltInRegistries.BLOCK.getValue(id(n));
@@ -175,6 +175,7 @@ public final class UraniumStorage {
         put(m, WORKBENCH, Role.WORKBENCH);
         put(m, IO_PORT, Role.IO_PORT);
         put(m, ACCESS_POINT, Role.ACCESS_POINT);
+        put(m, UraniumRelay.PLATE, Role.PLATE);
         put(m, PATTERN_ENCODER, Role.ENCODER);
         put(m, ASSEMBLER, Role.ASSEMBLER);
         put(m, CABLE, Role.CABLE);
@@ -281,7 +282,7 @@ public final class UraniumStorage {
     static final Queue<PendingChunk> PENDING = new ConcurrentLinkedQueue<>();
 
     static boolean ticks(Role r, BlockState s) {
-        return r == Role.CONTROLLER || r == Role.IO_PORT || (r == Role.BUS && busMode(s) != STORAGE);
+        return r == Role.CONTROLLER || r == Role.IO_PORT || r == Role.ACCESS_POINT || (r == Role.BUS && busMode(s) != STORAGE);
     }
 
     static void track(Level l, BlockPos p) { TICKING.computeIfAbsent(l, k -> new HashSet<>()).add(p.immutable()); }
@@ -347,6 +348,7 @@ public final class UraniumStorage {
                 case CONTROLLER -> tickController(level, p, s, be);
                 case BUS -> tickBus(level, p, s, be);
                 case IO_PORT -> tickIoPort(level, p, be);
+                case ACCESS_POINT -> UraniumRelay.tick(level, p, be);
                 default -> {}
             }
         }
@@ -840,6 +842,7 @@ public final class UraniumStorage {
         final Set<BlockPos> members = new HashSet<>();
         final List<BlockPos> controllers = new ArrayList<>(), drives = new ArrayList<>(), buses = new ArrayList<>(),
                 terminals = new ArrayList<>(), others = new ArrayList<>(), assemblers = new ArrayList<>();
+        Map<BlockPos, BlockPos> parents; // chemins vers le controleur, calcules a la demande par UraniumRelay
         Network(Level level) { this.level = level; }
 
         int energyCost() { return 8 + drives.size() * 8 + buses.size() * 4 + terminals.size() * 4 + others.size() * 4 + assemblers.size() * 8; }
@@ -973,7 +976,7 @@ public final class UraniumStorage {
                     case BUS -> n.buses.add(p);
                     case TERMINAL -> n.terminals.add(p);
                     case ASSEMBLER -> n.assemblers.add(p);
-                    case CABLE -> {}
+                    case CABLE, PLATE -> {}
                     default -> n.others.add(p);
                 }
                 for (Direction d : Direction.values()) {
@@ -1221,6 +1224,7 @@ public final class UraniumStorage {
                         break;
                     }
                     j.steps.poll();
+                    if (!n.assemblers.isEmpty()) { BlockPos as = n.assemblers.get(speed % n.assemblers.size()); UraniumRelay.pulse(level, n, as, true, UraniumRelay.CRAFT); UraniumVfx.play(level, UraniumVfx.EMBERS, as.above(), net.minecraft.world.phys.Vec3.ZERO, 0.4, UraniumRelay.CRAFT); }
                     speed--;
                 }
                 if (j.steps.isEmpty()) {
@@ -1332,6 +1336,7 @@ public final class UraniumStorage {
                 budget -= (int) got;
             }
         }
+        if (budget < 16) UraniumRelay.pulse(level, n, pos, bus.mode == IMPORT, bus.mode == IMPORT ? UraniumRelay.IN : UraniumRelay.OUT);
     }
 
     // IO port : inventaire MCreator a 2 cases (0 = entree, 1 = sortie). Mode 0 vide la cellule, 1 la remplit.
@@ -1389,6 +1394,7 @@ public final class UraniumStorage {
             done = movedTotal == 0;
         }
         be.setChanged();
+        UraniumRelay.pulse(level, n, pos, partOf(be).mode() == 0, partOf(be).mode() == 0 ? UraniumRelay.IN : UraniumRelay.OUT);
         if (done && io.getItem(1).isEmpty()) {
             io.setItem(1, cell);
             io.setItem(0, ItemStack.EMPTY);
@@ -1466,6 +1472,7 @@ public final class UraniumStorage {
             if (sp != null) {
                 held.set(BINDING, new Binding(level.dimension().identifier().toString(), pos.asLong()));
                 sp.sendOverlayMessage(Component.literal("Wireless terminal linked to this access point."));
+                UraniumRelay.linked(sp, pos);
             }
             return;
         }
@@ -1481,6 +1488,7 @@ public final class UraniumStorage {
                     }
                 }
                 sp.sendOverlayMessage(Component.literal("Wireless range: " + range(ap) + " blocks (" + rangeCards(ap) + "/" + ap.getContainerSize() + " range cards)"));
+                UraniumRelay.scan(sp, pos, ap);
             }
             return;
         }
@@ -1527,6 +1535,7 @@ public final class UraniumStorage {
                         be.setChanged();
                     }
                     sp.sendOverlayMessage(Component.literal("Wireless range: " + range(ap) + " blocks. Right-click with a range card to extend it, sneak to take them back."));
+                    UraniumRelay.scan(sp, pos, ap);
                 }
             }
             default -> {}
@@ -1549,8 +1558,10 @@ public final class UraniumStorage {
         String why = TerminalMenu.wirelessProblem(sp, ap, b.dim());
         if (why != null) {
             sp.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
+            UraniumRelay.refused(sp);
             return;
         }
+        UraniumRelay.opened(sp, ap);
         TerminalMenu.open(sp, ap, true, s.getHoverName());
     }
 
@@ -2204,7 +2215,7 @@ public final class UraniumStorage {
             if (!l.isLoaded(ap) || role(l.getBlockState(ap)) != Role.ACCESS_POINT || !(l.getBlockEntity(ap) instanceof Container be))
                 return "The linked access point is gone or not loaded.";
             int range = range(be);
-            if (p.blockPosition().distSqr(ap) > (double) range * range) return "Out of range (" + range + " blocks).";
+            if (!UraniumRelay.reaches(p, ap, be)) return "Out of range (" + range + " blocks).";
             if (!Networks.get(l, ap).online()) return "The network has no power.";
             return null;
         }
@@ -2220,8 +2231,7 @@ public final class UraniumStorage {
         public boolean stillValid(Player p) {
             Level l = p.level();
             if (!l.isLoaded(pos)) return false;
-            if (wireless) return role(l.getBlockState(pos)) == Role.ACCESS_POINT && l.getBlockEntity(pos) instanceof Container be
-                    && p.blockPosition().distSqr(pos) <= (double) range(be) * range(be);
+            if (wireless) return role(l.getBlockState(pos)) == Role.ACCESS_POINT && l.getBlockEntity(pos) instanceof Container be && UraniumRelay.reaches(p, pos, be);
             return role(l.getBlockState(pos)) == Role.TERMINAL && p.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64;
         }
 
@@ -2313,6 +2323,7 @@ public final class UraniumStorage {
                 }
                 default -> {}
             }
+            if (wireless) UraniumRelay.moved(sp, pos);
             broadcastChanges();
             syncTimer = 10;
         }

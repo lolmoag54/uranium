@@ -31,8 +31,8 @@
     "attackSpeed": 1.2,
     "specialInformation": {
       "fixedValue": [
-        "Carry it: no poison, no wither,",
-        "and radiation slowly leaves you."
+        "Worn in its relic slot.",
+        "It no longer works from the inventory."
       ]
     },
     "glowCondition": {

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bcd",
+    " e "
+  ],
+  "key": {
+    "a": "uranium:electric_motor",
+    "b": "minecraft:glass",
+    "c": "uranium:combustion_engine",
+    "d": "uranium:plasticsheet",
+    "e": "uranium:radiumingot"
+  },
+  "result": {
+    "id": "uranium:glow_hornet",
+    "count": 1
+  }
+}

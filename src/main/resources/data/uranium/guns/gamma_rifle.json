@@ -1,0 +1,97 @@
+{
+  "ammo": "energy_cell",
+  "magazine": 8,
+  "mode": "semi",
+  "burst": 1,
+  "cooldown": 18,
+  "range": 150,
+  "noise": 64,
+  "damage": {
+    "base": 12,
+    "pellets": 1,
+    "head": 1.25,
+    "falloff_start": 1,
+    "falloff_min": 1,
+    "penetration": 2
+  },
+  "spread": {
+    "hip": 0.04,
+    "aim": 0.001,
+    "sight": 0.0006,
+    "bloom": 0,
+    "bloom_max": 1,
+    "bloom_decay": 0.1,
+    "move": 0.3,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 2.4,
+    "horizontal": 0.15,
+    "recovery": 0.8
+  },
+  "aim": {
+    "ticks": 4,
+    "zoom": 0.75,
+    "scope": false
+  },
+  "reload": {
+    "type": "magazine",
+    "load_at": 33,
+    "ticks": 46,
+    "empty_ticks": 60,
+    "rate": 1,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "hitscan"
+  },
+  "effect": "pierce",
+  "color": "#C08CFF",
+  "irradiate": true,
+  "visual": {
+    "flash": 0.9,
+    "flash_color": "#C08CFF",
+    "smoke": 0,
+    "tracer": "",
+    "tracer_every": 1,
+    "casing": "",
+    "casing_on_reload": false,
+    "hide_empty": false
+  },
+  "sounds": {
+    "fire": "gamma_rifle_fire",
+    "reload": "gamma_rifle_reload",
+    "reload_empty": "gamma_rifle_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "red_dot_sight",
+    "vitrified_optic",
+    "thermal_optic",
+    "marksman_scope",
+    "heavy_stock",
+    "tactical_stock",
+    "vertical_grip",
+    "angled_grip",
+    "laser_grip",
+    "coolant_module",
+    "overclock_module"
+  ],
+  "sidearm": false,
+  "style": "energy",
+  "view": {
+    "texture": "gunsmith2",
+    "sight_y": 7.6,
+    "mount_y": 3.5,
+    "mount_z": -4.5,
+    "aim_z": 0.2,
+    "mid_z": -0.03438,
+    "menu_z": -2.2105,
+    "arm": 2.5,
+    "hip": 1.60769
+  }
+}

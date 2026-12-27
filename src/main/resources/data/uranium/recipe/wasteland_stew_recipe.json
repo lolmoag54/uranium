@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    " d "
+  ],
+  "key": {
+    "a": "uranium:seared_fillet",
+    "b": "minecraft:baked_potato",
+    "c": "uranium:mutant_mushroom_cap",
+    "d": "minecraft:bowl"
+  },
+  "result": {
+    "id": "uranium:wasteland_stew",
+    "count": 1
+  }
+}

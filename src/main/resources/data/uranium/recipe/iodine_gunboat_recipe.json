@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "ded",
+    "fgf"
+  ],
+  "key": {
+    "a": "uranium:rifled_barrel",
+    "b": "uranium:receiver",
+    "c": "uranium:precision_optics",
+    "d": "uranium:steel_plate",
+    "e": "uranium:combustion_engine",
+    "f": "uranium:lead_plate",
+    "g": "uranium:radiumingot"
+  },
+  "result": {
+    "id": "uranium:iodine_gunboat",
+    "count": 1
+  }
+}

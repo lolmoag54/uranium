@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bcb",
+    "ddd"
+  ],
+  "key": {
+    "a": "uranium:steel_plate",
+    "b": "uranium:jerrycan",
+    "c": "uranium:combustion_engine",
+    "d": "uranium:vehicle_wheel"
+  },
+  "result": {
+    "id": "uranium:sludge_tanker",
+    "count": 1
+  }
+}

@@ -45,6 +45,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -286,7 +287,8 @@ public final class UraniumReactor {
         int fe = UraniumGrid.feed(l, pos, (int) (DIRECT_FE * p * (1 + MOX_BONUS * mox)));
         OUTPUT.put(pos.immutable(), new Out(fe, made));
 
-        if (venting && l.getGameTime() % 4 == 0) l.sendParticles(ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 3, 0.15, 0.1, 0.15, 0.08);
+        if (venting && l.getGameTime() % 3 == 0) UraniumVfx.play(l, UraniumVfx.VAPOR, new Vec3(pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5), new Vec3(0, 0.16, 0), 1.8, 0xF2F6F8);
+        if (burning && l.getGameTime() % 16 == 0) UraniumVfx.play(l, UraniumVfx.EMBERS, new Vec3(pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5), Vec3.ZERO, 0.4, h > ALARM_AT ? UraniumVfx.FAULT : UraniumVfx.URANIUM);
         if (h > ALARM_AT && l.getGameTime() % 6 == 0) l.sendParticles(ParticleTypes.LARGE_SMOKE, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 2, 0.3, 0.1, 0.3, 0.02);
         if (!scram && h >= AUTO_SCRAM_AT && t.getBooleanOr("rcAuto", false) && alarmNear(l, pos)) scram(l, pos, t, true);
         if (h >= 100) UraniumMeltdown.start(l, pos);
@@ -498,7 +500,7 @@ public final class UraniumReactor {
             l.sendBlockUpdated(c, s, s, 2);
         }
         if (t.rpm > 60 && now % 40 == 0) sound(l, part(c, facing(l.getBlockState(c)), 2, 0, 0), "turbine_hum", SoundSource.BLOCKS, (float) (0.4 + t.rpm / RPM), (float) (0.55 + 0.5 * t.rpm / RPM));
-        if (!t.wet && now % 5 == 0) for (BlockPos p : t.condensers) l.sendParticles(ParticleTypes.CLOUD, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, 2, 0.6, 0.6, 0.6, 0.02);
+        if (!t.wet && now % 5 == 0) for (BlockPos p : t.condensers) UraniumVfx.play(l, UraniumVfx.VAPOR, new Vec3(p.getX() + 0.5, p.getY() + 1.1, p.getZ() + 0.5), new Vec3(0, 0.08, 0), 1.6, 0xF2F6F8);
     }
 
     /** Sortie electrique : vide sa reserve dans les cables qui la touchent. */

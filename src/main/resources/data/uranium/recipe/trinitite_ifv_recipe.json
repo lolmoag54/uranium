@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "ded",
+    "fgf"
+  ],
+  "key": {
+    "a": "uranium:receiver",
+    "b": "uranium:knight_plate",
+    "c": "uranium:precision_optics",
+    "d": "uranium:steel_plate",
+    "e": "uranium:combustion_engine",
+    "f": "uranium:steel_gear",
+    "g": "uranium:radiumingot"
+  },
+  "result": {
+    "id": "uranium:trinitite_ifv",
+    "count": 1
+  }
+}

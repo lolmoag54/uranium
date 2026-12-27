@@ -6,6 +6,8 @@ import net.mcreator.uranium.GunBehaviors;
 import net.mcreator.uranium.UraniumGuns;
 import net.mcreator.uranium.UraniumMod;
 import net.mcreator.uranium.item.GunContent.Attachment;
+import net.mcreator.uranium.item.GunContent.Category;
+import net.mcreator.uranium.item.GunContent.Round;
 import net.mcreator.uranium.item.GunContent.Skin;
 
 import net.minecraft.ChatFormatting;
@@ -53,6 +55,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  *
  * Donnees de l'item : « gunAmmo » (balles, plein si absent), « gunAnim » + « gunStart » (animation et heure du monde au depart),
  * « gunLoad » (heure a laquelle le chargeur est insere, 0 = pas de rechargement), « mod... » (accessoires montes), « gunSkin » (peinture).
+ * « gunRound » (type des balles chargees, absent = ordinaires), « gunHeat » et « gunHot » (surcadence : chaleur au dernier tir, heure de fin du blocage).
  * L'inspection (touche X) est une animation du client seul : client/Glock17Client et le rendu.
  */
 @EventBusSubscriber
@@ -73,7 +76,7 @@ public class Glock17Item extends Item {
 
 	/** Demande du client : tirer, recharger, monter/retirer l'accessoire « kind - ATTACHMENT » ou la peinture « kind - SKIN ». Tout est verifie cote serveur. */
 	public record Action(int kind) implements CustomPacketPayload {
-		public static final int FIRE = 0, RELOAD = 1, ATTACHMENT = 2, SKIN = 100;
+		public static final int FIRE = 0, RELOAD = 1, ATTACHMENT = 2, SKIN = 100, ROUND = 200, NEXT_ROUND = 199;
 		public static final Type<Action> TYPE = new Type<>(Identifier.fromNamespaceAndPath("uranium", "glock17_action"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, Action> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Action::kind, Action::new);
 
@@ -88,11 +91,15 @@ public class Glock17Item extends Item {
 		event.registrar("1").playToServer(Action.TYPE, Action.STREAM_CODEC, (message, context) -> context.enqueueWork(() -> {
 			if (context.player() instanceof ServerPlayer player && player.isAlive() && !player.isSpectator() && player.getMainHandItem().getItem() instanceof Glock17Item) {
 				ItemStack gun = player.getMainHandItem();
-				int attachment = message.kind() - Action.ATTACHMENT, skin = message.kind() - Action.SKIN;
+				int attachment = message.kind() - Action.ATTACHMENT, skin = message.kind() - Action.SKIN, round = message.kind() - Action.ROUND;
 				if (message.kind() == Action.FIRE)
 					fire(player, gun);
 				else if (message.kind() == Action.RELOAD)
 					reload(player, gun, false);
+				else if (message.kind() == Action.NEXT_ROUND)
+					nextRound(player, gun);
+				else if (round >= 0 && round < Round.values().length)
+					load(player, gun, Round.values()[round]);
 				else if (attachment >= 0 && attachment < Attachment.values().length)
 					toggle(player, gun, Attachment.values()[attachment]);
 				else if (skin >= 0 && skin < Skin.values().length)
@@ -109,23 +116,59 @@ public class Glock17Item extends Item {
 		return data(stack).getIntOr("gunAmmo", Gun.of(stack).magazine);
 	}
 
+	/** Type des balles qui sont dans l'arme. */
+	public static Round loaded(ItemStack stack) {
+		Round r = Round.of(data(stack).getStringOr("gunRound", ""));
+		return r.item(Gun.of(stack).ammoId) == null ? Round.STANDARD : r;
+	}
+
+	/** Type qui compte pour le tir : un convertisseur change les balles ordinaires, pas les autres. */
+	public static Round round(ItemStack stack) {
+		Round r = loaded(stack);
+		Attachment kit = r == Round.STANDARD ? Attachment.in(stack, Category.CONVERTER) : null;
+		return kit != null && kit.round != null ? kit.round : r;
+	}
+
+	/** L'objet dont l'arme est chargee en ce moment. */
+	public static Item ammoItem(ItemStack stack) {
+		return loaded(stack).item(Gun.of(stack).ammoId);
+	}
+
+	public static boolean silenced(ItemStack stack) {
+		Attachment muzzle = Attachment.in(stack, Category.MUZZLE);
+		return muzzle != null && muzzle.noise < 0.5;
+	}
+
+	/** Chaleur de 0 a 1 : seulement avec un module de surcadence. Elle retombe en cinq secondes. */
+	public static float heat(ItemStack stack, Level level) {
+		return heat(data(stack), level);
+	}
+
+	private static float heat(CompoundTag tag, Level level) {
+		return Math.max(0, tag.getFloatOr("gunHeat", 0) - (level.getGameTime() - tag.getLongOr("gunStart", 0)) / 100f);
+	}
+
+	public static boolean overheated(ItemStack stack, Level level) {
+		return data(stack).getLongOr("gunHot", 0) > level.getGameTime();
+	}
+
 	public static int capacity(ItemStack stack) {
 		return Attachment.MAGAZINE.on(stack) ? EXTENDED_MAGAZINE : (int) Math.round(Gun.of(stack).magazine * Attachment.product(stack, a -> a.capacity));
 	}
 
 	/** Degats d'un projectile. */
 	public static float damage(ItemStack stack) {
-		float d = (float) (Gun.of(stack).damage * Attachment.product(stack, a -> a.damage));
+		float d = (float) (Gun.of(stack).damage * Attachment.product(stack, a -> a.damage) * round(stack).damage);
 		return Attachment.SILENCER.on(stack) ? Math.max(1, d - 1) : d;
 	}
 
 	/** Distance a laquelle on entend un tir, en blocs. */
 	public static int noise(ItemStack stack) {
-		return (int) Math.round(Gun.of(stack).data.num(null, "noise", Gun.of(stack) == Gun.WHISPER_CARBINE ? 10 : 64) * Attachment.product(stack, a -> a.noise));
+		return (int) Math.round(Gun.of(stack).data.num(null, "noise", Gun.of(stack) == Gun.WHISPER_CARBINE ? 10 : 64) * Attachment.product(stack, a -> a.noise) * round(stack).noise);
 	}
 
 	public static double range(ItemStack stack) {
-		return Gun.of(stack).range * Attachment.product(stack, a -> a.range);
+		return Gun.of(stack).range * Attachment.product(stack, a -> a.range) * round(stack).range;
 	}
 
 	/** Ticks entre deux tirs. */
@@ -134,7 +177,12 @@ public class Glock17Item extends Item {
 	}
 
 	public static float recoil(ItemStack stack) {
-		return (float) (Gun.of(stack).recoil * Attachment.product(stack, a -> a.recoil));
+		return (float) (Gun.of(stack).recoil * Attachment.product(stack, a -> a.recoil) * round(stack).recoil);
+	}
+
+	/** Recul lateral, en part du recul vertical. */
+	public static float recoilSide(ItemStack stack) {
+		return (float) (Gun.of(stack).data.recoilSide * Attachment.product(stack, a -> a.side));
 	}
 
 	public static double spread(ItemStack stack, boolean aiming) {
@@ -187,9 +235,50 @@ public class Glock17Item extends Item {
 			if (old != null)
 				player.getInventory().placeItemBackInInventory(new ItemStack(old.item()));
 			if (extra > 0)
-				player.getInventory().placeItemBackInInventory(new ItemStack(Gun.of(gun).ammo(), extra));
+				player.getInventory().placeItemBackInInventory(new ItemStack(ammoItem(gun), extra));
 		}
 		sound(player.level(), player, GunContent.ATTACH, 0.7f, on ? 1 : 0.85f);
+	}
+
+	/** Change de type de balles : celles du chargeur reviennent dans l'inventaire, puis l'arme recharge. */
+	private static void load(ServerPlayer player, ItemStack gun, Round round) {
+		Item item = round.item(Gun.of(gun).ammoId);
+		if (item == null || round == loaded(gun) || isReloading(gun, player.level()))
+			return;
+		if (!player.hasInfiniteMaterials() && count(player, item) == 0) {
+			player.sendOverlayMessage(Component.literal("No ").append(new ItemStack(item).getHoverName()));
+			return;
+		}
+		int left = ammo(gun);
+		if (left > 0 && !player.hasInfiniteMaterials())
+			player.getInventory().placeItemBackInInventory(new ItemStack(ammoItem(gun), left));
+		setRound(gun, round);
+		CustomData.update(DataComponents.CUSTOM_DATA, gun, tag -> tag.putInt("gunAmmo", 0));
+		player.sendOverlayMessage(Component.literal("Loading ").append(new ItemStack(item).getHoverName()));
+		reload(player, gun, false);
+	}
+
+	/** Type suivant parmi ceux que le joueur porte. */
+	private static void nextRound(ServerPlayer player, ItemStack gun) {
+		java.util.List<Round> all = Round.all(Gun.of(gun).ammoId);
+		int from = all.indexOf(loaded(gun));
+		for (int i = 1; i < all.size(); i++) {
+			Round r = all.get((from + i) % all.size());
+			if (player.hasInfiniteMaterials() || count(player, r.item(Gun.of(gun).ammoId)) > 0) {
+				load(player, gun, r);
+				return;
+			}
+		}
+		player.sendOverlayMessage(Component.literal("No other kind of ammo for this weapon"));
+	}
+
+	private static void setRound(ItemStack gun, Round round) {
+		CustomData.update(DataComponents.CUSTOM_DATA, gun, tag -> {
+			if (round == Round.STANDARD)
+				tag.remove("gunRound");
+			else
+				tag.putString("gunRound", round.id);
+		});
 	}
 
 	private static boolean take(ServerPlayer player, Item item) {
@@ -237,14 +326,19 @@ public class Glock17Item extends Item {
 
 	/** Le rechargement empeche de tirer, sauf cartouche par cartouche quand il en reste deja une. */
 	public static boolean canFire(ItemStack stack, Level level) {
-		return !isReloading(stack, level) || Gun.of(stack).shells && ammo(stack) > 0;
+		return !overheated(stack, level) && (!isReloading(stack, level) || Gun.of(stack).shells && ammo(stack) > 0);
 	}
 
-	public static int reserve(Player player, Gun gun) {
+	/** Balles de l'inventaire, du type charge dans cette arme. */
+	public static int reserve(Player player, ItemStack gun) {
+		return count(player, ammoItem(gun));
+	}
+
+	public static int count(Player player, Item item) {
 		int count = 0;
 		for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
 			ItemStack stack = player.getInventory().getItem(i);
-			if (stack.is(gun.ammo()))
+			if (stack.is(item))
 				count += stack.getCount();
 		}
 		return count;
@@ -252,6 +346,11 @@ public class Glock17Item extends Item {
 
 	private static void play(ItemStack stack, Level level, int animation, int ammo, long loadAt) {
 		CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> {
+			float heat = heat(tag, level); // avant de changer « gunStart », dont elle depend
+			if (heat > 0)
+				tag.putFloat("gunHeat", heat);
+			else
+				tag.remove("gunHeat");
 			tag.putInt("gunAnim", animation);
 			tag.putLong("gunStart", level.getGameTime());
 			tag.putInt("gunAmmo", ammo);
@@ -285,15 +384,36 @@ public class Glock17Item extends Item {
 	private static void shot(ServerLevel level, ServerPlayer player, ItemStack stack) {
 		Gun gun = Gun.of(stack);
 		play(stack, level, FIRE, ammo(stack) - 1, 0);
+		warm(level, player, stack);
 		// Au-dela de 1, le volume augmente la portee du son : 4 = 64 blocs, contre 16 avec le silencieux.
-		sound(level, player, Attachment.SILENCER.on(stack) ? GunContent.FIRE_SILENCED : gun.fire, noise(stack) <= 16 ? 0.6f : noise(stack) / 16f, 0.96f + player.getRandom().nextFloat() * 0.08f);
+		sound(level, player, silenced(stack) ? GunContent.FIRE_SILENCED : gun.fire, noise(stack) <= 16 ? 0.6f : noise(stack) / 16f, 0.96f + player.getRandom().nextFloat() * 0.08f);
 
-		boolean aiming = player.isUsingItem(), silenced = Attachment.SILENCER.on(stack);
+		boolean aiming = player.isUsingItem(), silenced = silenced(stack);
 		double spread = spread(stack, aiming) * UraniumGuns.bloom(player, gun);
-		boolean isotope = gun == Gun.ISOTOPE_PISTOL || Attachment.ISOTOPE.on(stack);
+		boolean isotope = gun == Gun.ISOTOPE_PISTOL || gun.data.irradiate || Attachment.ISOTOPE.on(stack);
+		Round round = round(stack);
 		for (int i = 0; i < gun.pellets; i++)
-			UraniumGuns.shoot(level, player, gun, spread, range(stack), damage(stack), aiming, isotope, i == 0 && ammo(stack) % gun.data.tracerEvery == 0, i == 0);
+			UraniumGuns.shoot(level, player, gun, spread, range(stack), damage(stack), aiming, isotope, i == 0 && ammo(stack) % gun.data.tracerEvery == 0, i == 0, round);
 		UraniumGuns.fired(level, player, gun, aiming, silenced, noise(stack));
+	}
+
+	/** Surcadence : chaque tir chauffe ; a 1, l'arme se bloque trois secondes. */
+	private static void warm(ServerLevel level, ServerPlayer player, ItemStack stack) {
+		double rate = 0;
+		for (Attachment a : Attachment.on(data(stack)))
+			rate += a.heat;
+		if (rate <= 0)
+			return;
+		float heat = heat(stack, level) + (float) rate * cooldown(stack) / 32f;
+		CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> {
+			tag.putFloat("gunHeat", Math.min(1, heat));
+			if (heat >= 1)
+				tag.putLong("gunHot", level.getGameTime() + 60);
+		});
+		if (heat >= 1) {
+			UraniumGuns.vent(level, player);
+			player.sendOverlayMessage(Component.literal("Overheated").withStyle(ChatFormatting.RED));
+		}
 	}
 
 	/** « chained » : cartouche suivante d'un rechargement une par une ; l'arme est deja inclinee, alors que « reload_empty » part du repos. */
@@ -303,8 +423,14 @@ public class Glock17Item extends Item {
 		int ammo = ammo(stack);
 		if (ammo >= capacity(stack) || isReloading(stack, level))
 			return;
-		if (!player.hasInfiniteMaterials() && reserve(player, gun) == 0) {
-			player.sendOverlayMessage(Component.literal("No ").append(new ItemStack(gun.ammo()).getHoverName()));
+		if (!player.hasInfiniteMaterials() && ammo == 0 && reserve(player, stack) == 0) // arme vide et plus rien de ce type : le premier autre type porte
+			for (Round other : Round.all(gun.ammoId))
+				if (count(player, other.item(gun.ammoId)) > 0) {
+					setRound(stack, other);
+					break;
+				}
+		if (!player.hasInfiniteMaterials() && reserve(player, stack) == 0) {
+			player.sendOverlayMessage(Component.literal("No ").append(new ItemStack(ammoItem(stack)).getHoverName()));
 			return;
 		}
 		player.stopUsingItem();
@@ -320,8 +446,11 @@ public class Glock17Item extends Item {
 	public void inventoryTick(ItemStack stack, ServerLevel level, Entity owner, EquipmentSlot slot) {
 		if (slot == EquipmentSlot.MAINHAND && level.getGameTime() % 5 == 0 && owner instanceof ServerPlayer seer && seer.isUsingItem() && Attachment.VITRIFIED.on(stack))
 			UraniumGuns.mark(level, seer);
-		if (slot == EquipmentSlot.MAINHAND && level.getGameTime() % 10 == 0 && owner instanceof ServerPlayer holder)
+		if (slot == EquipmentSlot.MAINHAND && level.getGameTime() % 10 == 0 && owner instanceof ServerPlayer holder) {
 			GunBehaviors.tick(level, holder, stack);
+			if (holder.isUsingItem() && Attachment.THERMAL.on(stack))
+				UraniumGuns.markAll(level, holder);
+		}
 		boolean dash = slot == EquipmentSlot.MAINHAND && owner instanceof ServerPlayer runner && UraniumGuns.startedSprint(runner);
 		long loadAt = data(stack).getLongOr("gunLoad", 0);
 		if (loadAt == 0 || !(owner instanceof Player player))
@@ -334,7 +463,7 @@ public class Glock17Item extends Item {
 			int missing = Math.min(gun.shells ? 1 : Integer.MAX_VALUE, Math.max(0, capacity(stack) - ammo)), taken = player.hasInfiniteMaterials() ? missing : 0;
 			for (int i = 0; i < player.getInventory().getContainerSize() && taken < missing; i++) {
 				ItemStack other = player.getInventory().getItem(i);
-				if (other.is(gun.ammo())) {
+				if (other.is(ammoItem(stack))) {
 					int n = Math.min(missing - taken, other.getCount());
 					other.shrink(n);
 					taken += n;
@@ -345,7 +474,7 @@ public class Glock17Item extends Item {
 				tag.putInt("gunAmmo", loaded);
 				tag.putLong("gunLoad", 0);
 			});
-			if (gun.shells && taken > 0 && loaded < capacity(stack) && player instanceof ServerPlayer shooter && (player.hasInfiniteMaterials() || reserve(player, gun) > 0))
+			if (gun.shells && taken > 0 && loaded < capacity(stack) && player instanceof ServerPlayer shooter && (player.hasInfiniteMaterials() || reserve(player, stack) > 0))
 				reload(shooter, stack, true);
 		}
 	}
@@ -371,7 +500,7 @@ public class Glock17Item extends Item {
 			int extra = set(gun, attachment, false);
 			cursor.set(new ItemStack(attachment.item()));
 			if (extra > 0 && !player.hasInfiniteMaterials())
-				player.getInventory().placeItemBackInInventory(new ItemStack(Gun.of(gun).ammo(), extra));
+				player.getInventory().placeItemBackInInventory(new ItemStack(ammoItem(gun), extra));
 			player.playSound(GunContent.ATTACH, 0.7f, 0.85f);
 			return true;
 		}
@@ -410,7 +539,7 @@ public class Glock17Item extends Item {
 		Gun type = Gun.of(stack);
 		String damage = damage(stack) == (int) damage(stack) ? "" + (int) damage(stack) : "" + Math.round(damage(stack) * 10) / 10f;
 		lines.accept(Component.literal("Damage: " + damage + (type.pellets * type.burst() > 1 ? " x" + type.pellets * type.burst() : "")));
-		lines.accept(Component.literal("Ammo: " + ammo(stack) + " / " + capacity(stack)));
+		lines.accept(Component.literal("Ammo: " + ammo(stack) + " / " + capacity(stack) + "  ").append(new ItemStack(ammoItem(stack)).getHoverName()).withStyle(s -> round(stack) == Round.STANDARD ? s : s.withColor(round(stack).color)));
 		for (int i = 0; Language.getInstance().has(getDescriptionId() + ".description_" + i); i++)
 			lines.accept(Component.translatable(getDescriptionId() + ".description_" + i).withStyle(ChatFormatting.GRAY));
 		for (Attachment attachment : Attachment.values())

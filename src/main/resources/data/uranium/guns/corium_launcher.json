@@ -73,6 +73,8 @@
     "marksman_scope",
     "vitrified_optic",
     "heavy_stock",
-    "isotope_module"
+    "isotope_module",
+    "thermal_optic",
+    "tactical_stock"
   ]
 }

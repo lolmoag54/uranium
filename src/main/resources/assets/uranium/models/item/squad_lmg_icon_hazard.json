@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "uranium:item/squad_lmg_icon_hazard"
+  }
+}

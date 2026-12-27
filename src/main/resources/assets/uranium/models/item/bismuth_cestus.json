@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/arsenal_cestus",
+  "textures": {
+    "layer0": "uranium:item/bismuth_cestus"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " I ",
+    "III",
+    "LSL"
+  ],
+  "key": {
+    "I": "uranium:insulateduranium",
+    "L": "minecraft:leather",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "uranium:uranium_greatsword",
+    "count": 1
+  }
+}

@@ -78,6 +78,22 @@
     "angled_grip",
     "heavy_stock",
     "coolant_module",
-    "isotope_module"
+    "isotope_module",
+    "precision_scope",
+    "thermal_optic",
+    "compensator",
+    "rifle_silencer",
+    "match_barrel",
+    "heavy_barrel",
+    "extended_magazine",
+    "quick_magazine",
+    "tactical_stock",
+    "laser_grip",
+    "overclock_module",
+    "kit_ap",
+    "kit_he",
+    "kit_inc",
+    "kit_op",
+    "kit_sub"
   ]
 }

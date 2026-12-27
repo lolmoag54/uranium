@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/wireless_terminal_off",
+  "textures": {
+    "0": "uranium:block/wireless_terminal_off",
+    "particle": "uranium:block/wireless_terminal_off"
+  }
+}

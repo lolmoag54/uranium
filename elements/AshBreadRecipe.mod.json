@@ -9,14 +9,20 @@
       "Items.WHEAT"
     ],
     "cookingBookCategory": "MISC",
-    "xpReward": 0,
+    "xpReward": 0.0,
     "cookingTime": 200,
     "craftingBookCategory": "MISC",
     "recipeShapeless": false,
     "recipeSlots": [
       "Items.WHEAT",
       "CUSTOM:FalloutAsh",
-      "Items.WHEAT"
+      "Items.WHEAT",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     "recipeReturnStack": "CUSTOM:AshBread",
     "name": "ash_bread_recipe",

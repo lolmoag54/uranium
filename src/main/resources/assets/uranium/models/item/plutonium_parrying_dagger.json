@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/arsenal_parrying_dagger",
+  "textures": {
+    "layer0": "uranium:item/plutonium_parrying_dagger"
+  }
+}

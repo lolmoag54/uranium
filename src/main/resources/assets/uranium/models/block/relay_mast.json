@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/relay_mast",
+  "textures": {
+    "all": "uranium:block/relay_mast",
+    "particle": "uranium:block/relay_mast",
+    "0": "uranium:block/relay_mast"
+  }
+}

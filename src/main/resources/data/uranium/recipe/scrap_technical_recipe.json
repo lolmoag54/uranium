@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "ded",
+    "f f"
+  ],
+  "key": {
+    "a": "minecraft:glass",
+    "b": "uranium:receiver",
+    "c": "uranium:rifled_barrel",
+    "d": "uranium:steel_plate",
+    "e": "uranium:combustion_engine",
+    "f": "uranium:vehicle_wheel"
+  },
+  "result": {
+    "id": "uranium:scrap_technical",
+    "count": 1
+  }
+}

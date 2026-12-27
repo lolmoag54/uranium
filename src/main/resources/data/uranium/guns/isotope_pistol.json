@@ -73,6 +73,18 @@
     "muzzle_brake",
     "long_barrel",
     "skeleton_stock",
-    "coolant_module"
+    "coolant_module",
+    "thermal_optic",
+    "compensator",
+    "match_barrel",
+    "extended_magazine",
+    "quick_magazine",
+    "tactical_stock",
+    "laser_grip",
+    "kit_ap",
+    "kit_he",
+    "kit_inc",
+    "kit_op",
+    "kit_sub"
   ]
 }

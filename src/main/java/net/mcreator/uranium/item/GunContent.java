@@ -28,7 +28,7 @@ public class GunContent {
 
 	/** Emplacements d'une arme, dans l'ordre du menu. */
 	public enum Category {
-		OPTIC("Optic"), MUZZLE("Muzzle"), MAGAZINE("Magazine"), GRIP("Grip"), STOCK("Stock"), MODULE("Module");
+		OPTIC("Optic"), MUZZLE("Muzzle"), BARREL("Barrel"), MAGAZINE("Magazine"), GRIP("Grip"), STOCK("Stock"), CONVERTER("Converter"), MODULE("Module");
 
 		public final String title;
 
@@ -46,14 +46,31 @@ public class GunContent {
 		SCOPE("marksman_scope", "modScope", Category.OPTIC, 1, 1, 1.15, 0.15, 1, 1, 1, 1, 1), //
 		VITRIFIED("vitrified_optic", "modVitrified", Category.OPTIC, 1, 1, 1, 0.6, 1, 1, 1, 1, 1), //
 		BRAKE("muzzle_brake", "modBrake", Category.MUZZLE, 1, 1, 1, 1, 0.6, 1, 1, 1, 1.5), //
-		LONG_BARREL("long_barrel", "modBarrel", Category.MUZZLE, 1.1, 1.35, 1.25, 0.85, 1, 1, 1, 1, 1), //
+		LONG_BARREL("long_barrel", "modBarrel", Category.BARREL, 1.1, 1.35, 1.25, 0.85, 1, 1, 1, 1, 1), //
 		DRUM("drum_magazine", "modDrum", Category.MAGAZINE, 1, 1, 1.1, 1, 1, 1, 0.8, 1.6, 1), //
 		VERTICAL_GRIP("vertical_grip", "modVertical", Category.GRIP, 1, 1, 0.65, 1, 0.95, 1, 1, 1, 1), //
 		ANGLED_GRIP("angled_grip", "modAngled", Category.GRIP, 1, 1, 1, 1, 0.85, 1, 1.25, 1, 1), //
 		SKELETON_STOCK("skeleton_stock", "modSkeleton", Category.STOCK, 1, 1, 0.9, 0.8, 0.7, 1, 1, 1, 1), //
 		HEAVY_STOCK("heavy_stock", "modHeavy", Category.STOCK, 1, 1, 1.2, 0.7, 0.55, 1, 1, 1, 1), //
 		COOLANT("coolant_module", "modCoolant", Category.MODULE, 1, 1, 1, 1, 1, 0.82, 1, 1, 1), //
-		ISOTOPE("isotope_module", "modIsotope", Category.MODULE, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+		ISOTOPE("isotope_module", "modIsotope", Category.MODULE, 1, 1, 1, 1, 1, 1, 1, 1, 1), //
+		// 2026-12-27 : tout est dans data/uranium/attachments/<objet>.json. Ajouter a la FIN : le numero voyage dans le paquet du menu.
+		PRECISION_SCOPE("precision_scope", "modPrecisionScope", Category.OPTIC), //
+		THERMAL("thermal_optic", "modThermalOptic", Category.OPTIC), //
+		COMPENSATOR("compensator", "modCompensator", Category.MUZZLE), //
+		RIFLE_SILENCER("rifle_silencer", "modRifleSilencer", Category.MUZZLE), //
+		MATCH_BARREL("match_barrel", "modMatchBarrel", Category.BARREL), //
+		HEAVY_BARREL("heavy_barrel", "modHeavyBarrel", Category.BARREL), //
+		EXTENDED("extended_magazine", "modExtendedMagazine", Category.MAGAZINE), //
+		QUICK("quick_magazine", "modQuickMagazine", Category.MAGAZINE), //
+		TACTICAL_STOCK("tactical_stock", "modTacticalStock", Category.STOCK), //
+		LASER("laser_grip", "modLaserGrip", Category.GRIP), //
+		OVERCLOCK("overclock_module", "modOverclockModule", Category.MODULE), //
+		KIT_AP("kit_ap", "modKitAp", Category.CONVERTER), //
+		KIT_HE("kit_he", "modKitHe", Category.CONVERTER), //
+		KIT_INC("kit_inc", "modKitInc", Category.CONVERTER), //
+		KIT_SUB("kit_sub", "modKitSub", Category.CONVERTER), //
+		KIT_OP("kit_op", "modKitOp", Category.CONVERTER);
 
 		public final String id, key;
 		public final Category category;
@@ -61,6 +78,14 @@ public class GunContent {
 		/** Optiques : champ de vision pendant la visee (0 = ne change rien), hauteur du point de visee dans le modele, et lunette plein ecran. */
 		public final double zoom, sightY;
 		public final boolean scope;
+		/** Recul lateral, chaleur par tir (0 = ne chauffe pas), longueur ajoutee au canon (unites Blockbench). */
+		public final double side, heat, length;
+		/** Convertisseur : ce que deviennent les balles ordinaires, ou null. */
+		public final Round round;
+
+		Attachment(String id, String key, Category category) {
+			this(id, key, category, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+		}
 
 		Attachment(String id, String key, Category category, double damage, double range, double hip, double aim, double recoil, double cooldown, double reload, double capacity, double noise) {
 			this.id = id;
@@ -79,6 +104,11 @@ public class GunContent {
 			this.zoom = data.num(null, "zoom", key.equals("modScope") ? 0.25 : category == Category.OPTIC ? 0.55 : 0);
 			this.sightY = data.num(null, "sight_y", 4.3);
 			this.scope = data.flag(null, "scope", key.equals("modScope"));
+			this.side = data.num(null, "side", 1);
+			this.heat = data.num(null, "heat", 0);
+			this.length = data.num(null, "length", key.equals("modBarrel") ? 12 : 0);
+			String r = data.text(null, "round", null);
+			this.round = r == null ? null : Round.of(r);
 		}
 
 		public Item item() {
@@ -121,6 +151,65 @@ public class GunContent {
 		}
 	}
 
+	/** Types de balles. Une variante existe pour un calibre si l'objet « <munition>_<id> » est enregistre (UraniumFirearms.ITEMS, tire de tools/atelier/guns_plus.js). */
+	public enum Round {
+		//                      degats portee recul bruit
+		STANDARD("", "Standard", 1, 1, 1, 1, 0xC98A4B), AP("ap", "AP", 0.95, 1, 1, 1, 0xC4CCD2), HE("he", "HE", 0.9, 1, 1, 1.1, 0xFFD23A), INC("inc", "Incendiary", 0.95, 1, 1, 1, 0xFF6A1E), OP("op", "Overcharged", 1.25, 1.15, 1.3, 1.2, 0xFF4D6A), SUB("sub", "Subsonic", 0.92, 0.75, 0.9, 0.33, 0x5AC8FF), DU("du", "Depleted uranium", 1.12, 1, 1.05, 1, 0x9DFF2E);
+
+		public final String id, title;
+		public final double damage, range, recoil, noise;
+		public final int color;
+
+		Round(String id, String title, double damage, double range, double recoil, double noise, int color) {
+			this.id = id;
+			this.title = title;
+			this.damage = damage;
+			this.range = range;
+			this.recoil = recoil;
+			this.noise = noise;
+			this.color = color;
+		}
+
+		public static Round of(String id) {
+			for (Round r : values())
+				if (r.id.equals(id))
+					return r;
+			return STANDARD;
+		}
+
+		/** Perforante : une creature de plus, et la moitie de l'armure. */
+		public boolean pierces() {
+			return this == AP || this == DU;
+		}
+
+		/** L'objet de ce type pour un calibre, ou null. */
+		public Item item(String ammo) {
+			Identifier key = Identifier.fromNamespaceAndPath("uranium", this == STANDARD ? ammo : ammo + "_" + id);
+			return BuiltInRegistries.ITEM.containsKey(key) ? BuiltInRegistries.ITEM.getValue(key) : null;
+		}
+
+		public static List<Round> all(String ammo) {
+			List<Round> list = new ArrayList<>();
+			for (Round r : values())
+				if (r.item(ammo) != null)
+					list.add(r);
+			return list;
+		}
+	}
+
+	/** Munition ou accessoire de la deuxieme serie : un objet avec son texte (item.uranium.<id>.description_N). */
+	public static class Plain extends Item {
+		Plain(Item.Properties properties) {
+			super(properties);
+		}
+
+		@Override
+		public void appendHoverText(ItemStack stack, Item.TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<net.minecraft.network.chat.Component> lines, net.minecraft.world.item.TooltipFlag flag) {
+			for (int i = 0; net.minecraft.locale.Language.getInstance().has(getDescriptionId() + ".description_" + i); i++)
+				lines.accept(net.minecraft.network.chat.Component.translatable(getDescriptionId() + ".description_" + i).withStyle(net.minecraft.ChatFormatting.GRAY));
+		}
+	}
+
 	/** Peintures : purement cosmetiques. Le motif est calcule par client/GunSkins a partir de la texture de l'arme. */
 	public enum Skin {
 		HAZARD("hazard", 0xD3A017, 0x1B1C1F), TRINITITE("trinitite", 0x2F8F5B, 0xC9FFE0), CORIUM("corium", 0x2A201C, 0xFF8A2A), OVERGROWN("overgrown", 0x7A2F6A, 0xE8F5C0);
@@ -149,12 +238,31 @@ public class GunContent {
 		}
 	}
 
-	static Item item(String id) {
+	public static Item item(String id) {
 		return BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("uranium", id));
+	}
+
+	/** Objets de la deuxieme serie, a la suite de l'onglet des armes. */
+	@SubscribeEvent
+	public static void tab(net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent event) {
+		if (!event.getTabKey().identifier().equals(Identifier.fromNamespaceAndPath("uranium", "weaponscreativetab")))
+			return;
+		for (Gun gun : Gun.values())
+			if (gun.second)
+				event.accept(item(gun.item()));
+		for (String id : net.mcreator.uranium.UraniumFirearms.ITEMS)
+			event.accept(item(id));
 	}
 
 	@SubscribeEvent
 	public static void register(RegisterEvent event) {
+		event.register(Registries.ITEM, helper -> {
+			for (Gun gun : Gun.values())
+				if (gun.second)
+					helper.register(id(gun.item()), new Glock17Item(properties(gun.item()), gun));
+			for (String id : net.mcreator.uranium.UraniumFirearms.ITEMS)
+				helper.register(id(id), new Plain(properties(id).stacksTo(id.startsWith("ammo_") || id.startsWith("energy_cell") || id.startsWith("autocannon_round") ? 64 : id.startsWith("grenade_40") || id.startsWith("rocket") || id.startsWith("tank_shell") ? 16 : 1)));
+		});
 		event.register(Registries.SOUND_EVENT, helper -> {
 			for (Gun gun : Gun.values()) {
 				gun.fire = sound(helper, gun.data.text("sounds", "fire", gun.id + "_fire"));
@@ -165,6 +273,14 @@ public class GunContent {
 			EMPTY = sound(helper, "glock_empty");
 			ATTACH = sound(helper, "gun_attach");
 		});
+	}
+
+	private static Identifier id(String id) {
+		return Identifier.fromNamespaceAndPath("uranium", id);
+	}
+
+	private static Item.Properties properties(String id) {
+		return new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(Registries.ITEM, id(id)));
 	}
 
 	private static SoundEvent sound(RegisterEvent.RegisterHelper<SoundEvent> helper, String name) {

@@ -1,6 +1,23 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "uranium:item/wireless_terminal"
+    "type": "minecraft:condition",
+    "property": "minecraft:has_component",
+    "component": "uranium:wireless_binding",
+    "on_true": {
+      "type": "minecraft:condition",
+      "property": "uranium:relay_signal",
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "uranium:item/wireless_terminal_on"
+      },
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "uranium:item/wireless_terminal_idle"
+      }
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "uranium:item/wireless_terminal_off"
+    }
   }
 }

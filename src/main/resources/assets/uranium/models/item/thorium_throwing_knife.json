@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/arsenal_throwing_knife",
+  "textures": {
+    "layer0": "uranium:item/thorium_throwing_knife"
+  }
+}

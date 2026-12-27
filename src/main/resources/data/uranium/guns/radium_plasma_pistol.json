@@ -73,6 +73,10 @@
     "vitrified_optic",
     "skeleton_stock",
     "coolant_module",
-    "isotope_module"
+    "isotope_module",
+    "thermal_optic",
+    "tactical_stock",
+    "laser_grip",
+    "overclock_module"
   ]
 }

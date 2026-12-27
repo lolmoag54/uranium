@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "a  ",
+    "bcb",
+    "bbb"
+  ],
+  "key": {
+    "a": "minecraft:glass",
+    "b": "uranium:plasticsheet",
+    "c": "uranium:combustion_engine"
+  },
+  "result": {
+    "id": "uranium:rad_skiff",
+    "count": 1
+  }
+}

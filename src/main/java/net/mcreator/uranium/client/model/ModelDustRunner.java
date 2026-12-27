@@ -20,6 +20,7 @@ public class ModelDustRunner extends EntityModel<LivingEntityRenderState> {
 	// the entity renderer and passed into this model's constructor
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(Identifier.fromNamespaceAndPath("uranium", "model_dust_runner"), "main");
 	public final ModelPart hull;
+	public final ModelPart glass0;
 	public final ModelPart steer0;
 	public final ModelPart steer0b;
 	public final ModelPart steer1;
@@ -32,6 +33,7 @@ public class ModelDustRunner extends EntityModel<LivingEntityRenderState> {
 	public ModelDustRunner(ModelPart root) {
 		super(root);
 		this.hull = root.getChild("hull");
+		this.glass0 = this.hull.getChild("glass0");
 		this.steer0 = this.hull.getChild("steer0");
 		this.steer0b = this.steer0.getChild("steer0b");
 		this.steer1 = this.hull.getChild("steer1");
@@ -52,19 +54,19 @@ public class ModelDustRunner extends EntityModel<LivingEntityRenderState> {
 						.addBox(11.0F, -18.0F, -6.0F, 2.0F, 7.0F, 28.0F, new CubeDeformation(0.035F)).texOffs(208, 0).addBox(-13.0F, -18.0F, -6.0F, 2.0F, 7.0F, 28.0F, new CubeDeformation(0.016F)).texOffs(288, 72)
 						.addBox(-13.0F, -18.0F, 21.0F, 26.0F, 7.0F, 2.0F, new CubeDeformation(0.047F)).texOffs(24, 84).addBox(-11.0F, -8.0F, -26.0F, 22.0F, 3.0F, 2.0F, new CubeDeformation(0.028F)).texOffs(72, 84)
 						.addBox(-11.0F, -8.0F, 24.0F, 22.0F, 3.0F, 2.0F, new CubeDeformation(0.009F)).texOffs(120, 84).addBox(9.0F, -16.0F, 23.0F, 3.0F, 3.0F, 1.0F, new CubeDeformation(0.04F)).texOffs(128, 84)
-						.addBox(-12.0F, -16.0F, 23.0F, 3.0F, 3.0F, 1.0F, new CubeDeformation(0.021F)).texOffs(154, 84).addBox(-12.0F, -28.0F, -7.0F, 24.0F, 1.0F, 1.0F, new CubeDeformation(0.002F)).texOffs(344, 72)
-						.addBox(-11.0F, -27.0F, -7.0F, 22.0F, 8.0F, 1.0F, new CubeDeformation(0.033F)).texOffs(78, 72).addBox(11.0F, -28.0F, -7.0F, 1.0F, 10.0F, 1.0F, new CubeDeformation(0.013F)).texOffs(82, 72)
-						.addBox(-12.0F, -28.0F, -7.0F, 1.0F, 10.0F, 1.0F, new CubeDeformation(0.044F)).texOffs(450, 54).addBox(11.0F, -30.0F, 8.0F, 1.0F, 14.0F, 1.0F, new CubeDeformation(0.025F)).texOffs(454, 54)
-						.addBox(-12.0F, -30.0F, 8.0F, 1.0F, 14.0F, 1.0F, new CubeDeformation(0.006F)).texOffs(204, 84).addBox(-12.0F, -31.0F, 8.0F, 24.0F, 1.0F, 1.0F, new CubeDeformation(0.037F)).texOffs(160, 72)
-						.addBox(2.0F, -13.0F, -6.0F, 8.0F, 2.0F, 8.0F, new CubeDeformation(0.018F)).texOffs(192, 72).addBox(-10.0F, -13.0F, -6.0F, 8.0F, 2.0F, 8.0F, new CubeDeformation(0.049F)).texOffs(224, 72)
-						.addBox(2.0F, -13.0F, 9.0F, 8.0F, 2.0F, 8.0F, new CubeDeformation(0.03F)).texOffs(256, 72).addBox(-10.0F, -13.0F, 9.0F, 8.0F, 2.0F, 8.0F, new CubeDeformation(0.011F)).texOffs(390, 72)
-						.addBox(2.0F, -20.0F, 1.0F, 8.0F, 7.0F, 2.0F, new CubeDeformation(0.042F)).texOffs(410, 72).addBox(-10.0F, -20.0F, 1.0F, 8.0F, 7.0F, 2.0F, new CubeDeformation(0.022F)).texOffs(430, 72)
-						.addBox(2.0F, -20.0F, 16.0F, 8.0F, 7.0F, 2.0F, new CubeDeformation(0.003F)).texOffs(450, 72).addBox(-10.0F, -20.0F, 16.0F, 8.0F, 7.0F, 2.0F, new CubeDeformation(0.034F)).texOffs(136, 84)
-						.addBox(-9.0F, -19.0F, -5.0F, 6.0F, 1.0F, 3.0F, new CubeDeformation(0.015F)).texOffs(314, 54).addBox(12.0F, -14.0F, -23.0F, 4.0F, 3.0F, 13.0F, new CubeDeformation(0.046F)).texOffs(348, 54)
-						.addBox(-16.0F, -14.0F, -23.0F, 4.0F, 3.0F, 13.0F, new CubeDeformation(0.027F)).texOffs(382, 54).addBox(12.0F, -14.0F, 9.0F, 4.0F, 3.0F, 13.0F, new CubeDeformation(0.008F)).texOffs(416, 54)
-						.addBox(-16.0F, -14.0F, 9.0F, 4.0F, 3.0F, 13.0F, new CubeDeformation(0.039F)).texOffs(86, 72).addBox(-4.0F, -19.0F, 23.0F, 8.0F, 8.0F, 3.0F, new CubeDeformation(0.02F)).texOffs(458, 54)
-						.addBox(9.0F, -16.0F, -4.0F, 1.0F, 4.0F, 8.0F, new CubeDeformation(0.001F)),
+						.addBox(-12.0F, -16.0F, 23.0F, 3.0F, 3.0F, 1.0F, new CubeDeformation(0.021F)).texOffs(78, 72).addBox(11.0F, -28.0F, -7.0F, 1.0F, 10.0F, 1.0F, new CubeDeformation(0.002F)).texOffs(450, 54)
+						.addBox(11.0F, -30.0F, 8.0F, 1.0F, 14.0F, 1.0F, new CubeDeformation(0.033F)).texOffs(454, 54).addBox(-12.0F, -30.0F, 8.0F, 1.0F, 14.0F, 1.0F, new CubeDeformation(0.013F)).texOffs(154, 84)
+						.addBox(-12.0F, -31.0F, 8.0F, 24.0F, 1.0F, 1.0F, new CubeDeformation(0.044F)).texOffs(160, 72).addBox(2.0F, -13.0F, -6.0F, 8.0F, 2.0F, 8.0F, new CubeDeformation(0.025F)).texOffs(192, 72)
+						.addBox(-10.0F, -13.0F, -6.0F, 8.0F, 2.0F, 8.0F, new CubeDeformation(0.006F)).texOffs(224, 72).addBox(2.0F, -13.0F, 9.0F, 8.0F, 2.0F, 8.0F, new CubeDeformation(0.037F)).texOffs(256, 72)
+						.addBox(-10.0F, -13.0F, 9.0F, 8.0F, 2.0F, 8.0F, new CubeDeformation(0.018F)).texOffs(344, 72).addBox(2.0F, -20.0F, 1.0F, 8.0F, 7.0F, 2.0F, new CubeDeformation(0.049F)).texOffs(364, 72)
+						.addBox(-10.0F, -20.0F, 1.0F, 8.0F, 7.0F, 2.0F, new CubeDeformation(0.03F)).texOffs(384, 72).addBox(2.0F, -20.0F, 16.0F, 8.0F, 7.0F, 2.0F, new CubeDeformation(0.011F)).texOffs(404, 72)
+						.addBox(-10.0F, -20.0F, 16.0F, 8.0F, 7.0F, 2.0F, new CubeDeformation(0.042F)).texOffs(136, 84).addBox(-9.0F, -19.0F, -5.0F, 6.0F, 1.0F, 3.0F, new CubeDeformation(0.022F)).texOffs(314, 54)
+						.addBox(12.0F, -14.0F, -23.0F, 4.0F, 3.0F, 13.0F, new CubeDeformation(0.003F)).texOffs(348, 54).addBox(-16.0F, -14.0F, -23.0F, 4.0F, 3.0F, 13.0F, new CubeDeformation(0.034F)).texOffs(382, 54)
+						.addBox(12.0F, -14.0F, 9.0F, 4.0F, 3.0F, 13.0F, new CubeDeformation(0.015F)).texOffs(416, 54).addBox(-16.0F, -14.0F, 9.0F, 4.0F, 3.0F, 13.0F, new CubeDeformation(0.046F)).texOffs(82, 72)
+						.addBox(-4.0F, -19.0F, 23.0F, 8.0F, 8.0F, 3.0F, new CubeDeformation(0.027F)).texOffs(458, 54).addBox(9.0F, -16.0F, -4.0F, 1.0F, 4.0F, 8.0F, new CubeDeformation(0.008F)),
 				PartPose.offset(0.0F, 24.0F, 0.0F));
+		PartDefinition glass0 = hull.addOrReplaceChild("glass0", CubeListBuilder.create().texOffs(204, 84).addBox(-12.0F, -28.0F, -7.0F, 24.0F, 1.0F, 1.0F, new CubeDeformation(0.039F)).texOffs(424, 72)
+				.addBox(-11.0F, -27.0F, -7.0F, 22.0F, 8.0F, 1.0F, new CubeDeformation(0.02F)).texOffs(104, 72).addBox(-12.0F, -28.0F, -7.0F, 1.0F, 10.0F, 1.0F, new CubeDeformation(0.001F)), PartPose.offset(0.0F, 0.0F, 0.0F));
 		PartDefinition steer0 = hull.addOrReplaceChild("steer0", CubeListBuilder.create().texOffs(346, 0).addBox(-2.0F, -6.0F, -3.0F, 5.0F, 12.0F, 6.0F, new CubeDeformation(0.031F)).texOffs(368, 0)
 				.addBox(-2.0F, -3.0F, -6.0F, 5.0F, 6.0F, 12.0F, new CubeDeformation(0.012F)).texOffs(476, 54).addBox(-3.0F, -3.0F, -3.0F, 7.0F, 6.0F, 6.0F, new CubeDeformation(0.043F)), PartPose.offset(13.0F, -6.0F, -17.0F));
 		PartDefinition steer0b = steer0.addOrReplaceChild("steer0b",

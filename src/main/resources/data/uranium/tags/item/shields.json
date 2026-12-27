@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:shield",
+    "uranium:steel_shield",
+    "uranium:steel_tower_shield",
+    "uranium:lead_shield",
+    "uranium:lead_tower_shield",
+    "uranium:thorium_shield",
+    "uranium:thorium_tower_shield",
+    "uranium:uranium_shield",
+    "uranium:uranium_tower_shield",
+    "uranium:radium_shield",
+    "uranium:radium_tower_shield",
+    "uranium:bismuth_shield",
+    "uranium:bismuth_tower_shield",
+    "uranium:polonium_shield",
+    "uranium:polonium_tower_shield",
+    "uranium:plutonium_shield",
+    "uranium:plutonium_tower_shield"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "I",
+    "L"
+  ],
+  "key": {
+    "I": "uranium:plutoniumingot",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "uranium:plutonium_throwing_knife",
+    "count": 4
+  }
+}

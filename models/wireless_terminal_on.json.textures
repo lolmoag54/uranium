@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "wireless_terminal_on",
+        "particle": "wireless_terminal_on"
+      }
+    }
+  }
+}

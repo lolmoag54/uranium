@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "efe"
+  ],
+  "key": {
+    "a": "uranium:thunder_coil",
+    "b": "uranium:rifled_barrel",
+    "c": "uranium:knight_plate",
+    "d": "uranium:breaker_tank",
+    "e": "uranium:plutoniumingot",
+    "f": "uranium:plutoniumcomponent"
+  },
+  "result": {
+    "id": "uranium:cherenkov_heavy",
+    "count": 1
+  }
+}

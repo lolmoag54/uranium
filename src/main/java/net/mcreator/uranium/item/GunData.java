@@ -29,6 +29,10 @@ public final class GunData {
 	public final int aimTicks;
 	/** Projectile physique : blocs par tick (0 = tir instantane) et chute par tick. */
 	public final double speed, gravity;
+	/** Rayon de l'explosion, pour les effets blast et fission. */
+	public final double radius;
+	/** Chaque coup irradie, sans module ; le projectile monte sur l'arme (roquette) disparait quand elle est vide. */
+	public final boolean irradiate, hideEmpty;
 	public final boolean sprintCancels, casingOnReload;
 	public final double flash, smoke;
 	/** Couleur de la traceuse, -1 = aucune ; une balle sur « tracerEvery » en laisse une. */
@@ -52,6 +56,9 @@ public final class GunData {
 		aimTicks = Math.max(1, (int) num("aim", "ticks", 4));
 		speed = num("projectile", "speed", 0);
 		gravity = num("projectile", "gravity", 0);
+		radius = num("projectile", "radius", 3.6);
+		irradiate = flag(null, "irradiate", false);
+		hideEmpty = flag("visual", "hide_empty", false);
 		sprintCancels = flag("reload", "sprint_cancels", false);
 		casingOnReload = flag("visual", "casing_on_reload", false);
 		flash = num("visual", "flash", 0);

@@ -1,0 +1,16 @@
+{
+  "textures": [
+    "uranium:mote_spark",
+    "uranium:mote_glow",
+    "uranium:mote_star",
+    "uranium:mote_smoke_a",
+    "uranium:mote_smoke_b",
+    "uranium:mote_smoke_c",
+    "uranium:mote_ring",
+    "uranium:mote_scorch",
+    "uranium:mote_drop",
+    "uranium:mote_bit",
+    "uranium:mote_shard",
+    "uranium:mote_fire"
+  ]
+}

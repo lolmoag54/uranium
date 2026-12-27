@@ -9,6 +9,7 @@ import java.util.WeakHashMap;
 
 import net.mcreator.uranium.GunBehaviors.Shot;
 import net.mcreator.uranium.item.Gun;
+import net.mcreator.uranium.item.GunContent.Round;
 import net.mcreator.uranium.item.GunData;
 
 import net.minecraft.core.BlockPos;
@@ -56,6 +57,7 @@ public final class UraniumGuns {
         PIERCE, // traverse jusqu'a 4 creatures
         CHAIN,  // la decharge saute sur 3 creatures voisines
         BLAST,  // explose (aucun bloc casse)
+        FISSION, // rayon qui traverse 6 creatures, puis explose (aucun bloc casse)
         PLASMA, // brule et rend visible
         RAIL,   // traverse tout, avec un long rayon
         GUST,   // repousse la cible
@@ -67,12 +69,14 @@ public final class UraniumGuns {
 
     /** Un boss encaisse mieux les balles, et elles entament peu sa posture : sinon une arme automatique le met a terre en 2 secondes. */
     static final float BOSS_DAMAGE = 0.6f, BOSS_POISE = 0.12f;
-    static final double BLAST_RADIUS = 3.6;
-    private static boolean shooting;
+    private static boolean shooting, piercing;
 
     private UraniumGuns() {}
 
     static boolean shooting() { return shooting; }
+
+    /** Le coup en cours est une balle perforante : le blindage des vehicules en tient compte. */
+    static boolean piercing() { return piercing; }
 
     static boolean hit(ServerLevel l, ServerPlayer p, Entity t, float dmg) {
         t.invulnerableTime = 0; // sinon les balles rapprochees sont annulees par la demi-seconde d'invulnerabilite
@@ -91,6 +95,19 @@ public final class UraniumGuns {
                 .min(Comparator.comparingDouble(e -> e.distanceToSqr(p))).ifPresent(e -> e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 40, 0, false, false), p));
     }
 
+    /** Optique isotopique : tout ce qui vit devant le tireur, en vue, brille. 24 creatures au plus. */
+    public static void markAll(ServerLevel l, ServerPlayer p) {
+        Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
+        l.getEntitiesOfClass(LivingEntity.class, new AABB(eye, eye.add(look.scale(40))).inflate(12), e -> e != p && e.isAlive() && e.distanceToSqr(p) < 1600 && e.getBoundingBox().getCenter().subtract(eye).normalize().dot(look) > 0.86 && p.hasLineOfSight(e)).stream()
+                .sorted(Comparator.comparingDouble(e -> e.distanceToSqr(p))).limit(24).forEach(e -> e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 15, 0, false, false), p));
+    }
+
+    /** Arme en surchauffe : elle crache sa vapeur. */
+    public static void vent(ServerLevel l, ServerPlayer p) {
+        UraniumVfx.play(l, UraniumVfx.VAPOR, muzzle(p, false), new Vec3(0, 0.06, 0), 0.5, 0xDADFE4);
+        UraniumBosses.sound(l, p.position(), "block.fire.extinguish", 0.8f, 1.2f);
+    }
+
     /** D'ou partent les effets visuels : le bout du canon, vu du joueur. */
     static Vec3 muzzle(ServerPlayer p, boolean aim) {
         Vec3 look = p.getLookAngle(), side = look.cross(new Vec3(0, 1, 0)).normalize();
@@ -101,17 +118,25 @@ public final class UraniumGuns {
      * Un projectile. « aim » : l'arme est a l'oeil, le rayon part donc du centre de l'ecran. « first » : premier plomb du tir, le seul qui sonne a l'impact.
      * Une fiche avec une vitesse (projectile.speed) lance un projectile physique, tenu par le serveur ; sinon le tir est instantane.
      */
-    public static void shoot(ServerLevel l, ServerPlayer p, Gun gun, double spread, double range, float dmg, boolean aim, boolean isotope, boolean tracer, boolean first) {
+    public static void shoot(ServerLevel l, ServerPlayer p, Gun gun, double spread, double range, float dmg, boolean aim, boolean isotope, boolean tracer, boolean first, Round round) {
         var r = p.getRandom();
         Vec3 from = p.getEyePosition(), dir = p.getLookAngle().add(r.nextGaussian() * spread / 2, r.nextGaussian() * spread / 2, r.nextGaussian() * spread / 2).normalize();
-        Shot s = new Shot(l, p, gun, dir, muzzle(p, aim), range, dmg, isotope);
+        Shot s = new Shot(l, p, gun, dir, muzzle(p, aim), range, dmg, isotope || round == Round.DU, round);
         if (gun.data.speed > 0) {
             if (SHELLS.size() < 64) SHELLS.add(new Shell(s, from.add(dir.scale(0.4)), dir.scale(gun.data.speed)));
             return;
         }
         Hit h = travel(s, from, from.add(dir.scale(range)), 0, first);
-        if (tracer && gun.data.tracer >= 0) { Vec3 v = h.to.subtract(s.muzzle()); UraniumBosses.fx(l, UraniumBosses.BEAM, s.muzzle(), v.x, v.y, v.z, 4 << 8 | 2, gun.data.tracer); }
-        GunBehaviors.of(gun).onImpact(s, h.to, h.first);
+        if (tracer && gun.data.tracer >= 0) { Vec3 v = h.to.subtract(s.muzzle()); UraniumBosses.fx(l, UraniumBosses.BEAM, s.muzzle(), v.x, v.y, v.z, 4 << 8 | 2, round == Round.STANDARD ? gun.data.tracer : round.color); }
+        land(s, h, first);
+    }
+
+    /** Fin du trajet : l'effet de l'arme, puis celui de la balle. */
+    private static void land(Shot s, Hit h, boolean first) {
+        GunBehaviors.of(s.gun()).onImpact(s, h.to, h.first);
+        if (!first) return; // un seul eclat par tir, meme avec huit plombs
+        if (s.round() == Round.HE) GunBehaviors.blast(s, h.to, h.first, 1.8, s.damage() * s.gun().pellets * 0.5f);
+        if (s.round() == Round.INC) UraniumVfx.play(s.l(), UraniumVfx.EMBERS, h.to, Vec3.ZERO, 0.6, 0xFF7A1E);
     }
 
     /** stopped : le projectile finit la, sur un bloc ou une creature. */
@@ -143,7 +168,7 @@ public final class UraniumGuns {
             if (at != null) hits.add(new Target(e, at, at.distanceToSqr(from)));
         }
         hits.sort(Comparator.comparingDouble(Target::d));
-        int max = b.pierce();
+        int max = b.pierce() + (s.round().pierces() ? 1 : 0);
         if (hits.size() > max) hits = hits.subList(0, max);
         if (max == 1 && !hits.isEmpty()) to = hits.getFirst().at;
         float d = s.damage();
@@ -153,7 +178,12 @@ public final class UraniumGuns {
             for (BlockHitResult block : blocks) if (block.getLocation().distanceToSqr(from) < t.d) dealt *= 0.7f; // freine par la vitre
             boolean head = k.head > 1 && t.e instanceof LivingEntity x && !UraniumBosses.isBoss(x) && head(x, from, end);
             if (head) dealt *= (float) k.head;
-            if (hit(l, p, t.e, b.damage(s, t.e, dealt)) && t.e instanceof LivingEntity x) {
+            if (s.round().pierces() && t.e instanceof LivingEntity x) { double a = Math.min(20, x.getArmorValue()); dealt *= (float) Math.min(1.75, (1 - 0.02 * a) / (1 - 0.04 * a)); } // la moitie de l'armure ne compte pas
+            piercing = s.round().pierces();
+            boolean hurt;
+            try { hurt = hit(l, p, t.e, b.damage(s, t.e, dealt)); } finally { piercing = false; }
+            if (hurt && t.e instanceof LivingEntity x) {
+                if (s.round() == Round.INC) x.igniteForSeconds(5);
                 if (s.isotope()) { x.addEffect(new MobEffectInstance(MobEffects.WITHER, 80, 1), p); UraniumBosses.parts(l, UraniumBosses.dust(0x9DFF2E, 1), t.at, 5, 0.15, 0); }
                 b.onHit(s, x, t.at);
                 if (head) p.connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ARROW_HIT_PLAYER), SoundSource.PLAYERS, p.getX(), p.getEyeY(), p.getZ(), 0.35f, 1.5f, 0));
@@ -185,9 +215,8 @@ public final class UraniumGuns {
         BlockState st = l.getBlockState(hit.getBlockPos());
         SoundType t = st.getSoundType();
         Vec3 at = hit.getLocation(), n = hit.getDirection().getUnitVec3();
-        l.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, st), at.x, at.y, at.z, 8, 0.05, 0.05, 0.05, 0.05);
-        if (METALS.contains(t)) for (int i = 0; i < 3; i++) l.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 0, n.x + l.getRandom().nextGaussian() * 0.5, n.y + l.getRandom().nextGaussian() * 0.5, n.z + l.getRandom().nextGaussian() * 0.5, 0.5);
-        else if (t != SoundType.GLASS && !st.is(BlockTags.LEAVES)) l.sendParticles(ParticleTypes.SMOKE, at.x + n.x * 0.1, at.y + n.y * 0.1, at.z + n.z * 0.1, 1, 0.02, 0.02, 0.02, 0.01);
+        l.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, st), at.x, at.y, at.z, 4, 0.05, 0.05, 0.05, 0.05);
+        if (!st.is(BlockTags.LEAVES)) UraniumVfx.play(l, METALS.contains(t) ? UraniumVfx.METAL : UraniumVfx.DUST, at, n, 1, METALS.contains(t) ? UraniumVfx.FIRE : st.getMapColor(l, hit.getBlockPos()).col);
         if (loud) l.playSound(null, at.x, at.y, at.z, t.getBreakSound(), SoundSource.BLOCKS, 0.35f, t.getPitch() * (1.3f + l.getRandom().nextFloat() * 0.3f));
     }
 
@@ -222,7 +251,7 @@ public final class UraniumGuns {
         GunBehaviors.Behavior k = GunBehaviors.of(s.gun());
         k.onFlight(s, x.gone == 0 ? seen.lerp(h.to, 0.6) : seen, h.to); // pas de trainee devant les yeux du tireur
         x.gone += x.speed.length();
-        if (h.stopped || x.gone >= s.range()) { k.onImpact(s, h.to, h.first); return false; }
+        if (h.stopped || x.gone >= s.range()) { land(s, h, true); return false; }
         x.at = b;
         x.speed = x.speed.add(0, -s.gun().data.gravity, 0);
         return true;
@@ -251,7 +280,7 @@ public final class UraniumGuns {
     /** Une fois par tir, apres les projectiles. */
     public static void fired(ServerLevel l, ServerPlayer p, Gun gun, boolean aim, boolean silenced, int noise) {
         GunBehaviors.of(gun).onFire(l, p, gun);
-        if (gun.data.smoke > 0) { Vec3 m = muzzle(p, aim), v = p.getLookAngle(); for (int i = 0; i < Math.ceil(gun.data.smoke * (silenced ? 1 : 2)); i++) l.sendParticles(ParticleTypes.SMOKE, m.x, m.y, m.z, 0, v.x, v.y + 0.3, v.z, 0.03 + 0.05 * i); }
+        if (gun.data.flash + gun.data.smoke > 0) UraniumVfx.play(l, UraniumVfx.MUZZLE, muzzle(p, aim), p.getLookAngle(), Math.max(0.35, gun.data.flash) * (silenced ? 0.35 : 1), gun.data.flashColor);
         if (!gun.data.casingOnReload) casing(l, p, gun, aim, 1);
         alert(l, p, noise);
     }

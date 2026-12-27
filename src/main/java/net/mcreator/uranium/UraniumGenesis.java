@@ -100,7 +100,7 @@ public final class UraniumGenesis {
         UraniumForge.Kind k = UraniumForge.of(f.b);
         if (k == null || k == UraniumForge.YLEM) return; // Uriel la donne dans UraniumUriel.rewards
         int n = 0;
-        for (ServerPlayer p : f.l.players()) if (p.distanceToSqr(f.b) < 80 * 80 && !p.isSpectator()) n++;
+        for (ServerPlayer p : f.l.players()) if (p.distanceToSqr(f.b) < 80 * 80 && !p.isSpectator()) { n++; UraniumRelics.award(p, k.id); }
         f.loot(k.id + "_essence", Math.max(1, n));
         Map.Entry<String, Integer> r = RELIC.get(k.id);
         if (r != null) f.loot(r.getKey(), r.getValue() * Math.max(1, n));

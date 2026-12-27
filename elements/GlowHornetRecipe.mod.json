@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:ElectricMotor"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:ElectricMotor",
+      "CUSTOM:ElectricMotor",
+      "CUSTOM:ElectricMotor",
+      "Blocks.GLASS",
+      "CUSTOM:CombustionEngine",
+      "CUSTOM:Plasticsheet",
+      "",
+      "CUSTOM:Radiumingot",
+      ""
+    ],
+    "recipeReturnStack": "CUSTOM:GlowHornet",
+    "name": "glow_hornet_recipe",
+    "namespace": "mod"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "relay_base",
+        "particle": "relay_base"
+      }
+    }
+  }
+}

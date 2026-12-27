@@ -1,0 +1,98 @@
+{
+  "ammo": "ammo_12g",
+  "magazine": 2,
+  "mode": "semi",
+  "burst": 1,
+  "cooldown": 5,
+  "range": 20,
+  "noise": 64,
+  "damage": {
+    "base": 2.4,
+    "pellets": 10,
+    "head": 1.2,
+    "falloff_start": 0.4,
+    "falloff_min": 0.5,
+    "penetration": 0
+  },
+  "spread": {
+    "hip": 0.19,
+    "aim": 0.15,
+    "sight": 0.09,
+    "bloom": 0.05,
+    "bloom_max": 1,
+    "bloom_decay": 0.1,
+    "move": 0.15,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 7.5,
+    "horizontal": 0.25,
+    "recovery": 0.75
+  },
+  "aim": {
+    "ticks": 4,
+    "zoom": 0.75,
+    "scope": false
+  },
+  "reload": {
+    "type": "break",
+    "load_at": 26,
+    "ticks": 38,
+    "empty_ticks": 38,
+    "rate": 1,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "hitscan"
+  },
+  "effect": "none",
+  "color": "#B45CFF",
+  "irradiate": false,
+  "visual": {
+    "flash": 1.8,
+    "flash_color": "#ffd28a",
+    "smoke": 2,
+    "tracer": "",
+    "tracer_every": 1,
+    "casing": "ammo_12g",
+    "casing_on_reload": true,
+    "hide_empty": false
+  },
+  "sounds": {
+    "fire": "sawed_off_fire",
+    "reload": "sawed_off_reload",
+    "reload_empty": "sawed_off_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "red_dot_sight",
+    "vitrified_optic",
+    "thermal_optic",
+    "muzzle_brake",
+    "compensator",
+    "skeleton_stock",
+    "tactical_stock",
+    "isotope_module",
+    "kit_ap",
+    "kit_he",
+    "kit_inc",
+    "kit_op"
+  ],
+  "sidearm": true,
+  "style": "pistol",
+  "view": {
+    "texture": "gunsmith2",
+    "sight_y": 5.1,
+    "mount_y": 0.95,
+    "mount_z": -4.5,
+    "aim_z": 0.2,
+    "mid_z": 0.41875,
+    "menu_z": -0.127,
+    "arm": 1,
+    "hip": 0.38462
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "ammo": "ammo_357",
+  "magazine": 5,
+  "mode": "semi",
+  "burst": 1,
+  "cooldown": 8,
+  "range": 45,
+  "noise": 64,
+  "damage": {
+    "base": 7.5,
+    "pellets": 1,
+    "head": 1.5,
+    "falloff_start": 0.5,
+    "falloff_min": 0.7,
+    "penetration": 0
+  },
+  "spread": {
+    "hip": 0.045,
+    "aim": 0.008,
+    "sight": 0.0048,
+    "bloom": 0.1,
+    "bloom_max": 1,
+    "bloom_decay": 0.1,
+    "move": 0.25,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 4,
+    "horizontal": 0.3,
+    "recovery": 0.7
+  },
+  "aim": {
+    "ticks": 3,
+    "zoom": 0.75,
+    "scope": false
+  },
+  "reload": {
+    "type": "revolver",
+    "load_at": 33,
+    "ticks": 44,
+    "empty_ticks": 44,
+    "rate": 1,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "hitscan"
+  },
+  "effect": "none",
+  "color": "#B45CFF",
+  "irradiate": false,
+  "visual": {
+    "flash": 0.8,
+    "flash_color": "#ffd28a",
+    "smoke": 1,
+    "tracer": "#ffdca0",
+    "tracer_every": 1,
+    "casing": "ammo_357",
+    "casing_on_reload": true,
+    "hide_empty": false
+  },
+  "sounds": {
+    "fire": "snub_revolver_fire",
+    "reload": "snub_revolver_reload",
+    "reload_empty": "snub_revolver_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "red_dot_sight",
+    "vitrified_optic",
+    "thermal_optic",
+    "muzzle_brake",
+    "compensator",
+    "long_barrel",
+    "match_barrel",
+    "skeleton_stock",
+    "tactical_stock",
+    "laser_grip",
+    "coolant_module",
+    "isotope_module",
+    "kit_ap",
+    "kit_he",
+    "kit_inc",
+    "kit_op"
+  ],
+  "sidearm": true,
+  "style": "pistol",
+  "view": {
+    "texture": "gunsmith2",
+    "sight_y": 5.4,
+    "mount_y": 1.25,
+    "mount_z": -2,
+    "aim_z": 0.1,
+    "mid_z": 0.46875,
+    "menu_z": 0.215,
+    "arm": 1,
+    "hip": 0.15385
+  }
+}

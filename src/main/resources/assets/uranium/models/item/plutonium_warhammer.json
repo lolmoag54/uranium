@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/arsenal_warhammer",
+  "textures": {
+    "layer0": "uranium:item/plutonium_warhammer"
+  }
+}

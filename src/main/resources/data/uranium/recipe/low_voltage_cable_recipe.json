@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba"
+  ],
+  "key": {
+    "a": "minecraft:copper_ingot",
+    "b": "#wool"
+  },
+  "result": {
+    "id": "uranium:low_voltage_cable",
+    "count": 8
+  }
+}

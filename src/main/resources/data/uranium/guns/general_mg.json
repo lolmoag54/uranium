@@ -1,0 +1,109 @@
+{
+  "ammo": "ammo_308",
+  "magazine": 100,
+  "mode": "auto",
+  "burst": 1,
+  "cooldown": 3,
+  "range": 150,
+  "noise": 80,
+  "damage": {
+    "base": 4.6,
+    "pellets": 1,
+    "head": 1.25,
+    "falloff_start": 0.55,
+    "falloff_min": 0.7,
+    "penetration": 2
+  },
+  "spread": {
+    "hip": 0.085,
+    "aim": 0.014,
+    "sight": 0.0084,
+    "bloom": 0.04,
+    "bloom_max": 0.8,
+    "bloom_decay": 0.1,
+    "move": 0.6,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 0.9,
+    "horizontal": 0.3,
+    "recovery": 0.35
+  },
+  "aim": {
+    "ticks": 7,
+    "zoom": 0.75,
+    "scope": false
+  },
+  "reload": {
+    "type": "magazine",
+    "load_at": 33,
+    "ticks": 46,
+    "empty_ticks": 60,
+    "rate": 0.66,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "hitscan"
+  },
+  "effect": "none",
+  "color": "#B45CFF",
+  "irradiate": false,
+  "visual": {
+    "flash": 1.1,
+    "flash_color": "#ffd28a",
+    "smoke": 1,
+    "tracer": "#ffb060",
+    "tracer_every": 3,
+    "casing": "ammo_308",
+    "casing_on_reload": false,
+    "hide_empty": false
+  },
+  "sounds": {
+    "fire": "general_mg_fire",
+    "reload": "general_mg_reload",
+    "reload_empty": "general_mg_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "red_dot_sight",
+    "vitrified_optic",
+    "thermal_optic",
+    "marksman_scope",
+    "rifle_silencer",
+    "muzzle_brake",
+    "compensator",
+    "long_barrel",
+    "match_barrel",
+    "heavy_barrel",
+    "quick_magazine",
+    "heavy_stock",
+    "tactical_stock",
+    "vertical_grip",
+    "angled_grip",
+    "laser_grip",
+    "coolant_module",
+    "overclock_module",
+    "isotope_module",
+    "kit_ap",
+    "kit_he",
+    "kit_inc",
+    "kit_op"
+  ],
+  "sidearm": false,
+  "style": "heavy",
+  "view": {
+    "texture": "gunsmith2",
+    "sight_y": 7.1,
+    "mount_y": 3,
+    "mount_z": -4.5,
+    "aim_z": 0.2,
+    "mid_z": -0.19375,
+    "menu_z": -2.575,
+    "arm": 2.5,
+    "hip": 1.72308
+  }
+}

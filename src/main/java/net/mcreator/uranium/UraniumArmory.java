@@ -63,7 +63,7 @@ public final class UraniumArmory {
     public static final List<Craft> RECIPES = new ArrayList<>();
 
     /** « 2 steel, 1 minecraft:coal » : l'espace de noms du mod est sous-entendu. */
-    private static void add(Group g, String item, int count, String in) {
+    static void add(Group g, String item, int count, String in) {
         List<Ing> l = new ArrayList<>();
         for (String s : in.split(", ")) { int i = s.indexOf(' '); String id = s.substring(i + 1); l.add(new Ing(id.contains(":") ? id : MODID + ":" + id, Integer.parseInt(s.substring(0, i)))); }
         RECIPES.add(new Craft(g, item, count, List.copyOf(l)));
@@ -127,6 +127,7 @@ public final class UraniumArmory {
         add(Group.PAINT, "paint_kit_trinitite", 2, "2 trinitite, 1 minecraft:green_dye, 1 minecraft:iron_ingot");
         add(Group.PAINT, "paint_kit_corium", 2, "2 corium_crust, 1 minecraft:orange_dye, 1 minecraft:iron_ingot");
         add(Group.PAINT, "paint_kit_overgrown", 2, "1 matriarch_spore, 1 minecraft:purple_dye, 1 minecraft:iron_ingot");
+        UraniumFirearms.recipes(); // deuxieme serie, a la suite : le numero d'une recette voyage dans le paquet
     }
 
     static Item item(String id) { return BuiltInRegistries.ITEM.getValue(Identifier.parse(id.contains(":") ? id : MODID + ":" + id)); }
@@ -213,6 +214,8 @@ public final class UraniumArmory {
             static final int W = 330, H = 204, COLS = 6, CELL = 22, BG = 0xFF161A1F, EDGE = 0xFF3A444E, INNER = 0xFF0F1215, ACCENT = 0xFFE0903A, OK = 0xFF7BE83A, NO = 0xFFE0564A, GREY = 0xFF8A939C, WHITE = 0xFFE8ECEF;
             private static Group group = Group.WEAPONS;
             private static int chosen = 5;
+            private static int scroll; // lignes passees
+            private static final int LINES = 6;
             private int left, top;
 
             Bench() { super(Component.literal("Gunsmith Bench")); }
@@ -221,7 +224,11 @@ public final class UraniumArmory {
             @Override public boolean isPauseScreen() { return false; }
             @Override public void tick() { if (!minecraft.player.isAlive() || !near(minecraft.player)) onClose(); }
 
-            private List<Integer> shown() { List<Integer> l = new ArrayList<>(); for (int i = 0; i < RECIPES.size(); i++) if (RECIPES.get(i).group == group) l.add(i); return l; }
+            /** Toutes les recettes de l'onglet ; shown : celles que la grille montre. */
+            private static List<Integer> all() { List<Integer> l = new ArrayList<>(); for (int i = 0; i < RECIPES.size(); i++) if (RECIPES.get(i).group == group) l.add(i); return l; }
+            private static int last() { return Math.max(0, (all().size() + COLS - 1) / COLS - LINES); }
+            private static List<Integer> shown() { List<Integer> l = all(); scroll = Math.clamp(scroll, 0, last()); return l.subList(Math.min(l.size(), scroll * COLS), Math.min(l.size(), (scroll + LINES) * COLS)); }
+            @Override public boolean mouseScrolled(double mx, double my, double dx, double dy) { scroll = Math.clamp(scroll - (int) Math.signum(dy), 0, last()); return true; }
             private int tabX(int i) { return left + 8 + i * 27; }
             private int cellX(int i) { return left + 9 + i % COLS * CELL; }
             private int cellY(int i) { return top + 50 + i / COLS * CELL; }
@@ -257,6 +264,12 @@ public final class UraniumArmory {
                     g.item(new ItemStack(item(c.item)), x + 2, y + 2);
                     if (!can) g.fill(x + 1, y + 1, x + 19, y + 19, 0x70101418);
                     if (in(mx, my, x, y, 20, 20)) tip = new ItemStack(item(c.item)).getHoverName();
+                }
+                if (last() > 0) { // barre de defilement
+                    int bar = LINES * CELL - 2, size = Math.max(10, bar * LINES / (LINES + last())), at = top + 50 + (bar - size) * scroll / last();
+                    g.fill(left + 142, top + 50, left + 144, top + 50 + bar, INNER);
+                    g.fill(left + 142, at, left + 144, at + size, ACCENT);
+                    g.text(font, (scroll * COLS + 1) + "-" + (scroll * COLS + list.size()) + " of " + all().size(), left + 9, top + H - 14, GREY);
                 }
                 int x = left + 148, y = top + 24, w = W - 156;
                 g.fill(x, y, x + w, top + H - 8, INNER);
@@ -305,7 +318,7 @@ public final class UraniumArmory {
             public boolean mouseClicked(MouseButtonEvent e, boolean twice) {
                 double mx = e.x(), my = e.y();
                 if (e.button() == 0) {
-                    for (Group t : Group.values()) if (in(mx, my, tabX(t.ordinal()), top + 23, 24, 22)) { group = t; chosen = shown().getFirst(); click(); return true; }
+                    for (Group t : Group.values()) if (in(mx, my, tabX(t.ordinal()), top + 23, 24, 22)) { group = t; scroll = 0; chosen = shown().getFirst(); click(); return true; }
                     List<Integer> list = shown();
                     for (int k = 0; k < list.size(); k++) if (in(mx, my, cellX(k), cellY(k), 20, 20)) { chosen = list.get(k); click(); if (twice) ClientPacketDistributor.sendToServer(new Make(chosen, 1)); return true; }
                     int x = left + 148, y = top + H - 30;

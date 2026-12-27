@@ -40,6 +40,10 @@ const COLS = ['damage', 'range', 'hip', 'aim', 'recoil', 'cooldown', 'reload', '
 for (const m of content.matchAll(/^\t\t[A-Z_]+\("(\w+)", "mod\w+", Category\.(\w+), ([\d., ]+)\)/gm)) { const v = m[3].split(',').map(Number), scope = m[1] === 'marksman_scope'; ATT[m[1]] = { category: m[2].toLowerCase(), ...Object.fromEntries(COLS.map((c, i) => [c, v[i]])), ...(m[2] === 'OPTIC' ? { zoom: scope ? .25 : .55, sight_y: scope ? 4.9 : 4.3, scope } : {}) }; }
 if (Object.keys(ATT).length !== 14) throw new Error('14 accessoires attendus : ' + Object.keys(ATT).length);
 
+// deuxieme serie (guns_plus.js) : Gun.java n'a que le nom, la fiche dit tout ; on la controle contre le modele d'une fiche complete
+const SECOND = [...gunJava.matchAll(/\b[A-Z0-9_]+\("(\w+)"\)[,;]/g)].map(m => m[1]), PLUS = require('./guns_plus.js')({}); for (const k of Object.keys(PLUS.G)) if (!SECOND.includes(k)) throw new Error('absente de Gun.java : ' + k);
+for (const m of content.matchAll(/^\t\t[A-Z_]+\("(\w+)", "mod\w+", Category\.(\w+)\)[,;]/gm)) ATT[m[1]] = JSON.parse(mc.read(`${D}attachments/${m[1]}.json`));
+if (Object.keys(ATT).length !== 14 + Object.keys(PLUS.ATT).length) throw new Error('accessoires de GunContent et de guns_plus.js differents');
 let made = 0; const put = (f, o) => { if (ALL || !fs.existsSync(mc.abs(f))) { mc.json(f, o); made++; } };
 for (const [k, g] of Object.entries(BASE)) put(`${D}guns/${k}.json`, gun(k, g));
 for (const [k, a] of Object.entries(ATT)) put(`${D}attachments/${k}.json`, a);
@@ -52,8 +56,9 @@ for (const [k, a] of Object.entries(ATT)) put(`${D}attachments/${k}.json`, a);
 // ------------------------------------------------------------------ controle
 const bad = [], say = (k, t) => bad.push(`${k} : ${t}`), EFFECTS = [...mc.read(`${J}UraniumGuns.java`).match(/enum Effect \{([\s\S]*?)\n    \}/)[1].matchAll(/^\s+([A-Z]+)[,\s]/gm)].map(m => m[1].toLowerCase()), sounds = JSON.parse(mc.read('src/main/resources/assets/uranium_guns/sounds.json')), GUNS = {};
 const itemExists = n => fs.existsSync(mc.abs(`${A}items/${n}.json`)), glockAnim = [...mc.read(`${J}client/model/animations/glock17Animation.java`).matchAll(/AnimationDefinition (\w+) = AnimationDefinition\.Builder\.withLength\(([\d.]+)F?\)/g)].reduce((o, m) => (o[m[1]] = { length: +m[2] }, o), {});
-for (const k of Object.keys(BASE)) {
-  const o = GUNS[k] = JSON.parse(mc.read(`${D}guns/${k}.json`)), like = gun(k, BASE[k]), walk = (a, b, p) => { for (const q of Object.keys(b)) if (!(q in a)) say(k, `champ manquant ${p}${q}`); else if (typeof a[q] !== typeof b[q]) say(k, `type de ${p}${q}`); for (const q of Object.keys(a)) if (!(q in b) && !['speed', 'gravity'].includes(q)) say(k, `champ inconnu ${p}${q}`); else if (b[q] && typeof b[q] === 'object' && !Array.isArray(b[q])) walk(a[q], b[q], p + q + '.'); };
+const extra = ['speed', 'gravity', 'radius', 'irradiate', 'sidearm', 'style', 'view', 'hide_empty'];
+for (const k of [...Object.keys(BASE), ...SECOND]) {
+  const o = GUNS[k] = JSON.parse(mc.read(`${D}guns/${k}.json`)), like = gun(BASE[k] ? k : 'ak47', BASE[k] || BASE.ak47), walk = (a, b, p) => { for (const q of Object.keys(b)) if (!(q in a)) say(k, `champ manquant ${p}${q}`); else if (typeof a[q] !== typeof b[q]) say(k, `type de ${p}${q}`); for (const q of Object.keys(a)) if (!(q in b) && !extra.includes(q)) say(k, `champ inconnu ${p}${q}`); else if (b[q] && typeof b[q] === 'object' && !Array.isArray(b[q])) walk(a[q], b[q], p + q + '.'); };
   walk(o, like, '');
   if (!itemExists(o.ammo)) say(k, 'munition inconnue ' + o.ammo); if (o.visual.casing && !itemExists(o.visual.casing)) say(k, 'douille inconnue ' + o.visual.casing);
   if (!EFFECTS.includes(o.effect)) say(k, 'effet inconnu ' + o.effect); if (!['semi', 'auto', 'burst'].includes(o.mode)) say(k, 'mode ' + o.mode); if (o.mode === 'burst' !== o.burst > 1) say(k, 'rafale et mode ne vont pas ensemble');
@@ -65,8 +70,8 @@ for (const k of Object.keys(BASE)) {
   if (o.reload.load_at > Math.min(o.reload.ticks, o.reload.empty_ticks)) say(k, 'load_at apres la fin'); if (!anim[o.animations.fire]) say(k, 'animation de tir absente');
 }
 for (const k of Object.keys(ATT)) for (const c of Object.keys(ATT[k])) if (!(c in JSON.parse(mc.read(`${D}attachments/${k}.json`)))) say(k, 'champ manquant ' + c);
-for (const f of fs.readdirSync(mc.abs(`${D}guns`))) if (f.endsWith('.json') && !BASE[f.slice(0, -5)]) say(f, 'aucune arme de ce nom');
-if (bad.length) { console.error(bad.join('\n')); process.exitCode = 1; } else console.log(`${made} fiches ecrites ; 21 armes et 14 accessoires controles`);
+for (const f of fs.readdirSync(mc.abs(`${D}guns`))) if (f.endsWith('.json') && !BASE[f.slice(0, -5)] && !SECOND.includes(f.slice(0, -5))) say(f, 'aucune arme de ce nom');
+if (bad.length) { console.error(bad.join('\n')); process.exitCode = 1; } else console.log(`${made} fiches ecrites ; ${Object.keys(GUNS).length} armes et ${Object.keys(ATT).length} accessoires controles`);
 
 // ------------------------------------------------------------------ tableau
 if (process.argv[2] === 'tableau') {

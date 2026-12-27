@@ -21,6 +21,7 @@ public class ModelCoolantCutter extends EntityModel<LivingEntityRenderState> {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(Identifier.fromNamespaceAndPath("uranium", "model_coolant_cutter"), "main");
 	public final ModelPart hull;
 	public final ModelPart turret;
+	public final ModelPart glass0;
 	public final ModelPart gun;
 	public final ModelPart rudder;
 
@@ -28,6 +29,7 @@ public class ModelCoolantCutter extends EntityModel<LivingEntityRenderState> {
 		super(root);
 		this.hull = root.getChild("hull");
 		this.turret = this.hull.getChild("turret");
+		this.glass0 = this.turret.getChild("glass0");
 		this.gun = this.turret.getChild("gun");
 		this.rudder = this.hull.getChild("rudder");
 	}
@@ -51,9 +53,8 @@ public class ModelCoolantCutter extends EntityModel<LivingEntityRenderState> {
 						.addBox(-1.0F, -45.0F, 2.0F, 2.0F, 10.0F, 2.0F, new CubeDeformation(0.042F)).texOffs(198, 161).addBox(-2.0F, -47.0F, 1.0F, 4.0F, 2.0F, 4.0F, new CubeDeformation(0.022F)).texOffs(214, 161)
 						.addBox(12.0F, -20.0F, -27.0F, 2.0F, 2.0F, 1.0F, new CubeDeformation(0.003F)).texOffs(220, 161).addBox(-14.0F, -20.0F, -27.0F, 2.0F, 2.0F, 1.0F, new CubeDeformation(0.034F)),
 				PartPose.offset(0.0F, 24.0F, 0.0F));
-		PartDefinition turret = hull.addOrReplaceChild("turret",
-				CubeListBuilder.create().texOffs(64, 161).addBox(-2.0F, -6.0F, -2.0F, 4.0F, 6.0F, 4.0F, new CubeDeformation(0.015F)).texOffs(156, 161).addBox(-6.0F, -11.0F, -4.0F, 12.0F, 5.0F, 2.0F, new CubeDeformation(0.046F)),
-				PartPose.offset(0.0F, -17.0F, -26.0F));
+		PartDefinition turret = hull.addOrReplaceChild("turret", CubeListBuilder.create().texOffs(64, 161).addBox(-2.0F, -6.0F, -2.0F, 4.0F, 6.0F, 4.0F, new CubeDeformation(0.015F)), PartPose.offset(0.0F, -17.0F, -26.0F));
+		PartDefinition glass0 = turret.addOrReplaceChild("glass0", CubeListBuilder.create().texOffs(156, 161).addBox(-6.0F, -11.0F, -4.0F, 12.0F, 5.0F, 2.0F, new CubeDeformation(0.046F)), PartPose.offset(0.0F, 0.0F, 0.0F));
 		PartDefinition gun = turret.addOrReplaceChild("gun", CubeListBuilder.create().texOffs(410, 136).addBox(-2.0F, -2.0F, -6.0F, 4.0F, 4.0F, 10.0F, new CubeDeformation(0.027F)).texOffs(336, 136)
 				.addBox(-1.0F, -1.0F, -20.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.008F)).texOffs(184, 161).addBox(2.0F, -1.0F, -3.0F, 3.0F, 3.0F, 4.0F, new CubeDeformation(0.039F)), PartPose.offset(0.0F, -8.0F, 0.0F));
 		PartDefinition rudder = hull.addOrReplaceChild("rudder", CubeListBuilder.create().texOffs(438, 136).addBox(-1.0F, -2.0F, 0.0F, 2.0F, 8.0F, 5.0F, new CubeDeformation(0.02F)), PartPose.offset(0.0F, -6.0F, 42.0F));

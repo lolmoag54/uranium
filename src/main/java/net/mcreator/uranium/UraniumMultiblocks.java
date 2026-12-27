@@ -39,6 +39,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.phys.Vec3;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
@@ -179,7 +180,8 @@ public final class UraniumMultiblocks {
             if (formed) {
                 sound(l, c, "minecraft:block.beacon.activate", SoundSource.BLOCKS, 1, 0.8f);
                 Vec v = center(c, f, k);
-                l.sendParticles(ParticleTypes.ELECTRIC_SPARK, v.x, v.y, v.z, 60, side + 0.8, k.height / 2.0, 1.4, 0.1);
+                for (int i = 0; i < 3; i++) UraniumVfx.play(l, UraniumVfx.EMBERS, new Vec3(v.x, v.y, v.z), Vec3.ZERO, side + 1, k.color);
+                UraniumVfx.play(l, UraniumVfx.FLARE, new Vec3(v.x, v.y, v.z), Vec3.ZERO, k.width, k.color);
             }
         }
         UraniumReactor.set(l, c, "formed", formed);
@@ -258,7 +260,7 @@ public final class UraniumMultiblocks {
             sound(l, c, "minecraft:block.fire.extinguish", SoundSource.BLOCKS, 3, 0.5f);
             sound(l, c, "minecraft:block.beacon.deactivate", SoundSource.BLOCKS, 3, 0.5f);
             Vec v = center(c, facing(l.getBlockState(c)), Kind.FUSION);
-            l.sendParticles(ParticleTypes.CLOUD, v.x, v.y + 1, v.z, 200, 2.5, 0.8, 2.5, 0.2);
+            for (int i = 0; i < 24; i++) UraniumVfx.play(l, UraniumVfx.VAPOR, new Vec3(v.x + l.getRandom().nextGaussian() * 2, v.y + 1, v.z + l.getRandom().nextGaussian() * 2), new Vec3(0, 0.12, 0), 3, 0xE8EDF1);
         } else if (heat > 80 && now % 20 == 0) sound(l, c, "minecraft:block.note_block.bit", SoundSource.BLOCKS, 2, 0.6f);
         d.putDouble("fuHeat", heat);
         d.putInt("fuCharge", charge);
@@ -277,6 +279,7 @@ public final class UraniumMultiblocks {
             double a = now * 0.35 + i * Math.PI * 2 / 6;
             l.sendParticles(new DustParticleOptions(burning ? i % 2 == 0 ? 0xC77DFF : 0xFFB0F0 : 0x6A4DFF, (float) (0.8 + power)), o.getX() + 0.5 + Math.cos(a) * 2.2, o.getY() + 0.5, o.getZ() + 0.5 + Math.sin(a) * 2.2, 1, 0.08, 0.15, 0.08, 0);
         }
+        if (now % 4 == 0) { double a = now * 0.35, b = a + 0.9; UraniumVfx.play(l, UraniumVfx.STREAM, new Vec3(o.getX() + 0.5 + Math.cos(a) * 2.2, o.getY() + 0.5, o.getZ() + 0.5 + Math.sin(a) * 2.2), new Vec3((Math.cos(b) - Math.cos(a)) * 2.2, 0, (Math.sin(b) - Math.sin(a)) * 2.2), burning ? 4 : 1, 0xC77DFF); }
         if (burning && now % 60 == 0) sound(l, o, "minecraft:block.beacon.ambient", SoundSource.BLOCKS, 1.5f, 1.6f);
     }
 
@@ -347,12 +350,12 @@ public final class UraniumMultiblocks {
         Direction f = facing(l.getBlockState(c));
         BlockPos p = part(c, f, 1, 0, 0);
         switch (k) {
-            case VAULT -> { if (now % 60 == 0) sound(l, p, "minecraft:block.beacon.ambient", SoundSource.BLOCKS, 0.7f, 0.5f); if (now % 8 == 0) l.sendParticles(new DustParticleOptions(k.color, 1), p.getX() + 0.5, p.getY() + 2.1, p.getZ() + 0.5, 2, 0.8, 0.05, 0.8, 0); }
-            case CASCADE -> { if (now % 24 == 0) sound(l, p, "minecraft:entity.breeze.idle_air", SoundSource.BLOCKS, 0.4f, 1.8f); if (now % 6 == 0) l.sendParticles(ParticleTypes.CLOUD, p.getX() + 0.5, p.getY() + 3.1, p.getZ() + 0.5, 1, 0.3, 0.02, 0.3, 0.01); }
+            case VAULT -> { if (now % 60 == 0) sound(l, p, "minecraft:block.beacon.ambient", SoundSource.BLOCKS, 0.7f, 0.5f); if (now % 10 == 0) UraniumVfx.play(l, UraniumVfx.EMBERS, new Vec3(p.getX() + 0.5, p.getY() + 2.1, p.getZ() + 0.5), Vec3.ZERO, 0.9, k.color); }
+            case CASCADE -> { if (now % 24 == 0) sound(l, p, "minecraft:entity.breeze.idle_air", SoundSource.BLOCKS, 0.4f, 1.8f); if (now % 6 == 0) UraniumVfx.play(l, UraniumVfx.VAPOR, new Vec3(p.getX() + 0.5, p.getY() + 3.1, p.getZ() + 0.5), new Vec3(0, 0.05, 0), 1.2, 0xBFEAFF); }
             default -> {
                 if (now % 12 == 0) sound(l, p, "minecraft:block.lava.ambient", SoundSource.BLOCKS, 0.8f, 0.7f);
                 if (now % 30 == 0) sound(l, p, "minecraft:entity.firework_rocket.twinkle", SoundSource.BLOCKS, 0.5f, 0.5f);
-                for (int r = -1; r <= 1; r++) { BlockPos q = part(c, f, 1, r, 0); if ((now + r) % 3 == 0) { l.sendParticles(ParticleTypes.ELECTRIC_SPARK, q.getX() + 0.5, q.getY() + 0.7, q.getZ() + 0.5, 3, 0.15, 0.3, 0.15, 0.2); l.sendParticles(ParticleTypes.LAVA, q.getX() + 0.5, q.getY() + 0.15, q.getZ() + 0.5, 1, 0.3, 0, 0.3, 0); } }
+                for (int r = -1; r <= 1; r++) { BlockPos q = part(c, f, 1, r, 0); if ((now + r * 2) % 5 == 0) UraniumVfx.play(l, UraniumVfx.CRACKLE, new Vec3(q.getX() + 0.5, q.getY() + 0.5, q.getZ() + 0.5), new Vec3(0, 0.06, 0), 1.6, UraniumVfx.FIRE); if ((now + r * 7) % 26 == 0) UraniumBosses.bolt(l, new Vec3(q.getX() + 0.5, q.getY() + 1, q.getZ() + 0.5), new Vec3(q.getX() + 0.5, q.getY() + 0.05, q.getZ() + 0.5), 4, 0xFFC27A); }
                 if (now % 5 == 0) l.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, p.getX() + 0.5, p.getY() + 3.1, p.getZ() + 0.5, 0, 0, 0.07, 0, 1);
             }
         }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bcb"
+  ],
+  "key": {
+    "a": "uranium:steel_plate",
+    "b": "uranium:steel",
+    "c": "uranium:storage_cable"
+  },
+  "result": {
+    "id": "uranium:relay_base",
+    "count": 4
+  }
+}

@@ -12,7 +12,7 @@
     "name": "Combustion Engine",
     "rarity": "COMMON",
     "creativeTabs": [
-      "CUSTOM:Vehiclescreativetab"
+      "CUSTOM:Uraniumcreativetab"
     ],
     "stackSize": 64,
     "enchantability": 0,

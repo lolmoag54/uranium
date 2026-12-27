@@ -815,8 +815,7 @@ final class UraniumOrlogar extends UraniumBosses.Fight {
         ServerLevel l = (ServerLevel) p.level();
         long now = l.getServer().overworld().getGameTime();
         if (now < p.getPersistentData().getLongOr(WATCH_READY, 0L)) return;
-        ItemStack watch = ItemStack.EMPTY;
-        for (ItemStack s : p.getInventory()) if (UraniumBosses.holds(s, WATCH)) { watch = s; break; }
+        ItemStack watch = UraniumRelics.worn(p, WATCH);
         if (watch.isEmpty()) return;
         e.setCanceled(true);
         p.getPersistentData().putLong(WATCH_READY, now + WATCH_COOLDOWN);

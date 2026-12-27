@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "a a",
+    "aba",
+    "a a"
+  ],
+  "key": {
+    "a": "uranium:steel",
+    "b": "uranium:copper_coil"
+  },
+  "result": {
+    "id": "uranium:relay_mast",
+    "count": 4
+  }
+}

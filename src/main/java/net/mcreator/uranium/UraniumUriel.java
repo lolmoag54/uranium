@@ -1189,6 +1189,7 @@ final class UraniumUriel extends UraniumBosses.Fight {
         for (int i = 0; i < 12; i++) l.addFreshEntity(new net.minecraft.world.entity.ExperienceOrb(l, c.x + (rnd.nextDouble() - 0.5) * 3, c.y + 0.5, c.z + (rnd.nextDouble() - 0.5) * 3, 834));
         for (ServerPlayer p : here()) {
             p.setHealth(p.getMaxHealth());
+            UraniumRelics.award(p, "uriel");
             var h = l.getServer().getAdvancements().get(net.minecraft.resources.Identifier.fromNamespaceAndPath(UraniumBosses.MODID, "adv_uriel"));
             if (h != null) for (String s : p.getAdvancements().getOrStartProgress(h).getRemainingCriteria()) p.getAdvancements().award(h, s);
         }
