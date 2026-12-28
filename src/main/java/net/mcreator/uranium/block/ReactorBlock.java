@@ -14,10 +14,19 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
@@ -37,27 +46,18 @@ import net.minecraft.core.BlockPos;
 import net.mcreator.uranium.world.inventory.ReactorcontrolguiMenu;
 import net.mcreator.uranium.procedures.ReactorblockaddedProcedure;
 import net.mcreator.uranium.procedures.ReactorOnTickUpdateProcedure;
+import net.mcreator.uranium.init.UraniumModBlocks;
 import net.mcreator.uranium.block.entity.ReactorBlockEntity;
+
+import java.util.function.Consumer;
 
 import io.netty.buffer.Unpooled;
 
-import com.mojang.serialization.MapCodec;
-
-public class ReactorBlock extends FallingBlock implements EntityBlock {
+public class ReactorBlock extends Block implements EntityBlock {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 	public static final BooleanProperty ON = BooleanProperty.create("on");
 	public static final IntegerProperty BURN = IntegerProperty.create("burn", 0, 100);
-	public static final MapCodec<ReactorBlock> CODEC = simpleCodec(ReactorBlock::new);
-
-	@Override
-	public MapCodec<ReactorBlock> codec() {
-		return CODEC;
-	}
-
-	@Override
-	public int getDustColor(BlockState blockstate, BlockGetter world, BlockPos pos) {
-		return blockstate.getMapColor(world, pos).col;
-	}
+	public static final BooleanProperty FORMED = BooleanProperty.create("formed");
 
 	public ReactorBlock(BlockBehaviour.Properties properties) {
 		super(properties
@@ -65,7 +65,7 @@ public class ReactorBlock extends FallingBlock implements EntityBlock {
 						() -> BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("block.anvil.place")), () -> BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("block.anvil.hit")),
 						() -> BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("block.anvil.fall"))))
 				.strength(1f, 10f).requiresCorrectToolForDrops().noOcclusion().isRedstoneConductor((bs, br, bp) -> false).instrument(NoteBlockInstrument.IRON_XYLOPHONE));
-		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(ON, false).setValue(BURN, 0));
+		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(ON, false).setValue(BURN, 0).setValue(FORMED, false));
 	}
 
 	@Override
@@ -86,7 +86,7 @@ public class ReactorBlock extends FallingBlock implements EntityBlock {
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 		super.createBlockStateDefinition(builder);
-		builder.add(FACING, ON, BURN);
+		builder.add(FACING, ON, BURN, FORMED);
 	}
 
 	@Override
@@ -94,7 +94,7 @@ public class ReactorBlock extends FallingBlock implements EntityBlock {
 		BlockState state = super.getStateForPlacement(context);
 		if (state == null)
 			return null;
-		return state.setValue(FACING, context.getHorizontalDirection().getOpposite()).setValue(ON, false).setValue(BURN, 0);
+		return state.setValue(FACING, context.getHorizontalDirection().getOpposite()).setValue(ON, false).setValue(BURN, 0).setValue(FORMED, false);
 	}
 
 	public BlockState rotate(BlockState state, Rotation rot) {
@@ -126,7 +126,7 @@ public class ReactorBlock extends FallingBlock implements EntityBlock {
 			player.openMenu(new MenuProvider() {
 				@Override
 				public Component getDisplayName() {
-					return Component.literal("Fission reactor");
+					return Component.literal("Fission Reactor Controller");
 				}
 
 				@Override
@@ -173,5 +173,18 @@ public class ReactorBlock extends FallingBlock implements EntityBlock {
 			return AbstractContainerMenu.getRedstoneSignalFromContainer(be);
 		else
 			return 0;
+	}
+
+	public static class Item extends BlockItem {
+		public Item(Item.Properties properties) {
+			super(UraniumModBlocks.REACTOR.get(), properties);
+		}
+
+		@Override
+		public void appendHoverText(ItemStack itemstack, Item.TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> componentConsumer, TooltipFlag flag) {
+			super.appendHoverText(itemstack, context, tooltipDisplay, componentConsumer, flag);
+			componentConsumer.accept(Component.translatable("block.uranium.reactor.description_0"));
+			componentConsumer.accept(Component.translatable("block.uranium.reactor.description_1"));
+		}
 	}
 }

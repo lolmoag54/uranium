@@ -28,7 +28,7 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 /**
  * Plans de montage des structures (2026-12-27, demande de Paul : « How to build »). Code personnalise verrouille.
  *
- * Les cases viennent des regles que le jeu verifie (UraniumMultiblocks.Kind.want, UraniumReactor.LENGTH, UraniumPower.pillars, UraniumGenesis.Frame) : changer une regle
+ * Les cases viennent des regles que le jeu verifie (UraniumMultiblocks.Kind.want, UraniumReactor.want, UraniumReactor.LENGTH, UraniumPower.pillars, UraniumGenesis.Frame) : changer une regle
  * change le plan. Seul le choix des carters remplaces par une vitre, un port ou un condenseur est ecrit ici (« swap »).
  * L'ecran est PonderScreen, dans UraniumTechTree. Nouvelle structure : un plan dans ALL, avec le noeud de son controleur ; tools/atelier/audit_arbre.js le reclame.
  */
@@ -72,7 +72,7 @@ public final class UraniumBlueprints {
             case "machine_port" -> Role.IN;
             case "turbine_condenser" -> Role.WATER;
             case "turbine_inlet" -> Role.STEAM;
-            case "industrial_casing", "fusion_casing", "turbine_casing", UraniumPower.SHELL, UraniumGenesis.FRAME -> Role.SHELL;
+            case "industrial_casing", "reactor_casing", "reinforcedconcrete", "fusion_casing", "turbine_casing", UraniumPower.SHELL, UraniumGenesis.FRAME -> Role.SHELL;
             default -> Role.CORE;
         };
     }
@@ -101,6 +101,18 @@ public final class UraniumBlueprints {
                 "The steam inlet closes the line of rotors, in the center of the back face. Beside it, a condenser and a power port take the place of two casings.",
                 "Steam ducts from the inlet to a reactor, coolant pipes to the condenser, cables on the power port.",
                 List.of("3 wide, 3 high, 5 deep.", "Turbine glass can replace any casing.", "At least one condenser and one power port, anywhere in the shell.", "The inlet must be in the center of the back face.", "Without water, the turbine runs at 35%.", "Up to 256 steam ducts. The inlet can also touch the reactor."));
+    }
+
+    /** Reacteur a fission : les regles sont dans UraniumReactor.want. */
+    private static Plan fission() {
+        List<Cell> cells = new ArrayList<>();
+        for (int y = -2; y <= 2; y++) for (int z = -2; z <= 2; z++) for (int x = -2; x <= 2; x++) {
+            String want = UraniumReactor.want(x, y, z), id = want.equals("wall") ? "reactor_casing" : want;
+            cells.add(new Cell(id, x + 2, y + 2, z + 2, role(id, "reactor")));
+        }
+        return new Plan("reactor", "reactor", "", cells, "Three fuel channels, one on another, in the exact center. Everything around them, 24 blocks, must stay empty.", "",
+                "The whole structure turns into one machine. Cables, coolant pipes, steam ducts, hoppers and redstone work against any side of it.",
+                List.of("5 wide, 5 high, 5 deep.", "The controller is on the floor, in the middle of the front face.", "Floor: reinforced concrete. Walls and roof: reactor casing.", "Turbine glass can replace any casing.", "One control rod drive, in the middle of the roof.", "If the structure opens, the reaction stops."));
     }
 
     private static Plan core(int t) {
@@ -146,6 +158,7 @@ public final class UraniumBlueprints {
         if (all != null) return all;
         var K = UraniumMultiblocks.Kind.values();
         List<Plan> l = new ArrayList<>();
+        l.add(fission());
         l.add(turbine());
         for (UraniumMultiblocks.Kind k : K) l.add(switch (k) {
             case VAULT -> large(k, "mb_vault", Map.of("1 1 0", "turbine_power_port", "1 -1 0", "turbine_glass", "2 0 0", "turbine_glass"),

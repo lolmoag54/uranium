@@ -26,6 +26,9 @@ import java.util.function.Function;
 @EventBusSubscriber
 public class UraniumModItems {
 	public static final DeferredRegister.Items REGISTRY = DeferredRegister.createItems(UraniumMod.MODID);
+	public static final DeferredItem<Item> CONTROL_ROD_DRIVE;
+	public static final DeferredItem<Item> FUEL_CHANNEL;
+	public static final DeferredItem<Item> REACTOR_CASING;
 	public static final DeferredItem<Item> BAKEL_SPAWN_EGG;
 	public static final DeferredItem<Item> DISC_BAKEL;
 	public static final DeferredItem<Item> POLYMER_MAUL;
@@ -639,6 +642,9 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> BOILED_CLAW;
 	public static final DeferredItem<Item> LEAD_BADGER;
 	static {
+		CONTROL_ROD_DRIVE = register("control_rod_drive", ControlRodDriveBlock.Item::new);
+		FUEL_CHANNEL = register("fuel_channel", FuelChannelBlock.Item::new);
+		REACTOR_CASING = register("reactor_casing", ReactorCasingBlock.Item::new);
 		BAKEL_SPAWN_EGG = register("bakel_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(UraniumModEntities.BAKEL.get())));
 		DISC_BAKEL = register("disc_bakel", DiscBakelItem::new);
 		POLYMER_MAUL = register("polymer_maul", PolymerMaulItem::new);
@@ -862,7 +868,7 @@ public class UraniumModItems {
 		FUELROD = register("fuelrod", FuelrodItem::new);
 		SPENTFUELROD = register("spentfuelrod", SpentfuelrodItem::new);
 		CRUSHER = block(UraniumModBlocks.CRUSHER, new Item.Properties().stacksTo(16));
-		REACTOR = block(UraniumModBlocks.REACTOR, new Item.Properties().stacksTo(16));
+		REACTOR = register("reactor", properties -> new ReactorBlock.Item(properties.stacksTo(16)));
 		POISSONCHATTE_SPAWN_EGG = register("poissonchatte_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(UraniumModEntities.POISSONCHATTE.get())));
 		CRUCHED_RAWURANIUM = register("cruched_rawuranium", CruchedRawuraniumItem::new);
 		RADIOACTIVEWASTELAND = register("radioactivewasteland", RadioactivewastelandItem::new);

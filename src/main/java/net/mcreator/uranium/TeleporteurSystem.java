@@ -209,7 +209,7 @@ public class TeleporteurSystem {
         if (!isNew) return false;
 
         player.sendSystemMessage(
-                Component.literal("§a◆ §7Téléporteur découvert : §f" + name),
+                Component.literal("§a◆ §7Teleporter discovered: §f" + name),
                 true);
 
         // Seul le joueur qui découvre entend et voit l'effet.
@@ -413,19 +413,19 @@ class TeleporteurNetwork {
         if (targetLevel == null) return;
         if (!TeleporteurSystem.isTeleporteurBlock(targetLevel.getBlockState(pos))) {
             purge(dimKey, pos);
-            refuse(player, "Ce téléporteur n'existe plus");
+            refuse(player, "This teleporter no longer exists");
             return;
         }
         boolean fromSource = sourcePos != null && !sourcePos.equals(pos) && near(player, cur.dimension(), sourcePos) && findByPos(cur, sourcePos) != null
                 && TeleporteurSystem.isTeleporteurBlock(cur.getBlockState(sourcePos));
         boolean pocket = sourcePos == null && !UraniumWormhole.held(player).isEmpty() && !UraniumWormhole.forbidden(cur.dimension()); // trou de ver de poche
         if (!fromSource && !pocket && !(sourcePos == null && isAdmin(player))) {
-            refuse(player, "Approche-toi d'un téléporteur");
+            refuse(player, "Move closer to a teleporter");
             return;
         }
         SpawnResult spawn = findFrontSpawn(targetLevel, pos, player.getDirection());
         if (spawn == null) {
-            refuse(player, "Pas de place pour apparaitre");
+            refuse(player, "No room to appear there");
             return;
         }
         // En dernier : rien n'est débité si le voyage est impossible.
@@ -433,13 +433,13 @@ class TeleporteurNetwork {
             boolean paid = TeleporteurSystem.consumeStoredEnergy(cur, sourcePos);
             TeleporteurSystem.updateOnProperty(cur, sourcePos, TeleporteurSystem.hasSufficientEnergy(cur, sourcePos));
             if (!paid) {
-                refuse(player, "Energie insuffisante");
+                refuse(player, "Not enough energy");
                 return;
             }
         }
 
         if (pocket && !UraniumWormhole.pay(player)) {
-            refuse(player, "Il faut 1 M FE dans un coeur d'energie a portee, ou un lingot de plutonium");
+            refuse(player, "Needs 1 M FE in an energy core in range, or a plutonium ingot");
             return;
         }
 
@@ -483,7 +483,7 @@ class TeleporteurNetwork {
             teleportToPos(player, target.pos(), target.dimension().identifier(), source);
             return;
         }
-        refuse(player, "Téléporteur inconnu : " + name);
+        refuse(player, "Unknown teleporter: " + name);
     }
 
     static void rename(ServerPlayer player, BlockPos pos, Identifier dimId, String newName) {

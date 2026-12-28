@@ -128,6 +128,9 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModBlocks.FUSION_CONTROLLER.get().asItem());
 				tabData.accept(UraniumModBlocks.FUSION_CASING.get().asItem());
 				tabData.accept(UraniumModBlocks.FUSION_MAGNET.get().asItem());
+				tabData.accept(UraniumModBlocks.CONTROL_ROD_DRIVE.get().asItem());
+				tabData.accept(UraniumModBlocks.FUEL_CHANNEL.get().asItem());
+				tabData.accept(UraniumModBlocks.REACTOR_CASING.get().asItem());
 			}).withTabsBefore(MACHINESCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> THORIUMCREATIVETAB = REGISTRY.register("thoriumcreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.thoriumcreativetab")).icon(() -> new ItemStack(UraniumModItems.THORIUMINGOT.get())).displayItems((parameters, tabData) -> {

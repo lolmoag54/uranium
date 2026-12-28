@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "fission_console",
+        "particle": "fission_console"
+      }
+    }
+  }
+}

@@ -16,6 +16,9 @@ import java.util.function.Function;
 
 public class UraniumModBlocks {
 	public static final DeferredRegister.Blocks REGISTRY = DeferredRegister.createBlocks(UraniumMod.MODID);
+	public static final DeferredBlock<Block> CONTROL_ROD_DRIVE;
+	public static final DeferredBlock<Block> FUEL_CHANNEL;
+	public static final DeferredBlock<Block> REACTOR_CASING;
 	public static final DeferredBlock<Block> PC_MONITOR;
 	public static final DeferredBlock<Block> PC_BENCH;
 	public static final DeferredBlock<Block> PC_CASE;
@@ -210,6 +213,9 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> LOW_VOLTAGE_CABLE;
 	public static final DeferredBlock<Block> CORE_STABILIZER;
 	static {
+		CONTROL_ROD_DRIVE = register("control_rod_drive", ControlRodDriveBlock::new);
+		FUEL_CHANNEL = register("fuel_channel", FuelChannelBlock::new);
+		REACTOR_CASING = register("reactor_casing", ReactorCasingBlock::new);
 		PC_MONITOR = register("pc_monitor", PcMonitorBlock::new);
 		PC_BENCH = register("pc_bench", PcBenchBlock::new);
 		PC_CASE = register("pc_case", PcCaseBlock::new);

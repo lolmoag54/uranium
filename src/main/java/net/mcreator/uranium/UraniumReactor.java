@@ -62,7 +62,11 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 /**
  * Reacteur, turbine a vapeur, alarme et ecran de controle (2026-12-25). Element MCreator « Code personnalise » verrouille.
  *
- * REACTEUR (procedure ReactorOnTickUpdate, verrouillee, qui appelle reactorTick) : chaleur, vapeur, eau, combustible, SCRAM.
+ * REACTEUR (5 x 5 x 5 depuis le 2026-12-28 ; avant, un seul bloc) : le bloc « reactor » est le pupitre, au sol et au milieu de la face avant. Dalle de beton arme, murs et toit en
+ *   carters de reacteur ou en verre, trois canaux de combustible au centre, un mecanisme de barres au milieu du toit. Complete, elle devient un seul grand modele (UraniumStructures) :
+ *   cables, conduites de vapeur, tuyaux, entonnoirs et redstone marchent sur n'importe laquelle de ses faces. Incomplete, rien ne tourne et la chaleur redescend.
+ *
+ * Procedure ReactorOnTickUpdate, verrouillee, qui appelle reactorTick : chaleur, vapeur, eau, combustible, SCRAM.
  *   - Sans turbine il ne donne que DIRECT_FE. Sa vraie production est la vapeur : STEAM par tick a pleine puissance.
  *   - Un signal de redstone declenche le SCRAM. Avec une alarme a moins de ALARM_RANGE blocs, l'auto-SCRAM est disponible.
  *   - A 100 de chaleur, le coeur est perdu : compte a rebours puis explosion, voir UraniumMeltdown.
@@ -78,8 +82,8 @@ public final class UraniumReactor {
     public static final String MODID = "uranium";
 
     // ------------------------------------------------------------------ reglages : reacteur
-    static final double DIRECT_FE = 120;           // FE/t sans turbine, barres sorties
-    static final double STEAM = 80;                // vapeur par tick, barres sorties
+    static final double DIRECT_FE = 240;           // FE/t sans turbine, barres sorties
+    static final double STEAM = 160;               // vapeur par tick, barres sorties
     static final double MOX_BONUS = 0.5;           // MOX : +50 % de vapeur et de FE
     static final double HEAT_GAIN = 0.42, HEAT_MOX = 0.14;
     static final double COOL_BASE = 0.05, COOL_HEAT = 0.003, COOL_VENT = 0.04, COOL_WATER = 0.15, COOL_TURBINE = 0.10;
@@ -87,8 +91,8 @@ public final class UraniumReactor {
     static final int BURN = 6000;                  // duree d'une barre (5 minutes)
     static final int AUTO_SCRAM_AT = 88, ALARM_AT = 75, ALARM_RANGE = 16, MONITOR_RANGE = 64;
     // ------------------------------------------------------------------ reglages : turbine
-    static final double FE_PER_STEAM = 12;         // 80 de vapeur = 960 FE/t
-    static final double MAX_FLOW = 160;            // deux reacteurs a l'uranium par turbine
+    static final double FE_PER_STEAM = 12;         // 160 de vapeur = 1 920 FE/t
+    static final double MAX_FLOW = 240;            // un reacteur par turbine, meme au MOX
     static final double DRY = 0.35;                // rendement sans eau dans les condenseurs
     static final double STEAM_PER_WATER = 20, CONDENSER_WATER = 8000;
     static final double RPM = 3000, INERTIA = 0.012;
@@ -166,6 +170,7 @@ public final class UraniumReactor {
         TRACK.clear();
         PENDING.clear();
         TURBINES.clear();
+        BODIES.clear();
         OUTPUT.clear();
         DRAWN.clear();
         SESSIONS.clear();
@@ -222,6 +227,105 @@ public final class UraniumReactor {
         return be == null ? null : be.getPersistentData();
     }
 
+    // ------------------------------------------------------------------ le corps du reacteur : 5 x 5 x 5
+    static final class Body {
+        boolean formed, known, signal;
+        long checked = Long.MIN_VALUE / 2;
+        BlockPos at;                                   // premiere place a corriger
+        final Map<String, Integer> missing = new java.util.LinkedHashMap<>(); // bloc -> nombre ; « empty » : place a vider
+        final List<UraniumGrid.Link> cables = new ArrayList<>();              // cables contre une face, et le cote qu'ils presentent
+        final List<BlockPos> taps = new ArrayList<>(), skin = new ArrayList<>(); // pieces contre un tuyau ; toutes les pieces de la coque
+    }
+
+    private static final Map<Level, Map<BlockPos, Body>> BODIES = new WeakHashMap<>();
+    static Body body(Level l, BlockPos p) { return BODIES.computeIfAbsent(l, k -> new HashMap<>()).computeIfAbsent(p.immutable(), k -> new Body()); }
+
+    /** Centre du reacteur : deux blocs derriere le pupitre, deux au-dessus. */
+    static BlockPos heart(BlockPos c, Direction front) { return c.relative(front.getOpposite(), 2).above(2); }
+    static BlockPos heart(Level l, BlockPos c) { return heart(c, facing(l.getBlockState(c))); }
+
+    /** Ce qu'il faut a cette place (x vers la droite du plan, y vers le haut, z vers l'arriere, de -2 a 2) ; « » : vide, « wall » : carter ou verre. */
+    static String want(int x, int y, int z) {
+        if (y == -2) return x == 0 && z == -2 ? "reactor" : "reinforcedconcrete";
+        if (y == 2) return x == 0 && z == 0 ? "control_rod_drive" : "wall";
+        return Math.max(Math.abs(x), Math.abs(z)) == 2 ? "wall" : x == 0 && z == 0 ? "fuel_channel" : "";
+    }
+
+    static void recheck(ServerLevel l, BlockPos pos) { look(l, pos, body(l, pos)); }
+
+    static void look(ServerLevel l, BlockPos pos, Body b) {
+        if (!UraniumStructures.loaded(l, pos)) return; // a moitie charge : ne rien conclure
+        b.checked = l.getGameTime();
+        b.missing.clear();
+        b.cables.clear();
+        b.taps.clear();
+        b.skin.clear();
+        b.at = null;
+        Direction f = facing(l.getBlockState(pos));
+        BlockPos c = heart(pos, f);
+        for (int y = -2; y <= 2; y++) for (int z = -2; z <= 2; z++) for (int x = -2; x <= 2; x++) {
+            BlockPos p = new UraniumStructures.Cell(x, y, z).at(c, f);
+            if (p.equals(pos)) continue;
+            BlockState s = UraniumStructures.real(l, p);
+            String want = want(x, y, z), has = path(s);
+            if (want.isEmpty() ? s.isAir() : want.equals("wall") ? has.equals("reactor_casing") || has.equals("turbine_glass") : want.equals(has)) continue;
+            b.missing.merge(want.isEmpty() ? "empty" : want.equals("wall") ? "reactor_casing" : want, 1, Integer::sum);
+            if (b.at == null) b.at = p;
+        }
+        boolean was = b.formed || !b.known && is(l.getBlockState(pos), "formed"), formed = b.missing.isEmpty();
+        boolean first = !b.known;
+        b.known = true;
+        b.formed = formed;
+        set(l, pos, "formed", formed);
+        if (!formed) {
+            if (was || first) UraniumStructures.open(l, pos);
+            return;
+        }
+        UraniumStructures.close(l, UraniumStructures.FISSION, pos, c, f, 0);
+        if (!was) {
+            sound(l, pos, "minecraft:block.beacon.activate", SoundSource.BLOCKS, 1.4f, 0.8f);
+            UraniumVfx.fx(l, "build/fission_reactor", Vec3.atCenterOf(c));
+        }
+        // ce qui touche la coque : cables, tuyaux
+        for (int y = -2; y <= 2; y++) for (int z = -2; z <= 2; z++) for (int x = -2; x <= 2; x++) {
+            if (Math.max(Math.abs(x), Math.max(Math.abs(y), Math.abs(z))) < 2) continue;
+            BlockPos p = new UraniumStructures.Cell(x, y, z).at(c, f);
+            b.skin.add(p);
+            BlockEntity be = l.getBlockEntity(p);
+            if (be == null) continue;
+            for (Direction d : Direction.values()) {
+                BlockPos q = p.relative(d), o = q.subtract(c);
+                if (Math.max(Math.abs(o.getX()), Math.max(Math.abs(o.getY()), Math.abs(o.getZ()))) <= 2 || !l.isLoaded(q)) continue;
+                BlockState s = l.getBlockState(q);
+                if (UraniumGrid.isCable(s)) {
+                    UraniumGrid.acceptCables(be);
+                    b.cables.add(new UraniumGrid.Link(q, d.getOpposite()));
+                } else if (!p.equals(pos) && path(s).startsWith("coolantpipe")) {
+                    CompoundTag t = be.getPersistentData();
+                    if (!t.getBooleanOr("rcSink", false)) {
+                        t.putBoolean("rcFluid", true);
+                        t.putBoolean("rcSink", true);
+                        t.putDouble("rcCap", 400);
+                        be.setChanged();
+                    }
+                    if (!b.taps.contains(p)) b.taps.add(p);
+                }
+            }
+        }
+    }
+
+    /** Un reacteur en marche touche-t-il ce bloc ? (canal d'irradiation) */
+    public static boolean flux(net.minecraft.world.level.LevelAccessor w, double x, double y, double z) {
+        if (!(w instanceof ServerLevel l)) return false;
+        BlockPos p = BlockPos.containing(x, y, z);
+        for (Direction d : Direction.values()) {
+            BlockPos q = p.relative(d), r = path(l.getBlockState(q)).equals("reactor") ? q : UraniumStructures.reactor(l, q);
+            CompoundTag t = r == null ? null : data(l, r);
+            if (t != null && is(l.getBlockState(r), "on") && power(t, true) > 0) return true;
+        }
+        return false;
+    }
+
     static double power(CompoundTag t, boolean burning) { return burning && !t.getBooleanOr("rcScram", false) ? (15 - num(t, "rcDepth")) / 15 : 0; }
 
     /** Appele a chaque tick par la procedure ReactorOnTickUpdate. */
@@ -239,14 +343,25 @@ public final class UraniumReactor {
         }
         if (UraniumMeltdown.melting(l, pos)) return; // le coeur est perdu : plus rien ne repond
         bucket(inv, t);
+        Body b = body(l, pos);
+        long now = l.getGameTime();
+        if (now - b.checked >= 20 || now < b.checked) look(l, pos, b);
+        for (BlockPos p : b.taps) { // l'eau recue par la coque descend au pupitre
+            CompoundTag w = data(l, p);
+            double q = w == null ? 0 : Math.min(num(w, "rcWater"), WATER - num(t, "rcWater"));
+            if (q <= 0) continue;
+            w.putDouble("rcWater", num(w, "rcWater") - q);
+            t.putDouble("rcWater", num(t, "rcWater") + q);
+        }
+        if (now % 4 == 0) { b.signal = false; if (b.formed) for (BlockPos p : b.skin) if (l.hasNeighborSignal(p)) { b.signal = true; break; } }
         // SCRAM par redstone : seulement quand le signal arrive, pour pouvoir redemarrer ensuite
-        boolean signal = l.hasNeighborSignal(pos);
+        boolean signal = b.signal || l.hasNeighborSignal(pos);
         if (signal && !t.getBooleanOr("rcSignal", false) && !t.getBooleanOr("rcScram", false)) scram(l, pos, t, true);
         t.putBoolean("rcSignal", signal);
 
         boolean scram = t.getBooleanOr("rcScram", false);
         double burn = num(t, "burnTime");
-        if (!scram) {
+        if (!scram && b.formed) {
             if (burn <= 0) {
                 ItemStack rod = inv.getItem(0);
                 boolean mox = rod.is(item("moxfuelrod"));
@@ -263,7 +378,7 @@ public final class UraniumReactor {
             }
             t.putDouble("burnTime", burn);
         }
-        boolean burning = burn > 0 && !scram;
+        boolean burning = burn > 0 && !scram && b.formed;
         show(l, pos, burning, (int) Math.ceil(burn / (BURN / 100.0)));
 
         double p = power(t, burning), mox = num(t, "rcMox"), h = num(t, "rcHeat"), tank = num(t, "rcTank"), water = num(t, "rcWater"), vent = num(t, "rcVent");
@@ -286,14 +401,18 @@ public final class UraniumReactor {
         t.putDouble("rcWater", water);
         be.setChanged();
 
-        int fe = UraniumGrid.feed(l, pos, (int) (DIRECT_FE * p * (1 + MOX_BONUS * mox)));
+        int fe = UraniumGrid.feed(l, b.cables, (int) (DIRECT_FE * p * (1 + MOX_BONUS * mox)));
         OUTPUT.put(pos.immutable(), new Out(fe, made));
 
-        if (venting && l.getGameTime() % 3 == 0) UraniumVfx.play(l, UraniumVfx.VAPOR, new Vec3(pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5), new Vec3(0, 0.16, 0), 1.8, 0xF2F6F8);
-        if (burning && l.getGameTime() % 16 == 0) UraniumVfx.play(l, UraniumVfx.EMBERS, new Vec3(pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5), Vec3.ZERO, 0.4, h > ALARM_AT ? UraniumVfx.FAULT : UraniumVfx.URANIUM);
-        if (h > ALARM_AT && l.getGameTime() % 6 == 0) UraniumVfx.puffs(l, ParticleTypes.LARGE_SMOKE, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 2, 0.3, 0.1, 0.3, 0.02);
+        Direction f = facing(l.getBlockState(pos));
+        BlockPos c = heart(pos, f);
+        Vec3 o = Vec3.atCenterOf(b.formed ? c : pos);
+        if (b.formed && now % 10 == 0) UraniumStructures.power(l, UraniumStructures.FISSION, c, f, h > ALARM_AT ? 3 : p <= 0 ? 0 : p < 0.55 ? 1 : 2);
+        if (venting && now % 3 == 0) UraniumVfx.play(l, UraniumVfx.VAPOR, o.add(0, b.formed ? 2.6 : 0.6, 0).relative(f.getOpposite(), b.formed ? 0.9 : 0), new Vec3(0, 0.2, 0), 2.6, 0xF2F6F8);
+        if (burning && now % 16 == 0) UraniumVfx.play(l, UraniumVfx.EMBERS, o.add(0, 1.6, 0), Vec3.ZERO, 0.9, h > ALARM_AT ? UraniumVfx.FAULT : UraniumVfx.URANIUM);
+        if (h > ALARM_AT && now % 6 == 0) UraniumVfx.puffs(l, ParticleTypes.LARGE_SMOKE, o.x, o.y + (b.formed ? 1.6 : 0.6), o.z, 3, 0.7, 0.2, 0.7, 0.02);
         if (!scram && h >= AUTO_SCRAM_AT && t.getBooleanOr("rcAuto", false) && alarmNear(l, pos)) scram(l, pos, t, true);
-        if (h >= 100) UraniumMeltdown.start(l, pos);
+        if (h >= 100) UraniumMeltdown.start(l, b.formed ? c : pos);
     }
 
     private static boolean fits(ItemStack slot, Item it) { return slot.isEmpty() || slot.is(it) && slot.getCount() < slot.getMaxStackSize(); }
@@ -433,7 +552,10 @@ public final class UraniumReactor {
                 if (!l.isLoaded(q) || !seen.add(q)) continue;
                 String id = path(l.getBlockState(q));
                 if (id.equals("steam_duct")) todo.add(q);
-                else if (id.equals("reactor")) out.add(q);
+                else {
+                    BlockPos r = id.equals("reactor") ? q : UraniumStructures.reactor(l, q);
+                    if (r != null && !out.contains(r)) out.add(r);
+                }
             }
         }
         return out;
@@ -465,7 +587,7 @@ public final class UraniumReactor {
                 CompoundTag rt = data(l, r);
                 if (rt == null) continue;
                 double had = DRAWN.getOrDefault(r, 0.0), tank = num(rt, "rcTank") - had;
-                double take = Math.min(MAX_FLOW - flow, Math.max(0, tank) * 0.02); // reste ~4000 de vapeur en reserve en regime etabli
+                double take = Math.min(MAX_FLOW - flow, Math.max(0, tank) * 0.02); // reste ~8000 de vapeur en reserve en regime etabli
                 if (take < 0.05) continue;
                 DRAWN.put(r.immutable(), had + take);
                 flow += take;
@@ -561,6 +683,11 @@ public final class UraniumReactor {
         v.putBoolean("auto", t.getBooleanOr("rcAuto", false));
         v.putBoolean("alarm", alarmNear(l, p));
         v.putInt("melt", UraniumMeltdown.left(l, p));
+        Body b = body(l, p);
+        v.putBoolean("formed", b.formed || !b.known);
+        StringBuilder need = new StringBuilder();
+        for (Map.Entry<String, Integer> x : b.missing.entrySet()) need.append(need.isEmpty() ? "" : ";").append(x.getKey()).append('=').append(x.getValue());
+        v.putString("need", need.toString());
         BlockState s = l.getBlockState(p);
         v.putBoolean("on", is(s, "on"));
         Out o = OUTPUT.getOrDefault(p, new Out(0, 0));
@@ -667,6 +794,7 @@ public final class UraniumReactor {
             return;
         }
         if (!path(l.getBlockState(at)).equals("reactor") || UraniumMeltdown.melting(l, at)) return;
+        if (o.op == SHOW) { Body b = body(l, at); if (b.at != null) mark(l, p, b.at); return; }
         CompoundTag t = data(l, at);
         if (t == null) return;
         switch (o.op) {
@@ -677,6 +805,7 @@ public final class UraniumReactor {
             case DISMANTLE -> {
                 if (s != null || !t.getBooleanOr("rcScram", false) || num(t, "rcHeat") >= 20) return;
                 p.closeContainer();
+                UraniumStructures.open(l, at); // la coque redevient des blocs, le pupitre est rendu
                 l.destroyBlock(at, true, p);
             }
             default -> { }

@@ -85,7 +85,7 @@ public class TeleporteurBlockEntity extends RandomizableContainerBlockEntity imp
 
 	@Override
 	public Component getDisplayName() {
-		return Component.literal("Teleporteur");
+		return Component.literal("Teleporter");
 	}
 
 	@Override

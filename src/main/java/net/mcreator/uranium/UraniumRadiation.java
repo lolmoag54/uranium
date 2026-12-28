@@ -119,6 +119,11 @@ public final class UraniumRadiation {
         for (BlockPos p : BlockPos.betweenClosed(c.offset(-4, -3, -4), c.offset(4, 3, 4))) {
             if (!level.isLoaded(p)) continue;
             BlockState s = level.getBlockState(p);
+            if (UraniumStructures.PART != null && s.is(UraniumStructures.PART)) { // une piece du grand reacteur : c'est le pupitre qui sait s'il tourne
+                BlockPos r = UraniumStructures.reactor(level, p);
+                if (r == null || !level.isLoaded(r)) continue;
+                s = level.getBlockState(r);
+            }
             Property<?> prop = s.getBlock().getStateDefinition().getProperty("burn");
             if (!(prop instanceof IntegerProperty ip) || s.getValue(ip) <= 0) continue;
             Identifier id = BuiltInRegistries.BLOCK.getKey(s.getBlock());

@@ -380,6 +380,21 @@ public final class UraniumRelay {
             }
         }
 
+        private static Body[] shown;
+        /** Le relais deploye et en service, pour le plan de montage. */
+        static void preview(int level, float t, PoseStack ps, SubmitNodeCollector out) {
+            if (shown == null) { var set = net.minecraft.client.Minecraft.getInstance().getEntityModels(); shown = new Body[]{new Body(set.bakeLayer(ModelRelayHead.LAYER_LOCATION)), new Body(set.bakeLayer(ModelRelayHead.LAYER_LOCATION))}; }
+            State low = new State(), top = new State();
+            low.foot = true;
+            low.level = top.level = level;
+            top.deploy = 1;
+            top.yaw = t * 0.012;
+            top.spin = t * 0.05;
+            top.pitch = Math.sin(t * 0.03) * 0.04;
+            Draw.draw(shown[0], low, ps, out, 0, 0xF000F0, 0xFF000000 | CYAN);
+            Draw.draw(shown[1], top, ps, out, MASTS[level] + 1, 0xF000F0, 0xFF000000 | CYAN);
+        }
+
         static final class Draw implements BlockEntityRenderer<BlockEntity, State> {
             private static final Identifier TEX = UraniumReactor.id("textures/entities/relay_head.png"), GLOW = UraniumReactor.id("textures/entities/relay_head_glow.png");
             private static final Map<BlockEntity, double[]> MOVE = new WeakHashMap<>(); // deploiement, cap, rotation des anneaux, dernier instant

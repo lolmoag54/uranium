@@ -88,7 +88,7 @@ public class ReactorBlockEntity extends RandomizableContainerBlockEntity impleme
 
 	@Override
 	public Component getDisplayName() {
-		return Component.literal("Fission reactor");
+		return Component.literal("Fission Reactor Controller");
 	}
 
 	@Override
@@ -103,6 +103,10 @@ public class ReactorBlockEntity extends RandomizableContainerBlockEntity impleme
 
 	@Override
 	public boolean canPlaceItem(int index, ItemStack stack) {
+		if (index == 1)
+			return false;
+		if (index == 3)
+			return false;
 		return true;
 	}
 

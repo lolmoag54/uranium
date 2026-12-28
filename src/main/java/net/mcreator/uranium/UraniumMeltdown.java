@@ -139,7 +139,7 @@ public final class UraniumMeltdown {
     static Saved saved(ServerLevel l) { return l.getDataStorage().computeIfAbsent(Saved.TYPE); }
 
     static Blast blast(ServerLevel l, BlockPos p) {
-        for (Blast b : saved(l).blasts) if (b.pos.equals(p)) return b;
+        for (Blast b : saved(l).blasts) if (b.pos.closerThan(p, 2.9)) return b; // le coeur est a 2,83 blocs du pupitre
         return null;
     }
 

@@ -279,8 +279,9 @@ public final class UraniumReactorClient {
             boolean scram = v.getBooleanOr("scram", false), on = v.getBooleanOr("on", false);
             int melt = v.getIntOr("melt", 0);
             boolean blink = (int) (time * 3) % 2 == 0;
-            String state = melt > 0 ? "CORE LOST" : scram ? "SCRAM" : on ? "RUNNING" : "STOPPED";
-            int lamp = melt > 0 ? blink ? BAD : 0xFF501818 : scram ? WARN : on ? GOOD : DIM;
+            boolean formed = v.getBooleanOr("formed", true);
+            String state = melt > 0 ? "CORE LOST" : !formed ? "INCOMPLETE" : scram ? "SCRAM" : on ? "RUNNING" : "STOPPED";
+            int lamp = melt > 0 ? blink ? BAD : 0xFF501818 : !formed ? BAD : scram ? WARN : on ? GOOD : DIM;
             shell(g, left, top, W, H, "REACTOR CONTROL", lamp);
             g.text(font, state, left + W - 20 - font.width(state), top + 7, lamp, false);
             if (remote && !v.isEmpty()) {
@@ -367,6 +368,20 @@ public final class UraniumReactorClient {
 
             if (remote) graph(g, left + 83, top + 153, 165, 81, hist);
             else inventory(g, left, top);
+            if (!formed && melt == 0) { // la structure 5 x 5 x 5 n'est pas complete : ce qui manque, a la place du cadran
+                panel(g, left + 105, top + 20, 104, 76);
+                small(g, font, "STILL MISSING", left + 111, top + 25, WARN, 0.75f);
+                int row = 0;
+                for (String part : v.getStringOr("need", "").split(";")) {
+                    int k = part.indexOf('=');
+                    if (k < 0) continue;
+                    String name = part.substring(0, k);
+                    small(g, font, part.substring(k + 1) + " x " + (name.equals("empty") ? "block to remove inside" : new net.minecraft.world.item.ItemStack(item(name)).getHoverName().getString()), left + 111, top + 34 + row++ * 9, INK, 0.7f);
+                }
+                zones.removeIf(z -> z.x() == left + 105 && z.y() == top + 20);
+                zones.add(new Zone(left + 105, top + 20, 104, 60, null, "5 wide, 5 high, 5 deep.\nThe controller is on the floor, in the middle of the front face.\nTurbine glass can replace any casing."));
+                button(g, mx, my, left + 111, top + 80, 92, 12, "SHOW ME", false, WARN, remote ? "Only at the reactor itself." : "Outlines the missing block in the world", remote ? null : () -> { send(SHOW, 0); Minecraft.getInstance().player.closeContainer(); });
+            }
             if (melt > 0) {
                 g.fill(left + 105, top + 20, left + 209, top + 96, alpha(0x400808, blink ? 0.86 : 0.7));
                 g.centeredText(font, "MELTDOWN", left + 157, top + 34, blink ? 0xFFFFFFFF : BAD);
@@ -643,7 +658,7 @@ public final class UraniumReactorClient {
                 small(g, font, String.format(Locale.ROOT, "Efficiency %.0f%%", f(v, "eff") * 100), left + 119, top + 95, wet ? DIM : BAD, 0.75f);
                 panel(g, left + 6, top + 107, 244, 45);
                 double cap = Math.max(1, v.getLongOr("cap", 1));
-                bar(g, font, left + 11, top + 111, "STEAM FLOW", flow / MAX_FLOW, STEAMY, String.format(Locale.ROOT, "%.0f / %.0f", flow, MAX_FLOW), "Steam taken from " + reactors + " reactor" + (reactors > 1 ? "s" : "") + ".\nOne uranium reactor makes 80 per tick, MOX 120.");
+                bar(g, font, left + 11, top + 111, "STEAM FLOW", flow / MAX_FLOW, STEAMY, String.format(Locale.ROOT, "%.0f / %.0f", flow, MAX_FLOW), "Steam taken from " + reactors + " reactor" + (reactors > 1 ? "s" : "") + ".\nOne uranium reactor makes 160 per tick, MOX 240.");
                 bar(g, font, left + 11, top + 124, "CONDENSER WATER", f(v, "water"), COLD, Math.round(f(v, "water") * 100) + "%", "Without water, efficiency drops to 35%.\nLink coolant pipes to a condenser.");
                 bar(g, font, left + 11, top + 137, "POWER BUFFER", v.getLongOr("stored", 0) / cap, 0xFFFFE27A, fe(v.getLongOr("stored", 0)), "Put cables against a power port.\nWhen it is full, the turbine lets the steam go.");
             }
@@ -751,6 +766,19 @@ public final class UraniumReactorClient {
             ps.pushPose();
             ps.translate(0.5, 0.5, 0.5);
             ps.mulPose(Axis.YP.rotationDegrees(-back.toYRot())); // +Z = vers l'arriere
+            ps.mulPose(Axis.ZP.rotationDegrees((float) s.angle));
+            c.submitCustomGeometry(ps, RenderTypes.entityCutout(TEX), (pose, vc) -> blades(pose, vc, s.light));
+            ps.popPose();
+        }
+
+        /** Le rotor lance, pour le plan de montage : la turbine regarde le nord. */
+        static void preview(float t, PoseStack ps, SubmitNodeCollector c) {
+            RotorState s = new RotorState();
+            s.formed = true;
+            s.angle = t * 9 % 360;
+            s.light = 0xF000F0;
+            ps.pushPose();
+            ps.translate(0.5, 0.5, 0.5);
             ps.mulPose(Axis.ZP.rotationDegrees((float) s.angle));
             c.submitCustomGeometry(ps, RenderTypes.entityCutout(TEX), (pose, vc) -> blades(pose, vc, s.light));
             ps.popPose();

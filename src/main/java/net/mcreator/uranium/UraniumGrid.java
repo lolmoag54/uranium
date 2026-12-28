@@ -241,12 +241,18 @@ public final class UraniumGrid {
     // ------------------------------------------------------------------ producteurs
     /** Partage « fe » entre les cables qui touchent un bloc ; renvoie ce qui a ete accepte. */
     static int feed(ServerLevel l, BlockPos from, int fe) {
+        List<Link> to = new ArrayList<>(6);
+        for (Direction d : DIRS) to.add(new Link(from.relative(d), d.getOpposite()));
+        return feed(l, to, fe);
+    }
+
+    /** Le meme, pour une structure : la liste des cables qui touchent sa coque. */
+    static int feed(ServerLevel l, List<Link> to, int fe) {
         if (fe <= 0) return 0;
         List<EnergyHandler> out = new ArrayList<>();
-        for (Direction d : DIRS) {
-            BlockPos q = from.relative(d);
-            if (!l.isLoaded(q) || !isCable(l.getBlockState(q))) continue;
-            EnergyHandler h = energy(l, q, d.getOpposite());
+        for (Link k : to) {
+            if (!l.isLoaded(k.pos) || !isCable(l.getBlockState(k.pos))) continue;
+            EnergyHandler h = energy(l, k.pos, k.side);
             if (h != null) out.add(h);
         }
         int left = fe;

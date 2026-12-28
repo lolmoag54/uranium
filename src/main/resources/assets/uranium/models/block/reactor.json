@@ -1,9 +1,8 @@
 {
-  "parent": "uranium:custom/uraniumreactor",
+  "parent": "uranium:custom/fission_console",
   "textures": {
-    "all": "uranium:block/uraniumreactor",
-    "particle": "uranium:block/uraniumreactor",
-    "0": "uranium:block/uraniumreactor",
-    "1": "uranium:block/uranium_core_glow"
+    "all": "uranium:block/fission_console",
+    "particle": "uranium:block/fission_console",
+    "0": "uranium:block/fission_console"
   }
 }

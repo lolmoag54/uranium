@@ -2,14 +2,14 @@
   "_fv": 89,
   "_type": "block",
   "definition": {
-    "texture": "uraniumreactor",
+    "texture": "fission_console",
     "textureTop": "",
     "textureLeft": "",
     "textureFront": "",
     "textureRight": "",
     "textureBack": "",
     "renderType": 2,
-    "customModelName": "uraniumreactor:default",
+    "customModelName": "fission_console:default",
     "rotationMode": 1,
     "enablePitch": false,
     "emissiveRendering": false,
@@ -49,15 +49,23 @@
         "name": "CUSTOM:burn",
         "type": "integer",
         "value": 0
+      },
+      {
+        "name": "CUSTOM:formed",
+        "type": "logic",
+        "value": false
       }
     ],
-    "name": "Fission reactor",
+    "name": "Fission Reactor Controller",
     "specialInformation": {
-      "fixedValue": []
+      "fixedValue": [
+        "Fission reactor, 5 wide x 5 high x 5 deep: on the floor, middle of the front face.",
+        "Right-click: control room. It shows what is missing."
+      ]
     },
     "hardness": 1.0,
     "resistance": 10.0,
-    "hasGravity": true,
+    "hasGravity": false,
     "isWaterloggable": false,
     "hasBlockItem": true,
     "maxStackSize": 16,
@@ -125,7 +133,10 @@
     "inventoryStackSize": 99,
     "inventoryDropWhenDestroyed": true,
     "inventoryComparatorPower": true,
-    "inventoryOutSlotIDs": [],
+    "inventoryOutSlotIDs": [
+      1,
+      3
+    ],
     "inventoryInSlotIDs": [],
     "hasEnergyStorage": true,
     "energyInitial": 0,

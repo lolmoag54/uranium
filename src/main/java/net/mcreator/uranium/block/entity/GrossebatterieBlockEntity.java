@@ -85,7 +85,7 @@ public class GrossebatterieBlockEntity extends RandomizableContainerBlockEntity 
 
 	@Override
 	public Component getDisplayName() {
-		return Component.literal("heavy batterie");
+		return Component.literal("Heavy battery");
 	}
 
 	@Override

@@ -17,9 +17,9 @@ function element(name, type, { reg = snake(name), files = [], path: p = '~/', me
   folder(p);
 }
 function folder(p) { let f = R.foldersRoot; for (const n of p.replace(/^~\/?/, '').split('/').filter(Boolean)) { let c = f.children.find(x => x.name === n); if (!c) f.children.push(c = { name: n, children: [] }); f = c; } }
-const LANG = {}, FR = {};
-/** fr : texte francais, facultatif (sans lui, le jeu affiche l'anglais). */
-function lang(k, v, fr) { R.language_map.en_us[k] = v; LANG[k] = v; if (fr) { (R.language_map.fr_fr = R.language_map.fr_fr || {})[k] = fr; FR[k] = fr; } }
+const LANG = {};
+/** Le mod n'existe qu'en anglais (demande de Frivolus, 2026-12-28) : un troisieme texte, francais, est ignore. */
+function lang(k, v) { R.language_map.en_us[k] = v; LANG[k] = v; }
 /** Ajoute une ligne apres la derniere ligne qui contient « after » (une seule fois). */
 function line(file, text, after) {
   let t = read(file); const nl = t.includes('\r\n') ? '\r\n' : '\n', ls = t.split(/\r?\n/);
@@ -58,7 +58,7 @@ function tabbed(reg, tab, kind = 'Items') {
 }
 function recipe(id, o) { json(`${D}recipe/${id}.json`, o); }
 function save() {
-  for (const [l, t] of [['en_us', LANG], ['fr_fr', FR]]) if (Object.keys(t).length) { const f = `${A}lang/${l}.json`, o = fs.existsSync(abs(f)) ? JSON.parse(read(f)) : {}; Object.assign(o, t); json(f, o); }
+  for (const [l, t] of [['en_us', LANG]]) if (Object.keys(t).length) { const f = `${A}lang/${l}.json`, o = fs.existsSync(abs(f)) ? JSON.parse(read(f)) : {}; Object.assign(o, t); json(f, o); }
   const bak = REG + '.bak_chantiers'; if (!fs.existsSync(bak)) fs.copyFileSync(REG, bak);
   const names = R.mod_elements.map(e => e.name), dup = names.filter((n, i) => names.indexOf(n) !== i); if (dup.length) throw new Error('doublons ' + dup);
   fs.writeFileSync(REG, text());

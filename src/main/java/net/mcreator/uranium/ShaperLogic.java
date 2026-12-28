@@ -253,6 +253,10 @@ public final class ShaperLogic {
         add(list, "uranium:xr_fanalyser", 1, 160, 1, "ACtCA", "CAGAC", "APzPA", "CAiAC", "ACACA");
         add(list, "uranium:radiumelectrolyzer", 1, 160, 1, "AlAlA", "PozoP", "AGWGA", "PoxoP", "APfPA");
         add(list, "uranium:reactor", 1, 160, 1, "BAzAB", "ABtBA", "BPZPB", "ABYBA", "BAtAB");
+        // 2026-12-28 : la coque du reacteur a fission
+        add(list, "uranium:reactor_casing", 12, 64, 2, ".aaa.", "aPBPa", "aAfAa", "aPBPa", ".aaa.");
+        add(list, "uranium:fuel_channel", 1, 96, 1, "aaaaa", "aZ.Za", "aZ.Za", "aZ.Za", "aaaaa");
+        add(list, "uranium:control_rod_drive", 1, 96, 1, ".C.C.", "aCiCa", "aAzAa", "aA.Aa", "aA.Aa");
         add(list, "uranium:reprocessingplant", 1, 400, 1, "AlAlA", "PAtAP", "AZVZA", "PAzAP", "APAPA");
         add(list, "uranium:plutoniumpurifier", 1, 400, 1, "AlAlA", "PAtAP", "AWGWA", "PAzAP", "AsAsA");
         add(list, "uranium:moxfabricator", 1, 400, 1, "ABtBA", "BAyAB", "AZzZA", "BAxAB", "ABfBA");

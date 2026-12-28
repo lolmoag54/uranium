@@ -312,7 +312,11 @@ public final class UraniumTechTree {
 
             add("pellet", "uraniumpellet", "Uranium pellet", "Pressed enriched uranium.", 8, 10, NUCLEAIRE, SYS_URANIUM, "enriched", "hammer");
             add("fuelrod", "fuelrod", "Fuel rod", "Pellets in a zicronium cladding.", 9, 11, NUCLEAIRE, SYS_URANIUM, "pellet", "zicronium");
-            add("reactor", "reactor", "Fission reactor", "We need a reactor now?", 10, 12, NUCLEAIRE, SYS_URANIUM, "fuelrod", "concrete");
+            add("reactor", "reactor", "Fission reactor", "5 wide, 5 high, 5 deep: concrete floor, casings, three fuel channels in the center and a control rod drive in the roof. This block is its controller, on the floor in the middle of the front face.", 10, 12, NUCLEAIRE, SYS_URANIUM, "fuelrod", "concrete");
+            // 2026-12-28 : le reacteur est une structure ; ses pieces sont des bonus, pour ne pas reculer les parties deja avancees
+            bonus("rc_casing", "reactor_casing", "Reactor casing", "Walls and roof of the fission reactor: 72 of them. Turbine glass works too.", 7, 13, METAL, SYS_URANIUM, "concrete");
+            bonus("rc_channel", "fuel_channel", "Fuel channel", "Three of them, one on another, in the center of the fission reactor.", 8, 13, NUCLEAIRE, SYS_URANIUM, "zicronium");
+            bonus("rc_drive", "control_rod_drive", "Control rod drive", "Middle of the roof of the fission reactor. The rods rise with the power.", 9, 13, MACHINE, SYS_URANIUM, "cp_control");
             add("spent", "spentfuelrod", "Spent fuel rod", "Waste from the reactor. Inside, uranium 238 caught neutrons, became U-239, then Np-239, then plutonium 239.", 11, 11, NUCLEAIRE, SYS_URANIUM, "reactor");
 
             // Boss de fin du systeme Uranium (2026-12-22) : Vaelkor remplace le poisson-chat. L'id du noeud ne change pas : la progression des joueurs est gardee.
@@ -320,10 +324,10 @@ public final class UraniumTechTree {
             kill("gate_uranium", "vaelkor_spawn_egg", "Vaelkor, the Meltdown Knight", "Boss. Call him with a meltdown sigil and defeat him to unlock the plastics tier. Three forms: the ceiling opens for the last one.", 12, 11, NUCLEAIRE, SYS_URANIUM, "vaelkor", "meltdown_sigil");
             bonus("vaelkor_sword", "vaelkor_greatsword", "Vaelkor's greatsword", "Dropped by Vaelkor, one per player. Right click: corium wave.", 12, 9, EQUIPEMENT, SYS_URANIUM, "gate_uranium");
             // 2026-12-25 : turbine a vapeur et securite du reacteur (moteur : UraniumReactor)
-            bonus("tb_duct", "steam_duct", "Steam duct", "Carries steam from the reactor to a turbine. Up to 256 ducts.", 9, 14, ENERGIE, SYS_URANIUM, "reactor");
+            bonus("tb_duct", "steam_duct", "Steam duct", "Carries steam from any side of the reactor to a turbine. Up to 256 ducts.", 9, 14, ENERGIE, SYS_URANIUM, "reactor");
             bonus("tb_casing", "turbine_casing", "Turbine casing", "Shell of the steam turbine, a 3 x 3 x 5 machine. Turbine glass works too.", 10, 14, METAL, SYS_URANIUM, "reactor");
             bonus("tb_rotor", "turbine_rotor", "Turbine rotor", "Three of them in a line, in the middle of the turbine.", 11, 14, ENERGIE, SYS_URANIUM, "tb_casing");
-            bonus("tb_controller", "turbine_controller", "Steam turbine", "Center of the front face. Right click: it tells you which block is missing. One reactor + one turbine = about 1 000 FE/t.", 12, 15, MACHINE, SYS_URANIUM, "tb_rotor");
+            bonus("tb_controller", "turbine_controller", "Steam turbine", "Center of the front face. Right click: it tells you which block is missing. One reactor + one turbine = about 1 900 FE/t.", 12, 15, MACHINE, SYS_URANIUM, "tb_rotor");
             bonus("tb_inlet", "turbine_inlet", "Steam inlet", "Center of the back face. Link it to the reactor with steam ducts.", 9, 15, ENERGIE, SYS_URANIUM, "tb_duct");
             bonus("tb_condenser", "turbine_condenser", "Turbine condenser", "In place of a casing. Give it water with coolant pipes, or the turbine runs at 35%.", 10, 15, FLUIDE, SYS_URANIUM, "tb_casing");
             bonus("tb_port", "turbine_power_port", "Turbine power port", "In place of a casing. Cables against it carry the power away.", 11, 15, ENERGIE, SYS_URANIUM, "tb_casing");
@@ -5345,8 +5349,8 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The irradiation channel has no motor: it borrows the neutrons of a fission reactor.")
                     .at(2, 1, 1).put("po_channel", 2, 1, 1);
-            s.step("Place it against a reactor, on any side. It only works while the reactor burns fuel, with the control rods not fully inserted and no SCRAM.")
-                    .at(3, 1, 1).put("reactor", 3, 1, 1, 0.2f);
+            s.step("Place it against a fission reactor, on any side of the structure. It only works while the reactor burns fuel, with the control rods not fully inserted and no SCRAM.")
+                    .at(3, 1, 1).put("reactor_casing", 3, 1, 1, 0.2f);
             s.step("Put a bismuth target in the input slot. After about 60 seconds of neutron bath it comes out irradiated. If the reactor stops, the progress waits.")
                     .gui(thStd("irradiationchannelgui", "rc_m_poirr", false)
                             .in(66, 37, "po_target", "Input: bismuth target")
@@ -5687,6 +5691,7 @@ public final class UraniumTechTree {
                 case 'T' -> "turbine_casing"; case 'G' -> "turbine_glass"; case 'R' -> "turbine_rotor"; case 'I' -> "turbine_inlet"; case 'W' -> "turbine_condenser"; case 'Q' -> "turbine_power_port";
                 case 'C' -> "industrial_casing"; case 'P' -> "machine_port"; case 'D' -> "decay_core"; case 'S' -> "cascade_rotor"; case 'A' -> "arc_electrode"; case 'd' -> "steam_duct";
                 case '1' -> "vault_controller"; case '2' -> "cascade_controller"; case '3' -> "foundry_controller"; case '4' -> "turbine_controller";
+                case 'B' -> "reinforcedconcrete"; case 'K' -> "reactor_casing"; case 'F' -> "fuel_channel"; case 'V' -> "control_rod_drive"; case '5' -> "reactor";
                 default -> null;
             };
         }
@@ -5705,18 +5710,18 @@ public final class UraniumTechTree {
         private static GuiSpec big(String over) { return new GuiSpec("crushergui", 176, 166, 82).over(over, -1, 0, 176, 176).energy(7, 20).arrow(85, 28); }
 
         private static Scene turbineScene() {
-            Scene s = new Scene().step("The steam turbine turns reactor steam into about 1 000 FE/t. It is 3 wide, 3 high and 5 long. Start with the controller, in the center of the front face.").at(1, 2, 0);
+            Scene s = new Scene().step("The steam turbine turns reactor steam into about 1 900 FE/t. It is 3 wide, 3 high and 5 long. Start with the controller, in the center of the front face.").at(1, 2, 0);
             slab(s, 2, ".4.");
             slab(s.step("Lay the floor: 3 x 5 turbine casings, under the controller and behind it.").at(1, 1, 2), 1, "TTT", "TTT", "TTT", "TTT", "TTT");
             slab(s.step("Three rotors in a line behind the controller, then the steam inlet in the middle of the back face.").at(1, 2, 3), 2, "...", ".R.", ".R.", ".R.", ".I.");
             slab(s.step("Now the sides. Turbine glass can replace any casing: here it keeps the rotors in sight.").at(0, 2, 2), 2, "T.T", "G.G", "G.G", "G.G", "...");
             slab(s.step("In place of two casings: a condenser, which needs water, and a power port, where the energy comes out. Without water the turbine runs at 35%.").at(2, 2, 4), 2, "...", "...", "...", "...", "W.Q");
             slab(s.step("Close the roof. A bell rings: the turbine is complete. If it stays silent, right-click the controller: it names the missing block and marks its place.").at(1, 3, 2), 3, "TTT", "TTT", "TTT", "TTT", "TTT");
-            s.step("Link the steam inlet to the reactor with steam ducts, up to 256 of them.").at(1, 2, 6).put("steam_duct", 1, 2, 5, 0.1f).put("steam_duct", 1, 2, 6, 0.3f).put("reactor", 1, 2, 7, 0.5f)
+            s.step("Link the steam inlet to the reactor with steam ducts, up to 256 of them. Any side of the reactor will do.").at(1, 2, 6).put("steam_duct", 1, 2, 5, 0.1f).put("steam_duct", 1, 2, 6, 0.3f).put("reactor_casing", 1, 2, 7, 0.5f)
                     .flow("minecraft:white_wool", 3, 1f, 2.1f, 7f, 1f, 2.1f, 4f);
             s.step("Last links: a water pump and coolant pipes to the condenser, cables from the power port to your network.").at(3, 2, 4)
                     .put("waterpump", -2, 2, 4, 0.1f).pipe(-2, 2, 4, 0, 2, 4).cable(2, 2, 4, 4, 2, 4).put("battery", 4, 2, 4, 0.5f);
-            return s.step("One reactor feeds one turbine; one turbine takes the steam of two reactors. If the network is full, the turbine waits and the steam stays in the reactor.").at(1, 2, 2);
+            return s.step("One reactor feeds one turbine, even with MOX fuel. If the network is full, the turbine waits and the steam stays in the reactor.").at(1, 2, 2);
         }
 
         private static Scene vaultScene() {
@@ -6005,13 +6010,22 @@ public final class UraniumTechTree {
             return s;
         }
 
+        /** Derniere etape de reactorScene ou les blocs sont encore separes. */
+        private static final int REACTOR_BUILT = 4;
+
         private static Scene reactorScene() {
             Scene s = new Scene()
-                    .step("The fission reactor is the heart of the mod: it turns fuel rods into a lot of energy, but it must be cooled and watched.")
-                    .at(2, 1, 1).put("reactor", 2, 1, 1);
-            cooled(s, "Water first: connect a water pump with coolant pipes. Above 50 heat, the water cools the core much faster.");
-            s.step("The energy goes out into the cables touching the reactor: only 120 FE/t at full power, +50% with MOX fuel. The real power is in the steam: link a steam turbine for about 1 000 FE/t.")
-                    .at(0, 1, 1).cable(2, 1, 1, 0, 1, 1).put("battery", 0, 1, 2, 0.4f).cable(0, 1, 1, 0, 1, 2);
+                    .step("The fission reactor is the heart of the mod: it turns fuel rods into a lot of energy, but it must be cooled and watched. It is 5 wide, 5 high and 5 deep. Start with the controller, in the middle of the front edge.").at(2, 1, 0);
+            slab(s, 1, "..5..");
+            slab(s.step("Lay the floor around and behind it: 24 reinforced concrete.").at(2, 1, 2), 1, "BB.BB", "BBBBB", "BBBBB", "BBBBB", "BBBBB");
+            slab(s.step("Three fuel channels, one on another, in the exact center. The space around them stays empty.").at(2, 3, 2), 2, ".....", ".....", "..F..");
+            slab(slab(s, 3, ".....", ".....", "..F.."), 4, ".....", ".....", "..F..");
+            slab(s.step("The walls, 3 blocks high: 48 reactor casings. Turbine glass can replace any of them.").at(0, 3, 2), 2, "KKKKK", "K...K", "K...K", "K...K", "KKKKK");
+            slab(slab(s, 3, "KKKKK", "K...K", "K...K", "K...K", "KKKKK"), 4, "KKKKK", "K...K", "K...K", "K...K", "KKKKK");
+            slab(s.step("Close the roof: 24 casings, and the control rod drive in the middle. A bell rings, and the whole structure turns into one big machine. If it stays silent, open the controller: it lists what is missing.").at(2, 5, 2), 5, "KKKKK", "KKKKK", "KKVKK", "KKKKK", "KKKKK");
+            s.step("Water first: connect a water pump with coolant pipes, against any side. Above 50 heat, the water cools the core much faster.").at(5, 1, 3).put("waterpump", 7, 1, 2, 0.1f).pipe(7, 1, 2, 7, 1, 3, 5, 1, 3, 4, 1, 3);
+            s.step("The energy goes out into the cables that touch the reactor, on any side: 240 FE/t at full power, +50% with MOX fuel. The real power is in the steam: link a steam turbine for about 1 900 FE/t.")
+                    .at(-1, 1, 3).cable(0, 1, 3, -2, 1, 3).put("battery", -2, 1, 4, 0.4f).cable(-2, 1, 3, -2, 1, 4);
             GuiSpec gs = new GuiSpec("reactorcontrolgui", 331, 240, 158).over("rc_panel", 0, 0, 331, 331).view(3, 3, 328, 155).cycle(4.0f)
                     .sprite("rc_gauge_normal", 22, 18, 44, 44, 41, 6).sprite("rc_gauge_heat", 82, 18, 44, 44, 41, 6)
                     .sprite("rc_gauge_normal", 142, 18, 44, 44, 41, 3)
@@ -6031,15 +6045,15 @@ public final class UraniumTechTree {
             gs.btn(208, 116, 18, 16, "-", "Control rod depth -/+ = power");
             gs.btn(308, 116, 18, 16, "+", null);
             gs.note("Gauges: steam, heat and fuel. Bars: fuel, steam tank, heat, water.");
-            gs.note("Direct power = 120 x (15 - depth) / 15 FE/t.");
+            gs.note("Direct power = 240 x (15 - depth) / 15 FE/t.");
             s.step("Open the control panel: fuel rod top-left, spent rods come out below. The gauges show steam, heat and fuel. Depth -/+ sets the power.").gui(gs);
             s.step("Heat rises with power (faster with MOX). At 100 heat the core MELTS DOWN: huge explosion, 12-block crater and fire. Watch the heat gauge!")
-                    .at(2, 1, 1);
+                    .at(2, 3, 2);
             s.step("The steam tank holds 16 000; in AUTO the vent opens at 14 000. SCRAM drops every rod in and stops the reaction at once.")
-                    .at(2, 1, 1);
+                    .at(2, 3, 2);
             s.step("Spent rods come out hot: cool them in a cooling pool, then reprocess them for plutonium.")
-                    .at(2, 1, 3).put("cooling_pool", 2, 1, 3)
-                    .flow("spent", 2, 2f, 1.7f, 1f, 2f, 1.7f, 3f);
+                    .at(7, 1, 0).put("cooling_pool", 7, 1, 0)
+                    .flow("spent", 2, 3f, 2f, -0.4f, 5f, 2.2f, -0.2f, 7f, 1.7f, 0f);
             return s;
         }
 
@@ -6069,7 +6083,7 @@ public final class UraniumTechTree {
                 for (UraniumBlueprints.Cell c : here) if (!c.id().isEmpty()) s.put(c.id(), c.x(), c.y() + 1, c.z(), gap * k++);
             }
             UraniumBlueprints.Cell main = p.cells().stream().filter(c -> c.role() == UraniumBlueprints.Role.CONTROLLER).findFirst().orElse(p.cells().getFirst());
-            s.step(main.role() == UraniumBlueprints.Role.CONTROLLER ? "Within a second a bell rings: it is complete. If it stays silent, right click the controller: it lists what is missing and marks the first place in orange." : "The structure is complete.").at(main.x(), main.y() + 1, main.z());
+            s.step(main.role() == UraniumBlueprints.Role.CONTROLLER ? (p.main().equals("reactor") || p.main().equals("energy_core") || p.main().equals("fusion_controller") ? "Within a second a bell rings and the blocks turn into one big machine. If" : "Within a second a bell rings: it is complete. If") + " it stays silent, right click the controller: it lists what is missing and marks the first place in orange." : "The structure is complete.").at(main.x(), main.y() + 1, main.z());
             s.step(p.done()).at(main.x(), main.y() + 1, main.z());
             for (UraniumBlueprints.Cell c : p.cells()) if (c.role().port()) { // vers l'exterieur, par le cote le plus proche
                 float x = c.x(), y = c.y() + 1, z = c.z(), dx = c.x() == 0 ? -2 : c.x() == p.width() - 1 ? 2 : 0, dz = dx != 0 && c.z() != p.depth() - 1 ? 0 : c.z() == p.depth() - 1 ? 2 : 0;
@@ -6090,7 +6104,7 @@ public final class UraniumTechTree {
             int last = scene.steps.size() - 1;
             for (UraniumBlueprints.Cell c : plan.cells()) {
                 if (c.role() == UraniumBlueprints.Role.EMPTY) {
-                    boolean seen = mode == 2 || mode == 1 && c.y() <= layer || mode == 0 && stepIdx >= 1 && stepIdx < last;
+                    boolean seen = mode == 2 || mode == 1 && c.y() <= layer || mode == 0 && stepIdx >= 1 && stepIdx < last && !done();
                     float k = 0.34f + 0.05f * (float) Math.sin(time * 4f);
                     if (seen) boxes.add(mini(Blocks.RED_STAINED_GLASS.defaultBlockState(), c, k));
                     continue;
@@ -6098,6 +6112,7 @@ public final class UraniumTechTree {
                 BlockState bs = stateOf(c.id());
                 if (bs == null) continue;
                 if (c.role() == UraniumBlueprints.Role.CONTROLLER) bs = UraniumReactor.with(bs, "formed", mode > 0 || stepIdx >= last - 1);
+                if (mode == 0 && done()) continue; // les blocs poses, ou le grand modele, sont dessines ailleurs
                 if (mode == 0) {
                     boolean there = false;
                     for (Obj o : scene.objs) if (o.x == c.x() && o.y == c.y() + 1 && o.z == c.z()) { there = appearT(o) >= 0f; break; }
@@ -6107,6 +6122,37 @@ public final class UraniumTechTree {
                     boxes.add(new UraniumPonderPip.Box(bs, c.x(), c.y() + 1 + (1f - in) * 1.2f, c.z(), 1f, 1f, 1f));
                 } else if (c.y() == layer + 1) boxes.add(mini(bs, c, 0.24f));
             }
+        }
+
+        // ---------- la derniere image : la structure telle qu'elle devient en jeu ----------
+        /** Le plan est-il fini a l'ecran ? Les blocs se posent, restent un instant, puis la structure se ferme. */
+        private boolean done() { int last = scene.steps.size() - 1; return plan != null && mode == 0 && (stepIdx >= last || stepIdx == last - 1 && stepT > 0.9f); }
+
+        /** Modele d'un seul tenant de ce plan, ou null s'il garde ses blocs. */
+        private String whole() { return switch (plan.main()) { case "reactor" -> UraniumStructures.FISSION; case "fusion_controller" -> UraniumStructures.FUSION; case "energy_core" -> UraniumStructures.CORE + plan.size().replaceAll("\\D", ""); default -> null; }; }
+
+        private static boolean stays(UraniumBlueprints.Cell c) { return c.role().port() || c.id().equals("fusion_controller"); }
+
+        /** Ajoute la structure finie ; renvoie les cles des cases dont le bloc a disparu dans le grand modele. */
+        private java.util.Set<Long> finished(List<UraniumPonderPip.Show> shows) {
+            java.util.Set<Long> gone = new java.util.HashSet<>();
+            if (plan == null && node != null && node.id().equals("reactor") && mode == 0 && stepIdx > REACTOR_BUILT) { // « How it works » : le reacteur est monte, on le voit en marche
+                for (Obj o : scene.objs) if (o.step <= REACTOR_BUILT) gone.add(net.minecraft.core.BlockPos.asLong((int) o.x, (int) o.y, (int) o.z));
+                shows.add(new UraniumPonderPip.Show(UraniumStructures.FISSION, java.util.Set.of(), 2, 3, 2, time * 20f, 1f));
+            }
+            if (!done()) return gone;
+            UraniumBlueprints.Cell m = plan.cells().stream().filter(c -> c.role() == UraniumBlueprints.Role.CONTROLLER).findFirst().orElse(null);
+            if (m == null) return gone;
+            float t = time * 20f, grow = stepIdx == scene.steps.size() - 1 ? 1f : 0.94f + 0.06f * Draw.easeOut((stepT - 0.9f) / 0.35f);
+            String id = whole();
+            if (id != null) {
+                int cx = m.x(), cy = m.y() + (id.equals(UraniumStructures.FISSION) ? 2 : 0), cz = m.z() + (id.equals(UraniumStructures.FISSION) ? 2 : id.equals(UraniumStructures.FUSION) ? 3 : 0);
+                java.util.Set<UraniumStructures.Cell> keep = new java.util.HashSet<>();
+                for (UraniumBlueprints.Cell c : plan.cells()) if (stays(c)) keep.add(new UraniumStructures.Cell(c.x() - cx, c.y() - cy, c.z() - cz)); else gone.add(net.minecraft.core.BlockPos.asLong(c.x(), c.y() + 1, c.z()));
+                shows.add(new UraniumPonderPip.Show(id, keep, cx, cy + 1, cz, t, grow));
+            } else if (plan.main().equals("turbine_controller")) shows.add(new UraniumPonderPip.Show("turbine", java.util.Set.of(), m.x(), m.y() + 1, m.z(), t, 1f));
+            else if (plan.main().equals("wireless_access_point")) shows.add(new UraniumPonderPip.Show("relay" + (plan.size().equals("Mast") ? 1 : 2), java.util.Set.of(), m.x(), m.y() + 1, m.z(), t, 1f));
+            return gone;
         }
 
         private static UraniumPonderPip.Box mini(BlockState bs, UraniumBlueprints.Cell c, float k) { return new UraniumPonderPip.Box(bs, c.x() + (1f - k) / 2f, c.y() + 1 + (1f - k) / 2f, c.z() + (1f - k) / 2f, k, k, k); }
@@ -6602,6 +6648,7 @@ public final class UraniumTechTree {
             if (plan != null) up = Math.max(up, mode == 0 ? (plan.height() + 1.6f) * cos + hd * sin * 0.7f : planUp(ox, oz, sin, cos));
             if (mode == 0) for (Obj o : scene.objs) if (o.step <= stepIdx) up = Math.max(up, ((float) Math.hypot(o.x + 0.5f - ox, o.z + 0.5f - oz) + 0.5f) * sin + (o.y + 1f) * cos);
             for (Flow f : scene.flows) if (f.step == stepIdx) for (float[] q : f.pts) up = Math.max(up, (float) Math.hypot(q[0] + 0.5f - ox, q[2] + 0.5f - oz) * sin + (q[1] + 1.2f) * cos);
+            if (done() && plan.main().equals("wireless_access_point")) up += 2.6f * cos; // la parabole depasse du mat
             if (curStep != null) up = Math.max(up, (float) Math.hypot(curStep.ax + 0.5f - ox, curStep.az + 0.5f - oz) * sin + (curStep.ay + 1.55f) * cos);
             fh = fh < 0f ? up : fh + (up - fh) * ck;
             float down = hd * sin - 0.5f * cos, extW = 2f * hd + 0.2f, extH = fh + down + 0.15f;
@@ -6627,9 +6674,12 @@ public final class UraniumTechTree {
             List<Fl> flat = new ArrayList<>();
             List<float[]> dust = new ArrayList<>();
             if (plan != null) planBoxes(boxes);
+            List<UraniumPonderPip.Show> shows = new ArrayList<>();
+            java.util.Set<Long> gone = finished(shows);
+            boolean complete = done();
             if (mode == 0) for (Obj o : scene.objs) {
                 float lt = appearT(o);
-                if (lt < 0f) continue;
+                if (lt < 0f || gone.contains(net.minecraft.core.BlockPos.asLong((int) o.x, (int) o.y, (int) o.z))) continue;
                 // Chute acceleree (0.32 s) puis petit ecrasement a l'atterrissage (0.3 s) et poussiere.
                 float fall = Draw.clamp(lt / 0.32f);
                 float yOff = (1f - fall * fall) * 2.6f;
@@ -6637,7 +6687,7 @@ public final class UraniumTechTree {
                 float hh = 1f - sq, ww = 1f + sq * 0.5f;
                 if (lt > 0.32f && lt < 0.9f) dust.add(new float[] { o.x + 0.5f, o.y, o.z + 0.5f, (lt - 0.32f) / 0.58f });
                 BlockState bs = stateOf(o.key);
-                if (plan != null && bs != null && stepIdx >= last - 1 && o.key.equals(plan.main())) bs = UraniumReactor.with(bs, "formed", true);
+                if (plan != null && bs != null && (complete || stepIdx >= last - 1 && o.key.equals(plan.main()))) bs = UraniumReactor.with(bs, "formed", true);
                 if (bs != null) boxes.add(new UraniumPonderPip.Box(bs, o.x + (1f - ww) / 2f, o.y + yOff, o.z + (1f - ww) / 2f, ww, hh, ww));
                 else flat.add(new Fl(st(o.key), o.x + 0.5f, o.y + 0.5f + yOff, o.z + 0.5f));
             }
@@ -6646,7 +6696,7 @@ public final class UraniumTechTree {
                 float t = c.step < stepIdx ? 1f : Draw.clamp((stepT - c.delay - 0.1f) / 0.6f);
                 if (t > 0f) condBoxes(boxes, c, Draw.easeOut(t));
             }
-            g.submitPictureInPictureRenderState(new UraniumPonderPip.State(boxes, camYaw, camPitch, wcx, pcy, wcz,
+            g.submitPictureInPictureRenderState(new UraniumPonderPip.State(boxes, shows, camYaw, camPitch, wcx, pcy, wcz,
                     ax0, ay0, ax1, ay1, s3, g.peekScissorStack()));
 
             // Overlays 2D projetes avec la meme camera : poussiere, objets sans bloc, objets qui circulent, bulle.

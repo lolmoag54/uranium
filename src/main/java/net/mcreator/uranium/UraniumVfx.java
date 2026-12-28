@@ -345,19 +345,19 @@ public final class UraniumVfx {
                     try {
                     String t = o.get("t").getAsString(), c = o.get("c").isJsonArray() ? o.getAsJsonArray("c").get(0).getAsString() : o.get("c").getAsString(), c1 = o.get("c").isJsonArray() ? o.getAsJsonArray("c").get(1).getAsString() : c;
                     JsonArray f = tex.getAsJsonArray(t);
-                    if (f == null) throw new IOException("texture inconnue : " + t);
+                    if (f == null) throw new IOException("unknown texture: " + t);
                     parts.add(List.of(new Layer(f.get(0).getAsInt(), f.get(1).getAsInt(), !t.equals("smoke") && !t.equals("bolt") && !t.equals("rune"), num(o, "n", 0, 1), o.has("sh") ? o.get("sh").getAsString() : "point", num(o, "r", 0, 0), num(o, "r", 1, 0),
                             num(o, "out", 0, 0), num(o, "out", 1, 0), num(o, "dir", 0, 0), num(o, "dir", 1, 0), num(o, "up", 0, 0), num(o, "up", 1, 0), num(o, "j", 0, 0), num(o, "l", 0, 12), num(o, "l", 1, 12),
                             num(o, "s", 0, 0.1), num(o, "s", 1, 0.1), tint(c), tint(c1), num(o, "a", 0, 1), num(o, "g", 0, 0), o.has("solid"), num(o, "drag", 0, 0.96), o.has("m") ? o.get("m").getAsString() : "", o.has("dull"),
                             num(o, "in", 0, 0), num(o, "sw", 0, 0), num(o, "pull", 0, 0), num(o, "wob", 0, 0), num(o, "spin", 0, 0), o.has("roll"), num(o, "trail", 0, 0), (int) num(o, "wait", 0, 0), (int) num(o, "over", 0, 0), num(o, "ch", 0, 1))));
-                    } catch (Exception bad) { parts.add(List.of()); UraniumMod.LOGGER.warn("couche d'effet ignoree : {} ({})", o, bad.toString()); } // une couche fausse ne coupe pas les autres
+                    } catch (Exception bad) { parts.add(List.of()); UraniumMod.LOGGER.warn("effect layer skipped: {} ({})", o, bad.toString()); } // une couche fausse ne coupe pas les autres
                 }
                 for (Map.Entry<String, JsonElement> e : all.getAsJsonObject("effects").entrySet()) {
                     List<Layer> y = new ArrayList<>();
                     for (JsonElement i : e.getValue().getAsJsonArray()) y.addAll(parts.get(i.getAsInt()));
                     catalogue.put(e.getKey(), y);
                 }
-            } catch (Exception e) { UraniumMod.LOGGER.error("catalogue d'effets illisible", e); }
+            } catch (Exception e) { UraniumMod.LOGGER.error("unreadable effect catalogue", e); }
         }
 
         /** Joue un effet du catalogue ; rien si le nom n'existe pas. */
@@ -542,7 +542,14 @@ public final class UraniumVfx {
                 if (trail >= 0 && age % 2 == 0 && !removed) add(trail, new Vec3(x, y, z), Vec3.ZERO, 8, trailSize, 0.01, trailColor, trailColor).alpha(0.7);
                 look();
             }
-            @Override protected Layer getLayer() { return Layer.TRANSLUCENT; }
+            @Override protected Layer getLayer() { return UraniumShade.MOTE; }
+            @Override
+            protected void extractRotatedQuad(QuadParticleRenderState out, Quaternionf turn, float x, float y, float z, float t) {
+                float full = alpha;
+                alpha *= UraniumShade.veil(x, y, z, getQuadSize(t), Minecraft.getInstance().gameRenderer.getMainCamera().position());
+                if (!UraniumShade.later(x, y, z, turn, getQuadSize(t), getU0(), getU1(), getV0(), getV1(), net.minecraft.util.ARGB.colorFromFloat(alpha, rCol, gCol, bCol), getLightCoords(t))) super.extractRotatedQuad(out, turn, x, y, z, t);
+                alpha = full;
+            }
             @Override protected int getLightCoords(float a) { return lit ? 0xF000F0 : super.getLightCoords(a); }
             @Override public Optional<ParticleLimit> getParticleLimit() { return Optional.of(cap); }
 

@@ -169,7 +169,7 @@ public final class UraniumClimateClient {
             }
         }
 
-        @Override protected SingleQuadParticle.Layer getLayer() { return SingleQuadParticle.Layer.TRANSLUCENT; }
+        @Override protected SingleQuadParticle.Layer getLayer() { return UraniumShade.MOTE; }
         @Override public ParticleRenderType getGroup() { return ParticleRenderType.SINGLE_QUADS; }
         @Override protected int getLightCoords(float a) { return 0xF000F0; }
     }

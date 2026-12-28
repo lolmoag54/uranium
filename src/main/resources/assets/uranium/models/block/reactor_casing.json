@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/reactor_casing",
+  "textures": {
+    "all": "uranium:block/reactor_casing",
+    "particle": "uranium:block/reactor_casing",
+    "0": "uranium:block/reactor_casing"
+  }
+}
