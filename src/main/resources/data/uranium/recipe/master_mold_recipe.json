@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "aba"
+  ],
+  "key": {
+    "a": "uranium:steel_plate",
+    "b": "uranium:plasticsheet",
+    "c": "uranium:polymerizationcatalyst"
+  },
+  "result": {
+    "id": "uranium:master_mold",
+    "count": 1
+  }
+}

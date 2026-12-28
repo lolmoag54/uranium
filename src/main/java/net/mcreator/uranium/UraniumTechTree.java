@@ -144,7 +144,7 @@ public final class UraniumTechTree {
         static final Map<String, List<String[]>> FUELS = new HashMap<>();
         public static final List<Mob> MOBS = new ArrayList<>();
         /** Almanach : les boss d'abord (dans l'ordre de la progression), puis les mini-boss, puis le reste. */
-        static final List<String> BOSSES = List.of("thoriumboss", "vaelkor", "orlogar", "vesper", "demon_core", "uriel", "ylem"), MINI = List.of("turbine_warden", "dosimetrist", "glass_widow", "crucible", "spore_mother");
+        static final List<String> BOSSES = List.of("thoriumboss", "vaelkor", "bakel", "orlogar", "vesper", "demon_core", "uriel", "ylem"), MINI = List.of("turbine_warden", "dosimetrist", "glass_widow", "crucible", "spore_mother");
 
         static {
             // =========================================================================
@@ -181,7 +181,7 @@ public final class UraniumTechTree {
 
             // Branche Radium : Pechblende -> Poudre -> Séparateur -> Concentré -> Unité -> Cristalliseur
             
-            add("pitch", "penchblende", "Pitchblende", "Radioactive mineral, sometimes found inside uranium ore. The crusher can grind it.", 1, 0, MATIERE, SYS_RADIUM, "pl_sheet");
+            add("pitch", "penchblende", "Pitchblende", "Radioactive mineral, sometimes found inside uranium ore. The crusher can grind it.", 1, 0, MATIERE, SYS_RADIUM, "gate_plastics");
             add("powder", "powderedfertilizedsoil", "Pitchblende powder", "Ground pitchblende.", 3, 0, MATIERE, SYS_RADIUM, "pitch", "crusher");
             add("splitter", "splitter", "Mineral separator", "Splits powder into concentrate and rock. Needs FE, heat and water.", 4, 0, MACHINE, SYS_RADIUM, "powder");
             add("conc", "pitchblendeconcentrate", "Pitchblende concentrate", "Concentrated output of the mineral separator.", 5, 0, NUCLEAIRE, SYS_RADIUM, "splitter");
@@ -256,7 +256,7 @@ public final class UraniumTechTree {
             bonus("cl_rack", "server_rack", "Compute rack", "CPU and GPU servers: each one speeds up the autocrafting of its room, up to 3. They get hot: cool the room.", 13, 8, MACHINE, SYS_RADIUM, "cl_indoor");
 
             // Portail Wasteland
-            add("portal", "radioactivewasteland", "Wasteland portal igniter", "Opens the portal to the radioactive wasteland.", 1, 4, NUCLEAIRE, SYS_RADIUM, "pl_sheet");
+            add("portal", "radioactivewasteland", "Wasteland portal igniter", "Opens the portal to the radioactive wasteland.", 1, 4, NUCLEAIRE, SYS_RADIUM, "gate_plastics");
             bonus("critical_eye", "critical_eye", "Critical eye", "Right click it in the Wasteland: it looks toward the nearest gate to Ground Zero. In reactor, laboratory and military chests, or crafted.", 2, 6, EQUIPEMENT, SYS_RADIUM, "portal");
 
             // =========================================================================
@@ -370,13 +370,17 @@ public final class UraniumTechTree {
             add("pl_catalyst", "polymerizationcatalyst", "Ziegler-Natta catalyst", "Iron ingot + redstone + quartz + coal (shapeless, gives 2).", 7, 12, MATIERE, SYS_PLASTICS, "pl_ethylene");
             add("pl_reactor", "polymerizationreactor", "Polymerization reactor", "Ethylene + catalyst give 4 polyethylene pellets. Needs FE.", 8, 8, MACHINE, SYS_PLASTICS, "pl_ethylene", "pl_catalyst");
             add("pl_pellets", "pepellets", "Polyethylene pellets", "Raw plastic. Melt them in a furnace.", 9, 10, MATIERE, SYS_PLASTICS, "pl_reactor");
-            add("pl_sheet", "plasticsheet", "Plastic sheet", "Smelted polyethylene. Makes the hazmat suit and the Geiger counter. Opens the radium tier.", 10, 10, MATIERE, SYS_PLASTICS, "pl_pellets");
+            add("pl_sheet", "plasticsheet", "Plastic sheet", "Smelted polyethylene. Makes the hazmat suit, the Geiger counter and the master mold.", 10, 10, MATIERE, SYS_PLASTICS, "pl_pellets");
             bonus("pl_block", "plasticblock", "Plastic block", "Decoration: 4 plastic sheets.", 11, 8, MATIERE, SYS_PLASTICS, "pl_sheet");
             add("hz_helmet", "hazmat_suit_helmet", "Hazmat mask", "Each hazmat piece blocks 25% of radiation; the full suit blocks all of it.", 11, 9, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
             add("hz_chestplate", "hazmat_suit_chestplate", "Hazmat suit", "Each hazmat piece blocks 25% of radiation; the full suit blocks all of it.", 11, 10, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
             add("hz_leggings", "hazmat_suit_leggings", "Hazmat trousers", "Each hazmat piece blocks 25% of radiation; the full suit blocks all of it.", 11, 11, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
             add("hz_boots", "hazmat_suit_boots", "Hazmat boots", "Each hazmat piece blocks 25% of radiation; the full suit blocks all of it.", 11, 12, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
             add("pl_geiger", "geigercounter", "Geiger counter", "Hold it to read radiation (rad/s) and your dose. Radioactive items, running reactors and the wasteland irradiate you.", 11, 14, EQUIPEMENT, SYS_PLASTICS, "pl_sheet", "processor");
+            // Boss des plastiques (2026-12-28) : Bakel, porte vers le radium.
+            bonus("master_mold", "master_mold", "Master mold", "Use it to leave for Bakel's casting hall. Everyone in the circle comes along. You get it back if you lose.", 13, 9, NUCLEAIRE, SYS_PLASTICS, "pl_sheet");
+            kill("gate_plastics", "bakel_spawn_egg", "Bakel, the Molten Colossus", "Boss. Call it with a master mold and defeat it to unlock the radium tier. Lure it into the blue circles: the cold makes it brittle. Three forms: the ceiling opens for the last one.", 14, 10, NUCLEAIRE, SYS_PLASTICS, "bakel", "master_mold");
+            bonus("polymer_maul", "polymer_maul", "Bakel's press-maul", "Dropped by Bakel, one per player. Right click: a ring of resin that hits and glues everything around.", 14, 8, EQUIPEMENT, SYS_PLASTICS, "gate_plastics");
             bonus("md_iodine", "iodine_tablets", "Iodine tablets", "Dose -150 at once, and half the radiation for 2 minutes. Made from dried kelp.", 9, 14, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
             bonus("md_dosimeter", "dosimeter", "Dosimeter", "Works from your inventory: shows your dose on screen and beeps when it gets serious.", 10, 14, EQUIPEMENT, SYS_PLASTICS, "pl_geiger");
             bonus("md_shower", "decontamination_shower", "Decontamination shower", "Hang it 2 or 3 blocks above the floor and pipe water into it: it washes 20 dose per second.", 8, 14, FLUIDE, SYS_PLASTICS, "pl_sheet");
@@ -919,6 +923,8 @@ public final class UraniumTechTree {
                     drop("vaelkor_greatsword", 1, 1, 100), drop("disc_vaelkor", 1, 1, 100), drop("enricheduranium", 8, 8, 100), drop("fuelrod", 2, 2, 100), drop("vaelkor_essence", 1, 1, 100), drop("knight_plate", 4, 4, 100), drop("vaelkor_visor", 1, 1, 100));
             mob("thoriumboss", "Donar", "thoriumboss_spawn_egg", "Boss, opens uranium. Called with a fusion beacon.",
                     drop("donar_hammer", 1, 1, 100), drop("disc_donar", 1, 1, 100), drop("enricheduranium", 4, 4, 100), drop("donar_essence", 1, 1, 100), drop("thunder_coil", 3, 3, 100), drop("storm_band", 1, 1, 100));
+            mob("bakel", "Bakel", "bakel_spawn_egg", "Boss, opens radium. Called with a master mold. The blue circles make it brittle.",
+                    drop("polymer_maul", 1, 1, 100), drop("disc_bakel", 1, 1, 100), drop("plasticsheet", 24, 24, 100), drop("steel", 12, 12, 100));
             mob("orlogar", "Orlogar", "orlogar_spawn_egg", "Boss, opens polonium. Called with a winding key.",
                     drop("minute_hand", 1, 1, 100), drop("disc_orlogar", 1, 1, 100), drop("stopped_watch", 1, 1, 100), drop("orlogar_essence", 1, 1, 100), drop("eternal_escapement", 2, 2, 100));
             mob("vesper", "Vesper", "vesper_spawn_egg", "Boss, opens plutonium. Called with a masked invitation.",
@@ -1175,7 +1181,7 @@ public final class UraniumTechTree {
             "polonium_pickaxe_recipe", "polonium_axe_recipe", "polonium_sword_recipe", "polonium_shovel_recipe", "polonium_hoe_recipe",
             "radium_armor_helmet_recipe", "radium_armor_body_recipe", "radium_armor_leggings_recipe", "radium_armor_boots_recipe",
             "radium_pickaxe_recipe", "radium_axe_recipe", "radium_sword_recipe", "radium_shovel_recipe", "radium_hoe_recipe",
-            "meltdown_sigil_recipe", "fusion_beacon_recipe", "critical_eye_recipe", "winding_key_recipe", "masked_invitation_recipe", "halo_of_trinity_recipe", "primordial_quintessence_recipe", "singularity_seed_recipe", "horizon_key_recipe", "horizon_frame_recipe", // 2026-12-22 : objets d'invocation des boss
+            "meltdown_sigil_recipe", "fusion_beacon_recipe", "critical_eye_recipe", "master_mold_recipe", "winding_key_recipe", "masked_invitation_recipe", "halo_of_trinity_recipe", "primordial_quintessence_recipe", "singularity_seed_recipe", "horizon_key_recipe", "horizon_frame_recipe", // 2026-12-22 : objets d'invocation des boss
             // 2026-12-14 : plastique (UM-8)
             "asphalt_recipe", "plasticblock_recipe", "plasticblocktosheet_recipe", "polymerizationcatalyst_recipe", "geigercounter_recipe",
             "hazmat_suit_helmet_recipe", "hazmat_suit_body_recipe", "hazmat_suit_leggings_recipe", "hazmat_suit_boots_recipe",
@@ -1634,6 +1640,8 @@ public final class UraniumTechTree {
                     TechNode n = TechTree.nodeOfItem(id.substring(3));
                     if (n != null) have.add(n.id());
                 }
+                // Bakel est arrive le 2026-12-28 : qui avait deja depasse les plastiques n'a pas a revenir en arriere
+                if (!have.contains("gate_plastics") && have.stream().anyMatch(id -> { TechNode n = TechTree.BY_ID.get(id); return n != null && !n.bonus() && TechTree.SYSTEMS.indexOf(n.system()) > TechTree.SYSTEMS.indexOf(TechTree.SYS_PLASTICS); })) { have.add("gate_plastics"); have.add("master_mold"); sp.setData(UNLOCKED, have); }
                 if (have.removeIf(id -> id.startsWith("vb_") || id.startsWith("ws_"))) sp.setData(UNLOCKED, have); // familles vanilla, retirees de l'arbre
                 sync(sp);
             }
@@ -1695,7 +1703,7 @@ public final class UraniumTechTree {
             public static void onKill(LivingDeathEvent e) {
                 String type = BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType()).toString();
                 // Boss : tous les joueurs du combat sont credites, pas seulement celui qui donne le dernier coup.
-                if (TechTree.full("thoriumboss").equals(type) || TechTree.full("vaelkor").equals(type) || TechTree.full("demon_core").equals(type) || TechTree.full("orlogar").equals(type) || TechTree.full("vesper").equals(type) || TechTree.full("uriel").equals(type) || TechTree.full("ylem").equals(type)) {
+                if (TechTree.full("bakel").equals(type) || TechTree.full("thoriumboss").equals(type) || TechTree.full("vaelkor").equals(type) || TechTree.full("demon_core").equals(type) || TechTree.full("orlogar").equals(type) || TechTree.full("vesper").equals(type) || TechTree.full("uriel").equals(type) || TechTree.full("ylem").equals(type)) {
                     for (ServerPlayer pl : e.getEntity().level().getEntitiesOfClass(ServerPlayer.class, e.getEntity().getBoundingBox().inflate(48.0))) if (!pl.isSpectator()) credit(pl, type);
                 } else if (e.getSource().getEntity() instanceof ServerPlayer p) credit(p, type);
             }
@@ -4449,10 +4457,15 @@ public final class UraniumTechTree {
                         Draw.alpha(boss ? 0xFFF2C94C : TechTreeScreen.TXT, da), true);
                 Draw.pop(g);
                 if (!mob.info().isEmpty()) {
-                    Draw.text(g, font, font.plainSubstrByWidth(mob.info(), tw), tx, cy + 31, Draw.alpha(TechTreeScreen.TXT2, da), false);
-                    String rest = mob.info().length() > 0 ? mob.info().substring(Math.min(mob.info().length(), font.plainSubstrByWidth(mob.info(), tw).length())).trim() : "";
-                    if (!rest.isEmpty() && cy + 42 < cy + ph) {
-                        Draw.text(g, font, font.plainSubstrByWidth(rest, tw), tx, cy + 42, Draw.alpha(TechTreeScreen.TXT3, da), false);
+                    int ly = cy + 31; // coupe entre les mots, autant de lignes que la vignette en laisse
+                    String ln = "";
+                    for (String w : (mob.info() + " \n").split(" ")) {
+                        boolean end = w.equals("\n");
+                        if (!end && (ln.isEmpty() || font.width(ln + " " + w) <= tw)) { ln = ln.isEmpty() ? w : ln + " " + w; continue; }
+                        Draw.text(g, font, ln, tx, ly, Draw.alpha(TechTreeScreen.TXT2, da), false);
+                        ly += 11;
+                        ln = w;
+                        if (ly > cy + Math.max(ph, 44) - 8) break;
                     }
                 }
 

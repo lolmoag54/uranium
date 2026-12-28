@@ -98,7 +98,7 @@ public final class UraniumGenesis {
     /** Une essence par joueur present, comme l'arme du boss, et le materiau du boss. */
     static void essence(UraniumBosses.Fight f) {
         UraniumForge.Kind k = UraniumForge.of(f.b);
-        if (k == null || k == UraniumForge.YLEM) return; // Uriel la donne dans UraniumUriel.rewards
+        if (k == null || k == UraniumForge.YLEM || k == UraniumForge.BAKEL) return; // Uriel la donne dans UraniumUriel.rewards
         int n = 0;
         for (ServerPlayer p : f.l.players()) if (p.distanceToSqr(f.b) < 80 * 80 && !p.isSpectator()) { n++; UraniumRelics.award(p, k.id); }
         f.loot(k.id + "_essence", Math.max(1, n));

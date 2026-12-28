@@ -45,8 +45,8 @@ import net.minecraft.world.phys.Vec3;
 /** Dessin des boss de UraniumForge : maillage articule, matiere et lueurs par phase, tissus simules, silhouettes de vitesse. */
 @EventBusSubscriber(modid = UraniumBosses.MODID, value = Dist.CLIENT)
 public final class UraniumForgeClient {
-    static final String[] IDS = {"vaelkor", "donar", "orlogar", "vesper", "rufus", "ylem", "titan"}, ENTITIES = {"vaelkor", "thoriumboss", "orlogar", "vesper", "demon_core", "ylem"};
-    static final int[] PHASES = {3, 3, 3, 3, 4, 5, 2};
+    static final String[] IDS = {"vaelkor", "donar", "orlogar", "vesper", "rufus", "ylem", "titan", "bakel"}, ENTITIES = {"vaelkor", "thoriumboss", "orlogar", "vesper", "demon_core", "ylem", "titan", "bakel"};
+    static final int[] PHASES = {3, 3, 3, 3, 4, 5, 2, 3};
 
     static Identifier id(String p) { return Identifier.fromNamespaceAndPath(UraniumBosses.MODID, p); }
 
@@ -90,7 +90,8 @@ public final class UraniumForgeClient {
     @SuppressWarnings("unchecked")
     public static void onRenderers(EntityRenderersEvent.RegisterRenderers e) {
         for (int k = 0; k < ENTITIES.length; k++) { // « titan » est un autre corps de Ylem
-            float shadow = k == 5 ? 0 : k == 4 ? 2.2f : k == 3 ? 0.6f : 1.1f;
+            if (k == 6) continue;
+            float shadow = k == 7 ? 1.9f : k == 5 ? 0 : k == 4 ? 2.2f : k == 3 ? 0.6f : 1.1f;
             e.registerEntityRenderer((EntityType<Mob>) (EntityType<?>) BuiltInRegistries.ENTITY_TYPE.getValue(id(ENTITIES[k])), c -> new Renderer(c, shadow));
         }
     }
@@ -387,7 +388,7 @@ public final class UraniumForgeClient {
             mesh.ahead(phase);
             build(tick, model() ? mob.tickCount : age, 0);
             simulate(tick, mob.position(), mob.yBodyRot);
-            if (kind == UraniumForge.YLEM ? atk == UraniumYlem.CLEAVE || atk == UraniumYlem.IMPALE || atk == UraniumYlem.BLINK || atk == UraniumYlem.REFORM || atk == UraniumYlem.REAP || atk == UraniumYlem.GRAVES : kind == UraniumForge.TITAN ? atk == UraniumYlem.SWEEP || atk == UraniumYlem.QUAKE : atk >= 14 && atk != 17 && kind != UraniumForge.RUFUS || kind == UraniumForge.RUFUS && atk >= 24) trail(atk);
+            if (kind == UraniumForge.YLEM ? atk == UraniumYlem.CLEAVE || atk == UraniumYlem.IMPALE || atk == UraniumYlem.BLINK || atk == UraniumYlem.REFORM || atk == UraniumYlem.REAP || atk == UraniumYlem.GRAVES : kind == UraniumForge.TITAN ? atk == UraniumYlem.SWEEP || atk == UraniumYlem.QUAKE : kind == UraniumForge.BAKEL ? UraniumBakel.trail(atk) >= 0 : atk >= 14 && atk != 17 && kind != UraniumForge.RUFUS || kind == UraniumForge.RUFUS && atk >= 24) trail(atk);
             if (lastPos != null) {
                 double d = mob.position().distanceTo(lastPos);
                 if (d > 0.62 && d < 7 && !model()) { ghosts.addLast(new Ghost(vp.clone(), vis, phase, lastPos, UraniumBosses.Client.clock)); if (ghosts.size() > 5) ghosts.pollFirst(); }
@@ -405,7 +406,8 @@ public final class UraniumForgeClient {
                 double k = j / 6.0;
                 Vec3 pos = new Vec3(Mth.lerp(k, mob.xo, mob.getX()), Mth.lerp(k, mob.yo, mob.getY()), Mth.lerp(k, mob.zo, mob.getZ()));
                 float y = Mth.rotLerp((float) k, mob.yBodyRotO, mob.yBodyRot);
-                Vec3 g = kind.blade(atk, age + k, 0, false, pos, y), p = kind.blade(atk, age + k, 0, true, pos, y);
+                int w = kind == UraniumForge.BAKEL ? UraniumBakel.trail(atk) : 0;
+                Vec3 g = kind.blade(atk, age + k, w, false, pos, y), p = kind.blade(atk, age + k, w, true, pos, y);
                 UraniumBosses.Client.Sample q = s.trail.peekLast();
                 s.trail.addLast(new UraniumBosses.Client.Sample(UraniumBosses.Client.clock + k, g, p, q == null ? 0 : (float) (q.p().distanceTo(p) * 6)));
             }

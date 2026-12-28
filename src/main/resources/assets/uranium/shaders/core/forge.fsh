@@ -149,6 +149,24 @@ const vec3 KEY = vec3(0.6600, 0.5200, 0.4200);
 const vec3 SKY = vec3(0.5600, 0.4600, 0.4600);
 const vec3 GROUND = vec3(0.5000, 0.2200, 0.1200);
 const vec3 RIM = vec3(1.7000, 0.7000, 0.3000);
+#elif LOOK == 81
+const vec3 DIR = vec3(0.3505, 0.6210, 0.7011);
+const vec3 KEY = vec3(0.6400, 0.5400, 0.3800);
+const vec3 SKY = vec3(0.5600, 0.5400, 0.5400);
+const vec3 GROUND = vec3(0.3200, 0.2400, 0.1800);
+const vec3 RIM = vec3(1.0000, 0.6600, 0.2800);
+#elif LOOK == 82
+const vec3 DIR = vec3(-0.3001, 0.6202, 0.7202);
+const vec3 KEY = vec3(0.6000, 0.4400, 0.4200);
+const vec3 SKY = vec3(0.5400, 0.4600, 0.5000);
+const vec3 GROUND = vec3(0.3600, 0.1800, 0.2000);
+const vec3 RIM = vec3(1.3000, 0.3600, 0.4000);
+#elif LOOK == 83
+const vec3 DIR = vec3(0.0000, 0.4192, 0.9079);
+const vec3 KEY = vec3(0.6200, 0.5000, 0.3600);
+const vec3 SKY = vec3(0.5400, 0.4600, 0.4200);
+const vec3 GROUND = vec3(0.5800, 0.3000, 0.1200);
+const vec3 RIM = vec3(1.6000, 0.9000, 0.3500);
 #elif LOOK == 64
 const vec3 DIR = vec3(0.0000, 0.3987, 0.9171);
 const vec3 KEY = vec3(0.6200, 0.5000, 0.4400);
@@ -189,7 +207,7 @@ void main() {
     c += RIM * (tb.rgb * 0.6 + 0.2) * pow(1.0 - ndv, 3.5) * 0.60 * (0.4 + 0.6 * h) * ao;
     glow *= 0.90 + 0.10 * sin(tm * 0.11 + q.y * 0.12);
     if (tg.a > 0.5) {
-#if LOOK == 13
+#if LOOK == 13 || LOOK == 83
         float n = vn(vec3(q.x * 0.14, q.y * 0.10 - tm * 0.045, q.z * 0.14)) * 0.65 + vn(vec3(q.x * 0.4, q.y * 0.3 - tm * 0.12, q.z * 0.4)) * 0.45; // corium qui coule
         glow *= mix(vec3(0.60, 0.36, 0.20), vec3(1.15), smoothstep(0.28, 0.75, n));
         c += vec3(0.16, 0.045, 0.010) * n * ao;

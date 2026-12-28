@@ -48,6 +48,7 @@ public class UraniumModModels {
 		event.registerLayerDefinition(ModelSporePuffer.LAYER_LOCATION, ModelSporePuffer::createBodyLayer);
 		event.registerLayerDefinition(ModelGlassWidow.LAYER_LOCATION, ModelGlassWidow::createBodyLayer);
 		event.registerLayerDefinition(ModelDosimetrist.LAYER_LOCATION, ModelDosimetrist::createBodyLayer);
+		event.registerLayerDefinition(ModelBakel.LAYER_LOCATION, ModelBakel::createBodyLayer);
 		event.registerLayerDefinition(ModelCrucible.LAYER_LOCATION, ModelCrucible::createBodyLayer);
 		event.registerLayerDefinition(ModelUnstableNucleus.LAYER_LOCATION, ModelUnstableNucleus::createBodyLayer);
 		event.registerLayerDefinition(ModelBrineCrawler.LAYER_LOCATION, ModelBrineCrawler::createBodyLayer);

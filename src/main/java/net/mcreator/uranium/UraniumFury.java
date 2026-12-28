@@ -98,6 +98,7 @@ public final class UraniumFury {
         else if (f instanceof UraniumDonar d) { if (f.atk == 14) orbit(d, m); else if (f.atk == 15) serpent(d, m); else ragnarok(d, m); }
         else if (f instanceof UraniumOrlogar) { if (f.atk == 14) needles(f, m); else if (f.atk == 15) meteors(f, m); else hands(f, m); }
         else if (f instanceof UraniumVesper v) { if (f.atk == 14) petals(v, m); else if (f.atk == 15) masks(v, m); else rain(v, m); }
+        else if (f instanceof UraniumBakel k) { if (f.atk == 14) k.threads(); else if (f.atk == 15) k.boil(); else k.mould(); }
         else if (f instanceof UraniumRufus r) { if (f.atk == 24) halves(r, m); else if (f.atk == 25) pulse(r); else electrons(r, m); }
     }
 
@@ -188,14 +189,15 @@ public final class UraniumFury {
         int t = f.t, mark = mark(f), next = big ? 4 : 3, col = UraniumForge.of(f.b).tint[next - 1];
         double k = big ? 1.9 : 1, h = f.b.getBbHeight() * 0.58;
         if (big) ((UraniumRufus) f).still();
-        int who = f instanceof UraniumBosses.Vaelkor ? 0 : f instanceof UraniumDonar ? 1 : f instanceof UraniumOrlogar ? 2 : f instanceof UraniumVesper ? 3 : 4;
-        f.speak(8, big ? 32 : 23 + 2 * who, who, true);
+        int who = f instanceof UraniumBosses.Vaelkor ? 0 : f instanceof UraniumDonar ? 1 : f instanceof UraniumOrlogar ? 2 : f instanceof UraniumVesper ? 3 : f instanceof UraniumBakel ? UraniumBakel.WHO : 4;
+        f.speak(8, big ? 32 : who == UraniumBakel.WHO ? UraniumBakel.L_LAST : 23 + 2 * who, who, true);
         if (t == 1) {
             f.poise = 0;
             f.waves.clear();
             if (f instanceof UraniumDonar d) d.clear();
             if (f instanceof UraniumOrlogar o) { o.clearGears(); o.sweeps.clear(); o.safe.clear(); }
             if (f instanceof UraniumVesper v) v.clear();
+            if (f instanceof UraniumBakel q) { q.clear(); q.cold = 0; q.vent = -1; q.ventT = 170; }
             if (f instanceof UraniumRufus r) r.rotors.clear();
             snd(f, f.pos(), "entity.wither.hurt", 4, 0.4);
             snd(f, f.pos(), "block.beacon.deactivate", 4, 0.5);
@@ -210,7 +212,7 @@ public final class UraniumFury {
         if (t == mark) {
             UraniumBosses.data(f.b, 1, next);
             f.two = true;
-            int title = f instanceof UraniumBosses.Vaelkor ? 28 : f instanceof UraniumDonar ? 29 : f instanceof UraniumOrlogar ? 32 : f instanceof UraniumVesper ? 33 : 34;
+            int title = f instanceof UraniumBosses.Vaelkor ? 28 : f instanceof UraniumDonar ? 29 : f instanceof UraniumOrlogar ? 32 : f instanceof UraniumVesper ? 33 : f instanceof UraniumBakel ? UraniumBakel.T_LAST : 34;
             fx(f, UraniumBosses.TITLE, f.pos(), title, 0, 0, big ? 110 : 84, col);
             fx(f, UraniumBosses.FLASH, f.pos(), 0.9, 0, 0, 20, pale(col));
             fx(f, UraniumBosses.SPHERE, f.pos().add(0, h, 0), 1, 12 * k, 0, 16, col);

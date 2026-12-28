@@ -62,4 +62,8 @@ public class UraniumModSounds {
 	public static final DeferredHolder<SoundEvent, SoundEvent> YLEM_PHASE3 = REGISTRY.register("ylem_phase3", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "ylem_phase3")));
 	public static final DeferredHolder<SoundEvent, SoundEvent> YLEM_PHASE4 = REGISTRY.register("ylem_phase4", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "ylem_phase4")));
 	public static final DeferredHolder<SoundEvent, SoundEvent> YLEM_PHASE6 = REGISTRY.register("ylem_phase6", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "ylem_phase6")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> BAKEL_PHASE1 = REGISTRY.register("bakel_phase1", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "bakel_phase1")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> BAKEL_PHASE2 = REGISTRY.register("bakel_phase2", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "bakel_phase2")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> BAKEL_PHASE3 = REGISTRY.register("bakel_phase3", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "bakel_phase3")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> DISC_BAKEL = REGISTRY.register("disc_bakel", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("uranium", "disc_bakel")));
 }

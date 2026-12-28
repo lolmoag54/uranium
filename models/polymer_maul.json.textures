@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "polymer_maul",
+        "particle": "polymer_maul"
+      }
+    }
+  }
+}

@@ -23,6 +23,10 @@ import net.mcreator.uranium.UraniumMod;
 @EventBusSubscriber
 public class UraniumModEntities {
 	public static final DeferredRegister<EntityType<?>> REGISTRY = DeferredRegister.create(Registries.ENTITY_TYPE, UraniumMod.MODID);
+	public static final DeferredHolder<EntityType<?>, EntityType<BakelEntity>> BAKEL = register("bakel",
+			EntityType.Builder.<BakelEntity>of(BakelEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3).fireImmune()
+
+					.notInPeaceful().sized(2.4f, 5.9f));
 	public static final DeferredHolder<EntityType<?>, EntityType<SporeMotherEntity>> SPORE_MOTHER = register("spore_mother",
 			EntityType.Builder.<SporeMotherEntity>of(SporeMotherEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3)
 
@@ -274,6 +278,7 @@ public class UraniumModEntities {
 
 	@SubscribeEvent
 	public static void init(RegisterSpawnPlacementsEvent event) {
+		BakelEntity.init(event);
 		SporeMotherEntity.init(event);
 		CrucibleEntity.init(event);
 		GlassWidowEntity.init(event);
@@ -339,6 +344,7 @@ public class UraniumModEntities {
 
 	@SubscribeEvent
 	public static void registerAttributes(EntityAttributeCreationEvent event) {
+		event.put(BAKEL.get(), BakelEntity.createAttributes().build());
 		event.put(SPORE_MOTHER.get(), SporeMotherEntity.createAttributes().build());
 		event.put(CRUCIBLE.get(), CrucibleEntity.createAttributes().build());
 		event.put(GLASS_WIDOW.get(), GlassWidowEntity.createAttributes().build());

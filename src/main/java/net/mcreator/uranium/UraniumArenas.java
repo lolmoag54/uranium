@@ -54,7 +54,7 @@ import net.minecraft.world.phys.Vec3;
  * l'utilise et ses potes dans une salle generee pour se battre »). Code personnalise verrouille.
  *
  *  - L'objet d'invocation (sceau, balise, cle) dessine un cercle de PARTY blocs. Au bout de 4 s, le porteur et tous les joueurs
- *    dans le cercle partent ensemble. Chaque boss a sa salle : Room.VAULT (Vaelkor), Room.TOKAMAK (Donar), Room.CLOCK (Orlogar), Room.SALON (Vesper).
+ *    dans le cercle partent ensemble. Chaque boss a sa salle : Room.VAULT (Vaelkor), Room.TOKAMAK (Donar), Room.CLOCK (Orlogar), Room.SALON (Vesper), Room.MOULD (Bakel).
  *  - Les salles sont dans la dimension vide « uranium:boss_arena » (2 fichiers JSON hors MCreator : dimension et dimension_type).
  *    Elles sont reconstruites a neuf a chaque combat, couche par couche, pendant les 4 s du rituel. Plusieurs groupes peuvent
  *    se battre en meme temps : chacun a son emplacement (SLOTS), a 256 blocs des autres.
@@ -78,7 +78,8 @@ public final class UraniumArenas {
         VAULT("vaelkor", UraniumBosses.SIGIL, 19, UraniumBosses.ORANGE),
         TOKAMAK("thoriumboss", UraniumBosses.BEACON, 20, UraniumBosses.BLUE),
         CLOCK("orlogar", UraniumOrlogar.KEY, 21, UraniumOrlogar.RADIUM),
-        SALON("vesper", UraniumVesper.KEY, 27, UraniumVesper.VIOLET);
+        SALON("vesper", UraniumVesper.KEY, 27, UraniumVesper.VIOLET),
+        MOULD("bakel", UraniumBakel.KEY, UraniumBakel.T_ROOM, UraniumBakel.AMBER);
 
         final String boss, item;
         final int title, color;
@@ -249,7 +250,7 @@ public final class UraniumArenas {
             mood = to;
             wave = 0;
             if (to == 0) return;
-            int hue = room == Room.CLOCK ? UraniumOrlogar.NIGHT : room == Room.SALON ? UraniumVesper.ROSE : room.color;
+            int hue = room == Room.CLOCK ? UraniumOrlogar.NIGHT : room == Room.SALON ? UraniumVesper.ROSE : room == Room.MOULD ? UraniumBakel.ROSE : room.color;
             if (to > 1) {
                 hue = UraniumFury.hue(UraniumBosses.fight(boss));
                 UraniumBosses.fx(a, UraniumBosses.SPHERE, c.add(0, 20, 0), 2, 16, 0, 24, hue);
@@ -260,8 +261,8 @@ public final class UraniumArenas {
                 }
             }
             UraniumBosses.fx(a, UraniumBosses.LIFT, c, R - 1, 1, 0, 90, hue);
-            int n = room == Room.VAULT || room == Room.SALON ? 6 : 4;
-            double first = room == Room.VAULT || room == Room.SALON ? 30 : 45, dist = room == Room.VAULT || room == Room.SALON ? 18 : room == Room.TOKAMAK ? 16 : 17;
+            int n = room == Room.MOULD ? 8 : room == Room.VAULT || room == Room.SALON ? 6 : 4;
+            double first = room == Room.MOULD ? 22.5 : room == Room.VAULT || room == Room.SALON ? 30 : 45, dist = room == Room.MOULD ? 20 : room == Room.VAULT || room == Room.SALON ? 18 : room == Room.TOKAMAK ? 16 : 17;
             for (int i = 0; i < n; i++) { // les piliers s'allument l'un apres l'autre
                 double w = Math.toRadians(first + 360.0 * i / n);
                 Vec3 p = c.add(Math.sin(w) * dist, 0, -Math.cos(w) * dist);
@@ -386,7 +387,7 @@ public final class UraniumArenas {
         void open(ServerLevel a) {
             List<ServerPlayer> in = inside(a);
             if (in.stream().noneMatch(LivingEntity::isAlive) && t > openAt) { sweep(a); go(Stage.DONE); return; }
-            if (t == Math.max(1, openAt)) UraniumBossPortal.open(a, c.add(ENTRY), 180, room.color, room.ordinal(), () -> stage == Stage.OPEN, UraniumArenas::home);
+            if (t == Math.max(1, openAt)) UraniumBossPortal.open(a, c.add(ENTRY), 180, room.color, room == Room.MOULD ? 0 : room.ordinal(), () -> stage == Stage.OPEN, UraniumArenas::home);
         }
 
         /** Personne ne sort de la salle avant la fin (perle, chute, coup du boss). */
@@ -547,6 +548,7 @@ public final class UraniumArenas {
             case TOKAMAK -> tokamak(x, h, z, r, deg, seed, mood > 0);
             case CLOCK -> clock(x, h, z, r, deg, seed, mood > 0);
             case SALON -> salon(x, h, z, r, deg, seed, mood > 0);
+            case MOULD -> mould(x, h, z, r, deg, seed, mood > 0);
         };
         if (mood > 1) s = UraniumStage.last(k, x, h, z, r, deg, seed, s);
         if (s == null) s = UraniumStage.trim(k, x, h, z, r, deg, seed, mood);
@@ -748,6 +750,66 @@ public final class UraniumArenas {
             return st(q < 0.12 ? Blocks.CRACKED_DEEPSLATE_BRICKS : Blocks.DEEPSLATE_BRICKS);
         }
         return st(Blocks.DEEPSLATE_BRICKS);
+    }
+
+    // ------------------------------------------------------------------ Bakel : la salle de coulee, l'interieur d'un moule geant
+    /** Empreinte de bonhomme dans le mur : u le long du mur, v depuis le sol. 0 = dehors, 1 = bord, 2 = creux. */
+    static int dummy(double u, double v) {
+        double a = Math.abs(u);
+        boolean in = v >= 8.2 && Math.hypot(a, v - 9.6) < 1.5 || v >= 4 && v < 8.2 && a < 1.6 || v >= 6.8 && v < 8.2 && a < 3.4 || v >= 0.5 && v < 4 && a > 0.35 && a < 1.6;
+        if (in) return 2;
+        return v >= 0 && v < 12 && a < 4.2 ? 1 : 0;
+    }
+
+    static BlockState mould(int x, int h, int z, double r, double deg, int seed, boolean hot) {
+        double q = hash(x * 5 + h, z * 3 - h, seed), vx = Math.abs(x) - 9.2, vz = Math.abs(z) - 9.2, vent = Math.sqrt(vx * vx + vz * vz); // quatre bouches de froid, en diagonale a 13 blocs
+        Block resin = hot ? Blocks.RED_STAINED_GLASS : Blocks.ORANGE_STAINED_GLASS, lum = Blocks.SHROOMLIGHT, plate = q < 0.10 ? Blocks.POLISHED_ANDESITE : q < 0.55 ? Blocks.POLISHED_DEEPSLATE : Blocks.GRAY_CONCRETE;
+        boolean runner = r < 24 && (Math.abs(Math.abs(x) - Math.abs(z)) < 1.01 && vent > 3.2 && r > 4 || Math.abs(r - 18.5) < 0.8 && vent > 3.2 || rib(deg, 90, r) < (hot ? 1.1 : 0.6) && r > 4 && r < 18.5); // canaux d'alimentation
+        if (h == LOW) return st(Blocks.GRAY_CONCRETE);
+        if (h == -2) return st(vent < 2.6 ? Blocks.SEA_LANTERN : runner || r < 3.2 ? lum : Blocks.GRAY_CONCRETE);
+        if (h == -1) {
+            if (vent < 2.6) return st(vent < 1.2 ? Blocks.LIGHT_BLUE_STAINED_GLASS : Blocks.WAXED_OXIDIZED_COPPER_GRATE);
+            if (vent < 3.7) return st(Blocks.WAXED_OXIDIZED_CUT_COPPER);
+            if (r < 1.4) return st(Blocks.IRON_BLOCK);
+            if (r < 3.2) return st(resin);
+            if (r < 4.2) return st(Blocks.WAXED_CUT_COPPER);
+            if (runner) return st(resin);
+            if (r > 25) return st(((int) (deg / 6)) % 2 == 0 ? Blocks.YELLOW_CONCRETE : Blocks.BLACK_CONCRETE);
+            if (Math.floorMod(x, 7) == 0 || Math.floorMod(z, 7) == 0) return st(Blocks.POLISHED_BLACKSTONE);
+            return st(plate);
+        }
+        if (r < R) {
+            // plateau de la presse au plafond, et son verin
+            if (h > 21) return st(Blocks.GRAY_CONCRETE);
+            if (h >= 17) {
+                if (r < 5) return st(r < 1.6 ? lum : h % 2 == 0 ? Blocks.WAXED_CUT_COPPER : Blocks.WAXED_COPPER_BLOCK);
+                if (h == 17) return runner && r > 6 ? st(lum) : st(Math.abs(r - 12) < 0.7 || Math.abs(r - 24) < 0.7 ? Blocks.WAXED_CUT_COPPER : (Math.floorDiv(x, 4) + Math.floorDiv(z, 4) & 1) == 0 ? Blocks.IRON_BLOCK : Blocks.POLISHED_DEEPSLATE);
+                return st(Blocks.GRAY_CONCRETE);
+            }
+            if (r < 4.6 && h >= 13) return r < 2.2 || h == 13 || h == 16 ? st(h == 13 ? r < 1.4 ? lum : Blocks.IRON_BLOCK : r < 2.2 ? Blocks.QUARTZ_PILLAR : Blocks.IRON_BLOCK) : null; // le verin qui dirige le plateau
+            int p = pillar(x, z, 8, 20, 22.5); // tirants
+            if (p >= 0) {
+                boolean c = corner(x, z, 8, 20, 22.5, p);
+                if (h < 2 || h > 14) return st(h == 1 || h == 15 ? Blocks.WAXED_CUT_COPPER : Blocks.POLISHED_DEEPSLATE);
+                if (c) return null;
+                return st(h % 5 == 3 ? hot ? Blocks.MAGMA_BLOCK : Blocks.WAXED_COPPER_BLOCK : Blocks.QUARTZ_PILLAR);
+            }
+            // conduites le long du mur : une chaude, une froide
+            if (r > 25.6 && (h == 13 || h == 14) ) return st(h == 13 ? Blocks.CYAN_TERRACOTTA : hot ? Blocks.MAGMA_BLOCK : Blocks.RED_TERRACOTTA);
+            return null;
+        }
+        // mur : huit empreintes de bonshommes, pleines de resine
+        if (h > 17) return st(Blocks.GRAY_CONCRETE);
+        double m = ((deg % 45) + 45) % 45 - 22.5, u = m * Math.PI / 180 * (R + 0.5);
+        int d = dummy(u, h);
+        if (d == 2) return r < R + 1 ? st(resin) : st(q < 0.75 ? lum : Blocks.HONEY_BLOCK);
+        if (r < R + 1) {
+            if (d == 1) return st(h == 11 || Math.abs(u) > 3.6 ? Blocks.WAXED_CUT_COPPER : Blocks.IRON_BLOCK);
+            if (h == 12 || h == 16) return st(Blocks.WAXED_CUT_COPPER);
+            if (h == 0) return st(Blocks.POLISHED_BLACKSTONE);
+            return st(h > 12 ? Blocks.POLISHED_DEEPSLATE : (h & 3) == 2 ? Blocks.POLISHED_BLACKSTONE : plate);
+        }
+        return st(Blocks.GRAY_CONCRETE);
     }
 
     // ------------------------------------------------------------------ Vesper : le dernier salon

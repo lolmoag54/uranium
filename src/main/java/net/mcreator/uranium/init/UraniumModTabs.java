@@ -440,6 +440,9 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.VAELKOR_GREATSWORD.get());
 				tabData.accept(UraniumModItems.DISC_VAELKOR.get());
 				tabData.accept(UraniumModItems.MELTDOWN_SIGIL.get());
+				tabData.accept(UraniumModItems.MASTER_MOLD.get());
+				tabData.accept(UraniumModItems.POLYMER_MAUL.get());
+				tabData.accept(UraniumModItems.DISC_BAKEL.get());
 				tabData.accept(UraniumModItems.DONAR_HAMMER.get());
 				tabData.accept(UraniumModItems.DISC_DONAR.get());
 				tabData.accept(UraniumModItems.STOPPED_WATCH.get());
@@ -582,6 +585,7 @@ public class UraniumModTabs {
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.creaturescreativetab")).icon(() -> new ItemStack(UraniumModItems.ISOTOPE_HOUND_SPAWN_EGG.get())).displayItems((parameters, tabData) -> {
 				tabData.accept(UraniumModItems.VAELKOR_SPAWN_EGG.get());
 				tabData.accept(UraniumModItems.THORIUMBOSS_SPAWN_EGG.get());
+				tabData.accept(UraniumModItems.BAKEL_SPAWN_EGG.get());
 				tabData.accept(UraniumModItems.ORLOGAR_SPAWN_EGG.get());
 				tabData.accept(UraniumModItems.VESPER_SPAWN_EGG.get());
 				tabData.accept(UraniumModItems.DEMON_CORE_SPAWN_EGG.get());

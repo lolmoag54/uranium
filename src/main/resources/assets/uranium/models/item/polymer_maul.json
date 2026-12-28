@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/polymer_maul",
+  "textures": {
+    "0": "uranium:block/polymer_maul",
+    "particle": "uranium:item/polymer_maul"
+  }
+}

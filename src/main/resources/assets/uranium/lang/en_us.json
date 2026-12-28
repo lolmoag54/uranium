@@ -2313,5 +2313,14 @@
   "block.uranium.pc_monitor.description_1": "Shows the machines around the PC, and opens them from here.",
   "item.uranium.video_cable": "Video Cable",
   "item.uranium.video_cable.description_0": "Right-click the PC, then the screen.",
-  "item_group.uranium.computerscreativetab": "Computers"
+  "item_group.uranium.computerscreativetab": "Computers",
+  "item.uranium.master_mold": "Master Mold",
+  "item.uranium.master_mold.description_0": "Use to leave for Bakel's casting hall, with everyone in the circle.",
+  "item.uranium.master_mold.description_1": "It is soft while it is hot. Lure it into the cold.",
+  "item.uranium.polymer_maul": "Bakel's Press-Maul",
+  "item.uranium.polymer_maul.description_0": "Right click: a ring of hot resin. It hits, then glues everything around (6 s cooldown)",
+  "item.uranium.disc_bakel": "Music Disc",
+  "item.uranium.disc_bakel.desc": "Uranium - Bakel, the Molten Colossus",
+  "entity.uranium.bakel": "Bakel, the Molten Colossus",
+  "item.uranium.bakel_spawn_egg": "Bakel, the Molten Colossus Spawn Egg"
 }

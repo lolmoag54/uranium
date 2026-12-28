@@ -3,6 +3,7 @@ package net.mcreator.uranium;
 import java.util.HashMap;
 import java.util.Map;
 
+import net.mcreator.uranium.entity.BakelEntity;
 import net.mcreator.uranium.entity.DemonCoreEntity;
 import net.mcreator.uranium.entity.OrlogarEntity;
 import net.mcreator.uranium.entity.ThoriumbossEntity;
@@ -69,7 +70,7 @@ public final class UraniumForge {
         /** Point d'une arme dans le monde (hand 0 droite, 1 gauche), a l'instant t de l'attaque. */
         Vec3 blade(int atk, double t, int hand, boolean end, Vec3 pos, float yaw) {
             UraniumRig r = rig();
-            return r.socket(r.clips.get(clip(atk)), t, r.bone(hand == 1 && weapon2 != null ? weapon2 : weapon), 0, 0, end ? tip : guard, pos, yaw);
+            return r.socket(r.clips.get(clip(atk)), t, r.bone(hand == 1 && weapon2 != null ? weapon2 : weapon), 0, 0, this == BAKEL && hand == 1 ? end ? 94 : 14 : end ? tip : guard, pos, yaw);
         }
 
         Vec3 socket(int atk, double t, String bone, double x, double y, double z, Vec3 pos, float yaw) {
@@ -105,14 +106,19 @@ public final class UraniumForge {
             new Spin[]{new Spin("wheel", 0, 0, 1, 0.35, 0, 1), new Spin("gear", 0, 0, 1, -0.8, 0, 1), new Spin("hand1", 0, 0, 1, -0.5, 0, 1), new Spin("hand2", 0, 0, 1, -6, 0, 1), new Spin("h4", 0.2, 1, 0.1, 2.2, 0, 1)}, new Bone2[]{new Bone2("leg_l", "kne_l", 15), new Bone2("leg_r", "kne_r", 15), new Bone2("kne_l", "fot_l", 12), new Bone2("kne_r", "fot_r", 12), new Bone2("hips", "chest", 19)},
             "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "shift", "stagger", "birth", "death", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "birth", "sweep", "quake", "breath", "stampede", "choir", "devour", "leap", "gust", "dial", "nova", "spit");
 
+    /** Le colosse de plastique (tools/atelier/bakel_corps.js) : masse, ou lame quand sa main se remoule. */
+    static final Kind BAKEL = new Kind("bakel", new String[]{"aura_one", "aura_two", "aura_three"}, "maul", "blade", 26, 52, new int[]{0xFFB43C, 0xFF4F6A, 0xFFF0C0},
+            new Spin[]{new Spin("screw", 0, 1, 0, 5, 0, 1)}, body("bakel", 14, 8.5),
+            "idle", "maul", "lunge", "melt", "spit", "cast", "press", "spin", "clap", "ooze", "phase_two", "stagger", "intro", "death", "threads", "boil", "mould", "phase_three");
+
     /** Os arraches quand Ylem releve ce boss (UraniumBosses.WRECK), puis tete, cou tordu (degres) et buste penche. */
     static final Map<String, String[]> TORN = Map.of("vaelkor", new String[]{"forearm_l", "halo_blade1", "halo_blade2", "rods"}, "donar", new String[]{"forearm_l", "coil_l"}, "orlogar", new String[]{"forearm_l", "arm1", "gear_big", "hammer"},
             "vesper", new String[]{"mw0l", "mw1l", "mw1r"}, "rufus", new String[]{"pauldron_l", "rod_l1", "rod_l2", "rod_l4", "rod_l5", "rod_r3", "brick_1", "brick_4", "brick_5", "brick_8", "brick_10", "jaw"});
 
     static final Map<String, Kind> ALL = new HashMap<>();
-    static { for (Kind k : new Kind[]{VAELKOR, DONAR, ORLOGAR, VESPER, RUFUS, YLEM, TITAN}) ALL.put(k.id, k); }
+    static { for (Kind k : new Kind[]{VAELKOR, DONAR, ORLOGAR, VESPER, RUFUS, YLEM, TITAN, BAKEL}) ALL.put(k.id, k); }
 
     static Kind of(Entity e) {
-        return e instanceof VaelkorEntity ? VAELKOR : e instanceof ThoriumbossEntity ? DONAR : e instanceof OrlogarEntity ? ORLOGAR : e instanceof VesperEntity ? VESPER : e instanceof DemonCoreEntity ? RUFUS : e instanceof YlemEntity ? UraniumBosses.phase(e) >= 19 ? TITAN : YLEM : null;
+        return e instanceof VaelkorEntity ? VAELKOR : e instanceof ThoriumbossEntity ? DONAR : e instanceof OrlogarEntity ? ORLOGAR : e instanceof VesperEntity ? VESPER : e instanceof DemonCoreEntity ? RUFUS : e instanceof YlemEntity ? UraniumBosses.phase(e) >= 19 ? TITAN : YLEM : e instanceof BakelEntity ? BAKEL : null;
     }
 }

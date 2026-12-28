@@ -26,6 +26,10 @@ import java.util.function.Function;
 @EventBusSubscriber
 public class UraniumModItems {
 	public static final DeferredRegister.Items REGISTRY = DeferredRegister.createItems(UraniumMod.MODID);
+	public static final DeferredItem<Item> BAKEL_SPAWN_EGG;
+	public static final DeferredItem<Item> DISC_BAKEL;
+	public static final DeferredItem<Item> POLYMER_MAUL;
+	public static final DeferredItem<Item> MASTER_MOLD;
 	public static final DeferredItem<Item> VIDEO_CABLE;
 	public static final DeferredItem<Item> PC_MONITOR;
 	public static final DeferredItem<Item> PC_BENCH;
@@ -635,6 +639,10 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> BOILED_CLAW;
 	public static final DeferredItem<Item> LEAD_BADGER;
 	static {
+		BAKEL_SPAWN_EGG = register("bakel_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(UraniumModEntities.BAKEL.get())));
+		DISC_BAKEL = register("disc_bakel", DiscBakelItem::new);
+		POLYMER_MAUL = register("polymer_maul", PolymerMaulItem::new);
+		MASTER_MOLD = register("master_mold", MasterMoldItem::new);
 		VIDEO_CABLE = register("video_cable", VideoCableItem::new);
 		PC_MONITOR = register("pc_monitor", PcMonitorBlock.Item::new);
 		PC_BENCH = register("pc_bench", PcBenchBlock.Item::new);

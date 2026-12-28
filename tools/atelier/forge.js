@@ -21,10 +21,12 @@ const RAMP = {
   black: R('030304 07080a 0c0e11 13161a 1b1f25 262b32 343a43 474e58 616973 868e96'), lead: R('0b0d13 12151d 1a1f2a 242b38 303a49 3f4b5c 526173 6b7c8d 8c9ca9 b4c1c8'), iron: R('08090b 101215 191c20 24282d 31363c 41474e 555c63 70787e 929a9e bcc4c5'),
   gold: R('1c1005 38210a 5a3a10 83591a b07f28 d3a23a eac058 f7d986 fdebb4 fffae0'), brass: R('150d08 281a0e 402b14 5e411c 7d5a26 9c7533 bb9345 d6b363 edd28d fff0c2'), silver: R('14161c 282c35 414752 5f6772 7f8893 9fa8b0 bdc5ca d6dcde eaeeed fbfcfa'),
   porc: R('1a191d 34333a 53515a 74717a 95919a b3afb6 cfcbd0 e2dfe2 f1eff0 fdfcfc'), bone: R('17120d 2b231a 443a2c 625642 81745b 9f9277 bcb096 d4cab3 e8e1cf f8f4e9'), void: R('020106 04020c 080416 0e0724 160b36 20104a 2c1762 3b2180 4d2f9c 6644b8'), rose: R('0e0309 200614 380b23 551236 761b4c 9a2966 bd4184 d96aa4 eda2c7 fad6e7'), navy: R('04060d 080c1a 0d142a 141e3e 1d2b55 293b6e 3a5088 526aa2 768bbb a2b2d4'),
+  // plastiques (Bakel) : resine ambree, bakelite brune, polymere creme, turquoise des vieilles radios, rouge laque, charbon
+  amber: R('1c0803 3c1404 662506 963c08 c65a0c e67d16 f8a22c ffc454 ffe08e fff6d2'), bake: R('0c0403 1b0906 30110a 491b0f 652716 82361f 9f4a2c bb6641 d58d64 f0c09c'), cream: R('2a1c12 4a3522 6f5538 957653 b8976c d2b58a e6cfa8 f3e3c6 fbf3e0 fffdf6'), teal: R('03100f 07211f 0c3835 13534e 1b716a 279189 3fb0a6 6bcdc3 a2e6de dcfaf6'), cherry: R('140204 2c050a 4c0912 720f1b 9c1826 c4283a e24a58 f47d86 fdb2b6 ffe6e6'), char: R('050404 0b0908 14100e 1f1916 2b2420 3a312b 4b4039 5f534b 7a6e65 a0958c'),
 };
 const BAY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => v / 16 - .47);
 const ramp = (n, L, x, y) => RAMP[n][clamp(Math.floor(clamp(L, 0, .999) * 10 + BAY[(y & 3) * 4 + (x & 3)] * .14), 0, 9)];
-const METAL = new Set(['black', 'lead', 'iron', 'gold', 'brass', 'silver']);
+const METAL = new Set(['black', 'lead', 'iron', 'gold', 'brass', 'silver']), POLY = new Set(['amber', 'bake', 'cream', 'teal', 'cherry', 'char']);
 
 /** Un morceau de texture : luminosite L, lueur g (0-1), hot (coeur blanc), k (fissures), a (decoupe), over (incrustations). */
 function paint(p, seed) {
@@ -42,6 +44,14 @@ function paint(p, seed) {
       if (art === 'vent' && side && m0 >= 5 && y % 3 === 1 && x > 1 && x < w - 2 && y > 1 && y < h - 2) { L = .06; o.g[i] = .75; }
       if (art === 'rune' && side && m0 >= 5 && x >= 2 && x < w - 2 && y >= 2 && y < h - 2) { const X = Math.floor((x - 2) / 5), Y = Math.floor((y - 2) / 7), a = (x - 2) % 5, b = (y - 2) % 7; if (a < 3 && b < 5 && X * 5 + 5 <= w - 2 && Y * 7 + 7 <= h && (a === 1 && b % 2 === 0 || h2(X * 9 + a, Y * 11 + b, seed + 3) > .55)) { L = .10; o.g[i] = 1; } }
       if (mat === 'porc') { o.kind = 'porc'; L = L * .5 + .46; } if (mat === 'bone') { o.kind = 'bone'; L += .10; }
+    } else if (POLY.has(mat)) { // plastique : marbrures, reflet laque en haut a gauche, bords translucides ; art « melt » : encore en fusion vers le bas
+      const q = fbm(x / 9, y / 9, seed + 3), v = Math.sin(x * .16 + y * .09 + q * 9), cl = mat === 'cream' || mat === 'teal' ? .45 : 1; o.kind = 'poly';
+      L = (side ? .60 - .20 * y / Math.max(1, h - 1) : face === 'T' ? .70 : .26) + v * .10 * cl + (q - .5) * .22 * cl + tone; bev(.20, .16);
+      if (side && m0 >= 6) { const gx = x - 2, gy = y - 2; if (gy === 0 && gx >= 0 && gx < w * .42 || gx === 0 && gy > 0 && gy < h * .30) L += .30; else if (gy === 1 && gx > 0 && gx < w * .20) L += .16; }
+      if (mat === 'amber' && m0 >= 4) L += .10 * Math.exp(-edge * .8); if (Math.abs(v) < .09 && m0 >= 6) L -= .07 * cl; if (m0 >= 8) { const [e] = cells(x / 15, y / 15, seed + 9); if (e < .05) o.k[i] = 1; }
+      if (art === 'trim' && side && m0 >= 8 && edge === 1) o.over[i] = [p.trim || 'brass', .60 + nz];
+      if (art === 'seam' && side && m0 >= 8) { const c = Math.abs(x + .5 - cx); if (c < 1) L += .22; else if (c < 2) L -= .20; if ((y % 9 === 4) && (x === 2 || x === w - 3)) { L = .10; } }
+      if (art === 'melt') { const u = clamp((y / Math.max(1, h - 1) - .30) * 1.5 + (fbm(x / 5, y / 7, seed + 8) - .5) * 1.1); if (u > .42) { o.g[i] = u; o.hot[i] = u > .92 ? 1 : 0; } }
     } else if (mat === 'cloth') {
       o.base = p.ramp || 'void'; o.kind = 'cloth'; const u = x + u0, v = y + v0, fold = Math.sin(u * .40) * .12 + Math.sin(u * .17 + 1.3 + v * .02) * .10; L = .50 + fold + nz * .6 - .10 * v / H;
       const e = Math.min(u, W - 1 - u), b = H - 1 - v, torn = p.torn || 0, lim = H - (vn(u / 3, 0, seedC) * .35 + vn(u / 9, 7, seedC) * .65) * (torn * 2.2 + 1);
@@ -69,7 +79,7 @@ function final(o, th, seed) {
     if (o.kind === 'hole') col = [0, 0, 0];
     else if (o.kind !== 'light' && o.kind !== 'orb') {
       if ((th.mode === 'crack' || th.mode === 'void') && o.k[i]) { const s = clamp((th.amount || 1) * (o.kind === 'cloth' ? .5 : .85)); if (s > q) { q = s; hot = rs < .25 ? 1 : 0; } live = 1; }
-      if (th.mode === 'void' && !o.over[i] && ['metal', 'cloth'].includes(o.kind)) { col = ramp('void', o.L[i] * .85, x, y); if (rs < .03) { q = 1; hot = rs < .012 ? 1 : 0; } live = 1; }
+      if (th.mode === 'void' && !o.over[i] && ['metal', 'cloth', 'poly'].includes(o.kind)) { col = ramp('void', o.L[i] * .85, x, y); if (rs < .03) { q = 1; hot = rs < .012 ? 1 : 0; } live = 1; }
     }
     let e = hot ? G[2] : q > .78 || q > .45 && rs < .25 ? G[1] : G[0]; const I = o.kind === 'light' ? Math.round(clamp(q * 1.15) * 6) / 6 : o.a[i] ? Math.round(clamp(q * 1.15) * 6) / 6 : 0;
     c.set([...col, o.a[i] ? 255 : 0], i * 4); g.set([e[0] * I, e[1] * I, e[2] * I, live ? 255 : 0], i * 4);

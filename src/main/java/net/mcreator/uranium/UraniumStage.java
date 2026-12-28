@@ -103,6 +103,15 @@ public final class UraniumStage {
                 if (h == 0 && r > 22.6 && r < 24.6 && q < 0.05 && !front) yield st(mood > 1 ? Blocks.POTTED_WITHER_ROSE : Blocks.POTTED_RED_TULIP);
                 yield null;
             }
+            case MOULD -> {
+                if (post(x, z, 15, 0, 30) && h > 11 && h < 17) yield h == 12 ? hang(mood > 0 ? Blocks.LANTERN : Blocks.SOUL_LANTERN) : st(Blocks.IRON_CHAIN);
+                if (post(x, z, 9, 15, 60) && h > 13 && h < 17) yield st(h == 14 ? Blocks.HONEY_BLOCK : Blocks.IRON_CHAIN); // gouttes figees
+                boolean cell = rib(deg + 22.5, 45, r) > 4.6; // entre deux empreintes
+                if (r > 25.6 && cell && h < 12 && Math.abs(rib(deg, 45, r)) < 1.2 && !front) yield st(h % 4 == 3 ? Blocks.WAXED_CUT_COPPER : Blocks.WAXED_COPPER_GRATE); // colonnes de tuyaux
+                if (h == 0 && r > 23.4 && q < 0.09 && !front) yield st(q < 0.03 ? Blocks.HONEY_BLOCK : q < 0.06 ? Blocks.ORANGE_CONCRETE : Blocks.WHITE_CONCRETE); // rebuts
+                if (h == 1 && r > 24.6 && !front && UraniumArenas.hash(x * 13, z * 17, seed + 40) < 0.03) yield st(Blocks.RED_CONCRETE);
+                yield null;
+            }
         };
     }
 
@@ -119,6 +128,7 @@ public final class UraniumStage {
                 case TOKAMAK -> r < 2.6 && h < 15 || h == 17 && Math.abs(r - 11) < 1 && n > 0.45;
                 case CLOCK -> s.is(Blocks.GOLD_BLOCK) || s.is(Blocks.WAXED_CUT_COPPER) || s.is(Blocks.WAXED_EXPOSED_CUT_COPPER) || s.is(Blocks.IRON_CHAIN);
                 case SALON -> s.is(Blocks.GOLD_BLOCK) || s.is(Blocks.PEARLESCENT_FROGLIGHT) && h < 16;
+                case MOULD -> h == 17 && n > 0.72 && r > 6;
             };
             if (!keep) return null;
         }
@@ -146,6 +156,12 @@ public final class UraniumStage {
                 if (s.is(Blocks.BLUE_TERRACOTTA)) return st(Blocks.BLACK_CONCRETE);
                 if (s.is(Blocks.QUARTZ_PILLAR) || s.is(Blocks.SMOOTH_QUARTZ)) return st(n > 0.5 ? Blocks.RED_NETHER_BRICKS : s.getBlock());
                 if (s.is(Blocks.POLISHED_BLACKSTONE) && h == -1 && n > 0.62) return st(Blocks.RED_NETHER_BRICKS);
+            }
+            case MOULD -> {
+                if (s.is(Blocks.RED_STAINED_GLASS)) return st(q < 0.6 ? Blocks.YELLOW_STAINED_GLASS : Blocks.ORANGE_STAINED_GLASS);
+                if (s.is(Blocks.IRON_BLOCK) && h > 0) return st(n > 0.5 ? Blocks.SHROOMLIGHT : Blocks.MAGMA_BLOCK);
+                if (s.is(Blocks.WAXED_CUT_COPPER) || s.is(Blocks.WAXED_COPPER_BLOCK)) return st(q < 0.5 ? Blocks.MAGMA_BLOCK : Blocks.GOLD_BLOCK);
+                if ((s.is(Blocks.POLISHED_DEEPSLATE) || s.is(Blocks.GRAY_CONCRETE)) && n > 0.58 && h >= -1) return st(h == -1 ? Blocks.BLACKSTONE : Blocks.RED_NETHER_BRICKS);
             }
         }
         return s;
@@ -175,7 +191,7 @@ public final class UraniumStage {
             boolean dying = best != null && UraniumBosses.attack(best) == UraniumBosses.fightDeath(best);
             if (best != null) {
                 boss = best;
-                room = best instanceof DemonCoreEntity ? 4 : UraniumForge.of(best) == UraniumForge.VAELKOR ? 0 : UraniumForge.of(best) == UraniumForge.DONAR ? 1 : UraniumForge.of(best) == UraniumForge.ORLOGAR ? 2 : 3;
+                room = best instanceof DemonCoreEntity ? 4 : UraniumForge.of(best) == UraniumForge.VAELKOR ? 0 : UraniumForge.of(best) == UraniumForge.DONAR ? 1 : UraniumForge.of(best) == UraniumForge.ORLOGAR ? 2 : UraniumForge.of(best) == UraniumForge.BAKEL ? 5 : 3;
                 c = zero ? UraniumGroundZero.CENTER : UraniumArenas.nearest(best.position());
             }
             show = Mth.clamp(show + (best != null && !dying ? 0.02 : -0.012), 0, 1);
@@ -197,6 +213,7 @@ public final class UraniumStage {
                     case 1 -> storm(pen, now, s);
                     case 2 -> dial(pen, now, s);
                     case 3 -> moon(pen, now, s);
+                    case 5 -> pour(pen, now, s);
                     default -> prompt(pen, now, s);
                 }
             });
@@ -234,6 +251,36 @@ public final class UraniumStage {
                 Vec3 q = at(rr, a + Math.sin(now * 0.02 + i) * 0.04, h);
                 double e = Math.min(1, h / 4) * (0.5 + 0.5 * Math.sin(now * 0.4 + i));
                 p.line(q, q.add(0.05, 0.28, 0), 0.05, col(fire, 0), col(hot, e * k));
+            }
+        }
+
+        /** Bakel : une presse bien plus grande descend au-dessus de la salle ; la resine en coule par six bouches. */
+        static void pour(UraniumBosses.Client.Pen p, double now, double k) {
+            int white = 0xFFF6D8, amber = 0xFFB43C, deep = 0xC2380A;
+            double y = Mth.lerp(k, 80, 40) + Math.sin(now * 0.02), beat = 0.5 + 0.5 * Math.sin(now * 0.09);
+            Vec3 o = new Vec3(c.x, c.y + y, c.z);
+            disc(p, o, 0, 11, col(white, 0.9 * k), col(amber, 0.8 * k), 40);
+            disc(p, o, 11, 34, col(amber, 0.7 * k), col(deep, 0.10 * k), 48);
+            for (int i = 0; i < 4; i++) { double r = 14 + i * 5 + beat; UraniumBosses.Client.band(p, o.add(0, -0.6 - i * 0.2, 0), r, r + 0.9, col(white, 0.6 * k), col(amber, 0.2 * k), 48, 0); }
+            for (int i = 0; i < 24; i++) { // nervures du plateau, qui tournent comme un barillet
+                double a = i * Math.PI / 12 + now * 0.002 * (i % 2 == 0 ? 1 : -1);
+                p.line(o.add(Math.cos(a) * 11, -0.4, Math.sin(a) * 11), o.add(Math.cos(a) * 33, -0.4, Math.sin(a) * 33), i % 3 == 0 ? 0.8 : 0.35, col(white, 0.45 * k), col(deep, 0));
+            }
+            for (int i = 0; i < 6; i++) { // coulees qui s'arretent au-dessus des tetes
+                double a = i * Math.PI / 3 + 0.5, rr = 7 + (i % 2) * 5, low = 15 + 2 * Math.sin(now * 0.05 + i * 1.7);
+                Vec3 pre = null;
+                for (int j = 0; j <= 10; j++) {
+                    double u = j / 10.0, h = Mth.lerp(u, y, low);
+                    Vec3 q = at(rr + 0.35 * Math.sin(now * 0.12 + j * 0.8 + i), a + 0.02 * Math.sin(now * 0.1 + j), h);
+                    if (pre != null) { p.line(pre, q, 1.3 * (1.15 - u), col(amber, 0.75 * k), col(amber, 0.75 * k * (1 - u * 0.5))); p.line(pre, q, 0.45 * (1.15 - u), col(white, 0.9 * k), col(white, 0.9 * k * (1 - u * 0.4))); }
+                    pre = q;
+                }
+            }
+            Random r = new Random(11);
+            for (int i = 0; i < 90; i++) { // gouttes
+                double a = r.nextDouble() * 6.283, rr = Math.sqrt(r.nextDouble()) * 21, sp = 0.18 + r.nextDouble() * 0.16, h = 30 - (now * sp + r.nextDouble() * 30) % 30, e = Math.min(1, h / 5);
+                Vec3 q = at(rr, a, h);
+                p.line(q, q.add(0, 0.5 + sp, 0), 0.09, col(white, 0.8 * e * k), col(deep, 0));
             }
         }
 

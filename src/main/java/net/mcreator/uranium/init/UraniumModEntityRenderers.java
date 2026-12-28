@@ -14,6 +14,7 @@ import net.mcreator.uranium.client.renderer.*;
 public class UraniumModEntityRenderers {
 	@SubscribeEvent
 	public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+		event.registerEntityRenderer(UraniumModEntities.BAKEL.get(), BakelRenderer::new);
 		event.registerEntityRenderer(UraniumModEntities.SPORE_MOTHER.get(), SporeMotherRenderer::new);
 		event.registerEntityRenderer(UraniumModEntities.CRUCIBLE.get(), CrucibleRenderer::new);
 		event.registerEntityRenderer(UraniumModEntities.GLASS_WIDOW.get(), GlassWidowRenderer::new);

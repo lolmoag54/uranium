@@ -237,3 +237,5 @@ if (require.main === module) {
     T.forEach((t, k) => { const N = t[0].length, tail = k < 2 ? F : 5 * SR; for (let c = 0; c < 2; c++) for (let i = 0; i < N + tail && at + i < total; i++) y[c][at + i] += t[c][i % N] * (i < N ? 1 : (1 - (i - N) / tail) ** 2) * (i < 400 && k ? i / 400 : 1); at += N; }); for (const x of y) for (let i = 0; i < x.length; i++) x[i] = Math.tanh(x[i] * .95); save('disc_ylem', y);
   }
 }
+
+module.exports = { Track, I, KIT, G, drums, hit, rise, roll, mel, up, mix, save, chord, root, voice, noise, filt, sweep, sum, strike, SR }; // musique_bakel.js reprend ces instruments

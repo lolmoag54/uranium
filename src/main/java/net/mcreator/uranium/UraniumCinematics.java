@@ -124,7 +124,7 @@ public final class UraniumCinematics {
             kind = PHASE;
             mark = ylem ? UraniumBosses.phase(f.b) > 18 ? 44 : 40 : rufus ? 60 : f.b instanceof OrlogarEntity ? 51 : 47;
             len = f.length(a) - 2;
-        } else if (a == f.introId()) { kind = INTRO; mark = ylem ? 74 : rufus ? 92 : 40; len = f.length(a) - 2; }
+        } else if (a == f.introId()) { kind = INTRO; mark = ylem ? 74 : rufus ? 92 : f instanceof UraniumBakel ? 58 : 40; len = f.length(a) - 2; }
         else return;
         double range = rufus || ylem ? 90 : 60;
         UraniumForge.Kind look = UraniumForge.of(f.b);
@@ -247,7 +247,7 @@ public final class UraniumCinematics {
             Minecraft mc = Minecraft.getInstance();
             Entity e = mc.level == null || s.entity < 0 ? null : mc.level.getEntity(s.entity);
             UraniumForge.Kind k = e == null ? null : UraniumForge.of(e);
-            return k == UraniumForge.VAELKOR ? 0 : k == UraniumForge.DONAR ? 1 : k == UraniumForge.ORLOGAR ? 2 : k == UraniumForge.VESPER ? 3 : k == UraniumForge.RUFUS ? 4 : k == UraniumForge.YLEM ? 5 : -1;
+            return k == UraniumForge.VAELKOR ? 0 : k == UraniumForge.DONAR ? 1 : k == UraniumForge.ORLOGAR ? 2 : k == UraniumForge.VESPER ? 3 : k == UraniumForge.RUFUS ? 4 : k == UraniumForge.YLEM ? 5 : k == UraniumForge.BAKEL ? 7 : -1;
         }
 
         /** Entrees propres a chaque boss (rugissement a 40, 78 ticks en tout). */
@@ -273,6 +273,10 @@ public final class UraniumCinematics {
                         shot(30, SOFT, v(20, 3.2, 2.2), v(6, 2.6, 2.4), v(0, 0, 2.2), v(0, 0, 2.3), 50, 40, 6, 0),
                         shot(roar - 30, DRIFT, v(200, 5.2, 0.8), v(330, 4.2, 1.2), v(0, 0, 2.2), v(0, 0, 2.6), 62, 52, -6, 4),
                         shot(rest, OUT, v(-14, 4.4, 0.3), v(10, 11, 1.2), v(0, 0, 3.0), v(0, 0, 2.6), 100, 66, 6, 0));
+                case 7 -> List.of( // Bakel : la flaque au ras du sol, il se dresse, puis le moule s'ouvre sur nous
+                        shot(26, DRIFT, v(40, 6.2, 0.5), v(18, 5.2, 0.7), v(0, 0, 0.3), v(0, 0, 0.6), 62, 54, 7, 2),
+                        shot(roar - 26, SOFT, v(-60, 6.4, 1.0), v(-22, 5.0, 2.2), v(0, 0, 1.0), v(0, 0, 2.7), 60, 46, -6, 0),
+                        shot(rest, OUT, v(-12, 4.2, 0.3), v(14, 10.5, 1.0), v(0, 0, 3.2), v(0, 0, 2.5), 102, 66, 7, 0));
                 default -> intro(len, roar);
             };
         }

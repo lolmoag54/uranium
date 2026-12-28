@@ -1,0 +1,38 @@
+{
+  "_fv": 89,
+  "_type": "tool",
+  "definition": {
+    "toolType": "Sword",
+    "renderType": 1,
+    "blockingRenderType": 0,
+    "texture": "polymer_maul",
+    "customModelName": "polymer_maul:default",
+    "blockingModelName": "Normal blocking",
+    "guiTexture": "polymer_maul",
+    "name": "Bakel's Press-Maul",
+    "rarity": "EPIC",
+    "specialInformation": {
+      "fixedValue": [
+        "Right click: a ring of hot resin. It hits, then glues everything around (6 s cooldown)"
+      ]
+    },
+    "creativeTabs": [
+      "CUSTOM:Bossescreativetab"
+    ],
+    "efficiency": 47.0,
+    "attackSpeed": 0.9,
+    "enchantability": 78,
+    "damageVsEntity": 58.0,
+    "usageCount": 10600,
+    "glowCondition": {
+      "fixedValue": false
+    },
+    "repairItems": [],
+    "immuneToFire": true,
+    "blockDropsTier": "NETHERITE",
+    "blocksAffected": [],
+    "attributeModifiers": [],
+    "stayInGridWhenCrafting": false,
+    "damageOnCrafting": false
+  }
+}
