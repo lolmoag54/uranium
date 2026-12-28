@@ -46,7 +46,7 @@ import net.minecraft.world.phys.Vec3;
 @EventBusSubscriber(modid = UraniumBosses.MODID, value = Dist.CLIENT)
 public final class UraniumForgeClient {
     static final String[] IDS = {"vaelkor", "donar", "orlogar", "vesper", "rufus", "ylem", "titan", "bakel"}, ENTITIES = {"vaelkor", "thoriumboss", "orlogar", "vesper", "demon_core", "ylem", "titan", "bakel"};
-    static final int[] PHASES = {3, 3, 3, 3, 4, 5, 2, 3};
+    static final int[] PHASES = {3, 3, 3, 3, 4, 5, 4, 3};
 
     static Identifier id(String p) { return Identifier.fromNamespaceAndPath(UraniumBosses.MODID, p); }
 

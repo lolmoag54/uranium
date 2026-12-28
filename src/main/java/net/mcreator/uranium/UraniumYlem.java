@@ -41,7 +41,10 @@ import net.minecraft.world.phys.Vec3;
  *            jamais les deux en meme temps. Un cadavre a sa propre resistance (Wreck.left) et une signature a lui (signature)
  *   17       il saute d'un cadavre a l'autre sans reprendre corps ; 18 : l'arene se referme encore, tout tombe
  * Alors une grande tombe s'ouvre (FEAST) : ses six enfants en sortent, terrifies, il en sort derriere eux et les AVALE un par un. Troisieme vie, quatre phases (19 a 22) :
- *   un seul corps a quatre pattes fait des sept (UraniumForge.TITAN), onze attaques a lui (28 a 38), et le choeur des six. En phase 22 il deborde de feu et l'arene se resserre.
+ *   un geant qui porte quelque chose de chacun (UraniumForge.TITAN), onze attaques a lui (28 a 38), et le choeur des six.
+ *   21       a la moitie de sa vie il se DIVISE (split, demande de dolbe du 2026-12-28) : Orage (phase 21, l'entite d'origine) porte Vaelkor, Donar et Orlogar ;
+ *            Aurore (phase 23, une deuxieme entite : twin) porte Vesper, Rufus et Uriel. Une barre de vie chacun, jamais deux grandes attaques a la fois (grand)
+ *   22       des que l'une tombe, l'autre la reprend (reunite, union, reunion) : il est entier, il deborde de feu et l'arene se resserre
  * Le butin ne tombe qu'a la vraie fin (DEATH).
  *
  * Une forme est la vraie entite du boss (poise = UraniumBosses.ASPECT) : son propre code l'anime et la fait attaquer, dans sa derniere phase (Fight.embody).
@@ -53,14 +56,17 @@ import net.minecraft.world.phys.Vec3;
 public final class UraniumYlem extends UraniumBosses.Fight {
     static final int CLEAVE = 1, IMPALE = 2, STARFALL = 3, WELL = 4, ORBIT = 5, LANCES = 6, ECHOES = 7, GENESIS = 8, BLINK = 9, SHIFT = 10, STAGGER = 11, INTRO = 12, DEATH = 13, EMBODY = 14, ABSENT = 15, REFORM = 16, CRUNCH = 17,
             FALL = 18, RISE = 19, RAISE = 20, REAP = 21, GRAVES = 22, LAMENT = 23, POSSESS = 24, RETURN = 25,
-            FEAST = 26, BIRTH = 27, SWEEP = 28, QUAKE = 29, BREATH = 30, STAMPEDE = 31, CHOIR = 32, DEVOUR = 33, POUNCE = 34, GUST = 35, DIAL = 36, NOVA = 37, SPIT = 38;
+            FEAST = 26, BIRTH = 27, SWEEP = 28, QUAKE = 29, BREATH = 30, STAMPEDE = 31, CHOIR = 32, DEVOUR = 33, POUNCE = 34, GUST = 35, DIAL = 36, NOVA = 37, SPIT = 38, SPLIT = 39, APART = 40, FUSE = 41, FALLEN = 42, REUNION = 43;
     /** Tick du rugissement dans RISE, apres son monologue. */
     static final int ROAR = 512;
     /** Releves le 2026-12-26 : les armures du mod valent maintenant 3 a 4 fois la netherite. FORCE : degats infliges ; HARD : degats recus (1024 PV au maximum dans le jeu, donc environ 2400 en vrai). */
     static final float FORCE = 2.2f, FORCE_DEAD = 2.9f, FORCE_WRECK = 2.5f, HARD = 0.42f;
     /** Troisieme vie : degats infliges, degats recus, fins de phase, echelle de sa boite (le corps est dessine a sa taille). */
     static final float FORCE_TITAN = 3.2f, HARD_TITAN = 0.30f, WIDE = 1.9f;
-    static final float[] NEXT_TITAN = {1, 0.75f, 0.50f, 0.22f, 0};
+    /** Chaque moitie : degats infliges et recus (sa barre pleine vaut environ un quart de la troisieme vie). Ecart entre les deux quand il se divise. */
+    static final float FORCE_HALF = 2.4f, HARD_HALF = 1.1f, GAP = 9;
+    /** Fins des phases 19 et 20, puis vie qui lui reste quand il se rejoint (22). La phase 21 a ses deux barres a elle. */
+    static final float[] NEXT_TITAN = {1, 0.75f, 0.50f, 0.35f, 0};
     /** FEAST : la boule de lumiere eclate a FULL (les autres instants sont dans feast et dans ylem_corps.js). */
     static final int FULL = 900;
     static final float DMG_REAPER = 26, DMG_HAMMER = 28, DMG_BREATH = 13, DMG_CHARGE = 26, DMG_MAW = 40, DMG_FALL = 34, DMG_FEATHER = 15, DMG_HOUR = 26;
@@ -72,9 +78,12 @@ public final class UraniumYlem extends UraniumBosses.Fight {
     static final int WHITE = 0xF8F4FF, SAFE = 0x7FE0FF, SOUL = 0x5DFFF0;
 
     /** Phase dans sa vie : 10 -> 1, 18 -> 9, 19 -> 1. */
-    static int step(int phase) { return phase > 18 ? phase - 18 : phase > 9 ? phase - 9 : phase; }
+    static int step(int phase) { return phase == 23 ? 3 : phase > 18 ? phase - 18 : phase > 9 ? phase - 9 : phase; }
     static boolean titan(int phase) { return phase > 18; }
-    static float force(Entity src) { return titan(UraniumBosses.phase(src)) ? FORCE_TITAN : UraniumBosses.wreck(src) ? FORCE_WRECK : UraniumBosses.aspect(src) || UraniumBosses.phase(src) < 10 ? FORCE : FORCE_DEAD; }
+    /** La deuxieme moitie (Aurore), utilisable des deux cotes. */
+    static boolean twin(Entity e) { return e instanceof net.mcreator.uranium.entity.YlemEntity && UraniumBosses.phase(e) == 23; }
+    static boolean half(int phase) { return phase == 21 || phase == 23; }
+    static float force(Entity src) { return src instanceof net.mcreator.uranium.entity.YlemEntity && half(UraniumBosses.phase(src)) ? FORCE_HALF : titan(UraniumBosses.phase(src)) ? FORCE_TITAN : UraniumBosses.wreck(src) ? FORCE_WRECK : UraniumBosses.aspect(src) || UraniumBosses.phase(src) < 10 ? FORCE : FORCE_DEAD; }
     static int blend(int a, int b) { return (a >> 16 & 255) + (b >> 16 & 255) >> 1 << 16 | (a >> 8 & 255) + (b >> 8 & 255) >> 1 << 8 | (a & 255) + (b & 255) >> 1; }
 
     /** Une forme : entite, derniere phase, couleur, titre, musique, sa capacite ultime (la premiere chose que fait son cadavre), puis ses attaques les plus fortes (toujours jouees). */
@@ -85,7 +94,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
     /** Attaque unique des echos (ombres), par boss ; Uriel n'a pas d'ombre. */
     static final int[][] ECHO = {{UraniumBosses.LEAP, UraniumBosses.WAVE, UraniumBosses.SPIN}, {UraniumDonar.LEAP, UraniumDonar.SPIN}, {UraniumOrlogar.THRUST, UraniumOrlogar.PENDULUM}, {UraniumVesper.DASHES, UraniumVesper.FAN}, {UraniumRufus.LANCE, UraniumRufus.LEAP}};
 
-    static int hue(int phase) { return titan(phase) ? phase >= 22 ? 0xFF6A28 : 0xFFB648 : phase >= 10 ? phase >= 11 && phase <= 16 ? blend(MASKS[phase - 11].color, SOUL) : phase == 18 ? 0xC8FFF8 : SOUL : phase <= 1 ? 0xFFE2A0 : phase <= 7 ? MASKS[phase - 2].color : phase == 8 ? 0xCFE2FF : 0xFF8A3C; }
+    static int hue(int phase) { return titan(phase) ? phase == 21 ? 0x6FC4FF : phase == 23 ? 0xFF7A9C : phase == 22 ? 0xFF6A28 : 0xFFB648 : phase >= 10 ? phase >= 11 && phase <= 16 ? blend(MASKS[phase - 11].color, SOUL) : phase == 18 ? 0xC8FFF8 : SOUL : phase <= 1 ? 0xFFE2A0 : phase <= 7 ? MASKS[phase - 2].color : phase == 8 ? 0xCFE2FF : 0xFF8A3C; }
 
     // ================================================================== liens entre Ylem et ses formes
     private static final Map<Entity, UraniumYlem> MASTER = new WeakHashMap<>();
@@ -159,6 +168,8 @@ public final class UraniumYlem extends UraniumBosses.Fight {
     /** shown : la cinematique de possession a deja ete jouee ; torn : son cadavre vient d'etre detruit par les joueurs ; hops : cadavres a enchainer. */
     boolean shown, torn;
     int hops, signCd, lent;
+    /** Ses deux moities : lord est vide chez l'entite d'origine, twin vide chez l'autre. */
+    UraniumYlem lord, twin;
     Tomb tomb;
     /** Entites immobiles : cadavre qui sort de terre, apparitions du monologue. */
     static final java.util.Set<Entity> STILL = Collections.newSetFromMap(new WeakHashMap<>());
@@ -192,7 +203,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
     @Override int staggerId() { return STAGGER; }
     @Override int deathId() { return DEATH; }
     @Override int length(int a) { if (titan()) return (int) UraniumForge.TITAN.rig().clips.get(UraniumForge.TITAN.clip(a)).len; var c = UraniumForge.YLEM.rig().clips.get(UraniumForge.YLEM.clip(a)); return c == null ? 40 : (int) c.len; }
-    @Override boolean untouchable() { return atk == INTRO || atk == SHIFT || atk == DEATH || atk == FALL || atk == RISE || atk == EMBODY || atk == REFORM && t < 17 || atk == RAISE && t > 5 || atk == RETURN && t < 28 || atk == FEAST || atk == BIRTH || atk == POUNCE && t > 23 && t < 70; }
+    @Override boolean untouchable() { return atk == INTRO || atk == SHIFT || atk == DEATH || atk == FALL || atk == RISE || atk == EMBODY || atk == REFORM && t < 17 || atk == RAISE && t > 5 || atk == RETURN && t < 28 || atk == FEAST || atk == BIRTH || atk >= SPLIT || atk == POUNCE && t > 23 && t < 70; }
     @Override int color() { return hue(phase()); }
     @Override float poiseFactor() { return atk == POSSESS ? 0 : atk == GENESIS || atk == WELL || atk == DEVOUR || atk == NOVA ? 0.9f : 0.5f; }
 
@@ -204,11 +215,18 @@ public final class UraniumYlem extends UraniumBosses.Fight {
     void fx(int k, Vec3 p, double a, double c, double d, int dur, int col) { UraniumBosses.fx(l, k, p, a, c, d, dur, col); }
     List<ServerPlayer> foes(double r) { List<ServerPlayer> o = new ArrayList<>(); for (ServerPlayer p : l.players()) if (UraniumBosses.valid(p) && p.position().subtract(home).horizontalDistance() < r) o.add(p); return o; }
     /** La phase est finie : il doit changer avant de perdre plus de vie. */
-    boolean due() { int p = step(); if (titan()) return p < 4 && b.getHealth() <= NEXT_TITAN[p] * b.getMaxHealth(); return p < 9 && b.getHealth() <= NEXT[p] * b.getMaxHealth(); }
+    boolean due() { int p = step(); if (titan()) return p < 3 && b.getHealth() <= NEXT_TITAN[p] * b.getMaxHealth(); return p < 9 && b.getHealth() <= NEXT[p] * b.getMaxHealth(); }
 
     // ================================================================== boucle
     @Override void tick() {
         l = (ServerLevel) b.level();
+        if (lord != null) { // la deuxieme moitie ne vit que par la premiere
+            if (lord.twin != this || lord.b.isRemoved()) { b.discard(); return; }
+            for (ServerPlayer p : l.players()) b.stopSeenByPlayer(p); // les deux vies sont dessinees dans une seule barre
+        } else {
+            if (twin != null && twin.b.isRemoved()) twin = null; // supprimee par une commande
+            if (phase() == 21 && twin == null && atk != REUNION && atk != DEATH) set(REUNION);
+        }
         if (home == null) home = arena() ? UraniumGenesis.CENTER : pos();
         boolean away = started ? l.getGameTime() - seenAt > 200 : phase() > 0;
         seenAt = l.getGameTime();
@@ -244,13 +262,14 @@ public final class UraniumYlem extends UraniumBosses.Fight {
         allies();
         corpses();
         closing();
-        if (atk == 0) { if (due()) start(SHIFT); else prowl(); }
+        if (atk == 0) { if (due()) start(phase() == 20 ? SPLIT : SHIFT); else prowl(); }
         else {
             run();
             if (atk != 0 && atk != DEATH && atk != ABSENT && atk != POSSESS && t >= length(atk)) finishAttack();
         }
         if (b.isRemoved()) return;
         hover();
+        spaced();
         b.setYBodyRot(b.getYRot());
         b.setYHeadRot(b.getYRot());
         if (atk != ABSENT && !b.isInvisible() && t % 3 == 0) UraniumBosses.parts(l, UraniumBosses.dust(color(), 2), pos().add(0, 5.5, 0), 3, 2.4, 0.01);
@@ -259,7 +278,8 @@ public final class UraniumYlem extends UraniumBosses.Fight {
     void finishAttack() {
         int was = atk, p = step();
         boolean dead = dead();
-        if (titan()) { end(p == 4 ? 3 + rnd.nextInt(4) : 16 - p * 4 + rnd.nextInt(8)); if (was == BIRTH || was == SHIFT) cooldown = 6; return; }
+        if (half(phase())) { end(20 + rnd.nextInt(16)); return; } // ils sont deux : chacun laisse respirer
+        if (titan()) { end(p == 4 ? 3 + rnd.nextInt(4) : 16 - p * 4 + rnd.nextInt(8)); if (was == BIRTH || was == SHIFT || was == REUNION) cooldown = 6; return; }
         end(p >= 9 ? 3 + rnd.nextInt(4) : p == 8 ? 4 + rnd.nextInt(7) : 12 - p + rnd.nextInt(10));
         // mort, il se sert aussi lui-meme de ce que ses six enfants savaient faire
         if (dead && (was == CLEAVE || was == IMPALE || was == REAP || was == GRAVES || was == LAMENT) && ++lent % (p == 9 ? 2 : 3) == 0) { int who = rnd.nextInt(6); fx(UraniumBosses.RAYS, heart(), 7, 0, 0, 20, MASKS[who].color); signature(who, floor(pos())); }
@@ -368,6 +388,10 @@ public final class UraniumYlem extends UraniumBosses.Fight {
             case DIAL -> dial();
             case NOVA -> nova();
             case SPIT -> spit();
+            case SPLIT -> split();
+            case APART -> apart();
+            case FUSE, FALLEN -> union();
+            case REUNION -> reunion();
             case FALL -> fall();
             case RISE -> rise();
             case RAISE -> raise();
@@ -400,7 +424,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
     // ================================================================== degats recus
     @Override float incoming(float amount, Entity src) {
         int p = step();
-        float eff = super.incoming(amount, src) * (titan() ? HARD_TITAN : HARD) / (1 + 0.5f * (players - 1)), least = titan() ? p < 4 ? NEXT_TITAN[p] * b.getMaxHealth() - 1 : 0 : p < 9 ? NEXT[p] * b.getMaxHealth() - 1 : 0; // aucune phase ne peut etre sautee
+        float eff = super.incoming(amount, src) * (half(phase()) ? HARD_HALF : titan() ? HARD_TITAN : HARD) / (1 + 0.5f * (players - 1)), least = titan() ? p < 3 ? NEXT_TITAN[p] * b.getMaxHealth() - 1 : 0 : p < 9 ? NEXT[p] * b.getMaxHealth() - 1 : 0; // aucune phase ne peut etre sautee
         return Math.max(0, Math.min(eff, b.getHealth() - least));
     }
 
@@ -934,6 +958,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
         ghosts.clear();
         if (tomb != null) { tomb.gone(); tomb = null; }
         torn = false;
+        if (twin != null) { twin.b.discard(); twin = null; }
         if (form != null) { dismiss(form); form = null; }
         if (ally != null) { dismiss(ally); ally = null; }
         b.setInvisible(false);
@@ -941,6 +966,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
     }
 
     @Override void giveUp() {
+        if (lord != null) { lord.giveUp(); return; }
         clear();
         fx(UraniumBosses.IMPLODE, heart(), 14, 0, 0, 30, color());
         snd("entity.enderman.teleport", 3, 0.4);
@@ -950,7 +976,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
     }
 
     /** Le coup qui tuerait : la premiere fois, il se releve. */
-    @Override void lethal() { if (atk != FALL && atk != RISE && atk != FEAST && atk != BIRTH) set(titan() ? DEATH : FALL); }
+    @Override void lethal() { if (half(phase())) { (lord == null ? this : lord).reunite(this); return; } if (atk != FALL && atk != RISE && atk != FEAST && atk != BIRTH) set(titan() ? DEATH : FALL); }
 
     /** Le corps s'effondre et la singularite le reprend (se referme a 176) : commun aux deux morts. */
     void collapse() {
@@ -1602,10 +1628,10 @@ public final class UraniumYlem extends UraniumBosses.Fight {
         speak(58, 57, 6, true);
     }
 
-    /** Changement de phase de la troisieme vie (eclate a 44). */
+    /** Passage de la phase 19 a la phase 20 (eclate a 44). */
     void swell() {
         still();
-        int next = Math.min(22, phase() + (t <= 44 ? 1 : 0)), c = hue(next);
+        int next = 20, c = hue(next);
         if (t == 1) { poise = 0; chain = 0; waves.clear(); orbs.clear(); beams.clear(); safe.clear(); embers.clear(); again = 0; snd("entity.ravager.hurt", 7, 0.4); snd("entity.wither.hurt", 6, 0.4); }
         if (t < 30) face(4);
         speak(4, 38 + next, 6, true); // 20 -> 58
@@ -1614,7 +1640,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
         if (t == 44) {
             UraniumBosses.data(b, 1, next);
             fx(UraniumBosses.TITLE, pos(), 49 + next, 0, 0, 90, c); // 20 -> 69
-            burst(c, next == 22 ? 2.2 : 1.7);
+            burst(c, 1.7);
             genesisCd = Math.min(genesisCd, 160);
             echoCd = Math.min(echoCd, 80);
         }
@@ -1623,6 +1649,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
 
     /** Les grandes attaques d'abord quand elles sont pretes, puis selon la distance ; il enchaine de plus en plus. */
     void chooseTitan(double d) {
+        if (half(phase())) { chooseHalf(d); return; }
         int p = step();
         if (p >= 3 && genesisCd <= 0) { genesisCd = p == 4 ? 620 : 800; start(rnd.nextBoolean() || last == NOVA ? DEVOUR : NOVA); return; }
         if (p >= 2 && echoCd <= 0) { echoCd = p == 4 ? 420 : 560; start(p >= 3 && rnd.nextBoolean() ? CHOIR : DIAL); return; }
@@ -1632,6 +1659,158 @@ public final class UraniumYlem extends UraniumBosses.Fight {
         if (atk == STAMPEDE) again = p >= 3 ? 2 : p == 2 ? 1 : 0;
         if (atk == POUNCE) again = p == 4 ? 1 : 0;
         if (rnd.nextInt(100) < 12 + p * 16) chain = pick(SWEEP, 3, QUAKE, 3, STAMPEDE, 3, POUNCE, 2);
+    }
+
+    // ------------------------------------------------------------------ 39 a 43 : ce qui est eternel peut se diviser, et se rejoint toujours
+    UraniumYlem other() { return lord != null ? lord : twin; }
+    /** Une attaque qui remplit l'arene : pendant ce temps, l'autre moitie se contente d'approcher. */
+    boolean grand() { return atk == DIAL || atk == NOVA || atk == DEVOUR || atk == BREATH; }
+
+    /** Orage frappe de pres et charge ; Aurore vole, souffle et tient les joueurs a distance. */
+    void chooseHalf(double d) {
+        UraniumYlem o = other();
+        if (o != null && o.grand()) { cooldown = 6; return; }
+        again = 0;
+        if (lord == null) {
+            if (echoCd <= 0) { echoCd = 640; start(DIAL); return; }
+            start(d < 15 ? pick(SWEEP, 6, QUAKE, 5, STAMPEDE, 2) : pick(STAMPEDE, 6, QUAKE, 3, SWEEP, 1));
+            if (atk == STAMPEDE) again = 1;
+        } else {
+            if (genesisCd <= 0) { genesisCd = 760; hops++; start(hops % 2 == 1 ? NOVA : DEVOUR); return; }
+            start(d < 15 ? pick(GUST, 5, SPIT, 3, POUNCE, 3, BREATH, 2) : pick(POUNCE, 5, BREATH, 4, GUST, 3, SPIT, 2));
+        }
+    }
+
+    /** Les deux geants ne se marchent pas dessus. */
+    void spaced() {
+        UraniumYlem o = other();
+        if (o == null || atk >= SPLIT || atk == POUNCE) return;
+        Vec3 d = pos().subtract(o.pos()).multiply(1, 0, 1);
+        if (d.length() > 13) return;
+        d = d.lengthSqr() < 0.01 ? UraniumBosses.dir(yaw() + 90) : d.normalize();
+        b.setPos(b.getX() + d.x * 0.18, b.getY(), b.getZ() + d.z * 0.18);
+        fence(b);
+    }
+
+    void quiet() { poise = 0; chain = 0; again = 0; spot = null; waves.clear(); orbs.clear(); beams.clear(); safe.clear(); embers.clear(); }
+
+    /** 39 : au centre, il se tient le coeur, et se dechire en deux (60). */
+    void split() {
+        still();
+        if (t == 1) { quiet(); snd("entity.wither.hurt", 7, 0.4); snd("block.beacon.deactivate", 6, 0.4); }
+        if (t < 44) { Vec3 d = home.subtract(pos()).multiply(1, 0, 1); glide(d.x * 0.14, d.z * 0.14); }
+        if (t < 30) face(5);
+        speak(6, 73, 6, true);
+        if (t == 12) { fx(UraniumBosses.IMPLODE, heart(), 34, 0, 0, 46, WHITE); snd("entity.breeze.inhale", 7, 0.3); }
+        if (t > 14 && t < 60 && t % 7 == 0) { // trois astres tirent d'un cote, trois de l'autre
+            for (int i = 0; i < 6; i++) if (rnd.nextInt(3) == 0) UraniumBosses.bolt(l, heart(), UraniumGenesis.pillar(i, home).add(0, 11, 0), 8, MASKS[i].color);
+            snd("entity.warden.heartbeat", 8, 0.4 + t / 90.0);
+            snd("block.amethyst_block.break", 6, 0.5);
+            shake(0.4 + t / 50.0, 8);
+        }
+        if (t < 60) return;
+        fx(UraniumBosses.FLASH, pos(), 0.6, 0, 0, 14, WHITE);
+        fx(UraniumBosses.PILLAR, floor(pos()), 1.2, 120, 0, 26, WHITE);
+        for (String s : new String[]{"item.shield.break", "entity.lightning_bolt.thunder", "entity.warden.sonic_boom", "block.glass.break"}) snd(s, 8, 0.5);
+        shake(2.6, 30);
+        Vec3 left = floor(UraniumBosses.local(pos(), yaw(), 0, -GAP, 0)), right = floor(UraniumBosses.local(pos(), yaw(), 0, GAP, 0));
+        UraniumBosses.data(b, 1, 21);
+        if (create("ylem", right, right.add(UraniumBosses.dir(yaw()))) instanceof Mob m && UraniumBosses.fight(m) instanceof UraniumYlem y) {
+            twin = y;
+            y.lord = this;
+            y.l = l;
+            y.home = home;
+            y.started = true;
+            y.seenAt = l.getGameTime();
+            y.players = players;
+            y.genesisCd = 460;
+            UraniumBosses.data(m, 1, 23);
+            size(m, WIDE);
+            m.setHealth(1);
+            m.setPersistenceRequired();
+            l.addFreshEntity(m);
+            y.set(APART);
+        }
+        b.setPos(left.x, home.y, left.z);
+        b.setHealth(1);
+        echoCd = 300;
+        set(APART);
+    }
+
+    /** 40 : chaque moitie se redresse, sa barre se remplit (rugit a 14). */
+    void apart() {
+        still();
+        if (t >= 6 && t <= 46) b.setHealth(Math.max(1, b.getMaxHealth() * (t - 6) / 40f));
+        if (lord == null) speak(66, 59, 6, true);
+        if (t != 14) return;
+        Vec3 g = floor(pos());
+        fx(UraniumBosses.SPHERE, heart(), 1, 18, 0, 16, color());
+        fx(UraniumBosses.RING, g, 2, 30, 2.4, 20, color());
+        fx(UraniumBosses.PILLAR, g, 2.2, 80, 0, 30, color());
+        for (int i = lord == null ? 0 : 3, n = 0; n < 3; i++, n++) { Vec3 p = UraniumGenesis.pillar(i, home); fx(UraniumBosses.PILLAR, p, 2, 60, 0, 44, MASKS[i].color); UraniumBosses.bolt(l, heart(), p.add(0, 11, 0), 18, MASKS[i].color); } // ses trois enfants
+        UraniumBosses.rocks(l, g, 7, 18, 24, rnd);
+        snd(lord == null ? "entity.lightning_bolt.thunder" : "entity.ender_dragon.growl", 7, 0.5);
+        if (lord != null) return;
+        fx(UraniumBosses.TITLE, home, 70, 0, 0, 110, 0xFFF3D8);
+        shake(2, 30);
+    }
+
+    /** Une moitie est a terre : l'autre vient la reprendre. */
+    void reunite(UraniumYlem down) {
+        if (atk >= SPLIT) return;
+        quiet();
+        if (twin == null) { set(REUNION); return; }
+        twin.quiet();
+        set(down == this ? FALLEN : FUSE);
+        twin.set(down == twin ? FALLEN : FUSE);
+    }
+
+    /** 41 et 42, en meme temps : celle qui tombe se defait en lumiere, l'autre ouvre les bras. A 80 il n'y a plus qu'un corps, la ou se tenait celle qui restait. */
+    void union() {
+        still();
+        UraniumYlem o = other();
+        if (o == null) { set(REUNION); return; }
+        boolean down = atk == FALLEN;
+        turnTo(o.pos(), 7);
+        if (lord == null) speak(12, 74, 6, true);
+        if (down) {
+            if (t == 1) { b.setHealth(1); snd("entity.wither.death", 7, 0.5); fx(UraniumBosses.FLASH, pos(), 0.35, 0, 0, 10, color()); }
+            if (t == 20) crash(floor(pos()), 1.8);
+            if (t > 26 && t < 80 && t % 2 == 0) { Vec3 a = heart(), v = o.heart().subtract(a); fx(UraniumBosses.BEAM, a, v.x, v.y, v.z, (30 + t / 2) << 8 | 4, t % 4 == 0 ? color() : WHITE); UraniumBosses.parts(l, ParticleTypes.END_ROD, a, 8, 1.6, 0.1); }
+            if (t > 26 && t < 80 && t % 12 == 0) { snd("entity.warden.heartbeat", 8, 0.4 + t / 120.0); snd("block.amethyst_block.resonate", 6, 0.5 + t / 160.0); shake(0.5 + t / 60.0, 9); }
+        } else if (t > 26 && t < 74) { Vec3 d = o.pos().subtract(pos()).multiply(1, 0, 1); if (d.length() > 10) { d = d.normalize().scale(Math.min(0.9, (d.length() - 10) * 0.12)); glide(d.x, d.z); } }
+        if (lord != null || t < 80) return;
+        Vec3 p = (down ? o : this).pos();
+        float w = (down ? o : this).yaw();
+        twin.b.discard();
+        twin = null;
+        b.setPos(p.x, home.y, p.z);
+        b.setYRot(w);
+        b.setHealth(1);
+        UraniumBosses.data(b, 1, 22);
+        set(REUNION);
+    }
+
+    /** 43 : une boule de lumiere, et il en sort entier (28), pour la derniere fois. */
+    void reunion() {
+        still();
+        if (t == 1) { if (phase() != 22) UraniumBosses.data(b, 1, 22); fx(UraniumBosses.IMPLODE, pos().add(0, 8, 0), 40, 0, 0, 28, WHITE); snd("entity.breeze.inhale", 8, 0.3); }
+        if (t < 28) {
+            Vec3 c = pos().add(0, 8, 0);
+            double r = 1.2 + 3.6 * t / 28.0;
+            for (int i = 0; i < 3; i++) fx(UraniumBosses.SPHERE, c, r * (1 - i * 0.24), r * (1 - i * 0.24), 0, 3, 0xFFFFFF);
+            for (int i = 0; i < 6; i++) if ((t + i) % 6 == 0) { double a = t * 0.3 + i * 1.047; fx(UraniumBosses.SPHERE, c.add(Math.cos(a) * (r + 4), Math.sin(a * 2) * 2, Math.sin(a) * (r + 4)), 0.9, 0.6, 0, 6, MASKS[i].color); } // les six tournent autour, en infini
+        }
+        if (t >= 4 && t <= 40) b.setHealth(Math.max(1, b.getMaxHealth() * NEXT_TITAN[3] * (t - 4) / 36f));
+        if (t == 28) {
+            fx(UraniumBosses.TITLE, pos(), 71, 0, 0, 110, hue(22));
+            burst(hue(22), 2.2);
+            for (int i = 0; i < 6; i++) { Vec3 p = UraniumGenesis.pillar(i, home); fx(UraniumBosses.PILLAR, p, 2, 70, 0, 50, MASKS[i].color); UraniumBosses.bolt(l, heart(), p.add(0, 11, 0), 20, MASKS[i].color); }
+            players = Math.max(1, foes(60).size());
+            genesisCd = 160;
+            echoCd = 80;
+        }
+        speak(44, 60, 6, true);
     }
 
     // ------------------------------------------------------------------ 28 : la faux rase tout, de 6 a 21 blocs. Sous lui, elle passe au-dessus.
@@ -1768,7 +1947,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
         shake(2.4, 22);
         int fed = 0;
         for (ServerPlayer p : foes(60)) if (p.position().subtract(g).horizontalDistance() < r) { Vec3 k = p.position().subtract(g).multiply(1, 0, 1).normalize(); if (UraniumBosses.hurt(l, b, p, DMG_MAW, new Vec3(k.x * 1.8, 0.9, k.z * 1.8), 0)) fed++; }
-        if (fed > 0) { b.setHealth(Math.max(b.getHealth(), Math.min(b.getHealth() + 14 * fed, NEXT_TITAN[step() - 1] * b.getMaxHealth()))); fx(UraniumBosses.RAYS, heart(), 12, 0, 0, 26, 0x7CFF8A); } // jamais plus que le debut de la phase
+        if (fed > 0) { b.setHealth(Math.max(b.getHealth(), Math.min(b.getHealth() + 14 * fed, (half(phase()) ? 1 : NEXT_TITAN[step() - 1]) * b.getMaxHealth()))); fx(UraniumBosses.RAYS, heart(), 12, 0, 0, 26, 0x7CFF8A); } // jamais plus que le debut de la phase
     }
 
     // ------------------------------------------------------------------ 34 : il bondit hors de vue (24) et retombe sur sa proie (70)

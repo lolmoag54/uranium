@@ -590,7 +590,7 @@ public final class UraniumGenesis {
 
     // ================================================================== vie de la dimension
     static UraniumYlem fight(ServerLevel l) {
-        for (Map.Entry<Entity, UraniumBosses.Fight> e : UraniumBosses.FIGHTS.entrySet()) if (e.getValue() instanceof UraniumYlem y && e.getKey().level() == l && !e.getKey().isRemoved()) return y;
+        for (Map.Entry<Entity, UraniumBosses.Fight> e : UraniumBosses.FIGHTS.entrySet()) if (e.getValue() instanceof UraniumYlem y && y.lord == null && e.getKey().level() == l && !e.getKey().isRemoved()) return y;
         return null;
     }
     static int alone;
@@ -658,7 +658,7 @@ public final class UraniumGenesis {
         static int at = -1;
 
         static boolean here() { Minecraft mc = Minecraft.getInstance(); return mc.level != null && in(mc.level); }
-        static Mob boss() { for (Mob m : UraniumBosses.Client.BOSSES.keySet()) if (m instanceof YlemEntity) return m; return null; }
+        static Mob boss() { for (Mob m : UraniumBosses.Client.BOSSES.keySet()) if (m instanceof YlemEntity && !UraniumYlem.twin(m)) return m; return null; }
         static int col(int c, double a) { return UraniumBosses.Client.col(c, a); }
         static int mix(int a, int c, double k) { return UraniumBosses.Client.mix(a, c, k); }
 
@@ -763,12 +763,40 @@ public final class UraniumGenesis {
 
         static Vec3 ell(Vec3 o, Vec3 u, Vec3 v, double r, double a) { double x = Math.cos(a) * r, y = Math.sin(a) * r * 0.17; return o.add(u.scale(x * 0.97 - y * 0.24)).add(v.scale(y * 0.97 + x * 0.24)); }
 
+        /** Il s'est divise : deux barres dans le meme cadre, Orage a gauche, Aurore a droite, et sous chacune ses trois enfants. */
+        static boolean halves(GuiGraphicsExtractor q, Font f, Mob m, UraniumBosses.Client.Seen s, int x, int y) {
+            double now = UraniumBosses.Client.clock + UraniumBosses.Client.part();
+            q.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, UraniumBosses.Client.BAR, x - 12, y - 4, 0f, 0f, 206, 13, 206, 13, 256, 64, 0xFFFFFFFF);
+            q.fill(x + 88, y - 2, x + 94, y + 7, 0xFF0C0812);
+            for (Map.Entry<Mob, UraniumBosses.Client.Seen> e : UraniumBosses.Client.BOSSES.entrySet()) {
+                Mob b = e.getKey();
+                boolean twin = UraniumYlem.twin(b);
+                if (b.isRemoved() || b != m && !twin) continue;
+                UraniumBosses.Client.Seen v = e.getValue();
+                boolean down = v.atk == UraniumYlem.FALLEN, stun = v.atk == UraniumYlem.STAGGER;
+                int x0 = twin ? x + 94 : x, w = 88, c = UraniumYlem.hue(twin ? 23 : 21);
+                float max = Math.max(1, b.getMaxHealth());
+                int full = down ? 0 : (int) Math.ceil(w * Mth.clamp(v.hp / max, 0, 1)), ghost = (int) Math.ceil(w * Mth.clamp(v.ghost / max, 0, 1));
+                if (ghost > full) q.fill(x0 + full, y, x0 + ghost, y + 5, 0xE0B02020);
+                for (int i = 0; i < 5 && full > 0; i++) q.fill(x0, y + i, x0 + full, y + i + 1, 0xFF000000 | mix(mix(stun ? 0xFFD35A : c, 0xFFFFFF, 0.6), mix(stun ? 0xC0902C : c, 0x000000, 0.35), i / 4.0));
+                double hit = 1 - (now - v.sumAt) / 5;
+                if (hit > 0 && hit <= 1 && full > 0) q.fill(x0, y, x0 + full, y + 5, (int) (120 * hit) << 24 | 0xFFFFFF);
+                int pw = stun ? w / 2 : (int) (w / 2 * Mth.clamp(UraniumBosses.poise(b) / 100f, 0, 1));
+                if (pw > 0) q.fill(x0 + w / 2 - pw, y + 10, x0 + w / 2 + pw, y + 12, stun ? 0xFFFFF3B0 : 0xFFC0902C);
+                for (int i = 0; i < 3; i++) { int cx = x0 + w / 2 + (i - 1) * 14, cy = y + 17, k = UraniumYlem.MASKS[i + (twin ? 3 : 0)].color(); for (int j = -2; j <= 2; j++) q.fill(cx - (2 - Math.abs(j)), cy + j, cx + 3 - Math.abs(j), cy + j + 1, 0xFF000000 | (down ? 0x3A3444 : k)); }
+            }
+            Component name = m.getDisplayName();
+            q.text(f, name, x + 91 - f.width(name) / 2, y - 13, 0xFFFFF3D8, true);
+            return true;
+        }
+
         /** Barre de vie : neuf segments, un astre par boss repris (fendu en deux dans sa deuxieme vie). */
         static boolean bar(GuiGraphicsExtractor q, Font f, Mob m, UraniumBosses.Client.Seen s, int x, int y) {
             int real = Mth.clamp(UraniumBosses.phase(m), 1, 22), c = UraniumYlem.hue(real);
             boolean titan = UraniumYlem.titan(real), dead = real > 9 && !titan;
             int ph = titan ? 9 : UraniumYlem.step(real); // il les a tous repris
             if (s.atk == UraniumYlem.FEAST) return false;
+            if (real == 21) return halves(q, f, m, s, x, y);
             boolean dying = s.atk == UraniumYlem.DEATH || s.atk == UraniumYlem.FALL, stun = s.atk == UraniumYlem.STAGGER;
             if (dying && s.since > 40) return false;
             double now = UraniumBosses.Client.clock + UraniumBosses.Client.part();

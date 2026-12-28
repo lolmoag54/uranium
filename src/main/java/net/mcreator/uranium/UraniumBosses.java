@@ -135,7 +135,7 @@ public final class UraniumBosses {
     static final int RING = 0, CIRCLE = 1, LINE = 2, PILLAR = 3, BEAM = 4, SPHERE = 5, SHAKE = 6, TITLE = 7, RAYS = 8, IMPLODE = 9, FLASH = 10, ROTOR = 11, SECTOR = 12, LIFT = 13, ANCHOR = 14, BLACKOUT = 15, BOLT = 16, CLOUD = 17;
     /** Effets d'Uriel : plume lancee, epee de lumiere, aureole, arret du temps, compte a rebours, main qui saisit. */
     /** Duree de chaque replique en ticks, ecrite par tools/atelier/voix.js. */
-    static final int[] TALK = {50, 131, 120, 68, 67, 110, 123, 97, 108, 125, 125, 127, 132, 91, 111, 157, 114, 83, 60, 93, 77, 23, 114, 89, 103, 61, 73, 93, 77, 61, 62, 71, 49, 74, 73, 61, 78, 94, 84, 53, 53, 55, 78, 74, 68, 57, 86, 86, 61, 62, 52, 73, 102, 71, 90, 97, 59, 50, 79, 50, 102, 121, 75, 69, 89, 77, 64, 50, 40, 80, 47, 44, 55};
+    static final int[] TALK = {50, 131, 120, 68, 67, 110, 123, 97, 108, 125, 125, 127, 132, 91, 111, 157, 114, 83, 60, 93, 77, 23, 114, 89, 103, 61, 73, 93, 77, 61, 62, 71, 49, 74, 73, 61, 78, 94, 84, 53, 53, 55, 78, 74, 68, 57, 86, 86, 61, 62, 52, 73, 102, 71, 90, 97, 59, 50, 79, 50, 102, 141, 74, 61, 66, 87, 85, 38, 67, 67, 46, 46, 61, 74, 65};
     static final int QUILL = 20, SWORD = 21, HALO = 22, STOP = 23, COUNT = 24, HAND = 25, SPEECH = 26, SCAN = 27; // SCAN : portee du relais sans fil, dessinee par UraniumRelay
 
     public record Fx(int kind, double x, double y, double z, float a, float b, float c, int dur, int color) implements CustomPacketPayload {
@@ -1407,6 +1407,7 @@ public final class UraniumBosses {
             for (Map.Entry<Mob, Seen> x : BOSSES.entrySet()) {
                 Mob m = x.getKey();
                 if (poise(m) < 0 || aspect(m)) continue; // ombre, ou forme de Ylem
+                if (UraniumYlem.twin(m)) continue; // la deuxieme moitie : meme musique que la premiere
                 if (m instanceof YlemEntity) { if (x.getValue().atk == DEATH) return ""; if (m.distanceTo(p) < 110) return ylem(m, x.getValue()); continue; }
                 if (m instanceof UrielEntity) { String u = UraniumRigClient.music(m); if (u != null) return u; continue; }
                 if (m instanceof DemonCoreEntity) {
@@ -1436,7 +1437,7 @@ public final class UraniumBosses {
         static String ylem(Mob m, Seen s) {
             int ph = phase(m);
             if (s.atk == UraniumYlem.FEAST) return ""; // on n'entend que lui
-            if (UraniumYlem.titan(ph)) return s.atk == UraniumYlem.BIRTH && s.since < 44 || s.atk == UraniumYlem.SHIFT && s.since < 42 && ph == 21 ? "" : "ylem_phase6";
+            if (UraniumYlem.titan(ph)) return s.atk == UraniumYlem.BIRTH && s.since < 44 || s.atk == UraniumYlem.SPLIT || s.atk == UraniumYlem.APART && s.since < 12 || s.atk == UraniumYlem.FUSE || s.atk == UraniumYlem.FALLEN || s.atk == UraniumYlem.REUNION && s.since < 26 ? "" : "ylem_phase6";
             if (s.atk == UraniumYlem.FALL || s.atk == UraniumYlem.RISE && s.since < UraniumYlem.ROAR - 2) return ""; // la fausse fin, puis la terre qui bouge
             if (ph >= 10) return s.atk == UraniumYlem.SHIFT && s.since < 40 && ph >= 16 ? "" : ph >= 17 ? "ylem_phase5" : "ylem_phase4";
             if (ph == 0 || s.atk == INTRO && s.since < 74 || s.atk == UraniumYlem.EMBODY || s.atk == UraniumYlem.SHIFT && s.since < 40 && ph >= 7) return ""; // le silence avant le choc
@@ -1808,7 +1809,7 @@ public final class UraniumBosses {
         static Mob named(Component name) {
             Mob best = null;
             Player pl = Minecraft.getInstance().player;
-            for (Mob m : BOSSES.keySet()) if (m.getDisplayName().getString().equals(name.getString()) && (best == null || poise(best) < 0 || poise(m) >= 0 && pl != null && m.distanceTo(pl) < best.distanceTo(pl))) best = m;
+            for (Mob m : BOSSES.keySet()) if (!UraniumYlem.twin(m) && m.getDisplayName().getString().equals(name.getString()) && (best == null || poise(best) < 0 || poise(m) >= 0 && pl != null && m.distanceTo(pl) < best.distanceTo(pl))) best = m;
             return best;
         }
 
@@ -1846,7 +1847,7 @@ public final class UraniumBosses {
 
         static void voice(int line) { Minecraft.getInstance().getSoundManager().play(new net.minecraft.client.resources.sounds.SimpleSoundInstance(Identifier.fromNamespaceAndPath("uranium_voices", "line_" + line), SoundSource.VOICE, 1, 1, net.minecraft.util.RandomSource.create(), false, 0, net.minecraft.client.resources.sounds.SoundInstance.Attenuation.NONE, 0, 0, 0, true)); }
         static final String[] SPEAKERS = {"VAELKOR", "DONAR", "ORLOGAR", "VESPER", "RUFUS", "URIEL", "YLEM", "BAKEL"};
-        /** Ce qu'ils disent : le texte s'ecrit lettre a lettre, sous l'image. 0 a 4 : Ylem entre ses deux vies ; 5 a 10 : l'entree des six ; 11 a 16 : leur mort ; 17 et 18 : l'entree de Ylem ; 19 a 21 : ses derniers mots ; 22 a 35 : les six changent de phase ; 36 a 43 : Ylem passe en phase 2 a 9 ; 44 a 51 : en phase 11 a 18 ; 52 a 57 : il avale ses enfants ; 58 a 60 : sa troisieme vie, phases 20 a 22. Les voix (assets/uranium_voices) et TALK sortent de tools/atelier/voix_jouer.py puis voix.js, a relancer si un texte change. */
+        /** Ce qu'ils disent : le texte s'ecrit lettre a lettre, sous l'image. 0 a 4 : Ylem entre ses deux vies ; 5 a 10 : l'entree des six ; 11 a 16 : leur mort ; 17 et 18 : l'entree de Ylem ; 19 a 21 : ses derniers mots ; 22 a 35 : les six changent de phase ; 36 a 43 : Ylem passe en phase 2 a 9 ; 44 a 51 : en phase 11 a 18 ; 52 a 57 : il avale ses enfants ; 58 a 60 : sa troisieme vie (la faim, les deux moities, la derniere phase) ; 61 a 72 : Bakel ; 73 et 74 : Ylem se divise, puis se rejoint. Les voix (assets/uranium_voices) et TALK sortent de tools/atelier/voix_jouer.py puis voix.js, a relancer si un texte change. */
         static final String[] SPEECHES = {
             "You thought that was the end.",
             "I was the first. Before light, before time, there was only me.",
@@ -1920,7 +1921,9 @@ public final class UraniumBosses {
             "Everything you throw away comes back to me.",
             "You will make a fine shape.",
             "Another empty shell.",
-            "I am boiling. Can you smell it?"
+            "I am boiling. Can you smell it?",
+            "What is eternal can be divided.",
+            "And it always comes back together."
         };
 
         static void speech(GuiGraphicsExtractor g, Font f, int w, int h, double now) {
@@ -2065,8 +2068,8 @@ public final class UraniumBosses {
             {"THE LAST HOUR", "Stand where nothing glows"},
             {"THE CHOIR", "Six voices, one after the other"},
             {"STILL HUNGRY", "They are screaming in there"},
-            {"THEY FIGHT FOR HIM NOW", "Whether they want to or not"},
-            {"THE LAST MOUTHFUL", "There is nothing left to eat but you"},
+            {"THE TWO ETERNITIES", "Break one, and the other will come for it"},
+            {"YLEM, THE ETERNAL", "Whole again, for the last time"},
             {"THE REAPING", "Get right under him"},
             {"THE FIRST BREATH", "Do not stand in front of him"},
             {"BAKEL", "The Molten Colossus"}, // 74 a 81 : UraniumBakel

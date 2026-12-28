@@ -149,6 +149,18 @@ const vec3 KEY = vec3(0.6600, 0.5200, 0.4200);
 const vec3 SKY = vec3(0.5600, 0.4600, 0.4600);
 const vec3 GROUND = vec3(0.5000, 0.2200, 0.1200);
 const vec3 RIM = vec3(1.7000, 0.7000, 0.3000);
+#elif LOOK == 73
+const vec3 DIR = vec3(0.3505, 0.6210, 0.7011);
+const vec3 KEY = vec3(0.5600, 0.6200, 0.7400);
+const vec3 SKY = vec3(0.5000, 0.5800, 0.7600);
+const vec3 GROUND = vec3(0.2400, 0.2800, 0.4200);
+const vec3 RIM = vec3(0.5000, 1.0000, 1.7000);
+#elif LOOK == 74
+const vec3 DIR = vec3(-0.3505, 0.6210, 0.7011);
+const vec3 KEY = vec3(0.7200, 0.6400, 0.5600);
+const vec3 SKY = vec3(0.6000, 0.5600, 0.6000);
+const vec3 GROUND = vec3(0.4000, 0.2800, 0.3200);
+const vec3 RIM = vec3(1.4000, 0.7000, 0.7500);
 #elif LOOK == 81
 const vec3 DIR = vec3(0.3505, 0.6210, 0.7011);
 const vec3 KEY = vec3(0.6400, 0.5400, 0.3800);

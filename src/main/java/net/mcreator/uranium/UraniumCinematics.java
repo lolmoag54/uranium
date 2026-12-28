@@ -66,7 +66,7 @@ import net.minecraft.world.phys.Vec3;
  */
 @EventBusSubscriber(modid = UraniumBosses.MODID)
 public final class UraniumCinematics {
-    static final int ARRIVE = 0, ARRIVE_ZERO = 1, INTRO = 2, PHASE = 3, DEATH = 4, LAST = 5, RITE = 6, SPEECH = 7, POSSESS = 8, FEAST = 9, BIRTH = 10;
+    static final int ARRIVE = 0, ARRIVE_ZERO = 1, INTRO = 2, PHASE = 3, DEATH = 4, LAST = 5, RITE = 6, SPEECH = 7, POSSESS = 8, FEAST = 9, BIRTH = 10, SPLIT = 11, UNION = 12;
     /** Duree du retour a la vue du joueur. */
     static final int BACK = 24;
 
@@ -107,12 +107,14 @@ public final class UraniumCinematics {
     static void onAttack(UraniumBosses.Fight f, int a) {
         if (f.l == null || UraniumBosses.poise(f.b) < 0 || UraniumBosses.aspect(f.b)) return;
         boolean rufus = f.b instanceof DemonCoreEntity, ylem = f.b instanceof YlemEntity;
-        if (ylem && a == UraniumYlem.SHIFT && (UraniumBosses.phase(f.b) > 18 ? UraniumBosses.phase(f.b) < 21 : UraniumYlem.step(UraniumBosses.phase(f.b)) < 7)) return; // seules ses deux dernieres phases ont une cinematique : le combat ne doit pas s'arreter neuf fois
+        if (ylem && (((UraniumYlem) f).lord != null || a == UraniumYlem.SHIFT && (UraniumBosses.phase(f.b) > 18 || UraniumYlem.step(UraniumBosses.phase(f.b)) < 7))) return; // seules ses deux dernieres phases ont une cinematique : le combat ne doit pas s'arreter neuf fois
         int kind, len, mark;
         if (ylem && a == UraniumYlem.FALL) { kind = DEATH; mark = 176; len = 188; } // on croit que c'est fini
         else if (ylem && a == UraniumYlem.RISE) { kind = SPEECH; mark = UraniumYlem.ROAR; len = 560; }
         else if (ylem && a == UraniumYlem.FEAST) { kind = FEAST; mark = UraniumYlem.FULL; len = UraniumYlem.FULL; } // il avale ses six enfants
         else if (ylem && a == UraniumYlem.BIRTH) { kind = BIRTH; mark = 46; len = 126; }
+        else if (ylem && a == UraniumYlem.SPLIT) { kind = SPLIT; mark = 60; len = 148; } // il se divise
+        else if (ylem && (a == UraniumYlem.FUSE || a == UraniumYlem.FALLEN)) { kind = UNION; mark = 108; len = 166; } // les deux moities se rejoignent
         else if (ylem && a == UraniumYlem.RAISE && !((UraniumYlem) f).shown) { ((UraniumYlem) f).shown = true; kind = POSSESS; mark = 106; len = 116; } // la premiere possession seulement
         else if (a == f.deathId()) {
             kind = DEATH;
@@ -349,6 +351,25 @@ public final class UraniumCinematics {
                     shot(len - roar - 44, DRIFT, v(-52, 6.6, 0.6), v(-24, 5.8, 1.6), v(0, 0, 2.6), v(0, 0, 2.6), 70, 62, 4, 0));
         }
 
+        /** Il se dechire (60), puis les deux moities cote a cote. La moitie suivie part de 9 blocs a sa gauche : le regard vise le milieu. */
+        static List<Shot> split() {
+            return List.of(
+                    shot(32, SOFT, v(18, 5.2, 1.4), v(5, 4.0, 2.6), v(0, 0, 2.2), v(0, 0, 3.0), 62, 46, 5, 0),
+                    shot(28, IN, v(-30, 6.2, 1.2), v(-8, 4.6, 2.2), v(0, 0, 2.4), v(0, 0, 2.4), 64, 44, -7, 4),
+                    shot(44, OUT, v(2, 5.4, 0.4), v(6, 7.0, 1.0), v(0, 9, 2.6), v(0, 9, 2.4), 108, 84, 6, 0),
+                    shot(44, DRIFT, v(-22, 7.0, 0.8), v(8, 6.8, 1.8), v(0, 9, 2.4), v(0, 9, 2.3), 80, 74, -4, 2));
+        }
+
+        /** Les deux moities se rejoignent : un tour pendant que l'une se defait (80), la boule, puis le corps entier (108). */
+        static List<Shot> union() {
+            return List.of(
+                    shot(36, OUT, v(-34, 6.8, 1.0), v(-20, 6.0, 0.9), v(0, 0, 2.2), v(0, 0, 1.6), 78, 68, 6, 0),
+                    shot(44, DRIFT, v(60, 6.8, 1.2), v(110, 6.4, 2.6), v(0, 0, 1.9), v(0, 0, 2.0), 76, 66, -5, 3),
+                    shot(28, IN, v(24, 6.4, 1.4), v(6, 4.6, 1.6), v(0, 0, 1.8), v(0, 0, 1.9), 66, 42, 8, -4),
+                    shot(30, OUT, v(-8, 3.6, 0.3), v(8, 7.2, 0.9), v(0, 0, 2.8), v(0, 0, 2.5), 108, 74, -6, 0),
+                    shot(28, DRIFT, v(-40, 6.6, 0.7), v(-22, 6.0, 1.5), v(0, 0, 2.6), v(0, 0, 2.6), 70, 62, 4, 0));
+        }
+
         static List<Shot> shots(Scene s) {
             return switch (s.kind) {
                 case ARRIVE -> arrival();
@@ -361,6 +382,8 @@ public final class UraniumCinematics {
                 case POSSESS -> possession();
                 case FEAST -> feast();
                 case BIRTH -> birth(s.dur, s.a);
+                case SPLIT -> split();
+                case UNION -> union();
                 default -> death(s.dur, s.a);
             };
         }

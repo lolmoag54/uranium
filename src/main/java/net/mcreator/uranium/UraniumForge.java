@@ -61,8 +61,8 @@ public final class UraniumForge {
             return rig;
         }
 
-        /** Texture d'une phase du combat (Ylem a vingt-deux phases ; cinq corps, puis deux pour TITAN). */
-        int look(int phase) { return this == YLEM ? phase >= 10 ? 5 : phase <= 3 ? 1 : phase <= 7 ? 2 : phase == 8 ? 3 : 4 : this == TITAN ? phase >= 22 ? 2 : 1 : Math.max(1, Math.min(phases, phase)); }
+        /** Texture d'une phase du combat (Ylem a vingt-deux phases, 23 = sa deuxieme moitie ; cinq corps, puis quatre pour TITAN). */
+        int look(int phase) { return this == YLEM ? phase >= 10 ? 5 : phase <= 3 ? 1 : phase <= 7 ? 2 : phase == 8 ? 3 : 4 : this == TITAN ? phase == 22 ? 2 : phase == 21 ? 3 : phase == 23 ? 4 : 1 : Math.max(1, Math.min(phases, phase)); }
 
         /** Nom de l'animation d'une attaque. */
         String clip(int atk) { return atk <= 0 || atk >= clips.length ? "idle" : clips[atk]; }
@@ -102,9 +102,9 @@ public final class UraniumForge {
             "idle", "cleave", "impale", "starfall", "well", "orbit", "lances", "echoes", "genesis", "blink", "shift", "stagger", "intro", "death", "embody", "absent", "reform", "crunch", "death", "rise", "raise", "reap", "graves", "lament", "absent", "return", "feast");
 
     /** Troisieme vie : le geant ne de la lumiere, qui porte quelque chose de chacun de ses enfants (tools/atelier/ylem_titan.js). Meme entite, memes numeros d'attaque ; ceux qui ne lui servent pas renvoient a « idle ». */
-    static final Kind TITAN = new Kind("titan", new String[]{"aura_one", "aura_two"}, "axis", null, 35, 189, new int[]{0xFFE2A0, 0xFFB45A},
+    static final Kind TITAN = new Kind("titan", new String[]{"aura_one", "aura_two", "aura_one", "aura_one"}, "axis", null, 35, 189, new int[]{0xFFE2A0, 0xFFB45A, 0x7FD4FF, 0xFF7F9C},
             new Spin[]{new Spin("wheel", 0, 0, 1, 0.35, 0, 1), new Spin("gear", 0, 0, 1, -0.8, 0, 1), new Spin("hand1", 0, 0, 1, -0.5, 0, 1), new Spin("hand2", 0, 0, 1, -6, 0, 1), new Spin("h4", 0.2, 1, 0.1, 2.2, 0, 1)}, new Bone2[]{new Bone2("leg_l", "kne_l", 15), new Bone2("leg_r", "kne_r", 15), new Bone2("kne_l", "fot_l", 12), new Bone2("kne_r", "fot_r", 12), new Bone2("hips", "chest", 19)},
-            "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "shift", "stagger", "birth", "death", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "birth", "sweep", "quake", "breath", "stampede", "choir", "devour", "leap", "gust", "dial", "nova", "spit");
+            "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "shift", "stagger", "birth", "death", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "idle", "birth", "sweep", "quake", "breath", "stampede", "choir", "devour", "leap", "gust", "dial", "nova", "spit", "split", "apart", "fuse", "fallen", "reunion");
 
     /** Le colosse de plastique (tools/atelier/bakel_corps.js) : masse, ou lame quand sa main se remoule. */
     static final Kind BAKEL = new Kind("bakel", new String[]{"aura_one", "aura_two", "aura_three"}, "maul", "blade", 26, 52, new int[]{0xFFB43C, 0xFF4F6A, 0xFFF0C0},
