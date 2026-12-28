@@ -107,16 +107,16 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 
 	/**
 	 * gun_meshes/<arme>.mesh (faces) et gun_meshes/<arme>.json (os et gestes). lock : la culasse reste ouverte de tant d'unites quand l'arme est vide ;
-	 * rounds : balles dessinees dans le chargeur (absent : chargeur ferme) ; swap : seconde du rechargement ou le chargeur neuf apparait ; events : bruits des inspections, « seconde, sorte ».
+	 * rounds : balles dessinees dans le chargeur (absent : rien a montrer) ; events : bruits des inspections, « seconde, sorte ».
 	 */
 	private record Data(Map<String, float[]> meshes, Rig rig) {
 	}
 
-	private record Rig(Map<String, float[]> bones, Map<String, Anim> animations, float lock, Rounds rounds, float swap, Map<String, float[][]> events) {
+	private record Rig(Map<String, float[]> bones, Map<String, Anim> animations, float lock, Rounds rounds, Map<String, float[][]> events) {
 	}
 
-	/** cap : balles du chargeur plein ; at : place de chaque balle dessinee, « x y z angle », celle du dessus d'abord (moins que cap : une balle dessinee en vaut plusieurs) ; lift : place de la planchette sous 0, 1, 2... balles. */
-	private record Rounds(int cap, float[][] at, float[][] lift) {
+	/** cap : balles du chargeur plein ; shut : chargeur, balles visibles pendant l'inspection seulement ; last : seules les dernieres balles sont dessinees ; at : place de chaque balle dessinee, « x y z angle », celle du dessus d'abord (moins que cap : une balle dessinee en vaut plusieurs) ; lift : place de la planchette sous 0, 1, 2... balles. */
+	private record Rounds(int cap, boolean shut, boolean last, float[][] at, float[][] lift) {
 	}
 
 	/** Les inspections d'une arme : l'une ou l'autre, au hasard. */
@@ -335,7 +335,7 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 			draw("glow_" + name, glow, poseStack, collector, FULL_BRIGHT, overlay, bone);
 		}
 		if (!drum && !spent && stack != null)
-			rounds(gun, state, mc.player, poseStack, collector, light, overlay);
+			rounds(gun, state, poseStack, collector, light, overlay);
 		if (drum)
 			part("drum_magazine", poseStack, collector, light, overlay, model.magazine, ORIGIN);
 		Attachment longer = Attachment.in(gun, Category.BARREL);
@@ -368,16 +368,15 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 		poseStack.popPose();
 	}
 
-	/** Les balles du chargeur, une par une : autant qu'il en reste, celle du dessus d'abord, la pointe a la couleur de la munition. Pendant un rechargement, le chargeur neuf arrive deja garni. */
-	private void rounds(ItemStack stack, GunState state, net.minecraft.world.entity.player.Player player, PoseStack poseStack, SubmitNodeCollector collector, int light, int overlay) {
+	/** Les balles du chargeur, une par une : autant qu'il en reste, celle du dessus d'abord, la pointe a la couleur de la munition. */
+	private void rounds(ItemStack stack, GunState state, PoseStack poseStack, SubmitNodeCollector collector, int light, int overlay) {
 		Data data = data(gun);
 		Rounds r = data.rig.rounds;
 		if (r == null)
 			return;
 		int capacity = Math.max(1, Glock17Item.capacity(stack)), ammo = Glock17Item.ammo(stack);
-		if (firstPerson && player != null && data.rig.swap > 0 && (state.animation == Glock17Item.RELOAD || state.animation == Glock17Item.RELOAD_EMPTY) && state.millis > data.rig.swap * 1000)
-			ammo = player.hasInfiniteMaterials() ? capacity : Math.min(capacity, ammo + Glock17Item.reserve(player, stack));
-		int seen = Math.min(r.at.length, r.at.length == capacity ? ammo : Mth.ceil((float) ammo * r.at.length / capacity));
+		boolean look = !r.shut || firstPerson && state.hold > 0; // un chargeur est plein : on ne voit ses balles que par le haut, quand on l'inspecte
+		int seen = !look ? 0 : Math.min(r.at.length, r.last || r.at.length == capacity ? ammo : Mth.ceil((float) ammo * r.at.length / capacity));
 		RenderType type = RenderTypes.entityCutout(texture);
 		poseStack.pushPose();
 		model.glock17.translateAndRotate(poseStack);

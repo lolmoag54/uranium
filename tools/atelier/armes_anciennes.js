@@ -1,7 +1,8 @@
 // Formes de la premiere serie d'armes et des 14 premiers accessoires, dans le style du 2026-12-27. Reglages : data/uranium/guns/*.json, jamais reecrits d'ici. Fabrique par armes.js.
 // { base : squelette repris, sight : hauteur de visee, top : dessus du rail, build }
 module.exports = L => {
-  const { org, S2, trigger, guard, grip, rail, irons, screws, stock, mag, bbl, port, slots, lever, handle, pad, tele, wire, fore, bipod, belt, pistol, revolver, rifle, shroud, scope } = L;
+  const CH = require('./armes_chargeurs.js');
+const { org, S2, trigger, guard, grip, rail, irons, screws, stock, mag, bbl, port, slots, lever, handle, pad, tele, wire, fore, bipod, belt, pistol, revolver, rifle, shroud, scope } = L;
   const GUNS = {
     // -------------------------------------------------------------- les treize armes d'origine
     glock17: { base: 'glock17', sight: 3.07, own: true, build(g, b) { // squelette Java : l'os « frame » et l'axe du canon sont plus bas que sur les autres
@@ -61,7 +62,7 @@ module.exports = L => {
       g.on('frame').box(-.6, 2.4, 6, .6, 3.6, 22, 'gun', .2).box(-.6, -3, 14, .6, -1.9, 22, 'gun', .2).box(-1, -4.6, 21.6, 1, 4.6, 23.4, 'black', .4).poly([[13, -3], [14.4, -3], [8, 2.6], [6.4, 2.6]], .9, 'gun', { b: .15 }); grip(g, 1, .5, 'poly', 2); guard(g, 1, .2);
       g.box(-1.9, -.2, -27, 1.9, 1.4, -10, 'poly', .5); g.on('glow_frame').cyl(-1.9, -1.5, 1.1, 1.1, 'melt', { axis: 'x', cx: -5, cy: 2.7, n: 14 }).cyl(1.5, 1.9, 1.1, 1.1, 'melt', { axis: 'x', cx: -5, cy: 2.7, n: 14 }); g.on('frame').cyl(-2, -1.4, 1.5, 1.5, 'brass', { axis: 'x', cx: -5, cy: 2.7, n: 14 }).cyl(1.4, 2, 1.5, 1.5, 'brass', { axis: 'x', cx: -5, cy: 2.7, n: 14 });
       g.on('barrel', org(b, 'barrel')).cyl(-45, -10, 1.95, 1.95, 'gun', { cy: 3, n: 18, ri: .6 }).cyl(-46, -44.6, 1.75, 1.95, 'black', { cy: 3, n: 18, ri: .6 }); for (const z of [-42, -39.5, -37, -34.5, -32]) g.cyl(z, z + .5, 2.05, 2.05, 'park', { cy: 3, n: 18 });
-      g.on('slide', org(b, 'slide')).box(1.4, 3.6, -7, 3, 4.4, -5.6, 'steel', .2); const m = org(b, 'magazine'); g.on('magazine', m).box(-.95, m[1] - 13, m[2] - 1.6, .95, m[1] + .4, m[2] + 2.4, 'gun', .25).box(-1.15, m[1] - 13.8, m[2] - 1.9, 1.15, m[1] - 12.6, m[2] + 2.7, 'poly', .25); } },
+      g.on('slide', org(b, 'slide')).box(1.4, 3.6, -7, 3, 4.4, -5.6, 'steel', .2); const m = org(b, 'magazine'); CH.hollow(g, m, t => [m[2] + .4, m[1] - t], { len: 12.6, top: -.4, d: 4, w: 1.9, mat: 'gun', base: 'poly' }); } },
     prism_rifle: { base: 'ak47', title: 'Prism Rifle', sight: 7.2, tip: ['The beam splits on whatever it hits.'], sound: ['cherenkov_rifle', 1.3, 'thorium_coil_gun'], build(g, b) {
       g.on('frame').poly([[-13, 0], [6, -.4], [8, 2], [7, 5.4], [-10, 5.8], [-13, 4]], 3.2, 'steel', { b: .6 }).box(-1.72, 1, -10, 1.72, 2.2, 3, 'park', .15); screws(g, [[6, 4.4], [-11, 4.2], [-11, .9]], 1.6); rail(g, -7, 4, 5.6); irons(g, -9, 3.4, 5.8); stock(g, 7, 4.6, 'poly', 20); grip(g, 1, 0, 'poly', 2); guard(g, .9, -.2);
       g.on('frame').box(-1.4, .2, -29, 1.4, 1.6, -12, 'poly', .4); for (const [x, y] of [[0, 6], [-2.6, 1.6], [2.6, 1.6]]) g.poly([[-46, 3 + (y - 3) * .7], [-44, y - .5], [-28, y - .5], [-28, y + .5], [-44, y + .5]], .9, 'steel', { b: .15, cx: x });
