@@ -291,7 +291,7 @@ public final class UraniumReactor {
 
         if (venting && l.getGameTime() % 3 == 0) UraniumVfx.play(l, UraniumVfx.VAPOR, new Vec3(pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5), new Vec3(0, 0.16, 0), 1.8, 0xF2F6F8);
         if (burning && l.getGameTime() % 16 == 0) UraniumVfx.play(l, UraniumVfx.EMBERS, new Vec3(pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5), Vec3.ZERO, 0.4, h > ALARM_AT ? UraniumVfx.FAULT : UraniumVfx.URANIUM);
-        if (h > ALARM_AT && l.getGameTime() % 6 == 0) l.sendParticles(ParticleTypes.LARGE_SMOKE, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 2, 0.3, 0.1, 0.3, 0.02);
+        if (h > ALARM_AT && l.getGameTime() % 6 == 0) UraniumVfx.puffs(l, ParticleTypes.LARGE_SMOKE, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 2, 0.3, 0.1, 0.3, 0.02);
         if (!scram && h >= AUTO_SCRAM_AT && t.getBooleanOr("rcAuto", false) && alarmNear(l, pos)) scram(l, pos, t, true);
         if (h >= 100) UraniumMeltdown.start(l, pos);
     }
@@ -690,9 +690,9 @@ public final class UraniumReactor {
         DustParticleOptions dust = new DustParticleOptions(0xFFB020, 1.2f);
         for (int i = 0; i <= 8; i++) for (int a = 0; a < 2; a++) for (int b = 0; b < 2; b++) {
             double k = i / 8.0;
-            l.sendParticles(p, dust, true, true, at.getX() + k, at.getY() + a, at.getZ() + b, 1, 0, 0, 0, 0);
-            l.sendParticles(p, dust, true, true, at.getX() + a, at.getY() + k, at.getZ() + b, 1, 0, 0, 0, 0);
-            l.sendParticles(p, dust, true, true, at.getX() + a, at.getY() + b, at.getZ() + k, 1, 0, 0, 0, 0);
+            UraniumVfx.puffs(l, p, dust, true, true, at.getX() + k, at.getY() + a, at.getZ() + b, 1, 0, 0, 0, 0);
+            UraniumVfx.puffs(l, p, dust, true, true, at.getX() + a, at.getY() + k, at.getZ() + b, 1, 0, 0, 0, 0);
+            UraniumVfx.puffs(l, p, dust, true, true, at.getX() + a, at.getY() + b, at.getZ() + k, 1, 0, 0, 0, 0);
         }
     }
 

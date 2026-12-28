@@ -35,7 +35,6 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
-import net.minecraft.client.KeyMapping;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -98,7 +97,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
@@ -755,7 +753,7 @@ public final class UraniumVehicles {
             }
             // le tireur : la touche de saut, sauf dans un helicoptere ou elle fait monter, ou le clic gauche
             if (gunner() instanceof ServerPlayer g && reload == 0 && !hot && (trigger || g.getLastClientInput().jump() && spec.kind != Kind.HELI)) fire(l, g);
-            if (hp() < spec.hp * 0.35 && tickCount % 6 == 0) l.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY() + spec.h * 0.7, getZ(), 2, 0.4, 0.2, 0.4, 0.02);
+            if (hp() < spec.hp * 0.35 && tickCount % 6 == 0) UraniumVfx.puffs(l, ParticleTypes.LARGE_SMOKE, getX(), getY() + spec.h * 0.7, getZ(), 2, 0.4, 0.2, 0.4, 0.02);
             if (now > 0.22 && !spec.flies()) runOver(l, p, now);
         }
 
@@ -895,7 +893,7 @@ public final class UraniumVehicles {
                 Arm a = load().arm;
                 kick = 1;
                 Vec3 dir = Vec3.directionFromRotation(gun, getYRot() + turret), at = point(mount.length > 3 ? mount[3] : 0, mount[0], mount[1]).add(dir.scale(mount[2]));
-                UraniumVfx.Client.play(UraniumVfx.MUZZLE, at, dir, a.big() ? 3 : a == Arm.ROCKET || a == Arm.MISSILE ? 2 : a == Arm.GUN ? 1 : 1.5, 0xFFC070);
+                UraniumVfx.Client.run("gun/muzzle/" + a.ammo, at, dir, a == Arm.HOWITZER ? 1.4 : 1, 0xFFC070);
             }
             shotsSeen = shots;
             if (wreck()) {
@@ -904,6 +902,8 @@ public final class UraniumVehicles {
                 return;
             }
             double v = Math.abs(along);
+            if (hp() < spec.hp * 0.35 && tickCount % 4 == 0) UraniumVfx.Client.run(hp() < spec.hp * 0.15 ? "vehicle/burning" : "vehicle/smoking", point(0, spec.h * 0.75, 0), Vec3.ZERO, spec.w * 0.4, 0xFFFFFF);
+            if (v > 0.15 && tickCount % 3 == 0 && (onGround() || isInWater() || spec.kind == Kind.HOVER || spec.kind == Kind.HELI && v < 0.6 || spec.kind == Kind.AIR)) UraniumVfx.Client.run("vehicle/" + spec.kind.name().toLowerCase(java.util.Locale.ROOT) + (v > spec.speed * 0.85 ? "_boost" : ""), point(0, 0.15, -spec.w * 0.6), f.scale(-1), spec.w * 0.35, level().getBlockState(blockPosition().below()).getMapColor(level(), blockPosition().below()).col);
             if (on && exhaust != null && tickCount % (v > 0.1 ? 3 : 7) == 0) UraniumVfx.Client.play(spec.x.motor == Motor.FISSION ? UraniumVfx.VAPOR : UraniumVfx.EXHAUST, point(exhaust[0], exhaust[1], exhaust[2]), exhaust[1] > 2.2 ? new Vec3(0, 1, 0) : f.scale(-1), spec.x.motor == Motor.PETROL ? 0.7 : 1.1, spec.x.motor == Motor.FISSION ? 0xBFE8FF : hp() < spec.hp * 0.35f ? 0x26241F : spec.x.motor == Motor.DIESEL ? 0x4A4844 : 0x8E9296);
             boolean wet = isInWater() || spec.kind == Kind.HOVER && level().getFluidState(blockPosition().below()).is(FluidTags.WATER);
             if (v > 0.12 && tickCount % 2 == 0) {
@@ -939,13 +939,9 @@ public final class UraniumVehicles {
             if (p != null && p.getVehicle() instanceof Vehicle v) e.setDistance(e.getDistance() + v.spec.w * (v.spec.flies() ? 2 : v.spec.kind == Kind.SEA ? 1.7f : 1.1f));
         }
 
-        private static final KeyMapping SEAT = new KeyMapping("Vehicle: change seat", org.lwjgl.glfw.GLFW.GLFW_KEY_N, KeyMapping.Category.GAMEPLAY), AMMO = new KeyMapping("Vehicle: change ammo", org.lwjgl.glfw.GLFW.GLFW_KEY_B, KeyMapping.Category.GAMEPLAY),
-                HORN = new KeyMapping("Vehicle: horn", org.lwjgl.glfw.GLFW.GLFW_KEY_J, KeyMapping.Category.GAMEPLAY), LIGHTS = new KeyMapping("Vehicle: headlights", org.lwjgl.glfw.GLFW.GLFW_KEY_O, KeyMapping.Category.GAMEPLAY);
+        private static final UraniumKeys.Key SEAT = UraniumKeys.SEAT, AMMO = UraniumKeys.SHELL, HORN = UraniumKeys.HORN, LIGHTS = UraniumKeys.LIGHTS;
         private static boolean firing;
         private static Entity target;
-
-        @SubscribeEvent
-        public static void keys(RegisterKeyMappingsEvent e) { e.register(SEAT); e.register(AMMO); e.register(HORN); e.register(LIGHTS); }
 
         @SubscribeEvent
         public static void tick(ClientTickEvent.Post e) {

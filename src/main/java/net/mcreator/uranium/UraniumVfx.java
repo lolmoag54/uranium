@@ -1,8 +1,22 @@
 package net.mcreator.uranium;
 
+import java.io.IOException;
+import java.io.Reader;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.WeakHashMap;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.mojang.brigadier.arguments.StringArgumentType;
 
 import org.joml.Matrix3f;
 import org.joml.Quaternionf;
@@ -14,15 +28,22 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.renderer.state.level.QuadParticleRenderState;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleLimit;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ParticleStatus;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ClipContext;
@@ -35,6 +56,9 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -45,7 +69,11 @@ import net.neoforged.neoforge.registries.RegisterEvent;
  *
  * Le serveur nomme un effet (UraniumVfx.play) : un seul petit paquet. Le client en fait des particules « mote », teintees, avec les textures de tools/atelier/vfx.js.
  * Ce sont des particules ordinaires du jeu, sans post-traitement : Iris et les autres shaders les dessinent comme les leurs.
- * Budgets : BUDGET paquets par tick et par monde, LIMIT particules vivantes, moins avec la distance et avec le reglage « Particules » du joueur.
+ * Budgets : BUDGET paquets par tick et par monde, Quality.cap particules vivantes, moins avec la distance et avec le reglage « Particules » du joueur.
+ *
+ * Catalogue (2026-12-28, demande de Frivolus : « 500 vfx ») : tools/atelier/vfx_catalogue.js ecrit assets/uranium/vfx/effects.json, un nom -> des couches (texture,
+ * forme, vitesse, couleurs...). Serveur : UraniumVfx.fx(l, "machine/crusher", ...). Client : Client.run(...). Les declencheurs sont dans UraniumVfxWorld.
+ * Reglage leger / normal / max : touche « Effects », ou /uraniumvfx. Essai : /uraniumvfx play NOM.
  * Les rayons, spheres et eclairs restent dans UraniumBosses.fx ; Client.accent leur ajoute etincelles et braises.
  */
 @EventBusSubscriber(modid = UraniumBosses.MODID)
@@ -54,7 +82,7 @@ public final class UraniumVfx {
     static final int MUZZLE = 0, METAL = 1, DUST = 2, BLAST = 3, EXHAUST = 4, WHEELS = 5, WAKE = 6, WRECK = 7, EMBERS = 8, LINK = 9, STREAM = 10, CRACKLE = 11, VAPOR = 12, FLARE = 13, HULL = 14;
     /** Palette du mod. */
     static final int URANIUM = 0x7BE83A, THORIUM = 0x4DA3FF, RADIUM = 0x47E5A6, POLONIUM = 0xB58CFF, PLUTONIUM = 0xFF6A4D, STEEL = 0x9AA4B0, FIRE = 0xFFA040, FAULT = 0xFF3B24;
-    static final int BUDGET = 160, LIMIT = 2400;
+    static final int BUDGET = 220;
     static final double RANGE = 72;
 
     public record Play(int kind, Vec3 at, Vec3 v, float size, int color) implements CustomPacketPayload {
@@ -69,6 +97,32 @@ public final class UraniumVfx {
         @Override public Type<Play> type() { return TYPE; }
     }
 
+    /** Un effet du catalogue. */
+    public record Named(String name, Vec3 at, Vec3 v, float size, int color) implements CustomPacketPayload {
+        public static final Type<Named> TYPE = new Type<>(UraniumReactor.id("vfx_named"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Named> CODEC = StreamCodec.of((b, p) -> {
+            b.writeUtf(p.name, 64);
+            b.writeDouble(p.at.x); b.writeDouble(p.at.y); b.writeDouble(p.at.z);
+            b.writeFloat((float) p.v.x); b.writeFloat((float) p.v.y); b.writeFloat((float) p.v.z);
+            b.writeFloat(p.size);
+            b.writeInt(p.color);
+        }, b -> new Named(b.readUtf(64), new Vec3(b.readDouble(), b.readDouble(), b.readDouble()), new Vec3(b.readFloat(), b.readFloat(), b.readFloat()), b.readFloat(), b.readInt()));
+        @Override public Type<Named> type() { return TYPE; }
+    }
+
+    /** Remplace sendParticles pour les particules du jeu : « base/flame », avec le nombre, l'etalement et la vitesse demandes. */
+    public record Puffs(String name, Vec3 at, Vec3 spread, float speed, int count) implements CustomPacketPayload {
+        public static final Type<Puffs> TYPE = new Type<>(UraniumReactor.id("vfx_puffs"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Puffs> CODEC = StreamCodec.of((b, p) -> {
+            b.writeUtf(p.name, 64);
+            b.writeDouble(p.at.x); b.writeDouble(p.at.y); b.writeDouble(p.at.z);
+            b.writeFloat((float) p.spread.x); b.writeFloat((float) p.spread.y); b.writeFloat((float) p.spread.z);
+            b.writeFloat(p.speed);
+            b.writeVarInt(p.count);
+        }, b -> new Puffs(b.readUtf(64), new Vec3(b.readDouble(), b.readDouble(), b.readDouble()), new Vec3(b.readFloat(), b.readFloat(), b.readFloat()), b.readFloat(), b.readVarInt()));
+        @Override public Type<Puffs> type() { return TYPE; }
+    }
+
     static final SimpleParticleType MOTE = new SimpleParticleType(false);
     private static final Map<Level, long[]> SPENT = new WeakHashMap<>(); // [tick, paquets]
 
@@ -80,10 +134,49 @@ public final class UraniumVfx {
         PacketDistributor.sendToPlayersNear(l, null, at.x, at.y, at.z, RANGE, new Play(kind, at, v, (float) size, color));
     }
 
+    private static boolean broke(ServerLevel l) {
+        long[] s = SPENT.computeIfAbsent(l, k -> new long[2]);
+        if (s[0] != l.getGameTime()) { s[0] = l.getGameTime(); s[1] = 0; }
+        return ++s[1] > BUDGET;
+    }
+
+    /** Joue un effet du catalogue. color : utilisee par les couches de couleur « @ ». */
+    static void fx(ServerLevel l, String name, Vec3 at, Vec3 v, double size, int color) {
+        if (broke(l) && !name.startsWith("boss/") && !name.startsWith("build/")) return;
+        PacketDistributor.sendToPlayersNear(l, null, at.x, at.y, at.z, RANGE, new Named(name, at, v, (float) size, color));
+    }
+    static void fx(ServerLevel l, String name, Vec3 at) { fx(l, name, at, Vec3.ZERO, 1, 0xFFFFFF); }
+
+    /**
+     * Meme signature que ServerLevel.sendParticles : les particules du jeu ordinaire deviennent leur version du mod (table BASE du catalogue).
+     * Bloc, objet, ou particule sans equivalent : envoyee telle quelle. n = 0 : (dx, dy, dz) est une direction, comme dans le jeu.
+     */
+    public static int puffs(ServerLevel l, ParticleOptions o, double x, double y, double z, int n, double dx, double dy, double dz, double speed) {
+        Identifier id = BuiltInRegistries.PARTICLE_TYPE.getKey(o.getType());
+        if (id == null || !BASE.contains(id.getPath())) return l.sendParticles(o, x, y, z, n, dx, dy, dz, speed);
+        if (broke(l)) return 0;
+        PacketDistributor.sendToPlayersNear(l, null, x, y, z, 48, new Puffs("base/" + id.getPath(), new Vec3(x, y, z), new Vec3(dx, dy, dz), (float) speed, n));
+        return n;
+    }
+    /** Visible de tres loin (fonte du coeur) : le jeu garde la main, un effet du mod s'arrete avant. */
+    public static int puffs(ServerLevel l, ParticleOptions o, boolean far, boolean always, double x, double y, double z, int n, double dx, double dy, double dz, double speed) { return l.sendParticles(o, far, always, x, y, z, n, dx, dy, dz, speed); }
+    /** Comme sendParticles(player, ...) : pour un seul joueur. */
+    public static boolean puffs(ServerLevel l, ServerPlayer p, ParticleOptions o, boolean far, boolean always, double x, double y, double z, int n, double dx, double dy, double dz, double speed) {
+        Identifier id = BuiltInRegistries.PARTICLE_TYPE.getKey(o.getType());
+        if (id == null || !BASE.contains(id.getPath())) return l.sendParticles(p, o, far, always, x, y, z, n, dx, dy, dz, speed);
+        PacketDistributor.sendToPlayer(p, new Puffs("base/" + id.getPath(), new Vec3(x, y, z), new Vec3(dx, dy, dz), (float) speed, n));
+        return true;
+    }
+    /** Doit suivre BASE dans tools/atelier/vfx_catalogue.js (le script le verifie). */
+    static final Set<String> BASE = Set.of("electric_spark", "lava", "large_smoke", "cloud", "cherry_leaves", "soul_fire_flame", "campfire_cosy_smoke", "flame", "end_rod", "soul", "totem_of_undying", "snowflake",
+            "smoke", "sculk_soul", "crit", "reverse_portal", "portal", "glow", "explosion_emitter", "explosion", "enchanted_hit", "ash", "white_ash", "splash", "small_flame", "note", "item_slime", "heart", "happy_villager", "crimson_spore", "bubble", "dripping_lava");
+
     static void play(ServerLevel l, int kind, BlockPos at, Vec3 v, double size, int color) { play(l, kind, Vec3.atCenterOf(at), v, size, color); }
 
     @SubscribeEvent
-    public static void payloads(RegisterPayloadHandlersEvent e) { e.registrar("vfx1").playToClient(Play.TYPE, Play.CODEC, (p, ctx) -> ctx.enqueueWork(() -> Client.play(p.kind, p.at, p.v, p.size, p.color))); }
+    public static void payloads(RegisterPayloadHandlersEvent e) { e.registrar("vfx2").playToClient(Play.TYPE, Play.CODEC, (p, ctx) -> ctx.enqueueWork(() -> Client.play(p.kind, p.at, p.v, p.size, p.color)))
+            .playToClient(Named.TYPE, Named.CODEC, (p, ctx) -> ctx.enqueueWork(() -> Client.run(p.name, p.at, p.v, p.size, p.color)))
+            .playToClient(Puffs.TYPE, Puffs.CODEC, (p, ctx) -> ctx.enqueueWork(() -> Client.puffs(p))); }
 
     @SubscribeEvent
     public static void register(RegisterEvent e) { e.register(Registries.PARTICLE_TYPE, h -> h.register(UraniumReactor.id("mote"), MOTE)); }
@@ -94,8 +187,26 @@ public final class UraniumVfx {
     @EventBusSubscriber(modid = UraniumBosses.MODID, value = Dist.CLIENT)
     public static final class Client {
         /** Numeros des textures, dans l'ordre de tools/atelier/vfx.js. */
-        static final int SPARK = 0, GLOW = 1, STAR = 2, SMOKE = 3, RING = 6, SCORCH = 7, DROP = 8, BIT = 9, SHARD = 10, FLAME = 11, COUNT = 12;
-        private static final ParticleLimit CAP = new ParticleLimit(LIMIT);
+        static final int SPARK = 0, GLOW = 1, STAR = 2, SMOKE = 3, RING = 6, SCORCH = 7, DROP = 8, BIT = 9, SHARD = 10, FLAME = 11, BURST = 20, SLASH = 28, BOLT = 33;
+        private static int count = 70; // nombre de textures, relu dans le catalogue
+
+        /** Reglage du joueur, garde dans config/uranium_vfx.txt. detail : part des particules ; cap : particules vivantes ; near : portee des ambiances ; rate : frequence des ambiances. */
+        enum Quality {
+            LIGHT("Light", 0.4, 1200, 10, 0.3), NORMAL("Normal", 1, 3600, 18, 1), MAX("Max", 1.8, 8000, 26, 2);
+            final String label; final double detail, rate; final int near; final ParticleLimit cap;
+            Quality(String label, double detail, int cap, int near, double rate) { this.label = label; this.detail = detail; this.cap = new ParticleLimit(cap); this.near = near; this.rate = rate; }
+        }
+        private static Quality quality;
+        static Quality quality() {
+            if (quality == null) try { quality = Quality.valueOf(Files.readString(FILE).trim()); } catch (Exception e) { quality = Quality.NORMAL; }
+            return quality;
+        }
+        private static final Path FILE = FMLPaths.CONFIGDIR.get().resolve("uranium_vfx.txt");
+        static void quality(Quality q) {
+            quality = q;
+            try { Files.writeString(FILE, q.name()); } catch (IOException e) { UraniumMod.LOGGER.warn("uranium_vfx.txt : {}", e.toString()); }
+            Minecraft.getInstance().gui.setOverlayMessage(Component.literal("Effects: " + q.label).withColor(0x7BE83A), false);
+        }
         private static final Vec3 UP = new Vec3(0, 1, 0);
         private static SpriteSet sprites;
         private static final RandomSource R = RandomSource.create();
@@ -133,7 +244,7 @@ public final class UraniumVfx {
             if (m.level == null || m.player == null || sprites == null) return false;
             double d = m.gameRenderer.getMainCamera().position().distanceTo(at);
             ParticleStatus s = m.options.particles().get();
-            detail = (s == ParticleStatus.ALL ? 1 : s == ParticleStatus.DECREASED ? 0.5 : 0.2) * Mth.clamp(1.3 - d / RANGE, 0.2, 1);
+            detail = quality().detail * (s == ParticleStatus.ALL ? 1 : s == ParticleStatus.DECREASED ? 0.5 : 0.2) * Mth.clamp(1.3 - d / RANGE, 0.2, 1);
             return d < RANGE * 1.3;
         }
 
@@ -199,6 +310,162 @@ public final class UraniumVfx {
             }
         }
 
+        // ================================================================== catalogue
+        /** Une couche : tex premiere image, frames, n particules ; shape et r : ou elles naissent ; out, dir, up, jit : vitesses ; c0, c1 : couleurs (« @ » : celle de l'appel). */
+        private record Layer(int tex, int frames, boolean film, double n, String shape, double r, double r2, double out0, double out1, double dir0, double dir1, double up0, double up1, double jit,
+                double life0, double life1, double s0, double s1, Tint c0, Tint c1, double alpha, double g, boolean solid, double drag, String mode, boolean dull, double in, double swirl, double pull,
+                double wobble, double spin, boolean roll, double trail, int delay, int over, double chance) {}
+        /** base : -1 pour la couleur de l'appel ; k : part de blanc (positif) ou de noir (negatif). */
+        private record Tint(int base, double k) { int of(int c) { int b = base < 0 ? c : base; return k == 0 ? b : mix(b, k > 0 ? 0xFFFFFF : 0x000000, Math.abs(k)); } }
+        private record Later(long at, Layer y, Vec3 p, Vec3 v, double k, int c, int n) {}
+        private static Map<String, List<Layer>> catalogue;
+        private static final List<Later> QUEUE = new ArrayList<>();
+
+        static Set<String> names() { load(); return catalogue.keySet(); }
+        static boolean has(String name) { load(); return catalogue.containsKey(name); }
+        static void forget() { catalogue = null; }
+
+        private static double at(JsonElement e, int i) { return e.isJsonArray() ? e.getAsJsonArray().get(Math.min(i, e.getAsJsonArray().size() - 1)).getAsDouble() : e.getAsDouble(); }
+        private static double num(JsonObject o, String k, int i, double other) { return o.has(k) ? at(o.get(k), i) : other; }
+        private static Tint tint(String s) {
+            String[] a = s.split("[+-]", 2);
+            double k = a.length < 2 ? 0 : Double.parseDouble(a[1]) * (s.contains("-") ? -1 : 1);
+            return new Tint(a[0].equals("@") ? -1 : Integer.parseInt(a[0], 16), k);
+        }
+
+        private static void load() {
+            if (catalogue != null) return;
+            catalogue = new HashMap<>();
+            try (Reader in = Minecraft.getInstance().getResourceManager().openAsReader(UraniumReactor.id("vfx/effects.json"))) {
+                JsonObject all = JsonParser.parseReader(in).getAsJsonObject(), tex = all.getAsJsonObject("tex");
+                count = all.get("count").getAsInt();
+                List<List<Layer>> parts = new ArrayList<>();
+                for (JsonElement p : all.getAsJsonArray("layers")) {
+                    JsonObject o = p.getAsJsonObject();
+                    try {
+                    String t = o.get("t").getAsString(), c = o.get("c").isJsonArray() ? o.getAsJsonArray("c").get(0).getAsString() : o.get("c").getAsString(), c1 = o.get("c").isJsonArray() ? o.getAsJsonArray("c").get(1).getAsString() : c;
+                    JsonArray f = tex.getAsJsonArray(t);
+                    if (f == null) throw new IOException("texture inconnue : " + t);
+                    parts.add(List.of(new Layer(f.get(0).getAsInt(), f.get(1).getAsInt(), !t.equals("smoke") && !t.equals("bolt") && !t.equals("rune"), num(o, "n", 0, 1), o.has("sh") ? o.get("sh").getAsString() : "point", num(o, "r", 0, 0), num(o, "r", 1, 0),
+                            num(o, "out", 0, 0), num(o, "out", 1, 0), num(o, "dir", 0, 0), num(o, "dir", 1, 0), num(o, "up", 0, 0), num(o, "up", 1, 0), num(o, "j", 0, 0), num(o, "l", 0, 12), num(o, "l", 1, 12),
+                            num(o, "s", 0, 0.1), num(o, "s", 1, 0.1), tint(c), tint(c1), num(o, "a", 0, 1), num(o, "g", 0, 0), o.has("solid"), num(o, "drag", 0, 0.96), o.has("m") ? o.get("m").getAsString() : "", o.has("dull"),
+                            num(o, "in", 0, 0), num(o, "sw", 0, 0), num(o, "pull", 0, 0), num(o, "wob", 0, 0), num(o, "spin", 0, 0), o.has("roll"), num(o, "trail", 0, 0), (int) num(o, "wait", 0, 0), (int) num(o, "over", 0, 0), num(o, "ch", 0, 1))));
+                    } catch (Exception bad) { parts.add(List.of()); UraniumMod.LOGGER.warn("couche d'effet ignoree : {} ({})", o, bad.toString()); } // une couche fausse ne coupe pas les autres
+                }
+                for (Map.Entry<String, JsonElement> e : all.getAsJsonObject("effects").entrySet()) {
+                    List<Layer> y = new ArrayList<>();
+                    for (JsonElement i : e.getValue().getAsJsonArray()) y.addAll(parts.get(i.getAsInt()));
+                    catalogue.put(e.getKey(), y);
+                }
+            } catch (Exception e) { UraniumMod.LOGGER.error("catalogue d'effets illisible", e); }
+        }
+
+        /** Joue un effet du catalogue ; rien si le nom n'existe pas. */
+        static void run(String name, Vec3 p, Vec3 v, double k, int c) {
+            load();
+            List<Layer> all = catalogue.get(name);
+            if (all == null || !ready(p)) return;
+            for (Layer y : all) {
+                if (y.chance < 1 && R.nextDouble() > y.chance) continue;
+                int n = n(y.n * (y.shape.equals("point") ? 1 : Mth.clamp(k, 0.4, 3)));
+                if (n == 0 && y.n == 1 && y.shape.equals("point") && y.over == 0) n = 1; // l'eclat central reste, meme en leger
+                if (n == 0) continue;
+                if (y.delay == 0 && y.over == 0) emit(y, p, v, k, c, n);
+                else if (QUEUE.size() < 600) {
+                    long now = Minecraft.getInstance().level.getGameTime();
+                    if (y.over == 0) QUEUE.add(new Later(now + y.delay, y, p, v, k, c, n));
+                    else { int each = Math.max(1, Mth.ceil((double) n / y.over)); for (int i = 0; i * each < n; i++) QUEUE.add(new Later(now + y.delay + (long) i * y.over * each / n, y, p, v, k, c, Math.min(each, n - i * each))); }
+                }
+            }
+        }
+        static void run(String name, Vec3 p) { run(name, p, Vec3.ZERO, 1, 0xFFFFFF); }
+
+        @SubscribeEvent
+        public static void later(ClientTickEvent.Post e) {
+            Minecraft m = Minecraft.getInstance();
+            while (UraniumKeys.EFFECTS.consumeClick()) quality(Quality.values()[(quality().ordinal() + 1) % 3]);
+            if (m.level == null) { QUEUE.clear(); return; }
+            if (m.isPaused() || QUEUE.isEmpty()) return;
+            long now = m.level.getGameTime();
+            List<Later> due = new ArrayList<>();
+            QUEUE.removeIf(q -> { if (q.at > now && q.at < now + 400) return false; due.add(q); return true; });
+            for (Later q : due) if (ready(q.p)) emit(q.y, q.p, q.v, q.k, q.c, q.n);
+        }
+
+        private static void emit(Layer y, Vec3 p, Vec3 v, double k, int c, int n) {
+            double speed = Mth.clamp(k, 0.35, 3), len = v.length();
+            Vec3 f = len < 1e-4 ? UP : v.scale(1 / len), a = Math.abs(f.y) > 0.95 ? new Vec3(1, 0, 0) : UP.cross(f).normalize(), b = f.cross(a);
+            for (int i = 0; i < n; i++) {
+                double t = rnd(0, 6.283), r = y.r2 > y.r ? rnd(y.r, y.r2) * k : y.r * k, u = n == 1 ? R.nextDouble() : (i + R.nextDouble()) / n;
+                Vec3 o, d;
+                switch (y.shape) {
+                    case "sphere" -> { d = jitter(1).normalize(); o = d.scale(r); }
+                    case "ball" -> { d = jitter(1); o = d.scale(r * 0.7); d = d.normalize(); }
+                    case "ring" -> { t = u * 6.283; d = new Vec3(Math.cos(t), 0, Math.sin(t)); o = d.scale(r); }
+                    case "disc" -> { d = new Vec3(Math.cos(t), 0, Math.sin(t)); o = d.scale(r * Math.sqrt(R.nextDouble())); }
+                    case "halo" -> { t = u * 6.283; d = a.scale(Math.cos(t)).add(b.scale(Math.sin(t))); o = d.scale(r); }          // anneau face a la direction
+                    case "cone" -> { d = f.add(a.scale(rnd(-r, r) / k)).add(b.scale(rnd(-r, r) / k)).normalize(); o = Vec3.ZERO; } // r : ouverture
+                    case "line" -> { d = a.scale(Math.cos(t)).add(b.scale(Math.sin(t))); o = v.scale(u).add(d.scale(r)); }
+                    case "helix" -> { t = u * 18.85; d = new Vec3(Math.cos(t), 0, Math.sin(t)); o = d.scale(r).add(0, u * 2.2 * k, 0); }
+                    case "column" -> { d = new Vec3(Math.cos(t), 0, Math.sin(t)); o = d.scale(r).add(0, R.nextDouble() * 2 * k, 0); }
+                    case "box" -> { d = UP; o = jitter(1).scale(r); }
+                    case "arc" -> { t = (u - 0.5) * 2.4; d = f.scale(Math.cos(t)).add(a.scale(Math.sin(t))); o = d.scale(r); }     // eventail devant
+                    default -> { d = jitter(1).normalize(); o = Vec3.ZERO; }
+                }
+                Vec3 s = d.scale(rnd(y.out0, y.out1) * speed).add(f.scale(rnd(y.dir0, y.dir1) * speed)).add(jitter(y.jit)).add(0, rnd(y.up0, y.up1), 0), at = p.add(o);
+                int tex = y.film ? y.tex : y.tex + R.nextInt(y.frames);
+                if (Math.max(y.s0, y.s1) * k > 0.26 && y.tex != SMOKE && near(at)) continue; // colle a l'oeil : il remplirait l'ecran
+                int c0 = y.c0.of(c), c1 = y.c1.of(c);
+                Mote q = add(tex, at, s, rnd(y.life0, y.life1), y.s0 * k, y.s1 * k, c0, c1).slows(y.drag);
+                if (y.film && y.frames > 1) q.film(y.tex, y.frames);
+                if (y.alpha != 1) q.alpha(y.alpha);
+                if (y.in > 0) q.appears(y.in);
+                if (y.g != 0) q.falls(y.g, y.solid);
+                if (y.dull) q.dull();
+                if (y.swirl != 0 || y.pull != 0) q.around(p, y.swirl, y.pull);
+                if (y.wobble > 0) q.wobbles(y.wobble);
+                if (y.roll) q.turn(rnd(0, 6.283));
+                if (y.spin != 0) q.spins(R.nextBoolean() ? y.spin : -y.spin);
+                if (y.trail > 0 && detail > 0.35) q.trails(GLOW, y.trail * k, c0);
+                switch (y.mode) { case "streak" -> q.streak(); case "floor" -> q.flat(UP); case "face" -> q.flat(f); case "side" -> q.flat(a); default -> { } }
+            }
+        }
+
+        static void puffs(Puffs p) {
+            load();
+            List<Layer> all = catalogue.get(p.name);
+            if (all == null || !ready(p.at)) return;
+            int n = p.count == 0 ? 1 : n(Math.min(80, p.count));
+            for (int i = 0; i < n; i++) {
+                Vec3 o = p.count == 0 ? p.at : p.at.add(R.nextGaussian() * p.spread.x, R.nextGaussian() * p.spread.y, R.nextGaussian() * p.spread.z);
+                Vec3 v = p.count == 0 ? p.spread.scale(p.speed) : new Vec3(R.nextGaussian(), R.nextGaussian(), R.nextGaussian()).scale(p.speed);
+                for (Layer y : all) {
+                    if (y.chance < 1 && R.nextDouble() > y.chance) continue;
+                    Mote q = add(y.film ? y.tex : y.tex + R.nextInt(y.frames), o, v.add(jitter(y.jit)).add(0, rnd(y.up0, y.up1), 0), rnd(y.life0, y.life1), y.s0, y.s1, y.c0.of(0xFFFFFF), y.c1.of(0xFFFFFF)).slows(y.drag);
+                    if (y.film && y.frames > 1) q.film(y.tex, y.frames);
+                    if (y.alpha != 1) q.alpha(y.alpha);
+                    if (y.g != 0) q.falls(y.g, y.solid);
+                    if (y.dull) q.dull();
+                    if (y.roll) q.turn(rnd(0, 6.283));
+                    if (y.spin != 0) q.spins(R.nextBoolean() ? y.spin : -y.spin);
+                    if (y.wobble > 0) q.wobbles(y.wobble);
+                    if (y.mode.equals("streak")) q.streak();
+                }
+            }
+        }
+
+        @SubscribeEvent
+        public static void commands(RegisterClientCommandsEvent e) {
+            e.getDispatcher().register(Commands.literal("uraniumvfx")
+                    .then(Commands.literal("light").executes(x -> { quality(Quality.LIGHT); return 1; })).then(Commands.literal("normal").executes(x -> { quality(Quality.NORMAL); return 1; })).then(Commands.literal("max").executes(x -> { quality(Quality.MAX); return 1; }))
+                    .then(Commands.literal("count").executes(x -> { x.getSource().sendSuccess(() -> Component.literal(names().size() + " effects"), false); return names().size(); }))
+                    .then(Commands.literal("play").then(Commands.argument("name", StringArgumentType.greedyString()).suggests((x, b) -> SharedSuggestionProvider.suggest(names(), b)).executes(x -> {
+                        var p = Minecraft.getInstance().player;
+                        run(StringArgumentType.getString(x, "name"), p.getEyePosition().add(p.getLookAngle().scale(4)), p.getLookAngle(), 1, URANIUM);
+                        return 1;
+                    }))));
+        }
+
         /** Etincelles et braises ajoutees aux rayons, spheres et eclairs existants : tous les boss et toutes les armes en profitent d'un coup. */
         static void accent(UraniumBosses.Fx f) {
             Vec3 p = new Vec3(f.x(), f.y(), f.z()), e = p.add(f.a(), f.b(), f.c());
@@ -220,9 +487,14 @@ public final class UraniumVfx {
             private double alpha0 = 1;
             private boolean lit = true, streak;
             private Vec3 normal;
+            private final ParticleLimit cap = quality().cap;
+            // --- couches du catalogue
+            private int first, frames = 1, trail = -1, trailColor;
+            private double fadeIn, swirl, pull, wobble, spin, trailSize;
+            private Vec3 pivot;
 
             Mote(ClientLevel l, int sprite, Vec3 p, Vec3 v, int life, double s0, double s1, int c0, int c1) {
-                super(l, p.x, p.y, p.z, sprites.get(sprite, COUNT - 1));
+                super(l, p.x, p.y, p.z, sprites.get(sprite, count - 1));
                 this.s0 = s0; this.s1 = s1; this.c0 = c0; this.c1 = c1;
                 xd = v.x; yd = v.y; zd = v.z;
                 lifetime = life;
@@ -243,18 +515,36 @@ public final class UraniumVfx {
             /** Recoit la lumiere du monde au lieu de briller seule : fumee, poussiere, debris. */
             Mote dull() { lit = false; return this; }
 
+            Mote film(int from, int n) { first = from; frames = n; return this; }
+            Mote appears(double k) { fadeIn = k; look(); return this; }
+            Mote around(Vec3 c, double swirl, double pull) { pivot = c; this.swirl = swirl; this.pull = pull; return this; }
+            Mote wobbles(double k) { wobble = k; return this; }
+            Mote spins(double k) { spin = k; return this; }
+            Mote trails(int sprite, double size, int color) { trail = sprite; trailSize = size; trailColor = color; return this; }
+
             private void look() {
                 double k = Mth.clamp((double) age / lifetime, 0, 1);
+                if (frames > 1) setSprite(sprites.get(first + Math.min(frames - 1, (int) (k * frames)), count - 1));
                 quadSize = (float) Mth.lerp(1 - (1 - k) * (1 - k), s0, s1);
                 int c = mix(c0, c1, k);
                 setColor((c >> 16 & 255) / 255f, (c >> 8 & 255) / 255f, (c & 255) / 255f);
-                setAlpha((float) (alpha0 * Math.min(1, (1 - k) * 2.2)));
+                setAlpha((float) (alpha0 * Math.min(1, (1 - k) * 2.2) * (fadeIn > 0 ? Math.min(1, k / fadeIn) : 1)));
             }
 
-            @Override public void tick() { super.tick(); look(); }
+            @Override
+            public void tick() {
+                double x0 = 0, z0 = 0;
+                if (pivot != null) { x0 = x - pivot.x; z0 = z - pivot.z; xd -= x0 * pull; zd -= z0 * pull; yd -= (y - pivot.y) * pull; }
+                if (wobble > 0) { xd += (R.nextDouble() - 0.5) * wobble; yd += (R.nextDouble() - 0.5) * wobble; zd += (R.nextDouble() - 0.5) * wobble; }
+                super.tick();
+                if (swirl != 0) { double c = Math.cos(swirl), s = Math.sin(swirl), q = xd * c - zd * s; zd = xd * s + zd * c; xd = q; setPos(x + x0 * c - z0 * s - x0, y, z + x0 * s + z0 * c - z0); } // tourne autour du pivot
+                if (spin != 0) { oRoll = roll; roll += (float) spin; }
+                if (trail >= 0 && age % 2 == 0 && !removed) add(trail, new Vec3(x, y, z), Vec3.ZERO, 8, trailSize, 0.01, trailColor, trailColor).alpha(0.7);
+                look();
+            }
             @Override protected Layer getLayer() { return Layer.TRANSLUCENT; }
             @Override protected int getLightCoords(float a) { return lit ? 0xF000F0 : super.getLightCoords(a); }
-            @Override public Optional<ParticleLimit> getParticleLimit() { return Optional.of(CAP); }
+            @Override public Optional<ParticleLimit> getParticleLimit() { return Optional.of(cap); }
 
             @Override
             public void extract(QuadParticleRenderState out, Camera cam, float t) {

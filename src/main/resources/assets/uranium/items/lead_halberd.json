@@ -1,6 +1,23 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "uranium:item/lead_halberd"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "uranium:item/lead_halberd"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "uranium:item/lead_halberd",
+      "model": {
+        "type": "uranium:melee",
+        "mesh": "lead_halberd"
+      }
+    }
   }
 }

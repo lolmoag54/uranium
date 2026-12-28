@@ -31,8 +31,8 @@
   },
   "aim": {
     "ticks": 6,
-    "zoom": 0.75,
-    "scope": false
+    "zoom": 0.4,
+    "scope": true
   },
   "reload": {
     "type": "shells",
@@ -84,7 +84,7 @@
   "sidearm": false,
   "style": "heavy",
   "view": {
-    "texture": "armes",
+    "texture": "armes_fines",
     "sight_y": 8.8,
     "mount_y": 4.6,
     "mount_z": -4.5,

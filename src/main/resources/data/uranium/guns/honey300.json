@@ -1,0 +1,111 @@
+{
+  "ammo": "ammo_939",
+  "magazine": 30,
+  "mode": "auto",
+  "burst": 1,
+  "cooldown": 2,
+  "range": 92,
+  "noise": 12,
+  "damage": {
+    "base": 3.6,
+    "pellets": 1,
+    "head": 1.5,
+    "falloff_start": 0.55,
+    "falloff_min": 0.7,
+    "penetration": 1
+  },
+  "spread": {
+    "hip": 0.036,
+    "aim": 0.0045,
+    "sight": 0.0027,
+    "bloom": 0.09,
+    "bloom_max": 1,
+    "bloom_decay": 0.1,
+    "move": 0.4,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 0.55,
+    "horizontal": 0.35,
+    "recovery": 0.55
+  },
+  "aim": {
+    "ticks": 4,
+    "zoom": 0.75,
+    "scope": false
+  },
+  "reload": {
+    "type": "magazine",
+    "load_at": 33,
+    "ticks": 46,
+    "empty_ticks": 60,
+    "rate": 1,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "hitscan"
+  },
+  "effect": "silent",
+  "color": "#B45CFF",
+  "irradiate": false,
+  "visual": {
+    "flash": 0.1,
+    "flash_color": "#ffd28a",
+    "smoke": 0.3,
+    "tracer": "",
+    "tracer_every": 2,
+    "casing": "ammo_939",
+    "casing_on_reload": false,
+    "hide_empty": false
+  },
+  "sounds": {
+    "fire": "honey300_fire",
+    "reload": "honey300_reload",
+    "reload_empty": "honey300_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "red_dot_sight",
+    "vitrified_optic",
+    "thermal_optic",
+    "marksman_scope",
+    "precision_scope",
+    "extended_magazine",
+    "quick_magazine",
+    "heavy_stock",
+    "tactical_stock",
+    "vertical_grip",
+    "angled_grip",
+    "laser_grip",
+    "coolant_module",
+    "overclock_module",
+    "isotope_module",
+    "kit_ap",
+    "kit_he",
+    "kit_inc",
+    "kit_op"
+  ],
+  "sidearm": false,
+  "style": "rifle",
+  "view": {
+    "texture": "armes_fines",
+    "sight_y": 7.2,
+    "mount_y": 3.1,
+    "mount_z": -4.5,
+    "aim_z": 0.85,
+    "mid_z": 0.08281,
+    "menu_z": -1.07425,
+    "arm": 2.1,
+    "hip_x": 0.19,
+    "hip_y": -0.215,
+    "hip_z": -0.72,
+    "hip_yaw": 2.4,
+    "hip_pitch": 1.2,
+    "hip_roll": 3,
+    "back": 18.15
+  }
+}

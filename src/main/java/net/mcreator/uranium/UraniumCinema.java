@@ -422,7 +422,7 @@ public final class UraniumCinema {
         public static void onInput(MovementInputUpdateEvent e) {
             if (!filming() && !stopped()) return;
             var i = e.getInput();
-            skipHeld = i.keyPresses.shift();
+            skipHeld = UraniumKeys.SKIP.isDown();
             i.keyPresses = net.minecraft.world.entity.player.Input.EMPTY;
             try {
                 if (MOVE == null) { MOVE = net.minecraft.client.player.ClientInput.class.getDeclaredField("moveVector"); MOVE.setAccessible(true); }
@@ -557,7 +557,7 @@ public final class UraniumCinema {
                 spaced(g, f, q.get(2).getAsString(), w * (q.size() > 6 ? q.get(6).getAsDouble() : 0.5), h * q.get(4).getAsDouble(), size * h * 0.0058, size > 1.4 ? 2.2 : 0.6, rgb(q.get(5).getAsString()), al, w);
             }
             if (!judging() && !cur.name.equals("fin") && (t < 70 || skipTicks > 0)) {
-                String s = "Hold " + Minecraft.getInstance().options.keyShift.getTranslatedKeyMessage().getString() + " to skip";
+                String s = "Hold " + UraniumKeys.SKIP.shown() + " to skip";
                 int x = w - f.width(s) - 8, y = h - b / 2 - 4;
                 g.text(f, s, x, y, 0x80FFFFFF, false);
                 if (skipTicks > 0) g.fill(x, y + 10, x + (int) (f.width(s) * Math.min(1, skipTicks / 22.0)), y + 11, 0xFFFFE0A0);

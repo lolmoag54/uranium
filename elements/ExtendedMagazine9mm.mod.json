@@ -32,7 +32,7 @@
     "specialInformation": {
       "fixedValue": [
         "Glock 17: 33 rounds instead of 17",
-        "Hold a compatible weapon and press V to attach it"
+        "Hold a compatible weapon and open its attachments menu"
       ]
     },
     "glowCondition": {

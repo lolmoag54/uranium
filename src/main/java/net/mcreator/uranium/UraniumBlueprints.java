@@ -5,10 +5,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.lwjgl.glfw.GLFW;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -24,7 +22,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
@@ -191,10 +188,7 @@ public final class UraniumBlueprints {
     /** Touche « Structure guide » : sur un objet survole dans un inventaire, sur l'objet tenu, ou sur le bloc regarde. */
     @EventBusSubscriber(modid = UraniumMultiblocks.MODID, value = Dist.CLIENT)
     public static final class Client {
-        static final KeyMapping KEY = new KeyMapping("Structure guide", GLFW.GLFW_KEY_G, KeyMapping.Category.INVENTORY);
-
-        @SubscribeEvent
-        public static void keys(RegisterKeyMappingsEvent e) { e.register(KEY); }
+        static final UraniumKeys.Key KEY = UraniumKeys.BUILD;
 
         private static boolean show(Screen parent, List<Plan> plans) {
             if (plans.isEmpty()) return false;
@@ -204,7 +198,7 @@ public final class UraniumBlueprints {
 
         @SubscribeEvent
         public static void inScreen(ScreenEvent.KeyPressed.Post e) {
-            if (!KEY.matches(e.getKeyEvent()) || !(e.getScreen() instanceof AbstractContainerScreen<?> s)) return;
+            if (!KEY.hit(e.getKeyEvent()) || !(e.getScreen() instanceof AbstractContainerScreen<?> s)) return;
             Slot slot = s.getHoveredSlot();
             if (slot != null && show(s, of(slot.getItem()))) e.setCanceled(true);
         }
@@ -221,7 +215,7 @@ public final class UraniumBlueprints {
         @SubscribeEvent
         public static void tooltip(ItemTooltipEvent e) {
             List<Plan> p = of(e.getItemStack());
-            if (!p.isEmpty() && UraniumBosses.holds(e.getItemStack(), p.getFirst().main)) e.getToolTip().add(Component.literal("[").append(KEY.getTranslatedKeyMessage()).append("] How to build").withStyle(ChatFormatting.DARK_GRAY));
+            if (!p.isEmpty() && UraniumBosses.holds(e.getItemStack(), p.getFirst().main)) e.getToolTip().add(Component.literal("[").append(KEY.shown()).append("] How to build").withStyle(ChatFormatting.DARK_GRAY));
         }
     }
 }

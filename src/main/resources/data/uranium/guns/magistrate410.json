@@ -1,0 +1,108 @@
+{
+  "ammo": "ammo_12g",
+  "magazine": 5,
+  "mode": "semi",
+  "burst": 1,
+  "cooldown": 10,
+  "range": 22,
+  "noise": 64,
+  "damage": {
+    "base": 1.7,
+    "pellets": 8,
+    "head": 1.2,
+    "falloff_start": 0.35,
+    "falloff_min": 0.5,
+    "penetration": 0
+  },
+  "spread": {
+    "hip": 0.14,
+    "aim": 0.1,
+    "sight": 0.06,
+    "bloom": 0.1,
+    "bloom_max": 1,
+    "bloom_decay": 0.1,
+    "move": 0.25,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 6.4,
+    "horizontal": 0.3,
+    "recovery": 0.7
+  },
+  "aim": {
+    "ticks": 3,
+    "zoom": 0.75,
+    "scope": false
+  },
+  "reload": {
+    "type": "revolver",
+    "load_at": 33,
+    "ticks": 44,
+    "empty_ticks": 44,
+    "rate": 1,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "hitscan"
+  },
+  "effect": "none",
+  "color": "#B45CFF",
+  "irradiate": false,
+  "visual": {
+    "flash": 1.5,
+    "flash_color": "#ffd28a",
+    "smoke": 2,
+    "tracer": "#ffdca0",
+    "tracer_every": 1,
+    "casing": "ammo_12g",
+    "casing_on_reload": true,
+    "hide_empty": false
+  },
+  "sounds": {
+    "fire": "magistrate410_fire",
+    "reload": "magistrate410_reload",
+    "reload_empty": "magistrate410_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "red_dot_sight",
+    "vitrified_optic",
+    "thermal_optic",
+    "muzzle_brake",
+    "compensator",
+    "long_barrel",
+    "match_barrel",
+    "skeleton_stock",
+    "tactical_stock",
+    "laser_grip",
+    "coolant_module",
+    "isotope_module",
+    "kit_ap",
+    "kit_he",
+    "kit_inc",
+    "kit_op"
+  ],
+  "sidearm": true,
+  "style": "pistol",
+  "view": {
+    "texture": "armes_fines",
+    "sight_y": 5.4,
+    "mount_y": 1.25,
+    "mount_z": -2,
+    "aim_z": 0.5,
+    "mid_z": 0.31875,
+    "menu_z": 0.035,
+    "arm": 1.5,
+    "hip_x": 0.12,
+    "hip_y": -0.185,
+    "hip_z": -0.72,
+    "hip_yaw": 2.5,
+    "hip_pitch": 1.5,
+    "hip_roll": 2,
+    "back": 9.6
+  }
+}

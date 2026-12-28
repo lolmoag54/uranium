@@ -62,7 +62,21 @@ public enum Gun {
 	SUPPORT249("support249"), GENERALIST240("generalist240"), VETERAN60("veteran60"), REAPER54("reaper54"), SQUAD47("squad47"), //
 	CADENCE3("cadence3"), HEAVY_FIFTY("heavy_fifty"), TWELVE_SEVEN("twelve_seven"), BLEEDER7("bleeder7"), LAUNCHER320("launcher320"), //
 	THUMPER79("thumper79"), SHOULDER4("shoulder4"), RECOILLESS84("recoilless84"), HAWK_MISSILE("hawk_missile"), FURNACE202("furnace202"), //
-	AUTO_GRENADE19("auto_grenade19"), POCKET_ROCKET("pocket_rocket"), CLIP_RIFLE1("clip_rifle1"), CARBINE39("carbine39"), SILENT39("silent39");
+	AUTO_GRENADE19("auto_grenade19"), POCKET_ROCKET("pocket_rocket"), CLIP_RIFLE1("clip_rifle1"), CARBINE39("carbine39"), SILENT39("silent39"), //
+	// 2026-12-28, quatrieme serie : soixante armes de plus, inspirees d'armes reelles (tools/atelier/armes_inspirees.js). Ajouter a la fin.
+	ROOK443("rook443"), VETERAN38("veteran38"), TULA33("tula33"), TRIAD93("triad93"), VERTEX9("vertex9"), HERON14("heron14"), //
+	FRENZY18("frenzy18"), AUTOMAG44("automag44"), RACE2011("race2011"), RHINO357("rhino357"), DRAGOON47("dragoon47"), //
+	CONSTABLE455("constable455"), MAGISTRATE410("magistrate410"), KNIGHT19("knight19"), KESTREL9("kestrel9"), //
+	SPECTRE12("spectre12"), NORDIC31("nordic31"), SIEGE43("siege43"), GREASE3("grease3"), SCORPION61("scorpion61"), //
+	ALPINE9("alpine9"), FOLDER2000("folder2000"), NOMAD47("nomad47"), THUNDER14("thunder14"), SHADE9("shade9"), //
+	JADE191("jade191"), ADAPTIVE6("adaptive6"), CASELESS11("caseless11"), SAND_PUP95("sand_pup95"), SMOOTH2000("smooth2000"), //
+	STORM44("storm44"), FUTURE8("future8"), SPEAR7("spear7"), DAWN2("dawn2"), JUNGLE16("jungle16"), HONEY300("honey300"), //
+	MODULAR338("modular338"), SHRIKE54("shrike54"), SCOUT308("scout308"), HUSH127("hush127"), TUNDRA50("tundra50"), //
+	CREST5000("crest5000"), RANCHER94("rancher94"), DROP_CARBINE("drop_carbine"), FROST43("frost43"), BLOSSOM99("blossom99"), //
+	TWINTUBE14("twintube14"), SHOCKWAVE12("shockwave12"), BROOM97("broom97"), ORIGIN12("origin12"), //
+	STAGECOACH87("stagecoach87"), OVERUNDER12("overunder12"), LANCER14("lancer14"), GRAMOPHONE27("gramophone27"), //
+	IRONCLAD18("ironclad18"), TEMPEST_PK("tempest_pk"), OASIS7("oasis7"), POCKET72("pocket72"), LAKESIDE40("lakeside40"), //
+	SKY_NEEDLE("sky_needle");
 
 	public final String id, ammoId;
 	public final float damage;

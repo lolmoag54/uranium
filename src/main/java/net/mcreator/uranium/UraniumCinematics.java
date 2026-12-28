@@ -441,7 +441,7 @@ public final class UraniumCinematics {
             if (s != null) focus = s.position();
             age++;
             boolean jump = false;
-            while (mc.options.keyJump.consumeClick()) jump = true;
+            while (UraniumKeys.SKIP.consumeClick()) jump = true;
             if (jump && skipAt < 0 && age > 12 && age < total) skipAt = (int) age;
             double end = skipAt >= 0 ? skipAt : total;
             if (age >= end + (skipAt >= 0 ? 12 : BACK)) stop(mc);
@@ -651,7 +651,7 @@ public final class UraniumCinematics {
                 g.fill(0, h - bh - 1, w, h - bh, c);
             }
             if (on && age > 20 && bh > 12) {
-                String s = "[" + mc.options.keyJump.getTranslatedKeyMessage().getString() + "] Skip";
+                String s = "[" + UraniumKeys.SKIP.shown() + "] Skip";
                 g.text(mc.font, s, w - mc.font.width(s) - 8, h - bh / 2 - 4, 0x90FFFFFF, false);
             }
         }

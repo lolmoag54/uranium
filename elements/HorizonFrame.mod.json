@@ -91,7 +91,7 @@
     "jumpFactor": 1.0,
     "reactionToPushing": "NORMAL",
     "isNotColidable": false,
-    "soundOnStep": "NETHERITE_BLOCK",
+    "soundOnStep": "NETHERITE",
     "isCustomSoundType": false,
     "breakSound": "",
     "fallSound": "",

@@ -85,7 +85,7 @@
     "kit_sub"
   ],
   "view": {
-    "texture": "armes",
+    "texture": "armes_fines",
     "sight_y": 6.6,
     "mount_y": 2.45,
     "mount_z": -4.5,

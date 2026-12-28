@@ -109,7 +109,7 @@ public final class UraniumNuclear {
         boolean leak = k <= 0 && w > 0 || k <= 0 && leaky(be);
         UraniumReactor.set(l, p, "leaking", leak);
         if (!leak) return;
-        l.sendParticles(ParticleTypes.ITEM_SLIME, p.getX() + 0.5, p.getY() + 0.3, p.getZ() + 0.5, 8, 0.45, 0.2, 0.45, 0.02);
+        UraniumVfx.puffs(l, ParticleTypes.ITEM_SLIME, p.getX() + 0.5, p.getY() + 0.3, p.getZ() + 0.5, 8, 0.45, 0.2, 0.45, 0.02);
         var r = l.getRandom();
         BlockPos q = p.offset(r.nextInt(9) - 4, r.nextInt(5) - 3, r.nextInt(9) - 4);
         if (r.nextInt(6) == 0 && l.isLoaded(q)) {
@@ -139,8 +139,8 @@ public final class UraniumNuclear {
         UraniumReactor.set(l, p, "active", on);
         if (!on) return;
         t.putDouble("rcWater", water - SHOWER_WATER);
-        l.sendParticles(ParticleTypes.FALLING_WATER, p.getX() + 0.5, p.getY() - 0.05, p.getZ() + 0.5, 26, 0.28, 0.02, 0.28, 0);
-        l.sendParticles(ParticleTypes.SPLASH, p.getX() + 0.5, p.getY() - 1.9, p.getZ() + 0.5, 10, 0.3, 0.1, 0.3, 0.05);
+        UraniumVfx.puffs(l, ParticleTypes.FALLING_WATER, p.getX() + 0.5, p.getY() - 0.05, p.getZ() + 0.5, 26, 0.28, 0.02, 0.28, 0);
+        UraniumVfx.puffs(l, ParticleTypes.SPLASH, p.getX() + 0.5, p.getY() - 1.9, p.getZ() + 0.5, 10, 0.3, 0.1, 0.3, 0.05);
         if (l.getGameTime() % 20 == 0) UraniumReactor.sound(l, p, "minecraft:weather.rain", SoundSource.BLOCKS, 0.35f, 1.5f);
     }
 

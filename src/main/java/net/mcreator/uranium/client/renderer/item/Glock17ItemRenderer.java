@@ -233,7 +233,7 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 	private Glock17ItemRenderer(Gun gun, ItemDisplayContext display) {
 		this.gun = gun;
 		this.view = View.of(gun);
-		this.look = gun.data.text("view", "texture", "armes");
+		this.look = gun.data.text("view", "texture", "armes_fines");
 		this.texture = Identifier.fromNamespaceAndPath("uranium", "textures/entities/" + look + ".png");
 		this.firstPerson = display.firstPerson();
 		this.leftHanded = display == ItemDisplayContext.FIRST_PERSON_LEFT_HAND;

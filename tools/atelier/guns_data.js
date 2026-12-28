@@ -41,7 +41,7 @@ for (const m of content.matchAll(/^\t\t[A-Z_]+\("(\w+)", "mod\w+", Category\.(\w
 if (Object.keys(ATT).length !== 14) throw new Error('14 accessoires attendus : ' + Object.keys(ATT).length);
 
 // deuxieme serie (guns_plus.js) : Gun.java n'a que le nom, la fiche dit tout ; on la controle contre le modele d'une fiche complete
-const SECOND = [...gunJava.matchAll(/\b[A-Z0-9_]+\("(\w+)"\)[,;]/g)].map(m => m[1]), PIECES = require('./armes_pieces.js'), PLUS = require('./guns_plus.js')(PIECES), REAL = require('./armes_reelles.js')(PIECES); for (const k of [...Object.keys(PLUS.G), ...Object.keys(REAL.G)]) if (!SECOND.includes(k)) throw new Error('absente de Gun.java : ' + k);
+const SECOND = [...gunJava.matchAll(/\b[A-Z0-9_]+\("(\w+)"\)[,;]/g)].map(m => m[1]), PIECES = require('./armes_pieces_fines.js'), PLUS = require('./guns_plus.js')(PIECES), REAL = require('./armes_reelles.js')(PIECES); for (const k of [...Object.keys(PLUS.G), ...Object.keys(REAL.G)]) if (!SECOND.includes(k)) throw new Error('absente de Gun.java : ' + k);
 for (const m of content.matchAll(/^\t\t[A-Z_]+\("(\w+)", "mod\w+", Category\.(\w+)\)[,;]/gm)) ATT[m[1]] = JSON.parse(mc.read(`${D}attachments/${m[1]}.json`));
 if (Object.keys(ATT).length !== 14 + Object.keys(PLUS.ATT).length) throw new Error('accessoires de GunContent et de guns_plus.js differents');
 let made = 0; const put = (f, o) => { if (ALL || !fs.existsSync(mc.abs(f))) { mc.json(f, o); made++; } };

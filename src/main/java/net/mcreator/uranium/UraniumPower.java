@@ -176,30 +176,36 @@ public final class UraniumPower {
     static List<BlockPos> pillars(BlockPos c, int t) { List<BlockPos> o = new ArrayList<>(); for (Direction d : Direction.Plane.HORIZONTAL) o.add(c.relative(d, t + 2)); return o; }
 
     private static void need(ServerLevel l, BlockPos q, String want, Map<String, Integer> out, BlockPos[] at) {
-        String has = l.isLoaded(q) ? path(l.getBlockState(q)) : "";
+        String has = l.isLoaded(q) ? path(UraniumStructures.real(l, q)) : "";
         if (has.equals(want) || want.equals(SHELL) && has.equals("turbine_glass")) return;
         out.merge(want, 1, Integer::sum);
         if (at[0] == null) at[0] = q.immutable();
     }
 
     private static void coreTick(ServerLevel l, BlockPos p, long now) {
-        if (Math.floorMod(now + p.hashCode(), 20) != 0) return;
+        if (Math.floorMod(now + p.hashCode(), 20) != 0 || !UraniumStructures.loaded(l, p)) return;
         Core c = core(l, p, true);
         int was = c.tier;
         c.tier = 0;
         for (int t = 3; t > 0 && c.tier == 0; t--) if (missing(l, p, t, new BlockPos[1]).isEmpty()) c.tier = t;
         UraniumReactor.set(l, p, "formed", c.tier > 0);
+        // la structure devient un seul modele ; un autre palier rend d'abord les blocs du precedent
+        int fill = c.fe <= 0 ? 0 : c.fe < c.capacity() * 0.34 ? 1 : c.fe < c.capacity() * 0.8 ? 2 : 3;
+        if (c.tier != was) UraniumStructures.open(l, p);
+        if (c.tier > 0) { net.minecraft.core.Direction f = UraniumReactor.facing(l.getBlockState(p)); String id = UraniumStructures.CORE + c.tier; UraniumStructures.close(l, id, p, p, f, fill); UraniumStructures.power(l, id, p, f, fill); }
+        if (c.tier > was) UraniumVfx.fx(l, "build/energy_core" + c.tier, Vec3.atCenterOf(p));
+        else if (c.tier < was) UraniumVfx.fx(l, "build/broken", Vec3.atCenterOf(p), Vec3.ZERO, was, 0xFFFFFF);
         if (c.tier > was) sound(l, p, "minecraft:block.beacon.activate", SoundSource.BLOCKS, 2, 0.6f);
         else if (c.tier < was) sound(l, p, "minecraft:block.beacon.deactivate", SoundSource.BLOCKS, 2, 0.6f);
         Vec3 o = Vec3.atCenterOf(p);
         if (c.tier > 0) {
-            for (BlockPos q : pillars(p, c.tier)) { Vec3 a = Vec3.atCenterOf(q), v = o.subtract(a).normalize().scale(1.6); UraniumBosses.fx(l, UraniumBosses.BEAM, a, v.x, v.y, v.z, 22 << 8 | 3, Kind.CORE.color); }
+            if (fill > 0) UraniumVfx.fx(l, "machine/energy_core" + c.tier, o);
             if (now % 80 < 20) sound(l, p, "minecraft:block.beacon.ambient", SoundSource.BLOCKS, 1, 0.7f + 0.2f * c.tier);
         }
         if (c.fe <= c.capacity()) return;
         // structure ouverte, ou retrecie alors qu'elle etait pleine : il fuit
         c.fe -= Math.max(Math.min(1000, c.fe), c.fe / 200);
-        for (int i = 0; i < 4; i++) UraniumVfx.play(l, UraniumVfx.CRACKLE, o.add(l.getRandom().nextGaussian(), l.getRandom().nextGaussian(), l.getRandom().nextGaussian()), Vec3.ZERO, 3, UraniumVfx.FAULT);
+        UraniumVfx.fx(l, "energy/leak", o);
         sound(l, p, "minecraft:entity.lightning_bolt.impact", SoundSource.BLOCKS, 0.6f, 1.6f);
         for (ServerPlayer s : l.players()) if (s.distanceToSqr(o) < 36 && UraniumBosses.valid(s)) { UraniumBosses.bolt(l, o, s.position().add(0, 1, 0), 8, Kind.CORE.color); s.hurtServer(l, l.damageSources().lightningBolt(), 2); }
     }
@@ -249,7 +255,7 @@ public final class UraniumPower {
         }
         if (moved > 0 && Math.floorMod(now + p.hashCode(), 10) == 0) {
             Vec3 a = Vec3.atBottomCenterOf(p.above());
-            UraniumVfx.play(l, UraniumVfx.STREAM, up ? a : a.add(0, 2.4, 0), new Vec3(0, up ? 2.4 : -2.4, 0), 3, Kind.CORE.color);
+            UraniumVfx.fx(l, up ? "machine/uplink_pylon" : "machine/downlink_pylon", up ? a : a.add(0, 2, 0));
         }
     }
 
@@ -280,15 +286,23 @@ public final class UraniumPower {
         e.setCancellationResult(InteractionResult.SUCCESS);
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p) || !(e.getLevel() instanceof ServerLevel l)) return;
         BlockPos at = e.getPos().immutable();
-        if (pylon) {
+        if (shell) at = live(l, Kind.CORE.id).stream().filter(q -> q.closerThan(e.getPos(), 9)).min((a, b) -> Double.compare(a.distSqr(e.getPos()), b.distSqr(e.getPos()))).orElse(null);
+        if (at == null) { p.sendOverlayMessage(Component.literal("No energy core nearby")); return; }
+        open(p, l, at);
+    }
+
+    /** Aussi appele par UraniumStructures : clic sur le grand modele. */
+    static void open(ServerPlayer p, ServerLevel l, BlockPos at) {
+        String id = path(l.getBlockState(at));
+        Kind k = Kind.of(id);
+        if (id.endsWith("link_pylon")) {
             Core c = nearest(l, at);
             p.sendSystemMessage(c == null ? Component.literal("No energy core in range. A core reaches 64 blocks, then 192, then everywhere.").withStyle(ChatFormatting.YELLOW)
                     : Component.literal("Linked to the core at " + c.at.pos().toShortString() + ": " + amount(c.fe) + " / " + amount(c.capacity()) + " FE").withStyle(ChatFormatting.AQUA));
             return;
         }
+        if (k == null) return;
         if (k == Kind.CORE) {
-            if (shell) at = live(l, Kind.CORE.id).stream().filter(q -> q.closerThan(e.getPos(), 9)).min((a, b) -> Double.compare(a.distSqr(e.getPos()), b.distSqr(e.getPos()))).orElse(null);
-            if (at == null) { p.sendOverlayMessage(Component.literal("No energy core nearby")); return; }
             Core c = core(l, at, true);
             if (c.tier == 0 || p.isShiftKeyDown() && c.tier < 3) { report(l, p, at, c.tier + 1); return; }
         }

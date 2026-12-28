@@ -1,6 +1,23 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "uranium:item/polonium_mace"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "uranium:item/polonium_mace"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "uranium:item/polonium_mace",
+      "model": {
+        "type": "uranium:melee",
+        "mesh": "polonium_mace"
+      }
+    }
   }
 }

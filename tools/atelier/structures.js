@@ -1,0 +1,320 @@
+// Grandes structures d'un seul tenant (2026-12-28, demande de Frivolus, d'apres ses deux images) : coeur d'energie (3 paliers) et reacteur a fusion.
+// node tools/atelier/structures.js [planche.png]    MCreator FERME.
+//
+// Repere : unites de 1/16 de bloc, (0, 0, 0) = centre du bloc central ; le controleur de la fusion est devant, au nord (z negatif).
+// Chaque boite appartient a une case (celle de son centre, ou « at »). Le jeu ne la dessine que si la case est un bloc de structure : un port, le controleur ou un cable
+// pose la restent donc visibles a leur place. Les pieces mobiles (coeur, anneaux) sont dans « parts » et dessinees par UraniumStructures.Client.
+// Sorties : assets/uranium/structures/<id>.json (quads par case, formes de collision, pieces), textures/block/structures.png, structures_glass.png.
+const fs = require('fs'), mc = require('./mc.js'), { Img, M, face, sheet, hex, mix, mul, clamp, h2, vn, fbm } = require('./art.js'), { render } = require('./view.js'), { A, J } = mc;
+const PX = 2;
+
+// ------------------------------------------------------------------ matieres
+const iron = M.paint('#6a6058', .3), iron2 = M.paint('#574e47', .34), dark = M.paint('#3a3633', .3), lattice = M.paint('#4d4742', .24), tile = (x, y, w, h, s) => { const c = M.paint('#4a5450', .16)(x % 16, y % 16, 16, 16, s + (x >> 4) * 7 + (y >> 4) * 13), e = x % 16 === 0 || y % 16 === 0; return e ? [...mul(c, .55), 0] : c; };
+const steel = (x, y, w, h, s) => { const n = .82 + .3 * fbm((x + y) / 9, (x - y) / 40, s), c = mul(hex('#878d94'), n * (.97 + .06 * h2(x, y, s))); return w > 9 && h > 9 && (x === 2 || x === w - 3) && (y === 2 || y === h - 3) ? [...hex('#c8ced4'), 0] : [...c, 0]; };
+const gun = (x, y, w, h, s) => { const c = mul(hex('#4b4d52'), .8 + .4 * fbm(x / 6, y / 6, s)); return w > 9 && h > 9 && (x === 2 || x === w - 3) && (y === 2 || y === h - 3) ? [...hex('#7d8188'), 0] : [...c, 0]; };
+const copper = (x, y, w, h, s) => { const n = .78 + .42 * fbm((x + y) / 8, (x - y) / 26, s), c = mul(hex('#c9693c'), n * (.96 + .08 * h2(x, y, s))); return w > 9 && h > 9 && (x === 2 || x === w - 3) && (y === 2 || y === h - 3) ? [...hex('#f0a878'), 0] : [...c, 0]; };
+const winding = (x, y, w, h, s) => { const k = y % 4; return [...mul(hex(k === 3 ? '#5e2a14' : k === 0 ? '#f0a06a' : '#d0713e'), .85 + .3 * fbm(x / 7, y / 7, s)), 0]; };
+const neon = (x, y, w, h, s) => { const k = clamp(vn(x / 6, y / 6, s) * 1.7 - .35), e = x === 0 || y === 0 || x === w - 1 || y === h - 1; return [...mix(mix(hex('#3df2ea'), hex('#86ff5a'), k), [255, 255, 255], e ? 0 : .45 * h2(x >> 1, y >> 1, s)), 1]; };
+const crystal = (x, y, w, h, s) => { const q = h2(x >> 2, y >> 2, s), c = ['#38e0b0', '#7dff5a', '#b8ff7a', '#5af0e0', '#e4ffc0', '#4fd86a'][Math.floor(q * 6)]; return [...mix(hex(c), [255, 255, 255], (x % 4 === 0 || y % 4 === 0) ? .18 : 0), 1]; };
+const green = (x, y, w, h, s) => { const q = vn(x / 5, y / 5, s), d = Math.hypot((x + .5) / w - .5, (y + .5) / h - .5); return [...mix(mix(hex('#c8ff6a'), hex('#4fc832'), clamp(q * 1.2)), hex('#1e6a22'), clamp(d * 1.5 - .35)), 1]; };
+const barsG = (x, y, w, h, s) => (w > h ? x : y) % 4 < 2 ? [...hex('#a8ff7a'), 1] : [...hex('#1c3a24'), 0];
+const screen = (x, y, w, h, s) => y % 3 === 1 && x > 1 && x < w - 2 && h2(x >> 1, y, s) > .35 ? [...hex('#a8ff9a'), 1] : [...hex('#14301e'), .5];
+const board = (x, y, w, h, s) => { const e = x < 2 || y < 2 || x >= w - 2 || y >= h - 2; if (e) return [...hex('#4b525a'), 0]; const i = x >> 1, j = y >> 1; return h2(i, j, s) > .78 ? [...hex(['#ff4a3a', '#ffb03a', '#5aff7a', '#5ad8ff'][Math.floor(h2(i, j, s + 3) * 4)]), .9] : [...hex('#1a1c20'), 0]; };
+const pane = (x, y, w, h, s) => { const e = x === 0 || y === 0 || x === w - 1 || y === h - 1, k = h2((x + y) >> 1, (x - y) >> 3, s), st = Math.abs((x + y) % 46 - 20) < 2 && k > .5; return e ? [200, 240, 240, 130] : st ? [235, 255, 255, 120] : [130, 220, 215, 30]; };
+
+// ------------------------------------------------------------------ maillage
+const rotP = (p, r) => { if (!r) return p; let [x, y, z] = p.map((v, i) => v - r.o[i]); const a = r.d * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); [x, y, z] = r.a === 'x' ? [x, y * c - z * s, y * s + z * c] : r.a === 'y' ? [x * c + z * s, y, -x * s + z * c] : [x * c - y * s, x * s + y * c, z]; return [x + r.o[0], y + r.o[1], z + r.o[2]]; };
+class Sheet { // toutes les faces des quatre structures, une seule fois chacune
+  constructor() { this.f = new Map(); this.ids = new Map(); }
+  get(mat, w, h, dir, seed) { if (!this.ids.has(mat)) this.ids.set(mat, this.ids.size); const L = dir === 'up' ? 'up' : dir === 'down' ? 'down' : 'side', k = [this.ids.get(mat), w, h, L, seed].join(); if (!this.f.has(k)) this.f.set(k, { mat, w, h, dir: L === 'side' ? 'north' : L, seed: seed * 31 + 5 }); return this.f.get(k); }
+  pack(fill) {
+    const list = [...this.f.values()].sort((a, b) => b.h - a.h || b.w - a.w); let W = 128;
+    for (; ; W *= 2) { let x = 0, y = 0, row = 0, ok = true; for (const f of list) { if (f.w > W) { ok = false; break; } if (x + f.w > W) { x = 0; y += row; row = 0; } f.x = x; f.y = y; x += f.w; row = Math.max(row, f.h); } if (ok && y + row <= W) break; }
+    this.W = W; this.im = new Img(W, W); for (let i = 0; i < W * W; i++) this.im.d.set(fill, i * 4);
+    for (const f of list) if (fill[3]) face(this.im, null, f.x, f.y, f.w, f.h, f.mat, f.dir, f.seed); else for (let y = 0; y < f.h; y++) for (let x = 0; x < f.w; x++) this.im.set(f.x + x, f.y + y, f.mat(x, y, f.w, f.h, f.seed));
+  }
+}
+const SOLID = new Sheet(), GLASS = new Sheet();
+const DIRS = { north: [[1, 1, 0], [0, 1, 0], [0, 0, 0], [1, 0, 0]], south: [[0, 1, 1], [1, 1, 1], [1, 0, 1], [0, 0, 1]], west: [[0, 1, 0], [0, 1, 1], [0, 0, 1], [0, 0, 0]], east: [[1, 1, 1], [1, 1, 0], [1, 0, 0], [1, 0, 1]], up: [[0, 1, 0], [1, 1, 0], [1, 1, 1], [0, 1, 1]], down: [[0, 0, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0]] };
+const SIZE = { north: [0, 1], south: [0, 1], west: [2, 1], east: [2, 1], up: [0, 2], down: [0, 2] }, NORMAL = { north: [0, 0, -1], south: [0, 0, 1], west: [-1, 0, 0], east: [1, 0, 0], up: [0, 1, 0], down: [0, -1, 0] };
+
+/** b(x, y, z, w, h, d, matiere, { rot: [axe, degres, pivot], faces: { up: matiere }, skip: 'up down', light, at: [case], soft }) */
+class Model {
+  constructor(id, half, far = half) { this.id = id; this.half = half; this.far = far; this.boxes = []; this.parts = {}; this.n = 0; this.R = []; }
+  b(x, y, z, w, h, d, m, o = {}) { const r = []; if (o.rot) r.push({ a: o.rot[0], d: o.rot[1], o: o.rot[2] || [x + w / 2, y + h / 2, z + d / 2] }); (o.to || this.boxes).push({ p: [x, y, z], s: [w, h, d], m, r: [...r, ...this.R], n: this.n++, light: [neon, crystal, green, barsG, screen].includes(m) ? 15 : o.light || 0, glass: m === pane, ...o, rot: undefined, to: undefined }); return this; }
+  /** centre en x et z */
+  c(x, y, z, w, h, d, m, o) { return this.b(x - w / 2, y, z - d / 2, w, h, d, m, o); }
+  /** repete f tourne de 0, 90, 180, 270 degres autour de l'axe vertical */
+  four(f, step = 90, from = 0) { for (let a = from; a < 360 + from; a += step) { this.R.unshift({ a: 'y', d: a, o: [0, 0, 0] }); f(a); this.R.shift(); } return this; }
+  turned(rot, f) { this.R.unshift({ a: rot[0], d: rot[1], o: rot[2] || [0, 0, 0] }); f(); this.R.shift(); return this; }
+  part(name, f) { const old = this.boxes, r = this.R; this.boxes = []; this.R = []; f(); this.parts[name] = this.boxes; this.boxes = old; this.R = r; return this; }
+  quads(list, cull) {
+    const plain = list.filter(q => !q.r.some(r => r.d % 90)), out = [];
+    const span = q => { const c = [[0, 0, 0], [1, 1, 1]].map(k => q.r.reduce((p, r) => rotP(p, r), k.map((v, i) => q.p[i] + v * q.s[i]))); return [0, 1, 2].map(i => [Math.min(c[0][i], c[1][i]), Math.max(c[0][i], c[1][i])]); };
+    const S = new Map(plain.map(q => [q, span(q)]));
+    for (const q of list) for (const d in DIRS) {
+      if ((q.skip || '').includes(d)) continue;
+      const v = DIRS[d].map(k => q.r.reduce((p, r) => rotP(p, r), k.map((e, i) => q.p[i] + e * q.s[i]))), nn = q.r.reduce((p, r) => rotP(p, { ...r, o: [0, 0, 0] }), NORMAL[d]);
+      if (cull && S.has(q)) { // face collee contre une autre boite pleine de la meme case ou d'une case toujours presente
+        const ax = [0, 1, 2].find(i => Math.abs(nn[i]) > .9), pos = nn[ax] > 0, me = S.get(q), at = me[ax][pos ? 1 : 0], o = [0, 1, 2].filter(i => i !== ax);
+        if (plain.some(k => k !== q && k.glass === q.glass && !k.soft && this.cell(k).join() === this.cell(q).join() && (z => z[ax][0] < at + (pos ? .01 : -.01) + (pos ? 0 : 0) && z[ax][1] > at - .01 && (pos ? z[ax][1] > at + .2 : z[ax][0] < at - .2) && o.every(i => z[i][0] <= me[i][0] + .01 && z[i][1] >= me[i][1] - .01))(S.get(k)))) continue;
+      }
+      const mat = q.faces?.[d] || q.m, [a, b] = SIZE[d], w = Math.max(1, Math.round(q.s[a] * PX)), h = Math.max(1, Math.round(q.s[b] * PX));
+      out.push({ v, n: nn, f: (q.glass ? GLASS : SOLID).get(mat, w, h, d, q.same ? 0 : q.n % 3), light: q.light, glass: q.glass, q });
+    }
+    return out;
+  }
+  cell(q) { if (q.at) { const c = q.r.reduce((p, r) => rotP(p, r), q.at.map(v => v * 16)); return c.map(v => Math.round(v / 16)); } const c = q.r.reduce((p, r) => rotP(p, r), q.p.map((v, i) => v + q.s[i] / 2)); return c.map((v, i) => clamp(Math.floor((v + 8) / 16), -this.max[i], this.max[i])); }
+}
+
+// ================================================================== pieces communes
+/** Tour en treillis, du bas y0 au sommet y1, centree en (0, z) ; bobine et pointe lumineuse. */
+function tower(m, z, y0, y1, k = 1) {
+  const w = 5 * k, h = y1 - y0;
+  m.c(0, y0, z, 16, 5, 16, iron2, { faces: { up: iron } }).c(0, y0 + 5, z, 13, 5, 13, iron).c(0, y0 + 6, z, 13.6, 2.4, 6, M.vent, { soft: 1 }).c(0, y0 + 6, z, 6, 2.4, 13.6, M.vent, { soft: 1 }).c(0, y0 + 10, z, 14, 2, 14, dark);
+  const a = y0 + 12, b = y1 - 14;
+  for (const [x, q] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) m.c(x * w, a, z + q * w, 2, b - a, 2, lattice);
+  for (let y = a, i = 0; y < b - 2; y += 9, i++) {
+    const L = Math.min(9, b - y), ang = Math.atan2(L, w * 2) * 180 / Math.PI, len = Math.hypot(L, w * 2);
+    for (const s of [-1, 1]) {
+      m.b(-len / 2, y + L / 2 - .6, z + s * w - .6, len, 1.2, 1.2, lattice, { rot: ['z', i % 2 ? ang : -ang], soft: 1, same: 1 });
+      m.b(s * w - .6, y + L / 2 - .6, z - len / 2, 1.2, 1.2, len, lattice, { rot: ['x', i % 2 ? ang : -ang], soft: 1, same: 1 });
+      m.b(-w, y - .5, z + s * w - .7, w * 2, 1.4, 1.4, dark, { soft: 1, same: 1 }).b(s * w - .7, y - .5, z - w, 1.4, 1.4, w * 2, dark, { soft: 1, same: 1 });
+    }
+  }
+  m.c(0, b, z, 14, 3, 14, iron).c(0, b + 3, z, 9, 2, 9, dark).c(0, b + 5, z, 5, 5, 5, winding).c(0, b + 6, z, 6.4, 1.2, 6.4, copper).c(0, b + 8.4, z, 6.4, 1.2, 6.4, copper).c(0, b + 10, z, 2, 4, 2, M.gun).c(0, b + 13, z, 3, 3, 3, neon);
+}
+/** Conduit entre la tour et le corps, le long de z, a la hauteur y. */
+function conduit(m, z0, z1, y) { const L = z1 - z0; m.b(-3, y - 3, z0, 6, 6, L, dark).b(-1.2, y + 3, z0, 2.4, .8, L, neon, { soft: 1 }); for (let z = z0 + 2; z < z1 - 2; z += 6) m.b(-4, y - 4, z, 8, 8, 2, iron); }
+const bolts = (m, x, y, z, s = 1.4) => m.b(x - s / 2, y - s / 2, z - s / 2, s, s, s, M.paint('#9a8f84', .1), { soft: 1, same: 1 });
+/** Pan de tuyaux et boitiers colle sur une face nord, coin bas gauche (x, y), plan z. */
+function greeble(m, x, y, z, w, h, seed) {
+  const r = k => h2(seed, k, 9), P = 1.6;
+  if (r(1) > .4) { const a = x + 2 + r(2) * (w * .3); m.b(a, y, z - P, 2, h, P, dark, { soft: 1 }).b(a - .6, y + h * .3, z - P - .5, 3.2, 1.4, P + .5, iron2, { soft: 1 }).b(a - .6, y + h * .75, z - P - .5, 3.2, 1.4, P + .5, iron2, { soft: 1 }); }
+  const q = x + w * .45, v = y + h * .3; m.b(q, v, z - 1, w * .4, h * .42, 1, r(3) > .66 ? M.vent : r(3) > .33 ? board : iron2, { soft: 1 }); if (r(4) > .5) m.b(q + w * .1, v - 3, z - 1.2, w * .2, 1.6, 1.2, barsG, { soft: 1 });
+}
+
+// ================================================================== coeur d'energie, palier 1 : le cube blinde
+function core1() {
+  const m = new Model('energy_core1', 24); m.max = [3, 1, 3];
+  m.c(0, -22, 0, 44, 44, 44, iron2, { skip: 'north south', faces: { up: iron, down: dark } });
+  m.b(-22, -22, -22, 44, 12, .1, iron2).b(-22, 10, -22, 44, 12, .1, iron2).b(-22, -10, -22, 12, 20, .1, iron2).b(10, -10, -22, 12, 20, .1, iron2); m.b(-22, -22, 21.9, 44, 12, .1, iron2).b(-22, 10, 21.9, 44, 12, .1, iron2).b(-22, -10, 21.9, 12, 20, .1, iron2).b(10, -10, 21.9, 12, 20, .1, iron2);
+  // coins et aretes
+  for (const x of [-1, 1]) for (const z of [-1, 1]) for (const y of [-1, 1]) { m.c(x * 19, y > 0 ? 14 : -24, z * 19, 10, 10, 10, iron); for (const d of [-3, 3]) { bolts(m, x * 19 + d, y * 19 + 3, z * 24); bolts(m, x * 24, y * 19 - 3, z * 19 + d); if (y > 0) bolts(m, x * 19 + d, 24, z * 19 + d); } }
+  m.four(() => { m.b(-14, 18, -24, 28, 6, 6, iron2, { faces: { up: iron } }).b(-14, -24, -24, 28, 6, 6, iron2).b(18, -14, -24, 6, 28, 6, iron2); for (const x of [-7, 7]) m.b(x - 3, 16.5, -24.4, 6, 8, 7, iron).b(x - 3, -24, -24.4, 6, 8, 7, iron); for (const y of [-6.5, 6.5]) m.b(17, y - 3, -24.4, 7.4, 6, 7, iron); });
+  // hublot vert : devant et derriere
+  m.four(() => {
+    m.b(-10, -10, -18, 20, 20, 1, green, { at: [0, 0, -1] }).b(-8, -8, -20.5, 5, 6, 3, crystal, { soft: 1, at: [0, 0, -1] }).b(1, -4, -21, 6, 9, 3, crystal, { soft: 1, at: [0, 0, -1] }).b(-4, 1, -20, 4, 5, 2, crystal, { soft: 1, at: [0, 0, -1] });
+    m.b(-12, 8, -24, 24, 4, 3, iron, { at: [0, 0, -1] }).b(-12, -12, -24, 24, 4, 3, iron, { at: [0, 0, -1] }).b(-12, -8, -24, 4, 16, 3, iron, { at: [0, 0, -1] }).b(8, -8, -24, 4, 16, 3, iron, { at: [0, 0, -1] }).b(-8, -8, -22.6, 16, 16, .4, pane, { at: [0, 0, -1] });
+    for (const [x, y] of [[-10, 10], [10, 10], [-10, -10], [10, -10], [0, 10], [0, -10], [-10, 0], [10, 0]]) bolts(m, x, y, -24, 1.6);
+    m.b(-18, -16, -23.6, 2, 26, 2, dark).b(-18, -17, -23.6, 9, 2, 2, dark).b(-19, -4, -24, 4, 2, 2.6, iron).b(12.8, 11, -23.4, 4, 5, 1.6, M.vent);
+  }, 180);
+  // cotes : tuyaux, vanne, armoire
+  m.four(() => {
+    m.b(-14, -18, -23.6, 2, 32, 2, dark).b(-14, 12, -23.6, 12, 2, 2, dark).b(-4, 2, -23.6, 2, 12, 2, dark).b(-15, 0, -24, 4, 2, 2.8, iron).b(-15, -10, -24, 4, 2, 2.8, iron);
+    m.b(0, -6, -23.8, 11, 13, 2.4, M.paint('#7b8a80', .3)).b(1.5, 3, -24.2, 4, 2.4, .6, screen, { soft: 1 }).b(7.4, 2.6, -24.2, 2, 2, .6, M.glow('#ff5a3a'), { soft: 1, light: 15 }).b(4, -4, -24.2, 1.4, 4, .8, M.brass, { soft: 1 });
+    m.b(5, -16, -23.6, 2, 10, 2, dark).b(5, -17, -23.6, 11, 2, 2, dark).b(2.6, -14.6, -24.6, 7, 7, 1.2, M.brass, { soft: 1 }).b(4.4, -12.8, -25, 3.4, 3.4, 1, M.gun, { soft: 1 }).b(10, 11, -23.6, 6, 4, 1.6, M.vent, { soft: 1 });
+  }, 180, 90);
+  // dessus
+  m.c(0, 22, 0, 22, 1.4, 22, iron).c(0, 23, 0, 12, 1, 12, iron2, { rot: ['y', 45, [0, 0, 0]] }); for (const [x, z] of [[-9, -9], [9, -9], [-9, 9], [9, 9]]) bolts(m, x, 23.6, z, 1.8);
+  m.b(-19, 22, -5, 7, 2, 2, dark).b(-19, 22, 1, 7, 2, 2, dark).b(12, 22, -3, 7, 2, 2, dark);
+  // stabilisateurs : une borne sur un pied, reliee au cube
+  m.four(() => { conduit(m, -41, -24, -18); m.c(0, -24, -48, 14, 4, 14, iron2).c(0, -20, -48, 8, 12, 8, iron).c(0, -19, -48, 8.6, 4, 5, M.vent, { soft: 1 }).c(0, -8, -48, 14, 14, 14, iron, { faces: { up: dark } }).c(0, -4, -48, 14.6, 5, 8, barsG, { soft: 1 }).c(0, -4, -48, 8, 5, 14.6, barsG, { soft: 1 }).c(0, 6, -48, 9, 2, 9, copper).c(0, 8, -48, 4, 8, 4, winding).c(0, 16, -48, 6, 2, 6, copper).c(0, 18, -48, 3, 4, 3, neon); });
+  return m;
+}
+
+// ================================================================== palier 2 : le cube vitre, son anneau et son coeur
+function core2() {
+  const m = new Model('energy_core2', 40); m.max = [4, 2, 4];
+  const H = 40;
+  m.c(0, -40, 0, 72, 4, 72, dark, { faces: { up: tile } });
+  for (const x of [-1, 1]) for (const z of [-1, 1]) for (const y of [-1, 1]) { // coins massifs
+    m.c(x * 33, y > 0 ? 26 : -40, z * 33, 14, 14, 14, iron); m.c(x * 33, y > 0 ? 24 : -26, z * 33, 11, 2, 11, iron2);
+    for (const d of [-4, 4]) for (const e of [-4, 4]) { bolts(m, x * 33 + d, y * 33 + e, z * 40); bolts(m, x * 40, y * 33 + e, z * 33 + d); if (y > 0) bolts(m, x * 33 + d, 40, z * 33 + e); }
+  }
+  m.four(() => {
+    for (const y of [-1, 1]) { const o = y > 0 ? 31 : -39; m.b(-26, o, -39, 52, 8, 8, iron2, { faces: { up: iron } }).b(-26, o + 3, -39.5, 18, 2, .6, neon, { soft: 1 }).b(8, o + 3, -39.5, 18, 2, .6, neon, { soft: 1 }); m.b(-7, o - 1, -40, 14, 10, 10, iron).b(-4, o + 1.6, -40.5, 8, 4.8, .6, barsG, { soft: 1 }); if (y > 0) m.b(-26, 39, -36, 18, .6, 2, neon, { soft: 1 }).b(8, 39, -36, 18, .6, 2, neon, { soft: 1 }); }
+    m.b(31, -24, -39, 8, 48, 8, iron2).b(34, -22, -39.5, 2, 16, .6, neon, { soft: 1 }).b(34, 6, -39.5, 2, 16, .6, neon, { soft: 1 }).b(39, -22, -36, .6, 16, 2, neon, { soft: 1 }).b(39, 6, -36, .6, 16, 2, neon, { soft: 1 }).b(29.8, -6, -40.2, 10.4, 12, 10, iron).b(33, -3, -40.7, 4, 6, .6, neon, { soft: 1 });
+    m.b(-31, -31, -37, 62, 62, .8, pane, { at: [0, 0, -2] });
+    // echarpes dans les angles
+    for (const s of [-1, 1]) for (const y of [-1, 1]) m.b(s * 25 - 8, y * 25 - 1.6, -36, 16, 3.2, 3.2, iron2, { rot: ['z', s * y < 0 ? 45 : -45], soft: 1 });
+    conduit(m, -56, -40, 0); tower(m, -64, -40, 38, .86);
+  });
+  m.c(0, 37.4, 0, 62, .8, 62, pane, { at: [0, 2, 0] });
+  m.c(0, -36, 0, 20, 3, 20, iron2).c(0, -33, 0, 14, 2, 14, iron).c(0, -32, 0, 10, 1.6, 10, neon).c(0, 33, 0, 10, 4, 10, iron2).c(0, 31.8, 0, 6, 1.4, 6, neon);
+  for (const [x, z] of [[-27, -27], [27, -27], [-27, 27], [27, 27]]) m.c(x, -36, z, 7, 10, 7, iron2).c(x, -26, z, 3, 3, 3, M.brass);
+  m.part('core', () => { m.c(0, -11, 0, 22, 22, 22, crystal); }).part('core2', () => m.c(0, -9, 0, 18, 18, 18, crystal, { rot: ['y', 45, [0, 0, 0]] }));
+  m.part('ring0', () => m.four(a => m.b(-5.2, -4, -28, 10.4, 8, 7, a / 22.5 % 2 ? iron : iron2).b(-3, -1, -28.5, 6, 2, .6, a / 22.5 % 4 ? M.vent : neon, { soft: 1 }), 22.5));
+  return m;
+}
+
+// ================================================================== palier 3 : le temple, ses arches et ses quatre tours
+function core3() {
+  const m = new Model('energy_core3', 56); m.max = [5, 3, 5];
+  // socle
+  m.c(0, -56, 0, 112, 6, 112, iron2, { faces: { up: dark } }).c(0, -50, 0, 84, 3, 84, dark, { faces: { up: tile } }).c(0, -47, 0, 40, 2, 40, iron2, { faces: { up: tile } }).c(0, -45, 0, 26, 2, 26, iron).c(0, -43, 0, 18, 1.6, 18, neon);
+  m.four(() => {
+    // mur bas, porte et marches au milieu, machines de part et d'autre
+    for (const s of [-1, 1]) {
+      m.b(s > 0 ? 14 : -38, -50, -55, 24, 14, 12, iron2, { faces: { up: iron } }).b(s > 0 ? 12 : -40, -36, -56, 28, 3, 14, iron); greeble(m, s > 0 ? 15 : -37, -49, -55, 22, 12, s * 7 + 20);
+      m.b(s > 0 ? 16 : -26, -33, -54, 10, 7, 10, iron).b(s > 0 ? 17.5 : -24.5, -31.6, -54.5, 7, 4, .8, M.vent, { soft: 1 }).b(s > 0 ? 28 : -36, -33, -53, 8, 5, 8, dark).b(s > 0 ? 29.5 : -34.5, -28, -51.5, 5, 1, 5, barsG, { soft: 1 });
+      for (let i = 0; i < 3; i++) { const x = s * (18 + i * 6.4); m.b(x - 2, -48, -57.4, 4, 9, 2.6, M.paint('#8a8177', .2), { soft: 1 }).b(x - 2, -39.4, -56.6, 4, 2.4, 5, M.paint('#8a8177', .2), { soft: 1 }); }
+      m.b(s * 12 - 2, -50, -56, 4, 20, 8, iron);
+    }
+    m.b(-10, -50, -52, 20, 3, 8, iron2).b(-10, -53, -56, 20, 3, 5, iron2).b(-10, -34, -55, 20, 4, 8, iron).b(-7, -33, -55.6, 14, 2.4, .8, screen, { soft: 1 }).b(-10, -47, -49, 20, 13, 1, M.grate, { soft: 1 }).b(-10, -47, -47.8, 20, 13, .6, green, { soft: 1 });
+    // epaules en gradins de part et d'autre d'une grande ouverture, linteau fin au milieu
+    for (const q of [-1, 1]) {
+      const B = (x0, x1, y, z, h, d, c, o) => m.b(q > 0 ? x0 : -x1, y, z, x1 - x0, h, d, c, o);
+      B(24, 42, 26, -54, 8, 11, iron2, { faces: { up: iron } }); B(21, 38, 34, -50, 5, 11, iron, { faces: { up: iron } }); B(18, 34, 39, -45, 5, 10, iron2, { faces: { up: iron } }); B(15, 29, 44, -40, 4, 10, iron, { faces: { up: iron2 } });
+      B(26, 40, 29, -54.6, 2, .8, neon, { soft: 1 }); B(20.4, 21, 35, -48, 3, 7, neon, { soft: 1 }); B(27, 33, 21, -53, 5, 8, dark, {}); B(29, 31, 13, -50, 8, 2, M.gun, { soft: 1 }); B(28.4, 31.6, 11, -50.6, 2.4, 3.2, neon, { soft: 1 });
+      m.b(q > 0 ? 2 : -26, 40, -49, 24, 4, 5, iron2, { rot: ['z', q * -12, [q * 26, 38, -46]] });
+    }
+    m.c(0, 41, -46.5, 11, 9, 8, iron).c(0, 43.4, -51, 7, 4, 1, barsG, { soft: 1 }).c(0, 37, -46.5, 4, 4, 4, M.gun, { soft: 1 }).c(0, 35, -46.5, 5, 2.4, 5, neon, { soft: 1 });
+    conduit(m, -72, -56, 0); m.b(-6, -8, -60, 12, 16, 5, iron, { at: [0, 0, -4] }).b(-2, -56, -58, 4, 48, 3, dark, { at: [0, 0, -4] });
+    tower(m, -80, -56, 50);
+  });
+  // piliers d'angle et arches en diagonale jusqu'au moyeu
+  m.four(() => {
+    m.c(0, -50, -66, 26, 20, 18, iron2, { faces: { up: iron } }).c(0, -30, -66, 22, 4, 16, iron).c(0, -44, -75.2, 14, 9, 1, M.vent, { soft: 1 }).c(0, -26, -66, 14, 50, 13, iron2).c(0, -24, -72.9, 3, 46, .8, neon, { soft: 1 }).c(0, -24, -59.2, 3, 46, .8, neon, { soft: 1 });
+    for (const x of [-7.3, 7.3]) m.c(x, -20, -66, .8, 38, 2.4, neon, { soft: 1 });
+    for (const y of [-14, 6]) m.c(0, y, -66, 17, 7, 16, iron).c(0, y + 1.6, -74.4, 8, 3.6, .8, neon, { soft: 1 }); m.c(0, -28, -57, 8, 6, 5, dark).c(0, -26, -54.4, 5, 3, .8, neon, { soft: 1 });
+    // coude, puis poutre inclinee
+    m.c(0, 22, -64, 17, 12, 17, iron).b(-7.5, 30, -66, 15, 11, 26, iron2, { rot: ['x', -28, [0, 34, -60]], faces: { up: iron } }).b(-1.5, 41, -65, 3, .8, 24, neon, { rot: ['x', -28, [0, 34, -60]], soft: 1 }).b(-8, 29.4, -48, 16, 12, 7, iron, { rot: ['x', -28, [0, 34, -60]] });
+    m.b(-6.5, 43, -44, 13, 9, 34, iron2, { faces: { up: iron } }).b(-1.5, 52, -42, 3, .8, 30, neon, { soft: 1 }).b(-7.5, 42, -30, 15, 11, 6, iron).b(-7.5, 42, -44, 15, 11, 5, iron); m.b(-3, 36, -34, 6, 8, 5, dark, { rot: ['x', 30], soft: 1 }).b(-1.5, 40.5, -40, 3, 2.6, 24, neon, { soft: 1 });
+  }, 90, 45);
+  m.c(0, 41, 0, 24, 13, 24, iron).c(0, 54, 0, 16, 2, 16, iron2).c(0, 37, 0, 14, 4, 14, dark).c(0, 34.6, 0, 9, 2.6, 9, neon); for (const [x, z] of [[-9, -9], [9, -9], [-9, 9], [9, 9]]) bolts(m, x, 54.4, z, 2);
+  m.part('core', () => m.c(0, -15, 0, 30, 30, 30, crystal)).part('core2', () => { m.c(0, -12, 0, 24, 24, 24, crystal, { rot: ['x', 45, [0, 0, 0]] }); });
+  m.part('shards', () => { for (let i = 0; i < 8; i++) { const a = i * 45, y = (h2(i, 3, 1) - .5) * 26; m.turned(['y', a], () => m.b(-1.6, y, -26, 3.2, 3.2, 3.2, crystal, { rot: ['x', 45] })); } });
+  const seg = (r, n, w, h, d) => m.four(a => m.b(-w / 2, -h / 2, -r - d / 2, w, h, d, Math.round(a * n / 360) % 2 ? iron : iron2).b(-w / 4, -h / 6, -r - d / 2 - .5, w / 2, h / 3, .6, Math.round(a * n / 360) % 3 ? dark : neon, { soft: 1 }), 360 / n);
+  m.part('ring0', () => seg(32, 18, 10.4, 7, 6)); m.part('ring1', () => seg(26, 14, 9.6, 5, 5)); m.part('ring2', () => seg(38, 22, 8, 5, 4));
+  return m;
+}
+
+// ================================================================== reacteur a fusion : tokamak carre a pans coupes
+function fusion() {
+  const m = new Model('fusion_controller', 56); m.max = [3, 1, 3];
+  const MACH = [gun, M.vent, board, gun, M.hazard, gun, steel];
+  // socle : une machine par case du pourtour
+  for (let x = -3; x <= 3; x++) for (let z = -3; z <= 3; z++) {
+    const at = [x, -1, z], d = Math.max(Math.abs(x), Math.abs(z)), corner = Math.abs(x) === 3 && Math.abs(z) === 3, k = h2(x, z, 4);
+    if (d < 3) { m.b(x * 16 - 8, -24, z * 16 - 8, 16, 14, 16, dark, { at, faces: { up: gun } }).b(x * 16 - 7, -10, z * 16 - 7, 14, 1.4, 14, d === 2 ? M.grate : gun, { at }); continue; }
+    m.b(x * 16 - 8, -24, z * 16 - 8, 16, 14, 16, k > .7 ? iron2 : gun, { at }).b(x * 16 - 8, -10, z * 16 - 8, 16, 2, 16, dark, { at, faces: { up: gun } });
+    const sides = [[x === -3, 90], [z === 3, 180], [x === 3, 270], [z === -3, 0]]; // le decor regarde dehors
+    for (const [on, a] of sides) if (on) { const t = [[x, z], [-z, x], [-x, -z], [z, -x]][a / 90], s = Math.floor(h2(x * 3 + a, z, 8) * MACH.length), X = t[0] * 16, q = MACH[s]; m.turned(['y', a], () => {
+      const o = { soft: 1, at: [t[0], -1, -3] };
+      m.b(X - 5.5, -21, -57, 11, 9, 1.4, corner ? iron : dark, o); if (q === M.hazard) m.b(X - 7, -20, -57.6, 14, 5, .8, q, o).b(X - 3, -14, -57.6, 6, 2, .8, screen, o); else m.b(X - 4, -20, -57.8, 8, 7, 1, q, o); if (s === 3) m.b(X - 2.4, -18.4, -58.4, 4.8, 4, .8, M.gun, o); if (s === 6) m.b(X - 2, -18, -58.6, 4, 4, 1, M.glow(k > .5 ? '#ff4a3a' : '#5ad8ff'), { ...o, light: 15 });
+    }); }
+    if (corner) m.c(x * 16, -8, z * 16, 12, 4, 12, iron, { at }).c(x * 16, -4, z * 16, 7, 3, 7, dark, { at }).c(x * 16, -1, z * 16, 3, 4, 3, M.brass, { at }).c(x * 16, 3, z * 16, 2, 2, 2, M.glow('#ffb03a'), { at, light: 15, soft: 1 });
+  }
+  // vitres et montants de l'etage du plasma ; toit alterne acier, cuivre, grilles
+  m.four(() => {
+    for (let i = -2; i <= 2; i++) {
+      const o = { at: [i, 0, -3] }, X = i * 16;
+      m.b(X - 8, -8, -55, 16, 16, .8, pane, o).b(X - 8.5, -8, -55.6, 1.4, 16, 1.4, M.paint('#9fb8bc', 0), { ...o, soft: 1, same: 1 }).b(X - 8, 6.4, -55.6, 16, 1.6, 2, gun, { ...o, soft: 1 }).b(X - 8, -8, -55.6, 16, 1.4, 2, gun, { ...o, soft: 1 });
+      const u = { at: [i, 1, -3] }, mat = i % 2 ? (Math.abs(i) === 1 ? steel : copper) : i ? steel : gun;
+      m.b(X - 8, 8, -55, 16, 11, 15, mat, u).b(X - 7, 19, -52, 14, 2.4, 12, i === 0 ? copper : steel, u); if (i === 0) m.b(X - 5, 11, -56.4, 10, 5, 1.6, dark, u).b(X - 4, 12, -57, 3, 3, .8, M.glow('#ff7a3a'), { ...u, light: 15, soft: 1 }).b(X + 1, 12, -57, 3, 3, .8, board, { ...u, soft: 1 });
+      if (Math.abs(i) === 1) m.b(X - 5, 21, -50, 10, 1, 8, M.grate, { ...u, soft: 1 });
+    }
+    // anneau superieur, au-dessus du plasma
+    for (let i = -2; i < 2; i++) { const u = { at: [i, 1, -2] }, X = i * 16; m.b(X - 8, 8, -40, 16, 14, 16, (i + 2) % 2 ? copper : steel, u).b(X - 6.5, 22, -38.5, 13, 1.6, 13, i === 0 ? M.vent : (i + 2) % 2 ? steel : gun, u); m.b(X - 8, -8, -40, 16, 1, 16, dark, { at: [i, 0, -2], faces: { up: gun } }); }
+    // paroi interieure du canal et puits central
+    for (let i = -1; i <= 1; i++) m.b(i * 16 - 8, -8, -24, 16, 16, 3, i ? steel : gun, { at: [i, 0, -1] }).b(i * 16 - 6, -5, -24.8, 12, 10, 1, M.grate, { at: [i, 0, -1], soft: 1 }).b(i * 16 - 8, 8, -24, 16, 5, 4, i ? iron2 : gun, { at: [i, 1, -1] });
+    for (let i = -1; i <= 0; i++) m.b(i * 16 - 8, -8, -21, 16, 9, 13, dark, { at: [i, 0, -1], faces: { up: M.grate } });
+    // bobines de cuivre : deux par cote, du socle au puits, en marches
+    for (const s of [-1, 1]) {
+      const X = s * 20, W = 9, q = (y, z, h, d, c, w = W) => m.b(X - w / 2, y, z, w, h, d, c, { at: [s, Math.max(-1, Math.min(1, Math.round((y + h / 2) / 16))), Math.max(-3, Math.round((z + d / 2) / 16))] });
+      q(-24, -58, 12, 5, iron2, 11); q(-12, -58.4, 7, 5, copper, 10); q(-5, -58, 6, 5, winding); q(1, -58.4, 6, 5, gun, 10); q(7, -58, 7, 6, winding); q(14, -57.4, 6, 7, copper, 10);
+      for (let i = 0; i < 7; i++) q(17 + Math.min(i, 3) * 1.6 - Math.max(0, i - 4) * 1.6, -54 + i * 5, 4.2, 5.6, i % 2 ? winding : copper, i % 2 ? W : 10);
+      q(8, -20, 14, 4, winding); q(2, -20.4, 7, 4.6, copper, 10);
+    }
+    // tuyaux du puits
+    m.b(-1.5, 2, -20, 3, 3, 14, M.gun, { at: [0, 0, -1], soft: 1 }).b(-2.4, 1, -13, 4.8, 5, 3, copper, { at: [0, 0, -1], soft: 1 });
+  });
+  // colonne centrale
+  m.c(0, -8, 0, 18, 6, 18, iron2, { at: [0, 0, 0] }).c(0, -2, 0, 12, 18, 12, winding, { at: [0, 0, 0] }).c(0, 2, 0, 14, 3, 14, gun, { at: [0, 0, 0] }).c(0, 11, 0, 14, 3, 14, gun, { at: [0, 1, 0] }).c(0, 14, 0, 16, 8, 16, copper, { at: [0, 1, 0] }).c(0, 22, 0, 9, 1.4, 9, dark, { at: [0, 1, 0] }).c(0, 22.6, 0, 5, 1.2, 5, M.glow('#ff9a5a'), { at: [0, 1, 0], soft: 1, light: 15 });
+  for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) m.c(x * 7, -2, z * 7, 2.4, 20, 2.4, M.gun, { at: [0, 0, 0], soft: 1 });
+  return m;
+}
+
+// ================================================================== pylones : seulement l'anneau qui tourne autour de la pointe ; le corps est un modele de bloc (energie.js)
+function pylon(id, up) {
+  const m = new Model(id, 8); m.max = [0, 1, 0];
+  m.part('ring0', () => m.four(a => m.b(-1.5, -.8, -7, 3, 1.6, 1.4, a / 45 % 2 ? copper : iron).b(-.6, -.3, -7.4, 1.2, .6, .5, neon, { soft: 1 }), 45));
+  m.part('core', () => m.c(0, -1.6, 0, 3.2, 3.2, 3.2, up ? green : crystal, { rot: ['x', 45] }));
+  return m;
+}
+
+// ================================================================== ecriture
+const ALL = [core1(), core2(), core3(), fusion(), pylon('uplink_pylon', true), pylon('downlink_pylon', false)], DONE = ALL.map(m => ({ m, still: m.quads(m.boxes, true), parts: Object.fromEntries(Object.entries(m.parts).map(([k, l]) => [k, m.quads(l, false)])) }));
+SOLID.pack([38, 40, 44, 255]); GLASS.pack([0, 0, 0, 0]);
+SOLID.im.save(mc.abs(`${A}textures/block/structures.png`)); GLASS.im.save(mc.abs(`${A}textures/block/structures_glass.png`));
+const uvs = q => { const { x, y, w, h } = q.f; return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]]; }, i10 = v => Math.round(v * 100);
+/** 24 nombres : 4 coins (centiemes d'unite), 4 couples uv (texels), normale dominante, drapeaux (1 lumineux, 2 verre). */
+const pack = (q, c = [0, 0, 0]) => [...q.v.flatMap(p => p.map((v, i) => i10(v - c[i] * 16))), q.f.x, q.f.y, q.f.x + q.f.w, q.f.y + q.f.h, ...q.n.map(v => Math.round(v * 100)), (q.light ? 1 : 0) | (q.glass ? 2 : 0)];
+
+/** Formes de collision : la case est decoupee en 4 x 4 x 4 ; un petit cube est plein si une boite non « soft » y passe. */
+function shapes(m, want) {
+  const G = new Map(), N = 4, U = 16 / N;
+  for (const q of m.boxes) {
+    if (q.soft || Math.min(...q.s) < .05 && !q.glass) { if (!(Math.min(...q.s) < .5 && !q.soft)) continue; }
+    const st = q.s.map(s => Math.max(2, Math.ceil(s / 2) + 1)), own = q.at ? m.cell(q).join() : null;
+    for (let i = 0; i < st[0]; i++) for (let j = 0; j < st[1]; j++) for (let k = 0; k < st[2]; k++) {
+      const e = [i, j, k].map((v, a) => q.p[a] + .06 * q.s[a] + v / (st[a] - 1) * q.s[a] * .88), p = q.r.reduce((o, r) => rotP(o, r), e), c = p.map(v => Math.floor((v + 8) / 16)), key = own || c.join();
+      if (own && own !== c.join()) continue;
+      if (!G.has(key)) G.set(key, new Uint8Array(N ** 3)); const s = p.map((v, a) => clamp(Math.floor((v + 8 - c[a] * 16) / U), 0, N - 1)); G.get(key)[s[0] + s[1] * N + s[2] * N * N] = 1;
+    }
+  }
+  const out = {};
+  for (const [key, g] of G) { const boxes = [], at = (x, y, z) => g[x + y * N + z * N * N];
+    for (let y = 0; y < N; y++) for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) if (at(x, y, z)) { let a = x, b = z, c = y; while (a + 1 < N && at(a + 1, y, z)) a++; const rowOk = (zz, yy) => { for (let i = x; i <= a; i++) if (!at(i, yy, zz)) return false; return true; }; while (b + 1 < N && rowOk(b + 1, y)) b++; while (c + 1 < N && (() => { for (let zz = z; zz <= b; zz++) if (!rowOk(zz, c + 1)) return false; return true; })()) c++; for (let i = x; i <= a; i++) for (let zz = z; zz <= b; zz++) for (let yy = y; yy <= c; yy++) g[i + yy * N + zz * N * N] = 0; boxes.push([x, y, z, a + 1, c + 1, b + 1].map(v => v * U)); }
+    out[key] = boxes; }
+  return out;
+}
+const BOARD = [];
+for (const { m, still, parts } of DONE) {
+  const cells = {}; for (const q of still) { const c = m.cell(q.q); (cells[c.join()] ??= []).push(...pack(q, c)); }
+  const o = { id: m.id, size: SOLID.W, glass: GLASS.W, cells, parts: Object.fromEntries(Object.entries(parts).map(([k, l]) => [k, l.flatMap(q => pack(q))])) };
+  const f = mc.abs(`${A}structures/${m.id}.json`); fs.mkdirSync(require('path').dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(o));
+  // la forme et les cases occupees servent aussi au serveur
+  const s = mc.abs(`src/main/resources/data/uranium/structures/${m.id}.json`); fs.mkdirSync(require('path').dirname(s), { recursive: true }); fs.writeFileSync(s, JSON.stringify({ cells: Object.keys(cells), lit: [...new Set(still.filter(q => q.light).map(q => m.cell(q.q).join()))], shapes: shapes(m) }));
+  console.log(m.id, m.boxes.length, 'boites', still.length, 'faces', Object.values(parts).flat().length, 'mobiles', Object.keys(cells).length, 'cases', Math.round(fs.statSync(f).size / 1024), 'Ko');
+  const tilt = (l, a, d) => l.map(q => ({ ...q, v: q.v.map(p => rotP(p, { a, d, o: [0, 0, 0] })) })), dyn = Object.entries(parts).flatMap(([k, l]) => k === 'ring1' ? tilt(tilt(l, 'x', 62), 'y', 40) : k === 'ring2' ? tilt(tilt(l, 'x', -58), 'y', -30) : l), all = [...still, ...dyn].map(q => ({ v: q.v, uvs: uvs(q), tex: q.glass ? GLASS.im : SOLID.im, g: q.glass }));
+  if (m.id === 'fusion_controller') { const T = new Img(1, 1); T.set(0, 0, [255, 225, 255, 255]); const n = 40; for (let i = 0; i < n; i++) for (let j = 0; j < 8; j++) { const P = (i, j) => { const a = i / n * 6.283, b = j / 8 * 6.283, k = Math.pow(Math.abs(Math.cos(a)) ** 4 + Math.abs(Math.sin(a)) ** 4, -.25), r = 42 * k ** .55 + Math.cos(b) * 7.4; return [Math.cos(a) * r, Math.sin(b) * 7.4, Math.sin(a) * r]; }; all.push({ v: [P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)], uvs: [[0, 0], [0, 0], [0, 0], [0, 0]], tex: T, g: false }); } }
+  all.sort((a, b) => a.g - b.g); if (still.length) BOARD.push([m.id, all]);
+}
+console.log('texture', SOLID.W, 'verre', GLASS.W);
+mc.json(`${A}blockstates/structure_part.json`, { variants: { '': { model: 'minecraft:block/air' } } });
+
+// ================================================================== pylones sans fil : un pied, un mat en treillis, une bobine et une tete ; 28 unites de haut
+const { cube, model, BOARD: PLATES } = require('./blocks.js');
+function mast(up) {
+  const c = (x, y, z, w, h, d, m, o) => cube(8 + x - w / 2, y, 8 + z - d / 2, w, h, d, m, o), L = { light: 14 }, T = { thin: true }, B = [];
+  B.push(c(0, 0, 0, 15, 2, 15, iron2, { faces: { up: iron } }), c(0, 2, 0, 11, 5, 11, iron), c(0, 7, 0, 13, 1.6, 13, dark, { faces: { up: iron2 } }));
+  for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) B.push(c(x * 6, 2, z * 6, 2.4, 2, 2.4, iron), c(x * 3.2, 8.6, z * 3.2, 1.2, 9.4, 1.2, lattice));
+  for (const s of [-1, 1]) { // hublots, grilles, bandeaux
+    B.push(c(0, 3, s * 5.6, 5, 2.6, .5, up ? green : screen, { ...L, ...T }), c(s * 5.6, 3, 0, .5, 2.6, 6, M.vent, T), c(s * 3.6, 3, s * 5.6, 1, 3, .7, dark, T), c(0, 7.4, s * 6.6, 9, .8, .4, neon, { ...L, ...T }), c(s * 6.6, 7.4, 0, .4, .8, 9, neon, { ...L, ...T }));
+    for (const [y, k] of [[8.6, 1], [13.2, -1]]) B.push(c(0, y + 1.9, s * 3.2, 7.4, .7, .7, lattice, { rot: ['z', 45 * k * s], ...T }), c(s * 3.2, y + 1.9, 0, .7, .7, 7.4, lattice, { rot: ['x', 45 * k * s], ...T }));
+    for (const y of [13, 17.4]) B.push(c(0, y, s * 3.2, 7.2, .8, .8, dark, T), c(s * 3.2, y, 0, .8, .8, 7.2, dark, T));
+  }
+  B.push(c(0, 8.6, 0, 1.4, 9.6, 1.4, M.gun), c(0, 18, 0, 9, 1.6, 9, iron, { faces: { up: iron2 } }));
+  if (up) { // emetteur : bobine et pointe
+    B.push(c(0, 19.6, 0, 3.4, 5, 3.4, winding), c(0, 20.2, 0, 5, .8, 5, copper), c(0, 22.4, 0, 5, .8, 5, copper), c(0, 24.6, 0, 2, 2.6, 2, M.gun), c(0, 27, 0, 1.2, 1.4, 1.2, neon, L));
+    for (const [x, z] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) B.push(c(x * 3.6, 19.6, z * 3.6, 1, 3, 1, M.brass), c(x * 3.6, 22.6, z * 3.6, .8, 1, .8, neon, { ...L, ...T }));
+  } else { // recepteur : quatre bras qui tiennent un cristal
+    B.push(c(0, 19.6, 0, 5, 1.4, 5, copper), c(0, 21, 0, 2.4, 1.4, 2.4, M.gun), c(0, 23.4, 0, 3.6, 3.6, 3.6, crystal, { rot: ['y', 45], ...L }));
+    for (const [x, z] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) B.push(c(x * 3.9, 19.6, z * 3.9, 1.6, 6.4, 1.6, iron2), c(x * 3.2, 26, z * 3.2, 2.2, 1.2, 2.2, copper), c(x * 4.8, 21, z * 4.8, z ? .9 : .3, 3.4, z ? .3 : .9, neon, { ...L, ...T }));
+  }
+  return B;
+}
+for (const [id, el, up] of [['uplink_pylon', 'UplinkPylon', true], ['downlink_pylon', 'DownlinkPylon', false]]) {
+  model(id, mast(up), up ? 45 : 46, id, { ...require('./blocks.js').DISPLAY, gui: { rotation: [30, 225, 0], translation: [0, -3, 0], scale: [.44, .44, .44] }, ground: { translation: [0, 2, 0], scale: [.25, .25, .25] }, fixed: { translation: [0, -4, 0], scale: [.42, .42, .42] } });
+  // le bloc ne cache plus le sol autour du pied : transparent, avec sa vraie forme
+  const f = `elements/${el}.mod.json`, o = JSON.parse(mc.read(f)), S = [[0.5, 0, 0.5, 15.5, 8.6, 15.5], [4, 8.6, 4, 12, 16, 12]];
+  Object.assign(o.definition, { boundingBoxes: S.map(([mx, my, mz, Mx, My, Mz]) => ({ mx, my, mz, Mx, My, Mz, subtract: false })), hasTransparency: true, transparencyType: 'CUTOUT', hasCustomOpacity: true, lightOpacity: 0, luminance: { fixedValue: 10 } }); mc.json(f, o);
+  const j = `${J}block/${el}Block.java`; let t = mc.read(j);
+  if (!t.includes('getShape')) { t = t.replace('.requiresCorrectToolForDrops());', '.lightLevel(blockstate -> 10).requiresCorrectToolForDrops().noOcclusion().isRedstoneConductor((bs, br, bp) -> false));').replace('\t@Override\n\tpublic MenuProvider', `\t@Override\n\tpublic net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state, net.minecraft.world.level.BlockGetter world, BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext context) {\n\t\treturn net.minecraft.world.phys.shapes.Shapes.or(${S.map(b => `box(${b.join(', ')})`).join(', ')});\n\t}\n\n\t@Override\n\tpublic MenuProvider`); mc.write(j, t); }
+}
+mc.lang('block.uranium.structure_part', 'Structure', 'Structure');
+mc.element('UraniumStructures', 'code', { reg: 'uranium_structures', locked: true, path: mc.R.mod_elements.find(e => e.name === 'UraniumMultiblocks').path, files: [`${J}UraniumStructures.java`] });
+mc.save();
+if (process.argv[2]) { sheet(PLATES, process.argv[2].replace('.png', '_pylones.png'), { cols: 2, cell: 320 }); const big = BOARD.map(([n, q]) => [n, render(q, { w: 760, h: 700, yaw: +(process.argv[3] || 45), pitch: +(process.argv[4] || 30), bg: [22, 28, 34] })]), im = new Img(1520, 1400); big.forEach(([, s], i) => { for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) im.set((i % 2) * 760 + x, Math.floor(i / 2) * 700 + y, s.get(x, y)); }); im.save(process.argv[2]); }

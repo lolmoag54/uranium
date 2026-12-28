@@ -1,0 +1,109 @@
+{
+  "ammo": "ammo_12g",
+  "magazine": 14,
+  "mode": "semi",
+  "burst": 1,
+  "cooldown": 14,
+  "range": 34,
+  "noise": 64,
+  "damage": {
+    "base": 2.1,
+    "pellets": 8,
+    "head": 1.2,
+    "falloff_start": 0.4,
+    "falloff_min": 0.5,
+    "penetration": 0
+  },
+  "spread": {
+    "hip": 0.1,
+    "aim": 0.064,
+    "sight": 0.0384,
+    "bloom": 0.05,
+    "bloom_max": 1,
+    "bloom_decay": 0.1,
+    "move": 0.15,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 4.6,
+    "horizontal": 0.25,
+    "recovery": 0.75
+  },
+  "aim": {
+    "ticks": 4,
+    "zoom": 0.75,
+    "scope": false
+  },
+  "reload": {
+    "type": "shells",
+    "load_at": 14,
+    "ticks": 14,
+    "empty_ticks": 14,
+    "rate": 1,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "hitscan"
+  },
+  "effect": "none",
+  "color": "#B45CFF",
+  "irradiate": false,
+  "visual": {
+    "flash": 1.4,
+    "flash_color": "#ffd28a",
+    "smoke": 2,
+    "tracer": "",
+    "tracer_every": 1,
+    "casing": "ammo_12g",
+    "casing_on_reload": false,
+    "hide_empty": false
+  },
+  "sounds": {
+    "fire": "twintube14_fire",
+    "reload": "twintube14_reload",
+    "reload_empty": "twintube14_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "red_dot_sight",
+    "vitrified_optic",
+    "thermal_optic",
+    "marksman_scope",
+    "muzzle_brake",
+    "compensator",
+    "long_barrel",
+    "match_barrel",
+    "heavy_barrel",
+    "heavy_stock",
+    "tactical_stock",
+    "laser_grip",
+    "isotope_module",
+    "kit_ap",
+    "kit_he",
+    "kit_inc",
+    "kit_op"
+  ],
+  "sidearm": false,
+  "style": "rifle",
+  "view": {
+    "texture": "armes_fines",
+    "sight_y": 8,
+    "mount_y": 3.9,
+    "mount_z": -4.5,
+    "aim_z": 0.85,
+    "mid_z": 0.365,
+    "menu_z": -1.4356,
+    "arm": 2.1,
+    "hip_x": 0.19,
+    "hip_y": -0.215,
+    "hip_z": -0.72,
+    "hip_yaw": 2.4,
+    "hip_pitch": 1.2,
+    "hip_roll": 3,
+    "back": 26.68
+  }
+}

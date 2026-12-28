@@ -32,7 +32,7 @@
     "specialInformation": {
       "fixedValue": [
         "Bigger zoom, more accurate when aiming",
-        "Hold a compatible weapon and press V to attach it"
+        "Hold a compatible weapon and open its attachments menu"
       ]
     },
     "glowCondition": {

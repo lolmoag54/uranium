@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "uranium:item/pocket72_icon_a",
+    "layer1": "uranium:item/pocket72_icon_b"
+  }
+}

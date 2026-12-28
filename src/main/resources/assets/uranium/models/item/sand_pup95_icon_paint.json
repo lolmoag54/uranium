@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "uranium:item/sand_pup95_icon_a",
+    "layer1": "uranium:item/sand_pup95_icon_b"
+  }
+}

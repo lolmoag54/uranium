@@ -456,7 +456,7 @@ public final class UraniumWasteland {
                 if (t == 6) snd(b, "entity.breeze.inhale", 1, 0.6f);
                 if (t > 8 && t < 29) {
                     Vec3 m = at(0.6, 0, 1.6), d = fwd();
-                    for (int i = 0; i < 3; i++) l.sendParticles(UraniumBosses.dust(TOXIC, 1.8f), m.x + d.x * i, m.y - 0.12 * i, m.z + d.z * i, 2, 0.15 + 0.16 * i, 0.12 + 0.12 * i, 0.15 + 0.16 * i, 0);
+                    for (int i = 0; i < 3; i++) UraniumVfx.puffs(l, UraniumBosses.dust(TOXIC, 1.8f), m.x + d.x * i, m.y - 0.12 * i, m.z + d.z * i, 2, 0.15 + 0.16 * i, 0.12 + 0.12 * i, 0.15 + 0.16 * i, 0);
                     if (t % 5 == 0) for (ServerPlayer p : players(l, b.position(), 4.6)) {
                         if (unit(flat(p.position().subtract(b.position()))).dot(d) < 0.55 || !sees(p)) continue;
                         irradiate(p, 12);
@@ -641,7 +641,7 @@ public final class UraniumWasteland {
             String id = UraniumRadiation.modPath(s); Double w = id == null ? null : UraniumRadiation.SOURCES.get(id);
             if (w == null || w < 0.3 || act == 1) return false;
             meal = w; victim = p; friend = p.getUUID(); follow = 2400;
-            l.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(s)), b.getX(), b.getY() + 0.6, b.getZ(), 8, 0.2, 0.1, 0.2, 0.05);
+            UraniumVfx.puffs(l, new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(s)), b.getX(), b.getY() + 0.6, b.getZ(), 8, 0.2, 0.1, 0.2, 0.05);
             if (!p.isCreative()) s.shrink(1);
             act = 0; begin(1);
             return true;

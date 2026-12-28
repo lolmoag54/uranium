@@ -273,6 +273,14 @@ public final class UraniumArsenal {
     // ------------------------------------------------------------------ calcul du coup
     private static final String COMBO_N = "uraniumCombo", COMBO_AT = "uraniumComboAt", STORED = "uraniumGuard";
 
+    /** Metal de la lame qui a frappe, ou null : pour les effets (UraniumVfxWorld). */
+    static String metal(net.minecraft.world.damagesource.DamageSource src) { Blade b = blade(src); return b == null ? null : b.metal.id; }
+    /** Metal et geste de l'arme tenue : « swing », « stab » ou « smash » ; null si ce n'est pas une arme blanche du mod. */
+    static String[] style(ItemStack s) {
+        Blade b = blade(s);
+        return b == null ? null : new String[]{b.metal.id, Set.of("dagger", "parrying_dagger", "rapier", "pike", "lance", "javelin", "throwing_knife").contains(b.type.id) ? "stab" : Set.of("warhammer", "mace", "cestus").contains(b.type.id) ? "smash" : "swing"};
+    }
+
     private static Blade blade(ItemStack s) { return s.getItem() instanceof Blade b ? b : null; }
 
     /** Coup direct de l'arme tenue, ou arme lancee. */
@@ -336,7 +344,7 @@ public final class UraniumArsenal {
 
     private static void critical(ServerLevel l, ServerPlayer p, LivingEntity x) {
         Vec3 c = x.position().add(0, x.getBbHeight() * 0.5, 0);
-        UraniumVfx.play(l, UraniumVfx.FLARE, c, Vec3.ZERO, 3, UraniumVfx.PLUTONIUM);
+        UraniumVfx.fx(l, "melee/plutonium/critical", c);
         UraniumBosses.fx(l, UraniumBosses.RING, x.position().add(0, 0.1, 0), 0.4, 3.2, 0.5, 8, UraniumVfx.PLUTONIUM);
         UraniumBosses.sound(l, c, "entity.generic.explode", 0.5f, 1.7f);
         for (LivingEntity y : l.getEntitiesOfClass(LivingEntity.class, x.getBoundingBox().inflate(3), y -> y != p && y.isAlive() && (y == x || y instanceof Enemy))) UraniumGuns.hit(l, p, y, 8);
@@ -345,7 +353,7 @@ public final class UraniumArsenal {
     @SubscribeEvent
     public static void onKill(LivingDeathEvent e) {
         Blade b = blade(e.getSource());
-        if (b != null && b.type.has(REAP) && e.getSource().getEntity() instanceof ServerPlayer p && p != e.getEntity()) { p.heal(2); UraniumVfx.play(p.level(), UraniumVfx.EMBERS, p.position().add(0, 1, 0), Vec3.ZERO, 0.4, 0xFF5A6A); }
+        if (b != null && b.type.has(REAP) && e.getSource().getEntity() instanceof ServerPlayer p && p != e.getEntity()) { p.heal(2); UraniumVfx.fx(p.level(), "melee/reap", p.position().add(0, 1, 0)); }
     }
 
     // ================================================================== armes de jet : un projectile qu'on ramasse
@@ -465,7 +473,7 @@ public final class UraniumArsenal {
         Entity by = e.getDamageSource().getEntity(), direct = e.getDamageSource().getDirectEntity();
         boolean near = by instanceof LivingEntity && by == direct;
         Vec3 at = p.getEyePosition().add(p.getLookAngle().scale(0.7)).add(0, -0.4, 0);
-        UraniumVfx.play(l, UraniumVfx.HULL, at, p.getLookAngle(), Math.min(1, 0.25 + cut / 40), UraniumVfx.FIRE);
+        UraniumVfx.fx(l, "melee/" + (g == null ? "steel" : g.metal.id) + "/block", at, p.getLookAngle(), Math.min(1.3, 0.6 + cut / 40), 0xFFFFFF);
         // reserve pour le prochain coup de bouclier : l'uranium d'office, Payback en plus
         boolean uranium = g != null && g.metal.id.equals("uranium");
         if (uranium || payback > 0) p.getPersistentData().putFloat(STORED, Math.min(CHARGE_MAX + 10 * payback, stored(p) + cut * 0.5f));
@@ -514,6 +522,7 @@ public final class UraniumArsenal {
         }
         Vec3 at = p.position().add(0, 1, 0).add(look.scale(1.2));
         UraniumVfx.play(l, UraniumVfx.HULL, at, look, hit ? 1.2 : 0.5, fire > 0 ? UraniumVfx.FIRE : 0xE8EDF1);
+        UraniumVfx.fx(l, "melee/" + g.metal.id + "/smash", p.position().add(look.scale(1.2)).add(0, 0.08, 0), look, hit ? 1.4 : 0.8, 0xFFFFFF);
         if (stored(p) > 4) UraniumBosses.fx(l, UraniumBosses.RING, p.position().add(0, 0.1, 0), 0.5, 3.4, 0.6, 8, UraniumVfx.URANIUM);
         UraniumBosses.sound(l, at, "item.shield.block", 1, 0.6f);
         if (hit) UraniumBosses.sound(l, at, "entity.iron_golem.attack", 1, 0.8f);

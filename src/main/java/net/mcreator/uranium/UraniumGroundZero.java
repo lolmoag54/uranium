@@ -481,7 +481,7 @@ public final class UraniumGroundZero {
         Vec3 v = d.normalize().scale(1.5).add(0, 0.28, 0), from = eye.add(d.normalize().scale(0.8));
         UraniumBosses.fx(l, UraniumBosses.QUILL, from, v.x, v.y, v.z, 34, UraniumRufus.BLUE);
         UraniumBosses.fx(l, UraniumBosses.RING, p.position().add(0, 0.1, 0), 0.4, 3, 0.5, 10, UraniumRufus.BLUE);
-        for (int i = 0; i < 34; i++) { int k = i; UraniumBosses.later(i + 1, () -> { Vec3 q = from.add(v.scale(k)); l.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, true, true, q.x, q.y, q.z, 5, 0.15, 0.15, 0.15, 0.01); l.sendParticles(net.minecraft.core.particles.ParticleTypes.GLOW, true, true, q.x, q.y, q.z, 2, 0.1, 0.1, 0.1, 0); }); }
+        for (int i = 0; i < 34; i++) { int k = i; UraniumBosses.later(i + 1, () -> { Vec3 q = from.add(v.scale(k)); UraniumVfx.puffs(l, net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, true, true, q.x, q.y, q.z, 5, 0.15, 0.15, 0.15, 0.01); UraniumVfx.puffs(l, net.minecraft.core.particles.ParticleTypes.GLOW, true, true, q.x, q.y, q.z, 2, 0.1, 0.1, 0.1, 0); }); }
         UraniumBosses.sound(l, eye, "entity.ender_eye.launch", 1.4f, 0.7f);
         UraniumBosses.sound(l, eye, "block.amethyst_block.resonate", 1.4f, 1.3f);
         String wind = WINDS[Math.floorMod((int) Math.round(Math.toDegrees(Math.atan2(-d.x, d.z)) / 45), 8)];

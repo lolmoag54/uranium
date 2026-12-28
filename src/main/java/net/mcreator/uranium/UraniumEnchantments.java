@@ -94,7 +94,7 @@ public final class UraniumEnchantments {
         LivingEntity t = e.getEntity();
         t.addEffect(new MobEffectInstance(MobEffects.WITHER, GAMMA_TICKS * l, l >= 3 ? 1 : 0), attacker);
         t.addEffect(new MobEffectInstance(MobEffects.GLOWING, GAMMA_TICKS * l, 0), attacker);
-        level.sendParticles(ParticleTypes.GLOW, t.getX(), t.getY(0.6), t.getZ(), 8, 0.3, 0.4, 0.3, 0.02);
+        UraniumVfx.puffs(level, ParticleTypes.GLOW, t.getX(), t.getY(0.6), t.getZ(), 8, 0.3, 0.4, 0.3, 0.02);
     }
 
     @SubscribeEvent
@@ -112,8 +112,8 @@ public final class UraniumEnchantments {
         } finally {
             busy = false;
         }
-        level.sendParticles(ParticleTypes.EXPLOSION, dead.getX(), dead.getY(0.5), dead.getZ(), 2 + l, 0.6, 0.3, 0.6, 0);
-        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, dead.getX(), dead.getY(0.5), dead.getZ(), 30, 1.2, 0.5, 1.2, 0.3);
+        UraniumVfx.puffs(level, ParticleTypes.EXPLOSION, dead.getX(), dead.getY(0.5), dead.getZ(), 2 + l, 0.6, 0.3, 0.6, 0);
+        UraniumVfx.puffs(level, ParticleTypes.ELECTRIC_SPARK, dead.getX(), dead.getY(0.5), dead.getZ(), 30, 1.2, 0.5, 1.2, 0.3);
         level.playSound(null, dead.getX(), dead.getY(), dead.getZ(), SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.5f, 1.5f);
     }
 
@@ -134,7 +134,7 @@ public final class UraniumEnchantments {
             drop.setItem(out);
             any = true;
         }
-        if (any) level.sendParticles(ParticleTypes.FLAME, e.getPos().getX() + 0.5, e.getPos().getY() + 0.5, e.getPos().getZ() + 0.5, 6, 0.3, 0.3, 0.3, 0.01);
+        if (any) UraniumVfx.puffs(level, ParticleTypes.FLAME, e.getPos().getX() + 0.5, e.getPos().getY() + 0.5, e.getPos().getZ() + 0.5, 6, 0.3, 0.3, 0.3, 0.01);
     }
 
     // ----------------------------------------------------------------- description sur les livres enchantes

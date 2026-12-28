@@ -124,8 +124,9 @@ public final class UraniumWormhole {
 
     private static void fold(ServerLevel l, Vec3 p) {
         Vec3 c = p.add(0, 1, 0);
+        UraniumVfx.fx(l, "wormhole/pull", c);
         UraniumBosses.fx(l, UraniumBosses.IMPLODE, c, 3, 0, 0, 14, 0x9A5CFF);
-        l.sendParticles(ParticleTypes.REVERSE_PORTAL, c.x, c.y, c.z, 60, 0.3, 0.6, 0.3, 0.2);
+        UraniumVfx.puffs(l, ParticleTypes.REVERSE_PORTAL, c.x, c.y, c.z, 60, 0.3, 0.6, 0.3, 0.2);
         UraniumBosses.sound(l, c, "entity.enderman.teleport", 0.8f, 0.5f);
         UraniumBosses.sound(l, c, "block.end_portal.spawn", 0.25f, 1.8f);
     }

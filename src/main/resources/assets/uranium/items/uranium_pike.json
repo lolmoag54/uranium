@@ -1,6 +1,23 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "uranium:item/uranium_pike"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "uranium:item/uranium_pike"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "uranium:item/uranium_pike",
+      "model": {
+        "type": "uranium:melee",
+        "mesh": "uranium_pike"
+      }
+    }
   }
 }

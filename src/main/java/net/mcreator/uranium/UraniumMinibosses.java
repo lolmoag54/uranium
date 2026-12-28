@@ -220,7 +220,7 @@ public final class UraniumMinibosses {
                 if (t % 10 == 0 && t < 80) snd(b, "entity.breeze.inhale", 2.2f, 0.5f + t / 100f);
                 if (t > 20 && t < 80) {
                     Vec3 mouth = at(1.2, 0, 1), fan = at(2.2, 0, 3.9);
-                    if (t % 3 == 0) for (int i = 0; i < 3; i++) { Vec3 q = mouth.add(fwd().yRot((RND.nextFloat() - 0.5f) * 1.6f).scale(4 + RND.nextInt(9))).add(0, RND.nextDouble() * 2 - 0.6, 0), v = unit(fan.subtract(q)); l.sendParticles(ParticleTypes.CLOUD, q.x, q.y, q.z, 0, v.x, v.y, v.z, 0.7); }
+                    if (t % 3 == 0) for (int i = 0; i < 3; i++) { Vec3 q = mouth.add(fwd().yRot((RND.nextFloat() - 0.5f) * 1.6f).scale(4 + RND.nextInt(9))).add(0, RND.nextDouble() * 2 - 0.6, 0), v = unit(fan.subtract(q)); UraniumVfx.puffs(l, ParticleTypes.CLOUD, q.x, q.y, q.z, 0, v.x, v.y, v.z, 0.7); }
                     for (ServerPlayer p : players(l, b.position(), 15)) {
                         Vec3 d = mouth.subtract(p.position());
                         if (unit(flat(d)).dot(fwd()) > -0.2 && d.length() > 3 || !b.hasLineOfSight(p)) continue; // derriere lui ou a couvert : rien
@@ -232,7 +232,7 @@ public final class UraniumMinibosses {
                     UraniumBosses.fx(l, UraniumBosses.SECTOR, b.position(), b.yBodyRot, 45, 11, 8, WIND);
                     snd(b, "entity.breeze.wind_burst", 3, 0.5f); snd(b, "entity.generic.explode", 1, 1.4f); shake(0.8);
                     for (ServerPlayer p : players(l, b.position(), 11)) { Vec3 d = unit(flat(p.position().subtract(b.position()))); if (d.dot(fwd()) > 0.7) strike(b, p, BLOW, d.scale(1.9).add(0, 0.55, 0), 10); }
-                    for (int i = 0; i < 24; i++) { Vec3 v = fwd().yRot((RND.nextFloat() - 0.5f) * 1.5f), q = at(2.2, 0, 3.2); l.sendParticles(ParticleTypes.CLOUD, q.x, q.y, q.z, 0, v.x, 0.05, v.z, 1.1); }
+                    for (int i = 0; i < 24; i++) { Vec3 v = fwd().yRot((RND.nextFloat() - 0.5f) * 1.5f), q = at(2.2, 0, 3.2); UraniumVfx.puffs(l, ParticleTypes.CLOUD, q.x, q.y, q.z, 0, v.x, 0.05, v.z, 1.1); }
                 }
             } else {
                 if (t == 1) { tell("Its rotor has stalled. Hit it now!"); snd(b, "block.beacon.deactivate", 2, 0.6f); snd(b, "block.grindstone.use", 1.5f, 0.5f); }

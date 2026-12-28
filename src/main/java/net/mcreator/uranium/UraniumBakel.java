@@ -57,6 +57,17 @@ final class UraniumBakel extends UraniumBosses.Fight {
     static final int L_INTRO = 61, L_TWO = 62, L_LAST = 63, L_END = 64, WHO = 7;
 
     int pressCd = 420, castCd = 160, chain;
+    /** En combat, il parle de temps en temps : le froid (65, 66), la presse, ses copies, un joueur mort, et trois piques au hasard. */
+    static final int L_COLD = 65, L_COLD2 = 66, L_PRESS = 67, L_CAST = 68, L_KILL = 71;
+    static final int[] L_TAUNTS = {69, 70, 72};
+    private int silence = 260, colds, taunts;
+    /** Une replique en plein combat, jamais deux a moins de rest ticks. force : passe avant le silence, pour les moments rares. */
+    void say(int line, boolean force) {
+        if (silence > 0 && !(force && silence < 200)) return;
+        silence = 300;
+        UraniumBosses.fx(l, UraniumBosses.SPEECH, pos(), line, WHO, 0, UraniumBosses.TALK[line], color());
+    }
+
     float lockYaw, cold;
     boolean brittle;
     Vec3 home;
@@ -93,6 +104,11 @@ final class UraniumBakel extends UraniumBosses.Fight {
     @Override void tick() {
         pressCd--;
         castCd--;
+        silence--;
+        if (l != null && atk != DEATH && atk != INTRO && atk != PHASE && atk != UraniumFury.LAST) { // l : null au tout premier tick
+            for (net.minecraft.server.level.ServerPlayer p : l.players()) if (p.deathTime == 1 && p.distanceToSqr(b) < 48 * 48) say(L_KILL, true);
+            if (silence < -420 && target != null) say(L_TAUNTS[taunts++ % L_TAUNTS.length], false);
+        }
         super.tick();
         if (b.isRemoved()) { clear(); return; }
         if (UraniumBosses.poise(b) < 0) return;
@@ -396,6 +412,7 @@ final class UraniumBakel extends UraniumBosses.Fight {
         b.setInvisible(false);
         breakPosture();
         brittle = true;
+        say(colds++ % 2 == 0 ? L_COLD : L_COLD2, true);
         UraniumBosses.fx(l, UraniumBosses.TITLE, pos(), T_HARD, 0, 0, 60, COLD);
         UraniumBosses.fx(l, UraniumBosses.SPHERE, pos().add(0, 2.6, 0), 0.5, 6, 0, 14, COLD);
         UraniumBosses.fx(l, UraniumBosses.RAYS, pos().add(0, 2.6, 0), 6, 0, 0, 24, 0xEAF8FF);
@@ -527,7 +544,7 @@ final class UraniumBakel extends UraniumBosses.Fight {
 
     // ================================================================== 5 : le moule du dos se ferme et s'ouvre : des copies en sortent
     void cast() {
-        if (t == 1) castCd = 620;
+        if (t == 1) { castCd = 620; say(L_CAST, false); }
         if (t < 20) face(10);
         if (t == 22 || t == 46) { snd(pos(), "block.piston.contract", 3, 0.5); snd(pos(), "block.iron_door.close", 3, 0.5); shake(0.4, 6); }
         if (t > 22 && t < 58 && t % 5 == 0) UraniumBosses.parts(l, ParticleTypes.CAMPFIRE_COSY_SMOKE, pos().add(0, 4, 0), 3, 0.8, 0.02);
@@ -547,6 +564,7 @@ final class UraniumBakel extends UraniumBosses.Fight {
     static final int[] STROKES = {52, 76, 98, 118};
 
     void press() {
+        if (t == 6) say(L_PRESS, true);
         if (t == 2) UraniumBosses.fx(l, UraniumBosses.TITLE, pos(), T_PRESS, 0, 0, 70, COLD);
         if (t == 1) { Vec3 d = home.subtract(pos()); if (d.horizontalDistance() > 5) lockYaw = yaw(); }
         if (t < 16) { Vec3 d = home.subtract(pos()).multiply(1, 0, 1); if (d.length() > 1.5) { d = d.normalize().scale(Math.min(0.7, d.length() * 0.2)); b.setDeltaMovement(d.x, b.getDeltaMovement().y, d.z); } }

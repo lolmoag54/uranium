@@ -7,10 +7,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-import org.lwjgl.glfw.GLFW;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -54,7 +52,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
@@ -241,6 +238,7 @@ public final class UraniumRelics {
             l.set(i, e.getItemStack().split(1));
             save(p, l);
             feedback(p, place(i));
+            UraniumVfx.fx(p.level(), "relic/" + of(l.get(i)).id, p.position().add(0, 1, 0));
             return;
         }
         open(p);
@@ -320,12 +318,9 @@ public final class UraniumRelics {
     // ================================================================== client
     @EventBusSubscriber(modid = UraniumBosses.MODID, value = Dist.CLIENT)
     public static final class Client {
-        static final KeyMapping KEY = new KeyMapping("Relics", GLFW.GLFW_KEY_H, KeyMapping.Category.INVENTORY);
+        static final UraniumKeys.Key KEY = UraniumKeys.RELICS;
         private static Button button;
         private static net.minecraft.client.gui.screens.Screen owner;
-
-        @SubscribeEvent
-        public static void keys(RegisterKeyMappingsEvent e) { e.register(KEY); }
 
         @SubscribeEvent
         public static void screens(RegisterMenuScreensEvent e) { e.register(MENU, Panel::new); }
@@ -333,7 +328,7 @@ public final class UraniumRelics {
         static void ask() { ClientPacketDistributor.sendToServer(new Open()); }
 
         @SubscribeEvent
-        public static void inScreen(ScreenEvent.KeyPressed.Post e) { if ((e.getScreen() instanceof InventoryScreen || e.getScreen() instanceof CreativeModeInventoryScreen) && KEY.matches(e.getKeyEvent())) { ask(); e.setCanceled(true); } }
+        public static void inScreen(ScreenEvent.KeyPressed.Post e) { if ((e.getScreen() instanceof InventoryScreen || e.getScreen() instanceof CreativeModeInventoryScreen) && KEY.hit(e.getKeyEvent())) { ask(); e.setCanceled(true); } }
 
         /** Bouton a cote de celui de l'arbre technologique, qui suit le livre de recettes. */
         private static int[] spot(net.minecraft.client.gui.screens.Screen s) { int[] a = UraniumTechTree.TechTreeClient.anchor(s); return s instanceof CreativeModeInventoryScreen ? new int[]{a[0], a[1] + 23} : new int[]{a[0] + 22, a[1]}; }
@@ -343,7 +338,7 @@ public final class UraniumRelics {
             Screen s = e.getScreen();
             if (!(s instanceof InventoryScreen) && !(s instanceof CreativeModeInventoryScreen)) return;
             int[] p = spot(s);
-            button = Button.builder(Component.literal("§d\u2726"), b -> ask()).bounds(p[0], p[1], 20, 20).tooltip(Tooltip.create(Component.literal("Relics (").append(KEY.getTranslatedKeyMessage()).append(")"))).build();
+            button = Button.builder(Component.literal("§d\u2726"), b -> ask()).bounds(p[0], p[1], 20, 20).tooltip(Tooltip.create(Component.literal("Relics (").append(KEY.shown()).append(")"))).build();
             owner = s;
             e.addListener(button);
         }
@@ -380,7 +375,7 @@ public final class UraniumRelics {
             List<Component> t = e.getToolTip();
             t.add(Component.literal("Relic: " + r.place.title + " slot" + (on ? " (worn)" : "")).withStyle(on ? ChatFormatting.GREEN : ChatFormatting.GOLD));
             for (String s : lines(r)) t.add(Component.literal(" " + s).withStyle(ChatFormatting.BLUE));
-            t.add(Component.literal("Right click to wear. Adds up with your other relics. [").append(KEY.getTranslatedKeyMessage()).append("]").withStyle(ChatFormatting.DARK_GRAY));
+            t.add(Component.literal("Right click to wear. Adds up with your other relics. [").append(KEY.shown()).append("]").withStyle(ChatFormatting.DARK_GRAY));
         }
 
         static final class Panel extends AbstractContainerScreen<Menu> {

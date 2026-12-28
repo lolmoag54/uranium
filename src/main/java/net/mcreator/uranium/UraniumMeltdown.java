@@ -206,9 +206,9 @@ public final class UraniumMeltdown {
             UraniumBosses.fx(l, UraniumBosses.SHAKE, new Vec3(x, y, z), 0.4 + 1.6 * k, 0, 0, 24, 0);
         }
         if ((COUNTDOWN - b.left) % 60 == 0) UraniumReactor.sound(l, b.pos, "reactor_siren", SoundSource.BLOCKS, 8, 1);
-        l.sendParticles(ParticleTypes.LARGE_SMOKE, true, true, x, y + 0.8, z, 2 + (int) (6 * k), 0.4, 0.4, 0.4, 0.04 + 0.08 * k);
-        if (b.left % 3 == 0) l.sendParticles(ParticleTypes.FLAME, true, true, x, y, z, (int) (3 + 14 * k), 0.7, 0.6, 0.7, 0.03 + 0.1 * k);
-        if (b.left % 9 == 0) l.sendParticles(ParticleTypes.LAVA, true, true, x, y + 0.6, z, 4, 0.4, 0.2, 0.4, 0);
+        UraniumVfx.puffs(l, ParticleTypes.LARGE_SMOKE, true, true, x, y + 0.8, z, 2 + (int) (6 * k), 0.4, 0.4, 0.4, 0.04 + 0.08 * k);
+        if (b.left % 3 == 0) UraniumVfx.puffs(l, ParticleTypes.FLAME, true, true, x, y, z, (int) (3 + 14 * k), 0.7, 0.6, 0.7, 0.03 + 0.1 * k);
+        if (b.left % 9 == 0) UraniumVfx.puffs(l, ParticleTypes.LAVA, true, true, x, y + 0.6, z, 4, 0.4, 0.2, 0.4, 0);
         // dernieres secondes : un rayon de lumiere sort du toit
         if (b.left == 60) UraniumBosses.fx(l, UraniumBosses.PILLAR, new Vec3(x, y, z), 1.6, 90, 0, 60, 0x7FC8FF);
         b.left--;

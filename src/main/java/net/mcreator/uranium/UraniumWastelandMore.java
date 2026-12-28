@@ -920,7 +920,7 @@ public final class UraniumWastelandMore {
             }
             if (t == 2) { snd(b, "block.lava.extinguish", 1.5f, 0.4f); circle(this, b.position(), 6, 16, ICE); }
             if (t > 14 && t < 54) {
-                for (int i = 0; i < 5; i++) { double g = RND.nextDouble() * 6.28, r = 1 + RND.nextDouble() * 5; l.sendParticles(ParticleTypes.CLOUD, b.getX() + Math.cos(g) * r, b.getY() + 0.3, b.getZ() + Math.sin(g) * r, 1, 0.1, 0.1, 0.1, 0.03); }
+                for (int i = 0; i < 5; i++) { double g = RND.nextDouble() * 6.28, r = 1 + RND.nextDouble() * 5; UraniumVfx.puffs(l, ParticleTypes.CLOUD, b.getX() + Math.cos(g) * r, b.getY() + 0.3, b.getZ() + Math.sin(g) * r, 1, 0.1, 0.1, 0.1, 0.03); }
                 if (t % 10 == 5) { hit.clear(); smash(b.position(), 6, STEAM, 0.5, 0.05, 8); ring(this, 6, ICE); snd(b, "block.fire.extinguish", 1.2f, 0.5f); }
             }
         }

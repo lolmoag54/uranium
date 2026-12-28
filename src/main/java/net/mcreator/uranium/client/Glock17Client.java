@@ -1,8 +1,7 @@
 package net.mcreator.uranium.client;
 
-import org.lwjgl.glfw.GLFW;
-
 import net.mcreator.uranium.client.renderer.item.Glock17ItemRenderer;
+import net.mcreator.uranium.UraniumKeys;
 import net.mcreator.uranium.item.Glock17Item;
 import net.mcreator.uranium.item.Gun;
 import net.mcreator.uranium.item.GunContent.Attachment;
@@ -23,7 +22,6 @@ import net.neoforged.neoforge.client.event.CalculatePlayerTurnEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
@@ -32,11 +30,9 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 /** Commandes, visee et compteur de balles des armes. Code personnalise verrouille (element MCreator Glock17). */
 @EventBusSubscriber(Dist.CLIENT)
 public class Glock17Client {
-	private static final KeyMapping RELOAD = new KeyMapping("Reload weapon", GLFW.GLFW_KEY_R, KeyMapping.Category.GAMEPLAY);
-	static final KeyMapping MENU = new KeyMapping("Weapon attachments", GLFW.GLFW_KEY_V, KeyMapping.Category.GAMEPLAY);
-	static final KeyMapping INSPECT = new KeyMapping("Inspect weapon", GLFW.GLFW_KEY_X, KeyMapping.Category.GAMEPLAY);
-	/** Selecteur de tir : automatique, rafale, coup par coup. */
-	private static final KeyMapping SELECT = new KeyMapping("Weapon fire mode", GLFW.GLFW_KEY_B, KeyMapping.Category.GAMEPLAY);
+	/** Touches : UraniumKeys, categorie armes. SELECT : automatique, rafale, coup par coup. */
+	private static final UraniumKeys.Key RELOAD = UraniumKeys.RELOAD, NEXT_ROUND = UraniumKeys.NEXT_ROUND, SELECT = UraniumKeys.SELECT;
+	static final UraniumKeys.Key MENU = UraniumKeys.ATTACH, INSPECT = UraniumKeys.INSPECT;
 	private static final float ZOOM = 0.75f, ZOOM_SCOPE = 0.16f, AIM_SPEED = 0.25f;
 	private static final Identifier SCOPE = Identifier.fromNamespaceAndPath("uranium", "textures/gui/gun_scope.png");
 	private static int cooldown;
@@ -116,19 +112,11 @@ public class Glock17Client {
 	}
 
 	static String reloadKey() {
-		return RELOAD.getTranslatedKeyMessage().getString();
+		return NEXT_ROUND.shown();
 	}
 
 	static ItemStack gun(LocalPlayer player) {
 		return player != null && player.getMainHandItem().getItem() instanceof Glock17Item ? player.getMainHandItem() : null;
-	}
-
-	@SubscribeEvent
-	public static void registerKeys(RegisterKeyMappingsEvent event) {
-		event.register(RELOAD);
-		event.register(MENU);
-		event.register(INSPECT);
-		event.register(SELECT);
 	}
 
 	/** Avant Minecraft, qui ignore le clic gauche pendant qu'un objet est utilise (donc pendant la visee). */
@@ -145,7 +133,7 @@ public class Glock17Client {
 		menu = Mth.clamp(menu + (mc.screen instanceof GunMenu ? AIM_SPEED : -AIM_SPEED), 0, 1);
 		tickInspect(mc, gun, reloading || mc.screen != null || gun != null && (mc.player.isUsingItem() || mc.options.keyAttack.isDown()));
 		if (gun == null) {
-			while (RELOAD.consumeClick() || MENU.consumeClick() || INSPECT.consumeClick() || SELECT.consumeClick()) {
+			while (RELOAD.consumeClick() || NEXT_ROUND.consumeClick() || MENU.consumeClick() || INSPECT.consumeClick() || SELECT.consumeClick()) {
 			}
 			return;
 		}
@@ -157,7 +145,9 @@ public class Glock17Client {
 		if (mc.screen != null || mc.player.isSpectator())
 			return;
 		while (RELOAD.consumeClick())
-			ClientPacketDistributor.sendToServer(new Glock17Item.Action(mc.player.isShiftKeyDown() ? Glock17Item.Action.NEXT_ROUND : Glock17Item.Action.RELOAD)); // accroupi + R : type de balles suivant
+			ClientPacketDistributor.sendToServer(new Glock17Item.Action(Glock17Item.Action.RELOAD));
+		while (NEXT_ROUND.consumeClick())
+			ClientPacketDistributor.sendToServer(new Glock17Item.Action(Glock17Item.Action.NEXT_ROUND)); // type de balles suivant
 		while (MENU.consumeClick())
 			if (!reloading && mc.screen == null)
 				mc.setScreen(new GunMenu());

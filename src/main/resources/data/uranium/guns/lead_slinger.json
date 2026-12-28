@@ -86,13 +86,13 @@
     "kit_op"
   ],
   "view": {
-    "texture": "armes",
+    "texture": "armes_fines",
     "sight_y": 6.1,
     "mount_y": 1.95,
     "mount_z": -4.5,
     "aim_z": 0.85,
-    "mid_z": -0.01406,
-    "menu_z": -2.68975,
+    "mid_z": -0.025,
+    "menu_z": -2.674,
     "arm": 2.1,
     "hip_x": 0.19,
     "hip_y": -0.215,
@@ -100,6 +100,6 @@
     "hip_yaw": 2.4,
     "hip_pitch": 1.2,
     "hip_roll": 3,
-    "back": 34.55
+    "back": 34.2
   }
 }

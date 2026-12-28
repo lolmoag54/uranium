@@ -81,13 +81,13 @@
     "overclock_module"
   ],
   "view": {
-    "texture": "armes",
+    "texture": "armes_fines",
     "sight_y": 7.2,
     "mount_y": 3.05,
     "mount_z": -4.5,
     "aim_z": 0.85,
-    "mid_z": -0.05156,
-    "menu_z": -2.18575,
+    "mid_z": -0.0625,
+    "menu_z": -2.17,
     "arm": 2.1,
     "hip_x": 0.19,
     "hip_y": -0.215,
@@ -95,6 +95,6 @@
     "hip_yaw": 2.4,
     "hip_pitch": 1.2,
     "hip_roll": 3,
-    "back": 28.35
+    "back": 28
   }
 }

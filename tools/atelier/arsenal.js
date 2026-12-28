@@ -52,7 +52,7 @@ function display([k, u]) {
   const f = (rot, T, s0, s) => { const a = (45 + rot) * Math.PI / 180, q = Math.SQRT2 * (s0 * off(4) - s * off(u)); return { translation: r3([T[0], T[1] + Math.sin(a) * q, T[2] + Math.cos(a) * q]), scale: r3([s, s, s]) }; }, lean = k > 1.1 ? 60 : 25, third = f(55, [0, 4, .5], .85, .85 * k), first = f(lean, [1.13, k < 1 ? 5 : 3.2, 1.13], .68, .68 * (1 + (k - 1) * (k < 1 ? .3 : .5))); // les longues penchent vers l'avant, sinon la pointe vient dans l'oeil
   return { thirdperson_righthand: { rotation: [0, -90, 55], ...third }, thirdperson_lefthand: { rotation: [0, 90, -55], ...third }, firstperson_righthand: { rotation: [0, -90, lean], ...first }, firstperson_lefthand: { rotation: [0, 90, -lean], ...first } };
 }
-const MELEE = {}; MF.ATLAS.image().save(mc.abs(`${A}textures/entities/melee_fines.png`)); // armes en volume (melee_fines.js) : maillages dans gun_meshes/melee.mesh, dessine par client/renderer/item/MeleeRenderer ; les autres types restent des images
+const MELEE = {}; MF.ATLAS.image().save(mc.abs(`${A}textures/entities/melee_fines.png`)); // armes en volume (melee_fines.js) : maillages dans gun_meshes/melee.mesh, dessine par client/renderer/item/MeleeRenderer 
 const one = (id, m) => mc.json(`${A}items/${id}.json`, { model: m }), plain = id => ({ type: 'minecraft:model', model: `uranium:item/${id}` });
 for (const t of TYPES) { if (!SHAPE[t.id] || !HAND[t.id]) throw new Error('dessin manquant : ' + t.id); mc.json(`${A}models/item/arsenal_${t.id}.json`, { parent: 'item/generated', display: display(HAND[t.id]) }); }
 for (const m of METALS) for (const [i, t] of TYPES.entries()) {
@@ -60,8 +60,6 @@ for (const m of METALS) for (const [i, t] of TYPES.entries()) {
   if (fine) { const g = MF.turned(fine); MELEE[id] = g.frame; if (g.glow_frame) MELEE[id + '_glow'] = g.glow_frame; }
   mc.json(`${A}models/item/${id}.json`, { parent: `uranium:item/arsenal_${t.id}`, textures: { layer0: `uranium:item/${id}` } }); one(id, fine ? { type: 'minecraft:select', property: 'minecraft:display_context', cases: [{ when: 'gui', model: plain(id) }], fallback: { type: 'minecraft:special', base: `uranium:item/${id}`, model: { type: 'uranium:melee', mesh: id } } } : plain(id)); mc.lang(`item.uranium.${id}`, `${m.name} ${t.name}`);
 }
-
-fs.writeFileSync(mc.abs(`${A}gun_meshes/melee.mesh`), FC.pack(MELEE));
 
 // ------------------------------------------------------------------ boucliers : cubes autour de l'origine, comme celui du jeu, pour reprendre ses poses
 const COL = { steel: ['#8b949d', '#3c424b', '#c9d3da'], lead: ['#59626e', '#2f343d', '#8b949d'], thorium: ['#3a78b8', '#1f3a5c', '#8fd0ff'], uranium: ['#5a6e38', '#2f3a22', '#bfff4a'], radium: ['#1fae82', '#8a5a1c', '#c9ffe9'], bismuth: ['#b0508e', '#1f8a7a', '#ffe9a0'], polonium: ['#3a304f', '#c68c2e', '#d4a8ff'], plutonium: ['#463632', '#1a1413', '#ff8d34'] };
@@ -80,15 +78,18 @@ function shieldBoxes(m, tower) {
 }
 const D3 = (rot, t, s) => ({ rotation: rot, translation: t, scale: [s, s, s] }), GUI = tower => D3([15, -25, -5], tower ? [1.6, 2.6, 0] : [2, 3, 0], tower ? .5 : .72);
 const pose = tower => ({ thirdperson_righthand: D3([0, 90, 0], [10, 6, -4], 1), thirdperson_lefthand: D3([0, 90, 0], [10, 6, 12], 1), firstperson_righthand: D3([0, 180, 5], [-10, tower ? 0 : 1.75, -10], 1.25), firstperson_lefthand: D3([0, 180, 5], [10, tower ? -1.5 : 0, -10], 1.25), gui: GUI(tower), fixed: D3([0, 180, 0], [-4.5, 4.5, -5], .55), ground: D3([0, 0, 0], [2, 4, 2], .25) });
-const guard = tower => ({ thirdperson_righthand: D3([45, 155, 0], [-3.49, 11, -2], 1), thirdperson_lefthand: D3([45, 155, 0], [11.51, 7, 2.5], 1), firstperson_righthand: D3([0, 180, -5], [-15, tower ? 1.5 : 3.25, -11], 1.25), firstperson_lefthand: D3([0, 180, -5], [5, tower ? 2.5 : 5, -11], 1.25), gui: GUI(tower) });
+const guard = tower => ({ thirdperson_righthand: D3([45, 155, 0], [-3.49, 11, -2], 1), thirdperson_lefthand: D3([45, 155, 0], [11.51, 7, 2.5], 1), firstperson_righthand: D3([0, 180, -5], [-15, tower ? -6 : 3.25, -11], 1.25), firstperson_lefthand: D3([0, 180, -5], [5, tower ? -5 : 5, -11], 1.25), gui: GUI(tower) });
 const seen = [];
 for (const m of METALS) for (const [i, g] of GUARDS.entries()) {
   const id = `${m.id}_${g.id}`, tower = i === 1, boxes = shieldBoxes(m.id, tower), { im, el } = build(boxes, 80 + i); im.save(mc.abs(`${A}textures/block/${id}.png`));
   const tex = { 0: `uranium:block/${id}`, particle: `uranium:block/${id}` };
   mc.json(`${A}models/item/${id}.json`, { gui_light: 'front', textures: tex, elements: el, display: pose(tower) }); mc.json(`${A}models/item/${id}_blocking.json`, { parent: `uranium:item/${id}`, display: guard(tower) });
-  one(id, { type: 'minecraft:condition', property: 'minecraft:using_item', on_false: plain(id), on_true: plain(id + '_blocking') }); mc.lang(`item.uranium.${id}`, `${m.name} ${g.name}`);
+  { const v = MF.buildGuard(g.id, m.id); MELEE[id] = v.frame; if (v.glow_frame) MELEE[id + '_glow'] = v.glow_frame; } // en volume (melee_fines.js) ; les cubes ne servent plus que de repere pour les poses
+  const solid = base => ({ type: 'minecraft:special', base: `uranium:item/${base}`, model: { type: 'uranium:melee', mesh: id, upright: true } }); one(id, { type: 'minecraft:condition', property: 'minecraft:using_item', on_false: solid(id), on_true: solid(id + '_blocking') }); mc.lang(`item.uranium.${id}`, `${m.name} ${g.name}`);
   seen.push([id, render(quads(boxes, 80 + i), { w: 220, h: 220, yaw: 28, pitch: 12 })]);
 }
+
+fs.writeFileSync(mc.abs(`${A}gun_meshes/melee.mesh`), FC.pack(MELEE));
 
 // ------------------------------------------------------------------ recettes d'etabli. I : lingot, S : baton, L : cuir, P : planche
 const GRID = { dagger: [[' I', 'S '], 1], parrying_dagger: [['II', 'SL'], 1], longsword: [[' I ', ' I ', 'LSL'], 1], greatsword: [[' I ', 'III', 'LSL'], 1], katana: [['  I', ' I ', 'S  '], 1], rapier: [['  I', 'II ', 'SI '], 1], saber: [[' I', ' I', 'LS'], 1], battleaxe: [['III', 'ISI', ' S '], 1], war_axe: [['II ', 'ISL', ' S '], 1], warhammer: [['III', 'III', ' S '], 1], mace: [[' II', ' II', 'S  '], 1], halberd: [[' II', 'ISI', 'S  '], 1], glaive: [['  I', ' SI', 'S  '], 1], pike: [['  I', ' S ', 'S  '], 1], lance: [['  I', ' I ', 'SL '], 1], quarterstaff: [['  S', ' I ', 'S  '], 1], scythe: [['III', '  S', ' S '], 1], javelin: [['I', 'S', 'L'], 2], throwing_knife: [['I', 'L'], 4], tomahawk: [['IL', 'S '], 1], cestus: [['III', 'L L'], 1], shield: [['PIP', 'PPP', ' P '], 1], tower_shield: [['III', 'IPI', 'III'], 1] };

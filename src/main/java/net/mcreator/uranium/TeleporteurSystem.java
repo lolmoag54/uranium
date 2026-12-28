@@ -215,8 +215,8 @@ public class TeleporteurSystem {
         // Seul le joueur qui découvre entend et voit l'effet.
         notifySound(player, pos, SoundEvents.AMETHYST_BLOCK_CHIME, 0.5f, 1.4f);
         notifySound(player, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, 0.3f, 1.7f);
-        level.sendParticles(player, ParticleTypes.ELECTRIC_SPARK, false, false, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 16, 0.5, 0.5, 0.5, 0.08);
-        level.sendParticles(player, ParticleTypes.END_ROD, false, false, pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 8, 0.3, 0.35, 0.3, 0.03);
+        UraniumVfx.puffs(level, player, ParticleTypes.ELECTRIC_SPARK, false, false, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 16, 0.5, 0.5, 0.5, 0.08);
+        UraniumVfx.puffs(level, player, ParticleTypes.END_ROD, false, false, pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 8, 0.3, 0.35, 0.3, 0.03);
 
         return true;
     }
@@ -448,13 +448,15 @@ class TeleporteurNetwork {
         cur.playSound(null, fromPos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.5f, 0.7f);
         cur.playSound(null, fromPos, SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.PLAYERS, 0.4f, 1.3f);
 
-        cur.sendParticles(ParticleTypes.REVERSE_PORTAL,
+        UraniumVfx.puffs(cur, ParticleTypes.REVERSE_PORTAL,
                 player.getX(), player.getY() + 1, player.getZ(),
                 40, 0.3, 0.5, 0.3, 0.15);
-        cur.sendParticles(ParticleTypes.END_ROD,
+        UraniumVfx.puffs(cur, ParticleTypes.END_ROD,
                 player.getX(), player.getY() + 1, player.getZ(),
                 12, 0.4, 0.6, 0.4, 0.08);
 
+        UraniumVfx.fx(cur, "teleport/out", player.position().add(0, 1, 0));
+        UraniumBosses.later(2, () -> UraniumVfx.fx(targetLevel, "teleport/in", player.position().add(0, 1, 0)));
         player.teleportTo(targetLevel, spawn.pos().getX() + 0.5, spawn.pos().getY(), spawn.pos().getZ() + 0.5,
                 Set.of(), spawn.yRot(), 0.0f, false);
 
@@ -462,10 +464,10 @@ class TeleporteurNetwork {
         targetLevel.playSound(null, spawn.pos(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.5f, 1.6f);
         targetLevel.playSound(null, spawn.pos(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.25f, 1.8f);
 
-        targetLevel.sendParticles(ParticleTypes.PORTAL,
+        UraniumVfx.puffs(targetLevel, ParticleTypes.PORTAL,
                 spawn.pos().getX() + 0.5, spawn.pos().getY() + 1, spawn.pos().getZ() + 0.5,
                 40, 0.4, 0.6, 0.4, 0.25);
-        targetLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK,
+        UraniumVfx.puffs(targetLevel, ParticleTypes.ELECTRIC_SPARK,
                 spawn.pos().getX() + 0.5, spawn.pos().getY() + 1, spawn.pos().getZ() + 0.5,
                 20, 0.5, 0.5, 0.5, 0.1);
     }
@@ -1436,4 +1438,4 @@ class TeleporteurScreen extends Screen {
 
     @Override
     public boolean isPauseScreen() { return false; }
-}
+}

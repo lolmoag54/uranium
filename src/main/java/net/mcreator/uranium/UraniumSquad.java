@@ -159,11 +159,11 @@ public final class UraniumSquad {
 
             @Override
             public boolean keyPressed(KeyEvent e) {
-                int k = e.key();
-                if (k >= 49 && k < 49 + MAX) { choose(k - 48); return true; }     // 1 a 5
-                if (k == 263 || k == 262) { choose(chosen + (k == 262 ? 1 : -1)); return true; } // fleches
-                if (k == 257 || k == 335) { fight(); return true; }               // Entree
-                if (minecraft.options.keyInventory.matches(e)) { onClose(); return true; }
+                int n = UraniumKeys.digit(e); // memes chiffres que la barre d'objets
+                if (n >= 1 && n <= MAX) { choose(n); return true; }
+                if (UraniumKeys.M_LEFT.hit(e) || UraniumKeys.M_RIGHT.hit(e)) { choose(chosen + (UraniumKeys.M_RIGHT.hit(e) ? 1 : -1)); return true; }
+                if (UraniumKeys.M_OK.hit(e) || e.key() == 335 && UraniumKeys.M_OK.isDefault()) { fight(); return true; } // Entree, et celle du pave numerique
+                if (UraniumKeys.closes(e)) { onClose(); return true; }
                 return super.keyPressed(e);
             }
         }

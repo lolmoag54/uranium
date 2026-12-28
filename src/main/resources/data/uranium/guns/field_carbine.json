@@ -99,13 +99,13 @@
   "sidearm": false,
   "style": "rifle",
   "view": {
-    "texture": "armes",
+    "texture": "armes_fines",
     "sight_y": 7.4,
     "mount_y": 3.3,
     "mount_z": -4.5,
     "aim_z": 0.85,
-    "mid_z": -0.07344,
-    "menu_z": -1.68625,
+    "mid_z": -0.08681,
+    "menu_z": -1.685,
     "arm": 2.1,
     "hip_x": 0.19,
     "hip_y": -0.215,
@@ -113,6 +113,6 @@
     "hip_yaw": 2.4,
     "hip_pitch": 1.2,
     "hip_roll": 3,
-    "back": 22.45
+    "back": 22.22222
   }
 }

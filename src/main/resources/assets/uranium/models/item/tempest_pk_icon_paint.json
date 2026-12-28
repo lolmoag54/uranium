@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "uranium:item/tempest_pk_icon_a",
+    "layer1": "uranium:item/tempest_pk_icon_b"
+  }
+}

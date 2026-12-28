@@ -3,12 +3,22 @@
     "type": "minecraft:condition",
     "property": "minecraft:using_item",
     "on_false": {
-      "type": "minecraft:model",
-      "model": "uranium:item/lead_shield"
+      "type": "minecraft:special",
+      "base": "uranium:item/lead_shield",
+      "model": {
+        "type": "uranium:melee",
+        "mesh": "lead_shield",
+        "upright": true
+      }
     },
     "on_true": {
-      "type": "minecraft:model",
-      "model": "uranium:item/lead_shield_blocking"
+      "type": "minecraft:special",
+      "base": "uranium:item/lead_shield_blocking",
+      "model": {
+        "type": "uranium:melee",
+        "mesh": "lead_shield",
+        "upright": true
+      }
     }
   }
 }

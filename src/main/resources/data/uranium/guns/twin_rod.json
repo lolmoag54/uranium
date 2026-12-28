@@ -84,7 +84,7 @@
     "kit_op"
   ],
   "view": {
-    "texture": "armes",
+    "texture": "armes_fines",
     "sight_y": 5.2,
     "mount_y": 1.05,
     "mount_z": -2,

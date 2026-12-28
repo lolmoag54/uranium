@@ -69,7 +69,7 @@ public final class GunBehaviors {
     public static void tick(ServerLevel l, ServerPlayer p, ItemStack stack) { of(Gun.of(stack)).tick(l, p, stack); }
 
     static void trail(Shot s, Vec3 a, Vec3 b, ParticleOptions o, int n) {
-        for (int i = 0; i < n; i++) { Vec3 q = a.lerp(b, i / (double) n); s.l.sendParticles(o, q.x, q.y, q.z, 1, 0.03, 0.03, 0.03, 0); }
+        for (int i = 0; i < n; i++) { Vec3 q = a.lerp(b, i / (double) n); UraniumVfx.puffs(s.l, o, q.x, q.y, q.z, 1, 0.03, 0.03, 0.03, 0); }
     }
 
     private static void beam(Shot s, Vec3 to, int width, int life) {
@@ -126,7 +126,7 @@ public final class GunBehaviors {
             @Override public void tick(ServerLevel l, ServerPlayer p, ItemStack stack) {
                 if (!p.isUsingItem() || Glock17Item.ammo(stack) == 0) return;
                 Vec3 m = UraniumGuns.muzzle(p, true);
-                l.sendParticles(ParticleTypes.ELECTRIC_SPARK, m.x, m.y, m.z, 2, 0.05, 0.05, 0.05, 0.02);
+                UraniumVfx.puffs(l, ParticleTypes.ELECTRIC_SPARK, m.x, m.y, m.z, 2, 0.05, 0.05, 0.05, 0.02);
             }
         });
         ALL.put(Effect.PLASMA, new Behavior() {
@@ -158,8 +158,8 @@ public final class GunBehaviors {
             @Override public void onImpact(Shot s, Vec3 to, LivingEntity first) { blast(s, to, first, s.gun.data.radius, s.damage); }
             @Override public void onFlight(Shot s, Vec3 a, Vec3 b) {
                 trail(s, a, b, UraniumBosses.dust(s.color(), 2.2f), 5);
-                s.l.sendParticles(ParticleTypes.LAVA, b.x, b.y, b.z, 1, 0, 0, 0, 0);
-                s.l.sendParticles(ParticleTypes.SMOKE, a.x, a.y, a.z, 2, 0.05, 0.05, 0.05, 0.01);
+                UraniumVfx.puffs(s.l, ParticleTypes.LAVA, b.x, b.y, b.z, 1, 0, 0, 0, 0);
+                UraniumVfx.puffs(s.l, ParticleTypes.SMOKE, a.x, a.y, a.z, 2, 0.05, 0.05, 0.05, 0.01);
             }
         });
         ALL.put(Effect.FISSION, new Behavior() {
@@ -176,14 +176,14 @@ public final class GunBehaviors {
                 x.push(s.dir.x * 0.45, 0.08, s.dir.z * 0.45);
                 x.hurtMarked = true;
             }
-            @Override public void onImpact(Shot s, Vec3 to, LivingEntity first) { s.l.sendParticles(ParticleTypes.CLOUD, s.muzzle.x, s.muzzle.y, s.muzzle.z, 0, s.dir.x, s.dir.y, s.dir.z, 0.9); }
+            @Override public void onImpact(Shot s, Vec3 to, LivingEntity first) { UraniumVfx.puffs(s.l, ParticleTypes.CLOUD, s.muzzle.x, s.muzzle.y, s.muzzle.z, 0, s.dir.x, s.dir.y, s.dir.z, 0.9); }
         });
         ALL.put(Effect.SILENT, new Behavior() {
             private boolean unaware(Entity e) { return e instanceof Mob m && m.getTarget() == null; }
             @Override public float damage(Shot s, Entity e, float d) {
                 if (!unaware(e)) return d;
                 Vec3 c = e.getBoundingBox().getCenter();
-                s.l.sendParticles(ParticleTypes.ENCHANTED_HIT, c.x, c.y, c.z, 12, 0.2, 0.2, 0.2, 0.2);
+                UraniumVfx.puffs(s.l, ParticleTypes.ENCHANTED_HIT, c.x, c.y, c.z, 12, 0.2, 0.2, 0.2, 0.2);
                 return d * 2;
             }
         });
@@ -193,16 +193,16 @@ public final class GunBehaviors {
             @Override public void onImpact(Shot s, Vec3 to, LivingEntity first) {
                 var r = s.p.getRandom();
                 Vec3 m = s.muzzle;
-                for (int i = 0; i < 7; i++) { Vec3 q = s.dir.add((r.nextDouble() - 0.5) * 0.3, (r.nextDouble() - 0.5) * 0.24, (r.nextDouble() - 0.5) * 0.3); s.l.sendParticles(ParticleTypes.FLAME, m.x, m.y, m.z, 0, q.x, q.y, q.z, 0.45 + r.nextDouble() * 0.3); }
-                s.l.sendParticles(ParticleTypes.LAVA, to.x, to.y, to.z, 1, 0.1, 0.1, 0.1, 0);
+                for (int i = 0; i < 7; i++) { Vec3 q = s.dir.add((r.nextDouble() - 0.5) * 0.3, (r.nextDouble() - 0.5) * 0.24, (r.nextDouble() - 0.5) * 0.3); UraniumVfx.puffs(s.l, ParticleTypes.FLAME, m.x, m.y, m.z, 0, q.x, q.y, q.z, 0.45 + r.nextDouble() * 0.3); }
+                UraniumVfx.puffs(s.l, ParticleTypes.LAVA, to.x, to.y, to.z, 1, 0.1, 0.1, 0.1, 0);
             }
             /** Le reservoir se purge. */
-            @Override public void onReload(ServerLevel l, ServerPlayer p, Gun gun) { Vec3 m = UraniumGuns.muzzle(p, false); l.sendParticles(ParticleTypes.LARGE_SMOKE, m.x, m.y, m.z, 8, 0.1, 0.1, 0.1, 0.02); }
+            @Override public void onReload(ServerLevel l, ServerPlayer p, Gun gun) { Vec3 m = UraniumGuns.muzzle(p, false); UraniumVfx.puffs(l, ParticleTypes.LARGE_SMOKE, m.x, m.y, m.z, 8, 0.1, 0.1, 0.1, 0.02); }
             /** Une goutte de laitier au bout du canon. */
             @Override public void tick(ServerLevel l, ServerPlayer p, ItemStack stack) {
                 if (Glock17Item.ammo(stack) == 0) return;
                 Vec3 m = UraniumGuns.muzzle(p, p.isUsingItem());
-                l.sendParticles(ParticleTypes.DRIPPING_LAVA, m.x, m.y, m.z, 1, 0.02, 0.02, 0.02, 0);
+                UraniumVfx.puffs(l, ParticleTypes.DRIPPING_LAVA, m.x, m.y, m.z, 1, 0.02, 0.02, 0.02, 0);
             }
         });
         ALL.put(Effect.PRISM, new Behavior() {

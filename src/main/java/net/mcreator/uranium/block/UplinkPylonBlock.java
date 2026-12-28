@@ -1,5 +1,8 @@
 package net.mcreator.uranium.block;
 
+import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -7,6 +10,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.ItemStack;
@@ -22,8 +26,30 @@ import net.mcreator.uranium.block.entity.UplinkPylonBlockEntity;
 import java.util.function.Consumer;
 
 public class UplinkPylonBlock extends Block implements EntityBlock {
+	private static final VoxelShape SHAPE = Shapes.or(box(0.5, 0, 0.5, 15.5, 8.6, 15.5), box(4, 8.6, 4, 12, 16, 12));
+
 	public UplinkPylonBlock(BlockBehaviour.Properties properties) {
-		super(properties.sound(SoundType.METAL).strength(3.5f, 12f).requiresCorrectToolForDrops());
+		super(properties.sound(SoundType.METAL).strength(3.5f, 12f).lightLevel(blockstate -> 10).requiresCorrectToolForDrops().noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
+	}
+
+	@Override
+	public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+		return SHAPE;
+	}
+
+	@Override
+	public boolean propagatesSkylightDown(BlockState state) {
+		return true;
+	}
+
+	@Override
+	public int getLightDampening(BlockState state) {
+		return 0;
+	}
+
+	@Override
+	public VoxelShape getVisualShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+		return Shapes.empty();
 	}
 
 	@Override

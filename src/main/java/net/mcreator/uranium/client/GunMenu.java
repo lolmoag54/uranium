@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import net.mcreator.uranium.UraniumKeys;
 import net.mcreator.uranium.item.Glock17Item;
 import net.mcreator.uranium.item.Gun;
 import net.mcreator.uranium.item.GunContent.Attachment;
@@ -235,12 +236,12 @@ public class GunMenu extends Screen {
 		boolean inspect = overInspect(mouseX, mouseY);
 		g.fill(width - 92, 10, width - 10, 26, inspect ? 0xC02A2F36 : BOX);
 		g.fill(width - 92, 25, width - 10, 26, inspect ? ACCENT : 0x70FFFFFF);
-		g.centeredText(font, "Inspect (" + Glock17Client.INSPECT.getTranslatedKeyMessage().getString() + ")", width - 51, 14, WHITE);
+		g.centeredText(font, "Inspect (" + Glock17Client.INSPECT.shown() + ")", width - 51, 14, WHITE);
 		g.text(font, "Drag to rotate", width - 10 - font.width("Drag to rotate"), 32, GREY);
 		if (over >= 0) {
 			Piece p = list.get(over);
 			boolean swap = p.part != null && Attachment.in(gun, p.part.category) != null;
-			String action = p.round != null ? p.on(gun) ? "Loaded" : owned(p.item()) ? "Click to load. Sneak + " + Glock17Client.reloadKey() + " does the same" : "You need this ammo in your inventory" : p.on(gun) ? "Click to remove" : !owned(p.item()) ? "You need this item in your inventory" : swap ? "Click to swap" : "Click to fit";
+			String action = p.round != null ? p.on(gun) ? "Loaded" : owned(p.item()) ? "Click to load. " + Glock17Client.reloadKey() + " does the same" : "You need this ammo in your inventory" : p.on(gun) ? "Click to remove" : !owned(p.item()) ? "You need this item in your inventory" : swap ? "Click to swap" : "Click to fit";
 			String about = p.item().getDescriptionId() + ".description_0";
 			g.setTooltipForNextFrame(font, List.<Component>of(new ItemStack(p.item()).getHoverName(), Component.literal(net.minecraft.locale.Language.getInstance().has(about) ? net.minecraft.locale.Language.getInstance().getOrDefault(about) : "Ordinary rounds.").withStyle(ChatFormatting.GRAY), Component.literal(action).withStyle(ChatFormatting.YELLOW)), Optional.empty(), mouseX, mouseY);
 		}
@@ -304,7 +305,7 @@ public class GunMenu extends Screen {
 
 	@Override
 	public boolean keyPressed(KeyEvent event) {
-		if (Glock17Client.MENU.matches(event) || Minecraft.getInstance().options.keyInventory.matches(event)) {
+		if (Glock17Client.MENU.hit(event) || Minecraft.getInstance().options.keyInventory.matches(event)) {
 			onClose();
 			return true;
 		}

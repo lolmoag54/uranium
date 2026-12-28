@@ -1,0 +1,111 @@
+{
+  "ammo": "ammo_918",
+  "magazine": 8,
+  "mode": "semi",
+  "burst": 1,
+  "cooldown": 4,
+  "range": 58,
+  "noise": 64,
+  "damage": {
+    "base": 3.7,
+    "pellets": 1,
+    "head": 1.5,
+    "falloff_start": 0.5,
+    "falloff_min": 0.7,
+    "penetration": 0
+  },
+  "spread": {
+    "hip": 0.031,
+    "aim": 0.004,
+    "sight": 0.0024,
+    "bloom": 0.1,
+    "bloom_max": 1,
+    "bloom_decay": 0.1,
+    "move": 0.25,
+    "crouch": 0.75
+  },
+  "recoil": {
+    "vertical": 1.4,
+    "horizontal": 0.3,
+    "recovery": 0.7
+  },
+  "aim": {
+    "ticks": 3,
+    "zoom": 0.75,
+    "scope": false
+  },
+  "reload": {
+    "type": "magazine",
+    "load_at": 27,
+    "ticks": 36,
+    "empty_ticks": 36,
+    "rate": 1,
+    "sprint_cancels": true
+  },
+  "projectile": {
+    "type": "hitscan"
+  },
+  "effect": "none",
+  "color": "#B45CFF",
+  "irradiate": false,
+  "visual": {
+    "flash": 0.8,
+    "flash_color": "#ffd28a",
+    "smoke": 1,
+    "tracer": "#ffdca0",
+    "tracer_every": 1,
+    "casing": "ammo_918",
+    "casing_on_reload": false,
+    "hide_empty": false
+  },
+  "sounds": {
+    "fire": "heron14_fire",
+    "reload": "heron14_reload",
+    "reload_empty": "heron14_reload_empty"
+  },
+  "animations": {
+    "fire": "fire",
+    "reload": "reload",
+    "reload_empty": "reload_empty"
+  },
+  "attachments": [
+    "red_dot_sight",
+    "vitrified_optic",
+    "thermal_optic",
+    "silencer_9mm",
+    "muzzle_brake",
+    "compensator",
+    "long_barrel",
+    "match_barrel",
+    "extended_magazine",
+    "quick_magazine",
+    "skeleton_stock",
+    "tactical_stock",
+    "laser_grip",
+    "coolant_module",
+    "isotope_module",
+    "kit_ap",
+    "kit_he",
+    "kit_inc",
+    "kit_op"
+  ],
+  "sidearm": true,
+  "style": "pistol",
+  "view": {
+    "texture": "armes_fines",
+    "sight_y": 5.7,
+    "mount_y": 1.55,
+    "mount_z": -2,
+    "aim_z": 0.5,
+    "mid_z": 0.24688,
+    "menu_z": -0.0505,
+    "arm": 1.5,
+    "hip_x": 0.12,
+    "hip_y": -0.185,
+    "hip_z": -0.72,
+    "hip_yaw": 2.5,
+    "hip_pitch": 1.5,
+    "hip_roll": 2,
+    "back": 9.4
+  }
+}

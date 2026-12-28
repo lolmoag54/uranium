@@ -47,7 +47,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.inventory.Slot;
-import net.mcreator.uranium.init.UraniumModKeyMappings;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -214,7 +213,7 @@ public final class UraniumTechTree {
             bonus("winding_key", "winding_key", "Winding key", "Use it to leave for Orlogar's clock. Everyone in the circle comes along. You get it back if you lose.", 13, 4, NUCLEAIRE, SYS_RADIUM, "pitch_ore");
             kill("gate_radium", "orlogar_spawn_egg", "Orlogar", "The Radium Clockmaker, boss of this tier. Call him with a winding key and defeat him to unlock the polonium tier. Three forms: the ceiling opens for the last one.", 14, 2, NUCLEAIRE, SYS_RADIUM, "orlogar", "winding_key");
             bonus("minute_hand", "minute_hand", "Orlogar's minute hand", "Dropped by Orlogar, one per player. Right click: stops time around you.", 15, 2, EQUIPEMENT, SYS_RADIUM, "gate_radium");
-            bonus("stopped_watch", "stopped_watch", "Stopped watch", "Dropped by Orlogar, one per player. In its relic slot (H), it undoes your death once every 5 minutes.", 14, 4, EQUIPEMENT, SYS_RADIUM, "gate_radium");
+            bonus("stopped_watch", "stopped_watch", "Stopped watch", "Dropped by Orlogar, one per player. In its relic slot ({relics}), it undoes your death once every 5 minutes.", 14, 4, EQUIPEMENT, SYS_RADIUM, "gate_radium");
             add("ra_electrolyzer", "radiumelectrolyzer", "Radium electrolyzer", "Input: raw radium ore. Output: 1 radium ingot in 10 seconds, for 120 FE per tick. Electrolysis, the way radium metal was first isolated in 1910. Made in the shaper.", 14, 1, MACHINE, SYS_RADIUM, "pitch_ore");
             add("ra_ingot", "radiumingot", "Radium ingot", "Comes out of the radium electrolyzer. Makes the radium armor and tools, and the isolated ingot.", 15, 1, METAL, SYS_RADIUM, "ra_electrolyzer");
             bonus("ra_isolated", "isolatedradiumingot", "Isolated radium ingot", "Smithing table: a lead ingot, the radium ingot, then another lead ingot.", 16, 1, METAL, SYS_RADIUM, "ra_ingot");
@@ -416,7 +415,7 @@ public final class UraniumTechTree {
             bonus("masked_invitation", "masked_invitation", "Masked invitation", "Use it to leave for Vesper's salon. Everyone in the circle comes along. You get it back if you lose.", 9, 6, NUCLEAIRE, SYS_POLONIUM, "po_ingot");
             kill("vesper", "vesper_spawn_egg", "Vesper", "The Silent Dose, boss of this tier. Call her with a masked invitation and defeat her to unlock the plutonium tier. Watch your dose, and step into the green circles to drink the antidote. Three forms: the ceiling opens for the last one.", 9, 8, NUCLEAIRE, SYS_POLONIUM, "vesper", "masked_invitation");
             bonus("vesper_needle", "vesper_needle", "Vesper's needle", "Dropped by Vesper, one per player. Right click: vanish; your next hit is a backstab.", 8, 10, EQUIPEMENT, SYS_POLONIUM, "vesper");
-            bonus("antidote_charm", "antidote_charm", "Antidote charm", "Dropped by Vesper, one per player. In its relic slot (H): no poison, no wither, and radiation slowly leaves you.", 10, 10, EQUIPEMENT, SYS_POLONIUM, "vesper");
+            bonus("antidote_charm", "antidote_charm", "Antidote charm", "Dropped by Vesper, one per player. In its relic slot ({relics}): no poison, no wither, and radiation slowly leaves you.", 10, 10, EQUIPEMENT, SYS_POLONIUM, "vesper");
 
             // =========================================================================
             // 5. SYSTÈME PLUTONIUM (colonnes 12..23, rangées 7..14)
@@ -581,7 +580,7 @@ public final class UraniumTechTree {
             bonus("ar_glock", "glock17", "Glock 17", "Light, quiet with a silencer, 33 rounds with the long magazine.", 1, 16, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
             bonus("ar_shotgun", "shotgun", "Pump shotgun", "Eight pellets per shell.", 2, 16, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
             bonus("ar_smg", "neutron_smg", "Neutron SMG", "Fast and light, 9 mm.", 3, 16, EQUIPEMENT, SYS_PLASTICS, "pl_geiger");
-            bonus("at_dot", "red_dot_sight", "Red dot sight", "Attachment, optic. Press V with a weapon in hand to fit it.", 0, 18, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
+            bonus("at_dot", "red_dot_sight", "Red dot sight", "Attachment, optic. Press {attach} with a weapon in hand to fit it.", 0, 18, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
             bonus("at_scope", "marksman_scope", "Marksman scope", "Attachment, optic. Full zoom, long weapons only.", 1, 18, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
             bonus("at_silencer", "silencer_9mm", "9 mm silencer", "Attachment, muzzle. Heard at 16 blocks instead of 64.", 2, 18, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
             bonus("at_brake", "muzzle_brake", "Muzzle brake", "Attachment, muzzle. Recoil -40%, but louder.", 3, 18, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
@@ -701,14 +700,14 @@ public final class UraniumTechTree {
             bonus("ve_mule", "fallout_mule", "Fallout Mule", "Cargo plane, 6 seats, 27 slots. Needs a longer runway.", 2, 25, EQUIPEMENT, SYS_POLONIUM, "ve_kestrel");
             bonus("ve_breaker", "breaker_tank", "Breaker medium tank", "Slow and very thick. Its shells hurt almost twice as much.", 23, 18, EQUIPEMENT, SYS_PLUTONIUM, "pu_ingot", "ve_isotope", "rl_coil");
             bonus("ve_fa_ash_jackal", "ash_jackal", "Ash Jackal", "Light 4x4, 4 seats, 27 slots. Goes twice as far on a tank.", 3, 23, EQUIPEMENT, SYS_PLASTICS, "ve_runner");
-            bonus("ve_fa_scrap_technical", "scrap_technical", "Scrap Technical", "Pickup with a machine gun in the bed: one drives, one shoots. Press N to change seat.", 3, 24, EQUIPEMENT, SYS_PLASTICS, "ve_runner", "ar_receiver");
+            bonus("ve_fa_scrap_technical", "scrap_technical", "Scrap Technical", "Pickup with a machine gun in the bed: one drives, one shoots. Press {seat} to change seat.", 3, 24, EQUIPEMENT, SYS_PLASTICS, "ve_runner", "ar_receiver");
             bonus("ve_fa_sludge_tanker", "sludge_tanker", "Sludge Tanker", "Holds four tanks of fuel, and fills the vehicles parked next to it.", 4, 23, EQUIPEMENT, SYS_PLASTICS, "ve_hauler", "ve_jerrycan");
             bonus("ve_fa_gamma_scout", "gamma_scout", "Gamma Scout", "Fast armored scout, 20 mm autocannon. Armor is thick in front and thin behind.", 4, 24, EQUIPEMENT, SYS_PLASTICS, "ve_badger", "ar_optics");
             bonus("ve_fa_roentgen_carrier", "roentgen_carrier", "Roentgen Carrier", "Eight wheels, 8 seats, 27 slots, 12.7 machine gun. The crew is sheltered.", 5, 24, EQUIPEMENT, SYS_PLASTICS, "ve_badger");
             bonus("ve_fa_rad_skiff", "rad_skiff", "Rad Skiff", "The fastest boat, 72 km/h, 2 seats. No armor at all.", 3, 25, EQUIPEMENT, SYS_PLASTICS, "ve_barge");
             bonus("ve_fa_fallout_hover", "fallout_hover", "Fallout Hovercraft", "Crosses water, marsh and flat ground. It drifts in turns.", 4, 25, EQUIPEMENT, SYS_PLASTICS, "ve_barge");
             bonus("ve_fa_marsh_lander", "marsh_lander", "Marsh Lander", "Beaches itself and drops its ramp. 9 seats, 54 slots.", 5, 25, EQUIPEMENT, SYS_PLASTICS, "ve_barge");
-            bonus("ve_fa_trinitite_ifv", "trinitite_ifv", "Trinitite IFV", "Tracked, 6 seats, autocannon and rockets. Press B to change ammo.", 12, 23, EQUIPEMENT, SYS_RADIUM, "ra_ingot", "ve_fa_gamma_scout");
+            bonus("ve_fa_trinitite_ifv", "trinitite_ifv", "Trinitite IFV", "Tracked, 6 seats, autocannon and rockets. Press {shell} to change ammo.", 12, 23, EQUIPEMENT, SYS_RADIUM, "ra_ingot", "ve_fa_gamma_scout");
             bonus("ve_fa_hail_spitter", "hail_spitter", "Hail Spitter", "Anti-air tank: its shells burst near anything that flies.", 13, 23, EQUIPEMENT, SYS_RADIUM, "ra_ingot", "ve_fa_gamma_scout");
             bonus("ve_fa_iodine_gunboat", "iodine_gunboat", "Iodine Gunboat", "Tank gun and heavy machine gun, 5 seats. The gunner sits in the bow.", 12, 24, EQUIPEMENT, SYS_RADIUM, "ra_ingot", "ve_cutter");
             bonus("ve_fa_glow_hornet", "glow_hornet", "Glow Hornet", "Scout helicopter, 3 seats. Jump climbs, Sprint goes down. No runway needed.", 13, 24, EQUIPEMENT, SYS_RADIUM, "ra_ingot", "ve_runner");
@@ -1776,8 +1775,7 @@ public final class UraniumTechTree {
     }
 
     public static final class TechTreeClient {
-        // Touche configurable dans MCreator : element Techtreekey (categorie Inventaire, K par defaut).
-        static final KeyMapping KEY = UraniumModKeyMappings.TECHTREEKEY;
+        static final UraniumKeys.Key KEY = UraniumKeys.TREE;
 
         private static Button invButton;
         private static Screen invOwner;
@@ -2833,7 +2831,7 @@ public final class UraniumTechTree {
         }
 
         @Override public boolean keyPressed(KeyEvent e) {
-            int k = searchFocused ? e.key() : Draw.letter(e);
+            int k = e.key();
             if (closing) return true;
             if (searchFocused) {
                 if (k == InputConstants.KEY_ESCAPE) { searchFocused = false; searchQuery = ""; return true; }
@@ -2848,27 +2846,27 @@ public final class UraniumTechTree {
                 return true; // on ecrit : les raccourcis (R, N, E...) ne doivent pas partir
             }
             if (k == InputConstants.KEY_ESCAPE && selected != null) { selectNode(null); return true; }
-            if (k == InputConstants.KEY_R) { resetView(); return true; }
-            if (k == InputConstants.KEY_B) { replayBuild(); return true; }
-            if (k == InputConstants.KEY_N) { guideNext(); return true; }
-            if (k == InputConstants.KEY_M) { openAlmanac(null); return true; }
-            if (k == InputConstants.KEY_E || TechTreeClient.KEY.matches(e)) { onClose(); return true; }
-            if (k == InputConstants.KEY_F) { searchFocused = true; searchQuery = ""; skipChar = true; return true; }
-            if (k == InputConstants.KEY_O) { toggleOverview(); return true; }
-            if (k == InputConstants.KEY_BACKSPACE && selected != null) { back(); return true; }
-            if (k == InputConstants.KEY_C && shown != null && isRevealed(shown)) { openCraft(shown.itemId()); return true; }
-            if (k == InputConstants.KEY_LEFT) { stepPage(-1); return true; }
-            if (k == InputConstants.KEY_RIGHT) { stepPage(1); return true; }
-            if (k == InputConstants.KEY_TAB) { cycleFilter(); return true; }
-            int d = k - InputConstants.KEY_0;
-            if (d >= 0 && d <= 9) {
-                if (d == 0) { filter = null; frameFilter(); }
-                else if (d <= cats.size()) { filter = cats.get(d - 1); frameFilter(); }
+            if (UraniumKeys.T_CENTER.hit(e)) { resetView(); return true; }
+            if (UraniumKeys.T_LINKS.hit(e)) { replayBuild(); return true; }
+            if (UraniumKeys.T_NEXT.hit(e)) { guideNext(); return true; }
+            if (UraniumKeys.T_ALMANAC.hit(e)) { openAlmanac(null); return true; }
+            if (UraniumKeys.closes(e) || TechTreeClient.KEY.hit(e)) { onClose(); return true; }
+            if (UraniumKeys.T_SEARCH.hit(e)) { searchFocused = true; searchQuery = ""; skipChar = true; return true; }
+            if (UraniumKeys.T_OVER.hit(e)) { toggleOverview(); return true; }
+            if (UraniumKeys.T_BACK.hit(e) && selected != null) { back(); return true; }
+            if (UraniumKeys.T_RECIPE.hit(e) && shown != null && isRevealed(shown)) { openCraft(shown.itemId()); return true; }
+            if (UraniumKeys.T_LEFT.hit(e)) { stepPage(-1); return true; }
+            if (UraniumKeys.T_RIGHT.hit(e)) { stepPage(1); return true; }
+            if (UraniumKeys.T_FILTER.hit(e)) { cycleFilter(); return true; }
+            if (UraniumKeys.T_ALL.hit(e)) { filter = null; frameFilter(); return true; }
+            int d = UraniumKeys.digit(e);
+            if (d > 0) {
+                if (d <= cats.size()) { filter = cats.get(d - 1); frameFilter(); }
                 return true;
             }
-            if (k == InputConstants.KEY_G && shown != null && isRevealed(shown) && hasPlan(shown)) { openPlan(this, shown); return true; }
-            // P : guide anime pour les machines, sinon la fiche de fabrication.
-            if (k == InputConstants.KEY_P && shown != null && isRevealed(shown)) {
+            if (UraniumKeys.BUILD.hit(e) && shown != null && isRevealed(shown) && hasPlan(shown)) { openPlan(this, shown); return true; }
+            // guide anime pour les machines, sinon la fiche de fabrication
+            if (UraniumKeys.T_GUIDE.hit(e) && shown != null && isRevealed(shown)) {
                 if (PonderScreen.hasPonder(shown)) openPonder(shown); else openCraft(shown.itemId());
                 return true;
             }
@@ -2961,7 +2959,7 @@ public final class UraniumTechTree {
                             Component.literal("Not discovered yet"),
                             Component.literal("§8" + hovered.system().label() + " tier · " + hovered.cat().label()),
                             Component.literal("§7Get the item before it (the line leading here) to reveal it."),
-                            Component.literal("§ePress N for the next step")), mx, my);
+                            Component.literal(UraniumKeys.text("§ePress {next} for the next step"))), mx, my);
                 } else {
                     Draw.tooltip(g, font, tip(hovered), mx, my);
                 }
@@ -3108,7 +3106,7 @@ public final class UraniumTechTree {
             Draw.rect(g, nx + 1, ny + 1, nx + nw - 1, ny + 11, Draw.alpha(nhv ? 0xFF2A2412 : 0xFF16130A, open));
             Draw.text(g, font, next, nx + (nw - font.width(next)) / 2, ny + 2, Draw.alpha(nhv ? 0xFFFFFFFF : GOLD, open), false);
             hits.add(new Hit(nx, ny, nx + nw, ny + 12, this::guideNext,
-                    List.of(Component.literal("Guide me"), Component.literal("§8Focus the next reachable technology (N)"))));
+                    List.of(Component.literal("Guide me"), Component.literal(UraniumKeys.tip("§8Focus the next reachable technology", UraniumKeys.T_NEXT)))));
 
             int ax0 = x0 + 5, ax1 = x1 - 5, ay0 = y0 + 16, ay1 = y1 - 5;
             mapAX0 = ax0; mapAY0 = ay0;
@@ -3515,7 +3513,7 @@ public final class UraniumTechTree {
                 Draw.text(g, font, disp + (searchFocused && (System.currentTimeMillis() / 500L) % 2L == 0L ? "_" : ""),
                         x0 + 5, y + 3, Draw.alpha(dCol, open), false);
                 hits.add(new Hit(x0, y, x1, y + 14, () -> searchFocused = true,
-                        searchFocused ? null : List.of(Component.literal("Search (F)"), Component.literal("§8Type a name, then Enter or click a result"))));
+                        searchFocused ? null : List.of(Component.literal(UraniumKeys.tip("Search", UraniumKeys.T_SEARCH)), Component.literal("§8Type a name, then Enter or click a result"))));
                 searchX = x0;
                 searchY = y + 15;
                 searchW = Math.max(150, srW);
@@ -3730,7 +3728,7 @@ public final class UraniumTechTree {
                         ix += 16;
                     }
                 } else {
-                    String how = n.kill() != null ? "Defeat it (almanac: M)" : n.cat() == TechTree.MINERAI ? "Mine it in the world" : n.desc();
+                    String how = n.kill() != null ? UraniumKeys.text("Defeat it (almanac: {almanac})") : n.cat() == TechTree.MINERAI ? "Mine it in the world" : UraniumKeys.text(n.desc());
                     List<String> ls = wrap(how, cw - 30);
                     for (int i = 0; i < Math.min(2, ls.size()); i++)
                         Draw.text(g, font, ls.get(i), x0 + 25, y + 11 + i * 10, Draw.alpha(TXT3, open), false);
@@ -3802,7 +3800,7 @@ public final class UraniumTechTree {
             boolean rhv = mx >= rx && mx < rx + rw && my >= barY && my < barY + 14;
             Draw.button(g, font, resetLbl, rx, barY, rw, 14, rhv, open);
             hits.add(new Hit(rx, barY, rx + rw, barY + 14, this::toggleOverview,
-                    List.of(Component.literal(overview ? "Readable zoom (O)" : "See the whole tier (O)"))));
+                    List.of(Component.literal(UraniumKeys.tip(overview ? "Readable zoom" : "See the whole tier", UraniumKeys.T_OVER)))));
 
             TechSystem curSys = activeSystem != null ? activeSystem : currentHighestSystem();
             if (curSys != null && isSystemCompleted(curSys)) {
@@ -3822,10 +3820,10 @@ public final class UraniumTechTree {
             Draw.rect(g, 0, y0, width, height, Draw.alpha(0xFF07090B, 0.97f * open));
             Draw.rect(g, 0, y0, width, y0 + 1, Draw.alpha(PANEL_LINE, open));
             String[][] hints = selected != null
-                    ? new String[][] { {"C", "Recipe"}, {"P", PonderScreen.hasPonder(selected) ? "How it works" : "Recipe"}, {"Backspace", "Back"}, {"Esc", "Close"}, {"F", "Search"}, {"N", "Next step"} }
-                    : new String[][] { {"F", "Search"}, {"N", "Next step"}, {"O", "Overview"}, {"M", "Mobs"}, {"Wheel", "Zoom"}, {"Esc", "Close"}, {"<- ->", "Pages"} };
+                    ? new String[][] { {UraniumKeys.T_RECIPE.shown(), "Recipe"}, {UraniumKeys.T_GUIDE.shown(), PonderScreen.hasPonder(selected) ? "How it works" : "Recipe"}, {UraniumKeys.T_BACK.shown(), "Back"}, {"Esc", "Close"}, {UraniumKeys.T_SEARCH.shown(), "Search"}, {UraniumKeys.T_NEXT.shown(), "Next step"} }
+                    : new String[][] { {UraniumKeys.T_SEARCH.shown(), "Search"}, {UraniumKeys.T_NEXT.shown(), "Next step"}, {UraniumKeys.T_OVER.shown(), "Overview"}, {UraniumKeys.T_ALMANAC.shown(), "Mobs"}, {"Wheel", "Zoom"}, {"Esc", "Close"}, {UraniumKeys.T_LEFT.shown() + " / " + UraniumKeys.T_RIGHT.shown(), "Pages"} };
             if (selected != null && !PonderScreen.hasPonder(selected)) hints = new String[][] { hints[0], hints[2], hints[3], hints[4], hints[5] };
-            if (selected != null && hasPlan(selected)) { hints = Arrays.copyOf(hints, hints.length + 1); System.arraycopy(hints, 1, hints, 2, hints.length - 2); hints[1] = new String[] { "G", "How to build" }; }
+            if (selected != null && hasPlan(selected)) { hints = Arrays.copyOf(hints, hints.length + 1); System.arraycopy(hints, 1, hints, 2, hints.length - 2); hints[1] = new String[] { UraniumKeys.BUILD.shown(), "How to build" }; }
             int x = 12;
             for (String[] h : hints) {
                 int kw = font.width(h[0]) + 8, lw = font.width(h[1]);
@@ -3932,8 +3930,8 @@ public final class UraniumTechTree {
                         boolean trace = i == bl.length - 1, guide = ponder && i == 1;
                         hits.add(new Hit(bx0, py, bx0 + bw, py + 14, trace ? this::traceSelected : guide ? () -> openPonder(fn) : () -> openCraft(fn.itemId()),
                                 trace ? List.of(Component.literal("Show the path"), Component.literal("§8Light up every step from the start to this one"))
-                                        : guide ? List.of(Component.literal("How it works (P)"), Component.literal("§8Animated guide: setup, interface and cycle"))
-                                        : List.of(Component.literal("Full recipe (C)"), Component.literal("§8Big grid, amounts, and everything from scratch"))));
+                                        : guide ? List.of(Component.literal(UraniumKeys.tip("How it works", UraniumKeys.T_GUIDE)), Component.literal("§8Animated guide: setup, interface and cycle"))
+                                        : List.of(Component.literal(UraniumKeys.tip("Full recipe", UraniumKeys.T_RECIPE)), Component.literal("§8Big grid, amounts, and everything from scratch"))));
                     }
                 }
                 bx0 += bw + gapB;
@@ -3944,7 +3942,7 @@ public final class UraniumTechTree {
                     boolean hv = known2 && mx >= pX && mx < pX + pW && my >= py && my < py + 14;
                     Draw.button(g, font, "How to build", pX, py, pW, 14, hv, known2 ? pA : pA * 0.45f);
                     final TechNode fn = n;
-                    if (known2) hits.add(new Hit(pX, py, pX + pW, py + 14, () -> openPlan(this, fn), List.of(Component.literal("How to build (G)"), Component.literal("§8Layer by layer, with every block to craft"))));
+                    if (known2) hits.add(new Hit(pX, py, pX + pW, py + 14, () -> openPlan(this, fn), List.of(Component.literal(UraniumKeys.tip("How to build", UraniumKeys.BUILD)), Component.literal("§8Layer by layer, with every block to craft"))));
                 }
                 py += 19;
             }
@@ -3952,7 +3950,7 @@ public final class UraniumTechTree {
             if (vis(py, 1)) Draw.rect(g, pX, py, pX + pW, py + 1, Draw.alpha(PANEL_LINE, pA));
             py += 6;
 
-            for (String ln : wrap(n.desc(), pW)) {
+            for (String ln : wrap(UraniumKeys.text(n.desc()), pW)) {
                 pText(g, ln, 0xFFB8C0C8);
                 py += 10;
             }
@@ -4231,7 +4229,7 @@ public final class UraniumTechTree {
             List<Component> l = new ArrayList<>();
             l.add(Component.literal(n.title()));
             l.add(Component.literal("§8" + n.system().label() + " · " + n.cat().label()));
-            l.add(Component.literal("§7" + n.desc()));
+            l.add(Component.literal("§7" + UraniumKeys.text(n.desc())));
             if (unlocked(n)) {
                 l.add(Component.literal("§aUnlocked"));
             } else if (available(n)) {
@@ -4517,7 +4515,7 @@ public final class UraniumTechTree {
             int y0 = height - FOOT;
             Draw.rect(g, 0, y0, width, height, Draw.alpha(0xFF07090B, 0.97f * open));
             Draw.rect(g, 0, y0, width, y0 + 1, Draw.alpha(TechTreeScreen.PANEL_LINE, open));
-            String[][] hints = { {"Click", "Select"}, {"Up", "Previous"}, {"Down", "Next"}, {"Esc", "Back"} };
+            String[][] hints = { {"Click", "Select"}, {UraniumKeys.M_UP.shown(), "Previous"}, {UraniumKeys.M_DOWN.shown(), "Next"}, {"Esc", "Back"} };
             int x = 12;
             for (String[] h : hints) {
                 int kw = font.width(h[0]) + 8, lw2 = font.width(h[1]);
@@ -4556,11 +4554,9 @@ public final class UraniumTechTree {
         }
 
         @Override public boolean keyPressed(KeyEvent e) {
-            int k = e.key();
-            k = Draw.letter(e);
-            if (k == InputConstants.KEY_M || k == InputConstants.KEY_E || TechTreeClient.KEY.matches(e)) { onClose(); return true; }
-            if (k == InputConstants.KEY_UP) { select(sel - 1); return true; }
-            if (k == InputConstants.KEY_DOWN) { select(sel + 1); return true; }
+            if (UraniumKeys.T_ALMANAC.hit(e) || UraniumKeys.closes(e) || TechTreeClient.KEY.hit(e)) { onClose(); return true; }
+            if (UraniumKeys.M_UP.hit(e)) { select(sel - 1); return true; }
+            if (UraniumKeys.M_DOWN.hit(e)) { select(sel + 1); return true; }
             return super.keyPressed(e);
         }
     }
@@ -4815,10 +4811,10 @@ public final class UraniumTechTree {
             }
 
             int by = height - FOOT + 2;
-            int bx = 12 + button(g, history.isEmpty() ? "Close" : "Back", 12, by, 16, mx, my, 1f, this::back, history.isEmpty() ? "Back (Esc)" : "Back to " + TechTree.nameOf(history.peek()) + " (Backspace)") + 4;
-            if (node != null) bx += button(g, "Show in tree", bx, by, 16, mx, my, 1f, this::showOnTree, "Find it on the tech tree (T)") + 4;
-            if (PonderScreen.hasPonder(node)) bx += button(g, "How it works", bx, by, 16, mx, my, 1f, this::openGuide, "Animated guide (P)") + 4;
-            if (hasPlan(node)) bx += button(g, "How to build", bx, by, 16, mx, my, 1f, () -> openPlan(this, node), "Layer by layer (G)") + 4;
+            int bx = 12 + button(g, history.isEmpty() ? "Close" : "Back", 12, by, 16, mx, my, 1f, this::back, history.isEmpty() ? "Back (Esc)" : "Back to " + TechTree.nameOf(history.peek()) + " (" + UraniumKeys.T_BACK.shown() + ")") + 4;
+            if (node != null) bx += button(g, "Show in tree", bx, by, 16, mx, my, 1f, this::showOnTree, UraniumKeys.tip("Find it on the tech tree", UraniumKeys.R_TREE)) + 4;
+            if (PonderScreen.hasPonder(node)) bx += button(g, "How it works", bx, by, 16, mx, my, 1f, this::openGuide, UraniumKeys.tip("Animated guide", UraniumKeys.T_GUIDE)) + 4;
+            if (hasPlan(node)) bx += button(g, "How to build", bx, by, 16, mx, my, 1f, () -> openPlan(this, node), UraniumKeys.tip("Layer by layer", UraniumKeys.BUILD)) + 4;
             String hint = "Click an ingredient to open its recipe";
             if (rc != null && bx + font.width(hint) + 20 < width) Draw.text(g, font, hint, width - font.width(hint) - 12, by + 4, TechTreeScreen.TXT3, false);
 
@@ -4835,7 +4831,7 @@ public final class UraniumTechTree {
 
         private void drawNoRecipe(GuiGraphicsExtractor g, TechNode node, int x, int y, float a) {
             int w = Math.min(340, width - 28);
-            if (node != null) for (String ln : wrap(node.desc(), w)) { Draw.text(g, font, ln, x, y, Draw.alpha(TechTreeScreen.TXT, a), false); y += 11; }
+            if (node != null) for (String ln : wrap(UraniumKeys.text(node.desc()), w)) { Draw.text(g, font, ln, x, y, Draw.alpha(TechTreeScreen.TXT, a), false); y += 11; }
             y += 6;
             String how = "";
             for (Recipe s : TechTree.recipesFor(item)) if (s.inputs().isEmpty()) how = s.station() + (s.note().isEmpty() ? "" : ": " + s.note());
@@ -4909,7 +4905,7 @@ public final class UraniumTechTree {
                 Draw.rect(g, tx, y0 + 13, tx + w, y0 + 14, on ? 0xFF6FCF3A : TechTreeScreen.PANEL_LINE);
                 final boolean sc = i == 1;
                 zones.add(new Zone(tx, y0, tx + w, y0 + 14, () -> { scratch = sc; scroll = tScroll = 0f; click(); },
-                        List.of(Component.literal(i == 0 ? "What goes in this recipe" : "Everything to gather, with nothing made yet (S)"))));
+                        List.of(Component.literal(i == 0 ? "What goes in this recipe" : UraniumKeys.tip("Everything to gather, with nothing made yet", UraniumKeys.R_SCRATCH)))));
                 tx += w + 2;
             }
             // Quantite voulue.
@@ -4973,17 +4969,16 @@ public final class UraniumTechTree {
         }
 
         @Override public boolean keyPressed(KeyEvent e) {
-            int k = Draw.letter(e);
-            if (k == InputConstants.KEY_BACKSPACE) { back(); return true; }
-            if (k == InputConstants.KEY_C || k == InputConstants.KEY_E || TechTreeClient.KEY.matches(e)) { onClose(); return true; }
-            if (k == InputConstants.KEY_LEFT) { pick(idx - 1); return true; }
-            if (k == InputConstants.KEY_RIGHT) { pick(idx + 1); return true; }
-            if (k == InputConstants.KEY_UP) { change(1); return true; }
-            if (k == InputConstants.KEY_DOWN) { change(-1); return true; }
-            if (k == InputConstants.KEY_S) { scratch = !scratch; scroll = tScroll = 0f; return true; }
-            if (k == InputConstants.KEY_P) { openGuide(); return true; }
-            if (k == InputConstants.KEY_G && hasPlan(TechTree.nodeOfItem(item))) { openPlan(this, TechTree.nodeOfItem(item)); return true; }
-            if (k == InputConstants.KEY_T && TechTree.nodeOfItem(item) != null) { showOnTree(); return true; }
+            if (UraniumKeys.T_BACK.hit(e)) { back(); return true; }
+            if (UraniumKeys.T_RECIPE.hit(e) || UraniumKeys.closes(e) || TechTreeClient.KEY.hit(e)) { onClose(); return true; }
+            if (UraniumKeys.R_LEFT.hit(e)) { pick(idx - 1); return true; }
+            if (UraniumKeys.R_RIGHT.hit(e)) { pick(idx + 1); return true; }
+            if (UraniumKeys.R_MORE.hit(e)) { change(1); return true; }
+            if (UraniumKeys.R_LESS.hit(e)) { change(-1); return true; }
+            if (UraniumKeys.R_SCRATCH.hit(e)) { scratch = !scratch; scroll = tScroll = 0f; return true; }
+            if (UraniumKeys.T_GUIDE.hit(e)) { openGuide(); return true; }
+            if (UraniumKeys.BUILD.hit(e) && hasPlan(TechTree.nodeOfItem(item))) { openPlan(this, TechTree.nodeOfItem(item)); return true; }
+            if (UraniumKeys.R_TREE.hit(e) && TechTree.nodeOfItem(item) != null) { showOnTree(); return true; }
             return super.keyPressed(e);
         }
     }
@@ -5248,7 +5243,7 @@ public final class UraniumTechTree {
                 case "st_wireless": return stWirelessScene();
                 case "st_pattern", "st_encoder": return stEncoderScene();
                 case "st_assembler": return stAssemblerScene();
-                default: return new Scene().step(n.desc()).put(n.id(), 2, 1, 1);
+                default: return new Scene().step(UraniumKeys.text(n.desc())).put(n.id(), 2, 1, 1);
             }
         }
 
@@ -5773,7 +5768,7 @@ public final class UraniumTechTree {
             s.step("Pick a tab, then an item. The bench takes the ingredients straight from your inventory.").gui(gs);
             s.step("Weapons need three parts: ordnance steel hardened with thorium, a rifled barrel and a receiver. Make them first, in the Materials tab.").at(1, 1, 1)
                     .flow("ordnance_steel", 2, 3f, 1.6f, 1f, 1f, 1.9f, 1f).flow("rifled_barrel", 2, 1f, 1.6f, 3f, 1f, 1.9f, 1f);
-            s.step("With a weapon in hand, press V to fit an optic, a muzzle, a magazine, a grip, a stock, a module or a paint kit. Press X to look at it.").at(1, 1, 1).flow("marksman_scope", 1, 3f, 1.6f, 1f, 1f, 1.9f, 1f);
+            s.step(UraniumKeys.text("With a weapon in hand, press {attach} to fit an optic, a muzzle, a magazine, a grip, a stock, a module or a paint kit. Press {inspect} to look at it.")).at(1, 1, 1).flow("marksman_scope", 1, 3f, 1.6f, 1f, 1f, 1.9f, 1f);
             return s.step("The mini-bosses of the Wasteland each drop a part found nowhere else. Bring it here to make their weapon.").at(1, 1, 1).flow("warden_rotor", 1, 3f, 1.6f, 1f, 1f, 1.9f, 1f).flow("vitrified_lens", 1, 1f, 1.6f, 3f, 1f, 1.9f, 1f);
         }
 
@@ -6006,7 +6001,7 @@ public final class UraniumTechTree {
             gs.note("4x4 grid: lay the ingredients like a crafting table.");
             gs.note("Shift-click the result to craft several at once.");
             s.step("Right-click it: a 4x4 grid on the left, the result on the right. Lay out the ingredients like in a crafting table.").gui(gs);
-            if (outKey != null) s.step("The reactor is its only recipe for now. Press C on any item of the tree to see how it is made.").to("minecraft:barrel", outKey, 1);
+            if (outKey != null) s.step(UraniumKeys.text("The reactor is its only recipe for now. Press {recipe} on any item of the tree to see how it is made.")).to("minecraft:barrel", outKey, 1);
             return s;
         }
 
@@ -6838,25 +6833,25 @@ public final class UraniumTechTree {
                     if (mode == i) Draw.rect(g, rx + 2, 23, rx + w - 2, 25, Draw.alpha(ACCENT, open));
                     rx -= 4;
                 }
-                if (plans.size() > 1) { rx -= font.width(plan.size()) + 20; button(g, plan.size(), rx, 7, mx, my, open, () -> swap((size + 1) % plans.size()), "Next size (S)"); }
+                if (plans.size() > 1) { rx -= font.width(plan.size()) + 20; button(g, plan.size(), rx, 7, mx, my, open, () -> swap((size + 1) % plans.size()), UraniumKeys.tip("Next size", UraniumKeys.G_SIZE)); }
             } else if (all.size() > 1 && gi >= 0) {
                 TechNode nx = all.get((gi + 1) % all.size()), pv = all.get((gi + all.size() - 1) % all.size());
                 rx -= font.width("Next guide") + 14;
-                button(g, "Next guide", rx, 7, mx, my, open, () -> openGuide(nx), nx.title() + " (Page down)");
+                button(g, "Next guide", rx, 7, mx, my, open, () -> openGuide(nx), UraniumKeys.tip(nx.title(), UraniumKeys.G_AFTER));
                 rx -= font.width("Previous guide") + 18;
-                button(g, "Previous guide", rx, 7, mx, my, open, () -> openGuide(pv), pv.title() + " (Page up)");
+                button(g, "Previous guide", rx, 7, mx, my, open, () -> openGuide(pv), UraniumKeys.tip(pv.title(), UraniumKeys.G_BEFORE));
             }
             Draw.text(g, font, font.plainSubstrByWidth(node.title(), Math.max(40, rx - 50)), 41, 5, Draw.alpha(TechTreeScreen.TXT, open), true);
             Draw.text(g, font, mode == 1 ? "How to build - layer " + (layer + 1) + " of " + plan.height() : mode == 2 ? "How to build - parts and rules" : (plan == null ? "How it works" : "How to build") + " - step " + (stepIdx + 1) + " of " + scene.steps.size(), 41, 16, Draw.alpha(TechTreeScreen.TXT2, open), false);
 
             int by = height - FOOT + 6;
             int bx = 12 + button(g, "Close", 12, by, mx, my, open, this::onClose, "Back (Esc)") + 4;
-            bx += button(g, "Recipe", bx, by, mx, my, open, this::openRecipe, "How to craft it (C)") + 4;
-            if (plan == null ? hasPlan(node) : hasPonder(node)) bx += button(g, plan == null ? "How to build" : "How it works", bx, by, mx, my, open, this::other, plan == null ? "Layer by layer (G)" : "The machine at work (P)") + 4;
+            bx += button(g, "Recipe", bx, by, mx, my, open, this::openRecipe, UraniumKeys.tip("How to craft it", UraniumKeys.T_RECIPE)) + 4;
+            if (plan == null ? hasPlan(node) : hasPonder(node)) bx += button(g, plan == null ? "How to build" : "How it works", bx, by, mx, my, open, this::other, plan == null ? UraniumKeys.tip("Layer by layer", UraniumKeys.BUILD) : UraniumKeys.tip("The machine at work", UraniumKeys.T_GUIDE)) + 4;
             if (mode > 0) {
                 String turn = "Turn";
-                button(g, turn, width - 26 - font.width(turn), by, mx, my, open, () -> rotateView(1), "Quarter turn (E). You can also drag the scene and zoom with the wheel.");
-                if (mode == 1) { bx += button(g, "< Down", bx, by, mx, my, layer == 0 ? open * 0.45f : open, () -> setLayer(layer - 1), "Layer below (Left)") + 4; button(g, "Up >", bx, by, mx, my, layer == plan.height() - 1 ? open * 0.45f : open, () -> setLayer(layer + 1), "Layer above (Right)"); }
+                button(g, turn, width - 26 - font.width(turn), by, mx, my, open, () -> rotateView(1), UraniumKeys.tip("Quarter turn", UraniumKeys.G_TURN_RIGHT) + ". You can also drag the scene and zoom with the wheel.");
+                if (mode == 1) { bx += button(g, "< Down", bx, by, mx, my, layer == 0 ? open * 0.45f : open, () -> setLayer(layer - 1), UraniumKeys.tip("Layer below", UraniumKeys.G_PREV)) + 4; button(g, "Up >", bx, by, mx, my, layer == plan.height() - 1 ? open * 0.45f : open, () -> setLayer(layer + 1), UraniumKeys.tip("Layer above", UraniumKeys.G_NEXT)); }
                 int n = mode == 1 ? plan.height() : 0, gap = 3, segW = n == 0 ? 0 : (width - 24 - gap * (n - 1)) / n;
                 for (int i = 0; i < n; i++) {
                     final int at = i;
@@ -6869,16 +6864,16 @@ public final class UraniumTechTree {
             }
             String turn = "Turn";
             int tw = font.width(turn) + 14;
-            button(g, turn, width - 12 - tw, by, mx, my, open, () -> rotateView(1), "Quarter turn (E). You can also drag the scene and zoom with the wheel.");
+            button(g, turn, width - 12 - tw, by, mx, my, open, () -> rotateView(1), UraniumKeys.tip("Quarter turn", UraniumKeys.G_TURN_RIGHT) + ". You can also drag the scene and zoom with the wheel.");
             boolean end = stepIdx >= scene.steps.size() - 1;
             String[] lbl = {"< Prev", auto ? "Pause" : "Play", "Next >", "Replay"};
             int total = 3 * 4;
             for (String s : lbl) total += font.width(s) + 14;
             bx = Math.max(bx + 6, (width - total) / 2);
-            bx += button(g, lbl[0], bx, by, mx, my, stepIdx == 0 ? open * 0.45f : open, () -> goTo(stepIdx - 1), "Previous step (Left)") + 4;
-            bx += button(g, lbl[1], bx, by, mx, my, open, () -> auto = !auto, auto ? "Stay on this step (Space)" : "Go on by itself (Space)") + 4;
-            bx += button(g, lbl[2], bx, by, mx, my, end ? open * 0.45f : open, () -> goTo(stepIdx + 1), "Next step (Right)") + 4;
-            button(g, lbl[3], bx, by, mx, my, open, this::replay, "From the start (R)");
+            bx += button(g, lbl[0], bx, by, mx, my, stepIdx == 0 ? open * 0.45f : open, () -> goTo(stepIdx - 1), UraniumKeys.tip("Previous step", UraniumKeys.G_PREV)) + 4;
+            bx += button(g, lbl[1], bx, by, mx, my, open, () -> auto = !auto, UraniumKeys.tip(auto ? "Stay on this step" : "Go on by itself", UraniumKeys.G_PLAY)) + 4;
+            bx += button(g, lbl[2], bx, by, mx, my, end ? open * 0.45f : open, () -> goTo(stepIdx + 1), UraniumKeys.tip("Next step", UraniumKeys.G_NEXT)) + 4;
+            button(g, lbl[3], bx, by, mx, my, open, this::replay, UraniumKeys.tip("From the start", UraniumKeys.G_REPLAY));
 
             int n = scene.steps.size(), gap = 3, barY = height - 14;
             int segW = Math.max(8, (width - 24 - gap * (n - 1)) / Math.max(1, n));
@@ -6915,28 +6910,28 @@ public final class UraniumTechTree {
         }
 
         @Override public boolean keyPressed(KeyEvent e) {
-            int k = Draw.letter(e);
             if (closing) return true;
             if (plan != null) {
-                if (k == InputConstants.KEY_P && hasPonder(node)) { other(); return true; }
-                if (UraniumBlueprints.Client.KEY.matches(e) || k == InputConstants.KEY_G) { onClose(); return true; }
-                if (k >= InputConstants.KEY_1 && k <= InputConstants.KEY_3) { setMode(k - InputConstants.KEY_1); return true; }
-                if (k == InputConstants.KEY_TAB) { setMode((mode + 1) % 3); return true; }
-                if (k == InputConstants.KEY_S && plans.size() > 1) { swap((size + 1) % plans.size()); return true; }
-                if (mode == 1 && (k == InputConstants.KEY_RIGHT || k == InputConstants.KEY_LEFT)) { setLayer(layer + (k == InputConstants.KEY_RIGHT ? 1 : -1)); return true; }
-            } else if (k == InputConstants.KEY_G && hasPlan(node)) { other(); return true; }
-            if (k == InputConstants.KEY_P || TechTreeClient.KEY.matches(e)) { onClose(); return true; }
-            if (k == InputConstants.KEY_C) { openRecipe(); return true; }
-            if (k == InputConstants.KEY_PAGEDOWN) { cycleGuide(1); return true; }
-            if (k == InputConstants.KEY_PAGEUP) { cycleGuide(-1); return true; }
-            if (k == InputConstants.KEY_Q) { rotateView(-1); return true; }
-            if (k == InputConstants.KEY_UP) { pitch = Draw.clamp(pitch + 5f, 12f, 75f); return true; }
-            if (k == InputConstants.KEY_DOWN) { pitch = Draw.clamp(pitch - 5f, 12f, 75f); return true; }
-            if (k == InputConstants.KEY_E) { rotateView(1); return true; }
-            if (k == InputConstants.KEY_RIGHT || k == InputConstants.KEY_D) { goTo(stepIdx + 1); return true; }
-            if (k == InputConstants.KEY_LEFT || k == InputConstants.KEY_A) { goTo(stepIdx - 1); return true; }
-            if (k == InputConstants.KEY_R) { replay(); return true; }
-            if (k == InputConstants.KEY_SPACE) { auto = !auto; return true; }
+                if (UraniumKeys.T_GUIDE.hit(e) && hasPonder(node)) { other(); return true; }
+                if (UraniumKeys.BUILD.hit(e)) { onClose(); return true; }
+                int d = UraniumKeys.digit(e);
+                if (d >= 1 && d <= 3) { setMode(d - 1); return true; }
+                if (UraniumKeys.G_MODE.hit(e)) { setMode((mode + 1) % 3); return true; }
+                if (UraniumKeys.G_SIZE.hit(e) && plans.size() > 1) { swap((size + 1) % plans.size()); return true; }
+                if (mode == 1 && (UraniumKeys.G_NEXT.hit(e) || UraniumKeys.G_PREV.hit(e))) { setLayer(layer + (UraniumKeys.G_NEXT.hit(e) ? 1 : -1)); return true; }
+            } else if (UraniumKeys.BUILD.hit(e) && hasPlan(node)) { other(); return true; }
+            if (UraniumKeys.T_GUIDE.hit(e) || UraniumKeys.closes(e) || TechTreeClient.KEY.hit(e)) { onClose(); return true; }
+            if (UraniumKeys.T_RECIPE.hit(e)) { openRecipe(); return true; }
+            if (UraniumKeys.G_AFTER.hit(e)) { cycleGuide(1); return true; }
+            if (UraniumKeys.G_BEFORE.hit(e)) { cycleGuide(-1); return true; }
+            if (UraniumKeys.G_TURN_LEFT.hit(e)) { rotateView(-1); return true; }
+            if (UraniumKeys.G_TURN_RIGHT.hit(e)) { rotateView(1); return true; }
+            if (UraniumKeys.G_UP.hit(e)) { pitch = Draw.clamp(pitch + 5f, 12f, 75f); return true; }
+            if (UraniumKeys.G_DOWN.hit(e)) { pitch = Draw.clamp(pitch - 5f, 12f, 75f); return true; }
+            if (UraniumKeys.G_NEXT.hit(e)) { goTo(stepIdx + 1); return true; }
+            if (UraniumKeys.G_PREV.hit(e)) { goTo(stepIdx - 1); return true; }
+            if (UraniumKeys.G_REPLAY.hit(e)) { replay(); return true; }
+            if (UraniumKeys.G_PLAY.hit(e)) { auto = !auto; return true; }
             return super.keyPressed(e);
         }
     }

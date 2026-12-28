@@ -135,7 +135,7 @@ public final class UraniumBosses {
     static final int RING = 0, CIRCLE = 1, LINE = 2, PILLAR = 3, BEAM = 4, SPHERE = 5, SHAKE = 6, TITLE = 7, RAYS = 8, IMPLODE = 9, FLASH = 10, ROTOR = 11, SECTOR = 12, LIFT = 13, ANCHOR = 14, BLACKOUT = 15, BOLT = 16, CLOUD = 17;
     /** Effets d'Uriel : plume lancee, epee de lumiere, aureole, arret du temps, compte a rebours, main qui saisit. */
     /** Duree de chaque replique en ticks, ecrite par tools/atelier/voix.js. */
-    static final int[] TALK = {50, 131, 120, 68, 67, 110, 123, 97, 108, 125, 125, 127, 132, 91, 111, 157, 114, 83, 60, 93, 77, 23, 114, 89, 103, 61, 73, 93, 77, 61, 62, 71, 49, 74, 73, 61, 78, 94, 84, 53, 53, 55, 78, 74, 68, 57, 86, 86, 61, 62, 52, 73, 102, 71, 90, 97, 59, 50, 79, 50, 102, 128, 74, 92, 92};
+    static final int[] TALK = {50, 131, 120, 68, 67, 110, 123, 97, 108, 125, 125, 127, 132, 91, 111, 157, 114, 83, 60, 93, 77, 23, 114, 89, 103, 61, 73, 93, 77, 61, 62, 71, 49, 74, 73, 61, 78, 94, 84, 53, 53, 55, 78, 74, 68, 57, 86, 86, 61, 62, 52, 73, 102, 71, 90, 97, 59, 50, 79, 50, 102, 121, 75, 69, 89, 77, 64, 50, 40, 80, 47, 44, 55};
     static final int QUILL = 20, SWORD = 21, HALO = 22, STOP = 23, COUNT = 24, HAND = 25, SPEECH = 26, SCAN = 27; // SCAN : portee du relais sans fil, dessinee par UraniumRelay
 
     public record Fx(int kind, double x, double y, double z, float a, float b, float c, int dur, int color) implements CustomPacketPayload {
@@ -231,7 +231,7 @@ public final class UraniumBosses {
     static ParticleOptions dust(int color, float size) { return new DustParticleOptions(color, size); }
 
     static void parts(ServerLevel l, ParticleOptions o, Vec3 p, int n, double spread, double speed) {
-        l.sendParticles(o, p.x, p.y, p.z, n, spread, spread, spread, speed);
+        UraniumVfx.puffs(l, o, p.x, p.y, p.z, n, spread, spread, spread, speed);
     }
 
     /** Hauteur du sol sous (ou juste au-dessus de) un point. */
@@ -1844,7 +1844,7 @@ public final class UraniumBosses {
             speech(g, mc.font, w, h, now);
         }
 
-        static void voice(int line) { if (line >= UraniumBakel.L_INTRO) return; /* Bakel n'a pas encore de voix enregistree */ Minecraft.getInstance().getSoundManager().play(new net.minecraft.client.resources.sounds.SimpleSoundInstance(Identifier.fromNamespaceAndPath("uranium_voices", "line_" + line), SoundSource.VOICE, 1, 1, net.minecraft.util.RandomSource.create(), false, 0, net.minecraft.client.resources.sounds.SoundInstance.Attenuation.NONE, 0, 0, 0, true)); }
+        static void voice(int line) { Minecraft.getInstance().getSoundManager().play(new net.minecraft.client.resources.sounds.SimpleSoundInstance(Identifier.fromNamespaceAndPath("uranium_voices", "line_" + line), SoundSource.VOICE, 1, 1, net.minecraft.util.RandomSource.create(), false, 0, net.minecraft.client.resources.sounds.SoundInstance.Attenuation.NONE, 0, 0, 0, true)); }
         static final String[] SPEAKERS = {"VAELKOR", "DONAR", "ORLOGAR", "VESPER", "RUFUS", "URIEL", "YLEM", "BAKEL"};
         /** Ce qu'ils disent : le texte s'ecrit lettre a lettre, sous l'image. 0 a 4 : Ylem entre ses deux vies ; 5 a 10 : l'entree des six ; 11 a 16 : leur mort ; 17 et 18 : l'entree de Ylem ; 19 a 21 : ses derniers mots ; 22 a 35 : les six changent de phase ; 36 a 43 : Ylem passe en phase 2 a 9 ; 44 a 51 : en phase 11 a 18 ; 52 a 57 : il avale ses enfants ; 58 a 60 : sa troisieme vie, phases 20 a 22. Les voix (assets/uranium_voices) et TALK sortent de tools/atelier/voix_jouer.py puis voix.js, a relancer si un texte change. */
         static final String[] SPEECHES = {
@@ -1912,7 +1912,15 @@ public final class UraniumBosses {
             "You burned me. You buried me. You threw me in the sea. I always come back.",
             "You think I am soft? Watch me set.",
             "I will still be here when your stars are gone.",
-            "Nobody ever... took me back... before."
+            "Nobody ever... took me back... before.",
+            "Cold. My arms... they will not bend.",
+            "Again, the cold? I hate the cold.",
+            "Into the mould with you.",
+            "Pour. Set. Walk.",
+            "Everything you throw away comes back to me.",
+            "You will make a fine shape.",
+            "Another empty shell.",
+            "I am boiling. Can you smell it?"
         };
 
         static void speech(GuiGraphicsExtractor g, Font f, int w, int h, double now) {

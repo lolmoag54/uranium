@@ -14,7 +14,6 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -152,6 +151,7 @@ public final class UraniumMultiblocks {
 
     // ================================================================== construction
     static void check(ServerLevel l, BlockPos c, Kind k, Machine m) {
+        if (k == Kind.FUSION && !UraniumStructures.loaded(l, c)) return; // a moitie chargee : ne rien conclure, la structure resterait ouverte
         m.ports.clear();
         m.inlets.clear();
         m.coolers.clear();
@@ -163,8 +163,8 @@ public final class UraniumMultiblocks {
             if (i == 0 && u == 0 && r == 0) continue;
             BlockPos p = part(c, f, i, r, u);
             if (!l.isLoaded(p)) { m.missing.merge("chunk", 1, Integer::sum); continue; }
-            String want = k.want(i, r, u), has = path(l.getBlockState(p));
-            boolean ok = want.equals("any") || (want.isEmpty() ? l.getBlockState(p).isAir() : want.equals("shell") ? k.shell(has) : want.equals(has));
+            String want = k.want(i, r, u), has = path(UraniumStructures.real(l, p));
+            boolean ok = want.equals("any") || (want.isEmpty() ? UraniumStructures.real(l, p).isAir() : want.equals("shell") ? k.shell(has) : want.equals(has));
             if (ok) { if (has.equals(k.port)) m.ports.add(p); else if (k == Kind.FUSION && has.equals("machine_port")) m.inlets.add(p); else if (k == Kind.FUSION && has.equals("turbine_condenser")) m.coolers.add(p); continue; }
             m.missing.merge(want.isEmpty() ? "empty" : want.equals("shell") ? k.casing() : want, 1, Integer::sum);
             if (m.at == null) m.at = p;
@@ -180,11 +180,11 @@ public final class UraniumMultiblocks {
             if (formed) {
                 sound(l, c, "minecraft:block.beacon.activate", SoundSource.BLOCKS, 1, 0.8f);
                 Vec v = center(c, f, k);
-                for (int i = 0; i < 3; i++) UraniumVfx.play(l, UraniumVfx.EMBERS, new Vec3(v.x, v.y, v.z), Vec3.ZERO, side + 1, k.color);
-                UraniumVfx.play(l, UraniumVfx.FLARE, new Vec3(v.x, v.y, v.z), Vec3.ZERO, k.width, k.color);
+                UraniumVfx.fx(l, "build/" + k.id, new Vec3(v.x, v.y, v.z));
             }
         }
         UraniumReactor.set(l, c, "formed", formed);
+        if (k == Kind.FUSION) { if (formed) UraniumStructures.close(l, UraniumStructures.FUSION, c, part(c, f, 3, 0, 0), f, 0); else UraniumStructures.open(l, c); }
     }
 
     record Vec(double x, double y, double z) {}
@@ -260,7 +260,7 @@ public final class UraniumMultiblocks {
             sound(l, c, "minecraft:block.fire.extinguish", SoundSource.BLOCKS, 3, 0.5f);
             sound(l, c, "minecraft:block.beacon.deactivate", SoundSource.BLOCKS, 3, 0.5f);
             Vec v = center(c, facing(l.getBlockState(c)), Kind.FUSION);
-            for (int i = 0; i < 24; i++) UraniumVfx.play(l, UraniumVfx.VAPOR, new Vec3(v.x + l.getRandom().nextGaussian() * 2, v.y + 1, v.z + l.getRandom().nextGaussian() * 2), new Vec3(0, 0.12, 0), 3, 0xE8EDF1);
+            UraniumVfx.fx(l, "machine/fusion_overheat", new Vec3(v.x, v.y + 0.5, v.z));
         } else if (heat > 80 && now % 20 == 0) sound(l, c, "minecraft:block.note_block.bit", SoundSource.BLOCKS, 2, 0.6f);
         d.putDouble("fuHeat", heat);
         d.putInt("fuCharge", charge);
@@ -269,17 +269,14 @@ public final class UraniumMultiblocks {
         d.putInt("mbTotal", FU_BURN);
         BlockEntity be = l.getBlockEntity(c);
         if (be != null) be.setChanged();
+        if (now % 10 == 0) { Direction f = facing(l.getBlockState(c)); UraniumStructures.power(l, UraniumStructures.FUSION, part(c, f, 3, 0, 0), f, rest > 0 ? 3 : charge >= FU_IGNITE ? 2 : charge > 0 ? 1 : 0); }
         if (burning || charge > 0) plasma(l, c, now, (double) charge / FU_IGNITE, burning);
     }
 
     /** L'anneau de plasma, dans les cases vides autour des aimants du centre. */
     private static void plasma(ServerLevel l, BlockPos c, long now, double power, boolean burning) {
         BlockPos o = part(c, facing(l.getBlockState(c)), 3, 0, 0);
-        for (int i = 0; i < (burning ? 6 : 2); i++) {
-            double a = now * 0.35 + i * Math.PI * 2 / 6;
-            l.sendParticles(new DustParticleOptions(burning ? i % 2 == 0 ? 0xC77DFF : 0xFFB0F0 : 0x6A4DFF, (float) (0.8 + power)), o.getX() + 0.5 + Math.cos(a) * 2.2, o.getY() + 0.5, o.getZ() + 0.5 + Math.sin(a) * 2.2, 1, 0.08, 0.15, 0.08, 0);
-        }
-        if (now % 4 == 0) { double a = now * 0.35, b = a + 0.9; UraniumVfx.play(l, UraniumVfx.STREAM, new Vec3(o.getX() + 0.5 + Math.cos(a) * 2.2, o.getY() + 0.5, o.getZ() + 0.5 + Math.sin(a) * 2.2), new Vec3((Math.cos(b) - Math.cos(a)) * 2.2, 0, (Math.sin(b) - Math.sin(a)) * 2.2), burning ? 4 : 1, 0xC77DFF); }
+        if (now % 3 == 0) UraniumVfx.fx(l, burning ? "machine/fusion_controller" : "machine/fusion_ignite", Vec3.atCenterOf(o), Vec3.ZERO, burning ? 1 : 0.5 + 0.5 * power, 0xC77DFF);
         if (burning && now % 60 == 0) sound(l, o, "minecraft:block.beacon.ambient", SoundSource.BLOCKS, 1.5f, 1.6f);
     }
 
@@ -349,6 +346,7 @@ public final class UraniumMultiblocks {
     private static void effects(ServerLevel l, BlockPos c, Kind k, long now) {
         Direction f = facing(l.getBlockState(c));
         BlockPos p = part(c, f, 1, 0, 0);
+        if (now % 5 == 0) UraniumVfx.fx(l, "machine/" + k.id, new Vec3(p.getX() + 0.5, p.getY() + (k.height - 2) / 2.0, p.getZ() + 0.5));
         switch (k) {
             case VAULT -> { if (now % 60 == 0) sound(l, p, "minecraft:block.beacon.ambient", SoundSource.BLOCKS, 0.7f, 0.5f); if (now % 10 == 0) UraniumVfx.play(l, UraniumVfx.EMBERS, new Vec3(p.getX() + 0.5, p.getY() + 2.1, p.getZ() + 0.5), Vec3.ZERO, 0.9, k.color); }
             case CASCADE -> { if (now % 24 == 0) sound(l, p, "minecraft:entity.breeze.idle_air", SoundSource.BLOCKS, 0.4f, 1.8f); if (now % 6 == 0) UraniumVfx.play(l, UraniumVfx.VAPOR, new Vec3(p.getX() + 0.5, p.getY() + 3.1, p.getZ() + 0.5), new Vec3(0, 0.05, 0), 1.2, 0xBFEAFF); }
@@ -356,7 +354,7 @@ public final class UraniumMultiblocks {
                 if (now % 12 == 0) sound(l, p, "minecraft:block.lava.ambient", SoundSource.BLOCKS, 0.8f, 0.7f);
                 if (now % 30 == 0) sound(l, p, "minecraft:entity.firework_rocket.twinkle", SoundSource.BLOCKS, 0.5f, 0.5f);
                 for (int r = -1; r <= 1; r++) { BlockPos q = part(c, f, 1, r, 0); if ((now + r * 2) % 5 == 0) UraniumVfx.play(l, UraniumVfx.CRACKLE, new Vec3(q.getX() + 0.5, q.getY() + 0.5, q.getZ() + 0.5), new Vec3(0, 0.06, 0), 1.6, UraniumVfx.FIRE); if ((now + r * 7) % 26 == 0) UraniumBosses.bolt(l, new Vec3(q.getX() + 0.5, q.getY() + 1, q.getZ() + 0.5), new Vec3(q.getX() + 0.5, q.getY() + 0.05, q.getZ() + 0.5), 4, 0xFFC27A); }
-                if (now % 5 == 0) l.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, p.getX() + 0.5, p.getY() + 3.1, p.getZ() + 0.5, 0, 0, 0.07, 0, 1);
+                if (now % 5 == 0) UraniumVfx.puffs(l, ParticleTypes.CAMPFIRE_COSY_SMOKE, p.getX() + 0.5, p.getY() + 3.1, p.getZ() + 0.5, 0, 0, 0.07, 0, 1);
             }
         }
     }
@@ -370,7 +368,13 @@ public final class UraniumMultiblocks {
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p) || !(e.getLevel() instanceof ServerLevel l)) return;
-        BlockPos at = e.getPos().immutable();
+        open(p, l, e.getPos().immutable());
+    }
+
+    /** Aussi appele par UraniumStructures : clic sur le grand modele. */
+    static void open(ServerPlayer p, ServerLevel l, BlockPos at) {
+        Kind k = Kind.of(path(l.getBlockState(at)));
+        if (k == null) return;
         Machine m = machine(l, at);
         check(l, at, k, m);
         if (m.formed) { p.openMenu(new SimpleMenuProvider((id, inv, who) -> new Menu(id, inv, at), Component.literal(k.title)), b -> b.writeBlockPos(at)); return; }

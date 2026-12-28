@@ -6,7 +6,7 @@ const D = process.argv[2], FF = process.argv[3], ONLY = process.argv[4] && proce
 const ROOT = path.dirname(path.dirname(__dirname)), JAVA = ROOT + '/src/main/java/net/mcreator/uranium/UraniumBosses.java', OUT = ROOT + '/src/main/resources/assets/uranium_voices', TMP = D + '/tmp';
 fs.mkdirSync(TMP, { recursive: true }); fs.mkdirSync(OUT + '/sounds', { recursive: true });
 const java = fs.readFileSync(JAVA, 'utf8'), LINES = [...java.match(/SPEECHES = \{([\s\S]*?)\n\s*\};/)[1].matchAll(/^\s*"(.*)",?\s*$/gm)].map(m => m[1]);
-const r = (n, w) => Array(n).fill(w), WHO = [...r(5, 6), 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, ...r(5, 6), 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, ...r(16, 6), 1, 3, 5, ...r(6, 6)];
+const r = (n, w) => Array(n).fill(w), WHO = [...r(5, 6), 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, ...r(5, 6), 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, ...r(16, 6), 1, 3, 5, ...r(6, 6), ...r(12, 7)];
 if (LINES.length !== WHO.length) throw new Error(LINES.length + ' repliques, ' + WHO.length + ' attendues');
 
 // ------------------------------------------------------------------ les effets : fx, puis une salle [duree s, coupure Hz, dosage]
@@ -17,7 +17,8 @@ const CAST = [
   { fx: 'anull', ir: [0.7, 6500, 0.08] }, // Vesper : un petit salon
   { fx: 'bass=g=4:f=90', ir: [1.4, 2600, 0.16] }, // Rufus : une fosse
   { fx: 'anull', ir: [3.0, 5500, 0.2] }, // Uriel : une cathedrale
-  { fx: 'asplit[a][b];[b]asetrate=34400,aresample=44100,atempo=1.282,lowpass=f=850,volume=0.42[c];[a][c]amix=2:duration=longest:normalize=0,bass=g=5:f=85,asplit[u][v];[v]aecho=1:1:330|660|990|1320:0.62|0.44|0.3|0.2,lowpass=f=2600,volume=0.3[z];[u][z]amix=2:duration=longest:normalize=0', ir: [5.5, 3600, 0.34], tail: 1.4 } // Ylem : un double d'outre-tombe dessous, un echo monstrueux, une salle immense
+  { fx: 'asplit[a][b];[b]asetrate=34400,aresample=44100,atempo=1.282,lowpass=f=850,volume=0.42[c];[a][c]amix=2:duration=longest:normalize=0,bass=g=5:f=85,asplit[u][v];[v]aecho=1:1:330|660|990|1320:0.62|0.44|0.3|0.2,lowpass=f=2600,volume=0.3[z];[u][z]amix=2:duration=longest:normalize=0', ir: [5.5, 3600, 0.34], tail: 1.4 }, // Ylem : un double d'outre-tombe dessous, un echo monstrueux, une salle immense
+  { fx: 'bass=g=4:f=100,equalizer=f=420:t=q:w=1.4:g=2.5,equalizer=f=3200:t=q:w=1:g=2', ir: [0.9, 2400, 0.2], tail: 0.5 } // Bakel : l'interieur d'un moule d'acier ; sa voix vient de voix_bakel.py
 ];
 
 // ------------------------------------------------------------------ wav

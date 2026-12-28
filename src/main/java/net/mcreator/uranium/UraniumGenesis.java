@@ -282,7 +282,7 @@ public final class UraniumGenesis {
             if (t % 2 == 0 && t / 2 < rim.size()) {
                 Vec3 p = Vec3.atCenterOf(rim.get(t / 2));
                 UraniumBosses.fx(l, UraniumBosses.SPHERE, p, 0.4, 1.5, 0, 12, 0xFFD98A);
-                l.sendParticles(ParticleTypes.END_ROD, p.x, p.y, p.z, 8, 0.4, 0.4, 0.4, 0.05);
+                UraniumVfx.puffs(l, ParticleTypes.END_ROD, p.x, p.y, p.z, 8, 0.4, 0.4, 0.4, 0.05);
                 UraniumBosses.sound(l, p, "block.amethyst_block.chime", 3, 0.5f + t / 56f);
                 UraniumBosses.sound(l, p, "block.respawn_anchor.charge", 1, 0.5f + t / 70f);
             }
@@ -346,7 +346,7 @@ public final class UraniumGenesis {
         Frame f = find(l, at);
         List<BlockPos> gaps = f.missing(l);
         if (!gaps.isEmpty()) { // montre ou poser les blocs qui manquent
-            for (BlockPos q : gaps) for (int i = 0; i < 6; i++) l.sendParticles(p, ParticleTypes.END_ROD, true, true, q.getX() + 0.5, q.getY() + 0.5, q.getZ() + 0.5, 4, 0.3, 0.3, 0.3, 0.005);
+            for (BlockPos q : gaps) for (int i = 0; i < 6; i++) UraniumVfx.puffs(l, p, ParticleTypes.END_ROD, true, true, q.getX() + 0.5, q.getY() + 0.5, q.getZ() + 0.5, 4, 0.3, 0.3, 0.3, 0.005);
             say(p, gaps.size() + (gaps.size() == 1 ? " Horizon Frame is missing, where it glows." : " Horizon Frames are missing, where it glows."));
             return;
         }

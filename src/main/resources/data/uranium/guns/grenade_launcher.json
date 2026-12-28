@@ -83,7 +83,7 @@
   "sidearm": false,
   "style": "rifle",
   "view": {
-    "texture": "armes",
+    "texture": "armes_fines",
     "sight_y": 5.5,
     "mount_y": 1.35,
     "mount_z": -4.5,

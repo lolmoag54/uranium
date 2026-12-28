@@ -93,13 +93,13 @@
   "sidearm": true,
   "style": "pistol",
   "view": {
-    "texture": "armes",
+    "texture": "armes_fines",
     "sight_y": 5.9,
     "mount_y": 1.75,
     "mount_z": -2,
     "aim_z": 0.5,
-    "mid_z": 0.24375,
-    "menu_z": 0.143,
+    "mid_z": 0.25937,
+    "menu_z": 0.1295,
     "arm": 1.5,
     "hip_x": 0.12,
     "hip_y": -0.185,
@@ -107,6 +107,6 @@
     "hip_yaw": 2.5,
     "hip_pitch": 1.5,
     "hip_roll": 2,
-    "back": 7.2
+    "back": 7.6
   }
 }
