@@ -2,17 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "cqc",
-    "mXm",
-    "PoP"
+    "aba",
+    "cac",
+    "ded"
   ],
   "key": {
-    "c": "uranium:circuit_board",
-    "q": "uranium:capacitor",
-    "m": "uranium:thoriumingot",
-    "X": "uranium:circuit_board",
-    "P": "uranium:steel_plate",
-    "o": "uranium:copper_coil"
+    "a": "uranium:circuit_board",
+    "b": "uranium:capacitor",
+    "c": "uranium:thoriumingot",
+    "d": "uranium:steel_plate",
+    "e": "uranium:copper_coil"
   },
   "result": {
     "id": "uranium:thorium_mainboard",

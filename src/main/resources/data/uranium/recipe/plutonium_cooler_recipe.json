@@ -2,17 +2,17 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "hMh",
-    "mXm",
-    "oPo"
+    "aba",
+    "cdc",
+    "efe"
   ],
   "key": {
-    "h": "uranium:heat_sink",
-    "M": "uranium:electric_motor",
-    "m": "uranium:plutoniumingot",
-    "X": "uranium:polonium_cooler",
-    "o": "uranium:copper_coil",
-    "P": "uranium:steel_plate"
+    "a": "uranium:heat_sink",
+    "b": "uranium:electric_motor",
+    "c": "uranium:plutoniumingot",
+    "d": "uranium:polonium_cooler",
+    "e": "uranium:copper_coil",
+    "f": "uranium:steel_plate"
   },
   "result": {
     "id": "uranium:plutonium_cooler",

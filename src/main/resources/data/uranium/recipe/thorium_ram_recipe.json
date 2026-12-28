@@ -2,15 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "sss",
-    "mXm",
-    "ccc"
+    "aaa",
+    "bcb",
+    "ddd"
   ],
   "key": {
-    "s": "uranium:engravedsilicon",
-    "m": "uranium:thoriumingot",
-    "X": "uranium:capacitor",
-    "c": "uranium:circuit_board"
+    "a": "uranium:engravedsilicon",
+    "b": "uranium:thoriumingot",
+    "c": "uranium:capacitor",
+    "d": "uranium:circuit_board"
   },
   "result": {
     "id": "uranium:thorium_ram",

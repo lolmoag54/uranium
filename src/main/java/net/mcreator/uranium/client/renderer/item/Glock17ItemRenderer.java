@@ -52,6 +52,7 @@ import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.PlayerModelPart;
@@ -104,11 +105,37 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 		}
 	}
 
-	/** gun_meshes/<arme>.mesh (faces) et gun_meshes/<arme>.json (os et gestes ; « lock » : la culasse reste ouverte de tant d'unites quand l'arme est vide). */
-	private record Data(Map<String, float[]> meshes, Map<String, float[]> bones, Map<String, Anim> animations, float lock) {
+	/**
+	 * gun_meshes/<arme>.mesh (faces) et gun_meshes/<arme>.json (os et gestes). lock : la culasse reste ouverte de tant d'unites quand l'arme est vide ;
+	 * rounds : balles dessinees dans le chargeur (absent : chargeur ferme) ; swap : seconde du rechargement ou le chargeur neuf apparait ; events : bruits des inspections, « seconde, sorte ».
+	 */
+	private record Data(Map<String, float[]> meshes, Rig rig) {
 	}
 
-	private record Rig(Map<String, float[]> bones, Map<String, Anim> animations, float lock) {
+	private record Rig(Map<String, float[]> bones, Map<String, Anim> animations, float lock, Rounds rounds, float swap, Map<String, float[][]> events) {
+	}
+
+	/** cap : balles du chargeur plein ; at : place de chaque balle dessinee, « x y z angle », celle du dessus d'abord (moins que cap : une balle dessinee en vaut plusieurs) ; lift : place de la planchette sous 0, 1, 2... balles. */
+	private record Rounds(int cap, float[][] at, float[][] lift) {
+	}
+
+	/** Les inspections d'une arme : l'une ou l'autre, au hasard. */
+	private static final String[] INSPECT = {"inspect", "inspect2", "inspect3"};
+
+	/** Nombre d'inspections differentes de cette arme. */
+	public static int inspections(Gun gun) {
+		return (int) Arrays.stream(INSPECT).filter(data(gun).rig.animations::containsKey).count();
+	}
+
+	/** Duree d'une inspection, en secondes. */
+	public static float inspectLength(Gun gun, int variant) {
+		return data(gun).rig.animations.get(INSPECT[variant]).length;
+	}
+
+	/** Bruits d'une inspection : « seconde, sorte » (0 chargeur sorti, 1 remis, 2 culasse tiree, 3 relachee, 4 cliquetis). */
+	public static float[][] inspectEvents(Gun gun, int variant) {
+		Map<String, float[][]> events = data(gun).rig.events;
+		return events == null ? new float[0][] : events.getOrDefault(INSPECT[variant], new float[0][]);
 	}
 
 	/** Depart et arrivee doux : lissage 2. */
@@ -157,8 +184,8 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 		model.glock17.translateAndRotate(poseStack);
 		bone.translateAndRotate(poseStack);
 		poseStack.translate(at[0], at[1], at[2]);
-		MeshFile.draw(parts.get(name), RenderTypes.entityCutout(TEXTURE), poseStack, collector, light, overlay, -1);
-		MeshFile.draw(parts.get(name + "_glow"), RenderTypes.entityTranslucentEmissive(TEXTURE), poseStack, collector, FULL_BRIGHT, overlay, -1);
+		MeshFile.draw(parts.get(name), RenderTypes.entityCutout(texture), poseStack, collector, light, overlay, -1);
+		MeshFile.draw(parts.get(name + "_glow"), RenderTypes.entityTranslucentEmissive(texture), poseStack, collector, FULL_BRIGHT, overlay, -1);
 		poseStack.popPose();
 	}
 
@@ -193,7 +220,9 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 		poseStack.popPose();
 	}
 
-	private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath("uranium", "textures/entities/armes.png");
+	/** Image des matieres : « view.texture » de la fiche (armes, ou armes_fines pour les armes refaites). Meme plan pour toutes : les accessoires prennent celle de l'arme. */
+	private final String look;
+	private final Identifier texture;
 
 	private final Gun gun;
 	private final View view;
@@ -204,6 +233,8 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 	private Glock17ItemRenderer(Gun gun, ItemDisplayContext display) {
 		this.gun = gun;
 		this.view = View.of(gun);
+		this.look = gun.data.text("view", "texture", "armes");
+		this.texture = Identifier.fromNamespaceAndPath("uranium", "textures/entities/" + look + ".png");
 		this.firstPerson = display.firstPerson();
 		this.leftHanded = display == ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
 	}
@@ -233,7 +264,7 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 		if (stack != null && mc.level != null) {
 			CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
 			state.animation = tag.getIntOr("gunAnim", 0);
-			state.empty = data(gun).lock > 0 && Glock17Item.ammo(stack) == 0;
+			state.empty = data(gun).rig.lock > 0 && Glock17Item.ammo(stack) == 0;
 			float ticks = mc.level.getGameTime() - tag.getLongOr("gunStart", 0) + mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 			if (state.animation == Glock17Item.RELOAD || state.animation == Glock17Item.RELOAD_EMPTY)
 				ticks *= (float) Glock17Item.reloadRate(stack);
@@ -249,7 +280,8 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 			} else if (state.animation == Glock17Item.FIRE)
 				state.animation = 0;
 			state.draw = GunMotion.sinceDraw();
-			state.inspect = Glock17Client.inspecting(gun, partialTick);
+			state.inspect = Glock17Client.inspecting(partialTick);
+			state.variant = Glock17Client.variant();
 			state.hold = Glock17Client.inspectHold(partialTick);
 		}
 		if (firstPerson && Glock17Client.scoped(stack, mc.getDeltaTracker().getGameTimeDeltaPartialTick(false)))
@@ -285,8 +317,8 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 		if (gun == Gun.CENTRIFUGE_MINIGUN || gun == Gun.CYCLONE_LMG)
 			model.barrel.zRot = spin(state.animation == Glock17Item.FIRE && state.millis < 250);
 		ItemStack gun = stack == null ? ItemStack.EMPTY : stack;
-		Identifier skin = Skin.on(gun) == null ? TEXTURE : Identifier.fromNamespaceAndPath("uranium", "textures/entities/armes_" + Skin.on(gun).id + ".png");
-		RenderType body = RenderTypes.entityCutout(skin), glow = RenderTypes.entityTranslucentEmissive(TEXTURE);
+		Identifier skin = Skin.on(gun) == null ? texture : Identifier.fromNamespaceAndPath("uranium", "textures/entities/" + look + "_" + Skin.on(gun).id + ".png");
+		RenderType body = RenderTypes.entityCutout(skin), glow = RenderTypes.entityTranslucentEmissive(texture);
 		boolean drum = Attachment.DRUM.on(gun), spent = this.gun.data.hideEmpty && Glock17Item.ammo(gun) == 0 && state.animation != Glock17Item.RELOAD && state.animation != Glock17Item.RELOAD_EMPTY;
 		for (String name : BONES) {
 			ModelPart bone = switch (name) {
@@ -302,6 +334,8 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 			draw(name, body, poseStack, collector, light, overlay, bone);
 			draw("glow_" + name, glow, poseStack, collector, FULL_BRIGHT, overlay, bone);
 		}
+		if (!drum && !spent && stack != null)
+			rounds(gun, state, mc.player, poseStack, collector, light, overlay);
 		if (drum)
 			part("drum_magazine", poseStack, collector, light, overlay, model.magazine, ORIGIN);
 		Attachment longer = Attachment.in(gun, Category.BARREL);
@@ -331,6 +365,27 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 			submitArm(mc, mc.player, poseStack, collector, light, true);
 			submitArm(mc, mc.player, poseStack, collector, light, false);
 		}
+		poseStack.popPose();
+	}
+
+	/** Les balles du chargeur, une par une : autant qu'il en reste, celle du dessus d'abord, la pointe a la couleur de la munition. Pendant un rechargement, le chargeur neuf arrive deja garni. */
+	private void rounds(ItemStack stack, GunState state, net.minecraft.world.entity.player.Player player, PoseStack poseStack, SubmitNodeCollector collector, int light, int overlay) {
+		Data data = data(gun);
+		Rounds r = data.rig.rounds;
+		if (r == null)
+			return;
+		int capacity = Math.max(1, Glock17Item.capacity(stack)), ammo = Glock17Item.ammo(stack);
+		if (firstPerson && player != null && data.rig.swap > 0 && (state.animation == Glock17Item.RELOAD || state.animation == Glock17Item.RELOAD_EMPTY) && state.millis > data.rig.swap * 1000)
+			ammo = player.hasInfiniteMaterials() ? capacity : Math.min(capacity, ammo + Glock17Item.reserve(player, stack));
+		int seen = Math.min(r.at.length, r.at.length == capacity ? ammo : Mth.ceil((float) ammo * r.at.length / capacity));
+		RenderType type = RenderTypes.entityCutout(texture);
+		poseStack.pushPose();
+		model.glock17.translateAndRotate(poseStack);
+		model.magazine.translateAndRotate(poseStack);
+		MeshFile.copies(data.meshes.get("rounds"), r.at, 0, seen, type, poseStack, collector, light, overlay, -1);
+		MeshFile.copies(data.meshes.get("rounds_tip"), r.at, 0, seen, type, poseStack, collector, light, overlay, 0xFF000000 | Glock17Item.round(stack).color);
+		if (r.lift != null)
+			MeshFile.copies(data.meshes.get("rounds_lift"), r.lift, seen, seen + 1, type, poseStack, collector, light, overlay, -1);
 		poseStack.popPose();
 	}
 
@@ -366,7 +421,7 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 		if (data == null) {
 			Map<String, float[]> meshes = MeshFile.read("gun_meshes/" + gun.item());
 			Rig rig = read(gun.item(), Rig.class);
-			data = new Data(meshes, rig.bones, rig.animations, rig.lock);
+			data = new Data(meshes, rig);
 			DATA.put(gun, data);
 		}
 		return data;
@@ -376,13 +431,13 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 		if (model == null) {
 			Data data = data(gun);
 			MeshDefinition mesh = new MeshDefinition();
-			PartDefinition root = mesh.getRoot().addOrReplaceChild("glock17", CubeListBuilder.create(), pose(data.bones.get("glock17")));
-			data.bones.forEach((name, bone) -> {
+			PartDefinition root = mesh.getRoot().addOrReplaceChild("glock17", CubeListBuilder.create(), pose(data.rig.bones.get("glock17")));
+			data.rig.bones.forEach((name, bone) -> {
 				if (!name.equals("glock17"))
 					root.addOrReplaceChild(name, CubeListBuilder.create(), pose(bone));
 			});
-			Map<String, Anim> a = data.animations;
-			model = new AnimatedModel(LayerDefinition.create(mesh, 16, 16).bakeRoot(), data.lock, a.get(gun.data.text("animations", "fire", "fire")), a.get(gun.data.text("animations", "reload", "reload")), a.get(gun.data.text("animations", "reload_empty", "reload_empty")), a.get("inspect"), a.get("draw"));
+			Map<String, Anim> a = data.rig.animations;
+			model = new AnimatedModel(LayerDefinition.create(mesh, 16, 16).bakeRoot(), data.rig.lock, a.get(gun.data.text("animations", "fire", "fire")), a.get(gun.data.text("animations", "reload", "reload")), a.get(gun.data.text("animations", "reload_empty", "reload_empty")), Arrays.stream(INSPECT).map(a::get).filter(java.util.Objects::nonNull).toList(), a.get("draw"));
 		}
 		return model;
 	}
@@ -427,26 +482,27 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 		int animation;
 		long millis;
 		boolean empty;
-		/** Millisecondes depuis la sortie de l'arme (-1 : deja en main) ; inspection : avancement et amplitude. */
+		/** Millisecondes depuis la sortie de l'arme (-1 : deja en main) ; inspection : secondes ecoulees, amplitude et variante. */
 		long draw = -1;
+		int variant;
 		float inspect, hold;
 	}
 
 	private static final class AnimatedModel extends Modelglock17 {
-		private final KeyframeAnimation fire, reload, reloadEmpty, inspect, draw;
-		private final float inspectLength, lock;
+		private final KeyframeAnimation fire, reload, reloadEmpty, draw;
+		private final List<KeyframeAnimation> inspect;
+		private final float lock;
 		/** Couvercle d'alimentation, ou null : seules les mitrailleuses a bande en ont un. */
 		final ModelPart cover;
 
-		AnimatedModel(ModelPart root, float lock, Anim fire, Anim reload, Anim reloadEmpty, Anim inspect, Anim draw) {
+		AnimatedModel(ModelPart root, float lock, Anim fire, Anim reload, Anim reloadEmpty, List<Anim> inspect, Anim draw) {
 			super(root);
 			this.lock = lock;
 			this.fire = fire.definition().bake(root);
 			this.reload = reload.definition().bake(root);
 			this.reloadEmpty = reloadEmpty.definition().bake(root);
-			this.inspect = inspect.definition().bake(root);
+			this.inspect = inspect.stream().map(a -> a.definition().bake(root)).toList();
 			this.draw = draw.definition().bake(root);
-			inspectLength = inspect.length;
 			cover = glock17.hasChild("cover") ? glock17.getChild("cover") : null;
 			arm_right.visible = arm_left.visible = false;
 		}
@@ -464,7 +520,7 @@ public class Glock17ItemRenderer implements SpecialModelRenderer<ItemStack> {
 				}
 			}
 			if (gun.hold > 0)
-				inspect.apply((long) (gun.inspect * inspectLength * 1000), gun.hold);
+				inspect.get(Math.min(gun.variant, inspect.size() - 1)).apply((long) (gun.inspect * 1000), gun.hold);
 			if (gun.draw >= 0 && gun.animation != Glock17Item.FIRE)
 				draw.apply(gun.draw, 1);
 			// Chargeur vide : la culasse reste en arriere apres le dernier tir, comme au debut de « reload_empty ».

@@ -2,16 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "sms",
-    "mXm",
-    "cqc"
+    "aba",
+    "bcb",
+    "ded"
   ],
   "key": {
-    "s": "uranium:engravedsilicon",
-    "m": "uranium:plutoniumingot",
-    "X": "uranium:polonium_cpu",
-    "c": "uranium:circuit_board",
-    "q": "uranium:capacitor"
+    "a": "uranium:engravedsilicon",
+    "b": "uranium:plutoniumingot",
+    "c": "uranium:polonium_cpu",
+    "d": "uranium:circuit_board",
+    "e": "uranium:capacitor"
   },
   "result": {
     "id": "uranium:plutonium_cpu",

@@ -25,6 +25,8 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 @EventBusSubscriber
 public class GunContent {
 	public static SoundEvent FIRE_SILENCED, EMPTY, ATTACH;
+	/** Bruits de manipulation (tools/atelier/armes_bruits.js) : chargeur sorti, remis, culasse tiree, relachee, cliquetis. */
+	public static final SoundEvent[] HANDLING = new SoundEvent[5];
 
 	/** Emplacements d'une arme, dans l'ordre du menu. */
 	public enum Category {
@@ -269,6 +271,8 @@ public class GunContent {
 			FIRE_SILENCED = sound(helper, "glock_fire_silenced");
 			EMPTY = sound(helper, "glock_empty");
 			ATTACH = sound(helper, "gun_attach");
+			for (int i = 0; i < HANDLING.length; i++)
+				HANDLING[i] = sound(helper, new String[]{"gun_mag_out", "gun_mag_in", "gun_bolt_back", "gun_bolt_forward", "gun_rattle"}[i]);
 		});
 	}
 

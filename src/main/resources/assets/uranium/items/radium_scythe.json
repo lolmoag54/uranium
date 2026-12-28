@@ -1,6 +1,23 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "uranium:item/radium_scythe"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "uranium:item/radium_scythe"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "uranium:item/radium_scythe",
+      "model": {
+        "type": "uranium:melee",
+        "mesh": "radium_scythe"
+      }
+    }
   }
-}
+}

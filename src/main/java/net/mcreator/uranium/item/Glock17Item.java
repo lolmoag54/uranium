@@ -55,7 +55,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  *
  * Donnees de l'item : « gunAmmo » (balles, plein si absent), « gunAnim » + « gunStart » (animation et heure du monde au depart),
  * « gunLoad » (heure a laquelle le chargeur est insere, 0 = pas de rechargement), « mod... » (accessoires montes), « gunSkin » (peinture).
- * « gunRound » (type des balles chargees, absent = ordinaires), « gunHeat » et « gunHot » (surcadence : chaleur au dernier tir, heure de fin du blocage).
+ * « gunMode » (mode de tir choisi, touche B), « gunRound » (type des balles chargees, absent = ordinaires), « gunHeat » et « gunHot » (surcadence : chaleur au dernier tir, heure de fin du blocage).
  * L'inspection (touche X) est une animation du client seul : client/Glock17Client et le rendu.
  */
 @EventBusSubscriber
@@ -76,7 +76,7 @@ public class Glock17Item extends Item {
 
 	/** Demande du client : tirer, recharger, monter/retirer l'accessoire « kind - ATTACHMENT » ou la peinture « kind - SKIN ». Tout est verifie cote serveur. */
 	public record Action(int kind) implements CustomPacketPayload {
-		public static final int FIRE = 0, RELOAD = 1, ATTACHMENT = 2, SKIN = 100, ROUND = 200, NEXT_ROUND = 199;
+		public static final int FIRE = 0, RELOAD = 1, ATTACHMENT = 2, SKIN = 100, ROUND = 200, NEXT_ROUND = 199, NEXT_MODE = 198;
 		public static final Type<Action> TYPE = new Type<>(Identifier.fromNamespaceAndPath("uranium", "glock17_action"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, Action> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Action::kind, Action::new);
 
@@ -86,8 +86,54 @@ public class Glock17Item extends Item {
 		}
 	}
 
+	/** Modes de tir. L'arme part dans son mode d'origine ; le choix du joueur est dans « gunMode ». */
+	public enum Mode {
+		AUTO("Automatic"), BURST("Burst"), SEMI("Semi-automatic");
+
+		public final String title;
+
+		Mode(String title) {
+			this.title = title;
+		}
+	}
+
+	/** Modes proposes : une arme automatique a les trois, une arme a rafale en a deux, les autres un seul. */
+	private static Mode[] modes(Gun gun) {
+		return gun.automatic ? gun.style().equals("heavy") ? new Mode[]{Mode.AUTO} : Mode.values() : gun.burst() > 1 ? new Mode[]{Mode.BURST, Mode.SEMI} : new Mode[]{Mode.SEMI};
+	}
+
+	public static Mode mode(ItemStack stack) {
+		Mode[] all = modes(Gun.of(stack));
+		return all[Math.clamp(data(stack).getIntOr("gunMode", 0), 0, all.length - 1)];
+	}
+
+	/** Balles par pression. */
+	private static int burst(ItemStack stack) {
+		return mode(stack) == Mode.BURST ? Math.max(3, Gun.of(stack).burst()) : 1;
+	}
+
+	private static void nextMode(ServerPlayer player, ItemStack stack) {
+		int n = modes(Gun.of(stack)).length;
+		if (n < 2)
+			return;
+		CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putInt("gunMode", (tag.getIntOr("gunMode", 0) + 1) % n));
+		sound(player.level(), player, GunContent.EMPTY, 0.4f, 1.6f);
+	}
+
+	/** Au tireur : son coup a porte. */
+	public record Mark(boolean head, boolean kill) implements CustomPacketPayload {
+		public static final Type<Mark> TYPE = new Type<>(Identifier.fromNamespaceAndPath("uranium", "gun_mark"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, Mark> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.BOOL, Mark::head, ByteBufCodecs.BOOL, Mark::kill, Mark::new);
+
+		@Override
+		public Type<Mark> type() {
+			return TYPE;
+		}
+	}
+
 	@SubscribeEvent
 	public static void registerPayload(RegisterPayloadHandlersEvent event) {
+		event.registrar("1").playToClient(Mark.TYPE, Mark.STREAM_CODEC, (message, context) -> context.enqueueWork(() -> net.mcreator.uranium.client.GunHud.mark(message)));
 		event.registrar("1").playToServer(Action.TYPE, Action.STREAM_CODEC, (message, context) -> context.enqueueWork(() -> {
 			if (context.player() instanceof ServerPlayer player && player.isAlive() && !player.isSpectator() && player.getMainHandItem().getItem() instanceof Glock17Item) {
 				ItemStack gun = player.getMainHandItem();
@@ -96,6 +142,8 @@ public class Glock17Item extends Item {
 					fire(player, gun);
 				else if (message.kind() == Action.RELOAD)
 					reload(player, gun, false);
+				else if (message.kind() == Action.NEXT_MODE)
+					nextMode(player, gun);
 				else if (message.kind() == Action.NEXT_ROUND)
 					nextRound(player, gun);
 				else if (round >= 0 && round < Round.values().length)
@@ -374,7 +422,7 @@ public class Glock17Item extends Item {
 			return;
 		}
 		shot(level, player, stack);
-		for (int i = 1; i < gun.burst(); i++)
+		for (int i = 1; i < burst(stack); i++)
 			UraniumMod.queueServerWork(2 * i, () -> {
 				if (player.isAlive() && player.level() == level && player.getMainHandItem() == stack && ammo(stack) > 0 && !isReloading(stack, level))
 					shot(level, player, stack);

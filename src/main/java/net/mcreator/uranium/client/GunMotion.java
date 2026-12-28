@@ -36,7 +36,22 @@ public final class GunMotion {
 		push(up);
 	}
 
+	/** Ouverture du reticule due aux tirs depuis la derniere image (GunHud). */
+	private static float bloom;
+
+	static float takeBloom() {
+		float b = bloom;
+		bloom = 0;
+		return b;
+	}
+
+	/** Secousse de la camera, en degres : un peu de roulis, comme si l'epaule encaissait. */
+	static float roll() {
+		return KICK[3] * 0.16f;
+	}
+
 	private static void push(float up) {
+		bloom += Math.min(3, 0.7f + up * 0.35f);
 		float k = Math.min(2.2f, 0.45f + up * 0.16f), side = (float) (Math.random() - 0.5);
 		SPEED[0] += 0.62f * k;
 		SPEED[1] += side * 34 * k;

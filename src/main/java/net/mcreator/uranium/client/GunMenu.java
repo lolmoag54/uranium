@@ -25,22 +25,14 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 /**
- * Menu d'armurerie (touche V). A gauche les emplacements de l'arme, a droite les pieces compatibles et les statistiques avant/apres.
+ * Menu d'armurerie (touche V). En bas les emplacements de l'arme et, au-dessus, les pieces compatibles ; a gauche les statistiques, avec l'effet de la piece survolee.
  * L'arme affichee est celle tenue en main : Glock17ItemRenderer la place de profil tant que ce menu est ouvert.
  */
 public class GunMenu extends Screen {
-	private static final int W = 128, GAP = 3, TOP = 26, ROUNDS = Category.values().length, PAINT = ROUNDS + 1, ROWS = PAINT + 1;
-	/** Hauteur d'une ligne a gauche : tout tient, meme avec une grande echelle d'interface. */
-	private int h() {
-		return Math.clamp((height - TOP - 18) / ROWS - GAP, 12, 22);
-	}
+	/** Case d'un emplacement ou d'une piece, en pixels d'interface. */
+	private static final int S = 24, GAP = 4, ROUNDS = Category.values().length, PAINT = ROUNDS + 1, ROWS = PAINT + 1, PANEL = 124;
 
-	/** Hauteur d'une piece a droite, au-dessus des statistiques. */
-	private int h(int count) {
-		return Math.clamp((height - 112 - TOP) / Math.max(1, count) - GAP, 12, 22);
-	}
-
-	private static final int GREEN = 0xFF6FDC6F, GREY = 0xFF8A8F98, WHITE = 0xFFFFFFFF, RED = 0xFFFF7A6B, ACCENT = 0xFFE0903A;
+	private static final int GREEN = 0xFF7BE07B, GREY = 0xFF9098A2, WHITE = 0xFFF2F4F6, RED = 0xFFFF6E60, ACCENT = 0xFFFFB347, BOX = 0xB0121417;
 	/** Rotation choisie a la souris, en degres. */
 	static float yaw, pitch;
 	private static int row;
@@ -96,22 +88,48 @@ public class GunMenu extends Screen {
 		return list;
 	}
 
-	private int right() {
-		return width - W - 8;
+	private int slotX(int i) {
+		return width / 2 - (ROWS * (S + GAP) - GAP) / 2 + i * (S + GAP);
+	}
+
+	private int slotY() {
+		return height - S - 18;
+	}
+
+	/** Pieces : au-dessus des emplacements, sur autant de lignes qu'il faut. */
+	private int perLine() {
+		return Math.clamp((width - 24) / (S + GAP), 4, 14);
+	}
+
+	private int pieceX(int k, int count) {
+		int per = perLine(), line = k / per, inLine = Math.min(per, count - line * per);
+		return width / 2 - (inLine * (S + GAP) - GAP) / 2 + k % per * (S + GAP);
+	}
+
+	private int pieceY(int k, int count) {
+		return slotY() - 20 - ((count - 1) / perLine() - k / perLine() + 1) * (S + GAP) + GAP;
+	}
+
+	private static boolean in(double x, double y, int left, int top) {
+		return x >= left && x < left + S && y >= top && y < top + S;
 	}
 
 	private int rowAt(double x, double y) {
-		int H = h(), i = (int) Math.floor((y - TOP) / (H + GAP));
-		return x >= 8 && x < 8 + W && i >= 0 && i < ROWS && y < TOP + i * (H + GAP) + H ? i : -1;
+		for (int i = 0; i < ROWS; i++)
+			if (in(x, y, slotX(i), slotY()))
+				return i;
+		return -1;
 	}
 
 	private int pieceAt(double x, double y, int count) {
-		int H = h(count), i = (int) Math.floor((y - TOP) / (H + GAP));
-		return x >= right() && x < right() + W && i >= 0 && i < count && y < TOP + i * (H + GAP) + H ? i : -1;
+		for (int k = 0; k < count; k++)
+			if (in(x, y, pieceX(k, count), pieceY(k, count)))
+				return k;
+		return -1;
 	}
 
 	private boolean overInspect(double x, double y) {
-		return x >= width / 2 - 40 && x < width / 2 + 40 && y >= height - 26 && y < height - 10;
+		return x >= width - 92 && x < width - 10 && y >= 10 && y < 26;
 	}
 
 	@Override
@@ -123,29 +141,38 @@ public class GunMenu extends Screen {
 	/** Pas de flou : il masquerait l'arme. */
 	@Override
 	public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partial) {
-		g.fillGradient(0, 0, width, height / 2, 0xD0101216, 0x60101216);
-		g.fillGradient(0, height / 2, width, height, 0x60101216, 0xD0101216);
+		g.fillGradient(0, 0, width, 60, 0xC008090B, 0x0008090B);
+		g.fillGradient(0, height - 110, width, height, 0x0008090B, 0xE008090B);
+		g.fill(4, 4, 146, 208, 0xA008090B); // les chiffres se lisent aussi sur un ciel clair
 	}
 
-	private void card(GuiGraphicsExtractor g, int x, int y, int H, Item icon, String name, String state, int color, boolean lit, boolean dim) {
-		g.fill(x, y, x + W, y + H, lit ? 0xE0343A44 : 0xE01B1E24);
-		g.outline(x, y, W, H, lit ? ACCENT : 0xFF4A505B);
-		if (icon != null) {
-			g.fill(x + 2, y + 2, x + H - 2, y + H - 2, 0xFF5B616C);
-			g.pose().pushMatrix();
-			g.pose().translate(x + 2, y + 2);
-			g.pose().scale((H - 4) / 16f, (H - 4) / 16f);
-			g.item(new ItemStack(icon), 0, 0);
-			g.pose().popMatrix();
-			if (dim)
-				g.fill(x + 2, y + 2, x + H - 2, y + H - 2, 0xA01B1E24);
-		}
-		if (H < 20) { // une seule ligne : le nom de la piece montee, sinon l'emplacement
-			g.text(font, font.plainSubstrByWidth(state.equals("Empty") || state.equals("Not available") || state.equals("Available") || state.equals("Not owned") || state.equals("Fitted") ? name : state, W - H - 6), x + H + 2, y + (H - 8) / 2, color);
+	/** Coins de cadre plutot qu'un rectangle plein : la case respire et l'etat se lit d'un coup d'oeil. */
+	private void box(GuiGraphicsExtractor g, int x, int y, Item icon, boolean lit, boolean on, boolean dim) {
+		g.fill(x, y, x + S, y + S, lit ? 0xC02A2F36 : BOX);
+		int c = on ? GREEN : lit ? ACCENT : 0x70FFFFFF, n = on || lit ? S : 5;
+		g.fill(x, y, x + n, y + 1, c);
+		g.fill(x + S - n, y + S - 1, x + S, y + S, c);
+		g.fill(x, y, x + 1, y + n, c);
+		g.fill(x + S - 1, y + S - n, x + S, y + S, c);
+		if (icon != null)
+			g.item(new ItemStack(icon), x + 4, y + 4);
+		if (dim)
+			g.fill(x + 1, y + 1, x + S - 1, y + S - 1, 0xA0121417);
+	}
+
+	/** Emplacement vide : un dessin simple dit a quoi il sert. */
+	private void sign(GuiGraphicsExtractor g, int x, int y, int i, boolean none) {
+		int c = none ? 0x30FFFFFF : 0x90FFFFFF, a = x + 12, b = y + 12;
+		if (i == ROUNDS || i == PAINT)
 			return;
+		switch (Category.values()[i]) {
+			case OPTIC -> { g.outline(a - 5, b - 5, 10, 10, c); g.fill(a - 1, b - 1, a + 1, b + 1, c); }
+			case MUZZLE -> { g.fill(a - 7, b - 1, a - 1, b + 1, c); g.outline(a - 1, b - 3, 8, 6, c); }
+			case BARREL -> { g.fill(a - 7, b - 2, a + 7, b, c); g.fill(a - 7, b + 1, a + 3, b + 2, c); }
+			case MAGAZINE -> { g.outline(a - 3, b - 6, 6, 12, c); g.fill(a - 1, b - 3, a + 1, b + 3, c); }
+			case CONVERTER -> { g.fill(a - 1, b - 6, a + 1, b + 1, c); g.fill(a - 3, b + 1, a + 3, b + 6, c); }
+			default -> { g.fill(a - 5, b - 1, a + 5, b + 1, c); g.fill(a - 1, b - 5, a + 1, b + 5, c); }
 		}
-		g.text(font, font.plainSubstrByWidth(name, W - 28), x + 24, y + 3, WHITE);
-		g.text(font, font.plainSubstrByWidth(state, W - 28), x + 24, y + 12, color);
 	}
 
 	@Override
@@ -154,46 +181,62 @@ public class GunMenu extends Screen {
 		ItemStack gun = gun();
 		if (gun == null)
 			return;
-		g.centeredText(font, gun.getHoverName(), width / 2, 9, WHITE);
-		int hoveredRow = rowAt(mouseX, mouseY), H = h();
+		Gun type = Gun.of(gun);
+		// titre
+		g.pose().pushMatrix();
+		g.pose().translate(12, 10);
+		g.pose().scale(1.5f, 1.5f);
+		g.text(font, gun.getHoverName(), 0, 0, WHITE, true);
+		g.pose().popMatrix();
+		g.text(font, new ItemStack(Glock17Item.ammoItem(gun)).getHoverName().getString() + "  ·  " + Glock17Item.mode(gun).title, 12, 25, GREY);
+		g.fill(12, 36, 12 + 40, 37, ACCENT);
+		// emplacements
+		int hoveredRow = rowAt(mouseX, mouseY);
 		for (int i = 0; i < ROWS; i++) {
 			Attachment a = i >= ROUNDS ? null : Attachment.in(gun, Category.values()[i]);
 			Skin skin = i == PAINT ? Skin.on(gun) : null;
-			Item icon = i == ROUNDS ? Glock17Item.ammoItem(gun) : a != null ? a.item() : skin != null ? skin.item() : null;
-			boolean none = icon == null && pieces(gun, i).isEmpty();
-			card(g, 8, TOP + i * (H + GAP), H, icon, i == PAINT ? "Paint" : i == ROUNDS ? "Ammunition" : Category.values()[i].title, icon != null ? new ItemStack(icon).getHoverName().getString() : none ? "Not available" : "Empty", icon != null ? GREEN : GREY, i == row || i == hoveredRow, false);
+			Item icon = i == ROUNDS ? Glock17Item.ammoItem(gun) : a != null ? a.item() : skin != null ? skin.item() : i == PAINT ? Skin.values()[0].item() : null;
+			boolean none = pieces(gun, i).isEmpty();
+			box(g, slotX(i), slotY(), icon, i == row || i == hoveredRow, false, none || i == PAINT && skin == null);
+			if (icon == null)
+				sign(g, slotX(i), slotY(), i, none);
+			if (i == row)
+				g.fill(slotX(i) + S / 2 - 2, slotY() - 4, slotX(i) + S / 2 + 2, slotY() - 2, ACCENT);
+			if (a != null || skin != null)
+				g.fill(slotX(i) + S - 4, slotY() + 2, slotX(i) + S - 2, slotY() + 4, GREEN);
 		}
+		int show = hoveredRow >= 0 ? hoveredRow : row;
+		g.centeredText(font, title(show), slotX(show) + S / 2, slotY() + S + 4, hoveredRow >= 0 ? WHITE : GREY);
+		// pieces
 		List<Piece> list = pieces(gun, row);
-		int over = pieceAt(mouseX, mouseY, list.size()), S = h(list.size());
+		int over = pieceAt(mouseX, mouseY, list.size());
 		if (list.isEmpty())
-			g.textWithWordWrap(font, Component.literal("This weapon has no mount for that."), right(), TOP + 4, W, GREY);
+			g.centeredText(font, "No mount for that on this weapon", width / 2, slotY() - 22, GREY);
 		for (int i = 0; i < list.size(); i++) {
 			Piece p = list.get(i);
 			boolean on = p.on(gun), owned = owned(p.item());
-			card(g, right(), TOP + i * (S + GAP), S, p.item(), new ItemStack(p.item()).getHoverName().getString(), on ? "Fitted" : owned ? "Available" : "Not owned", on ? GREEN : owned ? WHITE : GREY, i == over && (on || owned), !on && !owned);
+			box(g, pieceX(i, list.size()), pieceY(i, list.size()), p.item(), i == over, on, !on && !owned);
 		}
-		// statistiques : arme nue, arme actuelle, et ce que donnerait la piece survolee
+		// statistiques : arme actuelle, et ce que donnerait la piece survolee
 		ItemStack after = gun;
 		if (over >= 0 && list.get(over).part != null)
 			after = Glock17Item.preview(gun, list.get(over).part, !list.get(over).on(gun));
-		int y = height - 104;
-		g.fill(right(), y - 4, right() + W, y + 92, 0xC01B1E24);
-		Gun type = Gun.of(gun);
-		int shots = type.pellets * type.burst();
-		y = stat(g, y, "Damage", Glock17Item.damage(gun) * shots, Glock17Item.damage(after) * shots, true, "", 1);
-		y = stat(g, y, "Range", Glock17Item.range(gun), Glock17Item.range(after), true, " m", 0);
-		y = stat(g, y, "Magazine", Glock17Item.capacity(gun), Glock17Item.capacity(after), true, "", 0);
-		y = stat(g, y, "Fire rate", 1200.0 / Glock17Item.cooldown(gun), 1200.0 / Glock17Item.cooldown(after), true, " rpm", 0);
-		y = stat(g, y, "Recoil", Glock17Item.recoil(gun), Glock17Item.recoil(after), false, "°", 1);
-		y = stat(g, y, "Hip spread", Glock17Item.spread(gun, false) * 100, Glock17Item.spread(after, false) * 100, false, "", 1);
-		y = stat(g, y, "Aim spread", Glock17Item.spread(gun, true) * 100, Glock17Item.spread(after, true) * 100, false, "", 2);
-		y = stat(g, y, "Reload", type.reloadTicks / 20.0 / Glock17Item.reloadRate(gun), type.reloadTicks / 20.0 / Glock17Item.reloadRate(after), false, " s", 1);
-		stat(g, y, "Noise", Glock17Item.noise(gun), Glock17Item.noise(after), false, " m", 0);
+		int y = 46, shots = type.pellets * type.burst();
+		y = stat(g, y, "Damage", Glock17Item.damage(gun) * shots, Glock17Item.damage(after) * shots, 40, true, "", 1);
+		y = stat(g, y, "Fire rate", 1200.0 / Glock17Item.cooldown(gun), 1200.0 / Glock17Item.cooldown(after), 1200, true, " rpm", 0);
+		y = stat(g, y, "Range", Glock17Item.range(gun), Glock17Item.range(after), 220, true, " m", 0);
+		y = stat(g, y, "Magazine", Glock17Item.capacity(gun), Glock17Item.capacity(after), 100, true, "", 0);
+		y = stat(g, y, "Recoil", Glock17Item.recoil(gun), Glock17Item.recoil(after), 8, false, "°", 1);
+		y = stat(g, y, "Hip spread", Glock17Item.spread(gun, false) * 100, Glock17Item.spread(after, false) * 100, 15, false, "", 1);
+		y = stat(g, y, "Aim spread", Glock17Item.spread(gun, true) * 100, Glock17Item.spread(after, true) * 100, 8, false, "", 2);
+		y = stat(g, y, "Reload", type.reloadTicks / 20.0 / Glock17Item.reloadRate(gun), type.reloadTicks / 20.0 / Glock17Item.reloadRate(after), 5, false, " s", 1);
+		stat(g, y, "Noise", Glock17Item.noise(gun), Glock17Item.noise(after), 100, false, " m", 0);
+		// inspection
 		boolean inspect = overInspect(mouseX, mouseY);
-		g.fill(width / 2 - 40, height - 26, width / 2 + 40, height - 10, inspect ? 0xE0343A44 : 0xE01B1E24);
-		g.outline(width / 2 - 40, height - 26, 80, 16, inspect ? ACCENT : 0xFF4A505B);
-		g.centeredText(font, "Inspect (" + Glock17Client.INSPECT.getTranslatedKeyMessage().getString() + ")", width / 2, height - 22, WHITE);
-		g.text(font, "Drag to rotate", 10, height - 14, GREY);
+		g.fill(width - 92, 10, width - 10, 26, inspect ? 0xC02A2F36 : BOX);
+		g.fill(width - 92, 25, width - 10, 26, inspect ? ACCENT : 0x70FFFFFF);
+		g.centeredText(font, "Inspect (" + Glock17Client.INSPECT.getTranslatedKeyMessage().getString() + ")", width - 51, 14, WHITE);
+		g.text(font, "Drag to rotate", width - 10 - font.width("Drag to rotate"), 32, GREY);
 		if (over >= 0) {
 			Piece p = list.get(over);
 			boolean swap = p.part != null && Attachment.in(gun, p.part.category) != null;
@@ -203,18 +246,29 @@ public class GunMenu extends Screen {
 		}
 	}
 
+	private String title(int i) {
+		return i == PAINT ? "Paint" : i == ROUNDS ? "Ammunition" : Category.values()[i].title;
+	}
+
 	private static String number(double v, int digits) {
 		String s = String.format(java.util.Locale.ROOT, "%." + digits + "f", v);
 		return digits > 0 ? s.replaceAll("0+$", "").replaceAll("\\.$", "") : s;
 	}
 
-	private int stat(GuiGraphicsExtractor g, int y, String name, double now, double after, boolean moreIsBetter, String unit, int digits) {
-		int x = right() + 4;
-		g.text(font, name, x, y, GREY);
-		String text = number(after, digits) + unit, old = number(now, digits);
-		boolean changed = !number(after, digits).equals(old);
-		g.text(font, text, x + W - 8 - font.width(text), y, !changed ? WHITE : after > now == moreIsBetter ? GREEN : RED);
-		return y + 10;
+	/** Nom, valeur et barre ; en vert ou en rouge, ce que la piece survolee change. full : valeur qui remplit la barre. */
+	private int stat(GuiGraphicsExtractor g, int y, String name, double now, double after, double full, boolean moreIsBetter, String unit, int digits) {
+		int x = 12, right = x + PANEL, step = height < 270 ? 13 : 16;
+		String text = number(after, digits) + unit;
+		boolean changed = !number(after, digits).equals(number(now, digits));
+		int color = !changed ? WHITE : after > now == moreIsBetter ? GREEN : RED;
+		g.text(font, name, x, y, GREY, true);
+		g.text(font, text, right - font.width(text), y, color, true);
+		int a = Math.round(PANEL * (float) Mth.clamp(now / full, 0, 1)), b = Math.round(PANEL * (float) Mth.clamp(after / full, 0, 1)), low = Math.min(a, b);
+		g.fill(x, y + 9, right, y + 11, 0x40FFFFFF);
+		g.fill(x, y + 9, x + low, y + 11, 0xFFD5DAE0);
+		if (changed)
+			g.fill(x + low, y + 9, x + Math.max(a, b), y + 11, color);
+		return y + step;
 	}
 
 	@Override

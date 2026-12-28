@@ -2,11 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "oRo"
+    "aba"
   ],
   "key": {
-    "o": "uranium:copper_coil",
-    "R": "minecraft:redstone"
+    "a": "uranium:copper_coil",
+    "b": "minecraft:redstone"
   },
   "result": {
     "id": "uranium:video_cable",

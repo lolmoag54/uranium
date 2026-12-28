@@ -88,11 +88,11 @@ class Mesh {
   get faces() { return Object.values(this.m).reduce((n, q) => n + q.length, 0); }
 }
 
-// ------------------------------------------------------------------ fichier : gzip de « nombre d'objets, [nom, faces, 4 x (x y z u v), normale] ». Lu par client/MeshFile.java. Positions en 1/2048 de bloc, axes x et y retournes (repere des modeles du jeu).
+// ------------------------------------------------------------------ fichier : gzip de « nombre d'objets, [nom, faces, 4 x (x y z u v), normale] ». Nombre negatif : sommets ombres, un octet de plus par sommet apres v (armes_fines.js). Lu par client/MeshFile.java. Positions en 1/2048 de bloc, axes x et y retournes (repere des modeles du jeu).
 function pack(m) {
-  const names = Object.keys(m).filter(k => m[k].length), size = 4 + names.reduce((n, k) => n + 2 + Buffer.byteLength(k) + 4 + m[k].length * 43, 0), b = Buffer.alloc(size); let o = b.writeInt32BE(names.length, 0);
+  const names = Object.keys(m).filter(k => m[k].length), dark = names.some(k => m[k][0].v[0].length > 5), size = 4 + names.reduce((n, k) => n + 2 + Buffer.byteLength(k) + 4 + m[k].length * (dark ? 47 : 43), 0), b = Buffer.alloc(size); let o = b.writeInt32BE(dark ? -names.length : names.length, 0);
   const S = v => { v = Math.round(v); if (Math.abs(v) > 32767) throw new Error('hors du format : ' + v); o = b.writeInt16BE(v, o); };
-  for (const k of names) { o = b.writeUInt16BE(Buffer.byteLength(k), o); o += b.write(k, o); o = b.writeInt32BE(m[k].length, o); for (const { v, n } of m[k]) { for (const p of v) { S(-p[0] * 128); S(-p[1] * 128); S(p[2] * 128); o = b.writeUInt16BE(Math.round(p[3] * 32), o); o = b.writeUInt16BE(Math.round(p[4] * 32), o); } o = b.writeInt8(Math.round(-n[0] * 127), o); o = b.writeInt8(Math.round(-n[1] * 127), o); o = b.writeInt8(Math.round(n[2] * 127), o); } }
+  for (const k of names) { o = b.writeUInt16BE(Buffer.byteLength(k), o); o += b.write(k, o); o = b.writeInt32BE(m[k].length, o); for (const { v, n } of m[k]) { for (const p of v) { S(-p[0] * 128); S(-p[1] * 128); S(p[2] * 128); o = b.writeUInt16BE(Math.round(p[3] * 32), o); o = b.writeUInt16BE(Math.round(p[4] * 32), o); if (dark) o = b.writeUInt8(Math.round((p[5] ?? 1) * 255), o); } o = b.writeInt8(Math.round(-n[0] * 127), o); o = b.writeInt8(Math.round(-n[1] * 127), o); o = b.writeInt8(Math.round(n[2] * 127), o); } }
   return zlib.gzipSync(b, { level: 9 });
 }
 /** Pour view.js : quads a plat, chaque objet remis a la place de son os. */

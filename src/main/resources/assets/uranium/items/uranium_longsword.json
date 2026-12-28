@@ -1,6 +1,23 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "uranium:item/uranium_longsword"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "uranium:item/uranium_longsword"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "uranium:item/uranium_longsword",
+      "model": {
+        "type": "uranium:melee",
+        "mesh": "uranium_longsword"
+      }
+    }
   }
-}
+}

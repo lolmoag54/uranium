@@ -1,6 +1,23 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "uranium:item/plutonium_greatsword"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "uranium:item/plutonium_greatsword"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "uranium:item/plutonium_greatsword",
+      "model": {
+        "type": "uranium:melee",
+        "mesh": "plutonium_greatsword"
+      }
+    }
   }
-}
+}

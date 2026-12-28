@@ -182,6 +182,7 @@ public final class UraniumGuns {
             piercing = s.round().pierces();
             boolean hurt;
             try { hurt = hit(l, p, t.e, b.damage(s, t.e, dealt)); } finally { piercing = false; }
+            if (hurt) net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new net.mcreator.uranium.item.Glock17Item.Mark(head, t.e instanceof LivingEntity x && x.isDeadOrDying())); // marqueur de touche : client/GunHud
             if (hurt && t.e instanceof LivingEntity x) {
                 if (s.round() == Round.INC) x.igniteForSeconds(5);
                 if (s.isotope()) { x.addEffect(new MobEffectInstance(MobEffects.WITHER, 80, 1), p); UraniumBosses.parts(l, UraniumBosses.dust(0x9DFF2E, 1), t.at, 5, 0.15, 0); }

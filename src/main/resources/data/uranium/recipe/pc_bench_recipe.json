@@ -2,16 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "PPP",
-    "cWc",
-    "STS"
+    "aaa",
+    "bcb",
+    "ded"
   ],
   "key": {
-    "P": "uranium:steel_plate",
-    "c": "uranium:circuit_board",
-    "W": "minecraft:crafting_table",
-    "S": "uranium:steel",
-    "T": "uranium:thoriumingot"
+    "a": "uranium:steel_plate",
+    "b": "uranium:circuit_board",
+    "c": "minecraft:crafting_table",
+    "d": "uranium:steel",
+    "e": "uranium:thoriumingot"
   },
   "result": {
     "id": "uranium:pc_bench",

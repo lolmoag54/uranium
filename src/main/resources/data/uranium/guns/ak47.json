@@ -96,13 +96,13 @@
     "kit_sub"
   ],
   "view": {
-    "texture": "armes",
-    "sight_y": 6.15,
-    "mount_y": 2,
+    "texture": "armes_fines",
+    "sight_y": 6.2,
+    "mount_y": 1.6,
     "mount_z": -4.5,
     "aim_z": 0.85,
-    "mid_z": 0.12656,
-    "menu_z": -2.29825,
+    "mid_z": 0.1125,
+    "menu_z": -2.278,
     "arm": 2.1,
     "hip_x": 0.19,
     "hip_y": -0.215,
@@ -110,6 +110,6 @@
     "hip_yaw": 2.4,
     "hip_pitch": 1.2,
     "hip_roll": 3,
-    "back": 32.45
+    "back": 32
   }
-}
+}

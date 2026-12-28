@@ -2,17 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "sqs",
-    "mXm",
-    "MhM"
+    "aba",
+    "cac",
+    "ded"
   ],
   "key": {
-    "s": "uranium:engravedsilicon",
-    "q": "uranium:capacitor",
-    "m": "uranium:thoriumingot",
-    "X": "uranium:engravedsilicon",
-    "M": "uranium:electric_motor",
-    "h": "uranium:heat_sink"
+    "a": "uranium:engravedsilicon",
+    "b": "uranium:capacitor",
+    "c": "uranium:thoriumingot",
+    "d": "uranium:electric_motor",
+    "e": "uranium:heat_sink"
   },
   "result": {
     "id": "uranium:thorium_gpu",

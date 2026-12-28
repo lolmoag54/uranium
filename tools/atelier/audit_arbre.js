@@ -18,6 +18,7 @@ const FIRE = mc.read(`${J}UraniumFirearms.java`); for (const m of FIRE.slice(FIR
 const known = i => i.startsWith('#') || !i.startsWith('uranium:') || ITEMS.has(i);
 for (const n of Object.values(N)) { for (const p of n.parents) if (!N[p]) bad.push(`${n.id} : parent absent ${p}`); if (!known(n.item)) bad.push(`${n.id} : objet inconnu ${n.item}`); if (!n.desc.trim()) warn.push('sans description : ' + n.id); if (!n.auto && !n.parents.length && !n.sys.includes('THORIUM')) warn.push('sans parent : ' + n.id); }
 const PROOF = Object.fromEntries([...S.match(/PROOF = Map\.of\(([^)]*)\)/)[1].matchAll(/"(\w+)", "(\w+)"/g)].map(m => [m[1], full(m[2])])), byItem = {}; for (const n of Object.values(N)) if (!n.auto) byItem[n.item] = byItem[n.item] || n;
+for (const m of S.matchAll(/^ +group\("(\w+)"((?:, "\w+")+)\);/gm)) { const n = N[m[1]]; if (!n) { bad.push('case groupee sans noeud : ' + m[1]); continue; } n.group = [...m[2].matchAll(/"(\w+)"/g)].map(x => full(x[1])); for (const i of n.group) { if (!known(i)) bad.push(`${n.id} : objet inconnu ${i}`); byItem[i] = byItem[i] || n; } }
 
 // ------------------------------------------------------------------ recettes : fichiers, faconneuse, etabli d'armurier, procedes ecrits dans l'arbre. [sortie, [entrees], poste]
 const R = [], block = S.slice(S.indexOf('RECIPE_FILES = {'), S.indexOf('\n        };', S.indexOf('RECIPE_FILES = {'))), indexed = new Set([...block.matchAll(/"(\w+)"/g), ...S.matchAll(/"(arsenal_\w+)"/g)].map(m => m[1])), listed = files(`${D}recipe`);

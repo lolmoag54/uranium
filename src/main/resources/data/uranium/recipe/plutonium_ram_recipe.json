@@ -2,15 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "sss",
-    "mXm",
-    "ccc"
+    "aaa",
+    "bcb",
+    "ddd"
   ],
   "key": {
-    "s": "uranium:engravedsilicon",
-    "m": "uranium:plutoniumingot",
-    "X": "uranium:polonium_ram",
-    "c": "uranium:circuit_board"
+    "a": "uranium:engravedsilicon",
+    "b": "uranium:plutoniumingot",
+    "c": "uranium:polonium_ram",
+    "d": "uranium:circuit_board"
   },
   "result": {
     "id": "uranium:plutonium_ram",

@@ -1,7 +1,7 @@
 // Armes de melee et boucliers par metal (2026-12-27, demande de Paul) : images, modeles, recettes, noeuds, textes et enchantements. MCreator FERME.
 // node tools/atelier/arsenal.js [planche.png]     Les listes (types, metaux, boucliers) et les nombres sont dans UraniumArsenal.java, lus ici : une seule source.
 // Un type nouveau : une ligne t(...) dans Java, son dessin dans SHAPE, sa recette dans GRID. Un metal nouveau : une ligne m(...), sa palette dans LOOK, sa place dans PLACE.
-const fs = require('fs'), mc = require('./mc.js'), { paint, poly, rect, circ, ring, sub, mir, arc, gear, P, G, rod, crack, both, C } = require('./outils.js'), { cube, build, quads } = require('./blocks.js'), { M, sheet, hex, mix, h2, fbm } = require('./art.js'), { render } = require('./view.js'), { A, D, J } = mc;
+const fs = require('fs'), mc = require('./mc.js'), { paint, poly, rect, circ, ring, sub, mir, arc, gear, P, G, rod, crack, both, C } = require('./outils.js'), { cube, build, quads } = require('./blocks.js'), { M, sheet, hex, mix, h2, fbm } = require('./art.js'), { render } = require('./view.js'), MF = require('./melee_fines.js'), FC = require('./facettes.js'), { A, D, J } = mc;
 const SRC = mc.read(`${J}UraniumArsenal.java`), str = '"((?:[^"\\\\]|\\\\.)*)"', num = '(-?[\\d.]+)', BOARD = [];
 const TYPES = [...SRC.matchAll(new RegExp(`^ +t\\(${str}, ${str}, ${num}, ${num}, ${num}, ${str}((?:, [A-Z_]+)*)\\);`, 'gm'))].map(m => ({ id: m[1], name: m[2], text: m[6], traits: m[7].split(', ').filter(Boolean) }));
 const METALS = [...SRC.matchAll(new RegExp(`^ +m\\(${str}, ${str}, ${str}, (\\d+), (\\d+), (\\d+), ${str}\\);`, 'gm'))].map(m => ({ id: m[1], name: m[2], ingot: m[3], text: m[7] }));
@@ -52,12 +52,16 @@ function display([k, u]) {
   const f = (rot, T, s0, s) => { const a = (45 + rot) * Math.PI / 180, q = Math.SQRT2 * (s0 * off(4) - s * off(u)); return { translation: r3([T[0], T[1] + Math.sin(a) * q, T[2] + Math.cos(a) * q]), scale: r3([s, s, s]) }; }, lean = k > 1.1 ? 60 : 25, third = f(55, [0, 4, .5], .85, .85 * k), first = f(lean, [1.13, k < 1 ? 5 : 3.2, 1.13], .68, .68 * (1 + (k - 1) * (k < 1 ? .3 : .5))); // les longues penchent vers l'avant, sinon la pointe vient dans l'oeil
   return { thirdperson_righthand: { rotation: [0, -90, 55], ...third }, thirdperson_lefthand: { rotation: [0, 90, -55], ...third }, firstperson_righthand: { rotation: [0, -90, lean], ...first }, firstperson_lefthand: { rotation: [0, 90, -lean], ...first } };
 }
+const MELEE = {}; MF.ATLAS.image().save(mc.abs(`${A}textures/entities/melee_fines.png`)); // armes en volume (melee_fines.js) : maillages dans gun_meshes/melee.mesh, dessine par client/renderer/item/MeleeRenderer ; les autres types restent des images
 const one = (id, m) => mc.json(`${A}items/${id}.json`, { model: m }), plain = id => ({ type: 'minecraft:model', model: `uranium:item/${id}` });
 for (const t of TYPES) { if (!SHAPE[t.id] || !HAND[t.id]) throw new Error('dessin manquant : ' + t.id); mc.json(`${A}models/item/arsenal_${t.id}.json`, { parent: 'item/generated', display: display(HAND[t.id]) }); }
 for (const m of METALS) for (const [i, t] of TYPES.entries()) {
-  const id = `${m.id}_${t.id}`, { im } = paint(SHAPE[t.id](S(LOOK[m.id])), 32, i * 7 + 3); im.save(mc.abs(`${A}textures/item/${id}.png`)); BOARD.push([id, im]);
-  mc.json(`${A}models/item/${id}.json`, { parent: `uranium:item/arsenal_${t.id}`, textures: { layer0: `uranium:item/${id}` } }); one(id, plain(id)); mc.lang(`item.uranium.${id}`, `${m.name} ${t.name}`);
+  const id = `${m.id}_${t.id}`, { im } = paint(SHAPE[t.id](S(LOOK[m.id])), 32, i * 7 + 3); fine = MF.TYPES[t.id] && MF.build(t.id, m.id), pic = fine ? MF.icon(fine) : im; pic.save(mc.abs(`${A}textures/item/${id}.png`)); BOARD.push([id, pic]);
+  if (fine) { const g = MF.turned(fine); MELEE[id] = g.frame; if (g.glow_frame) MELEE[id + '_glow'] = g.glow_frame; }
+  mc.json(`${A}models/item/${id}.json`, { parent: `uranium:item/arsenal_${t.id}`, textures: { layer0: `uranium:item/${id}` } }); one(id, fine ? { type: 'minecraft:select', property: 'minecraft:display_context', cases: [{ when: 'gui', model: plain(id) }], fallback: { type: 'minecraft:special', base: `uranium:item/${id}`, model: { type: 'uranium:melee', mesh: id } } } : plain(id)); mc.lang(`item.uranium.${id}`, `${m.name} ${t.name}`);
 }
+
+fs.writeFileSync(mc.abs(`${A}gun_meshes/melee.mesh`), FC.pack(MELEE));
 
 // ------------------------------------------------------------------ boucliers : cubes autour de l'origine, comme celui du jeu, pour reprendre ses poses
 const COL = { steel: ['#8b949d', '#3c424b', '#c9d3da'], lead: ['#59626e', '#2f343d', '#8b949d'], thorium: ['#3a78b8', '#1f3a5c', '#8fd0ff'], uranium: ['#5a6e38', '#2f3a22', '#bfff4a'], radium: ['#1fae82', '#8a5a1c', '#c9ffe9'], bismuth: ['#b0508e', '#1f8a7a', '#ffe9a0'], polonium: ['#3a304f', '#c68c2e', '#d4a8ff'], plutonium: ['#463632', '#1a1413', '#ff8d34'] };
@@ -107,10 +111,13 @@ for (const [name, max, weight, cost, desc, fr] of [['Spikes', 3, 5, 2, 'Whoever 
 }
 mc.json(NT, tag);
 
-// ------------------------------------------------------------------ noeuds : un pave de 6 x 4 par metal, sous les autres branches. Le premier (la dague) ouvre les autres.
-const TREE = mc.read(`${J}UraniumTechTree.java`), PLACE = { steel: ['METALS', -1, 28], lead: ['METALS', -1, 33], thorium: ['THORIUM', 2, 28], uranium: ['URANIUM', 0, 28], radium: ['RADIUM', 0, 28], bismuth: ['POLONIUM', 0, 33], polonium: ['POLONIUM', 0, 28], plutonium: ['PLUTONIUM', 6, 28] }, L = [];
-for (const m of METALS) { const [sys, c0, r0] = PLACE[m.id], root = TREE.match(new RegExp(`(?:add|bonus)\\("(\\w+)", "${m.ingot}",`))[1], first = `ws_${m.id}_${TYPES[0].id}`;
-  [...TYPES, ...GUARDS].forEach((t, i) => { const id = `ws_${m.id}_${t.id}`, own = t.traits ? t.traits.map(x => TRAIT[x] + '.').join(' ') : 'Attack while blocking to bash.'; L.push(`            bonus("${id}", "${m.id}_${t.id}", "${m.name} ${t.name.toLowerCase()}", "${[t.text, own, m.text].filter(Boolean).join(' ')}", ${Math.max(0, c0) + i % 6}, ${r0 + Math.floor(i / 6)}, EQUIPEMENT, SYS_${sys}, "${i ? first : root}");`); }); }
+// ------------------------------------------------------------------ noeuds : une seule case par metal (demande de Paul, 2026-12-28), a la place de l'epee quand elle existe, sinon a cote du lingot. Un objet de la famille suffit.
+const TREE = mc.read(`${J}UraniumTechTree.java`), HOME = { uranium: ['u_sword', 'uranium_sword'], radium: ['rt_sword', 'radium_sword'], polonium: ['pt_sword', 'polonium_sword'], plutonium: ['put_sword', 'plutonium_sword'] }, SYS = { steel: 'METALS', lead: 'METALS', thorium: 'THORIUM', bismuth: 'POLONIUM' }, L = [];
+const taken = new Set([...(TREE + mc.read(`${J}UraniumFirearms.java`)).matchAll(/^ +(?:add|bonus|kill|bonusKill|auto)\("\w+", "\w+", "(?:[^"\\]|\\.)*", "(?:[^"\\]|\\.)*", (\d+), (\d+), \w+, SYS_(\w+)/gm)].map(m => `${m[3]} ${m[1]} ${m[2]}`));
+const free = (sys, c, r) => { const o = []; for (let i = 0; i < 6; i++) for (let j = -8; j <= 8; j++) if (r + j >= 0 && !taken.has(`${sys} ${c + 1 + i} ${r + j}`)) o.push([i * 1.6 + Math.abs(j), c + 1 + i, r + j]); const [, x, y] = o.sort((a, b) => a[0] - b[0])[0]; taken.add(`${sys} ${x} ${y}`); return [x, y]; }; // la place libre la plus proche a droite du lingot
+for (const m of METALS) { const all = [...TYPES, ...GUARDS].map(t => `${m.id}_${t.id}`), quote = l => l.map(x => `"${x}"`).join(', '); if (HOME[m.id]) { const [node, sword] = HOME[m.id]; if (!TREE.includes(`"${node}", "${sword}"`)) throw new Error('case absente : ' + node); L.push(`        group("${node}", ${quote([sword, ...all])});`); continue; }
+  const [, root, c, r] = TREE.match(new RegExp(`(?:add|bonus)\\("(\\w+)", "${m.ingot}", "[^"]*", "(?:[^"\\\\]|\\\\.)*", (\\d+), (\\d+),`)), [x, y] = free(SYS[m.id], +c, +r);
+  L.push(`        bonus("arms_${m.id}", "${m.id}_longsword", "${m.name} arms", "Every blade, polearm and shield made of ${m.name.toLowerCase()}. ${m.text ? m.text + ' ' : ''}Craft any one of them to discover them all.", ${x}, ${y}, EQUIPEMENT, SYS_${SYS[m.id]}, "${root}");`, `        group("arms_${m.id}", ${quote(all)});`); }
 mc.write(`${J}UraniumArsenalTree.java`, `package net.mcreator.uranium;
 
 import static net.mcreator.uranium.UraniumTechTree.TechTree.*;
@@ -122,10 +129,8 @@ ${RECIPES.map(r => `"${r}"`).reduce((o, r, i) => o + (i % 6 ? ' ' : (i ? '\n' : 
     };
 
     static void nodes() {
-${METALS.map((m, i) => `        ${m.id}();`).join('\n')}
+${L.join('\n')}
     }
-
-${METALS.map((m, i) => `    private static void ${m.id}() {\n${L.slice(i * 23, i * 23 + 23).join('\n')}\n    }`).join('\n\n')}
 
     private UraniumArsenalTree() {}
 }
