@@ -15,13 +15,13 @@
     "recipeShapeless": false,
     "recipeSlots": [
       "",
-      "CUSTOM:Penchblende",
+      "CUSTOM:Thoriumingot",
       "",
-      "CUSTOM:Enricheduranium",
+      "CUSTOM:LeadPlate",
       "Items.FLINT_AND_STEEL",
-      "CUSTOM:Enricheduranium",
+      "CUSTOM:LeadPlate",
       "",
-      "CUSTOM:Penchblende",
+      "CUSTOM:Thoriumingot",
       ""
     ],
     "recipeReturnStack": "CUSTOM:Radioactivewasteland",

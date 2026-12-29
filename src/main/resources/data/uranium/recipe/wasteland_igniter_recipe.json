@@ -7,8 +7,8 @@
     " a "
   ],
   "key": {
-    "a": "uranium:penchblende",
-    "b": "uranium:enricheduranium",
+    "a": "uranium:thoriumingot",
+    "b": "uranium:lead_plate",
     "c": "minecraft:flint_and_steel"
   },
   "result": {

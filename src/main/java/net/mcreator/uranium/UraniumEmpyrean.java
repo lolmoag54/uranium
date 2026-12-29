@@ -288,34 +288,38 @@ public final class UraniumEmpyrean {
     }
 
     // ================================================================== objets
+    /** L'aureole vient d'etre posee sur l'autel de l'aube (UraniumShrines). */
+    static void rise(ServerPlayer sp, ServerLevel l) {
+        if (BUSY.getOrDefault(sp.getUUID(), 0L) > l.getGameTime()) return;
+        BUSY.put(sp.getUUID(), l.getGameTime() + 110);
+        if (l.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) { say(sp, "Uriel does not answer in peaceful difficulty."); return; }
+        if (barred(sp)) { say(sp, "You have fallen. The gates stay shut until this fight is over."); return; }
+        ServerLevel em = l.getServer().getLevel(KEY);
+        UraniumUriel f = em == null ? null : fight(em);
+        if (f != null && !f.over()) { depart(l, sp.position()); return; } // le combat a deja commence : on le rejoint
+        BUSY.remove(sp.getUUID());
+        UraniumSquad.ask(sp, "Uriel", GOLD, 6.5, n -> {
+            if (sp.level() != l || BUSY.getOrDefault(sp.getUUID(), 0L) > l.getGameTime() || !UraniumBosses.holds(sp.getMainHandItem(), HALO) || !UraniumShrines.near(sp, HALO)) return;
+            BUSY.put(sp.getUUID(), l.getGameTime() + 110);
+            squad = n;
+            depart(l, sp.position());
+        });
+    }
+
     @SubscribeEvent
     public static void onUseItem(PlayerInteractEvent.RightClickItem e) {
         if (e.getHand() != InteractionHand.MAIN_HAND) return;
         Player p = e.getEntity();
         ItemStack s = e.getItemStack();
         if (UraniumBosses.holds(s, HALO)) {
+            if (!in(p.level())) return; // ailleurs : UraniumShrines
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             if (!(p instanceof ServerPlayer sp) || !(p.level() instanceof ServerLevel l) || BUSY.getOrDefault(p.getUUID(), 0L) > l.getGameTime()) return;
             BUSY.put(p.getUUID(), l.getGameTime() + 110);
-            if (in(l)) {
-                UraniumUriel f = fight(l);
-                if (f != null && !f.over() && !sp.isCreative()) { say(sp, "The light will not let you leave."); return; }
-                home(sp);
-                return;
-            }
-            if (l.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) { say(sp, "Uriel does not answer in peaceful difficulty."); return; }
-            if (barred(sp)) { say(sp, "You have fallen. The gates stay shut until this fight is over."); return; }
-            ServerLevel em = l.getServer().getLevel(KEY);
-            UraniumUriel f = em == null ? null : fight(em);
-            if (f != null && !f.over()) { depart(l, sp.position()); return; } // le combat a deja commence : on le rejoint
-            BUSY.remove(p.getUUID());
-            UraniumSquad.ask(sp, "Uriel", GOLD, 6.5, n -> {
-                if (sp.level() != l || BUSY.getOrDefault(sp.getUUID(), 0L) > l.getGameTime() || !UraniumBosses.holds(sp.getMainHandItem(), HALO)) return;
-                BUSY.put(sp.getUUID(), l.getGameTime() + 110);
-                squad = n;
-                depart(l, sp.position());
-            });
+            UraniumUriel f = fight(l);
+            if (f != null && !f.over() && !sp.isCreative()) { say(sp, "The light will not let you leave."); return; }
+            home(sp);
         } else if (UraniumBosses.holds(s, LUX) && !p.getCooldowns().isOnCooldown(s)) {
             boolean big = p.isSecondaryUseActive();
             p.getCooldowns().addCooldown(s, big ? 200 : 26);

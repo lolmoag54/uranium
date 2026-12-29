@@ -72,7 +72,7 @@ public final class UraniumBlueprints {
             case "machine_port" -> Role.IN;
             case "turbine_condenser" -> Role.WATER;
             case "turbine_inlet" -> Role.STEAM;
-            case "industrial_casing", "reactor_casing", "reinforcedconcrete", "fusion_casing", "turbine_casing", UraniumPower.SHELL, UraniumGenesis.FRAME -> Role.SHELL;
+            case "industrial_casing", "reactor_casing", "reinforcedconcrete", "fusion_casing", "turbine_casing", UraniumPower.SHELL, UraniumGenesis.FRAME, "gate_frame" -> Role.SHELL;
             default -> Role.CORE;
         };
     }
@@ -188,11 +188,15 @@ public final class UraniumBlueprints {
             case ACCELERATOR -> large(k, "mb_accelerator", Map.of("4 4 0", "machine_port", "4 -4 0", "machine_port", "0 -1 0", "turbine_glass", "0 1 0", "turbine_glass"),
                     "24 accelerator coils make the ring, one block behind the shell. The collision chamber goes in the exact center, on the floor of the hall.", "Machine energy ports take the place of casings. The beam draws 20,000 FE/t: several ports help.",
                     "Superconducting or high voltage wire on the energy port. The energy comes from fusion, or from an energy core.",
-                    "9 wide, 3 high, 9 deep. The four corner columns are cut.", "The shell is made of fusion casings. Turbine glass can replace any of them.", "The hall around the collision chamber can stay empty.", "At least one machine energy port, anywhere in the shell.", "Coal into diamonds, lead into radium, bismuth into polonium, uranium into plutonium.");
+                    "9 wide, 3 high, 9 deep. The four corner columns are cut.", "The shell is made of fusion casings. Turbine glass can replace any of them.", "The hall around the collision chamber can stay empty.", "At least one machine energy port, anywhere in the shell.", "Spent fuel rods into new ones, fission waste into enriched uranium, lead into radium, bismuth into polonium, uranium into plutonium.");
             case ARMS -> large(k, "mb_arms", Map.of("2 3 0", "machine_port", "0 -1 0", "turbine_glass", "0 1 0", "turbine_glass", "0 -2 0", "turbine_glass", "0 2 0", "turbine_glass"),
                     "Three assembly arms in a row, one free block between them. The twelve blocks around them must stay empty.", "A machine energy port takes the place of one casing: 500 FE/t come in there.",
                     "High voltage wire on the energy port. Choose a recipe with the arrows, then keep the parts coming: it never stops.",
                     "7 wide, 3 high, 5 deep.", "Turbine glass can replace any casing.", "At least one machine energy port, anywhere in the shell.", "It knows every recipe of the gunsmith bench that you have unlocked.", "Ammunition comes out twice as fast as from the bench, two for one.");
+            case GATE -> large(k, "mb_gate", Map.of(),
+                    "Nothing goes inside: the 25 blocks of the opening must stay empty.", "",
+                    "Strike the gate with the igniter: it opens, and stays open. Walk through it. Another gate waits on the other side, and leads back here.",
+                    "7 wide, 7 high, 1 deep: 23 gate frames and the core.", "The core is in the middle of the bottom row, facing you.", "Leave 3 free blocks in front and behind: the steps go there.", "The other gate is built by itself, at the same coordinates. If you break it, build one: it takes the same blocks.");
         });
         for (int t = 1; t <= 3; t++) l.add(core(t));
         l.add(relay(1));

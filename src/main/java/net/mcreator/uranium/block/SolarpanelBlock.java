@@ -27,12 +27,31 @@ import net.mcreator.uranium.procedures.SolarpanelOnTickUpdateProcedure;
 import net.mcreator.uranium.procedures.SolarpanelBlockAddedProcedure;
 import net.mcreator.uranium.block.entity.SolarpanelBlockEntity;
 
+import java.util.function.Function;
+
 public class SolarpanelBlock extends Block implements EntityBlock {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
+	private final Function<BlockState, VoxelShape> shapes = this.makeShapes();
 
 	public SolarpanelBlock(BlockBehaviour.Properties properties) {
 		super(properties.sound(SoundType.METAL).strength(1f, 10f).noOcclusion().isRedstoneConductor((bs, br, bp) -> false).instrument(NoteBlockInstrument.HAT));
 		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
+	}
+
+	private Function<BlockState, VoxelShape> makeShapes() {
+		return this.getShapeForEachState(state -> {
+			return switch (state.getValue(FACING)) {
+				case NORTH -> box(0, 0, 0, 16, 13, 16);
+				case EAST -> box(0, 0, 0, 16, 13, 16);
+				case WEST -> box(0, 0, 0, 16, 13, 16);
+				default -> box(0, 0, 0, 16, 13, 16);
+			};
+		});
+	}
+
+	@Override
+	public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+		return shapes.apply(state);
 	}
 
 	@Override

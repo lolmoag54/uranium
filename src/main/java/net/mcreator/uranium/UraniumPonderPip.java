@@ -115,11 +115,12 @@ public final class UraniumPonderPip {
 
             BlockDisplayContext context = BlockDisplayContext.create();
             for (Box box : state.boxes()) {
-                resolver.update(blockState, box.state(), context);
-                if (blockState.isEmpty()) continue;
                 pose.pushPose();
                 pose.translate(box.x(), box.y(), box.z());
                 pose.scale(box.sx(), box.sy(), box.sz());
+                boolean own = UraniumWindTurbineRenderer.preview(UraniumReactor.path(box.state()), pose, collector); // eolienne et panneau solaire : pas de modele de bloc
+                if (!own) resolver.update(blockState, box.state(), context);
+                if (own || blockState.isEmpty()) { pose.popPose(); continue; }
                 blockState.submitMultiLayer(pose, collector, FULL_BRIGHT, NO_OVERLAY, 0);
                 pose.popPose();
             }

@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/wind_mast",
+  "textures": {
+    "0": "uranium:block/wind_mast",
+    "all": "uranium:block/wind_mast",
+    "particle": "uranium:block/wind_mast"
+  }
+}

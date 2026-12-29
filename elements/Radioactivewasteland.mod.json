@@ -67,7 +67,7 @@
     "portalLuminance": 3,
     "portalSound": "block.portal.ambient",
     "enableIgniter": true,
-    "igniterName": "Radioactivewasteland Portal Igniter",
+    "igniterName": "Wasteland Igniter",
     "igniterRarity": "COMMON",
     "specialInformation": {
       "fixedValue": []

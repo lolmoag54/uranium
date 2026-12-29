@@ -25,32 +25,13 @@ import net.mcreator.uranium.procedures.WindturbineQuandLeBlocEstAjouteProcedure;
 import net.mcreator.uranium.procedures.WindpowerProcedure;
 import net.mcreator.uranium.block.entity.WindturbineBlockEntity;
 
-import java.util.function.Function;
-
 public class WindturbineBlock extends Block implements EntityBlock {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 	public static final IntegerProperty VENT = IntegerProperty.create("vent", 0, 2);
-	private final Function<BlockState, VoxelShape> shapes = this.makeShapes();
 
 	public WindturbineBlock(BlockBehaviour.Properties properties) {
 		super(properties.sound(SoundType.METAL).strength(1f, 10f).noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
 		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(VENT, 0));
-	}
-
-	private Function<BlockState, VoxelShape> makeShapes() {
-		return this.getShapeForEachState(state -> {
-			return switch (state.getValue(FACING)) {
-				case NORTH -> box(0, 0, 0, 16, 80, 16);
-				case EAST -> box(0, 0, 0, 16, 80, 16);
-				case WEST -> box(0, 0, 0, 16, 80, 16);
-				default -> box(0, 0, 0, 16, 80, 16);
-			};
-		}, VENT);
-	}
-
-	@Override
-	public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
-		return shapes.apply(state);
 	}
 
 	@Override

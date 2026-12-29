@@ -3,7 +3,8 @@
     "default": {
       "name": "default",
       "map": {
-        "0": "panneau_solaire"
+        "0": "panneau_solaire",
+        "particle": "panneau_solaire"
       }
     }
   }

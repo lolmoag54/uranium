@@ -85,9 +85,9 @@ public final class UraniumPower {
         static Kind of(String id) { for (Kind k : values()) if (k.id.equals(id)) return k; return null; }
     }
 
-    /** FE par objet. Le petrole rend plus que ce que coutent son extraction (8 000) et sa distillation (18 000). */
+    /** FE par objet. Charbon : 40 secondes a 40 FE/t (1 600 jusqu'au 2026-12-29, soit 2 secondes). Le petrole rend plus que ce que coutent son extraction (8 000) et sa distillation (18 000). */
     static final Map<Kind, Map<String, Integer>> FUEL = Map.of(
-            Kind.COAL, Map.of("minecraft:coal", 1600, "minecraft:charcoal", 1600, "minecraft:coal_block", 16000),
+            Kind.COAL, Map.of("minecraft:coal", 32000, "minecraft:charcoal", 32000, "minecraft:coal_block", 320000),
             Kind.OIL, Map.of("uranium:bitumen", 24000, "uranium:heavyresidue", 40000, "uranium:naphtha", 48000));
 
     // coeur, par palier (0 = structure incomplete)

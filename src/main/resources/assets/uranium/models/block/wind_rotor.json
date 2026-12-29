@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/wind_rotor",
+  "textures": {
+    "0": "uranium:block/wind_rotor",
+    "all": "uranium:block/wind_rotor",
+    "particle": "uranium:block/wind_rotor"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/wasteland_gate",
+  "textures": {
+    "0": "uranium:block/wasteland_gate",
+    "all": "uranium:block/wasteland_gate",
+    "particle": "uranium:block/wasteland_gate"
+  }
+}

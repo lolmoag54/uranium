@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "boss=0": {
+      "model": "uranium:block/boss_altar"
+    },
+    "boss=1": {
+      "model": "uranium:block/boss_altar"
+    },
+    "boss=2": {
+      "model": "uranium:block/boss_altar"
+    },
+    "boss=3": {
+      "model": "uranium:block/boss_altar"
+    },
+    "boss=4": {
+      "model": "uranium:block/boss_altar"
+    },
+    "boss=5": {
+      "model": "uranium:block/boss_altar"
+    }
+  }
+}

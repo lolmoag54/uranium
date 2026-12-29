@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "lcl",
+    "tet",
+    "lcl"
+  ],
+  "key": {
+    "l": "uranium:lingotdeplomb",
+    "c": "minecraft:copper_block",
+    "t": "uranium:thoriumingot",
+    "e": "minecraft:ender_pearl"
+  },
+  "result": {
+    "id": "uranium:wasteland_gate",
+    "count": 1
+  }
+}

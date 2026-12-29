@@ -137,7 +137,7 @@ public final class UraniumReactor {
 
     // ================================================================== suivi des blocs qui travaillent
     static final Set<String> TRACKED = Set.of("reactor", "turbine_controller", "turbine_condenser", "turbine_power_port", "reactor_alarm", "waste_cask",
-            "decontamination_shower", "vault_controller", "cascade_controller", "foundry_controller", "machine_port", "fusion_controller", "ore_plant_controller", "refinery_controller", "accelerator_controller", "arms_factory_controller", // les cinq derniers : UraniumMultiblocks
+            "decontamination_shower", "vault_controller", "cascade_controller", "foundry_controller", "machine_port", "fusion_controller", "ore_plant_controller", "refinery_controller", "accelerator_controller", "arms_factory_controller", "wasteland_gate", // les six derniers : UraniumMultiblocks
             "coal_generator", "oil_generator", "energy_core", "uplink_pylon", "downlink_pylon", // UraniumPower
             UraniumComputer.CASE, UraniumComputer.MONITOR);
 

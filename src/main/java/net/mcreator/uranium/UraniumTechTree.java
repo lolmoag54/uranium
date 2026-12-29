@@ -172,8 +172,12 @@ public final class UraniumTechTree {
             add("ta_boots", "thorium_armor_boots", "Thorium boots", "Three times netherite. Full set: 4 extra hearts.", 9, 8, EQUIPEMENT, SYS_THORIUM, "th_ingot");
 
             // Boss du thorium : porte vers l'uranium depuis le 2026-12-27, invoque avec la balise de fusion. Donar remplace le lien Thorium-Uranium (2026-12-23, moteur : UraniumDonar).
-            add("fusion_beacon", "fusion_beacon", "Fusion beacon", "Use it to leave for Donar's torus. Everyone in the circle comes along. You get it back if you lose.", 9, 2, NUCLEAIRE, SYS_THORIUM, "th_ingot");
-            kill("thorium_boss", "thoriumboss_spawn_egg", "Donar", "The Thorium Thunderer, boss of this tier. Call him with a fusion beacon and defeat him to unlock the uranium tier. Stand in front of a magnet when he throws his hammer: it sticks, and he pays for it. Three forms: the ceiling opens for the last one.", 10, 2, NUCLEAIRE, SYS_THORIUM, "thoriumboss", "fusion_beacon");
+            // 2026-12-29 : la porte du Wasteland s'ouvre des le thorium, parce que tous les boss y ont leur autel (UraniumGate, UraniumShrines).
+            add("gt_frame", "gate_frame", "Wasteland gate frame", "23 of them make the frame of the Wasteland gate.", 8, 2, METAL, SYS_THORIUM, "th_ingot", "lead");
+            add("mb_gate", "wasteland_gate", "Wasteland gate", "7 wide, 7 high. The core goes in the middle of the bottom row. Once open, walk through it: another gate waits on the other side.", 8, 1, NUCLEAIRE, SYS_THORIUM, "gt_frame");
+            add("portal", "radioactivewasteland", "Wasteland igniter", "Strike a finished Wasteland gate with it: it opens for good. Every boss has a shrine over there.", 9, 1, NUCLEAIRE, SYS_THORIUM, "mb_gate");
+            add("fusion_beacon", "fusion_beacon", "Fusion beacon", "Right click it in the Wasteland: it shows the way to the Broken Torus. Set it on the altar there to leave for Donar's torus, with everyone in the circle. You get it back if you lose.", 9, 2, NUCLEAIRE, SYS_THORIUM, "th_ingot", "portal");
+            kill("thorium_boss", "thoriumboss_spawn_egg", "Donar", "The Thorium Thunderer, boss of this tier. Set a fusion beacon on the altar of the Broken Torus, in the Wasteland, and defeat him to unlock the uranium tier. Stand in front of a magnet when he throws his hammer: it sticks, and he pays for it. Three forms: the ceiling opens for the last one.", 10, 2, NUCLEAIRE, SYS_THORIUM, "thoriumboss", "fusion_beacon");
             bonus("donar_hammer", "donar_hammer", "Donar's hammer", "Dropped by Donar, one per player. Right click: calls lightning where you look.", 11, 1, EQUIPEMENT, SYS_THORIUM, "thorium_boss");
 
             // Branche Radium : Pechblende -> Poudre -> Séparateur -> Concentré -> Unité -> Cristalliseur
@@ -209,7 +213,7 @@ public final class UraniumTechTree {
             add("pitch_ore", "rawradiumore", "Raw radium ore", "Put a validated capsule in the industrial processing unit: it gives raw radium ore. Next stop: the radium electrolyzer.", 13, 2, MINERAI, SYS_RADIUM, "valid_capsule");
             // Boss de fin du systeme Radium (2026-12-23) : Orlogar remplace le cerf cristallin. L'id du noeud ne change pas : la progression des joueurs est gardee.
             add("winding_key", "winding_key", "Winding key", "Use it to leave for Orlogar's clock. Everyone in the circle comes along. You get it back if you lose.", 13, 4, NUCLEAIRE, SYS_RADIUM, "pitch_ore");
-            kill("gate_radium", "orlogar_spawn_egg", "Orlogar", "The Radium Clockmaker, boss of this tier. Call him with a winding key and defeat him to unlock the polonium tier. Three forms: the ceiling opens for the last one.", 14, 2, NUCLEAIRE, SYS_RADIUM, "orlogar", "winding_key");
+            kill("gate_radium", "orlogar_spawn_egg", "Orlogar", "The Radium Clockmaker, boss of this tier. Set a winding key on the altar of the Stopped Clock, in the Wasteland, and defeat him to unlock the polonium tier. Three forms: the ceiling opens for the last one.", 14, 2, NUCLEAIRE, SYS_RADIUM, "orlogar", "winding_key");
             bonus("minute_hand", "minute_hand", "Orlogar's minute hand", "Dropped by Orlogar, one per player. Right click: stops time around you.", 15, 2, EQUIPEMENT, SYS_RADIUM, "gate_radium");
             bonus("stopped_watch", "stopped_watch", "Stopped watch", "Dropped by Orlogar, one per player. In its relic slot ({relics}), it undoes your death once every 5 minutes.", 14, 4, EQUIPEMENT, SYS_RADIUM, "gate_radium");
             add("ra_electrolyzer", "radiumelectrolyzer", "Radium electrolyzer", "Input: raw radium ore. Output: 1 radium ingot in 10 seconds, for 120 FE per tick. Electrolysis, the way radium metal was first isolated in 1910. Made in the shaper.", 14, 1, MACHINE, SYS_RADIUM, "pitch_ore");
@@ -234,7 +238,7 @@ public final class UraniumTechTree {
             bonus("st_drive", "storage_drive", "Storage drive", "Holds 10 storage cells. Priority with the network tool.", 11, 5, MACHINE, SYS_RADIUM, "st_controller");
             bonus("st_cell", "item_cell_1k", "1k item cell", "The 1k item cell: 1,024 bytes, 63 types. Bigger ones and fluid cells follow.", 11, 6, MATIERE, SYS_RADIUM, "st_drive");
             bonus("st_terminal", "storage_terminal", "Storage terminal", "Search (@mod, #tag), sort, take and store everything. Built-in 3x3 crafting grid fed by the network.", 12, 5, MACHINE, SYS_RADIUM, "st_drive");
-            bonus("st_bus", "import_bus", "Import bus", "Pulls from the block it touches into the network, with filters.", 12, 6, MACHINE, SYS_RADIUM, "st_drive");
+            bonus("st_bus", "import_bus", "Import bus", "Pulls from the block it touches into the network, with filters. It drinks liquids too, if the network has a fluid cell.", 12, 6, MACHINE, SYS_RADIUM, "st_drive");
             bonus("st_workbench", "cell_workbench", "Cell workbench", "Partition a cell, add equal distribution or overflow void cards.", 12, 7, MACHINE, SYS_RADIUM, "st_cell");
             bonus("st_wireless", "wireless_access_point", "Wireless access", "Foot of the wireless relay. Range cards add up to 512 blocks each. Works alone; masts on top deploy its dish.", 13, 5, MACHINE, SYS_RADIUM, "st_terminal");
             bonus("st_mast", "relay_mast", "Relay mast", "Two on an access point, or three with base plates: the dish opens, and height no longer counts in the range.", 13, 9, METAL, SYS_RADIUM, "st_wireless");
@@ -253,7 +257,6 @@ public final class UraniumTechTree {
             bonus("cl_rack", "server_rack", "Compute rack", "CPU and GPU servers: each one speeds up the autocrafting of its room, up to 3. They get hot: cool the room.", 13, 8, MACHINE, SYS_RADIUM, "cl_indoor");
 
             // Portail Wasteland
-            add("portal", "radioactivewasteland", "Wasteland portal igniter", "Opens the portal to the radioactive wasteland.", 1, 4, NUCLEAIRE, SYS_RADIUM, "gate_plastics");
             bonus("critical_eye", "critical_eye", "Critical eye", "Right click it in the Wasteland: it looks toward the nearest gate to Ground Zero. In reactor, laboratory and military chests, or crafted.", 2, 6, EQUIPEMENT, SYS_RADIUM, "portal");
 
             // =========================================================================
@@ -289,7 +292,9 @@ public final class UraniumTechTree {
             add("el_trafo", "transformer", "Transformer", "Turns 120 V into 2,400 V, or back. Reactors, turbines, pylons and big machines work at 2,400 V, all others at 120 V.", 6, 18, ENERGIE, SYS_URANIUM, "el_hv");
             bonus("el_heavy", "heavy_transformer", "Heavy transformer", "Twelve times the power of a transformer, half its losses.", 6, 19, ENERGIE, SYS_URANIUM, "el_trafo", "cp_control");
             add("battery", "grossebatterie", "Heavy battery", "Stores a large amount of energy.", 3, 18, ENERGIE, SYS_URANIUM, "cable");
-            add("wind", "windturbine", "Wind turbine", "Generates energy from the wind.", 4, 18, ENERGIE, SYS_URANIUM, "cable");
+            add("wind", "windturbine", "Wind turbine base", "The foot of the wind turbine: the wire starts here. Alone, it gives nothing.", 4, 18, ENERGIE, SYS_URANIUM, "cable");
+            add("wd_mast", "wind_mast", "Wind turbine mast", "Stack 3 to 12 of them on the base. The more there are, the more it gives.", 5, 17, ENERGIE, SYS_URANIUM, "wind");
+            add("wd_rotor", "wind_rotor", "Wind rotor", "On top of the masts. 4 masts give up to 12 FE per tick, 24 in a storm; 12 masts give three times more.", 6, 17, ENERGIE, SYS_URANIUM, "wd_mast");
             add("processor", "prossesor", "Processor", "Electronic control component.", 3, 17, MACHINE, SYS_URANIUM, "cable", "steel", "cp_engraved");
 
             // Plomb, Zicronium & Refroidissement (rangées 13..16)
@@ -325,7 +330,7 @@ public final class UraniumTechTree {
 
             // Boss de fin du systeme Uranium (2026-12-22) : Vaelkor remplace le poisson-chat. L'id du noeud ne change pas : la progression des joueurs est gardee.
             add("meltdown_sigil", "meltdown_sigil", "Meltdown sigil", "Use it to leave for Vaelkor's vault. Everyone in the circle comes along. You get it back if you lose.", 11, 13, NUCLEAIRE, SYS_URANIUM, "spent");
-            kill("gate_uranium", "vaelkor_spawn_egg", "Vaelkor, the Meltdown Knight", "Boss. Call him with a meltdown sigil and defeat him to unlock the plastics tier. Three forms: the ceiling opens for the last one.", 12, 11, NUCLEAIRE, SYS_URANIUM, "vaelkor", "meltdown_sigil");
+            kill("gate_uranium", "vaelkor_spawn_egg", "Vaelkor, the Meltdown Knight", "Boss. Set a meltdown sigil on the altar of the Molten Bastion, in the Wasteland, and defeat him to unlock the plastics tier. Three forms: the ceiling opens for the last one.", 12, 11, NUCLEAIRE, SYS_URANIUM, "vaelkor", "meltdown_sigil");
             bonus("vaelkor_sword", "vaelkor_greatsword", "Vaelkor's greatsword", "Dropped by Vaelkor, one per player. Right click: corium wave.", 12, 9, EQUIPEMENT, SYS_URANIUM, "gate_uranium");
             // 2026-12-25 : turbine a vapeur et securite du reacteur (moteur : UraniumReactor)
             add("tb_duct", "steam_duct", "Steam duct", "Carries steam from any side of the reactor to a turbine. Up to 256 ducts.", 9, 14, ENERGIE, SYS_URANIUM, "reactor");
@@ -386,7 +391,7 @@ public final class UraniumTechTree {
             add("pl_geiger", "geigercounter", "Geiger counter", "Hold it to read radiation (rad/s) and your dose. Radioactive items, running reactors and the wasteland irradiate you.", 11, 14, EQUIPEMENT, SYS_PLASTICS, "pl_sheet", "processor");
             // Boss des plastiques (2026-12-28) : Bakel, porte vers le radium.
             add("master_mold", "master_mold", "Master mold", "Use it to leave for Bakel's casting hall. Everyone in the circle comes along. You get it back if you lose.", 13, 9, NUCLEAIRE, SYS_PLASTICS, "pl_sheet");
-            kill("gate_plastics", "bakel_spawn_egg", "Bakel, the Molten Colossus", "Boss. Call it with a master mold and defeat it to unlock the radium tier. Lure it into the blue circles: the cold makes it brittle. Three forms: the ceiling opens for the last one.", 14, 10, NUCLEAIRE, SYS_PLASTICS, "bakel", "master_mold");
+            kill("gate_plastics", "bakel_spawn_egg", "Bakel, the Molten Colossus", "Boss. Set a master mold on the altar of the Dead Plastic Works, in the Wasteland, and defeat it to unlock the radium tier. Lure it into the blue circles: the cold makes it brittle. Three forms: the ceiling opens for the last one.", 14, 10, NUCLEAIRE, SYS_PLASTICS, "bakel", "master_mold");
             bonus("polymer_maul", "polymer_maul", "Bakel's press-maul", "Dropped by Bakel, one per player. Right click: a ring of resin that hits and glues everything around.", 14, 8, EQUIPEMENT, SYS_PLASTICS, "gate_plastics");
             bonus("md_iodine", "iodine_tablets", "Iodine tablets", "Dose -150 at once, and half the radiation for 2 minutes. Made from dried kelp.", 9, 14, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
             bonus("md_dosimeter", "dosimeter", "Dosimeter", "Works from your inventory: shows your dose on screen and beeps when it gets serious.", 10, 14, EQUIPEMENT, SYS_PLASTICS, "pl_geiger");
@@ -421,7 +426,7 @@ public final class UraniumTechTree {
             bonus("pt_hoe", "polonium_hoe", "Polonium hoe", "Polonium hoe.", 11, 12, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
             // Boss du Polonium (2026-12-23) : Vesper, porte vers le plutonium depuis le 2026-12-27.
             add("masked_invitation", "masked_invitation", "Masked invitation", "Use it to leave for Vesper's salon. Everyone in the circle comes along. You get it back if you lose.", 9, 6, NUCLEAIRE, SYS_POLONIUM, "po_ingot");
-            kill("vesper", "vesper_spawn_egg", "Vesper", "The Silent Dose, boss of this tier. Call her with a masked invitation and defeat her to unlock the plutonium tier. Watch your dose, and step into the green circles to drink the antidote. Three forms: the ceiling opens for the last one.", 9, 8, NUCLEAIRE, SYS_POLONIUM, "vesper", "masked_invitation");
+            kill("vesper", "vesper_spawn_egg", "Vesper", "The Silent Dose, boss of this tier. Set a masked invitation on the altar of the Masked Theatre, in the Wasteland, and defeat her to unlock the plutonium tier. Watch your dose, and step into the green circles to drink the antidote. Three forms: the ceiling opens for the last one.", 9, 8, NUCLEAIRE, SYS_POLONIUM, "vesper", "masked_invitation");
             bonus("vesper_needle", "vesper_needle", "Vesper's needle", "Dropped by Vesper, one per player. Right click: vanish; your next hit is a backstab.", 8, 10, EQUIPEMENT, SYS_POLONIUM, "vesper");
             bonus("antidote_charm", "antidote_charm", "Antidote charm", "Dropped by Vesper, one per player. In its relic slot ({relics}): no poison, no wither, and radiation slowly leaves you.", 10, 10, EQUIPEMENT, SYS_POLONIUM, "vesper");
 
@@ -465,13 +470,14 @@ public final class UraniumTechTree {
             bonus("put_hoe", "plutonium_hoe", "Plutonium hoe", "A garden tool, heated to 600 degrees.", 24, 6, EQUIPEMENT, SYS_PLUTONIUM, "pu_ingot");
             add("core", "plutoniumcore", "Plutonium core", "Fissile core.", 20, 10, NUCLEAIRE, SYS_PLUTONIUM, "dioxide");
             // Boss final (2026-12-22) : Rufus, the Demon Core (moteur : UraniumRufus, dimension : UraniumGroundZero).
-            add("critical_assembly", "critical_assembly", "Critical assembly", "It cannot be crafted: find the gate to Ground Zero in the Wasteland. Right click it with a Plutonium core to arm it, then again to leave. You can come back for free until Rufus falls.", 21, 10, NUCLEAIRE, SYS_PLUTONIUM, "core");
+            add("be_half", "beryllium_half", "Beryllium half sphere", "The other half of the critical assembly. Right click it in the Wasteland: it shows the way to the gate to Ground Zero, where Rufus sleeps.", 21, 9, NUCLEAIRE, SYS_PLUTONIUM, "core");
+            add("critical_assembly", "critical_assembly", "Critical assembly", "It cannot be crafted: find the gate to Ground Zero in the Wasteland. Right click it with a beryllium half sphere to arm it, then again to leave. You can come back for free until Rufus falls.", 21, 10, NUCLEAIRE, SYS_PLUTONIUM, "be_half");
             kill("rufus", "demon_core_spawn_egg", "Rufus, the Demon Core", "Boss of Ground Zero. Defeat him to unlock fusion. Four forms. Hide behind the lead monoliths when it says so, and stand in a blue circle when gravity turns.", 22, 10, NUCLEAIRE, SYS_PLUTONIUM, "demon_core", "critical_assembly");
             bonus("slotin_screwdriver", "slotin_screwdriver", "Slotin's screwdriver", "Dropped by Rufus. Right click: Cherenkov beam. Sneak + right click: blink.", 23, 9, EQUIPEMENT, SYS_PLUTONIUM, "rufus");
             bonus("sleeping_core", "sleeping_core", "Sleeping core", "Dropped by Rufus. Whoever carries it is immune to radiation.", 23, 11, NUCLEAIRE, SYS_PLUTONIUM, "rufus");
             // Uriel (2026-12-23), obligatoire depuis le 2026-12-27, the First Light (moteur : UraniumUriel, dimension : UraniumEmpyrean).
             add("trinitite", "trinitite", "Trinitite", "Dropped by Rufus. Desert sand turned to glass by the very first bomb.", 23, 10, NUCLEAIRE, SYS_PLUTONIUM, "rufus");
-            add("halo_of_trinity", "halo_of_trinity", "Halo of Trinity", "Right click to rise to the Empyrean, with everyone standing around you. It is never used up, and it brings you back once the fight is over.", 24, 10, NUCLEAIRE, SYS_PLUTONIUM, "trinitite");
+            add("halo_of_trinity", "halo_of_trinity", "Halo of Trinity", "Right click it in the Wasteland: it shows the way to the First Dawn. Set it on the altar there to rise to the Empyrean, with everyone around you. It is never used up, and it brings you back once the fight is over.", 24, 10, NUCLEAIRE, SYS_PLUTONIUM, "trinitite");
             kill("uriel", "uriel_spawn_egg", "Uriel, the First Light", "Boss of the Empyrean, much harder than Rufus. Defeat it to reach the last one. Four phases, four places. When a hand of light opens, run: if it closes on you, no armor and no totem will save you.", 25, 10, NUCLEAIRE, SYS_PLUTONIUM, "uriel", "halo_of_trinity");
             bonus("fiat_lux", "fiat_lux", "Fiat Lux", "Dropped by Uriel. Right click: crescent of light. Sneak + right click: five pillars where you look.", 26, 9, EQUIPEMENT, SYS_PLUTONIUM, "uriel");
             bonus("wings_of_uriel", "wings_of_uriel", "Wings of Uriel", "Dropped by Uriel. Worn in place of the chestplate: free flight, and six times the protection of a netherite chestplate.", 26, 11, EQUIPEMENT, SYS_PLUTONIUM, "uriel");
@@ -530,7 +536,7 @@ public final class UraniumTechTree {
             process("dioxide", "calcination", 0, "", ing("purifiedplutonium", 1), ing("oxalicacid", 1));
             addManual("uo2", new Recipe("Furnace", "minecraft:furnace", List.of(ing("depleteduranium", 1)), 1, "Smelt depleted uranium (10 seconds)."));
             process("mox_pellet", "mox_fab", 2, "About 15 seconds, 480 FE/t (144 000 FE). Gives 2 pellets.", ing("plutoniumdioxide", 1), ing("uraniumdioxide", 1));
-            for (String[] f : new String[][]{{"coal", "Lasts 40 seconds (1,600 FE)."}, {"charcoal", "Lasts 40 seconds (1,600 FE)."}, {"coal_block", "Lasts 400 seconds (16,000 FE)."}}) FUELS.computeIfAbsent("en_coal", k -> new ArrayList<>()).add(new String[]{"minecraft:" + f[0], f[1]});
+            for (String[] f : new String[][]{{"coal", "Lasts 40 seconds (32,000 FE)."}, {"charcoal", "Lasts 40 seconds (32,000 FE)."}, {"coal_block", "Lasts 400 seconds (320,000 FE)."}}) FUELS.computeIfAbsent("en_coal", k -> new ArrayList<>()).add(new String[]{"minecraft:" + f[0], f[1]});
             for (String[] f : new String[][]{{"bitumen", "24,000 FE."}, {"heavyresidue", "40,000 FE."}, {"naphtha", "48,000 FE."}}) FUELS.computeIfAbsent("en_oil", k -> new ArrayList<>()).add(f);
             FUELS.computeIfAbsent("fu_controller", k -> new ArrayList<>()).add(new String[]{"plutoniumingot", "One minute, 14.4 million FE."});
             process("pu_ingot", "pu_foundry", 1, "About 15 seconds, 640 FE/t (192 000 FE).", ing("plutoniumcomponent", 1), ing("minecraft:blaze_powder", 1));
@@ -593,7 +599,7 @@ public final class UraniumTechTree {
             bonus("mb_arms", "arms_factory_controller", "Arms factory", "7 wide, 3 high, 5 deep. Makes any recipe of the gunsmith bench by itself, and twice the ammunition.", 9, 12, MACHINE, SYS_PLASTICS, "mb_arm");
             bonus("mb_coil", "accelerator_coil", "Accelerator coil", "24 of them make the ring.", 28, 13, ENERGIE, SYS_PLUTONIUM, "fu_magnet");
             bonus("mb_chamber", "collision_chamber", "Collision chamber", "The two beams meet in it, in the exact center.", 28, 14, NUCLEAIRE, SYS_PLUTONIUM, "mb_coil");
-            bonus("mb_accelerator", "accelerator_controller", "Particle accelerator", "9 wide, 3 high, 9 deep. 20,000 FE per tick turn a common material into a rare one: lead into radium, bismuth into polonium, coal into diamonds.", 29, 14, MACHINE, SYS_PLUTONIUM, "mb_chamber", "fu_controller");
+            bonus("mb_accelerator", "accelerator_controller", "Particle accelerator", "9 wide, 3 high, 9 deep. 20,000 FE per tick turn a common material into a rare one: lead into radium, bismuth into polonium, spent fuel into fresh fuel.", 29, 14, MACHINE, SYS_PLUTONIUM, "mb_chamber", "fu_controller");
             bonus("ar_polymer", "polymer_furniture", "Polymer furniture", "Grips, stocks and handguards.", 0, 16, MATIERE, SYS_PLASTICS, "pl_sheet");
             bonus("ar_glock", "glock17", "Glock 17", "Light, quiet with a silencer, 33 rounds with the long magazine.", 1, 16, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
             bonus("ar_shotgun", "shotgun", "Pump shotgun", "Eight pellets per shell.", 2, 16, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
@@ -674,7 +680,7 @@ public final class UraniumTechTree {
             bonus("st_c4k", "item_cell_4k", "4k item cell", "4,096 bytes, 63 types.", 9, 7, MATIERE, SYS_RADIUM, "st_cell");
             bonus("st_c16k", "item_cell_16k", "16k item cell", "16,384 bytes, 63 types.", 9, 8, MATIERE, SYS_RADIUM, "st_c4k");
             bonus("st_c64k", "item_cell_64k", "64k item cell", "65,536 bytes, 63 types.", 9, 9, MATIERE, SYS_RADIUM, "st_c16k");
-            bonus("st_f1k", "fluid_cell_1k", "1k fluid cell", "1,024 bytes, 5 types.", 8, 7, MATIERE, SYS_RADIUM, "st_cell");
+            bonus("st_f1k", "fluid_cell_1k", "1k fluid cell", "Goes in a storage drive, like an item cell. Then shift-click a full bucket in the terminal, or put an import bus against water, a tank or a pump.", 8, 7, MATIERE, SYS_RADIUM, "st_cell");
             bonus("st_f4k", "fluid_cell_4k", "4k fluid cell", "4,096 bytes, 5 types.", 8, 8, MATIERE, SYS_RADIUM, "st_f1k");
             bonus("st_f16k", "fluid_cell_16k", "16k fluid cell", "16,384 bytes, 5 types.", 8, 9, MATIERE, SYS_RADIUM, "st_f4k");
             bonus("st_export", "export_bus", "Export bus", "Takes from the network and pushes into the block it touches.", 15, 5, MATIERE, SYS_RADIUM, "st_bus");
@@ -948,19 +954,19 @@ public final class UraniumTechTree {
                     drop("minecraft:slime_ball", 1, 1, 60), drop("drifter_gel", 1, 1, 25));
             mob("sludge_turtle", "Sludge Turtle", "sludge_turtle_spawn_egg", "Waters of the Wasteland. Peaceful. Hit once, it hides, and almost nothing hurts it.",
                     drop("minecraft:turtle_scute", 1, 2, 100), drop("lingotdeplomb", 1, 3, 60), drop("coolant_reed", 1, 2, 60));
-            mob("vaelkor", "Vaelkor", "vaelkor_spawn_egg", "Boss, opens plastics. Called with a meltdown sigil.",
+            mob("vaelkor", "Vaelkor", "vaelkor_spawn_egg", "Boss, opens plastics. His altar stands in the Molten Bastion, in the Wasteland. Takes a meltdown sigil.",
                     drop("vaelkor_greatsword", 1, 1, 100), drop("disc_vaelkor", 1, 1, 100), drop("enricheduranium", 8, 8, 100), drop("fuelrod", 2, 2, 100), drop("vaelkor_essence", 1, 1, 100), drop("knight_plate", 4, 4, 100), drop("vaelkor_visor", 1, 1, 100));
-            mob("thoriumboss", "Donar", "thoriumboss_spawn_egg", "Boss, opens uranium. Called with a fusion beacon.",
+            mob("thoriumboss", "Donar", "thoriumboss_spawn_egg", "Boss, opens uranium. His altar stands in the Broken Torus, in the Wasteland. Takes a fusion beacon.",
                     drop("donar_hammer", 1, 1, 100), drop("disc_donar", 1, 1, 100), drop("enricheduranium", 4, 4, 100), drop("donar_essence", 1, 1, 100), drop("thunder_coil", 3, 3, 100), drop("storm_band", 1, 1, 100));
-            mob("bakel", "Bakel", "bakel_spawn_egg", "Boss, opens radium. Called with a master mold. The blue circles make it brittle.",
+            mob("bakel", "Bakel", "bakel_spawn_egg", "Boss, opens radium. Its altar stands in the Dead Plastic Works, in the Wasteland. Takes a master mold. The blue circles make it brittle.",
                     drop("polymer_maul", 1, 1, 100), drop("disc_bakel", 1, 1, 100), drop("plasticsheet", 24, 24, 100), drop("steel", 12, 12, 100));
-            mob("orlogar", "Orlogar", "orlogar_spawn_egg", "Boss, opens polonium. Called with a winding key.",
+            mob("orlogar", "Orlogar", "orlogar_spawn_egg", "Boss, opens polonium. His altar stands in the Stopped Clock, in the Wasteland. Takes a winding key.",
                     drop("minute_hand", 1, 1, 100), drop("disc_orlogar", 1, 1, 100), drop("stopped_watch", 1, 1, 100), drop("orlogar_essence", 1, 1, 100), drop("eternal_escapement", 2, 2, 100));
-            mob("vesper", "Vesper", "vesper_spawn_egg", "Boss, opens plutonium. Called with a masked invitation.",
+            mob("vesper", "Vesper", "vesper_spawn_egg", "Boss, opens plutonium. Her altar stands in the Masked Theatre, in the Wasteland. Takes a masked invitation.",
                     drop("vesper_needle", 1, 1, 100), drop("disc_vesper", 1, 1, 100), drop("antidote_charm", 1, 1, 100), drop("poloniumingot", 6, 6, 100), drop("vesper_essence", 1, 1, 100), drop("silent_extract", 3, 3, 100));
             mob("demon_core", "Rufus, the Demon Core", "demon_core_spawn_egg", "Boss, opens fusion. Sleeps in Ground Zero, reached with a critical assembly.",
                     drop("slotin_screwdriver", 1, 1, 100), drop("disc_rufus", 1, 1, 100), drop("sleeping_core", 1, 1, 100), drop("trinitite", 8, 8, 100), drop("plutoniumcore", 4, 4, 100), drop("enricheduranium", 24, 24, 100), drop("rufus_essence", 1, 1, 100), drop("critical_shard", 3, 3, 100), drop("critical_dial", 1, 1, 100));
-            mob("uriel", "Uriel, the First Light", "uriel_spawn_egg", "Boss. Waits in the Empyrean, reached with a Halo of Trinity.",
+            mob("uriel", "Uriel, the First Light", "uriel_spawn_egg", "Boss. Waits in the Empyrean. Set a Halo of Trinity on the altar of the First Dawn, in the Wasteland.",
                     drop("fiat_lux", 1, 1, 100), drop("disc_uriel", 1, 1, 100), drop("wings_of_uriel", 1, 1, 100), drop("trinitite", 16, 16, 100), drop("plutoniumcore", 2, 2, 100), drop("uriel_essence", 1, 1, 100), drop("first_light_prism", 2, 2, 100), drop("seraph_feather", 1, 1, 100));
             mob("ylem", "Ylem, the First Matter", "ylem_spawn_egg", "Ultimate boss. Born in the Temple of the First Second, from a singularity seed.",
                     drop("axis_blade", 1, 1, 60), drop("axis_scythe", 1, 1, 30), drop("axis_dawn", 1, 1, 10), drop("ylem_trophy", 1, 1, 100), drop("black_hole", 1, 1, 100), drop("first_ember", 1, 1, 100), drop("disc_ylem", 1, 1, 100), drop("primordial_quintessence", 1, 1, 100), drop("plutoniumcore", 8, 8, 100), drop("enricheduranium", 32, 32, 100));
@@ -1236,7 +1242,7 @@ public final class UraniumTechTree {
             "jerrycan_recipe", "lead_badger_recipe", "mutant_skewer_recipe", "oil_generator_recipe",
             "pocket_wormhole_recipe", "rust_barge_recipe", "seared_fillet_smelting", "seared_fillet_smoking", "silent_syrup_recipe",
             "tank_shell_recipe", "uplink_pylon_recipe", "vehicle_wheel_recipe",
-            "wasteland_stew_recipe", "yellowcake_slice_recipe", "relay_mast_recipe", "relay_base_recipe", "lead_ingot_smelting", "lead_ingot_blasting", "silicon_blasting", "engravingtool_recipe", "engravedsilicon_recipe", "wasteland_igniter_recipe"
+            "wasteland_stew_recipe", "yellowcake_slice_recipe", "relay_mast_recipe", "relay_base_recipe", "wind_mast_recipe", "wind_rotor_recipe", "gate_frame_recipe", "wasteland_gate_recipe", "beryllium_half_recipe", "lead_ingot_smelting", "lead_ingot_blasting", "silicon_blasting", "engravingtool_recipe", "engravedsilicon_recipe", "wasteland_igniter_recipe"
         };
 
         private static final Map<String, String> TAG_REP = Map.ofEntries(
@@ -1624,7 +1630,10 @@ public final class UraniumTechTree {
         static final String MARK_2912 = "mark_2912";
 
         /** Une seule fois par joueur : un palier deja franchi le reste, ses cases devenues obligatoires sont donnees. */
-        static boolean migrate2912(Set<String> have) { return migrate(have, MARK_2912, SINCE_2912) | migrate(have, MARK_WIRES, SINCE_WIRES); }
+        static boolean migrate2912(Set<String> have) { return migrate(have, MARK_2912, SINCE_2912) | migrate(have, MARK_WIRES, SINCE_WIRES) | migrate(have, MARK_GATE, SINCE_GATE); }
+        /** Le meme soir : porte du Wasteland des le thorium, eolienne en trois pieces, moitie de Rufus. */
+        static final Set<String> SINCE_GATE = Set.of("gt_frame", "mb_gate", "portal", "wd_mast", "wd_rotor", "be_half");
+        static final String MARK_GATE = "mark_gate";
         /** Electricite par fils, le meme jour : deux cases obligatoires de plus. */
         static final Set<String> SINCE_WIRES = Set.of("el_hv", "el_trafo");
         static final String MARK_WIRES = "mark_wires";
@@ -1731,6 +1740,7 @@ public final class UraniumTechTree {
                     Set<String> s = new LinkedHashSet<>();
                     s.add(MARK_2912);
                     s.add(MARK_WIRES);
+                    s.add(MARK_GATE);
                     if (unlock) s.addAll(TechTree.BY_ID.keySet());
                     p.setData(UNLOCKED, s);
                     sync(p);
@@ -5217,7 +5227,8 @@ public final class UraniumTechTree {
                 "tb_controller", "tb_casing", "tb_rotor", "tb_inlet", "tb_condenser", "tb_port", "tb_duct",
                 "mb_vault", "mb_core", "mb_cascade", "mb_rotor", "mb_foundry", "mb_electrode", "mb_casing", "mb_port", "ar_bench",
                 // 2026-12-29 : l'electricite
-                "en_lv", "cable", "el_connector", "el_meter", "el_hv", "el_trafo", "el_breaker", "el_insulator", "el_crossarm");
+                "en_lv", "cable", "el_connector", "el_meter", "el_hv", "el_trafo", "el_breaker", "el_insulator", "el_crossarm",
+                "wind", "wd_mast", "wd_rotor", "st_f1k", "portal", "fusion_beacon");
 
         static boolean hasPonder(TechNode n) { return n != null && MACHINES.contains(n.id()); }
 
@@ -5309,6 +5320,9 @@ public final class UraniumTechTree {
                 case "pl_cracker": return plCrackerScene();
                 case "pl_reactor": return plReactorScene();
                 case "st_controller", "st_cable", "st_drive", "st_cell": return stNetworkScene();
+                case "st_f1k": return stFluidScene();
+                case "wind", "wd_mast", "wd_rotor": return windScene();
+                case "portal", "fusion_beacon": return shrineScene();
                 case "st_terminal": return stTerminalScene();
                 case "st_bus": return stBusScene();
                 case "st_workbench": return stWorkbenchScene();
@@ -5649,10 +5663,42 @@ public final class UraniumTechTree {
                     .at(3, 1, 0).put("st_drive", 3, 1, 1, 0.1f).put("st_cable", 3, 1, 0, 0.3f).put("st_cable", 4, 1, 0, 0.45f);
             s.step("The storage drive holds 10 storage cells. Right-click it and put the cells in; a green, yellow or red dot shows how full each cell is.")
                     .at(3, 1, 1).flow("item_cell_1k", 2, 4.2f, 1.6f, 2.4f, 3.6f, 1.6f, 1.6f, 3.5f, 1.4f, 1.5f);
-            s.step("Item cells 1k, 4k, 16k and 64k count bytes: up to 63 item types each. Fluid cells 1k to 16k hold up to 5 fluids. Several drives add their space together.")
+            s.step("Item cells 1k, 4k, 16k and 64k count bytes: up to 63 item types each. Fluid cells 1k to 16k hold up to 5 fluids: their own guide shows how to fill them. Several drives add their space together.")
                     .at(3, 1, 1).flow("fluid_cell_1k", 1, 4.2f, 1.6f, 2.4f, 3.6f, 1.6f, 1.6f, 3.5f, 1.4f, 1.5f);
             s.step("Add a storage terminal to see and use everything (see its own guide). The network tool shows the status, energy and space of a network.")
                     .at(1, 1, 1).put("st_terminal", 1, 1, 1, 0.1f);
+            return s;
+        }
+
+        /** 2026-12-29 (demande de Frivolus) : comment mettre un liquide dans le reseau. */
+        private static Scene stFluidScene() {
+            Scene s = new Scene()
+                    .step("Liquids need a fluid cell. Right-click a storage drive and put the fluid cell in it, next to the item cells. Without one, the network refuses every liquid.")
+                    .at(3, 1, 1).put("st_controller", 2, 1, 1).put("st_drive", 3, 1, 1).put("st_terminal", 1, 1, 1).flow("fluid_cell_1k", 1, 4.2f, 1.6f, 2.4f, 3.6f, 1.6f, 1.6f, 3.5f, 1.4f, 1.5f);
+            s.step("By hand: open the terminal and shift-click a full bucket, or hold it and click the list. The liquid goes in and the empty bucket comes back.")
+                    .at(1, 1, 1).flow("minecraft:water_bucket", 1, 0.4f, 1.6f, 3.2f, 1.5f, 1.8f, 1.5f);
+            s.step("By itself: put an import bus on the network, with its mouth against water, lava, a tank or a water pump. It sucks 2 buckets per second.")
+                    .at(2, 1, 2).put("import_bus", 2, 1, 2, 0.1f).put("waterpump", 2, 1, 3, 0.25f).flow("minecraft:water_bucket", 2, 2.5f, 1.6f, 3.5f, 2.5f, 1.6f, 2.5f, 2.5f, 1.6f, 1.5f);
+            s.step("Still water never runs out. Lava and other liquids do: the bus takes the block away.").at(2, 1, 3);
+            s.step("To take a liquid back: click it in the terminal with an empty bucket, or give an export bus a filter with a full bucket. It fills the tank or the machine in front of it.")
+                    .at(1, 1, 1).put("export_bus", 2, 2, 1, 0.1f);
+            return s;
+        }
+
+        private static Scene windScene() {
+            Scene s = new Scene().step("The wind turbine is built in three parts. First the base, on solid ground.").at(2, 1, 2).put("wind", 2, 1, 2, 0.1f);
+            s.step("Then the masts, straight on top: 3 at least, 12 at most.").at(2, 3, 2).put("wd_mast", 2, 2, 2, 0.1f).put("wd_mast", 2, 3, 2, 0.35f).put("wd_mast", 2, 4, 2, 0.6f);
+            s.step("Last, the rotor. Its blades are 4 blocks long: leave room around it.").at(2, 5, 2).put("wd_rotor", 2, 5, 2, 0.1f);
+            s.step("The current leaves from the base, at 120 V: hang a copper wire on it.").at(2, 1, 2).put("battery", 4, 1, 2, 0.1f).cable(2, 1, 2, 4, 1, 2);
+            s.step("Every mast counts, and so do the open sky, bad weather and altitude. Right-click any part: it tells you what it gives, or what is missing.").at(2, 4, 2);
+            return s;
+        }
+
+        private static Scene shrineScene() {
+            Scene s = new Scene().step("Every boss waits in the radioactive wasteland. Build a Wasteland gate, strike it with the igniter, and walk through it.").at(2, 1, 2).put("mb_gate", 2, 1, 2, 0.1f);
+            s.step("Over there, hold the summoning item of the boss and right click: a trail of light flies toward its shrine, with the distance and the direction.").at(2, 1, 2).flow("fusion_beacon", 1, 0.5f, 2.4f, 0.5f, 2.5f, 2.6f, 2.5f, 4.5f, 2.4f, 4.5f);
+            s.step("Each shrine has an altar in the middle. The item it waits for floats above it.").at(3, 1, 3).put("uranium:boss_altar", 3, 1, 3, 0.1f);
+            s.step("Set the item on the altar. Everyone in the circle leaves with you for the fight. If you lose, the item comes back.").at(3, 1, 3).flow("fusion_beacon", 1, 1.5f, 1.8f, 1.5f, 2.5f, 2.4f, 2.5f, 3.5f, 2.3f, 3.5f);
             return s;
         }
 
@@ -5680,7 +5726,7 @@ public final class UraniumTechTree {
                     .put("import_bus", 1, 1, 1, 0.2f).put("minecraft:barrel", 0, 1, 1, 0.35f);
             s.step("Import bus: pulls the items of the container into the network, a few at a time. Put it on a furnace or a machine output to collect its products.")
                     .at(1, 1, 1).flow("minecraft:iron_ingot", 2, 0.5f, 1.6f, 1.5f, 1.5f, 1.6f, 1.5f, 2.5f, 1.6f, 1.5f);
-            s.step("Export bus: pushes the item set in its filter from the network into the container. Good to feed machines automatically.")
+            s.step("Export bus: pushes the item set in its filter from the network into the container. Good to feed machines automatically. Both buses work with liquids too, if the network has a fluid cell.")
                     .at(2, 1, 3).put("export_bus", 2, 1, 2, 0.1f).put("minecraft:barrel", 2, 1, 3, 0.25f)
                     .flow("minecraft:coal", 2, 2.5f, 1.6f, 1.5f, 2.5f, 1.6f, 2.5f, 2.5f, 1.6f, 3.5f);
             s.step("Storage bus: the container's content becomes part of the network, as if it were a cell. Useful for a big chest or a barrel wall.")

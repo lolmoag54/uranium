@@ -158,10 +158,9 @@ public final class UraniumWires {
 
     /** Generateurs calcules ici : FE par tick en ce moment. */
     interface Maker { double fe(ServerLevel l, BlockPos p, BlockState s); }
-    static final Map<String, Maker> MAKERS = Map.of("solarpanel", (l, p, s) -> solar(l, p), "windturbine", (l, p, s) -> wind(l, p), "alternator", UraniumWires::alternator);
+    static final Map<String, Maker> MAKERS = Map.of("solarpanel", (l, p, s) -> solar(l, p), "windturbine", (l, p, s) -> UraniumWind.power(l, p), "alternator", UraniumWires::alternator);
 
     private static double solar(ServerLevel l, BlockPos p) { return !l.isBrightOutside() || !l.canSeeSky(p.above()) ? 0 : l.isThundering() && l.isRaining() ? 4 : l.isRaining() || l.isThundering() ? 8 : 16; }
-    private static double wind(ServerLevel l, BlockPos p) { boolean sky = l.canSeeSky(p.above()), storm = l.isRaining() || l.isThundering(); return (sky ? storm ? 24 : 12 : storm ? 12 : 6) * Mth.clamp(p.getY() / 100.0, 0.25, 1); }
 
     /** Une force mecanique, vue par l'alternateur. rpm : vitesse ; watts : puissance disponible ; draw : ce que l'alternateur prend. */
     public interface Shaft { double rpm(); double watts(); void draw(double watts); }
@@ -248,6 +247,8 @@ public final class UraniumWires {
             case "circuit_breaker" -> { return o.add(spin(0.5 + side * 0.22, 1.0, 0.62, f)); }
             case "transformer", "heavy_transformer" -> { return o.add(spin(0.5 + side * 0.25, n.end == 0 ? 1.08 : 1.42, 0.5, f)); }
             case "alternator" -> { return o.add(spin(0.5, 1.02, 0.62, f)); }
+            case "windturbine" -> { return o.add(spin(0.5, 0.62, 0.06, f)); } // la petite porte du socle
+            case "solarpanel" -> { return o.add(spin(0.275, 0.3, 0.06, f)); } // le coffret jaune, sous le panneau
             default -> { }
         }
         if (!touch.equals(n.pos)) return hit;

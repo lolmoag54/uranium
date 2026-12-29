@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "lil",
+    "isi",
+    "lil"
+  ],
+  "key": {
+    "l": "uranium:lingotdeplomb",
+    "i": "minecraft:iron_ingot",
+    "s": "minecraft:smooth_stone"
+  },
+  "result": {
+    "id": "uranium:gate_frame",
+    "count": 4
+  }
+}

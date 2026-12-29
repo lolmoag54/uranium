@@ -120,7 +120,7 @@ import static net.mcreator.uranium.UraniumReactor.path;
 @EventBusSubscriber(modid = UraniumBosses.MODID)
 public final class UraniumStructures {
     static final String FUSION = "fusion_controller", CORE = "energy_core", FISSION = "fission_reactor", REACTOR = "reactor";
-    private static final Set<String> MINE = Set.of("containment_shell", "core_stabilizer", "turbine_glass", "fusion_casing", "fusion_magnet", "industrial_casing", "crusher_drum", "refinery_tray", "accelerator_coil", "collision_chamber", "assembly_arm"), REACTOR_MINE = Set.of("reinforcedconcrete", "reactor_casing", "turbine_glass", "fuel_channel", "control_rod_drive");
+    private static final Set<String> MINE = Set.of("containment_shell", "core_stabilizer", "turbine_glass", "fusion_casing", "fusion_magnet", "industrial_casing", "crusher_drum", "refinery_tray", "accelerator_coil", "collision_chamber", "assembly_arm", "gate_frame"), REACTOR_MINE = Set.of("reinforcedconcrete", "reactor_casing", "turbine_glass", "fuel_channel", "control_rod_drive");
     /** Le pupitre du reacteur a fission : au sol, au milieu de la face avant. Sa case est dessinee par le controleur lui-meme. */
     static final Cell DESK = new Cell(0, -2, -2);
     static final int REACH = 6, WIDE = 9;
@@ -189,6 +189,7 @@ public final class UraniumStructures {
                         .min((a, b) -> Integer.compare(a.hashCode(), b.hashCode())).orElse(new Cell(id.equals(FUSION) ? 1 : 0, 1, 0));
                 if (id.equals(FUSION)) y.lamp = new Cell(1, 0, 0); // un aimant du centre
                 if (id.equals(FISSION) || kind(id) != null && kind(id).plant()) y.lamp = new Cell(0, 0, 0); // le coeur
+                if (id.equals("wasteland_gate")) y.lamp = new Cell(0, 4, 0); // le milieu du linteau
             } catch (Exception e) { UraniumMod.LOGGER.error("unreadable structure: {}", id, e); }
             return y;
         });
@@ -443,6 +444,7 @@ public final class UraniumStructures {
             // le coeur ferme est dans le grand modele
             Block core = BuiltInRegistries.BLOCK.getValue(UraniumReactor.id(CORE));
             for (BlockState s : core.getStateDefinition().getPossibleStates()) if (UraniumReactor.is(s, "formed")) all.put(s, new Hidden(big.solid));
+            for (String id : new String[]{"solarpanel", UraniumWind.ROTOR}) for (BlockState s : BuiltInRegistries.BLOCK.getValue(UraniumReactor.id(id)).getStateDefinition().getPossibleStates()) all.put(s, new Hidden(big.solid)); // dessines par UraniumWindTurbineRenderer
             // le pupitre ferme dessine sa case du grand reacteur
             Desk[] desk = new Desk[4];
             for (int i = 0; i < 4; i++) desk[i] = new Desk(big.make(new Where(FISSION, DESK, i)));
@@ -453,7 +455,7 @@ public final class UraniumStructures {
             @Override public Material.Baked particleMaterial() { return slab.particleMaterial; }
             @Override public int materialFlags() { return slab.materialFlags; }
         }
-        private record Hidden(Material.Baked particleMaterial) implements BlockStateModel {
+        record Hidden(Material.Baked particleMaterial) implements BlockStateModel {
             @Override public void collectParts(RandomSource r, List<BlockStateModelPart> out) {}
             @Override public int materialFlags() { return 0; }
         }
@@ -464,11 +466,11 @@ public final class UraniumStructures {
         @SubscribeEvent(priority = EventPriority.LOWEST)
         @SuppressWarnings("unchecked")
         public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
-            for (String id : new String[]{CORE, FUSION, REACTOR, "uplink_pylon", "downlink_pylon", "ore_plant_controller", "refinery_controller", "accelerator_controller", "arms_factory_controller"}) if (BuiltInRegistries.BLOCK_ENTITY_TYPE.getValue(UraniumReactor.id(id)) instanceof BlockEntityType<?> t) e.registerBlockEntityRenderer((BlockEntityType<BlockEntity>) t, c -> new Draw());
+            for (String id : new String[]{CORE, FUSION, REACTOR, "uplink_pylon", "downlink_pylon", "ore_plant_controller", "refinery_controller", "accelerator_controller", "arms_factory_controller", "wasteland_gate"}) if (BuiltInRegistries.BLOCK_ENTITY_TYPE.getValue(UraniumReactor.id(id)) instanceof BlockEntityType<?> t) e.registerBlockEntityRenderer((BlockEntityType<BlockEntity>) t, c -> new Draw());
         }
 
         static final class Draw implements BlockEntityRenderer<BlockEntity, State> {
-            private static final Identifier TEX = UraniumReactor.id("textures/block/structures.png"), PANES = UraniumReactor.id("textures/block/structures_glass.png"), HALO = UraniumReactor.id("textures/particle/mote_glow.png");
+            static final Identifier TEX = UraniumReactor.id("textures/block/structures.png"), PANES = UraniumReactor.id("textures/block/structures_glass.png"), HALO = UraniumReactor.id("textures/particle/mote_glow.png");
             private static final Map<BlockEntity, double[]> SPIN = new WeakHashMap<>(); // angle, vitesse, dernier instant
             private static final String[] CORES = {"energy_core3", "energy_core2", "energy_core1"};
 
@@ -595,6 +597,33 @@ public final class UraniumStructures {
                         if (!on) return;
                         out.submitCustomGeometry(ps, RenderTypes.lightning(), (p, v) -> bunches(p, v, t, hit, s.seed));
                     }
+                    case "wasteland_gate" -> { // run : 0 fermee, 1 ouverte
+                        float open = (float) Mth.clamp((s.lift - 0.25) / 1.45, 0, 1), beat = 0.82f + 0.18f * Mth.sin(t * 0.11f);
+                        at(ps, 0, 16, 0);
+                        piece(ps, out, m, "ring0", s, 0.35f + 0.65f * open * beat, () -> ps.mulPose(Axis.ZP.rotationDegrees(spin * 0.9f)));
+                        piece(ps, out, m, "ring1", s, 0.35f + 0.65f * open, () -> ps.mulPose(Axis.ZP.rotationDegrees(-spin * 1.5f)));
+                        for (int i = 0; i < 6; i++) { int q = i; piece(ps, out, m, "claw", s, 0.3f + 0.7f * open, () -> { ps.mulPose(Axis.ZP.rotationDegrees(q * 60)); at(ps, 0, 21 * open * open * (3 - 2 * open), 0); }); }
+                        if (open < 0.02f) return;
+                        float r = 36 / 16f * open;
+                        for (int k = 0; k < 2; k++) { // deux disques : le fond peint, puis les bras de lumiere a contresens
+                            boolean glow = k == 1;
+                            ps.pushPose();
+                            ps.mulPose(Axis.ZP.rotationDegrees(glow ? -t * 2.3f : t * 1.4f));
+                            out.submitCustomGeometry(ps, glow ? RenderTypes.eyes(ARMS) : RenderTypes.entityCutout(VORTEX), (p, v) -> { for (int side = -1; side <= 1; side += 2) disc(p, v, r, side * (glow ? 0.05f : 0.01f), side); });
+                            ps.popPose();
+                        }
+                        int frame = (int) (s.t / 3);
+                        out.submitCustomGeometry(ps, RenderTypes.lightning(), (p, v) -> {
+                            for (int i = 0; i < 4; i++) {
+                                RandomSource w = RandomSource.create(frame * 341873L + s.seed + i * 7919L);
+                                if (w.nextInt(3) == 0) continue;
+                                double a = w.nextDouble() * 6.283, b = a + (w.nextDouble() - 0.5) * 2.4, z = (w.nextDouble() - 0.5) * 6;
+                                bolt(p, v, new Vec3(Math.cos(a) * 36 * open, Math.sin(a) * 36 * open, z), new Vec3(Math.cos(b) * 12 * open, Math.sin(b) * 12 * open, 0), w, 0.7, i % 2 == 0 ? 0xA8FF3A : 0xFFD24A);
+                            }
+                        });
+                        halo(ps, out, cam, 1.5f * open * beat, 0xE6FFA0, 0.5f * open);
+                        halo(ps, out, cam, 3.6f * open, 0x7ED02A, 0.22f * open * beat);
+                    }
                     default -> { // usine d'armes
                         for (int i = 0; i < 3; i++) {
                             int x = (i - 1) * 32;
@@ -611,6 +640,12 @@ public final class UraniumStructures {
                         }
                     }
                 }
+            }
+
+            private static final Identifier VORTEX = UraniumReactor.id("textures/entity/gate_vortex.png"), ARMS = UraniumReactor.id("textures/entity/gate_vortex_glow.png");
+            /** Un carre texture debout, vu d'un cote. */
+            private static void disc(PoseStack.Pose p, VertexConsumer v, float r, float z, int side) {
+                for (int i = 0; i < 4; i++) { float x = i == 0 || i == 3 ? -side : side, y = i < 2 ? -1 : 1; v.addVertex(p, x * r, y * r, z).setColor(-1).setUv((x + 1) / 2, (1 - y) / 2).setOverlay(OverlayTexture.NO_OVERLAY).setLight(0xF000F0).setNormal(p, 0, 0, side); }
             }
 
             /** Flamme de la torchere : des langues croisees qui montent et se tordent. */
@@ -657,7 +692,7 @@ public final class UraniumStructures {
                 }
             }
 
-            private static void piece(PoseStack ps, SubmitNodeCollector out, Mesh m, String name, State s, float glow, Runnable pose) {
+            static void piece(PoseStack ps, SubmitNodeCollector out, Mesh m, String name, State s, float glow, Runnable pose) {
                 int[] a = m.parts.get(name);
                 if (a == null) return;
                 ps.pushPose();
@@ -668,7 +703,7 @@ public final class UraniumStructures {
             }
 
             /** Les faces d'une piece, ou d'une case posee en (x, y, z) ; glass : seulement les vitres, sinon tout le reste. */
-            private static void emit(PoseStack.Pose p, VertexConsumer v, int[] a, int size, int high, float x, float y, float z, int hot, int light, boolean glass) {
+            static void emit(PoseStack.Pose p, VertexConsumer v, int[] a, int size, int high, float x, float y, float z, int hot, int light, boolean glass) {
                 for (int i = 0; i + STRIDE <= a.length; i += STRIDE) {
                     if ((a[i + 19] & 2) != 0 != glass) continue;
                     boolean lit = (a[i + 19] & 1) != 0;
@@ -701,7 +736,7 @@ public final class UraniumStructures {
             }
 
             /** Lueur face au joueur. */
-            private static void halo(PoseStack ps, SubmitNodeCollector out, @Nullable CameraRenderState cam, float size, int color, float a) {
+            static void halo(PoseStack ps, SubmitNodeCollector out, @Nullable CameraRenderState cam, float size, int color, float a) {
                 ps.pushPose();
                 Matrix4f u = ps.last().pose();
                 float r = cam == null ? size * u.getScale(new Vector3f()).y : size; // sans camera : un apercu dans un menu, vu a plat
@@ -737,7 +772,7 @@ public final class UraniumStructures {
                 }
             }
 
-            private static void bolt(PoseStack.Pose p, VertexConsumer v, Vec3 a, Vec3 b, RandomSource r, double w, int color) {
+            static void bolt(PoseStack.Pose p, VertexConsumer v, Vec3 a, Vec3 b, RandomSource r, double w, int color) {
                 int n = Math.max(5, (int) (a.distanceTo(b) / 7));
                 Vec3 prev = a;
                 for (int i = 1; i <= n; i++) {
@@ -751,13 +786,13 @@ public final class UraniumStructures {
             }
 
             /** Deux rubans croises, visibles de partout sans connaitre la camera. */
-            private static void ribbon(PoseStack.Pose p, VertexConsumer v, Vec3 a, Vec3 b, double w, int color, int al) {
+            static void ribbon(PoseStack.Pose p, VertexConsumer v, Vec3 a, Vec3 b, double w, int color, int al) {
                 Vec3 d = b.subtract(a).normalize(), x = d.cross(Math.abs(d.y) > 0.9 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0)).normalize().scale(w / 2), y = d.cross(x);
                 int c = al << 24 | color;
                 for (Vec3 o : new Vec3[]{x, y}) { quad(p, v, a.subtract(o), a.add(o), b.add(o), b.subtract(o), c, c, c, c); quad(p, v, b.subtract(o), b.add(o), a.add(o), a.subtract(o), c, c, c, c); }
             }
 
-            private static void quad(PoseStack.Pose p, VertexConsumer v, Vec3 a, Vec3 b, Vec3 c, Vec3 d, int ca, int cb, int cc, int cd) {
+            static void quad(PoseStack.Pose p, VertexConsumer v, Vec3 a, Vec3 b, Vec3 c, Vec3 d, int ca, int cb, int cc, int cd) {
                 v.addVertex(p, (float) a.x / 16, (float) a.y / 16, (float) a.z / 16).setColor(ca);
                 v.addVertex(p, (float) b.x / 16, (float) b.y / 16, (float) b.z / 16).setColor(cb);
                 v.addVertex(p, (float) c.x / 16, (float) c.y / 16, (float) c.z / 16).setColor(cc);

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s s",
+    " m ",
+    "gsw"
+  ],
+  "key": {
+    "s": "uranium:steel_plate",
+    "m": "uranium:electric_motor",
+    "g": "uranium:steel_gear",
+    "w": "uranium:copper_wire"
+  },
+  "result": {
+    "id": "uranium:wind_rotor",
+    "count": 1
+  }
+}

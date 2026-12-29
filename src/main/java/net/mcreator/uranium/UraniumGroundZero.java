@@ -69,7 +69,7 @@ import net.minecraft.world.phys.Vec3;
  *  - Arene : centre 0 64 0, rayon 34. arena(x, y, z) donne le bloc d'origine de chaque position : c'est ce qui permet de reparer le sol.
  *  - Porte : structure « ground_zero_gate » du Wasteland (tools/atelier/porte_zero.js). L'assemblage critique ne se fabrique plus : on le trouve sur son autel, ou personne ne
  *    peut le casser. L'oeil critique (critical_eye) montre la porte la plus proche.
- *  - Entree : bloc Critical Assembly (element MCreator). On l'arme avec un Plutonium core ; tant que Rufus n'est pas battu, on y retourne gratuitement.
+ *  - Entree : bloc Critical Assembly (element MCreator). On l'arme avec une demi-sphere de beryllium (beryllium_half, depuis le 2026-12-29) ; tant que Rufus n'est pas battu, on y retourne gratuitement.
  *  - Ciel : eclipse, aurores et etoiles dessinees par Client.sky ; la couleur suit la phase du boss.
  */
 @EventBusSubscriber(modid = UraniumBosses.MODID)
@@ -80,7 +80,7 @@ public final class UraniumGroundZero {
     static final int MONOLITHS = 6;
     static final double MONO_R = 24;
     static final Vec3 CENTER = new Vec3(0.5, FLOOR, 0.5), ENTRY = new Vec3(0.5, FLOOR, 57.5), RIFT = new Vec3(0.5, FLOOR + 1.4, 65.5);
-    static final String ASSEMBLY = "critical_assembly", CORE = "plutoniumcore", HOME = "uranium_ground_zero_home", EYE = "critical_eye", SEEN = "uranium_seen_gate";
+    static final String ASSEMBLY = "critical_assembly", CORE = UraniumShrines.HALF, HOME = "uranium_ground_zero_home", EYE = "critical_eye", SEEN = "uranium_seen_gate";
     static final TagKey<Structure> GATES = TagKey.create(Registries.STRUCTURE, Identifier.fromNamespaceAndPath(UraniumBosses.MODID, "ground_zero_gate"));
     /** Rayon de recherche de l'oeil, en mailles de 32 troncons (512 blocs) : 8 = environ 4000 blocs. Avec 100, une recherche vaine gelait le serveur pres de trois minutes. */
     static final int REACH = 8;
@@ -357,12 +357,18 @@ public final class UraniumGroundZero {
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getLevel() instanceof ServerLevel l) || !(e.getEntity() instanceof ServerPlayer sp)) return;
+        call(sp, l, e.getPos().immutable());
+    }
+
+    /** Sans porte dans le monde : la demi-sphere appelle Rufus sur place. */
+    static void wake(ServerPlayer sp, ServerLevel l) { call(sp, l, sp.blockPosition()); }
+
+    private static void call(ServerPlayer sp, ServerLevel l, BlockPos at) {
         if (in(l) || BUSY.getOrDefault(sp.getUUID(), 0L) > l.getGameTime()) return;
         if (l.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) { say(sp, "Rufus does not wake in peaceful difficulty."); return; }
-        if (!armed(l) && !UraniumBosses.holds(e.getItemStack(), CORE)) { say(sp, "It needs a Plutonium core."); return; }
+        if (!armed(l) && !UraniumBosses.holds(sp.getMainHandItem(), CORE)) { say(sp, "It needs the other half: a Beryllium Half Sphere."); return; }
         ServerLevel gz = l.getServer().getLevel(KEY);
         UraniumRufus f = gz == null ? null : fight(gz);
-        BlockPos at = e.getPos().immutable();
         if (f != null && f.awake()) { start(sp, l, at); return; } // le combat a deja commence : on le rejoint
         UraniumSquad.ask(sp, "Rufus", UraniumRufus.BLUE, UraniumArenas.PARTY, n -> {
             if (sp.level() != l || sp.position().distanceTo(Vec3.atCenterOf(at)) > UraniumArenas.PARTY || BUSY.getOrDefault(sp.getUUID(), 0L) > l.getGameTime()) return;
@@ -376,7 +382,7 @@ public final class UraniumGroundZero {
 
     static void start(ServerPlayer sp, ServerLevel l, BlockPos at) {
         if (!armed(l)) {
-            if (!UraniumBosses.holds(sp.getMainHandItem(), CORE)) { say(sp, "It needs a Plutonium core."); return; }
+            if (!UraniumBosses.holds(sp.getMainHandItem(), CORE)) { say(sp, "It needs the other half: a Beryllium Half Sphere."); return; }
             if (!sp.isCreative()) sp.getMainHandItem().shrink(1);
             arm(l, true);
         }
@@ -469,23 +475,28 @@ public final class UraniumGroundZero {
         if (!waste(l)) { say(p, "It sees nothing here. It only looks around in the Wasteland."); return; }
         BlockPos at = l.findNearestMapStructure(GATES, p.blockPosition(), REACH, false);
         if (at == null) { say(p, "It cannot find any gate."); return; }
+        trail(l, p, at, "Gate to Ground Zero", UraniumRufus.BLUE, "The gate is right here.");
+    }
+
+    /** Une trainee de lumiere file vers « at » ; aussi pour les sanctuaires (UraniumShrines). */
+    static void trail(ServerLevel l, ServerPlayer p, BlockPos at, String title, int color, String here) {
         Vec3 d = new Vec3(at.getX() + 0.5 - p.getX(), 0, at.getZ() + 0.5 - p.getZ());
         Vec3 eye = p.getEyePosition();
         int far = (int) Math.round(d.length());
         if (far < 36) {
-            UraniumBosses.fx(l, UraniumBosses.RAYS, eye.add(p.getLookAngle()), 3, 0, 0, 24, UraniumRufus.BLUE);
+            UraniumBosses.fx(l, UraniumBosses.RAYS, eye.add(p.getLookAngle()), 3, 0, 0, 24, color);
             UraniumBosses.sound(l, eye, "block.beacon.activate", 1.4f, 1.6f);
-            p.sendOverlayMessage(Component.literal("The gate is right here.").withStyle(ChatFormatting.AQUA));
+            p.sendOverlayMessage(Component.literal(here).withColor(color));
             return;
         }
         Vec3 v = d.normalize().scale(1.5).add(0, 0.28, 0), from = eye.add(d.normalize().scale(0.8));
-        UraniumBosses.fx(l, UraniumBosses.QUILL, from, v.x, v.y, v.z, 34, UraniumRufus.BLUE);
-        UraniumBosses.fx(l, UraniumBosses.RING, p.position().add(0, 0.1, 0), 0.4, 3, 0.5, 10, UraniumRufus.BLUE);
+        UraniumBosses.fx(l, UraniumBosses.QUILL, from, v.x, v.y, v.z, 34, color);
+        UraniumBosses.fx(l, UraniumBosses.RING, p.position().add(0, 0.1, 0), 0.4, 3, 0.5, 10, color);
         for (int i = 0; i < 34; i++) { int k = i; UraniumBosses.later(i + 1, () -> { Vec3 q = from.add(v.scale(k)); UraniumVfx.puffs(l, net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, true, true, q.x, q.y, q.z, 5, 0.15, 0.15, 0.15, 0.01); UraniumVfx.puffs(l, net.minecraft.core.particles.ParticleTypes.GLOW, true, true, q.x, q.y, q.z, 2, 0.1, 0.1, 0.1, 0); }); }
         UraniumBosses.sound(l, eye, "entity.ender_eye.launch", 1.4f, 0.7f);
         UraniumBosses.sound(l, eye, "block.amethyst_block.resonate", 1.4f, 1.3f);
         String wind = WINDS[Math.floorMod((int) Math.round(Math.toDegrees(Math.atan2(-d.x, d.z)) / 45), 8)];
-        p.sendOverlayMessage(Component.literal("Gate to Ground Zero: " + far + " blocks, " + wind).withStyle(ChatFormatting.AQUA));
+        p.sendOverlayMessage(Component.literal(title + ": " + far + " blocks, " + wind).withColor(color));
     }
 
     static void say(ServerPlayer p, String s) { p.sendOverlayMessage(Component.literal(s).withStyle(ChatFormatting.RED)); }

@@ -96,27 +96,9 @@ public final class UraniumArenas {
         return null;
     }
 
+    /** Les objets d'invocation ne marchent que sur l'autel de leur sanctuaire : UraniumShrines (2026-12-29). Ici, seulement : pas de lave ni d'eau dans la salle. */
     @SubscribeEvent
-    public static void onUseBlock(PlayerInteractEvent.RightClickBlock e) {
-        Room r = roomOf(e.getItemStack());
-        if (r == null) return;
-        e.setCanceled(true);
-        e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
-        if (e.getEntity() instanceof ServerPlayer sp) call(sp, e.getItemStack(), r, 0);
-    }
-
-    @SubscribeEvent
-    public static void onUseAir(PlayerInteractEvent.RightClickItem e) {
-        if (in(e.getLevel()) && e.getItemStack().getItem() instanceof BucketItem && !e.getEntity().isCreative()) { // pas de lave ni d'eau dans la salle
-            e.setCanceled(true);
-            return;
-        }
-        Room r = roomOf(e.getItemStack());
-        if (r == null) return;
-        e.setCanceled(true);
-        e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
-        if (e.getEntity() instanceof ServerPlayer sp) call(sp, e.getItemStack(), r, 0);
-    }
+    public static void onUseAir(PlayerInteractEvent.RightClickItem e) { if (in(e.getLevel()) && e.getItemStack().getItem() instanceof BucketItem && !e.getEntity().isCreative()) e.setCanceled(true); }
 
     static void call(ServerPlayer sp, ItemStack stack, Room room, int squad) {
         ServerLevel l = (ServerLevel) sp.level(), a = l.getServer().getLevel(KEY);
@@ -133,6 +115,7 @@ public final class UraniumArenas {
             UraniumSquad.ask(sp, room == Room.TOKAMAK ? "Donar" : room.boss, room.color, PARTY, n -> { for (net.minecraft.world.InteractionHand h : net.minecraft.world.InteractionHand.values()) if (roomOf(sp.getItemInHand(h)) == room) { call(sp, sp.getItemInHand(h), room, n); return; } });
             return;
         }
+        if (!UraniumShrines.near(sp, room.item)) { say(sp, "Stay near the altar.", ChatFormatting.RED); return; }
         if (!sp.isCreative()) stack.shrink(1);
         SESSIONS.add(new Session(room, slot, sp, l, squad));
     }

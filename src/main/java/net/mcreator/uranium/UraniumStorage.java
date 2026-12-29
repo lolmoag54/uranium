@@ -1306,6 +1306,7 @@ public final class UraniumStorage {
         Network n = Networks.get(level, pos);
         if (!n.online()) return;
         Bus bus = new Bus(be);
+        if (Pipes.tick(level, n, bus, pos)) UraniumRelay.pulse(level, n, pos, bus.mode == IMPORT, bus.mode == IMPORT ? UraniumRelay.IN : UraniumRelay.OUT);
         Container c = bus.targetContainer();
         if (c == null) return;
         int budget = 16;
@@ -1337,6 +1338,83 @@ public final class UraniumStorage {
             }
         }
         if (budget < 16) UraniumRelay.pulse(level, n, pos, bus.mode == IMPORT, bus.mode == IMPORT ? UraniumRelay.IN : UraniumRelay.OUT);
+    }
+
+    /**
+     * Liquides (2026-12-29, demande de Frivolus) : un bus d'import aspire ce qu'il a devant lui, un bus d'export y verse.
+     * Devant : une source dans le monde (l'eau ne s'epuise pas, le reste est pris), une cuve d'un autre mod ou un chaudron (capacite Fluid), l'eau de nos pompes, tuyaux et condenseurs (rcWater).
+     * Un seau, c'est 1 000 mB, deux fois par seconde. Filtre : le seau du liquide.
+     */
+    static final class Pipes {
+        static final int RATE = 1000;
+
+        static boolean tick(ServerLevel l, Network n, Bus bus, BlockPos pos) {
+            BlockPos t = pos.relative(bus.target());
+            if (bus.mode == STORAGE || !l.isLoaded(t) || role(l.getBlockState(t)) != null) return false;
+            return bus.mode == IMPORT ? suck(l, n, bus, t) : pour(l, n, bus, t);
+        }
+
+        /** Le filtre parle en seaux ; vide : tout passe a l'aspiration. */
+        static boolean allowed(Bus bus, String f) { Item b = fluidOf(f).getBucket(); return bus.d().filter().isEmpty() || b != Items.AIR && bus.accepts(new ItemStack(b)); }
+
+        private static boolean suck(ServerLevel l, Network n, Bus bus, BlockPos t) {
+            BlockState s = l.getBlockState(t);
+            if (s.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock && s.getFluidState().isSource()) {
+                String f = fluidId(s.getFluidState().getType());
+                if (!allowed(bus, f) || n.insertFluid(f, RATE, true) < RATE) return false;
+                n.insertFluid(f, RATE, false);
+                if (s.getFluidState().getType() != Fluids.WATER) l.setBlock(t, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+                l.playSound(null, t, net.minecraft.sounds.SoundEvents.BUCKET_FILL, net.minecraft.sounds.SoundSource.BLOCKS, 0.25f, 1);
+                return true;
+            }
+            BlockEntity be = l.getBlockEntity(t);
+            String water = fluidId(Fluids.WATER);
+            if (be != null && be.getPersistentData().getBooleanOr("rcFluid", false) && !be.getPersistentData().getBooleanOr("rcSink", false)) {
+                CompoundTag d = be.getPersistentData();
+                long q = !allowed(bus, water) ? 0 : n.insertFluid(water, (long) Math.min(RATE, d.getDoubleOr("rcWater", 0)), false);
+                if (q > 0) { d.putDouble("rcWater", d.getDoubleOr("rcWater", 0) - q); be.setChanged(); }
+                return q > 0;
+            }
+            var h = l.getCapability(Capabilities.Fluid.BLOCK, t, bus.target().getOpposite());
+            if (h == null) return false;
+            for (int i = 0; i < h.size(); i++) {
+                var r = h.getResource(i);
+                if (r.isEmpty()) continue;
+                String f = fluidId(r.getFluid());
+                if (!allowed(bus, f)) continue;
+                long fit = n.insertFluid(f, Math.min(RATE, h.getAmountAsLong(i)), true);
+                int got = 0;
+                if (fit > 0) try (var tx = Transaction.openRoot()) { got = h.extract(i, r, (int) fit, tx); if (n.insertFluid(f, got, true) == got) tx.commit(); else got = 0; }
+                if (got > 0) { n.insertFluid(f, got, false); return true; }
+            }
+            return false;
+        }
+
+        private static boolean pour(ServerLevel l, Network n, Bus bus, BlockPos t) {
+            BlockEntity be = l.getBlockEntity(t);
+            CompoundTag d = be == null ? null : be.getPersistentData();
+            boolean ours = d != null && d.getBooleanOr("rcFluid", false);
+            var h = ours ? null : l.getCapability(Capabilities.Fluid.BLOCK, t, bus.target().getOpposite());
+            if (!ours && h == null) return false;
+            for (FilterEntry e : bus.d().filter()) {
+                if (!(e.item().create().getItem() instanceof BucketItem b) || b.content == Fluids.EMPTY) continue;
+                String f = fluidId(b.content);
+                long have = n.extractFluid(f, RATE, true);
+                if (have <= 0) continue;
+                if (ours) {
+                    if (b.content != Fluids.WATER) continue;
+                    long q = (long) Math.min(have, d.getDoubleOr("rcCap", 500) - d.getDoubleOr("rcWater", 0));
+                    if (q <= 0) continue;
+                    d.putDouble("rcWater", d.getDoubleOr("rcWater", 0) + n.extractFluid(f, q, false));
+                    be.setChanged();
+                    return true;
+                }
+                int put;
+                try (var tx = Transaction.openRoot()) { put = h.insert(net.neoforged.neoforge.transfer.fluid.FluidResource.of(b.content), (int) have, tx); tx.commit(); }
+                if (put > 0) { n.extractFluid(f, put, false); return true; }
+            }
+            return false;
+        }
     }
 
     // IO port : inventaire MCreator a 2 cases (0 = entree, 1 = sortie). Mode 0 vide la cellule, 1 la remplit.
@@ -2249,6 +2327,10 @@ public final class UraniumStorage {
                 s.collectFluids(fluids);
             }
             long[] t = n.online() ? n.totals() : new long[] { 0, 0, 0 };
+            long room = 0; // place pour l'eau, en mB ; -1 : aucune cellule a liquides
+            boolean cells = false;
+            if (n.online()) for (Store s : n.stores()) if (s instanceof CellStore c && c.spec().fluid()) { cells = true; room += c.insertFluid(fluidId(Fluids.WATER), Long.MAX_VALUE / 1024, true); }
+            if (!cells) room = -1;
             List<ItemStack> craftable = new ArrayList<>();
             if (n.online()) for (Key k : n.patterns().keySet()) craftable.add(k.proto);
             String status = n.online() ? Crafting.status(n) : "";
@@ -2257,7 +2339,7 @@ public final class UraniumStorage {
                 sentRecipes = true;
                 PacketDistributor.sendToPlayer(sp, new TerminalRecipes(containerId, Recipes.outputs((ServerLevel) sp.level())));
             }
-            int h = Objects.hash(n.online(), t[0], t[1], t[2], status, msg, msgCol);
+            int h = Objects.hash(n.online(), t[0], t[1], t[2], status, msg, msgCol, room);
             for (ItemStack c : craftable) h = h * 31 + ItemStack.hashItemAndComponents(c);
             for (Map.Entry<Key, Long> en : items.entrySet()) h = h * 31 + en.getKey().hash * 17 + Long.hashCode(en.getValue());
             for (Map.Entry<String, Long> en : fluids.entrySet()) h = h * 31 + en.getKey().hashCode() + Long.hashCode(en.getValue());
@@ -2272,7 +2354,7 @@ public final class UraniumStorage {
             List<String> fl = new ArrayList<>(fluids.keySet());
             List<Long> fa = new ArrayList<>();
             for (String f : fl) fa.add(fluids.get(f));
-            PacketDistributor.sendToPlayer(sp, new TerminalSync(containerId, stacks, counts, fl, fa, n.online(), t[0], t[1], t[2], craftable, status, msg, msgCol));
+            PacketDistributor.sendToPlayer(sp, new TerminalSync(containerId, stacks, counts, fl, fa, n.online(), t[0], t[1], t[2], craftable, status, msg, msgCol, room));
         }
 
         @Override
@@ -2337,7 +2419,8 @@ public final class UraniumStorage {
                 if (n.insertFluid(fluidId(bi.content), 1000, true) == 1000) {
                     n.insertFluid(fluidId(bi.content), 1000, false);
                     setCarried(new ItemStack(Items.BUCKET));
-                }
+                    say(Component.literal("Poured 1 bucket.").withStyle(ChatFormatting.DARK_GREEN));
+                } else say(Component.literal("No room for this liquid: put a fluid cell in a storage drive.").withStyle(ChatFormatting.RED));
                 return;
             }
             if (one) {
@@ -2386,6 +2469,12 @@ public final class UraniumStorage {
             Slot s = slots.get(index);
             if (!s.hasItem()) return ItemStack.EMPTY;
             Network n = net(p);
+            if (s.getItem().getItem() instanceof BucketItem bi && bi.content != Fluids.EMPTY && s.getItem().getCount() == 1 && n.insertFluid(fluidId(bi.content), 1000, true) == 1000) { // le liquide va dans une cellule, le seau reste
+                n.insertFluid(fluidId(bi.content), 1000, false);
+                s.setByPlayer(new ItemStack(Items.BUCKET));
+                syncTimer = 10;
+                return ItemStack.EMPTY;
+            }
             ItemStack rest = n.insertStack(s.getItem());
             s.setByPlayer(rest);
             syncTimer = 10;
@@ -2396,7 +2485,7 @@ public final class UraniumStorage {
     // ===================================================================== paquets
     public record TerminalSync(int containerId, List<ItemStack> stacks, List<Long> counts, List<String> fluids, List<Long> amounts,
                                boolean online, long used, long total, long types, List<ItemStack> craftables, String status,
-                               String msg, int msgCol) implements CustomPacketPayload {
+                               String msg, int msgCol, long room) implements CustomPacketPayload {
         public static final Type<TerminalSync> TYPE = new Type<>(id("terminal_sync"));
         public static final StreamCodec<RegistryFriendlyByteBuf, TerminalSync> CODEC = StreamCodec.of((buf, v) -> {
             buf.writeVarInt(v.containerId);
@@ -2419,6 +2508,7 @@ public final class UraniumStorage {
             buf.writeUtf(v.status);
             buf.writeUtf(v.msg);
             buf.writeInt(v.msgCol);
+            buf.writeLong(v.room);
         }, buf -> {
             int cid = buf.readVarInt();
             int n = buf.readVarInt();
@@ -2441,7 +2531,7 @@ public final class UraniumStorage {
             List<ItemStack> cr = new ArrayList<>();
             for (int i = 0; i < cn; i++) cr.add(ItemStack.STREAM_CODEC.decode(buf));
             String status = buf.readUtf(), msg = buf.readUtf();
-            return new TerminalSync(cid, st, ct, fl, fa, on, u, tt, ty, cr, status, msg, buf.readInt());
+            return new TerminalSync(cid, st, ct, fl, fa, on, u, tt, ty, cr, status, msg, buf.readInt(), buf.readLong());
         });
 
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -2565,7 +2655,8 @@ public final class UraniumStorage {
         static final int H = TerminalMenu.PY + 80;
         EditBox search;
         EditBox amount;
-        Button sortBtn;
+        Button sortBtn, liquids;
+        static boolean onlyFluids;
         int scroll;
         int sort; // 0 nom, 1 quantite, 2 mod
         static final String[] SORTS = { "A-Z", "Count", "Mod" };
@@ -2601,8 +2692,14 @@ public final class UraniumStorage {
                 sort = (sort + 1) % 3;
                 b.setMessage(Component.literal(SORTS[sort]));
             }).bounds(x + 48, topPos + 78, 46, 14).tooltip(tip("Sort the network: name (A-Z), count or mod")).build());
-            addRenderableWidget(Button.builder(Component.literal("Store inventory"), b -> send(TerminalAction.DEPOSIT, ItemStack.EMPTY, "", 0, false))
-                    .bounds(x, topPos + 94, 94, 14).tooltip(tip("Put your whole inventory (not the hotbar) into the network")).build());
+            addRenderableWidget(Button.builder(Component.literal("Store"), b -> send(TerminalAction.DEPOSIT, ItemStack.EMPTY, "", 0, false))
+                    .bounds(x, topPos + 94, 46, 14).tooltip(tip("Put your whole inventory (not the hotbar) into the network")).build());
+            liquids = addRenderableWidget(Button.builder(Component.literal(onlyFluids ? "Items" : "Fluids"), b -> {
+                onlyFluids = !onlyFluids;
+                scroll = 0;
+                lastSort = -1;
+                b.setMessage(Component.literal(onlyFluids ? "Items" : "Fluids"));
+            }).bounds(x + 48, topPos + 94, 46, 14).tooltip(tip("Show the liquids only, and how to store them")).build());
             amount = new EditBox(font, leftPos + RP + 58, topPos + 124, 36, 12, Component.literal("Craft amount"));
             amount.setMaxLength(4);
             amount.setValue("1");
@@ -2633,13 +2730,13 @@ public final class UraniumStorage {
             for (ItemStack r : rec) recipeItems.add(r.getItem());
             List<ItemStack> craft = s.craftables();
             Set<Item> shown = new HashSet<>();
-            for (int i = 0; i < s.stacks().size(); i++) {
+            for (int i = 0; i < (onlyFluids ? 0 : s.stacks().size()); i++) {
                 ItemStack st = s.stacks().get(i);
                 boolean c = craft.stream().anyMatch(x -> ItemStack.isSameItemSameComponents(x, st));
                 if (match(st, q)) view.add(new Entry(st, s.counts().get(i), null, c, recipeItems.contains(st.getItem())));
                 shown.add(st.getItem());
             }
-            for (ItemStack c : craft)
+            if (!onlyFluids) for (ItemStack c : craft)
                 if (!shown.contains(c.getItem()) && match(c, q)) {
                     view.add(new Entry(c, 0, null, true, recipeItems.contains(c.getItem())));
                     shown.add(c.getItem());
@@ -2656,7 +2753,7 @@ public final class UraniumStorage {
             };
             view.sort(c);
             // Recherche : on ajoute a la fin les objets qu'une recette d'etabli sait faire (clic = recette dans la grille).
-            if (q.length() >= 2) {
+            if (q.length() >= 2 && !onlyFluids) {
                 List<Entry> extra = new ArrayList<>();
                 for (ItemStack r : rec) if (!shown.contains(r.getItem()) && match(r, q)) extra.add(new Entry(r, 0, null, false, true));
                 extra.sort(Comparator.comparing(e -> e.stack().getHoverName().getString()));
@@ -2725,8 +2822,19 @@ public final class UraniumStorage {
             }
         }
 
+        /** Mode liquides, rien dedans : la marche a suivre, dans la grille. */
+        private void steps(GuiGraphicsExtractor g) {
+            TerminalSync s = ClientData.last;
+            if (!onlyFluids || !view.isEmpty() || s == null || s.containerId() != menu.containerId) return;
+            String[] how = s.room() < 0 ? new String[] { "1. Craft a fluid cell.", "2. Right-click a storage drive,", "    put the cell in a slot.", "3. Come back here with a", "    full bucket." }
+                    : new String[] { "Empty. To fill it:", "- click here with a full bucket,", "- or an import bus on a cable,", "  facing water, lava, a tank", "  or a water pump." };
+            g.fill(GX, GY, GX + COLS * 18, GY + 60, 0xE0202A33);
+            for (int i = 0; i < how.length; i++) g.text(font, how[i], GX + 4, GY + 5 + i * 11, 0xFFE8EDF1, false);
+        }
+
         @Override
         protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
+            steps(g);
             g.text(font, font.plainSubstrByWidth(title.getString(), 94), 8, 6, 0xFF404040, false);
             TerminalSync s = ClientData.last;
             boolean ok = s != null && s.containerId() == menu.containerId;
@@ -2734,6 +2842,7 @@ public final class UraniumStorage {
             int col;
             if (!ok) { st = "Connecting..."; col = 0xFF404040; }
             else if (!s.online()) { st = "Offline: the controller needs power"; col = 0xFFB02020; }
+            else if (onlyFluids) { st = s.room() < 0 ? "No fluid cell in a drive" : "Room for " + Ui.fmt(s.room() / 1000) + " more buckets"; col = s.room() < 1000 ? 0xFFB02020 : 0xFF2060A0; }
             else { st = Ui.fmt(s.used()) + " / " + Ui.fmt(s.total()) + " bytes - " + s.types() + " types"; col = 0xFF404040; }
             g.text(font, font.plainSubstrByWidth(st, LW - 14), 8, GY + ROWS * 18 + 5, col, false);
             g.text(font, playerInventoryTitle, 8, TerminalMenu.PY - 11, 0xFF404040, false);
@@ -2748,8 +2857,8 @@ public final class UraniumStorage {
                 List<net.minecraft.util.FormattedCharSequence> ls = font.split(Component.literal(s.msg()), W - RP - 12);
                 for (int i = 0; i < Math.min(8, ls.size()); i++) g.text(font, ls.get(i), x, 166 + i * 9, s.msgCol(), false);
             } else {
-                List<net.minecraft.util.FormattedCharSequence> ls = font.split(Component.literal(
-                        "Click an item to take it, put it in the grid and take the result. Alt+click: place its recipe. Ctrl+click an orange item: autocraft."), W - RP - 12);
+                List<net.minecraft.util.FormattedCharSequence> ls = font.split(Component.literal(onlyFluids ? "Full bucket: click the list to pour it. Empty bucket: click a liquid. By itself: an import bus facing a liquid." :
+                        "Click an item to take it, or to craft with it. Alt+click: its recipe. Ctrl+click an orange item: autocraft. Water, lava...: press Fluids."), W - RP - 12);
                 for (int i = 0; i < Math.min(8, ls.size()); i++) g.text(font, ls.get(i), x, 166 + i * 9, 0xFF808080, false);
             }
         }
@@ -2870,7 +2979,7 @@ public final class UraniumStorage {
         @Override
         protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
             g.text(font, title, 8, 6, 0xFF404040, false);
-            g.text(font, "Storage cells", 44, 60, 0xFF606060, false);
+            g.text(font, "Item cells and fluid cells", 24, 60, 0xFF606060, false);
             g.text(font, playerInventoryTitle, 8, 73, 0xFF404040, false);
         }
     }
@@ -2912,7 +3021,7 @@ public final class UraniumStorage {
         @Override
         protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
             g.text(font, font.plainSubstrByWidth(title.getString(), 160), 8, 6, 0xFF404040, false);
-            String what = menu.mode.get() == EXPORT ? "Export: click with an item" : "Filter (empty = all items)";
+            String what = menu.mode.get() == EXPORT ? "Export: item, or bucket = liquid" : menu.mode.get() == IMPORT ? "Filter (empty = all, liquids too)" : "Filter (empty = all items)";
             g.text(font, font.plainSubstrByWidth(what, 160), 8, 24, 0xFF606060, false);
             String p = "P " + menu.prio.get();
             g.text(font, p, 142 - font.width(p) / 2, 61, 0xFF404040, false);

@@ -1,153 +1,148 @@
 package net.mcreator.uranium;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
 import java.util.Map;
 import java.util.WeakHashMap;
-import net.mcreator.uranium.block.WindturbineBlock;
-import net.mcreator.uranium.block.entity.WindturbineBlockEntity;
-import net.mcreator.uranium.client.model.Modeleolienne;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+
+import net.mcreator.uranium.UraniumStructures.Client.Mesh;
 import net.mcreator.uranium.init.UraniumModBlockEntities;
-import net.mcreator.uranium.procedures.WindturbineConditionDeLectureFastProcedure;
-import net.mcreator.uranium.procedures.WindturbineConditionDeLectureMediumProcedure;
-import net.minecraft.client.model.geom.ModelPart;
+
+import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
-import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
+import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+
 import org.jspecify.annotations.Nullable;
 
 /**
- * Rendu de l'eolienne (code custom, 2026-12-08, demande de Frivolus). Remplace le WindturbineRenderer genere par
- * MCreator (enregistre en priorite LOWEST, donc APRES celui de MCreator : c'est le dernier enregistrement qui gagne).
+ * Dessin de l'eolienne a assembler et du panneau solaire (refaits le 2026-12-29, demande de Frivolus). Code personnalise verrouille.
  *
- * 1. Vitesse progressive : l'helice ne saute plus d'une animation a l'autre quand la meteo change. On garde un angle
- *    et une vitesse par eolienne ; la vitesse rejoint la cible en quelques secondes (constante de temps ~1,6 s).
- *    Cibles (degres/s) : temps calme 60, normal 180, pluie/orage avec ciel 360. Memes conditions que la production
- *    (procedures WindturbineConditionDeLecture*).
- * 2. Plus de disparition : le bloc ne fait qu'1 bloc mais le modele fait ~6 blocs de haut et ~6 de large ; Minecraft
- *    jugeait l'eolienne hors champ des que le pied sortait de l'ecran (en levant la tete pres d'elle). On declare une
- *    boite de rendu qui englobe tout le modele.
+ *  - Socle (windturbine) et tete (wind_rotor) : modele « wind_turbine » de tools/atelier/structures.js. Les pales accelerent et ralentissent doucement ;
+ *    leur vitesse suit le vent a la tete (UraniumWind.gust), et elles s'arretent si la tour n'est pas complete.
+ *  - Panneau solaire : modele « solar_panel ». Le pied suit l'orientation du bloc, le panneau suit le soleil d'est en ouest, et se couche la nuit.
  *
- * Le modele (Modeleolienne) et la texture restent ceux de Paul. Voir vault : Energie / Modeles Blockbench.
+ * Enregistre en priorite LOWEST, donc apres le rendu genere par MCreator pour l'eolienne : le dernier gagne. Les boites de rendu englobent les pales.
  */
-@EventBusSubscriber(Dist.CLIENT)
-public class UraniumWindTurbineRenderer implements BlockEntityRenderer<WindturbineBlockEntity, UraniumWindTurbineRenderer.State> {
-    private static final Identifier TEXTURE = Identifier.parse("uranium:textures/block/eolienne_allumee.png");
-    private static final float SLOW = 60f, MEDIUM = 180f, FAST = 360f;
-    private static final float SPIN_TAU = 1.6f;
+@EventBusSubscriber(modid = "uranium", value = Dist.CLIENT)
+public final class UraniumWindTurbineRenderer implements BlockEntityRenderer<BlockEntity, UraniumWindTurbineRenderer.State> {
+    static final class State extends BlockEntityRenderState { String id = ""; int turn, light; float angle; }
 
-    private static final class Spin {
-        float angle, speed;
-        double lastT = Double.NaN;
-    }
-
-    private static final Map<WindturbineBlockEntity, Spin> SPINS = new WeakHashMap<>();
-
-    private final Modeleolienne model;
-    private final float eliceBaseZ;
-
-    public UraniumWindTurbineRenderer(BlockEntityRendererProvider.Context context) {
-        this.model = new Modeleolienne(context.bakeLayer(Modeleolienne.LAYER_LOCATION));
-        this.model.root().getAllParts().forEach(ModelPart::resetPose);
-        this.eliceBaseZ = this.model.elice.zRot;
-    }
+    /** angle, vitesse (degres par tick), dernier instant, prochaine lecture du vent, vitesse voulue. */
+    private static final Map<BlockEntity, double[]> SPIN = new WeakHashMap<>();
+    /** Bascule la plus forte du panneau : au-dela, il toucherait son pied. */
+    private static final float TILT = 45;
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void register(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(UraniumModBlockEntities.WINDTURBINE.get(), UraniumWindTurbineRenderer::new);
+    public static void register(EntityRenderersEvent.RegisterRenderers e) {
+        e.registerBlockEntityRenderer(UraniumModBlockEntities.WINDTURBINE.get(), c -> cast(new UraniumWindTurbineRenderer()));
+        e.registerBlockEntityRenderer(UraniumModBlockEntities.SOLARPANEL.get(), c -> cast(new UraniumWindTurbineRenderer()));
+        e.registerBlockEntityRenderer(UraniumWind.TYPE, c -> cast(new UraniumWindTurbineRenderer()));
     }
+    @SuppressWarnings("unchecked")
+    private static <T extends BlockEntity> BlockEntityRenderer<T, State> cast(UraniumWindTurbineRenderer r) { return (BlockEntityRenderer<T, State>) (BlockEntityRenderer<?, ?>) r; }
+
+    @Override public State createRenderState() { return new State(); }
 
     @Override
-    public State createRenderState() {
-        return new State();
-    }
-
-    private static float targetSpeed(Level level, BlockPos pos) {
-        int x = pos.getX(), y = pos.getY(), z = pos.getZ();
-        if (WindturbineConditionDeLectureFastProcedure.execute(level, x, y, z)) return FAST;
-        if (WindturbineConditionDeLectureMediumProcedure.execute(level, x, y, z)) return MEDIUM;
-        return SLOW;
-    }
-
-    @Override
-    public void extractRenderState(WindturbineBlockEntity be, State state, float partialTicks, Vec3 cameraPosition,
-                                   ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
-        BlockEntityRenderState.extractBase(be, state, breakProgress);
-        state.blockState = be.getBlockState();
-        Level level = be.getLevel();
-        Spin spin = SPINS.computeIfAbsent(be, k -> new Spin());
-        if (level != null) {
-            double t = level.getGameTime() + partialTicks;
-            float dt = Double.isNaN(spin.lastT) ? 0f : (float) Math.max(0.0, Math.min(0.25, (t - spin.lastT) / 20.0));
-            spin.lastT = t;
-            float target = targetSpeed(level, be.getBlockPos());
-            float k = 1f - (float) Math.exp(-dt / SPIN_TAU);
-            spin.speed += (target - spin.speed) * k;
-            spin.angle = (spin.angle + spin.speed * dt) % 360f;
-        }
-        state.angleDeg = spin.angle;
-    }
-
-    @Override
-    public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
-        poseStack.pushPose();
-        poseStack.scale(-1, -1, 1);
-        poseStack.translate(-0.5, -0.5, 0.5);
-        BlockState bs = state.blockState;
-        Direction facing = bs != null && bs.hasProperty(WindturbineBlock.FACING) ? bs.getValue(WindturbineBlock.FACING) : Direction.NORTH;
-        switch (facing) {
-            case EAST -> poseStack.mulPose(Axis.YP.rotationDegrees(90));
-            case WEST -> poseStack.mulPose(Axis.YP.rotationDegrees(-90));
-            case SOUTH -> poseStack.mulPose(Axis.YP.rotationDegrees(180));
-            default -> { }
-        }
-        poseStack.translate(0, -1, 0);
-        model.root().getAllParts().forEach(ModelPart::resetPose);
-        // Meme sens que l'animation Blockbench d'origine (rotation Z negative).
-        model.elice.zRot = eliceBaseZ - (float) Math.toRadians(state.angleDeg);
-        collector.submitModel(model, state.entityState, poseStack, RenderTypes.entityCutout(TEXTURE), state.lightCoords,
-                OverlayTexture.NO_OVERLAY, 0, null);
-        poseStack.popPose();
-    }
-
-    // Boite de rendu = tout le modele (~3 blocs autour de l'axe, ~7 de haut) : plus de disparition en levant la tete.
-    @Override
-    public AABB getRenderBoundingBox(WindturbineBlockEntity be) {
+    public void extractRenderState(BlockEntity be, State s, float part, Vec3 cam, ModelFeatureRenderer.@Nullable CrumblingOverlay crack) {
+        BlockEntityRenderState.extractBase(be, s, crack);
+        Level l = be.getLevel();
+        s.id = UraniumReactor.path(be.getBlockState());
+        if (l == null) { s.id = ""; return; }
         BlockPos p = be.getBlockPos();
-        return new AABB(p.getX() - 4, p.getY() - 1, p.getZ() - 4, p.getX() + 5, p.getY() + 8, p.getZ() + 5);
+        s.turn = UraniumStructures.turn(UraniumReactor.facing(be.getBlockState()));
+        s.light = LevelRenderer.getLightCoords(l, s.id.equals(UraniumWind.ROTOR) ? p.above() : p);
+        if (s.id.equals(UraniumWind.BASE)) return;
+        double t = l.getGameTime() % 720000 + part;
+        double[] q = SPIN.computeIfAbsent(be, k -> new double[]{s.id.equals(UraniumWind.ROTOR) ? Math.floorMod(p.hashCode(), 120) : 0, 0, t, 0, 0});
+        double dt = Mth.clamp(t - q[2], 0, 10);
+        q[2] = t;
+        if (s.id.equals(UraniumWind.ROTOR)) {
+            if (t >= q[3] || t < q[3] - 40) {
+                q[3] = t + 20;
+                BlockPos b = UraniumWind.base(l, p);
+                q[4] = b != null && UraniumWind.tower(l, b).runs() ? 1.2 + 0.36 * UraniumWind.gust(l, p) : 0;
+            }
+            q[1] += (q[4] - q[1]) * (1 - Math.exp(-dt / 32));
+            q[0] = (q[0] + q[1] * dt) % 360;
+        } else {
+            float sun = Mth.wrapDegrees(l.environmentAttributes().getValue(EnvironmentAttributes.SUN_ANGLE, p));
+            double want = Math.abs(sun) > 95 ? 0 : Mth.clamp(sun, -TILT, TILT);
+            q[0] = q[1] == 0 ? want : q[0] + (want - q[0]) * (1 - Math.exp(-dt / 40)); // q[1] : premier passage
+            q[1] = 1;
+        }
+        s.angle = (float) q[0];
     }
 
     @Override
-    public boolean shouldRenderOffScreen() {
+    public void submit(State s, PoseStack ps, SubmitNodeCollector out, @Nullable CameraRenderState cam) {
+        if (s.id.isEmpty()) return;
+        ps.pushPose();
+        ps.translate(0.5, 0.5, 0.5);
+        switch (s.id) {
+            case UraniumWind.BASE -> { ps.mulPose(Axis.YP.rotationDegrees(-90 * s.turn)); draw(ps, out, "wind_turbine", "base", s.light); }
+            case UraniumWind.ROTOR -> {
+                ps.mulPose(Axis.YP.rotationDegrees(-90 * s.turn));
+                ps.translate(0, 11 / 16.0, 0); // le bas du cou touche le mat
+                draw(ps, out, "wind_turbine", "nacelle", s.light);
+                ps.mulPose(Axis.ZP.rotationDegrees(-s.angle));
+                draw(ps, out, "wind_turbine", "blades", s.light);
+            }
+            default -> {
+                ps.pushPose();
+                ps.mulPose(Axis.YP.rotationDegrees(-90 * s.turn));
+                draw(ps, out, "solar_panel", "", s.light);
+                ps.popPose();
+                ps.translate(0, 5.6 / 16, 0);
+                ps.mulPose(Axis.ZP.rotationDegrees(s.angle)); // a midi : a plat ; le matin vers l'est, le soir vers l'ouest
+                draw(ps, out, "solar_panel", "panel", s.light);
+            }
+        }
+        ps.popPose();
+    }
+
+    /** Pour les guides (UraniumPonderPip) : ps au coin du bloc ; faux si ce bloc n'est pas dessine ici. */
+    static boolean preview(String id, PoseStack ps, SubmitNodeCollector out) {
+        if (!id.equals(UraniumWind.BASE) && !id.equals(UraniumWind.ROTOR) && !id.equals("solarpanel")) return false;
+        State s = new State();
+        s.id = id;
+        s.light = 0xF000F0;
+        double t = System.nanoTime() / 5e7 % 72000;
+        s.angle = id.equals("solarpanel") ? 28 * Mth.sin((float) t * 0.03f) : (float) (t * 5 % 360);
+        new UraniumWindTurbineRenderer().submit(s, ps, out, null);
         return true;
     }
 
-    @Override
-    public int getViewDistance() {
-        return 128;
+    /** part vide : la case du milieu du modele. */
+    private static void draw(PoseStack ps, SubmitNodeCollector out, String model, String part, int light) {
+        Mesh m = UraniumStructures.Client.mesh(model);
+        int[] a = part.isEmpty() ? m.cells().get(new UraniumStructures.Cell(0, 0, 0)) : m.parts().get(part);
+        if (a != null) out.submitCustomGeometry(ps, RenderTypes.entityCutout(UraniumStructures.Client.Draw.TEX), (p, v) -> UraniumStructures.Client.Draw.emit(p, v, a, m.size(), m.high(), 0, 0, 0, -1, light, false));
     }
 
-    public static class State extends BlockEntityRenderState {
-        final LivingEntityRenderState entityState = new LivingEntityRenderState();
-        @Nullable BlockState blockState;
-        float angleDeg;
+    @Override
+    public AABB getRenderBoundingBox(BlockEntity be) {
+        AABB b = new AABB(be.getBlockPos());
+        return UraniumReactor.path(be.getBlockState()).equals(UraniumWind.ROTOR) ? b.inflate(6) : b.inflate(0.3);
     }
+    @Override public boolean shouldRenderOffScreen() { return true; } // sinon, un panneau charge avec sa zone restait parfois invisible jusqu'au prochain changement
+    @Override public int getViewDistance() { return 160; }
 }

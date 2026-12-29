@@ -54,7 +54,9 @@ public final class UraniumFactory {
     /** Accelerateur : n de « in » (et m de « add ») -> count de « out », en « ticks » a BEAM_FE par tick. */
     record Shot(String in, int n, String add, int m, String out, int count, int ticks) {}
     static final List<Shot> BEAMS = List.of(
-            new Shot("minecraft:coal_block", 4, "", 0, "minecraft:diamond", 4, 400),
+            new Shot("uranium:spentfuelrod", 2, "", 0, "uranium:fuelrod", 2, 400), // les neutrons rendent sa force a un barreau use
+            new Shot("uranium:fissionwaste", 8, "", 0, "uranium:enricheduranium", 2, 500),
+            new Shot("uranium:high_voltage_wire", 8, "uranium:bismuthingot", 1, "uranium:superconducting_wire", 8, 600),
             new Shot("uranium:thoriumingot", 2, "", 0, "uranium:enricheduranium", 2, 500),
             new Shot("uranium:lingotdeplomb", 8, "uranium:thoriumingot", 1, "uranium:radiumingot", 1, 700),
             new Shot("uranium:bismuthingot", 4, "", 0, "uranium:poloniumingot", 1, 800),
@@ -201,6 +203,48 @@ public final class UraniumFactory {
                 if (now % 10 == 0) { BlockPos h = UraniumReactor.part(c, f, 2, Mth.floor(now / 10 % 3) * 2 - 2, 0); UraniumVfx.fx(l, "machine/" + k.id, Vec3.atCenterOf(h).add(0, 0.05, 0)); }
             }
         }
+    }
+
+    // ================================================================== ce que chaque machine sait faire, pour l'ecran
+    /** out vide : la machine rend de l'energie. fe : par tick. */
+    record Show(List<ItemStack> in, ItemStack out, int ticks, int fe, String note) {
+        List<net.minecraft.network.chat.Component> tip() {
+            List<net.minecraft.network.chat.Component> o = new ArrayList<>();
+            for (ItemStack s : in) o.add(net.minecraft.network.chat.Component.literal(s.getCount() + " x ").append(s.getHoverName()).withStyle(net.minecraft.ChatFormatting.GRAY));
+            if (!out.isEmpty()) o.add(net.minecraft.network.chat.Component.literal("= " + out.getCount() + " x ").append(out.getHoverName()).withStyle(net.minecraft.ChatFormatting.GOLD));
+            o.add(net.minecraft.network.chat.Component.literal(ticks / 20 + " s, " + (fe < 0 ? "gives " : "uses ") + UraniumWires.num(Math.abs(fe)) + " FE/t").withStyle(net.minecraft.ChatFormatting.AQUA));
+            if (!note.isEmpty()) o.add(net.minecraft.network.chat.Component.literal(note).withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+            return o;
+        }
+    }
+    private static Show show(String a, int n, String b, int m, String out, int count, int ticks, int fe, String note) { return new Show(m > 0 ? List.of(of(a, n), of(b, m)) : List.of(of(a, n)), out.isEmpty() ? ItemStack.EMPTY : of(out, count), ticks, fe, note); }
+
+    static List<Show> shows(UraniumMultiblocks.Kind k) {
+        List<Show> o = new ArrayList<>();
+        switch (k) {
+            case ACCELERATOR -> { for (Shot s : BEAMS) o.add(show(s.in, s.n, s.add, s.m, s.out, s.count, s.ticks, BEAM_FE, "")); }
+            case ORE -> { for (Ore r : ORES) o.add(show(r.in, 1, "", 0, r.out, r.count, ORE_TICKS, ORE_FE, "Up to " + ORE_BATCH + " at once.")); }
+            case REFINERY -> { for (Oil r : OILS) { ItemStack[] a = oil(r, false), b = oil(r, true); o.add(new Show(List.of(of(r.in, 4)), a[0], OIL_TICKS, OIL_FE, extra(a))); o.add(new Show(List.of(of(r.in, 4), of(CATALYST, 1)), b[0], OIL_TICKS, OIL_FE, extra(b))); } }
+            case FOUNDRY -> { for (UraniumMultiblocks.Smelt s : UraniumMultiblocks.SMELTS) o.add(show(s.in(), s.n(), s.add(), s.m(), s.out(), s.count(), s.ticks(), s.fe(), "")); }
+            case CASCADE -> o.add(show("uranium:uraniumhexafluoride", 1, "", 0, "uranium:enricheduranium", 1, UraniumMultiblocks.CASCADE_TICKS, UraniumMultiblocks.CASCADE_FE, Math.round(100 * UraniumMultiblocks.CASCADE_CHANCE) + "% chance, plus 1 depleted uranium each time."));
+            case VAULT -> UraniumMultiblocks.FUELS.forEach((id, u) -> o.add(show("uranium:" + id, 1, "", 0, "", 0, u.ticks(), -u.fe(), "Leaves " + u.count() + " x " + of("uranium:" + u.ash(), 1).getHoverName().getString() + ".")));
+            case FUSION -> o.add(show("uranium:plutoniumingot", 1, "", 0, "", 0, UraniumMultiblocks.FU_BURN, -UraniumMultiblocks.FU_FE, "Lights up with " + UraniumWires.num(UraniumMultiblocks.FU_IGNITE) + " FE first."));
+            default -> { }
+        }
+        return o;
+    }
+    private static String extra(ItemStack[] a) { StringBuilder s = new StringBuilder(); for (int i = 1; i < a.length; i++) if (!a[i].isEmpty()) s.append(s.isEmpty() ? "Also " : ", ").append(a[i].getCount()).append(" x ").append(a[i].getHoverName().getString()); return s.isEmpty() ? "" : s + "."; }
+
+    /** Mode d'emploi, sur le bouton « ? ». */
+    static String how(UraniumMultiblocks.Kind k) {
+        return "Click: show or hide the list.\n" + switch (k) {
+            case ACCELERATOR -> "1. Link its energy port with high voltage wire: it draws 20,000 FE/t at 2,400 V, about 84 A.\n2. Put the matter in the left slots.\n3. The beam starts by itself. If the power drops, it waits and loses nothing.";
+            case ORE -> "Ores in the left slots, 300 FE/t at 2,400 V. Hoppers work on any side.";
+            case REFINERY -> "Oil sand or bitumen on the left, a catalyst if you have one. 400 FE/t at 2,400 V.";
+            case FUSION -> "1. Plutonium ingots in the slot.\n2. 4,000,000 FE at 2,400 V on the energy port to light it.\n3. Water: a coolant pipe or a pump against any side, or a water bucket in hand and right-click. Two condensers with water keep it cold for good.\n4. High voltage wire on the power port.";
+            case VAULT -> "Spent fuel and waste give a weak, steady current. High voltage wire on the power port.";
+            default -> "Ingredients on the left, 2,400 V on the energy port.";
+        };
     }
 
     /** Ce que la recette choisie demande, pour l'infobulle. */

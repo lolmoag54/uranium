@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "gate_frame",
+        "particle": "gate_frame"
+      }
+    }
+  }
+}

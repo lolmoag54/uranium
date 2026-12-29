@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "uranium:shrine_orlogar",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 24,
+    "separation": 10,
+    "salt": 1929146657,
+    "exclusion_zone": {
+      "other_set": "uranium:shrine_bakel",
+      "chunk_count": 4
+    }
+  }
+}

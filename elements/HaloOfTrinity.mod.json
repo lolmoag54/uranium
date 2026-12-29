@@ -31,9 +31,9 @@
     "attackSpeed": 1.2,
     "specialInformation": {
       "fixedValue": [
-        "Right click: rise to the Empyrean,",
-        "with everyone standing around you.",
-        "Right click again to come back."
+        "Right click in the Wasteland: shows the way to the First Dawn.",
+        "Set it on the altar there to rise, with everyone standing around you.",
+        "Right click in the Empyrean to come back."
       ]
     },
     "glowCondition": {

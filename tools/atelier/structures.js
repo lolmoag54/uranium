@@ -462,8 +462,73 @@ function arms() {
   return m;
 }
 
+// ------------------------------------------------------------------ 2026-12-29 au soir : porte du Wasteland, eolienne, panneau solaire
+/** La porte : 7 de large, 8 de haut, un anneau dans un cadre de plomb. Centre du modele : le milieu, deux blocs au-dessus du pupitre. Passage : x -40..40, y -24..56. */
+function gate() {
+  const m = new Model('wasteland_gate', 56); m.max = [5, 5, 2];
+  const lead = M.paint('#5a616c', .32), lead2 = M.paint('#434954', .36), acid = M.glow('#a8ff3a'), acid2 = M.glow('#e6ff8a'), GL = { soft: 1, light: 15 }, Y = 16;
+  // seuil, marches devant et derriere (la case du pupitre reste au pupitre)
+  m.b(-60, -56, -11, 120, 16, 22, lead2, { faces: { up: lead } }); for (const s of [-1, 1]) m.b(s > 0 ? 8 : -56, -40, -8, 48, 15, 16, lead).b(s > 0 ? 8 : -56, -25, -8.4, 48, 1, 16.8, M.hazard);
+  for (const s of [-1, 1]) m.turned(['y', s > 0 ? 0 : 180], () => m.b(-40, -40, -24, 80, 8, 16, lead2, { faces: { up: M.grate } }).b(-40, -32.6, -24.4, 80, .8, 1, acid, GL).b(-34, -40, -40, 68, 3, 16, lead2, { faces: { up: M.grate } }));
+  // cadre carre
+  for (const s of [-1, 1]) { m.b(s > 0 ? 42 : -56, -40, -8, 14, 98, 16, lead).b(s > 0 ? 40 : -58, -40, -10, 18, 7, 20, iron2).b(s > 0 ? 40 : -58, 46, -10, 18, 7, 20, iron2);
+    for (const z of [-1, 1]) for (const y of [-24, -4, 16, 36]) m.b(s * 49 - 4, y, z * 8.4 - .8, 8, 12, 1.6, y === 16 ? M.vent : lead2, { soft: 1 }); }
+  m.b(-56, 58, -8, 112, 14, 16, lead).b(-58, 70, -10, 116, 3, 20, iron2);
+  // l'anneau : 24 segments ; un sur trois porte une bobine de cuivre
+  for (let i = 0; i < 24; i++) m.turned(['z', i * 15, [0, Y, 0]], () => { m.b(-6.2, Y + 40, -7, 12.4, 6, 14, i % 3 ? iron : copper, { same: 1 }).b(-6, Y + 39.2, -5, 12, 1, 10, dark, { same: 1, soft: 1 }); if (i % 3 === 0) m.b(-4, Y + 41, -9.4, 8, 5, 18.8, winding, { soft: 1, same: 1 }); else for (const z of [-1, 1]) m.b(-3, Y + 42, z * 7.3 - .4, 6, 2, .8, acid, { ...GL, same: 1 }); });
+  // goussets dans les quatre coins, entre l'anneau et le cadre
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) { m.b(sx > 0 ? 28 : -42, sy > 0 ? 44 : -24, -6, 14, 14, 12, lead2).b(sx > 0 ? 34 : -42, sy > 0 ? 36 : -10, -6, 8, 8, 12, lead2).c(sx * 36, sy > 0 ? 50 : -20, 0, 6, 6, 15, M.brass, { soft: 1 }); }
+  // fronton : le trefle dans un disque, et deux gyrophares
+  const tre = (x, y, w, h, s) => { const u = x - w / 2 + .5, v = y - h / 2 + .5, r = Math.hypot(u, v), a = (Math.atan2(v, u) * 180 / Math.PI + 450) % 120; return r > w / 2 - 1 ? [...hex('#22252a'), 0] : r < w * .09 || r > w * .15 && r < w * .42 && a > 30 && a < 90 ? [...hex('#1a1c20'), 0] : [...hex('#ffc42e'), .85]; };
+  m.b(-13, 64, -11.4, 26, 26, 22.8, lead2).b(-11, 66, -12, 22, 22, 24, dark, { faces: { north: tre, south: tre } }); for (const s of [-1, 1]) { m.b(s * 26 - 6, 73, -5, 12, 4, 10, iron).c(s * 26, 77, 0, 6, 6, 6, M.glow('#ff8a2a'), GL).c(s * 26, 83, 0, 7, 1, 7, dark, { soft: 1 }); }
+  // contreforts et tuyaux sur les cotes
+  for (const s of [-1, 1]) { m.b(s > 0 ? 56 : -72, -56, -7, 16, 40, 14, iron2, { faces: { up: M.hazard } }).b(s > 0 ? 56 : -66, -16, -5, 10, 26, 10, iron2).b(s > 0 ? 56 : -61, 10, -3, 5, 30, 6, dark); for (const z of [-1, 1]) m.b(s * 64 - 1.4, -16, z * 9 - 1.4, 2.8, 70, 2.8, copper, { soft: 1 }).b(s > 0 ? 56 : -65.4, 52, z * 9 - 1.4, 9.4, 2.8, 2.8, copper, { soft: 1 }); m.b(s * 64 - 5, -44, -7.8, 10, 14, .8, screen, GL).b(s * 64 - 5, -44, 7, 10, 14, .8, screen, GL); }
+  // pieces mobiles : l'anneau denté qui tourne, son jumeau a contresens, et les griffes qui s'ecartent a l'ouverture
+  m.part('ring0', () => { for (let i = 0; i < 24; i++) m.turned(['z', i * 15], () => { m.b(-5.6, 35.4, -3, 11.2, 3.2, 6, i % 2 ? M.steel : M.gun, { same: 1 }); if (i % 4 === 0) m.b(-2, 33.6, -3.6, 4, 5, 7.2, acid, { light: 15, same: 1 }); }); });
+  m.part('ring1', () => { for (let i = 0; i < 12; i++) m.turned(['z', i * 30], () => m.b(-3, 38, -9.6, 6, 2, 3, M.brass, { same: 1 }).b(-3, 38, 6.6, 6, 2, 3, M.brass, { same: 1 }).b(-1, 36.4, -9.2, 2, 2, 2, acid2, { light: 15, same: 1 }).b(-1, 36.4, 7.2, 2, 2, 2, acid2, { light: 15, same: 1 })); });
+  m.part('claw', () => m.b(-5, 24, -4.6, 10, 14, 9.2, iron2).b(-3.4, 16, -3.4, 6.8, 9, 6.8, M.steel).b(-1.6, 11, -1.6, 3.2, 6, 3.2, copper).b(-2.4, 26, -5.2, 4.8, 8, 10.4, acid, { light: 15 }));
+  return m;
+}
+/** L'eolienne : socle (dessine dans son bloc), et tete a l'echelle du vrai ; le moyeu est a l'origine, l'axe vers le nord. */
+function wind() {
+  const m = new Model('wind_turbine', 16); m.max = [0, 0, 0];
+  const white = M.paint('#e4e8eb', .09), pale = M.paint('#c9d0d6', .12), red = M.paint('#cf4a32', .1), conc = M.paint('#8d9196', .16);
+  m.part('base', () => { m.c(0, -8, 0, 16, 3, 16, conc).four(() => m.b(-7.4, -5, -7.4, 3, 1.4, 3, M.gun)).c(0, -5, 0, 12, 4, 12, white, { faces: { up: pale } }).c(0, -1, 0, 10, 5, 10, white).c(0, 4, 0, 8.8, 4, 8.8, pale); m.b(-2.6, -5, -6.6, 5.2, 7, .8, M.gun).b(-1.8, -1.4, -6.9, 3.6, 2, .4, screen).b(1.2, -4, -6.9, .6, 1.4, .4, M.brass).b(5.4, -4.6, -3, 1.4, 5, 6, M.vent); });
+  m.part('nacelle', () => {
+    m.c(0, -19, 0, 7, 11, 7, white).c(0, -8.6, 0, 9.4, 2, 9.4, M.gun); // le cou, sur le mat
+    m.b(-6.5, -6.6, -9, 13, 13, 30, white).b(-5.4, -7.6, -7, 10.8, 1, 26, pale).b(-5.4, 6.4, -7, 10.8, 1.4, 26, white).b(-7.4, -4.6, -5, 1, 9, 22, white).b(6.4, -4.6, -5, 1, 9, 22, white).b(-5, -5, 21, 10, 10, 5, pale).b(-3.4, -3.4, 26, 6.8, 6.8, 1.4, M.vent);
+    m.b(-6.7, -1.2, -8, 13.4, 2, 28, red); for (const s of [-1, 1]) m.b(s * 7 - .6, 1.8, 4, 1.2, 2.4, 9, M.vent);
+    m.b(-3, 7.8, 8, 6, 2, 8, M.gun).b(-.5, 9.8, 17, 1, 8, 1, M.gun).b(-3.4, 16, 16.9, 6.8, .7, 1.2, M.gun).c(0, 9.8, 11.4, 2.4, 2.4, 2.4, M.glow('#ff4a3a'), { light: 15 });
+    for (const x of [-1, 1]) m.c(x * 3.2, 16.6, 17.5, 1.8, 1.8, 1.8, M.steel);
+  });
+  m.part('blades', () => {
+    m.c(0, -4.6, -13.4, 9.2, 9.2, 8, white).c(0, -3.4, -18.4, 6.8, 6.8, 3, red).c(0, -2, -20.6, 4, 4, 2.4, red);
+    for (let i = 0; i < 3; i++) m.turned(['z', i * 120], () => { m.b(-2.2, 3, -15.4, 4.4, 5, 4.4, M.gun);
+      const S = 9, L = 62; for (let k = 0; k < S; k++) { const q = k / S, w = (k === 0 ? 5.4 : 9.4 - 7 * q ** .8), th = 2.4 - 1.7 * q, y0 = 7 + q * L; m.b(-w * .34, y0, -13.2 - th / 2 - q * 1.6, w, L / S + .15, th, k === S - 1 ? red : k === S - 3 ? red : white, { rot: ['y', 26 - 22 * q, [0, y0, -13.2]], same: 1 }); } });
+  });
+  return m;
+}
+/** Panneau solaire : le pied est dans le bloc, le panneau suit le soleil. */
+function solar() {
+  const m = new Model('solar_panel', 16); m.max = [0, 0, 0];
+  const cell = (x, y, w, h, s) => { const px = Math.floor(x * 6 / w), py = Math.floor(y * 4 / h), fx = x * 6 / w - px, fy = y * 4 / h - py, line = fx < .09 || fy < .1, bus = Math.abs(fx - .36) < .05 || Math.abs(fx - .7) < .05, k = .75 + .5 * vn((x + y * .6) / 7, (y - x * .4) / 9, s) + .12 * h2(px, py, s); return line ? [...hex('#c6d2dc'), 0] : bus ? [...hex('#7f97b8'), 0] : [...mul(mix(hex('#0d2a63'), hex('#2f6fd0'), clamp((x + y) / (w + h) * .8 + .1 * (px + py) % 2)), k), .12]; };
+  const frame = M.paint('#c4ccd3', .1), arm = M.paint('#8a939b', .16);
+  m.b(-7, -8, -7, 14, 1.6, 14, M.gun, { faces: { up: M.paint('#4a5058', .2) } }).c(0, -6.4, 0, 7, 2.4, 7, arm).c(0, -4, 0, 3.4, 6.6, 3.4, M.steel).b(-5.6, -6.4, -6.4, 4, 4, 2.4, M.paint('#d8a02e', .15)).b(-4.8, -4.6, -6.7, 2.4, 1.4, .4, M.glow('#7bff6a'), { soft: 1, light: 12 }).b(3, -6.4, 3, 2.6, 5, 2.6, M.gun);
+  for (const [x, z] of [[-6, -6], [6, -6], [-6, 6], [6, 6]]) m.c(x, -6.6, z, 1.4, .8, 1.4, M.brass, { soft: 1 }); m.b(-2.6, 1.6, -4, 5.2, 2.4, 8, arm);
+  m.part('panel', () => { m.b(-8.6, 0, -7.8, 17.2, 1, 15.6, frame, { faces: { up: cell, down: M.paint('#3a4048', .2) } }); for (const s of [-1, 1]) m.b(-9, -.3, s * 7.8 - .5, 18, 1.8, 1, frame).b(s * 8.7 - .5, -.3, -8.3, 1, 1.8, 16.6, frame).b(-8, -1, s * 3.6 - .5, 16, 1, 1, M.steel); m.b(-1.4, -1.8, -4.6, 2.8, 1.8, 9.2, M.gun).b(5.6, -1.2, -1.4, 2.4, 1.2, 2.8, M.gun); });
+  return m;
+}
+{ // le tourbillon : deux disques peints, qui tournent l'un contre l'autre
+  const S = 256, a = new Img(S, S), b = new Img(S, S);
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const u = (x + .5) / S * 2 - 1, v = (y + .5) / S * 2 - 1, r = Math.hypot(u, v), g = Math.atan2(v, u); if (r >= 1) continue;
+    const swirl = g * 3 / 6.283 + Math.log(r + .06) * 1.15, arm = .5 + .5 * Math.cos(swirl * 6.283), n = fbm(Math.cos(g) * r * 5 + 9, Math.sin(g) * r * 5 + 9, 3), k = clamp(arm * .75 + n * .7 - .25), core = clamp(1 - r * 2.6), rim = clamp((r - .82) * 5.5);
+    const c = mix(mix(hex('#163c10'), hex('#7ee026'), clamp(k * 1.25)), hex('#e8ff8a'), clamp(k * k * 1.3 - .4 + rim * .7)); a.set(x, y, [...mix(c, [252, 255, 232], core * core), 255]);
+    const s2 = g * 5 / 6.283 - Math.log(r + .1) * 1.6, w = Math.pow(.5 + .5 * Math.cos(s2 * 6.283), 7) * clamp(1.15 - r) * clamp(r * 5) * (.4 + n); b.set(x, y, [...mix(hex('#ffb52e'), [255, 250, 210], clamp(w * 1.1 - .3)), Math.round(255 * clamp(w * 1.35))]); }
+  a.save(mc.abs(`${A}textures/entity/gate_vortex.png`)); b.save(mc.abs(`${A}textures/entity/gate_vortex_glow.png`));
+}
+
 // ================================================================== ecriture
-const ALL = [core1(), core2(), core3(), fusion(), fission(), pylon('uplink_pylon', true), pylon('downlink_pylon', false), orePlant(), refinery(), accelerator(), arms()], DONE = ALL.map(m => ({ m, still: m.quads(m.boxes, true), parts: Object.fromEntries(Object.entries(m.parts).map(([k, l]) => [k, m.quads(l, false)])) }));
+const ALL = [core1(), core2(), core3(), fusion(), fission(), pylon('uplink_pylon', true), pylon('downlink_pylon', false), orePlant(), refinery(), accelerator(), arms(), gate(), wind(), solar()], DONE = ALL.map(m => ({ m, still: m.quads(m.boxes, true), parts: Object.fromEntries(Object.entries(m.parts).map(([k, l]) => [k, m.quads(l, false)])) }));
 SOLID.pack([38, 40, 44, 255]); GLASS.pack([0, 0, 0, 0]);
 SOLID.im.save(mc.abs(`${A}textures/block/structures.png`)); GLASS.im.save(mc.abs(`${A}textures/block/structures_glass.png`));
 const uvs = q => { const { x, y, w, h } = q.f; return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]]; }, i10 = v => Math.round(v * 100);

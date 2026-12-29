@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/gate_frame",
+  "textures": {
+    "0": "uranium:block/gate_frame",
+    "all": "uranium:block/gate_frame",
+    "particle": "uranium:block/gate_frame"
+  }
+}

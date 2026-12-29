@@ -1,6 +1,135 @@
 {
   "mod_elements": [
     {
+      "name": "ShrineUriel",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "shrine_uriel",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/template_pool/shrine_uriel.json",
+          "src/main/resources/data/uranium/worldgen/structure_set/shrine_uriel.json",
+          "src/main/resources/data/uranium/worldgen/structure/shrine_uriel.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/structures"
+    },
+    {
+      "name": "ShrineVesper",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "shrine_vesper",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/template_pool/shrine_vesper.json",
+          "src/main/resources/data/uranium/worldgen/structure_set/shrine_vesper.json",
+          "src/main/resources/data/uranium/worldgen/structure/shrine_vesper.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/structures"
+    },
+    {
+      "name": "ShrineOrlogar",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "shrine_orlogar",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/template_pool/shrine_orlogar.json",
+          "src/main/resources/data/uranium/worldgen/structure_set/shrine_orlogar.json",
+          "src/main/resources/data/uranium/worldgen/structure/shrine_orlogar.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/structures"
+    },
+    {
+      "name": "ShrineBakel",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "shrine_bakel",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/template_pool/shrine_bakel.json",
+          "src/main/resources/data/uranium/worldgen/structure_set/shrine_bakel.json",
+          "src/main/resources/data/uranium/worldgen/structure/shrine_bakel.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/structures"
+    },
+    {
+      "name": "ShrineVaelkor",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "shrine_vaelkor",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/template_pool/shrine_vaelkor.json",
+          "src/main/resources/data/uranium/worldgen/structure_set/shrine_vaelkor.json",
+          "src/main/resources/data/uranium/worldgen/structure/shrine_vaelkor.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/structures"
+    },
+    {
+      "name": "ShrineDonar",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "shrine_donar",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/template_pool/shrine_donar.json",
+          "src/main/resources/data/uranium/worldgen/structure_set/shrine_donar.json",
+          "src/main/resources/data/uranium/worldgen/structure/shrine_donar.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/structures"
+    },
+    {
+      "name": "UraniumWind",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_wind",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumWind.java"
+        ]
+      },
+      "path": "~/energy"
+    },
+    {
+      "name": "UraniumGate",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_gate",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumGate.java"
+        ]
+      },
+      "path": "~/energy"
+    },
+    {
+      "name": "UraniumShrines",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_shrines",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumShrines.java"
+        ]
+      },
+      "path": "~/energy"
+    },
+    {
       "name": "UraniumWiresClient",
       "type": "code",
       "compiles": true,
@@ -28142,7 +28271,7 @@
       "item.uranium.poissonchatte_spawn_egg": "mutaded catfish Spawn Egg",
       "item.uranium.cruched_rawuranium": "Cruched Rawuranium",
       "biome.uranium.sulfuricwasteland": "Sulfuricwasteland",
-      "item.uranium.radioactivewasteland": "Radioactivewasteland Portal Igniter",
+      "item.uranium.radioactivewasteland": "Wasteland Igniter",
       "advancements.letthesunshine.title": "Let the sun shine",
       "advancements.letthesunshine.descr": " place a solar panel",
       "advancements.beginrenewableenergie.title": "Begin renewable energy",
@@ -28598,14 +28727,14 @@
       "item.uranium.vaelkor_greatsword": "Vaelkor\u0027s Greatsword",
       "item.uranium.vaelkor_greatsword.description_0": "Right click: corium wave (4 s cooldown)",
       "item.uranium.fusion_beacon": "Fusion Beacon",
-      "item.uranium.fusion_beacon.description_0": "Use to leave for Donar\u0027s torus, with everyone in the circle.",
+      "item.uranium.fusion_beacon.description_0": "Right click in the Wasteland: shows the way to the Broken Torus. Set it on the altar there to face Donar.",
       "advancements.adv_vaelkor.title": "Meltdown Contained",
       "advancements.adv_vaelkor.descr": "Defeat Vaelkor and take his greatsword",
       "advancements.adv_meltdown_sigil.title": "Bad Idea",
       "advancements.adv_meltdown_sigil.descr": "Craft a meltdown sigil",
       "item.uranium.meltdown_sigil": "Meltdown Sigil",
       "item.uranium.meltdown_sigil.description_1": "Bring armor, food and room to dodge.",
-      "item.uranium.meltdown_sigil.description_0": "Use to leave for Vaelkor\u0027s vault, with everyone in the circle.",
+      "item.uranium.meltdown_sigil.description_0": "Right click in the Wasteland: shows the way to the Molten Bastion. Set it on the altar there to face Vaelkor.",
       "block.uranium.critical_assembly": "Critical Assembly",
       "item.uranium.radiumingot": "Radiumingot",
       "item.uranium.isolatedradiumingot": "Isolatedradiumingot",
@@ -28617,7 +28746,7 @@
       "item.uranium.sleeping_core": "Sleeping Core",
       "item.uranium.critical_assembly": "Critical Assembly",
       "block.uranium.critical_assembly.description_0": "Found in the Wasteland, in the gate to Ground Zero. It cannot be crafted.",
-      "block.uranium.critical_assembly.description_1": "Right click with a Plutonium core to arm it, then again to leave. Free to retry until Rufus falls.",
+      "block.uranium.critical_assembly.description_1": "Right click with a Beryllium Half Sphere to arm it, then again to leave. Free to retry until Rufus falls.",
       "entity.uranium.demon_core": "Rufus, the Demon Core",
       "item.uranium.demon_core_spawn_egg": "Rufus, the Demon Core Spawn Egg",
       "advancements.adv_rufus.descr": "Defeat Rufus, the Demon Core",
@@ -28669,7 +28798,7 @@
       "item.uranium.stopped_watch": "Stopped Watch",
       "enchantment.uranium.cherenkov_stride": "Cherenkov Stride",
       "item.uranium.winding_key": "Winding Key",
-      "item.uranium.winding_key.description_0": "Use to leave for Orlogar\u0027s clock, with everyone in the circle.",
+      "item.uranium.winding_key.description_0": "Right click in the Wasteland: shows the way to the Stopped Clock. Set it on the altar there to face Orlogar.",
       "item.uranium.winding_key.description_1": "Bring armor, food and a good sense of time.",
       "item.uranium.orlogar_spawn_egg": "Orlogar, the Radium Clockmaker Spawn Egg",
       "entity.uranium.orlogar": "Orlogar, the Radium Clockmaker",
@@ -28693,7 +28822,7 @@
       "item.uranium.extended_magazine_9mm.description_0": "Glock 17: 33 rounds instead of 17",
       "item.uranium.extended_magazine_9mm.description_1": "Hold a compatible weapon and open its attachments menu",
       "item.uranium.masked_invitation": "Masked Invitation",
-      "item.uranium.masked_invitation.description_0": "Use to leave for Vesper\u0027s salon, with everyone in the circle.",
+      "item.uranium.masked_invitation.description_0": "Right click in the Wasteland: shows the way to the Masked Theatre. Set it on the altar there to face Vesper.",
       "item.uranium.masked_invitation.description_1": "Bring armor and food. Do not drink anything.",
       "item.uranium.antidote_charm": "Antidote Charm",
       "item.uranium.antidote_charm.description_0": "Worn in its relic slot.",
@@ -28885,10 +29014,10 @@
       "biome.uranium.empyrean_void": "Empyrean Void",
       "advancements.adv_halo_of_trinity.descr": "Forge the Halo of Trinity",
       "advancements.adv_halo_of_trinity.title": "Batter My Heart",
-      "item.uranium.halo_of_trinity.description_1": "with everyone standing around you.",
-      "item.uranium.halo_of_trinity.description_2": "Right click again to come back.",
+      "item.uranium.halo_of_trinity.description_1": "Set it on the altar there to rise, with everyone standing around you.",
+      "item.uranium.halo_of_trinity.description_2": "Right click in the Empyrean to come back.",
       "item.uranium.halo_of_trinity": "Halo of Trinity",
-      "item.uranium.halo_of_trinity.description_0": "Right click: rise to the Empyrean,",
+      "item.uranium.halo_of_trinity.description_0": "Right click in the Wasteland: shows the way to the First Dawn.",
       "advancements.adv_uriel.descr": "Defeat Uriel, the First Light",
       "advancements.adv_uriel.title": "The Last Light",
       "item.uranium.wings_of_uriel": "Wings of Uriel",
@@ -30409,7 +30538,7 @@
       "item.uranium.video_cable.description_0": "Right-click the PC, then the screen.",
       "item_group.uranium.computerscreativetab": "Computers",
       "item.uranium.master_mold": "Master Mold",
-      "item.uranium.master_mold.description_0": "Use to leave for Bakel\u0027s casting hall, with everyone in the circle.",
+      "item.uranium.master_mold.description_0": "Right click in the Wasteland: shows the way to the Dead Plastic Works. Set it on the altar there to face Bakel.",
       "item.uranium.master_mold.description_1": "It is soft while it is hot. Lure it into the cold.",
       "item.uranium.polymer_maul": "Bakel\u0027s Press-Maul",
       "item.uranium.polymer_maul.description_0": "Right click: a ring of hot resin. It hits, then glues everything around (6 s cooldown)",
@@ -30718,7 +30847,28 @@
       "block.uranium.alternator": "Alternator",
       "block.uranium.alternator.description_0": "Flowing water against it turns it: 15 FE per tick for each block of it, 60 at most.",
       "block.uranium.alternator.description_1": "Low voltage, 120 V.",
-      "item.uranium.alternator": "Alternator"
+      "item.uranium.alternator": "Alternator",
+      "block.uranium.boss_altar": "Boss Altar",
+      "block.uranium.boss_altar.description_0": "Found in the shrines of the Wasteland. Each one calls a single boss.",
+      "block.uranium.boss_altar.description_1": "Set the summoning item of that boss on it.",
+      "item.uranium.boss_altar": "Boss Altar",
+      "item.uranium.beryllium_half": "Beryllium Half Sphere",
+      "item.uranium.beryllium_half.description_0": "The other half of the critical assembly. Only the altar of Ground Zero takes it.",
+      "item.uranium.beryllium_half.description_1": "Right click in the Wasteland: shows the way to that altar.",
+      "block.uranium.wasteland_gate": "Wasteland Gate Core",
+      "block.uranium.wasteland_gate.description_0": "The heart of the Wasteland gate: 23 gate frames around it.",
+      "block.uranium.wasteland_gate.description_1": "Right click: shows what is missing. Then strike it with the igniter.",
+      "item.uranium.wasteland_gate": "Wasteland Gate Core",
+      "block.uranium.wind_mast": "Wind Turbine Mast",
+      "block.uranium.wind_mast.description_0": "Stack 3 to 12 on a wind turbine base, then the rotor on top.",
+      "block.uranium.wind_mast.description_1": "The higher the rotor, the more it gives.",
+      "item.uranium.wind_mast": "Wind Turbine Mast",
+      "block.uranium.wind_rotor": "Wind Rotor",
+      "block.uranium.wind_rotor.description_0": "Goes on top of the masts. Its blades sweep 9 blocks: leave room around them.",
+      "item.uranium.wind_rotor": "Wind Rotor",
+      "block.uranium.gate_frame": "Wasteland Gate Frame",
+      "block.uranium.gate_frame.description_0": "23 of them, around the core, make the frame of the Wasteland gate: 7 wide, 7 high.",
+      "item.uranium.gate_frame": "Wasteland Gate Frame"
     }
   },
   "metadata": {
