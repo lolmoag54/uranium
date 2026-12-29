@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/pole_crossarm",
+  "textures": {
+    "0": "uranium:block/pole_crossarm",
+    "all": "uranium:block/pole_crossarm",
+    "particle": "uranium:block/pole_crossarm"
+  }
+}

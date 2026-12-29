@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ygy",
+    "ycy",
+    "w w"
+  ],
+  "key": {
+    "y": "uranium:steel_plate",
+    "g": "minecraft:glass_pane",
+    "c": "minecraft:comparator",
+    "w": "uranium:copper_wire"
+  },
+  "result": {
+    "id": "uranium:multimeter",
+    "count": 1
+  }
+}

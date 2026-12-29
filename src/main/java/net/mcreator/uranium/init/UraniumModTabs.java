@@ -47,6 +47,11 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.ENRICHED_URANIUM_ARMOR_ARMOR_CHESTPLATE.get());
 				tabData.accept(UraniumModItems.ENRICHED_URANIUM_ARMOR_ARMOR_LEGGINGS.get());
 				tabData.accept(UraniumModItems.ENRICHED_URANIUM_ARMOR_ARMOR_BOOTS.get());
+				tabData.accept(UraniumModBlocks.ASSEMBLY_ARM.get().asItem());
+				tabData.accept(UraniumModBlocks.COLLISION_CHAMBER.get().asItem());
+				tabData.accept(UraniumModBlocks.ACCELERATOR_COIL.get().asItem());
+				tabData.accept(UraniumModBlocks.REFINERY_TRAY.get().asItem());
+				tabData.accept(UraniumModBlocks.CRUSHER_DRUM.get().asItem());
 			}).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> METALSCREATIVETAB = REGISTRY.register("metalscreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.metalscreativetab")).icon(() -> new ItemStack(UraniumModItems.CIRCUIT_BOARD.get())).displayItems((parameters, tabData) -> {
@@ -131,6 +136,10 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModBlocks.CONTROL_ROD_DRIVE.get().asItem());
 				tabData.accept(UraniumModBlocks.FUEL_CHANNEL.get().asItem());
 				tabData.accept(UraniumModBlocks.REACTOR_CASING.get().asItem());
+				tabData.accept(UraniumModBlocks.ARMS_FACTORY_CONTROLLER.get().asItem());
+				tabData.accept(UraniumModBlocks.ACCELERATOR_CONTROLLER.get().asItem());
+				tabData.accept(UraniumModBlocks.REFINERY_CONTROLLER.get().asItem());
+				tabData.accept(UraniumModBlocks.ORE_PLANT_CONTROLLER.get().asItem());
 			}).withTabsBefore(MACHINESCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> THORIUMCREATIVETAB = REGISTRY.register("thoriumcreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.thoriumcreativetab")).icon(() -> new ItemStack(UraniumModItems.THORIUMINGOT.get())).displayItems((parameters, tabData) -> {

@@ -26,6 +26,15 @@ import java.util.function.Function;
 @EventBusSubscriber
 public class UraniumModItems {
 	public static final DeferredRegister.Items REGISTRY = DeferredRegister.createItems(UraniumMod.MODID);
+	public static final DeferredItem<Item> ARMS_FACTORY_CONTROLLER;
+	public static final DeferredItem<Item> ACCELERATOR_CONTROLLER;
+	public static final DeferredItem<Item> REFINERY_CONTROLLER;
+	public static final DeferredItem<Item> ORE_PLANT_CONTROLLER;
+	public static final DeferredItem<Item> ASSEMBLY_ARM;
+	public static final DeferredItem<Item> COLLISION_CHAMBER;
+	public static final DeferredItem<Item> ACCELERATOR_COIL;
+	public static final DeferredItem<Item> REFINERY_TRAY;
+	public static final DeferredItem<Item> CRUSHER_DRUM;
 	public static final DeferredItem<Item> DIMENSION_MODULE;
 	public static final DeferredItem<Item> RANGE_CARD_6;
 	public static final DeferredItem<Item> RANGE_CARD_5;
@@ -648,6 +657,15 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> BOILED_CLAW;
 	public static final DeferredItem<Item> LEAD_BADGER;
 	static {
+		ARMS_FACTORY_CONTROLLER = register("arms_factory_controller", ArmsFactoryControllerBlock.Item::new);
+		ACCELERATOR_CONTROLLER = register("accelerator_controller", AcceleratorControllerBlock.Item::new);
+		REFINERY_CONTROLLER = register("refinery_controller", RefineryControllerBlock.Item::new);
+		ORE_PLANT_CONTROLLER = register("ore_plant_controller", OrePlantControllerBlock.Item::new);
+		ASSEMBLY_ARM = register("assembly_arm", AssemblyArmBlock.Item::new);
+		COLLISION_CHAMBER = register("collision_chamber", CollisionChamberBlock.Item::new);
+		ACCELERATOR_COIL = register("accelerator_coil", AcceleratorCoilBlock.Item::new);
+		REFINERY_TRAY = register("refinery_tray", RefineryTrayBlock.Item::new);
+		CRUSHER_DRUM = register("crusher_drum", CrusherDrumBlock.Item::new);
 		DIMENSION_MODULE = register("dimension_module", DimensionModuleItem::new);
 		RANGE_CARD_6 = register("range_card_6", RangeCard6Item::new);
 		RANGE_CARD_5 = register("range_card_5", RangeCard5Item::new);

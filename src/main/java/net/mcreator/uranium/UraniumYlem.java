@@ -642,9 +642,9 @@ public final class UraniumYlem extends UraniumBosses.Fight {
     // ================================================================== 4 : puits de gravite : il aspire, puis tout explose autour de lui
     void well() {
         still();
-        if (t == 12 && step() >= 2) seals(10.5, 2);
-        double r = step() >= 2 ? 9 + 2.6 * seals.size() : 11;
-        if (t > 14 && step() >= 2 && seals.isEmpty()) { cut(); return; }
+        if (t == 12) seals(10.5, 2);
+        double r = 9 + 2.6 * seals.size();
+        if (t > 14 && t < 72 && seals.isEmpty()) { cut(); return; }
         if (t >= 12 && t < 72 && (t - 12) % 10 == 0) fx(UraniumBosses.CIRCLE, floor(pos()), r, 0, 0, 13, color());
         if (t == 12) { fx(UraniumBosses.IMPLODE, heart(), 28, 0, 0, 58, color()); fx(UraniumBosses.TITLE, pos(), 51, 0, 0, 56, color()); snd("block.respawn_anchor.charge", 4, 0.4); snd("entity.breeze.inhale", 4, 0.4); }
         if (t >= 14 && t < 71) {
@@ -652,7 +652,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
             for (ServerPlayer p : foes(60)) {
                 Vec3 d = pos().subtract(p.position()).multiply(1, 0, 1);
                 if (d.length() < 2.5 || d.length() > 34) continue;
-                p.setDeltaMovement(p.getDeltaMovement().add(d.normalize().scale((step() >= 2 ? 0.4 + 0.25 * seals.size() : 1) * (0.030 + 0.0004 * t) * (p.onGround() ? 1 : 0.4))));
+                p.setDeltaMovement(p.getDeltaMovement().add(d.normalize().scale((0.4 + 0.25 * seals.size()) * (0.030 + 0.0004 * t) * (p.onGround() ? 1 : 0.4))));
                 p.hurtMarked = true;
             }
         }

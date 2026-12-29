@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "transformer_down",
+        "particle": "transformer_down"
+      }
+    }
+  }
+}

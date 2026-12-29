@@ -42,7 +42,7 @@
     "specialInformation": {
       "fixedValue": [
         "Takes the place of a turbine casing",
-        "Put cables against it"
+        "Its terminal gives 2,400 V: use high voltage wire."
       ]
     },
     "hardness": 3.5,

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ipi",
+    "www",
+    "ipi"
+  ],
+  "key": {
+    "i": "minecraft:blue_ice",
+    "p": "uranium:plutoniumingot",
+    "w": "uranium:high_voltage_wire"
+  },
+  "result": {
+    "id": "uranium:superconducting_wire",
+    "count": 3
+  }
+}

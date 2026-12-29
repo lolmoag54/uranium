@@ -50,7 +50,7 @@
     "name": "Downlink Pylon",
     "specialInformation": {
       "fixedValue": [
-        "Draws power from the nearest energy core into your cables.",
+        "Draws power from the nearest energy core and gives it at 2,400 V.",
         "Right-click: shows the link."
       ]
     },

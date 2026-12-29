@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/collision_chamber",
+  "textures": {
+    "all": "uranium:block/collision_chamber",
+    "particle": "uranium:block/collision_chamber",
+    "0": "uranium:block/collision_chamber"
+  }
+}

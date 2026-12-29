@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/circuit_breaker_off",
+  "textures": {
+    "0": "uranium:block/circuit_breaker_off",
+    "all": "uranium:block/circuit_breaker_off",
+    "particle": "uranium:block/circuit_breaker_off"
+  }
+}

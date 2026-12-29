@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "w h",
+    "cIc",
+    "ppp"
+  ],
+  "key": {
+    "w": "uranium:copper_wire",
+    "h": "uranium:high_voltage_wire",
+    "c": "uranium:copper_coil",
+    "I": "minecraft:iron_block",
+    "p": "uranium:steel_plate"
+  },
+  "result": {
+    "id": "uranium:transformer",
+    "count": 1
+  }
+}

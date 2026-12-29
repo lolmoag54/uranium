@@ -253,7 +253,7 @@ public final class UraniumPower {
             tx.commit();
         }
         if (!up) { // meme sortie qu'un Turbine Power Port
-            int sent = UraniumGrid.feed(l, p, (int) Math.min(4096, h.getAmountAsLong()));
+            int sent = UraniumGrid.feed(l, p, (int) Math.min(100_000, h.getAmountAsLong()));
             if (sent > 0) try (Transaction tx = Transaction.openRoot()) { h.extract(sent, tx); tx.commit(); }
         }
         if (moved > 0 && Math.floorMod(now + p.hashCode(), 10) == 0) {

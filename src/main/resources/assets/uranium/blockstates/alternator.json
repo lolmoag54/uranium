@@ -1,0 +1,78 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "uranium:block/alternator"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "uranium:block/alternator",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "uranium:block/alternator",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "uranium:block/alternator",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "on": "true"
+      },
+      "apply": {
+        "model": "uranium:block/alternator_on"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "on": "true"
+      },
+      "apply": {
+        "model": "uranium:block/alternator_on",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "on": "true"
+      },
+      "apply": {
+        "model": "uranium:block/alternator_on",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "on": "true"
+      },
+      "apply": {
+        "model": "uranium:block/alternator_on",
+        "y": 270
+      }
+    }
+  ]
+}

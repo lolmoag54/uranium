@@ -84,8 +84,6 @@ public final class UraniumTechTree {
 
     public record Ing(String itemId, int count) {}
 
-    /** Ce joueur a-t-il le droit de fabriquer cet objet ? (utilise par UraniumArmory) */
-    static boolean allowed(net.minecraft.server.level.ServerPlayer p, net.minecraft.world.item.ItemStack s) { return TechTreeCommon.canUse(p.getData(TechTreeCommon.UNLOCKED), TechTreeCommon.nodeOfStack(s)); }
 
     public record Recipe(String station, String stationItem, List<Ing> inputs, int out, int outMax, String note,
                          int gw, int gh, List<String> grid) {
@@ -231,7 +229,7 @@ public final class UraniumTechTree {
             bonus("st_board", "motherboard", "Motherboard", "Main board of computers and of the storage controller.", 8, 5, MACHINE, SYS_RADIUM, "ram");
             add("st_dram", "dram", "DRAM", "Memory chip, made of engraved silicon. Also the core of the 1k storage cells.", 8, 0, MATIERE, SYS_RADIUM, "silicon");
             bonus("st_cpu", "centralunit", "Central unit", "Computing unit for big cells and the controller.", 9, 5, MACHINE, SYS_RADIUM, "st_board");
-            bonus("st_controller", "storage_controller", "Storage controller", "Heart of the storage network. Feed it FE with cables (8 FE/t + 4 to 8 per device).", 10, 5, MACHINE, SYS_RADIUM, "st_cpu", "st_dram");
+            bonus("st_controller", "storage_controller", "Storage controller", "Heart of the storage network. Feed it FE with a wire (8 FE/t + 4 to 8 per device).", 10, 5, MACHINE, SYS_RADIUM, "st_cpu", "st_dram");
             bonus("st_cable", "storage_cable", "Storage cable", "Links storage devices to the controller. Does not carry FE.", 10, 6, MATIERE, SYS_RADIUM, "st_controller");
             bonus("st_drive", "storage_drive", "Storage drive", "Holds 10 storage cells. Priority with the network tool.", 11, 5, MACHINE, SYS_RADIUM, "st_controller");
             bonus("st_cell", "item_cell_1k", "1k item cell", "The 1k item cell: 1,024 bytes, 63 types. Bigger ones and fluid cells follow.", 11, 6, MATIERE, SYS_RADIUM, "st_drive");
@@ -283,7 +281,13 @@ public final class UraniumTechTree {
             add("hexa", "uraniumhexafluoride", "Uranium hexafluoride", "Yellowcake + fluor, ready to enrich.", 5, 8, NUCLEAIRE, SYS_URANIUM, "yellowcake", "fluor");
 
             // Énergie & Réseau (rangée 18)
-            add("cable", "cable", "Cables", "Carry up to 2,048 FE per tick to each machine. Sheathed in lead: they do not join the low voltage ones.", 2, 18, ENERGIE, SYS_URANIUM, "solar");
+            add("cable", "heavy_wire", "Heavy wire", "160 A: about 1,900 FE per tick at 120 V, with four times less loss than copper wire.", 2, 18, ENERGIE, SYS_URANIUM, "solar");
+            bonus("el_breaker", "circuit_breaker", "Circuit breaker", "Opens before the wires burn. Set it from 15 to 400 A, reset it by hand.", 2, 19, ENERGIE, SYS_URANIUM, "cable");
+            bonus("el_insulator", "high_voltage_insulator", "High voltage insulator", "A connector that holds 12,000 V.", 4, 19, ENERGIE, SYS_URANIUM, "cable");
+            bonus("el_crossarm", "pole_crossarm", "Pole crossarm", "Two separate lines on one pole.", 3, 19, ENERGIE, SYS_URANIUM, "el_insulator");
+            add("el_hv", "high_voltage_wire", "High voltage wire", "At 2,400 V, the same power needs 20 times less current: up to 24,000 FE per tick over 64 blocks.", 5, 18, ENERGIE, SYS_URANIUM, "cable");
+            add("el_trafo", "transformer", "Transformer", "Turns 120 V into 2,400 V, or back. Reactors, turbines, pylons and big machines work at 2,400 V, all others at 120 V.", 6, 18, ENERGIE, SYS_URANIUM, "el_hv");
+            bonus("el_heavy", "heavy_transformer", "Heavy transformer", "Twelve times the power of a transformer, half its losses.", 6, 19, ENERGIE, SYS_URANIUM, "el_trafo", "cp_control");
             add("battery", "grossebatterie", "Heavy battery", "Stores a large amount of energy.", 3, 18, ENERGIE, SYS_URANIUM, "cable");
             add("wind", "windturbine", "Wind turbine", "Generates energy from the wind.", 4, 18, ENERGIE, SYS_URANIUM, "cable");
             add("processor", "prossesor", "Processor", "Electronic control component.", 3, 17, MACHINE, SYS_URANIUM, "cable", "steel", "cp_engraved");
@@ -330,7 +334,7 @@ public final class UraniumTechTree {
             add("tb_controller", "turbine_controller", "Steam turbine", "Center of the front face. Right click: it tells you which block is missing. One reactor + one turbine = about 1 900 FE/t.", 12, 15, MACHINE, SYS_URANIUM, "tb_rotor");
             add("tb_inlet", "turbine_inlet", "Steam inlet", "Center of the back face. Link it to the reactor with steam ducts.", 9, 15, ENERGIE, SYS_URANIUM, "tb_duct");
             add("tb_condenser", "turbine_condenser", "Turbine condenser", "In place of a casing. Give it water with coolant pipes, or the turbine runs at 35%.", 10, 15, FLUIDE, SYS_URANIUM, "tb_casing");
-            add("tb_port", "turbine_power_port", "Turbine power port", "In place of a casing. Cables against it carry the power away.", 11, 15, ENERGIE, SYS_URANIUM, "tb_casing");
+            add("tb_port", "turbine_power_port", "Turbine power port", "In place of a casing. Its terminal gives 2,400 V: link it with high voltage wire.", 11, 15, ENERGIE, SYS_URANIUM, "tb_casing");
             bonus("rc_alarm", "reactor_alarm", "Reactor alarm", "Rings above 75% heat. Within 16 blocks of a reactor, it unlocks auto-SCRAM.", 10, 17, ENERGIE, SYS_URANIUM, "reactor");
             bonus("rc_monitor", "reactor_monitor", "Reactor monitor", "The control room from a distance: every reactor within 64 blocks.", 11, 17, MACHINE, SYS_URANIUM, "rc_alarm");
             bonus("waste_cask", "waste_cask", "Waste cask", "Holds nuclear waste, but wears out: put it below Y 0 with concrete or lead around it. In a plain chest, waste irradiates you.", 12, 13, NUCLEAIRE, SYS_URANIUM, "spent");
@@ -573,13 +577,23 @@ public final class UraniumTechTree {
             bonus("ar_corium", "corium_launcher", "Corium launcher", "Its shells explode, but never break blocks.", 9, 22, EQUIPEMENT, SYS_URANIUM, "spent");
             bonus("ar_shell", "corium_shell", "Corium shell", "Made with corium crust from the badlands.", 10, 22, EQUIPEMENT, SYS_URANIUM, "ar_corium");
             bonus("mb_casing", "industrial_casing", "Industrial casing", "Shell of the large machines. Turbine glass works in its place.", 0, 21, METAL, SYS_URANIUM, "raw");
-            bonus("mb_port", "machine_port", "Machine energy port", "In place of a casing: cables against it feed the machine.", 0, 22, ENERGIE, SYS_URANIUM, "mb_casing");
+            bonus("mb_port", "machine_port", "Machine energy port", "In place of a casing: a wire at 2,400 V on its terminal feeds the machine.", 0, 22, ENERGIE, SYS_URANIUM, "mb_casing");
             bonus("mb_rotor", "cascade_rotor", "Cascade rotor", "Two of them, one on the other, inside the cascade.", 1, 20, ENERGIE, SYS_URANIUM, "mb_casing");
             bonus("mb_cascade", "cascade_controller", "Enrichment cascade", "3 wide, 4 high, 3 deep. Enriches one hexafluoride out of two, against one out of five in a single centrifuge.", 2, 20, MACHINE, SYS_URANIUM, "mb_rotor", "centrifuge");
             bonus("mb_electrode", "arc_electrode", "Arc electrode", "Three in a row, above three empty blocks.", 1, 21, ENERGIE, SYS_URANIUM, "mb_casing");
             bonus("mb_foundry", "foundry_controller", "Arc foundry", "5 wide, 4 high, 3 deep. Steel in bulk, ordnance steel, and it recycles rusted metal from the ruins.", 2, 21, MACHINE, SYS_URANIUM, "mb_electrode");
             bonus("mb_core", "decay_core", "Decay core", "The exact center of the vault.", 1, 22, NUCLEAIRE, SYS_URANIUM, "mb_casing");
             bonus("mb_vault", "vault_controller", "Decay vault", "3 x 3 x 3 generator. Spent rods and nuclear waste give a weak but steady current, then turn into lead.", 2, 22, MACHINE, SYS_URANIUM, "mb_core", "spent");
+            // 2026-12-29 : les quatre usines
+            bonus("mb_drum", "crusher_drum", "Crusher drum", "Five in a line inside the ore plant.", 3, 21, METAL, SYS_URANIUM, "mb_casing");
+            bonus("mb_ore", "ore_plant_controller", "Ore processing plant", "5 wide, 3 high, 7 deep. Crushes, washes and sorts 8 ores at a time: 3 ingots for each ore.", 3, 22, MACHINE, SYS_URANIUM, "mb_drum");
+            bonus("mb_tray", "refinery_tray", "Refinery tray", "Five on top of each other inside the refinery.", 8, 11, METAL, SYS_PLASTICS, "pl_reactor");
+            bonus("mb_refinery", "refinery_controller", "Oil refinery", "5 wide, 7 high, 5 deep. Oil sand or bitumen in, plastic sheets and jerrycans out, in one go.", 9, 11, MACHINE, SYS_PLASTICS, "mb_tray");
+            bonus("mb_arm", "assembly_arm", "Assembly arm", "Three in a row inside the arms factory.", 8, 12, METAL, SYS_PLASTICS, "pl_sheet");
+            bonus("mb_arms", "arms_factory_controller", "Arms factory", "7 wide, 3 high, 5 deep. Makes any recipe of the gunsmith bench by itself, and twice the ammunition.", 9, 12, MACHINE, SYS_PLASTICS, "mb_arm");
+            bonus("mb_coil", "accelerator_coil", "Accelerator coil", "24 of them make the ring.", 28, 13, ENERGIE, SYS_PLUTONIUM, "fu_magnet");
+            bonus("mb_chamber", "collision_chamber", "Collision chamber", "The two beams meet in it, in the exact center.", 28, 14, NUCLEAIRE, SYS_PLUTONIUM, "mb_coil");
+            bonus("mb_accelerator", "accelerator_controller", "Particle accelerator", "9 wide, 3 high, 9 deep. 20,000 FE per tick turn a common material into a rare one: lead into radium, bismuth into polonium, coal into diamonds.", 29, 14, MACHINE, SYS_PLUTONIUM, "mb_chamber", "fu_controller");
             bonus("ar_polymer", "polymer_furniture", "Polymer furniture", "Grips, stocks and handguards.", 0, 16, MATIERE, SYS_PLASTICS, "pl_sheet");
             bonus("ar_glock", "glock17", "Glock 17", "Light, quiet with a silencer, 33 rounds with the long magazine.", 1, 16, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
             bonus("ar_shotgun", "shotgun", "Pump shotgun", "Eight pellets per shell.", 2, 16, EQUIPEMENT, SYS_PLASTICS, "ar_polymer");
@@ -622,14 +636,20 @@ public final class UraniumTechTree {
             // =========================================================================
             // Demande de Paul du 2026-12-27 : energie, vehicules, aliments, cellules, butin des boss. Tout est en bonus : seuls les boss sont des portes.
             // =========================================================================
-            add("en_lv", "low_voltage_cable", "Low voltage cable", "Copper and wool, for the first machines. 128 FE per tick for the whole line. Put a battery between it and ordinary cables.", 2, 9, ENERGIE, SYS_METALS, "lead");
+            add("en_lv", "copper_wire", "Copper wire", "Every machine has a terminal on top. Right-click one, then another. 120 V, 40 A: about 480 FE per tick.", 2, 9, ENERGIE, SYS_METALS, "lead");
+            bonus("el_connector", "wire_connector", "Wire connector", "Goes on any side of a block and joins up to 8 wires.", 2, 10, ENERGIE, SYS_METALS, "en_lv");
+            bonus("el_pole", "power_pole", "Power pole", "Stack them to carry wires above the ground.", 3, 10, ENERGIE, SYS_METALS, "el_connector");
+            bonus("el_cutters", "wire_cutters", "Wire cutters", "Removes a wire and gives it back.", 1, 9, EQUIPEMENT, SYS_METALS, "en_lv");
+            bonus("el_meter", "multimeter", "Multimeter", "Tells what is wrong on a line: volts, amperes, losses, overloads.", 1, 10, EQUIPEMENT, SYS_METALS, "en_lv");
+            bonus("el_alternator", "alternator", "Alternator", "Flowing water turns it: 15 FE per tick for each block of water that runs against it, 60 at most.", 0, 9, ENERGIE, SYS_METALS, "en_lv");
             add("en_coal", "coal_generator", "Coal generator", "40 FE per tick. Coal lasts 40 seconds, a coal block almost 7 minutes. Enough to run a shaper.", 3, 9, ENERGIE, SYS_METALS, "lead", "en_lv");
             add("en_oil", "oil_generator", "Oil generator", "160 FE per tick. Bitumen, heavy residue and naphtha give more than they cost to refine.", 16, 2, ENERGIE, SYS_RADIUM, "ra_ingot", "en_coal");
             add("ec_shell", "containment_shell", "Containment shell", "Hollow cube around an energy core: 26, 98 or 218 of them.", 23, 15, METAL, SYS_PLUTONIUM, "pu_ingot");
             add("ec_stabilizer", "core_stabilizer", "Core stabilizer", "Four of them, level with the core, one empty block away from the shell.", 23, 16, ENERGIE, SYS_PLUTONIUM, "pu_ingot");
             add("ec_core", "energy_core", "Energy core", "200 million, 2 billion or 20 billion FE, by size. If the shell opens, it leaks and bites, but breaks nothing.", 24, 15, ENERGIE, SYS_PLUTONIUM, "ec_shell", "ec_stabilizer");
-            add("ec_up", "uplink_pylon", "Uplink pylon", "Sends the power of its cables to the nearest core: 64 blocks away, then 192, then from any dimension. Takes range cards.", 25, 15, ENERGIE, SYS_PLUTONIUM, "ec_core");
-            add("ec_down", "downlink_pylon", "Downlink pylon", "Draws power from the nearest core into its cables.", 25, 16, ENERGIE, SYS_PLUTONIUM, "ec_core");
+            add("ec_up", "uplink_pylon", "Uplink pylon", "Sends the power of its wires (2,400 V) to the nearest core: 64 blocks away, then 192, then from any dimension. Takes range cards.", 25, 15, ENERGIE, SYS_PLUTONIUM, "ec_core");
+            add("ec_down", "downlink_pylon", "Downlink pylon", "Draws power from the nearest core and gives it at 2,400 V.", 25, 16, ENERGIE, SYS_PLUTONIUM, "ec_core");
+            bonus("el_super", "superconducting_wire", "Superconducting wire", "1,000 A over 96 blocks, without any loss.", 26, 16, ENERGIE, SYS_PLUTONIUM, "pu_ingot", "el_hv");
             add("fu_casing", "fusion_casing", "Fusion casing", "Shell of the fusion reactor. Glass, ports and condensers go in its place.", 24, 13, METAL, SYS_PLUTONIUM, "rl_shard");
             add("fu_magnet", "fusion_magnet", "Fusion magnet", "41 of them hold the plasma. Wound with Donar's coils.", 24, 14, ENERGIE, SYS_PLUTONIUM, "rl_shard", "rl_coil");
             add("fu_controller", "fusion_controller", "Fusion reactor", "7 wide, 3 high, 7 deep, corners cut. Burns plutonium ingots and nothing else: 12,000 FE per tick, one ingot a minute. It needs 4 million FE to start, and water in two condensers.", 25, 13, MACHINE, SYS_PLUTONIUM, "fu_casing", "fu_magnet");
@@ -786,13 +806,13 @@ public final class UraniumTechTree {
             bonus("pc_radium_ssd", "radium_ssd", "Radium SSD", "The screen updates every 1 s.", 5, 52, MATIERE, SYS_RADIUM, "ra_ingot", "pc_uranium_ssd");
             bonus("pc_polonium_ssd", "polonium_ssd", "Polonium SSD", "The screen updates every 0.5 s.", 5, 52, MATIERE, SYS_POLONIUM, "po_ingot", "pc_radium_ssd");
             bonus("pc_plutonium_ssd", "plutonium_ssd", "Plutonium SSD", "The screen updates every 0.25 s.", 17, 52, MATIERE, SYS_PLUTONIUM, "pu_ingot", "pc_polonium_ssd");
-            bonus("pc_thorium_psu", "thorium_psu", "Thorium power supply", "A full PC runs 16 min without a cable.", 6, 52, MATIERE, SYS_THORIUM, "th_ingot", "pc_bench");
-            bonus("pc_uranium_psu", "uranium_psu", "Uranium power supply", "A full PC runs 33 min without a cable.", 6, 52, MATIERE, SYS_URANIUM, "enriched", "pc_thorium_psu");
-            bonus("pc_radium_psu", "radium_psu", "Radium power supply", "A full PC runs 1 h 06 without a cable.", 6, 52, MATIERE, SYS_RADIUM, "ra_ingot", "pc_uranium_psu");
-            bonus("pc_polonium_psu", "polonium_psu", "Polonium power supply", "A full PC runs 2 h 13 without a cable.", 6, 52, MATIERE, SYS_POLONIUM, "po_ingot", "pc_radium_psu");
-            bonus("pc_plutonium_psu", "plutonium_psu", "Plutonium power supply", "A full PC runs 4 h 26 without a cable.", 18, 52, MATIERE, SYS_PLUTONIUM, "pu_ingot", "pc_polonium_psu");
+            bonus("pc_thorium_psu", "thorium_psu", "Thorium power supply", "A full PC runs 16 min without a wire.", 6, 52, MATIERE, SYS_THORIUM, "th_ingot", "pc_bench");
+            bonus("pc_uranium_psu", "uranium_psu", "Uranium power supply", "A full PC runs 33 min without a wire.", 6, 52, MATIERE, SYS_URANIUM, "enriched", "pc_thorium_psu");
+            bonus("pc_radium_psu", "radium_psu", "Radium power supply", "A full PC runs 1 h 06 without a wire.", 6, 52, MATIERE, SYS_RADIUM, "ra_ingot", "pc_uranium_psu");
+            bonus("pc_polonium_psu", "polonium_psu", "Polonium power supply", "A full PC runs 2 h 13 without a wire.", 6, 52, MATIERE, SYS_POLONIUM, "po_ingot", "pc_radium_psu");
+            bonus("pc_plutonium_psu", "plutonium_psu", "Plutonium power supply", "A full PC runs 4 h 26 without a wire.", 18, 52, MATIERE, SYS_PLUTONIUM, "pu_ingot", "pc_polonium_psu");
             bonus("pc_bench", "pc_bench", "PC bench", "Put a PC case on it, then its parts one by one: motherboard, processor, cooler, memory, graphics card, SSD, power supply. Everything you add shows in the case.", 0, 53, MACHINE, SYS_THORIUM, "th_ingot", "cp_circuit");
-            bonus("pc_case", "pc_case", "PC case", "Finished on the bench, it stands anywhere near a cable. It keeps its parts when you break it.", 1, 53, MACHINE, SYS_THORIUM, "pc_bench");
+            bonus("pc_case", "pc_case", "PC case", "Finished on the bench, it stands anywhere a wire can reach. It keeps its parts when you break it.", 1, 53, MACHINE, SYS_THORIUM, "pc_bench");
             bonus("pc_monitor", "pc_monitor", "PC screen", "Every machine around the PC on one screen: what it does, its power, and its own interface, opened from here. Better parts reach further and run higher tiers.", 2, 53, MACHINE, SYS_THORIUM, "pc_bench");
             bonus("pc_cable", "video_cable", "Video cable", "Right-click the PC, then the screen. 16 blocks at most. You get it back with the screen.", 3, 53, MATIERE, SYS_THORIUM, "pc_monitor");
             bonus("fd_glowfin", "raw_glowfin", "Raw glowfin", "Schools of them swim in the oceans. Night vision, 15 seconds.", 0, 11, MATIERE, SYS_METALS, "start");
@@ -1153,6 +1173,7 @@ public final class UraniumTechTree {
                 "taiga_truck_recipe", "dune_technical_recipe", "trail_boss_recipe", "field_wrecker_recipe", "atlas_hauler_recipe", "outback_carrier_recipe", "ridge_runner_recipe", "boulder_mrap_recipe", "tin_ox_recipe", "steppe_apc_recipe", "surf_apc_recipe", "drover_apc_recipe", "warden_ifv_recipe", "marmot_ifv_recipe", "needle_aa_recipe", "boreal_ifv_recipe", "fjord_runner_recipe", "night_heron_recipe", "bulwark_apc_recipe", "storm_petrel_recipe", "tundra_mbt_recipe", "vanguard_mbt_recipe", "sable_mbt_recipe", "bastion_mbt_recipe", "hammerfall_spg_recipe", "paragon_spg_recipe", "citadel_mbt_recipe", "iron_drake_recipe", "thunder_asp_recipe",
                 "ash_jackal_recipe", "scrap_technical_recipe", "sludge_tanker_recipe", "gamma_scout_recipe", "roentgen_carrier_recipe", "rad_skiff_recipe", "fallout_hover_recipe", "marsh_lander_recipe", "trinitite_ifv_recipe", "hail_spitter_recipe", "iodine_gunboat_recipe", "glow_hornet_recipe", "mortar_mole_recipe", "cinder_wasp_recipe", "cherenkov_heavy_recipe", "thorn_drifter_recipe",
             "iodine_tablets_recipe", "dosimeter_recipe",
+            "copper_wire_recipe", "heavy_wire_recipe", "high_voltage_wire_recipe", "superconducting_wire_recipe", "wire_connector_recipe", "high_voltage_insulator_recipe", "power_pole_recipe", "pole_crossarm_recipe", "transformer_recipe", "heavy_transformer_recipe", "circuit_breaker_recipe", "alternator_recipe", "wire_cutters_recipe", "multimeter_recipe",
             "gunsmith_bench_recipe", "industrial_casing_recipe", "machine_port_recipe", "decay_core_recipe", "cascade_rotor_recipe",
             "arc_electrode_recipe", "vault_controller_recipe", "cascade_controller_recipe", "foundry_controller_recipe",
             "blocklingo", "lingoblock", "lingopepite", "pepitelingo",
@@ -1178,7 +1199,7 @@ public final class UraniumTechTree {
             "leachingreagent_recipe", "thoriumingottoblock_recipe", "thoriumblocktoingot_recipe",
             "thorium_armor_helmet_recipe", "thorium_armor_body_recipe", "thorium_armor_leggings_recipe", "thorium_armor_boots_recipe",
             // 2026-12-09 : recettes des machines qui n'en avaient pas
-            "craft_solarpanel", "craft_cable", "craft_battery", "craft_windturbine", "craft_emptycapsule", "craft_emptyvial", "craft_sulfuricacid",
+            "craft_solarpanel", "craft_battery", "craft_windturbine", "craft_emptycapsule", "craft_emptyvial", "craft_sulfuricacid",
             // 2026-12-09 : reseau de stockage (UM-5)
             "storage_item_cell_1k",
             "storage_item_cell_4k", "storage_item_cell_16k", "storage_item_cell_64k", "storage_fluid_cell_1k", "storage_fluid_cell_4k",
@@ -1212,7 +1233,7 @@ public final class UraniumTechTree {
             "field_ration_recipe", "fluid_cell_1m_recipe", "fluid_cell_256k_recipe", "fluid_cell_64k_recipe", "fusion_casing_recipe",
             "fusion_controller_recipe", "fusion_magnet_recipe", "glow_sprout_salad_recipe", "grilled_glowfin_smelting", "grilled_glowfin_smoking",
             "iodine_candy_recipe", "isotope_tank_recipe", "item_cell_1m_recipe", "item_cell_256k_recipe", "item_cell_4m_recipe",
-            "jerrycan_recipe", "lead_badger_recipe", "low_voltage_cable_recipe", "mutant_skewer_recipe", "oil_generator_recipe",
+            "jerrycan_recipe", "lead_badger_recipe", "mutant_skewer_recipe", "oil_generator_recipe",
             "pocket_wormhole_recipe", "rust_barge_recipe", "seared_fillet_smelting", "seared_fillet_smoking", "silent_syrup_recipe",
             "tank_shell_recipe", "uplink_pylon_recipe", "vehicle_wheel_recipe",
             "wasteland_stew_recipe", "yellowcake_slice_recipe", "relay_mast_recipe", "relay_base_recipe", "lead_ingot_smelting", "lead_ingot_blasting", "silicon_blasting", "engravingtool_recipe", "engravedsilicon_recipe", "wasteland_igniter_recipe"
@@ -1603,14 +1624,19 @@ public final class UraniumTechTree {
         static final String MARK_2912 = "mark_2912";
 
         /** Une seule fois par joueur : un palier deja franchi le reste, ses cases devenues obligatoires sont donnees. */
-        static boolean migrate2912(Set<String> have) {
-            if (!have.add(MARK_2912)) return false;
+        static boolean migrate2912(Set<String> have) { return migrate(have, MARK_2912, SINCE_2912) | migrate(have, MARK_WIRES, SINCE_WIRES); }
+        /** Electricite par fils, le meme jour : deux cases obligatoires de plus. */
+        static final Set<String> SINCE_WIRES = Set.of("el_hv", "el_trafo");
+        static final String MARK_WIRES = "mark_wires";
+
+        private static boolean migrate(Set<String> have, String mark, Set<String> since) {
+            if (!have.add(mark)) return false;
             for (TechSystem s : TechTree.SYSTEMS) {
                 List<String> gift = new ArrayList<>();
                 boolean past = true;
                 for (TechNode n : TechTree.BY_ID.values()) {
                     if (n.system() != s || n.bonus() || have.contains(n.id())) continue;
-                    if (SINCE_2912.contains(n.id())) gift.add(n.id()); else if (!n.auto()) { past = false; break; }
+                    if (since.contains(n.id())) gift.add(n.id()); else if (!n.auto()) { past = false; break; }
                 }
                 if (!past) break;
                 have.addAll(gift);
@@ -1633,6 +1659,9 @@ public final class UraniumTechTree {
             for (String p : n.parents()) if (!have.contains(p)) return false;
             return true;
         }
+
+        /** Ce joueur a-t-il le droit de fabriquer cet objet ? Ici et pas dans la classe du dessus : elle a besoin d'ecrans, absents d'un serveur dedie. */
+        static boolean allowed(net.minecraft.server.level.ServerPlayer p, net.minecraft.world.item.ItemStack s) { return canUse(p.getData(UNLOCKED), nodeOfStack(s)); }
 
         static TechNode nodeOfStack(ItemStack st) {
             if (st.isEmpty()) return null;
@@ -1701,6 +1730,7 @@ public final class UraniumTechTree {
                 for (ServerPlayer p : players) {
                     Set<String> s = new LinkedHashSet<>();
                     s.add(MARK_2912);
+                    s.add(MARK_WIRES);
                     if (unlock) s.addAll(TechTree.BY_ID.keySet());
                     p.setData(UNLOCKED, s);
                     sync(p);
@@ -5185,7 +5215,9 @@ public final class UraniumTechTree {
                 "shaper",
                 // 2026-12-26 : comment construire la turbine et les grandes machines, bloc par bloc ; etabli d'armurier
                 "tb_controller", "tb_casing", "tb_rotor", "tb_inlet", "tb_condenser", "tb_port", "tb_duct",
-                "mb_vault", "mb_core", "mb_cascade", "mb_rotor", "mb_foundry", "mb_electrode", "mb_casing", "mb_port", "ar_bench");
+                "mb_vault", "mb_core", "mb_cascade", "mb_rotor", "mb_foundry", "mb_electrode", "mb_casing", "mb_port", "ar_bench",
+                // 2026-12-29 : l'electricite
+                "en_lv", "cable", "el_connector", "el_meter", "el_hv", "el_trafo", "el_breaker", "el_insulator", "el_crossarm");
 
         static boolean hasPonder(TechNode n) { return n != null && MACHINES.contains(n.id()); }
 
@@ -5259,6 +5291,7 @@ public final class UraniumTechTree {
                 case "calcination": return calcinationScene();
                 case "lead_table": return leadTableScene(n);
                 case "reactor": return reactorScene();
+                case "en_lv", "cable", "el_connector", "el_meter", "el_hv", "el_trafo", "el_breaker", "el_insulator", "el_crossarm": return wiresScene();
                 case "th_grinder": return thGrinderScene();
                 case "th_vat": return thVatScene();
                 case "th_dryer": return thDryerScene();
@@ -5284,6 +5317,19 @@ public final class UraniumTechTree {
                 case "st_assembler": return stAssemblerScene();
                 default: return new Scene().step(UraniumKeys.text(n.desc())).put(n.id(), 2, 1, 1);
             }
+        }
+
+        /** L'electricite : bornes, tension, transformateur, surcharge. */
+        private static Scene wiresScene() {
+            Scene s = new Scene().step("Every generator and machine has a terminal on top. Take a wire, right-click the first terminal, then the second. One wire covers 4 blocks.")
+                    .at(1, 2, 0).put("en_coal", 0, 1, 0).put("shaper", 2, 1, 0, 0.2f).cable(0, 2, 0, 2, 2, 0);
+            s.step("Connectors go on any side of a block and join up to 8 wires: use them, or power poles, to turn corners and feed several machines.").at(0, 2, 2)
+                    .put("el_connector", 0, 1, 2, 0.1f).put("crusher", 2, 1, 2, 0.3f).cable(0, 2, 0, 0, 2, 2, 2, 2, 2);
+            s.step("Machines, solar panels, wind turbines and batteries work at 120 V. Reactors, turbines, energy pylons and the ports of big machines work at 2,400 V. A transformer goes from one to the other: right-click it to choose the direction.").at(4, 2, 2)
+                    .put("reactor", 4, 1, 0, 0.1f).put("el_trafo", 4, 1, 2, 0.3f).cable(4, 2, 0, 4, 2, 2, 2, 2, 2);
+            s.step("Volts x amperes = power: 10 FE per tick is 100 W, so about 0.8 A at 120 V. Too many amperes and the wire heats up, smokes, then burns out. No block is ever damaged, and the wire falls to the ground.").at(3, 2, 2);
+            s.step("Long lines lose power, and the loss grows with the square of the current. Carry it at 2,400 V, and lower it next to the machines. The multimeter shows the state of the whole line.").at(4, 2, 1);
+            return s;
         }
 
         // Installation electrique commune : panneau solaire -> cable -> machine, batterie en tampon.
@@ -5598,7 +5644,7 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The storage controller is the heart of the network. Every storage block linked to it shares the same items and fluids.")
                     .at(2, 1, 1).put("st_controller", 2, 1, 1);
-            stBase(s, "Power it with FE through normal energy cables: 8 FE/t, plus 4 to 8 per drive, bus, terminal and assembler. Without power the whole network goes offline.");
+            stBase(s, "Power it with a wire at 120 V: 8 FE/t, plus 4 to 8 per drive, bus, terminal and assembler. Without power the whole network goes offline.");
             s.step("Storage blocks connect when they touch, or through storage cables. Storage cables only carry the network, not FE.")
                     .at(3, 1, 0).put("st_drive", 3, 1, 1, 0.1f).put("st_cable", 3, 1, 0, 0.3f).put("st_cable", 4, 1, 0, 0.45f);
             s.step("The storage drive holds 10 storage cells. Right-click it and put the cells in; a green, yellow or red dot shows how full each cell is.")
@@ -5695,21 +5741,21 @@ public final class UraniumTechTree {
 
         private static Scene shaperScene() {
             Scene s = new Scene()
-                    .step("The Shaper is a 5x5 crafting machine. The machines, cables, pipes and solar panels of the mod are made in it, not in a crafting table.")
+                    .step("The Shaper is a 5x5 crafting machine. The machines, pipes and solar panels of the mod are made in it, not in a crafting table.")
                     .at(2, 1, 1).put("shaper", 2, 1, 1);
             s.step("First power: right-click it with coal or charcoal in hand. Each piece gives 1600 FE, up to 20 000 FE. Sneak to feed the whole stack.")
                     .at(2, 1, 1).flow("minecraft:coal", 2, 0.2f, 1.4f, 1f, 1.1f, 2.1f, 1f, 2f, 1.3f, 1f);
             GuiSpec gs = new GuiSpec("shapergui", 200, 212, 120).over("rc_m_shaper", 0, 1, 198, 118).view(1, 2, 197, 118)
                     .energy(10, 21).arrow(128, 57).cycle(3.2f);
             for (ShaperLogic.Shape sh : ShaperLogic.shapes()) {
-                if (!"uranium:cable".equals(sh.output())) continue;
+                if (!"uranium:coolantpipe".equals(sh.output())) continue;
                 boolean first = true;
                 for (int i = 0; i < sh.cells().length; i++) {
                     if (sh.cells()[i] == null) continue;
                     gs.slots.add(new GSlot(37 + (i % 5) * 18, 23 + (i / 5) * 18, sh.cells()[i], 1, false, first ? "Ingredients: exact pattern" : null, 1f));
                     first = false;
                 }
-                gs.out(172, 59, "uranium:cable", sh.count(), "Output: " + sh.count() + " energy cables");
+                gs.out(172, 59, "uranium:coolantpipe", sh.count(), "Output: " + sh.count() + " coolant pipes");
             }
             gs.note("Empty cells of the pattern must stay empty. Mirrored works too.");
             gs.note("The Recipes button shows every pattern.");
@@ -5754,7 +5800,7 @@ public final class UraniumTechTree {
             slab(s.step("Close the roof. A bell rings: the turbine is complete. If it stays silent, right-click the controller: it names the missing block and marks its place.").at(1, 3, 2), 3, "TTT", "TTT", "TTT", "TTT", "TTT");
             s.step("Link the steam inlet to the reactor with steam ducts, up to 256 of them. Any side of the reactor will do.").at(1, 2, 6).put("steam_duct", 1, 2, 5, 0.1f).put("steam_duct", 1, 2, 6, 0.3f).put("reactor_casing", 1, 2, 7, 0.5f)
                     .flow("minecraft:white_wool", 3, 1f, 2.1f, 7f, 1f, 2.1f, 4f);
-            s.step("Last links: a water pump and coolant pipes to the condenser, cables from the power port to your network.").at(3, 2, 4)
+            s.step("Last links: a water pump and coolant pipes to the condenser, high voltage wire from the power port to a transformer.").at(3, 2, 4)
                     .put("waterpump", -2, 2, 4, 0.1f).pipe(-2, 2, 4, 0, 2, 4).cable(2, 2, 4, 4, 2, 4).put("battery", 4, 2, 4, 0.5f);
             return s.step("One reactor feeds one turbine, even with MOX fuel. If the network is full, the turbine waits and the steam stays in the reactor.").at(1, 2, 2);
         }
@@ -5766,7 +5812,7 @@ public final class UraniumTechTree {
             slab(s.step("The decay core goes in the exact center, right behind the controller.").at(1, 2, 1), 2, "...", ".D.", "...");
             slab(s.step("Close the sides with casings or turbine glass. In place of one casing, put a turbine power port: the current comes out there.").at(2, 2, 1), 2, "C.C", "G.Q", "CGC");
             slab(s.step("Nine casings on top and the bell rings. If something is missing, right-click the controller: it lists the blocks and marks the first one.").at(1, 3, 1), 3, "CCC", "CCC", "CCC");
-            s.step("Cables against the power port carry the energy away.").at(4, 2, 1).cable(2, 2, 1, 4, 2, 1).put("battery", 4, 2, 1, 0.4f);
+            s.step("A high voltage wire on the power port carries the energy away.").at(4, 2, 1).cable(2, 2, 1, 4, 2, 1).put("battery", 4, 2, 1, 0.4f);
             s.step("Open the controller. A spent fuel rod gives 320 FE/t for 5 minutes, fission waste 160 FE/t for 2 minutes, vitrified waste 200 FE/t for 5 minutes.")
                     .gui(big("rc_m_vault").in(66, 37, "spentfuelrod", "Input: spent rod, fission waste or vitrified waste").out(126, 37, "lingotdeplomb", 1, "Output: lead, the end of the decay chain").note("Spent rods also make plutonium: choose what you need.").note("When the ports are full, the vault waits. Nothing is lost.").cycle(3f));
             return s.step("It never stops, day or night, and needs no water. Hoppers against the controller fill it and take the lead out.").at(1, 2, 0);
@@ -5779,7 +5825,7 @@ public final class UraniumTechTree {
             slab(slab(s.step("Two cascade rotors, one on the other, in the middle.").at(1, 3, 1), 2, "...", ".S.", "..."), 3, "...", ".S.", "...");
             slab(slab(s.step("Walls on two levels. Glass shows the rotors. One casing becomes a machine energy port.").at(2, 2, 1), 2, "C.C", "G.P", "CCC"), 3, "CGC", "G.G", "CCC");
             slab(s.step("Nine casings on top. The bell rings, the screen of the controller lights up.").at(1, 4, 1), 4, "CCC", "CCC", "CCC");
-            s.step("Feed the port with cables: 60 FE/t while it works.").at(4, 2, 1).put("battery", 4, 2, 1, 0.1f).cable(4, 2, 1, 2, 2, 1);
+            s.step("Feed the port at 2,400 V: 60 FE/t while it works. A transformer makes that voltage.").at(4, 2, 1).put("battery", 4, 2, 1, 0.1f).cable(4, 2, 1, 2, 2, 1);
             s.step("Insert uranium hexafluoride. One out of two comes out enriched, against one out of five in a single centrifuge. Depleted uranium always comes with it.")
                     .gui(big("rc_m_cascade").in(66, 37, "hexa", "Input: uranium hexafluoride").outChance(126, 26, "enriched", 1, 0.5f, "Enriched uranium (50%)").out(126, 48, "depleted", 1, "Depleted uranium").note("Cycle: 8 seconds, 9 600 FE.").cycle(2.6f));
             return s.step("Hoppers against the controller fill it and empty it. Right-click it at any time: if a block is missing, it says which one.").at(1, 2, 0);
@@ -5793,7 +5839,7 @@ public final class UraniumTechTree {
             slab(s.step("Three arc electrodes in a row, above the empty space.").at(2, 3, 1), 3, ".....", ".AAA.", ".....");
             slab(slab(s.step("Front wall: casings, or turbine glass to watch the arc.").at(2, 3, 0), 2, "CG.GC"), 3, "CGGGC");
             slab(s.step("Fifteen casings on top, and the foundry is complete. One of the casings must be a machine energy port: here, on the right.").at(2, 4, 1), 4, "CCCCC", "CCCCC", "CCCCC");
-            s.step("It is hungry: 90 to 200 FE/t. Link the port to a strong network, with a battery.").at(6, 2, 1).put("battery", 6, 2, 1, 0.1f).cable(6, 2, 1, 4, 2, 1);
+            s.step("It is hungry: 90 to 200 FE/t. Link the port to a strong 2,400 V line.").at(6, 2, 1).put("battery", 6, 2, 1, 0.1f).cable(6, 2, 1, 4, 2, 1);
             s.step("4 iron ingots and 1 coal make 6 steel, instead of 4 at a crafting table. Raw iron works too, and rusted metal from the ruins becomes steel again.")
                     .gui(big("rc_m_foundry").in(66, 26, "minecraft:iron_ingot", "Metal: iron, raw iron, rusted metal or steel").in(66, 48, "minecraft:coal", "Additive: coal, or a thorium ingot").out(126, 37, "steel", 6, "Steel, or ordnance steel").note("3 steel + 1 thorium ingot = 4 ordnance steel.").note("Cycle: 6 to 12 seconds.").cycle(2.8f));
             return s.step("Hoppers against the controller fill it and empty it. Right-click it: if a block is missing, or if the space under the electrodes is not empty, it says so.").at(2, 2, 0);
@@ -5816,7 +5862,7 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The crusher grinds ores into smaller pieces. Place it anywhere: it is the first machine of the uranium chain.")
                     .at(2, 1, 1).put("crusher", 2, 1, 1);
-            powered(s, "crusher", "It runs on FE (Forge Energy). Feed it with cables from a solar panel (up to 16 FE/t by day) and keep a heavy battery on the network for the night.");
+            powered(s, "crusher", "It runs on FE (Forge Energy). Stretch a wire from the terminal of a solar panel (up to 16 FE/t by day) to its own, and link a heavy battery for the night.");
             s.step("Right-click it to open its interface. Put the ore in the input slot: the arrow fills in 1 second and the result appears on the right.")
                     .gui(std("crushergui", "rc_m_crush")
                             .in(66, 37, "rawuranium", "Input: raw uranium ore (or deepslate)")
@@ -6059,7 +6105,7 @@ public final class UraniumTechTree {
             slab(slab(s, 3, "KKKKK", "K...K", "K...K", "K...K", "KKKKK"), 4, "KKKKK", "K...K", "K...K", "K...K", "KKKKK");
             slab(s.step("Close the roof: 24 casings, and the control rod drive in the middle. A bell rings, and the whole structure turns into one big machine. If it stays silent, open the controller: it lists what is missing.").at(2, 5, 2), 5, "KKKKK", "KKKKK", "KKVKK", "KKKKK", "KKKKK");
             s.step("Water first: connect a water pump with coolant pipes, against any side. Above 50 heat, the water cools the core much faster.").at(5, 1, 3).put("waterpump", 7, 1, 2, 0.1f).pipe(7, 1, 2, 7, 1, 3, 5, 1, 3, 4, 1, 3);
-            s.step("The energy goes out into the cables that touch the reactor, on any side: 240 FE/t at full power, +50% with MOX fuel. The real power is in the steam: link a steam turbine for about 1 900 FE/t.")
+            s.step("The energy goes out at 2,400 V through a high voltage wire, on any side of the reactor: 240 FE/t at full power, +50% with MOX fuel. The real power is in the steam: link a steam turbine for about 1 900 FE/t.")
                     .at(-1, 1, 3).cable(0, 1, 3, -2, 1, 3).put("battery", -2, 1, 4, 0.4f).cable(-2, 1, 3, -2, 1, 4);
             GuiSpec gs = new GuiSpec("reactorcontrolgui", 331, 240, 158).over("rc_panel", 0, 0, 331, 331).view(3, 3, 328, 155).cycle(4.0f)
                     .sprite("rc_gauge_normal", 22, 18, 44, 44, 41, 6).sprite("rc_gauge_heat", 82, 18, 44, 44, 41, 6)
@@ -6118,7 +6164,7 @@ public final class UraniumTechTree {
                 for (UraniumBlueprints.Cell c : here) if (!c.id().isEmpty()) s.put(c.id(), c.x(), c.y() + 1, c.z(), gap * k++);
             }
             UraniumBlueprints.Cell main = p.cells().stream().filter(c -> c.role() == UraniumBlueprints.Role.CONTROLLER).findFirst().orElse(p.cells().getFirst());
-            s.step(main.role() == UraniumBlueprints.Role.CONTROLLER ? (p.main().equals("reactor") || p.main().equals("energy_core") || p.main().equals("fusion_controller") ? "Within a second a bell rings and the blocks turn into one big machine. If" : "Within a second a bell rings: it is complete. If") + " it stays silent, right click the controller: it lists what is missing and marks the first place in orange." : "The structure is complete.").at(main.x(), main.y() + 1, main.z());
+            s.step(main.role() == UraniumBlueprints.Role.CONTROLLER ? (p.main().equals("reactor") || p.main().equals("energy_core") || UraniumStructures.kind(p.main()) != null ? "Within a second a bell rings and the blocks turn into one big machine. If" : "Within a second a bell rings: it is complete. If") + " it stays silent, right click the controller: it lists what is missing and marks the first place in orange." : "The structure is complete.").at(main.x(), main.y() + 1, main.z());
             s.step(p.done()).at(main.x(), main.y() + 1, main.z());
             for (UraniumBlueprints.Cell c : p.cells()) if (c.role().port()) { // vers l'exterieur, par le cote le plus proche
                 float x = c.x(), y = c.y() + 1, z = c.z(), dx = c.x() == 0 ? -2 : c.x() == p.width() - 1 ? 2 : 0, dz = dx != 0 && c.z() != p.depth() - 1 ? 0 : c.z() == p.depth() - 1 ? 2 : 0;
@@ -6164,9 +6210,9 @@ public final class UraniumTechTree {
         private boolean done() { int last = scene.steps.size() - 1; return plan != null && mode == 0 && (stepIdx >= last || stepIdx == last - 1 && stepT > 0.9f); }
 
         /** Modele d'un seul tenant de ce plan, ou null s'il garde ses blocs. */
-        private String whole() { return switch (plan.main()) { case "reactor" -> UraniumStructures.FISSION; case "fusion_controller" -> UraniumStructures.FUSION; case "energy_core" -> UraniumStructures.CORE + plan.size().replaceAll("\\D", ""); default -> null; }; }
+        private String whole() { return switch (plan.main()) { case "reactor" -> UraniumStructures.FISSION; case "energy_core" -> UraniumStructures.CORE + plan.size().replaceAll("\\D", ""); default -> UraniumStructures.kind(plan.main()) != null ? plan.main() : null; }; }
 
-        private static boolean stays(UraniumBlueprints.Cell c) { return c.role().port() || c.id().equals("fusion_controller"); }
+        private static boolean stays(UraniumBlueprints.Cell c) { return c.role().port() || UraniumStructures.kind(c.id()) != null; }
 
         /** Ajoute la structure finie ; renvoie les cles des cases dont le bloc a disparu dans le grand modele. */
         private java.util.Set<Long> finished(List<UraniumPonderPip.Show> shows) {
@@ -6181,7 +6227,8 @@ public final class UraniumTechTree {
             float t = time * 20f, grow = stepIdx == scene.steps.size() - 1 ? 1f : 0.94f + 0.06f * Draw.easeOut((stepT - 0.9f) / 0.35f);
             String id = whole();
             if (id != null) {
-                int cx = m.x(), cy = m.y() + (id.equals(UraniumStructures.FISSION) ? 2 : 0), cz = m.z() + (id.equals(UraniumStructures.FISSION) ? 2 : id.equals(UraniumStructures.FUSION) ? 3 : 0);
+                UraniumMultiblocks.Kind big = UraniumStructures.kind(id);
+                int cx = m.x(), cy = m.y() + (big != null ? big.mid() : id.equals(UraniumStructures.FISSION) ? 2 : 0), cz = m.z() + (big != null ? big.depth() / 2 : id.equals(UraniumStructures.FISSION) ? 2 : 0);
                 java.util.Set<UraniumStructures.Cell> keep = new java.util.HashSet<>();
                 for (UraniumBlueprints.Cell c : plan.cells()) if (stays(c)) keep.add(new UraniumStructures.Cell(c.x() - cx, c.y() - cy, c.z() - cz)); else gone.add(net.minecraft.core.BlockPos.asLong(c.x(), c.y() + 1, c.z()));
                 shows.add(new UraniumPonderPip.Show(id, keep, cx, cy + 1, cz, t, grow));

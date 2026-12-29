@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cc",
+    "cc"
+  ],
+  "key": {
+    "c": "uranium:low_voltage_cable"
+  },
+  "result": {
+    "id": "uranium:copper_wire",
+    "count": 1
+  }
+}

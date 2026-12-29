@@ -1,0 +1,18 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "arms_factory_controller",
+        "particle": "arms_factory_controller"
+      }
+    },
+    "on": {
+      "name": "on",
+      "map": {
+        "0": "arms_factory_controller_on",
+        "particle": "arms_factory_controller_on"
+      }
+    }
+  }
+}

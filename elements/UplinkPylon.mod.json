@@ -50,7 +50,7 @@
     "name": "Uplink Pylon",
     "specialInformation": {
       "fixedValue": [
-        "Sends the power of your cables to the nearest energy core.",
+        "Sends the power of its wires, at 2,400 V, to the nearest energy core.",
         "Right-click: shows the link."
       ]
     },

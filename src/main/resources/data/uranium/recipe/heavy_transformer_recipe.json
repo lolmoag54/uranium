@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ltl",
+    "tCt",
+    "lkl"
+  ],
+  "key": {
+    "l": "uranium:lead_plate",
+    "t": "uranium:transformer",
+    "C": "uranium:machine_casing",
+    "k": "uranium:control_unit"
+  },
+  "result": {
+    "id": "uranium:heavy_transformer",
+    "count": 1
+  }
+}

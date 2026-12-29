@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "www",
+    " l ",
+    "www"
+  ],
+  "key": {
+    "w": "uranium:copper_wire",
+    "l": "uranium:lead_plate"
+  },
+  "result": {
+    "id": "uranium:heavy_wire",
+    "count": 4
+  }
+}

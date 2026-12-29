@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "uranium:block/high_voltage_insulator"
+    },
+    "facing=down": {
+      "model": "uranium:block/high_voltage_insulator",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "uranium:block/high_voltage_insulator",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "uranium:block/high_voltage_insulator",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "uranium:block/high_voltage_insulator",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "uranium:block/high_voltage_insulator",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

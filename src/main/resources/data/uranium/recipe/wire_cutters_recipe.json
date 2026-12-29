@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "p p",
+    " i ",
+    "r r"
+  ],
+  "key": {
+    "p": "uranium:steel_plate",
+    "i": "minecraft:iron_ingot",
+    "r": "#minecraft:wool"
+  },
+  "result": {
+    "id": "uranium:wire_cutters",
+    "count": 1
+  }
+}

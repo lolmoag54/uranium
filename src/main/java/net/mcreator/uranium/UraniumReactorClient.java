@@ -660,7 +660,7 @@ public final class UraniumReactorClient {
                 double cap = Math.max(1, v.getLongOr("cap", 1));
                 bar(g, font, left + 11, top + 111, "STEAM FLOW", flow / MAX_FLOW, STEAMY, String.format(Locale.ROOT, "%.0f / %.0f", flow, MAX_FLOW), "Steam taken from " + reactors + " reactor" + (reactors > 1 ? "s" : "") + ".\nOne uranium reactor makes 160 per tick, MOX 240.");
                 bar(g, font, left + 11, top + 124, "CONDENSER WATER", f(v, "water"), COLD, Math.round(f(v, "water") * 100) + "%", "Without water, efficiency drops to 35%.\nLink coolant pipes to a condenser.");
-                bar(g, font, left + 11, top + 137, "POWER BUFFER", v.getLongOr("stored", 0) / cap, 0xFFFFE27A, fe(v.getLongOr("stored", 0)), "Put cables against a power port.\nWhen it is full, the turbine lets the steam go.");
+                bar(g, font, left + 11, top + 137, "POWER BUFFER", v.getLongOr("stored", 0) / cap, 0xFFFFE27A, fe(v.getLongOr("stored", 0)), "Link a power port with high voltage wire.\nWhen it is full, the turbine lets the steam go.");
             }
             b.tips(g, mx, my);
         }

@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/assembly_arm",
+  "textures": {
+    "all": "uranium:block/assembly_arm",
+    "particle": "uranium:block/assembly_arm",
+    "0": "uranium:block/assembly_arm"
+  }
+}

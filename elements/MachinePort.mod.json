@@ -42,7 +42,7 @@
     "specialInformation": {
       "fixedValue": [
         "Takes the place of an Industrial Casing.",
-        "Cables against it feed the machine."
+        "Needs 2,400 V: link its terminal with high voltage wire."
       ]
     },
     "hardness": 3.5,

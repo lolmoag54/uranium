@@ -15,6 +15,7 @@ for (const m of S.matchAll(new RegExp(`^ +(add|bonus|kill|bonusKill|auto)\\(${st
 }
 const ITEMS = new Set([...mc.read(`${J}init/UraniumModItems.java`).matchAll(/= (?:register|block|doubleBlock)\((?:"(\w+)"|UraniumModBlocks\.(\w+))/g)].map(m => 'uranium:' + (m[1] || m[2]).toLowerCase())), ARS = mc.read(`${J}UraniumArsenal.java`), kinds = [...ARS.matchAll(/^ +[tg]\("(\w+)"/gm)].map(m => m[1]); for (const m of ARS.matchAll(/^ +m\("(\w+)"/gm)) for (const k of kinds) ITEMS.add(`uranium:${m[1]}_${k}`);
 const FIRE = mc.read(`${J}UraniumFirearms.java`); for (const m of FIRE.slice(FIRE.indexOf('ITEMS = {'), FIRE.indexOf('};')).matchAll(/"(\w+)"/g)) ITEMS.add('uranium:' + m[1]); for (const m of mc.read(`${J}item/Gun.java`).matchAll(/\b[A-Z0-9_]+\("(\w+)"\)[,;]/g)) ITEMS.add('uranium:' + m[1]);
+{ const w = mc.read(`${J}UraniumWires.java`); for (const m of w.matchAll(/(?:block|thing)\(h, "(\w+)"|[A-Z]\("(\w+)", "[^"]+", \d/g)) ITEMS.add('uranium:' + (m[1] || m[2])); }
 const known = i => i.startsWith('#') || !i.startsWith('uranium:') || ITEMS.has(i);
 for (const n of Object.values(N)) { for (const p of n.parents) if (!N[p]) bad.push(`${n.id} : parent absent ${p}`); if (!known(n.item)) bad.push(`${n.id} : objet inconnu ${n.item}`); if (!n.desc.trim()) warn.push('sans description : ' + n.id); if (!n.auto && !n.parents.length && !n.sys.includes('THORIUM')) warn.push('sans parent : ' + n.id); }
 const PROOF = Object.fromEntries([...S.match(/PROOF = Map\.of\(([^)]*)\)/)[1].matchAll(/"(\w+)", "(\w+)"/g)].map(m => [m[1], full(m[2])])), byItem = {}; for (const n of Object.values(N)) if (!n.auto) byItem[n.item] = byItem[n.item] || n;
@@ -35,7 +36,7 @@ for (const m of (mc.read(`${J}UraniumArmory.java`) + FIRE).matchAll(/add\(Group\
 const flat = S.replace(/\n\s*/g, ' '), ings = s => [...s.matchAll(/ing\("([^"]+)"/g)].map(x => full(x[1]));
 for (const m of flat.matchAll(new RegExp(`process\\("(\\w+)", "(\\w+)", \\d+, ${str}((?:, ing\\("[^"]+", \\d+\\))+)\\);`, 'g'))) R.push([N[m[1]].item, ings(m[4]), N[m[2]] ? N[m[2]].item : '?' + m[2]]);
 const manual = []; for (const m of flat.matchAll(/addManual\("(\w+)", new Recipe\("([^"]+)", "([^"]+)", List\.of\(((?:ing\("[^"]+", \d+\)(?:, )?)+)\)/g)) { manual.push(m[1]); if (/Mining|Digging|Exploration/.test(m[2])) continue; R.push([N[m[1]].item, ings(m[4]), full(m[3])]); }
-for (const x of MANUAL) if (!Object.values(N).some(n => manual.includes(n.id) && n.item === x.split(' ')[0])) bad.push('recette livree mais pas dans l\'arbre : ' + x);
+for (const x of MANUAL) if (!/ old_\w+$/.test(x) && !Object.values(N).some(n => manual.includes(n.id) && n.item === x.split(' ')[0])) bad.push('recette livree mais pas dans l\'arbre : ' + x);
 // alambic : lu dans les classes que MCreator ecrit (le dernier objet nomme est le resultat) ; et la fiole, qu'on remplit d'un clic dans l'eau
 for (const f of fs.readdirSync(mc.abs(J + 'recipe/brewing'))) { const q = [...mc.read(J + 'recipe/brewing/' + f).matchAll(/UraniumModItems\.(\w+)\.get/g)].map(m => 'uranium:' + m[1].toLowerCase()), o = q.pop(); if (o) R.push([o, [...new Set(q)], 'minecraft:brewing_stand']); }
 R.push(['uranium:watervial', ['uranium:emptyvial'], 'minecraft:water_bucket']);

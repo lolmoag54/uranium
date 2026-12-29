@@ -41,8 +41,8 @@
     "name": "Low Voltage Cable",
     "specialInformation": {
       "fixedValue": [
-        "For the early game: 128 FE per tick for the whole line.",
-        "Does not join ordinary cables. Put a battery between the two."
+        "Old cable: it no longer carries power. Four of them make a copper wire.",
+        "Machines now have a terminal on top: link them with wires."
       ]
     },
     "hardness": 2.5,

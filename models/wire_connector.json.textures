@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "wire_connector",
+        "particle": "wire_connector"
+      }
+    }
+  }
+}

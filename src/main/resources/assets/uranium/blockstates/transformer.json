@@ -1,0 +1,117 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "uranium:block/transformer"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "uranium:block/transformer",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "uranium:block/transformer",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "uranium:block/transformer",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "on": "true"
+      },
+      "apply": {
+        "model": "uranium:block/transformer_up"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "on": "true"
+      },
+      "apply": {
+        "model": "uranium:block/transformer_up",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "on": "true"
+      },
+      "apply": {
+        "model": "uranium:block/transformer_up",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "on": "true"
+      },
+      "apply": {
+        "model": "uranium:block/transformer_up",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "on": "false"
+      },
+      "apply": {
+        "model": "uranium:block/transformer_down"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "on": "false"
+      },
+      "apply": {
+        "model": "uranium:block/transformer_down",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "on": "false"
+      },
+      "apply": {
+        "model": "uranium:block/transformer_down",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "on": "false"
+      },
+      "apply": {
+        "model": "uranium:block/transformer_down",
+        "y": 270
+      }
+    }
+  ]
+}

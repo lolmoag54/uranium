@@ -429,7 +429,7 @@ public final class UraniumClimateClient {
             small(g, "air in " + n1(f(data, "in")) + " °C", x + 102, y + 47, DIM);
             g.text(font, "Heat", x + 6, y + 57, INK, false);
             g.text(font, n1(kw) + " kW   " + fe(kw) + " FE/t", x + 50, y + 57, 0xFFFFFFFF, false);
-            String st = data.getBooleanOr("hot", false) ? "Shut down: too hot" : !data.getBooleanOr("power", false) ? "No power: connect an FE cable" : !on ? "Off"
+            String st = data.getBooleanOr("hot", false) ? "Shut down: too hot" : !data.getBooleanOr("power", false) ? "No power: connect a wire" : !on ? "Off"
                     : !run ? "Stopped: room too hot" : load < 0 ? "Follows the storage network of the room" : "Fixed load";
             small(g, st, x + 6, y + 71, run ? GOOD : on ? BAD : DIM);
             y += 88;

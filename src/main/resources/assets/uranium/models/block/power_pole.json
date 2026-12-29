@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/power_pole",
+  "textures": {
+    "0": "uranium:block/power_pole",
+    "all": "uranium:block/power_pole",
+    "particle": "uranium:block/power_pole"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " w ",
+    "cmc",
+    "pgp"
+  ],
+  "key": {
+    "w": "uranium:copper_wire",
+    "c": "uranium:copper_coil",
+    "m": "uranium:electric_motor",
+    "p": "uranium:steel_plate",
+    "g": "uranium:steel_gear"
+  },
+  "result": {
+    "id": "uranium:alternator",
+    "count": 1
+  }
+}

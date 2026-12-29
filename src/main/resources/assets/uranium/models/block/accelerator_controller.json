@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/accelerator_controller",
+  "textures": {
+    "all": "uranium:block/accelerator_controller",
+    "particle": "uranium:block/accelerator_controller",
+    "0": "uranium:block/accelerator_controller"
+  }
+}

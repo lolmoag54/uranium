@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/heavy_transformer",
+  "textures": {
+    "0": "uranium:block/heavy_transformer",
+    "all": "uranium:block/heavy_transformer",
+    "particle": "uranium:block/heavy_transformer"
+  }
+}

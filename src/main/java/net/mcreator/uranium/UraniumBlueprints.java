@@ -99,7 +99,7 @@ public final class UraniumBlueprints {
         }
         return new Plan("tb_controller", "turbine_controller", "", cells, "Three rotors in one line, right behind the place of the controller.",
                 "The steam inlet closes the line of rotors, in the center of the back face. Beside it, a condenser and a power port take the place of two casings.",
-                "Steam ducts from the inlet to a reactor, coolant pipes to the condenser, cables on the power port.",
+                "Steam ducts from the inlet to a reactor, coolant pipes to the condenser, high voltage wire on the power port.",
                 List.of("3 wide, 3 high, 5 deep.", "Turbine glass can replace any casing.", "At least one condenser and one power port, anywhere in the shell.", "The inlet must be in the center of the back face.", "Without water, the turbine runs at 35%.", "Up to 256 steam ducts. The inlet can also touch the reactor."));
     }
 
@@ -126,7 +126,7 @@ public final class UraniumBlueprints {
         for (BlockPos p : UraniumPower.pillars(c, t)) cells.add(new Cell(UraniumPower.STABILIZER, p.getX() + o, p.getY() + t, p.getZ() + o, Role.AROUND));
         int w = 2 * t + 1;
         return new Plan("ec_core", "energy_core", "Size " + t, cells, "Four stabilizers, level with the core, with one empty block between them and the shell. They stand in the open.", "",
-                "No cable touches the core. Place an uplink pylon to fill it and a downlink pylon to draw from it" + (t == 3 ? ", from any dimension." : ", up to " + (int) UraniumPower.RANGE[t] + " blocks away."),
+                "No wire touches the core. Place an uplink pylon to fill it and a downlink pylon to draw from it" + (t == 3 ? ", from any dimension." : ", up to " + (int) UraniumPower.RANGE[t] + " blocks away."),
                 List.of("Hollow cube, " + w + " x " + w + " x " + w + ", with the core in its exact center.", "Holds " + UraniumPower.amount(UraniumPower.CAPACITY[t]) + " FE.", "Turbine glass can replace any shell block.", "If the shell opens, the core leaks and bites, but breaks nothing.", "Breaking the core loses everything in it.", t < 3 ? "You can grow it later: build the bigger cube around, then remove the small one." : "The biggest size: pylons reach every dimension."));
     }
 
@@ -149,7 +149,7 @@ public final class UraniumBlueprints {
         for (int y = 1; y <= UraniumRelay.MASTS[t]; y++) cells.add(new Cell(UraniumRelay.MAST, m, y, m, Role.CORE));
         return new Plan("st_wireless", "wireless_access_point", t == 1 ? "Mast" : "Station", cells, "Relay masts, stacked straight on the access point.", "",
                 "Storage cables reach it from below" + (t == 1 ? " or from any side" : ", or through any base plate") + ". Give the network power: the dish opens.",
-                List.of(t == 1 ? "2 masts on a wireless access point." : "3 masts on the access point, and 8 base plates around it.", "The access point works alone too, exactly as before.", "Range: 32 blocks, and 16 more per range card, 4 cards at most.", "Once deployed, height no longer counts: only the distance on the map.", "Right click the access point: the rings show how far it reaches.", "Red light: the network has no power."));
+                List.of(t == 1 ? "2 masts on a wireless access point." : "3 masts on the access point, and 8 base plates around it.", "The access point works alone too, exactly as before.", "Range: 32 blocks, and more with range cards, 4 at most.", "Once deployed, height no longer counts: only the distance on the map.", "Right click the access point: the rings show how far it reaches.", "Red light: the network has no power."));
     }
 
     private static List<Plan> all;
@@ -163,20 +163,36 @@ public final class UraniumBlueprints {
         for (UraniumMultiblocks.Kind k : K) l.add(switch (k) {
             case VAULT -> large(k, "mb_vault", Map.of("1 1 0", "turbine_power_port", "1 -1 0", "turbine_glass", "2 0 0", "turbine_glass"),
                     "The decay core goes in the exact center, right behind the place of the controller.", "A turbine power port takes the place of one casing: the current comes out there.",
-                    "Cables on the power port, hoppers on the controller. It needs no water and no power.",
+                    "High voltage wire on the power port, hoppers on the controller. It needs no water and no power.",
                     "3 wide, 3 high, 3 deep.", "Turbine glass can replace any casing.", "At least one turbine power port, anywhere in the shell. Several share the output.", "Fuel: spent rods, fission waste, vitrified waste.");
             case CASCADE -> large(k, "mb_cascade", Map.of("1 1 0", "machine_port", "1 -1 0", "turbine_glass", "1 -1 1", "turbine_glass", "0 0 1", "turbine_glass"),
                     "Two cascade rotors, one on the other, in the middle.", "A machine energy port takes the place of one casing: 60 FE/t come in there.",
-                    "Cables on the energy port, hoppers on the controller.",
+                    "High voltage wire on the energy port, hoppers on the controller.",
                     "3 wide, 4 high, 3 deep.", "The controller is on the second layer, not in the middle of the face.", "Turbine glass can replace any casing.", "At least one machine energy port, anywhere in the shell.");
             case FOUNDRY -> large(k, "mb_foundry", Map.of("1 2 0", "machine_port", "0 -1 0", "turbine_glass", "0 1 0", "turbine_glass", "0 -1 1", "turbine_glass", "0 0 1", "turbine_glass", "0 1 1", "turbine_glass"),
                     "Three arc electrodes in a row. The three blocks under them must stay empty: the metal melts there.", "A machine energy port takes the place of one casing. The foundry draws 90 to 200 FE/t.",
-                    "Cables on the energy port, hoppers on the controller.",
+                    "High voltage wire on the energy port, hoppers on the controller.",
                     "5 wide, 4 high, 3 deep.", "The three blocks under the electrodes stay empty.", "Turbine glass can replace any casing.", "At least one machine energy port, anywhere in the shell.");
             case FUSION -> large(k, "fu_controller", Map.of("3 3 0", "turbine_power_port", "3 -3 0", "machine_port", "6 -1 0", "turbine_condenser", "6 1 0", "turbine_condenser", "0 -1 0", "turbine_glass", "0 1 0", "turbine_glass", "0 -2 0", "turbine_glass", "0 2 0", "turbine_glass"),
                     "Magnets around and inside the plasma ring. The ring itself, 16 blocks, must stay empty.", "Four casings change: a machine energy port to ignite, a turbine power port for the output, and two condensers for the water.",
-                    "Power to the energy port, 4 million FE to ignite. Water to both condensers. Cables on the power port.",
+                    "Power to the energy port, 4 million FE to ignite. Water to both condensers. High voltage wire on the power port.",
                     "7 wide, 3 high, 7 deep. The four corner columns are cut: leave them as they are.", "41 magnets: 9 in the middle layer, 16 below and 16 above the ring.", "Turbine glass can replace any casing.", "At least one energy port, one power port and one condenser. Two condensers are needed to run without a stop.", "Burns plutonium ingots and nothing else.");
+            case ORE -> large(k, "mb_ore", Map.of("3 2 0", "machine_port", "0 -1 0", "turbine_glass", "0 1 0", "turbine_glass"),
+                    "Five crusher drums in one line, right behind the place of the controller. The ten blocks beside them must stay empty.", "A machine energy port takes the place of one casing: 300 FE/t come in there.",
+                    "High voltage wire on the energy port. Hoppers and pipes work against any side: ores go in, ingots come out.",
+                    "5 wide, 3 high, 7 deep.", "Turbine glass can replace any casing.", "At least one machine energy port, anywhere in the shell.", "Up to 8 ores every 5 seconds, 3 ingots for each.", "The hopper and the chimney rise 2 blocks above the roof: keep that air free to see them.");
+            case REFINERY -> large(k, "mb_refinery", Map.of("2 2 0", "machine_port", "0 0 2", "turbine_glass", "0 0 4", "turbine_glass"),
+                    "Five refinery trays on top of each other, in the exact middle. The forty blocks around them must stay empty.", "A machine energy port takes the place of one casing: 400 FE/t come in there.",
+                    "High voltage wire on the energy port. Hoppers and pipes work against any side: oil sand or bitumen goes in, plastic and jerrycans come out.",
+                    "5 wide, 7 high, 5 deep. The four corner columns are cut: leave them as they are.", "The controller is on the second layer, in the middle of the front face.", "Turbine glass can replace any casing.", "At least one machine energy port, anywhere in the shell.", "A polymerization catalyst is optional: half more plastic, twice the fuel.");
+            case ACCELERATOR -> large(k, "mb_accelerator", Map.of("4 4 0", "machine_port", "4 -4 0", "machine_port", "0 -1 0", "turbine_glass", "0 1 0", "turbine_glass"),
+                    "24 accelerator coils make the ring, one block behind the shell. The collision chamber goes in the exact center, on the floor of the hall.", "Machine energy ports take the place of casings. The beam draws 20,000 FE/t: several ports help.",
+                    "Superconducting or high voltage wire on the energy port. The energy comes from fusion, or from an energy core.",
+                    "9 wide, 3 high, 9 deep. The four corner columns are cut.", "The shell is made of fusion casings. Turbine glass can replace any of them.", "The hall around the collision chamber can stay empty.", "At least one machine energy port, anywhere in the shell.", "Coal into diamonds, lead into radium, bismuth into polonium, uranium into plutonium.");
+            case ARMS -> large(k, "mb_arms", Map.of("2 3 0", "machine_port", "0 -1 0", "turbine_glass", "0 1 0", "turbine_glass", "0 -2 0", "turbine_glass", "0 2 0", "turbine_glass"),
+                    "Three assembly arms in a row, one free block between them. The twelve blocks around them must stay empty.", "A machine energy port takes the place of one casing: 500 FE/t come in there.",
+                    "High voltage wire on the energy port. Choose a recipe with the arrows, then keep the parts coming: it never stops.",
+                    "7 wide, 3 high, 5 deep.", "Turbine glass can replace any casing.", "At least one machine energy port, anywhere in the shell.", "It knows every recipe of the gunsmith bench that you have unlocked.", "Ammunition comes out twice as fast as from the bench, two for one.");
         });
         for (int t = 1; t <= 3; t++) l.add(core(t));
         l.add(relay(1));

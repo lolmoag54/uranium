@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/high_voltage_insulator",
+  "textures": {
+    "0": "uranium:block/high_voltage_insulator",
+    "all": "uranium:block/high_voltage_insulator",
+    "particle": "uranium:block/high_voltage_insulator"
+  }
+}

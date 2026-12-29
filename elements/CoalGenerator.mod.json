@@ -81,7 +81,7 @@
     "specialInformation": {
       "fixedValue": [
         "40 FE per tick. Burns coal, charcoal or coal blocks.",
-        "Touch it with a cable."
+        "Its terminal gives 120 V: link it with wires."
       ]
     },
     "hardness": 3.5,

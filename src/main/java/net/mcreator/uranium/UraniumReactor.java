@@ -137,7 +137,7 @@ public final class UraniumReactor {
 
     // ================================================================== suivi des blocs qui travaillent
     static final Set<String> TRACKED = Set.of("reactor", "turbine_controller", "turbine_condenser", "turbine_power_port", "reactor_alarm", "waste_cask",
-            "decontamination_shower", "vault_controller", "cascade_controller", "foundry_controller", "machine_port", "fusion_controller", // les cinq derniers : UraniumMultiblocks
+            "decontamination_shower", "vault_controller", "cascade_controller", "foundry_controller", "machine_port", "fusion_controller", "ore_plant_controller", "refinery_controller", "accelerator_controller", "arms_factory_controller", // les cinq derniers : UraniumMultiblocks
             "coal_generator", "oil_generator", "energy_core", "uplink_pylon", "downlink_pylon", // UraniumPower
             UraniumComputer.CASE, UraniumComputer.MONITOR);
 
@@ -233,7 +233,6 @@ public final class UraniumReactor {
         long checked = Long.MIN_VALUE / 2;
         BlockPos at;                                   // premiere place a corriger
         final Map<String, Integer> missing = new java.util.LinkedHashMap<>(); // bloc -> nombre ; « empty » : place a vider
-        final List<UraniumGrid.Link> cables = new ArrayList<>();              // cables contre une face, et le cote qu'ils presentent
         final List<BlockPos> taps = new ArrayList<>(), skin = new ArrayList<>(); // pieces contre un tuyau ; toutes les pieces de la coque
     }
 
@@ -257,7 +256,7 @@ public final class UraniumReactor {
         if (!UraniumStructures.loaded(l, pos)) return; // a moitie charge : ne rien conclure
         b.checked = l.getGameTime();
         b.missing.clear();
-        b.cables.clear();
+        
         b.taps.clear();
         b.skin.clear();
         b.at = null;
@@ -297,10 +296,7 @@ public final class UraniumReactor {
                 BlockPos q = p.relative(d), o = q.subtract(c);
                 if (Math.max(Math.abs(o.getX()), Math.max(Math.abs(o.getY()), Math.abs(o.getZ()))) <= 2 || !l.isLoaded(q)) continue;
                 BlockState s = l.getBlockState(q);
-                if (UraniumGrid.isCable(s)) {
-                    UraniumGrid.acceptCables(be);
-                    b.cables.add(new UraniumGrid.Link(q, d.getOpposite()));
-                } else if (!p.equals(pos) && path(s).startsWith("coolantpipe")) {
+                if (!p.equals(pos) && path(s).startsWith("coolantpipe")) {
                     CompoundTag t = be.getPersistentData();
                     if (!t.getBooleanOr("rcSink", false)) {
                         t.putBoolean("rcFluid", true);
@@ -401,7 +397,7 @@ public final class UraniumReactor {
         t.putDouble("rcWater", water);
         be.setChanged();
 
-        int fe = UraniumGrid.feed(l, b.cables, (int) (DIRECT_FE * p * (1 + MOX_BONUS * mox)));
+        int fe = UraniumGrid.feed(l, pos, (int) (DIRECT_FE * p * (1 + MOX_BONUS * mox)));
         OUTPUT.put(pos.immutable(), new Out(fe, made));
 
         Direction f = facing(l.getBlockState(pos));
@@ -634,7 +630,7 @@ public final class UraniumReactor {
         UraniumGrid.acceptCables(be);
         EnergyHandler h = UraniumGrid.energy(l, p, null);
         if (h == null || h.getAmountAsLong() <= 0) return;
-        int sent = UraniumGrid.feed(l, p, (int) Math.min(4096, h.getAmountAsLong()));
+        int sent = UraniumGrid.feed(l, p, (int) Math.min(100_000, h.getAmountAsLong()));
         if (sent > 0) try (Transaction tx = Transaction.openRoot()) {
             h.extract(sent, tx);
             tx.commit();

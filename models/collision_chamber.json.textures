@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "collision_chamber",
+        "particle": "collision_chamber"
+      }
+    }
+  }
+}

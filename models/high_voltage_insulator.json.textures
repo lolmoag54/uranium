@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "high_voltage_insulator",
+        "particle": "high_voltage_insulator"
+      }
+    }
+  }
+}

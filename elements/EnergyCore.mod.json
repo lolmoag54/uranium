@@ -80,7 +80,7 @@
     "name": "Energy Core",
     "specialInformation": {
       "fixedValue": [
-        "Stores up to 20 billion FE, without cables: see the pylons.",
+        "Stores up to 20 billion FE, without wires: see the pylons.",
         "Right-click: shows what is missing. Breaking it loses the energy."
       ]
     },

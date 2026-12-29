@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/refinery_tray",
+  "textures": {
+    "all": "uranium:block/refinery_tray",
+    "particle": "uranium:block/refinery_tray",
+    "0": "uranium:block/refinery_tray"
+  }
+}

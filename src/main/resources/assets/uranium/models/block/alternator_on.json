@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/alternator_on",
+  "textures": {
+    "0": "uranium:block/alternator_on",
+    "all": "uranium:block/alternator_on",
+    "particle": "uranium:block/alternator_on"
+  }
+}

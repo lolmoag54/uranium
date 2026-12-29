@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/wire_connector",
+  "textures": {
+    "0": "uranium:block/wire_connector",
+    "all": "uranium:block/wire_connector",
+    "particle": "uranium:block/wire_connector"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "i i",
+    "ppp",
+    " o "
+  ],
+  "key": {
+    "i": "uranium:high_voltage_insulator",
+    "p": "uranium:steel_plate",
+    "o": "uranium:power_pole"
+  },
+  "result": {
+    "id": "uranium:pole_crossarm",
+    "count": 1
+  }
+}

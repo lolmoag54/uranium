@@ -22,6 +22,11 @@ import net.mcreator.uranium.UraniumMod;
 @EventBusSubscriber
 public class UraniumModBlockEntities {
 	public static final DeferredRegister<BlockEntityType<?>> REGISTRY = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, UraniumMod.MODID);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ArmsFactoryControllerBlockEntity>> ARMS_FACTORY_CONTROLLER = register("arms_factory_controller", UraniumModBlocks.ARMS_FACTORY_CONTROLLER,
+			ArmsFactoryControllerBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AcceleratorControllerBlockEntity>> ACCELERATOR_CONTROLLER = register("accelerator_controller", UraniumModBlocks.ACCELERATOR_CONTROLLER, AcceleratorControllerBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RefineryControllerBlockEntity>> REFINERY_CONTROLLER = register("refinery_controller", UraniumModBlocks.REFINERY_CONTROLLER, RefineryControllerBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OrePlantControllerBlockEntity>> ORE_PLANT_CONTROLLER = register("ore_plant_controller", UraniumModBlocks.ORE_PLANT_CONTROLLER, OrePlantControllerBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PcMonitorBlockEntity>> PC_MONITOR = register("pc_monitor", UraniumModBlocks.PC_MONITOR, PcMonitorBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PcBenchBlockEntity>> PC_BENCH = register("pc_bench", UraniumModBlocks.PC_BENCH, PcBenchBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PcCaseBlockEntity>> PC_CASE = register("pc_case", UraniumModBlocks.PC_CASE, PcCaseBlockEntity::new);
@@ -135,6 +140,10 @@ public class UraniumModBlockEntities {
 
 	@SubscribeEvent
 	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+		event.registerBlockEntity(Capabilities.Item.BLOCK, ARMS_FACTORY_CONTROLLER.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, ACCELERATOR_CONTROLLER.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, REFINERY_CONTROLLER.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, ORE_PLANT_CONTROLLER.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, PC_MONITOR.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, PC_BENCH.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, PC_CASE.get(), WorldlyContainerWrapper::new);

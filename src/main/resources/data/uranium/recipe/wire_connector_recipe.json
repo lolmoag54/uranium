@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " w ",
+    " b ",
+    " p "
+  ],
+  "key": {
+    "w": "uranium:copper_wire",
+    "b": "minecraft:brick",
+    "p": "uranium:steel_plate"
+  },
+  "result": {
+    "id": "uranium:wire_connector",
+    "count": 4
+  }
+}

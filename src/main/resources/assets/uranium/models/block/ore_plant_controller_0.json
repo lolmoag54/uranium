@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/ore_plant_controller",
+  "textures": {
+    "all": "uranium:block/ore_plant_controller_on",
+    "particle": "uranium:block/ore_plant_controller_on",
+    "0": "uranium:block/ore_plant_controller_on"
+  }
+}

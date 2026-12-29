@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " w ",
+    "ttt",
+    " p "
+  ],
+  "key": {
+    "w": "uranium:copper_wire",
+    "t": "minecraft:terracotta",
+    "p": "uranium:steel_plate"
+  },
+  "result": {
+    "id": "uranium:high_voltage_insulator",
+    "count": 3
+  }
+}

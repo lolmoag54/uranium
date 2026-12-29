@@ -193,7 +193,7 @@ public final class UraniumArmory {
         if (index < 0 || index >= RECIPES.size() || times < 1 || !p.isAlive() || p.isSpectator() || !near(p)) return 0;
         Craft c = RECIPES.get(index);
         ItemStack out = new ItemStack(item(c.item), c.count);
-        if (!UraniumTechTree.allowed(p, out)) { p.sendOverlayMessage(Component.literal("Locked: discover the previous technologies first.").withStyle(ChatFormatting.RED)); return 0; }
+        if (!UraniumTechTree.TechTreeCommon.allowed(p, out)) { p.sendOverlayMessage(Component.literal("Locked: discover the previous technologies first.").withStyle(ChatFormatting.RED)); return 0; }
         int n = Math.min(Math.min(times, 64), times(p, c));
         if (n <= 0) return 0;
         Inventory inv = p.getInventory();

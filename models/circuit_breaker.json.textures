@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "circuit_breaker",
+        "particle": "circuit_breaker"
+      }
+    }
+  }
+}

@@ -140,7 +140,7 @@ public final class UraniumComputer {
     /** Machines connues, par palier. Les secondes n'ont pas d'interface a ouvrir : on les surveille seulement. */
     static final String[] DRIVEN = {"",
             "shaper thoriumgrinder leachingvat precipitationdryer metallurgicalfurnace coal_generator",
-            "crusher centrifuge reactor turbine_controller vault_controller cascade_controller foundry_controller hotwaterextractor distillationcolumn steamcracker polymerizationreactor",
+            "crusher centrifuge reactor turbine_controller vault_controller cascade_controller foundry_controller ore_plant_controller refinery_controller accelerator_controller arms_factory_controller hotwaterextractor distillationcolumn steamcracker polymerizationreactor",
             "splitter closedindustrialprocessingunit crystallizer encapsulatingunit xr_fanalyser radiumelectrolyzer oil_generator storage_terminal climate_panel server_rack",
             "irradiationchannel poloniumdissolver depositioncell sublimationfurnace",
             "coolingpool reprocessingplant plutoniumpurifier calcinationfurnace moxfabricator plutoniumfoundry vitrifier energy_core fusion_controller"};
@@ -152,7 +152,7 @@ public final class UraniumComputer {
         ONLY_WATCH = Set.of(String.join(" ", WATCHED).trim().split(" +"));
     }
     /** Pour ces blocs, « formed » dit si la structure est complete ; pour les autres, s'ils tournent. */
-    private static final Set<String> STRUCTURES = Set.of("turbine_controller", "vault_controller", "cascade_controller", "foundry_controller", "energy_core", "fusion_controller");
+    private static final Set<String> STRUCTURES = Set.of("turbine_controller", "vault_controller", "cascade_controller", "foundry_controller", "energy_core", "fusion_controller", "ore_plant_controller", "refinery_controller", "accelerator_controller", "arms_factory_controller");
 
     private UraniumComputer() {}
 
@@ -323,7 +323,7 @@ public final class UraniumComputer {
         Specs s = specs(contents(c));
         if (s.problem != null) return s.problem;
         if (((BlockEntity) c).getPersistentData().getBooleanOr("pcOff", false)) return "The PC is off: right-click the tower.";
-        return is(l.getBlockState(pc), "formed") ? null : "The PC has no power: put a cable against it.";
+        return is(l.getBlockState(pc), "formed") ? null : "The PC has no power: link its terminal with a wire.";
     }
 
     /** Un bout du cable, puis l'autre, dans l'ordre qu'on veut. Le cable est depense au branchement, et rendu quand on casse l'ecran. */
@@ -380,7 +380,7 @@ public final class UraniumComputer {
             ((BlockEntity) c).setChanged();
             EnergyHandler h = UraniumGrid.energy(l, at, null);
             sound(l, at, "minecraft:block.stone_button.click_on", SoundSource.BLOCKS, 0.6f, off ? 0.8f : 1.2f);
-            say(p, off ? "PC off." : h != null && h.getAmountAsLong() <= 0 ? "PC on, but it has no power: put a cable against it." : "PC on.", off ? ChatFormatting.GRAY : ChatFormatting.GREEN);
+            say(p, off ? "PC off." : h != null && h.getAmountAsLong() <= 0 ? "PC on, but it has no power: link its terminal with a wire." : "PC on.", off ? ChatFormatting.GRAY : ChatFormatting.GREEN);
             return;
         }
         String no = trouble(l, at);
@@ -682,7 +682,7 @@ public final class UraniumComputer {
                 boolean hot = v.getBooleanOr("hot", false), full = rows.stream().anyMatch(w -> w.getIntOr("lock", 0) == 2);
                 String[] k = {"CPU", "GPU", "RAM", "SSD", "PSU"}, s = {hot ? "too hot!" : "tier " + t[1] + " / 5", v.getIntOr("range", 0) + " blocks", driven + " / " + memory, String.format(Locale.ROOT, "%.2f s", REFRESH[t[4]] / 20.0), minutes < 60 ? minutes + " min" : String.format(Locale.ROOT, "%d h %02d", minutes / 60, minutes % 60)};
                 int[] col = {HUE[t[1]], HUE[t[3]], full ? UraniumReactorClient.WARN : UraniumReactorClient.INK, HUE[t[4]], HUE[t[5]]};
-                String[] tip = {hot ? "This cooler is too weak: the processor only runs\nmachines of the cooler's tier." : "Highest tier of machines this PC can run.", "Scan range around the PC, in every direction.", full ? "Not enough memory for every machine:\nthe closest ones come first." : "Machines managed / memory.", "Time between two updates of this screen.", "How long the reserve lasts without a cable."};
+                String[] tip = {hot ? "This cooler is too weak: the processor only runs\nmachines of the cooler's tier." : "Highest tier of machines this PC can run.", "Scan range around the PC, in every direction.", full ? "Not enough memory for every machine:\nthe closest ones come first." : "Machines managed / memory.", "Time between two updates of this screen.", "How long the reserve lasts without a wire."};
                 for (int i = 0; i < 5; i++) {
                     int yy = y + 6 + i * 15;
                     UraniumReactorClient.small(g, f, k[i], x + 6, yy + 1, UraniumReactorClient.DIM, 0.75f);

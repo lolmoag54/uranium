@@ -130,7 +130,11 @@ public final class ShaperLogic {
         Map.entry('s', "uranium:heat_sink"),
         Map.entry('t', "uranium:radiation_shield"),
         Map.entry('y', "uranium:hydraulic_piston"),
-        Map.entry('z', "uranium:control_unit")
+        Map.entry('z', "uranium:control_unit"),
+        Map.entry('h', "uranium:industrial_casing"),
+        Map.entry('j', "uranium:fusion_casing"),
+        Map.entry('v', "uranium:thunder_coil"),
+        Map.entry('w', "uranium:plutoniumcomponent")
     );
 
     // ============================================================ recettes
@@ -215,7 +219,6 @@ public final class ShaperLogic {
     }
 
     private static void buildRecipes(List<Recipe> list) {
-        add(list, "uranium:cable", 6, 20, 5, ".CCC.", "CRCRC", "CCRCC", "CRCRC", ".CCC.");
         add(list, "uranium:coolantpipe", 6, 20, 5, ".aCa.", "AIAIA", "CARAC", "AIAIA", ".aCa.");
         add(list, "uranium:storage_cable", 8, 32, 5, "..P..", ".PCP.", "PCiCP", ".PCP.", "..P..");
         add(list, "uranium:grossebatterie", 1, 40, 2, "ACPCA", "CAPAC", "PnbnP", "CAPAC", "ACPCA");
@@ -286,6 +289,16 @@ public final class ShaperLogic {
         add(list, "uranium:waste_cask", 1, 96, 1, "BlllB", "ltAtl", "lA.Al", "ltAtl", "BlllB");
         add(list, "uranium:decontamination_shower", 1, 64, 2, "aaYaa", ".aWa.", ".aia.", ".CCC.", ".....");
         add(list, "uranium:vitrifier", 1, 400, 1, "KAlAK", "AstsA", "lHfHl", "AszsA", "KAlAK");
+        // 2026-12-29 : les quatre usines (UraniumFactory)
+        add(list, "uranium:crusher_drum", 1, 120, 1, "aaaaa", "akAka", "aAxAa", "akAka", "aaaaa");
+        add(list, "uranium:ore_plant_controller", 1, 200, 1, "hhhhh", "hizih", "hyfyh", "hizih", "hhDhh");
+        add(list, "uranium:refinery_tray", 1, 120, 1, "aaaaa", "aYsYa", "aGWGa", "aYsYa", "aaaaa");
+        add(list, "uranium:refinery_controller", 1, 200, 1, "hhhhh", "hizih", "hWfWh", "hizih", "hhYhh");
+        add(list, "uranium:assembly_arm", 1, 120, 1, "..aaa", "..y.k", "..x..", ".aza.", "aaaaa");
+        add(list, "uranium:arms_factory_controller", 1, 200, 1, "hhhhh", "hizih", "hxfxh", "hizih", "hhJhh");
+        add(list, "uranium:accelerator_coil", 1, 400, 1, "aoooa", "oAnAo", "on.no", "oAnAo", "aoooa");
+        add(list, "uranium:collision_chamber", 1, 400, 1, "ajtja", "jnwnj", "tw.wt", "jnwnj", "ajtja");
+        add(list, "uranium:accelerator_controller", 1, 400, 1, "jjjjj", "jizij", "jvwvj", "jizij", "jjujj");
     }
 
     private static void add(List<Recipe> list, String outputId, int count, int fePerTick, int progressPerTick, String... rows) {

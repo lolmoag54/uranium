@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "wLw",
+    "pcp",
+    "ppp"
+  ],
+  "key": {
+    "w": "uranium:copper_wire",
+    "L": "minecraft:lever",
+    "p": "uranium:steel_plate",
+    "c": "uranium:copper_coil"
+  },
+  "result": {
+    "id": "uranium:circuit_breaker",
+    "count": 1
+  }
+}

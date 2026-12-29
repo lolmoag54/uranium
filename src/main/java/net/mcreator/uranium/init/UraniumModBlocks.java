@@ -16,6 +16,15 @@ import java.util.function.Function;
 
 public class UraniumModBlocks {
 	public static final DeferredRegister.Blocks REGISTRY = DeferredRegister.createBlocks(UraniumMod.MODID);
+	public static final DeferredBlock<Block> ARMS_FACTORY_CONTROLLER;
+	public static final DeferredBlock<Block> ACCELERATOR_CONTROLLER;
+	public static final DeferredBlock<Block> REFINERY_CONTROLLER;
+	public static final DeferredBlock<Block> ORE_PLANT_CONTROLLER;
+	public static final DeferredBlock<Block> ASSEMBLY_ARM;
+	public static final DeferredBlock<Block> COLLISION_CHAMBER;
+	public static final DeferredBlock<Block> ACCELERATOR_COIL;
+	public static final DeferredBlock<Block> REFINERY_TRAY;
+	public static final DeferredBlock<Block> CRUSHER_DRUM;
 	public static final DeferredBlock<Block> CONTROL_ROD_DRIVE;
 	public static final DeferredBlock<Block> FUEL_CHANNEL;
 	public static final DeferredBlock<Block> REACTOR_CASING;
@@ -213,6 +222,15 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> LOW_VOLTAGE_CABLE;
 	public static final DeferredBlock<Block> CORE_STABILIZER;
 	static {
+		ARMS_FACTORY_CONTROLLER = register("arms_factory_controller", ArmsFactoryControllerBlock::new);
+		ACCELERATOR_CONTROLLER = register("accelerator_controller", AcceleratorControllerBlock::new);
+		REFINERY_CONTROLLER = register("refinery_controller", RefineryControllerBlock::new);
+		ORE_PLANT_CONTROLLER = register("ore_plant_controller", OrePlantControllerBlock::new);
+		ASSEMBLY_ARM = register("assembly_arm", AssemblyArmBlock::new);
+		COLLISION_CHAMBER = register("collision_chamber", CollisionChamberBlock::new);
+		ACCELERATOR_COIL = register("accelerator_coil", AcceleratorCoilBlock::new);
+		REFINERY_TRAY = register("refinery_tray", RefineryTrayBlock::new);
+		CRUSHER_DRUM = register("crusher_drum", CrusherDrumBlock::new);
 		CONTROL_ROD_DRIVE = register("control_rod_drive", ControlRodDriveBlock::new);
 		FUEL_CHANNEL = register("fuel_channel", FuelChannelBlock::new);
 		REACTOR_CASING = register("reactor_casing", ReactorCasingBlock::new);

@@ -1,6 +1,228 @@
 {
   "mod_elements": [
     {
+      "name": "UraniumWiresClient",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_wires_client",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumWiresClient.java"
+        ]
+      },
+      "path": "~/energy"
+    },
+    {
+      "name": "UraniumWires",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_wires",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumWires.java"
+        ]
+      },
+      "path": "~/energy"
+    },
+    {
+      "name": "UraniumCircuit",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_circuit",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumCircuit.java"
+        ]
+      },
+      "path": "~/energy"
+    },
+    {
+      "name": "UraniumFactory",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_factory",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumFactory.java"
+        ]
+      },
+      "path": "~/machines/multiblocs"
+    },
+    {
+      "name": "ArmsFactoryController",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "arms_factory_controller",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/blockstates/arms_factory_controller.json",
+          "src/main/resources/assets/uranium/models/item/arms_factory_controller.json",
+          "src/main/resources/data/uranium/loot_table/blocks/arms_factory_controller.json",
+          "src/main/resources/assets/uranium/models/block/arms_factory_controller.json",
+          "src/main/java/net/mcreator/uranium/block/ArmsFactoryControllerBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/ArmsFactoryControllerBlockEntity.java",
+          "src/main/resources/assets/uranium/items/arms_factory_controller.json",
+          "src/main/resources/assets/uranium/models/block/arms_factory_controller_0.json"
+        ]
+      },
+      "path": "~/machines/multiblocs"
+    },
+    {
+      "name": "AcceleratorController",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "accelerator_controller",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/AcceleratorControllerBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/AcceleratorControllerBlockEntity.java",
+          "src/main/resources/assets/uranium/items/accelerator_controller.json",
+          "src/main/resources/assets/uranium/models/block/accelerator_controller.json",
+          "src/main/resources/data/uranium/loot_table/blocks/accelerator_controller.json",
+          "src/main/resources/assets/uranium/models/item/accelerator_controller.json",
+          "src/main/resources/assets/uranium/models/block/accelerator_controller_0.json",
+          "src/main/resources/assets/uranium/blockstates/accelerator_controller.json"
+        ]
+      },
+      "path": "~/machines/multiblocs"
+    },
+    {
+      "name": "RefineryController",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "refinery_controller",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/refinery_controller.json",
+          "src/main/resources/assets/uranium/blockstates/refinery_controller.json",
+          "src/main/resources/assets/uranium/models/block/refinery_controller_0.json",
+          "src/main/java/net/mcreator/uranium/block/RefineryControllerBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/RefineryControllerBlockEntity.java",
+          "src/main/resources/assets/uranium/items/refinery_controller.json",
+          "src/main/resources/data/uranium/loot_table/blocks/refinery_controller.json",
+          "src/main/resources/assets/uranium/models/block/refinery_controller.json"
+        ]
+      },
+      "path": "~/machines/multiblocs"
+    },
+    {
+      "name": "OrePlantController",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "ore_plant_controller",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/ore_plant_controller.json",
+          "src/main/resources/assets/uranium/models/block/ore_plant_controller.json",
+          "src/main/java/net/mcreator/uranium/block/OrePlantControllerBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/ore_plant_controller.json",
+          "src/main/resources/assets/uranium/blockstates/ore_plant_controller.json",
+          "src/main/resources/assets/uranium/models/item/ore_plant_controller.json",
+          "src/main/java/net/mcreator/uranium/block/entity/OrePlantControllerBlockEntity.java",
+          "src/main/resources/assets/uranium/models/block/ore_plant_controller_0.json"
+        ]
+      },
+      "path": "~/machines/multiblocs"
+    },
+    {
+      "name": "AssemblyArm",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "assembly_arm",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/assembly_arm.json",
+          "src/main/resources/data/uranium/loot_table/blocks/assembly_arm.json",
+          "src/main/resources/assets/uranium/blockstates/assembly_arm.json",
+          "src/main/resources/assets/uranium/items/assembly_arm.json",
+          "src/main/resources/assets/uranium/models/block/assembly_arm.json",
+          "src/main/java/net/mcreator/uranium/block/AssemblyArmBlock.java"
+        ]
+      },
+      "path": "~/machines/multiblocs"
+    },
+    {
+      "name": "CollisionChamber",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "collision_chamber",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/collision_chamber.json",
+          "src/main/resources/data/uranium/loot_table/blocks/collision_chamber.json",
+          "src/main/resources/assets/uranium/models/block/collision_chamber.json",
+          "src/main/java/net/mcreator/uranium/block/CollisionChamberBlock.java",
+          "src/main/resources/assets/uranium/models/item/collision_chamber.json",
+          "src/main/resources/assets/uranium/blockstates/collision_chamber.json"
+        ]
+      },
+      "path": "~/machines/multiblocs"
+    },
+    {
+      "name": "AcceleratorCoil",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "accelerator_coil",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/block/accelerator_coil.json",
+          "src/main/resources/assets/uranium/items/accelerator_coil.json",
+          "src/main/resources/assets/uranium/blockstates/accelerator_coil.json",
+          "src/main/resources/assets/uranium/models/item/accelerator_coil.json",
+          "src/main/java/net/mcreator/uranium/block/AcceleratorCoilBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/accelerator_coil.json"
+        ]
+      },
+      "path": "~/machines/multiblocs"
+    },
+    {
+      "name": "RefineryTray",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "refinery_tray",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/refinery_tray.json",
+          "src/main/resources/assets/uranium/items/refinery_tray.json",
+          "src/main/resources/assets/uranium/models/block/refinery_tray.json",
+          "src/main/resources/assets/uranium/blockstates/refinery_tray.json",
+          "src/main/java/net/mcreator/uranium/block/RefineryTrayBlock.java",
+          "src/main/resources/assets/uranium/models/item/refinery_tray.json"
+        ]
+      },
+      "path": "~/machines/multiblocs"
+    },
+    {
+      "name": "CrusherDrum",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "crusher_drum",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/crusher_drum.json",
+          "src/main/resources/assets/uranium/models/item/crusher_drum.json",
+          "src/main/resources/assets/uranium/models/block/crusher_drum.json",
+          "src/main/java/net/mcreator/uranium/block/CrusherDrumBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/crusher_drum.json",
+          "src/main/resources/assets/uranium/blockstates/crusher_drum.json"
+        ]
+      },
+      "path": "~/machines/multiblocs"
+    },
+    {
       "name": "UraniumCards",
       "type": "code",
       "compiles": true,
@@ -13493,19 +13715,6 @@
       "path": "~/computing/stockage/objets"
     },
     {
-      "name": "CraftCable",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "craft_cable",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/craft_cable.json"
-        ]
-      },
-      "path": "~/energy"
-    },
-    {
       "name": "ExportBus",
       "type": "block",
       "compiles": true,
@@ -25964,20 +26173,6 @@
       "path": "~/mob/marine/brine_crawler"
     },
     {
-      "name": "LowVoltageCableRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "low_voltage_cable_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/low_voltage_cable_recipe.json",
-          "src/main/resources/data/uranium/advancement/recipes/low_voltage_cable_recipe.json"
-        ]
-      },
-      "path": "~/energy"
-    },
-    {
       "name": "PlutoniumPickaxeRecipe",
       "type": "recipe",
       "compiles": true,
@@ -27006,6 +27201,15 @@
       "~ReactorCasing@CUSTOM:ReactorCasing",
       "~FuelChannel@CUSTOM:FuelChannel",
       "~ControlRodDrive@CUSTOM:ControlRodDrive",
+      "~CrusherDrum@CUSTOM:CrusherDrum",
+      "~RefineryTray@CUSTOM:RefineryTray",
+      "~AcceleratorCoil@CUSTOM:AcceleratorCoil",
+      "~CollisionChamber@CUSTOM:CollisionChamber",
+      "~AssemblyArm@CUSTOM:AssemblyArm",
+      "~OrePlantController@CUSTOM:OrePlantController",
+      "~RefineryController@CUSTOM:RefineryController",
+      "~AcceleratorController@CUSTOM:AcceleratorController",
+      "~ArmsFactoryController@CUSTOM:ArmsFactoryController",
       "CUSTOM:PcCase",
       "CUSTOM:PcBench",
       "CUSTOM:PcMonitor"
@@ -27075,7 +27279,16 @@
       "~Radiumelectrolyzer@CUSTOM:Radiumelectrolyzer",
       "~ReactorCasing@CUSTOM:ReactorCasing",
       "~FuelChannel@CUSTOM:FuelChannel",
-      "~ControlRodDrive@CUSTOM:ControlRodDrive"
+      "~ControlRodDrive@CUSTOM:ControlRodDrive",
+      "~CrusherDrum@CUSTOM:CrusherDrum",
+      "~RefineryTray@CUSTOM:RefineryTray",
+      "~AcceleratorCoil@CUSTOM:AcceleratorCoil",
+      "~CollisionChamber@CUSTOM:CollisionChamber",
+      "~AssemblyArm@CUSTOM:AssemblyArm",
+      "~OrePlantController@CUSTOM:OrePlantController",
+      "~RefineryController@CUSTOM:RefineryController",
+      "~AcceleratorController@CUSTOM:AcceleratorController",
+      "~ArmsFactoryController@CUSTOM:ArmsFactoryController"
     ],
     "ITEMS:minecraft:music_discs": [
       "~DiscYlem@CUSTOM:DiscYlem",
@@ -27290,7 +27503,12 @@
       "UraniumShovel",
       "UraniumHoe",
       "UraniumArmor",
-      "Enriched_uranium_armorArmor"
+      "Enriched_uranium_armorArmor",
+      "AssemblyArm",
+      "CollisionChamber",
+      "AcceleratorCoil",
+      "RefineryTray",
+      "CrusherDrum"
     ],
     "CUSTOM:Metalscreativetab": [
       "Leadore",
@@ -27371,7 +27589,11 @@
       "FusionMagnet",
       "ControlRodDrive",
       "FuelChannel",
-      "ReactorCasing"
+      "ReactorCasing",
+      "ArmsFactoryController",
+      "AcceleratorController",
+      "RefineryController",
+      "OrePlantController"
     ],
     "CUSTOM:Thoriumcreativetab": [
       "Thoriumore",
@@ -28730,7 +28952,7 @@
       "block.uranium.turbine_power_port": "Turbine Power Port",
       "item.uranium.turbine_power_port": "Turbine Power Port",
       "block.uranium.turbine_power_port.description_0": "Takes the place of a turbine casing",
-      "block.uranium.turbine_power_port.description_1": "Put cables against it",
+      "block.uranium.turbine_power_port.description_1": "Its terminal gives 2,400 V: use high voltage wire.",
       "block.uranium.turbine_controller": "Steam Turbine Controller",
       "item.uranium.turbine_controller": "Steam Turbine Controller",
       "block.uranium.turbine_controller.description_0": "Center of the front face of the turbine",
@@ -28871,7 +29093,7 @@
       "block.uranium.arc_electrode.description_0": "Three in a row, hanging inside the Arc Foundry.",
       "block.uranium.machine_port": "Machine Energy Port",
       "block.uranium.machine_port.description_0": "Takes the place of an Industrial Casing.",
-      "block.uranium.machine_port.description_1": "Cables against it feed the machine.",
+      "block.uranium.machine_port.description_1": "Needs 2,400 V: link its terminal with high voltage wire.",
       "block.uranium.vault_controller": "Decay Vault Controller",
       "block.uranium.vault_controller.description_0": "Decay Vault, 3 x 3 x 3: center of the front face.",
       "block.uranium.vault_controller.description_1": "Right-click: shows what is missing.",
@@ -28966,7 +29188,7 @@
       "item.uranium.moon_drifter_spawn_egg": "Moon Drifter Spawn Egg",
       "item.uranium.uplink_pylon": "Uplink Pylon",
       "block.uranium.uplink_pylon.description_1": "Right-click: shows the link.",
-      "block.uranium.uplink_pylon.description_0": "Sends the power of your cables to the nearest energy core.",
+      "block.uranium.uplink_pylon.description_0": "Sends the power of its wires, at 2,400 V, to the nearest energy core.",
       "item.uranium.axis_scythe.description_0": "Right click: harvest, a full turn that heals you for every hit (6 s cooldown)",
       "item.uranium.axis_scythe.description_1": "Sneak + right click: graves burst out where you look (14 s cooldown)",
       "item.uranium.axis_scythe.description_2": "Rare: 30% chance from Ylem",
@@ -29020,11 +29242,11 @@
       "item.uranium.silent_syrup.description_0": "§aRemoves all radiation, and halves it for 3 min",
       "item.uranium.silent_syrup": "Silent Syrup",
       "item.uranium.downlink_pylon": "Downlink Pylon",
-      "block.uranium.downlink_pylon.description_0": "Draws power from the nearest energy core into your cables.",
+      "block.uranium.downlink_pylon.description_0": "Draws power from the nearest energy core and gives it at 2,400 V.",
       "block.uranium.downlink_pylon.description_1": "Right-click: shows the link.",
       "item.uranium.coal_generator": "Coal Generator",
       "block.uranium.coal_generator.description_0": "40 FE per tick. Burns coal, charcoal or coal blocks.",
-      "block.uranium.coal_generator.description_1": "Touch it with a cable.",
+      "block.uranium.coal_generator.description_1": "Its terminal gives 120 V: link it with wires.",
       "item.uranium.pocket_wormhole": "Pocket Wormhole",
       "item.uranium.pocket_wormhole.description_0": "Right click: travel to any teleporter you have discovered.",
       "item.uranium.pocket_wormhole.description_1": "Sneak + right click a block: set the anchor. In the air: return to it.",
@@ -29032,7 +29254,7 @@
       "item.uranium.grilled_glowfin.description_0": "§aNight vision, 2 min",
       "item.uranium.grilled_glowfin": "Grilled Glowfin",
       "item.uranium.oil_generator": "Oil Generator",
-      "block.uranium.oil_generator.description_1": "Touch it with a cable.",
+      "block.uranium.oil_generator.description_1": "Its terminal gives 120 V: link it with wires.",
       "block.uranium.oil_generator.description_0": "160 FE per tick. Burns bitumen, heavy residue or naphtha.",
       "item.uranium.coolant_cutter": "Coolant Cutter",
       "item.uranium.coolant_cutter.description_2": "Fuel: jerrycan or naphtha. Repair: steel plate. Put away: sneak + steel hammer.",
@@ -29047,7 +29269,7 @@
       "item.uranium.dust_runner.description_1": "Fuel: jerrycan or naphtha. Repair: steel plate. Put away: sneak + steel hammer.",
       "item.uranium.crawler_claw.description_0": "§6Slowness, 10 s",
       "item.uranium.crawler_claw": "Brine Crawler Claw",
-      "block.uranium.energy_core.description_0": "Stores up to 20 billion FE, without cables: see the pylons.",
+      "block.uranium.energy_core.description_0": "Stores up to 20 billion FE, without wires: see the pylons.",
       "block.uranium.energy_core.description_1": "Right-click: shows what is missing. Breaking it loses the energy.",
       "item.uranium.energy_core": "Energy Core",
       "item.uranium.ash_kestrel": "Ash Kestrel",
@@ -29651,8 +29873,8 @@
       "item.uranium.tank_shell_inc.description_0": "Sets the target on fire for five seconds.",
       "block.uranium.low_voltage_cable": "Low Voltage Cable",
       "item.uranium.low_voltage_cable": "Low Voltage Cable",
-      "block.uranium.low_voltage_cable.description_0": "For the early game: 128 FE per tick for the whole line.",
-      "block.uranium.low_voltage_cable.description_1": "Does not join ordinary cables. Put a battery between the two.",
+      "block.uranium.low_voltage_cable.description_0": "Old cable: it no longer carries power. Four of them make a copper wire.",
+      "block.uranium.low_voltage_cable.description_1": "Machines now have a terminal on top: link them with wires.",
       "block.uranium.coal_generator": "Coal Generator",
       "block.uranium.oil_generator": "Oil Generator",
       "block.uranium.containment_shell": "Containment Shell",
@@ -30162,19 +30384,19 @@
       "item.uranium.plutonium_ssd": "Plutonium SSD",
       "item.uranium.plutonium_ssd.description_0": "The screen updates every 0.25 s.",
       "item.uranium.thorium_psu": "Thorium Power Supply",
-      "item.uranium.thorium_psu.description_0": "A full PC runs 16 min without a cable.",
+      "item.uranium.thorium_psu.description_0": "A full PC runs 16 min without a wire.",
       "item.uranium.uranium_psu": "Uranium Power Supply",
-      "item.uranium.uranium_psu.description_0": "A full PC runs 33 min without a cable.",
+      "item.uranium.uranium_psu.description_0": "A full PC runs 33 min without a wire.",
       "item.uranium.radium_psu": "Radium Power Supply",
-      "item.uranium.radium_psu.description_0": "A full PC runs 1 h 06 without a cable.",
+      "item.uranium.radium_psu.description_0": "A full PC runs 1 h 06 without a wire.",
       "item.uranium.polonium_psu": "Polonium Power Supply",
-      "item.uranium.polonium_psu.description_0": "A full PC runs 2 h 13 without a cable.",
+      "item.uranium.polonium_psu.description_0": "A full PC runs 2 h 13 without a wire.",
       "item.uranium.plutonium_psu": "Plutonium Power Supply",
-      "item.uranium.plutonium_psu.description_0": "A full PC runs 4 h 26 without a cable.",
+      "item.uranium.plutonium_psu.description_0": "A full PC runs 4 h 26 without a wire.",
       "block.uranium.pc_case": "PC Case",
       "item.uranium.pc_case": "PC Case",
       "block.uranium.pc_case.description_0": "Fill it on a PC bench. It keeps its parts when you break it.",
-      "block.uranium.pc_case.description_1": "Feed it with a cable. Right-click: on / off.",
+      "block.uranium.pc_case.description_1": "Feed it at 120 V with a wire. Right-click: on / off.",
       "block.uranium.pc_bench": "PC Bench",
       "item.uranium.pc_bench": "PC Bench",
       "block.uranium.pc_bench.description_0": "Right-click: put a PC case, then its parts. Empty hand: take the last part out.",
@@ -30406,7 +30628,97 @@
       "item.uranium.range_card_6.description_1": "Right-click the antenna with it. Sneak + right-click empty-handed takes the cards back.",
       "item.uranium.dimension_module": "Interdimensional Module",
       "item.uranium.dimension_module.description_0": "Any distance, any dimension. For a wireless access point or an energy pylon.",
-      "item.uranium.dimension_module.description_1": "Takes the place of one range card. The antenna keeps its area loaded."
+      "item.uranium.dimension_module.description_1": "Takes the place of one range card. The antenna keeps its area loaded.",
+      "block.uranium.crusher_drum": "Crusher Drum",
+      "item.uranium.crusher_drum": "Crusher Drum",
+      "block.uranium.crusher_drum.description_0": "Five in a line, inside the Ore Processing Plant.",
+      "block.uranium.refinery_tray": "Refinery Tray",
+      "item.uranium.refinery_tray": "Refinery Tray",
+      "block.uranium.refinery_tray.description_0": "Five on top of each other, in the middle of the Oil Refinery.",
+      "block.uranium.accelerator_coil": "Accelerator Coil",
+      "item.uranium.accelerator_coil": "Accelerator Coil",
+      "block.uranium.accelerator_coil.description_0": "24 of them make the ring of the Particle Accelerator.",
+      "block.uranium.collision_chamber": "Collision Chamber",
+      "item.uranium.collision_chamber": "Collision Chamber",
+      "block.uranium.collision_chamber.description_0": "The two beams meet here, in the exact center of the Particle Accelerator.",
+      "block.uranium.assembly_arm": "Assembly Arm",
+      "item.uranium.assembly_arm": "Assembly Arm",
+      "block.uranium.assembly_arm.description_0": "Three in a row, inside the Arms Factory.",
+      "block.uranium.ore_plant_controller": "Ore Processing Plant Controller",
+      "item.uranium.ore_plant_controller": "Ore Processing Plant Controller",
+      "block.uranium.ore_plant_controller.description_0": "Ore Processing Plant, 5 wide x 3 high x 7 deep: center of the front face.",
+      "block.uranium.ore_plant_controller.description_1": "Right-click: shows what is missing.",
+      "block.uranium.ore_plant_controller.description_2": "Hoppers and pipes work against any side of the finished machine.",
+      "block.uranium.refinery_controller": "Oil Refinery Controller",
+      "item.uranium.refinery_controller": "Oil Refinery Controller",
+      "block.uranium.refinery_controller.description_0": "Oil Refinery, 5 wide x 7 high x 5 deep: front face, second block up.",
+      "block.uranium.refinery_controller.description_1": "Right-click: shows what is missing.",
+      "block.uranium.refinery_controller.description_2": "Hoppers and pipes work against any side of the finished machine.",
+      "block.uranium.accelerator_controller": "Particle Accelerator Controller",
+      "item.uranium.accelerator_controller": "Particle Accelerator Controller",
+      "block.uranium.accelerator_controller.description_0": "Particle Accelerator, 9 wide x 3 high x 9 deep, corners cut: center of the front face.",
+      "block.uranium.accelerator_controller.description_1": "Right-click: shows what is missing.",
+      "block.uranium.accelerator_controller.description_2": "Hoppers and pipes work against any side of the finished machine.",
+      "block.uranium.arms_factory_controller": "Arms Factory Controller",
+      "item.uranium.arms_factory_controller": "Arms Factory Controller",
+      "block.uranium.arms_factory_controller.description_0": "Arms Factory, 7 wide x 3 high x 5 deep: center of the front face.",
+      "block.uranium.arms_factory_controller.description_1": "Right-click: shows what is missing.",
+      "block.uranium.arms_factory_controller.description_2": "Hoppers and pipes work against any side of the finished machine.",
+      "item.uranium.copper_wire": "Copper Wire",
+      "item.uranium.copper_wire.description_0": "240 V, 40 A, 24 blocks from one terminal to the next.",
+      "item.uranium.copper_wire.description_1": "For low voltage and short lines.",
+      "item.uranium.copper_wire.description_2": "Right-click a terminal, then another. One wire covers 4 blocks.",
+      "item.uranium.heavy_wire": "Heavy Wire",
+      "item.uranium.heavy_wire.description_0": "600 V, 160 A, 32 blocks from one terminal to the next.",
+      "item.uranium.heavy_wire.description_1": "Thick, sheathed in lead: loses four times less than copper wire.",
+      "item.uranium.heavy_wire.description_2": "Right-click a terminal, then another. One wire covers 4 blocks.",
+      "item.uranium.high_voltage_wire": "High Voltage Wire",
+      "item.uranium.high_voltage_wire.description_0": "5,000 V, 100 A, 64 blocks from one terminal to the next.",
+      "item.uranium.high_voltage_wire.description_1": "Bare steel and copper, for lines at 2,400 V.",
+      "item.uranium.high_voltage_wire.description_2": "Right-click a terminal, then another. One wire covers 4 blocks.",
+      "item.uranium.superconducting_wire": "Superconducting Wire",
+      "item.uranium.superconducting_wire.description_0": "10,000 V, 1,000 A, 96 blocks from one terminal to the next.",
+      "item.uranium.superconducting_wire.description_1": "Loses nothing at all.",
+      "item.uranium.superconducting_wire.description_2": "Right-click a terminal, then another. One wire covers 4 blocks.",
+      "item.uranium.wire_cutters": "Wire Cutters",
+      "item.uranium.wire_cutters.description_0": "Right-click a wire, or a terminal to remove its last wire.",
+      "item.uranium.wire_cutters.description_1": "Sneak + right-click a terminal removes all its wires. You get them back.",
+      "item.uranium.multimeter": "Multimeter",
+      "item.uranium.multimeter.description_0": "Look at a terminal or a wire: volts, amperes, what is wrong.",
+      "item.uranium.multimeter.description_1": "Right-click a terminal for the whole network.",
+      "block.uranium.wire_connector": "Wire Connector",
+      "block.uranium.wire_connector.description_0": "Joins up to 8 wires. Goes on any side of a block.",
+      "block.uranium.wire_connector.description_1": "Holds 600 V: high voltage needs an insulator.",
+      "item.uranium.wire_connector": "Wire Connector",
+      "block.uranium.high_voltage_insulator": "High Voltage Insulator",
+      "block.uranium.high_voltage_insulator.description_0": "Joins up to 8 wires. Holds 12,000 V.",
+      "block.uranium.high_voltage_insulator.description_1": "Goes on any side of a block, or on top of a pole.",
+      "item.uranium.high_voltage_insulator": "High Voltage Insulator",
+      "block.uranium.power_pole": "Power Pole",
+      "block.uranium.power_pole.description_0": "Stack them, then put a crossarm or an insulator on top.",
+      "item.uranium.power_pole": "Power Pole",
+      "block.uranium.pole_crossarm": "Pole Crossarm",
+      "block.uranium.pole_crossarm.description_0": "Two separate lines on one pole. Each side holds 6 wires and 12,000 V.",
+      "item.uranium.pole_crossarm": "Pole Crossarm",
+      "block.uranium.transformer": "Transformer",
+      "block.uranium.transformer.description_0": "Turns 120 V into 2,400 V, or back. Up to 2,000 FE per tick, loses 4%.",
+      "block.uranium.transformer.description_1": "The short terminal is low voltage, the tall one high voltage.",
+      "block.uranium.transformer.description_2": "Right-click to change direction.",
+      "item.uranium.transformer": "Transformer",
+      "block.uranium.heavy_transformer": "Heavy Transformer",
+      "block.uranium.heavy_transformer.description_0": "Turns 120 V into 2,400 V, or back. Up to 24,000 FE per tick, loses 2%.",
+      "block.uranium.heavy_transformer.description_1": "The short terminal is low voltage, the tall one high voltage.",
+      "block.uranium.heavy_transformer.description_2": "Right-click to change direction.",
+      "item.uranium.heavy_transformer": "Heavy Transformer",
+      "block.uranium.circuit_breaker": "Circuit Breaker",
+      "block.uranium.circuit_breaker.description_0": "Between two lines: opens before the wires burn. Right-click to open or close it.",
+      "block.uranium.circuit_breaker.description_1": "Sneak + right-click empty-handed sets it: 15, 35, 90, 150 or 400 A.",
+      "block.uranium.circuit_breaker.description_2": "A redstone signal holds it open.",
+      "item.uranium.circuit_breaker": "Circuit Breaker",
+      "block.uranium.alternator": "Alternator",
+      "block.uranium.alternator.description_0": "Flowing water against it turns it: 15 FE per tick for each block of it, 60 at most.",
+      "block.uranium.alternator.description_1": "Low voltage, 120 V.",
+      "item.uranium.alternator": "Alternator"
     }
   },
   "metadata": {

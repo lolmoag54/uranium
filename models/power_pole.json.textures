@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "power_pole",
+        "particle": "power_pole"
+      }
+    }
+  }
+}

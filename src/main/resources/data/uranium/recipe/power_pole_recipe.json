@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "b",
+    "p",
+    "b"
+  ],
+  "key": {
+    "b": "minecraft:iron_bars",
+    "p": "uranium:steel_plate"
+  },
+  "result": {
+    "id": "uranium:power_pole",
+    "count": 6
+  }
+}
