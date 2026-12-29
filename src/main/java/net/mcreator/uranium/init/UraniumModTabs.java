@@ -315,6 +315,12 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModBlocks.REFRIGERANT_LINE.get().asItem());
 				tabData.accept(UraniumModBlocks.CLIMATE_PANEL.get().asItem());
 				tabData.accept(UraniumModItems.CLIMATE_REMOTE.get());
+				tabData.accept(UraniumModItems.DIMENSION_MODULE.get());
+				tabData.accept(UraniumModItems.RANGE_CARD_6.get());
+				tabData.accept(UraniumModItems.RANGE_CARD_5.get());
+				tabData.accept(UraniumModItems.RANGE_CARD_4.get());
+				tabData.accept(UraniumModItems.RANGE_CARD_3.get());
+				tabData.accept(UraniumModItems.RANGE_CARD_2.get());
 			}).withTabsBefore(POLONIUM.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> COMPUTERSCREATIVETAB = REGISTRY.register("computerscreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.computerscreativetab")).icon(() -> new ItemStack(UraniumModBlocks.PC_MONITOR.get())).displayItems((parameters, tabData) -> {

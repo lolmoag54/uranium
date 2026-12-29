@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "bcb",
+    " d "
+  ],
+  "key": {
+    "a": "uranium:radiumingot",
+    "b": "uranium:range_card_2",
+    "c": "uranium:circuit_board",
+    "d": "minecraft:redstone"
+  },
+  "result": {
+    "id": "uranium:range_card_3",
+    "count": 1
+  }
+}

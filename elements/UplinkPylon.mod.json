@@ -119,12 +119,22 @@
     },
     "hasInventory": true,
     "openGUIOnRightClick": false,
-    "inventorySize": 0,
-    "inventoryStackSize": 99,
-    "inventoryDropWhenDestroyed": false,
+    "inventorySize": 4,
+    "inventoryStackSize": 1,
+    "inventoryDropWhenDestroyed": true,
     "inventoryComparatorPower": false,
-    "inventoryOutSlotIDs": [],
-    "inventoryInSlotIDs": [],
+    "inventoryOutSlotIDs": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "inventoryInSlotIDs": [
+      0,
+      1,
+      2,
+      3
+    ],
     "hasEnergyStorage": true,
     "energyInitial": 0,
     "energyCapacity": 200000,

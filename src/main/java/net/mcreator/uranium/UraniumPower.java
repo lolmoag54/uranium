@@ -92,7 +92,7 @@ public final class UraniumPower {
 
     // coeur, par palier (0 = structure incomplete)
     static final long[] CAPACITY = {0, 200_000_000L, 2_000_000_000L, 20_000_000_000L};
-    /** Portee des pylones en blocs ; le dernier palier passe aussi les dimensions. */
+    /** Portee des pylones en blocs, sans leurs cartes (UraniumCards) ; le dernier palier passe aussi les dimensions. */
     static final double[] RANGE = {0, 64, 192, Double.MAX_VALUE};
     static final String SHELL = "containment_shell", STABILIZER = "core_stabilizer";
 
@@ -220,10 +220,13 @@ public final class UraniumPower {
     static Core nearest(ServerLevel l, BlockPos p) {
         Core best = null;
         double bd = Double.MAX_VALUE;
+        Container cards = UraniumCards.slots(l.getBlockEntity(p)); // cartes de distance du pylone
+        int more = cards == null ? 0 : UraniumCards.reach(cards);
+        boolean any = cards != null && UraniumCards.anywhere(cards);
         for (Core c : cores(l)) {
             boolean here = c.at.dimension().equals(l.dimension());
             double d = here ? Math.sqrt(c.at.pos().distSqr(p)) : 1e9;
-            if (c.tier == 0 || d > RANGE[c.tier] || d >= bd) continue;
+            if (c.tier == 0 || !any && d > (c.tier == 3 ? RANGE[3] : here ? RANGE[c.tier] + more : 0) || d >= bd) continue;
             best = c;
             bd = d;
         }
@@ -296,8 +299,14 @@ public final class UraniumPower {
         String id = path(l.getBlockState(at));
         Kind k = Kind.of(id);
         if (id.endsWith("link_pylon")) {
+            Container cards = UraniumCards.slots(l.getBlockEntity(at));
+            ItemStack held = p.getMainHandItem();
+            if (cards != null && UraniumCards.fits(held)) { if (UraniumCards.insert(p, held, cards)) sound(l, at, "minecraft:block.smithing_table.use", SoundSource.BLOCKS, 0.8f, 1.4f); else p.sendOverlayMessage(UraniumCards.full()); }
+            else if (cards != null && held.isEmpty() && p.isShiftKeyDown()) UraniumCards.takeAll(p, cards);
+            if (LINKS.get(l) != null) LINKS.get(l).remove(at);
+            if (cards != null) p.sendOverlayMessage(Component.literal(UraniumCards.anywhere(cards) ? "Range: everywhere, in any dimension" : "Range: core size + " + UraniumCards.reach(cards) + " blocks (" + UraniumCards.count(cards) + "/4 cards)"));
             Core c = nearest(l, at);
-            p.sendSystemMessage(c == null ? Component.literal("No energy core in range. A core reaches 64 blocks, then 192, then everywhere.").withStyle(ChatFormatting.YELLOW)
+            p.sendSystemMessage(c == null ? Component.literal("No energy core in range. A core reaches 64 blocks, then 192, then everywhere. Range cards in the pylon add to it.").withStyle(ChatFormatting.YELLOW)
                     : Component.literal("Linked to the core at " + c.at.pos().toShortString() + ": " + amount(c.fe) + " / " + amount(c.capacity()) + " FE").withStyle(ChatFormatting.AQUA));
             return;
         }

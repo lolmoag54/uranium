@@ -26,6 +26,12 @@ import java.util.function.Function;
 @EventBusSubscriber
 public class UraniumModItems {
 	public static final DeferredRegister.Items REGISTRY = DeferredRegister.createItems(UraniumMod.MODID);
+	public static final DeferredItem<Item> DIMENSION_MODULE;
+	public static final DeferredItem<Item> RANGE_CARD_6;
+	public static final DeferredItem<Item> RANGE_CARD_5;
+	public static final DeferredItem<Item> RANGE_CARD_4;
+	public static final DeferredItem<Item> RANGE_CARD_3;
+	public static final DeferredItem<Item> RANGE_CARD_2;
 	public static final DeferredItem<Item> CONTROL_ROD_DRIVE;
 	public static final DeferredItem<Item> FUEL_CHANNEL;
 	public static final DeferredItem<Item> REACTOR_CASING;
@@ -642,6 +648,12 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> BOILED_CLAW;
 	public static final DeferredItem<Item> LEAD_BADGER;
 	static {
+		DIMENSION_MODULE = register("dimension_module", DimensionModuleItem::new);
+		RANGE_CARD_6 = register("range_card_6", RangeCard6Item::new);
+		RANGE_CARD_5 = register("range_card_5", RangeCard5Item::new);
+		RANGE_CARD_4 = register("range_card_4", RangeCard4Item::new);
+		RANGE_CARD_3 = register("range_card_3", RangeCard3Item::new);
+		RANGE_CARD_2 = register("range_card_2", RangeCard2Item::new);
 		CONTROL_ROD_DRIVE = register("control_rod_drive", ControlRodDriveBlock.Item::new);
 		FUEL_CHANNEL = register("fuel_channel", FuelChannelBlock.Item::new);
 		REACTOR_CASING = register("reactor_casing", ReactorCasingBlock.Item::new);

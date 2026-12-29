@@ -174,7 +174,7 @@ public final class UraniumTechTree {
             add("ta_boots", "thorium_armor_boots", "Thorium boots", "Three times netherite. Full set: 4 extra hearts.", 9, 8, EQUIPEMENT, SYS_THORIUM, "th_ingot");
 
             // Boss du thorium : porte vers l'uranium depuis le 2026-12-27, invoque avec la balise de fusion. Donar remplace le lien Thorium-Uranium (2026-12-23, moteur : UraniumDonar).
-            bonus("fusion_beacon", "fusion_beacon", "Fusion beacon", "Use it to leave for Donar's torus. Everyone in the circle comes along. You get it back if you lose.", 9, 2, NUCLEAIRE, SYS_THORIUM, "th_ingot");
+            add("fusion_beacon", "fusion_beacon", "Fusion beacon", "Use it to leave for Donar's torus. Everyone in the circle comes along. You get it back if you lose.", 9, 2, NUCLEAIRE, SYS_THORIUM, "th_ingot");
             kill("thorium_boss", "thoriumboss_spawn_egg", "Donar", "The Thorium Thunderer, boss of this tier. Call him with a fusion beacon and defeat him to unlock the uranium tier. Stand in front of a magnet when he throws his hammer: it sticks, and he pays for it. Three forms: the ceiling opens for the last one.", 10, 2, NUCLEAIRE, SYS_THORIUM, "thoriumboss", "fusion_beacon");
             bonus("donar_hammer", "donar_hammer", "Donar's hammer", "Dropped by Donar, one per player. Right click: calls lightning where you look.", 11, 1, EQUIPEMENT, SYS_THORIUM, "thorium_boss");
 
@@ -210,13 +210,13 @@ public final class UraniumTechTree {
             // Fin de la branche Radium : minerai de radium brut, puis chasse pour passer au Polonium (UM-7)
             add("pitch_ore", "rawradiumore", "Raw radium ore", "Put a validated capsule in the industrial processing unit: it gives raw radium ore. Next stop: the radium electrolyzer.", 13, 2, MINERAI, SYS_RADIUM, "valid_capsule");
             // Boss de fin du systeme Radium (2026-12-23) : Orlogar remplace le cerf cristallin. L'id du noeud ne change pas : la progression des joueurs est gardee.
-            bonus("winding_key", "winding_key", "Winding key", "Use it to leave for Orlogar's clock. Everyone in the circle comes along. You get it back if you lose.", 13, 4, NUCLEAIRE, SYS_RADIUM, "pitch_ore");
+            add("winding_key", "winding_key", "Winding key", "Use it to leave for Orlogar's clock. Everyone in the circle comes along. You get it back if you lose.", 13, 4, NUCLEAIRE, SYS_RADIUM, "pitch_ore");
             kill("gate_radium", "orlogar_spawn_egg", "Orlogar", "The Radium Clockmaker, boss of this tier. Call him with a winding key and defeat him to unlock the polonium tier. Three forms: the ceiling opens for the last one.", 14, 2, NUCLEAIRE, SYS_RADIUM, "orlogar", "winding_key");
             bonus("minute_hand", "minute_hand", "Orlogar's minute hand", "Dropped by Orlogar, one per player. Right click: stops time around you.", 15, 2, EQUIPEMENT, SYS_RADIUM, "gate_radium");
             bonus("stopped_watch", "stopped_watch", "Stopped watch", "Dropped by Orlogar, one per player. In its relic slot ({relics}), it undoes your death once every 5 minutes.", 14, 4, EQUIPEMENT, SYS_RADIUM, "gate_radium");
             add("ra_electrolyzer", "radiumelectrolyzer", "Radium electrolyzer", "Input: raw radium ore. Output: 1 radium ingot in 10 seconds, for 120 FE per tick. Electrolysis, the way radium metal was first isolated in 1910. Made in the shaper.", 14, 1, MACHINE, SYS_RADIUM, "pitch_ore");
             add("ra_ingot", "radiumingot", "Radium ingot", "Comes out of the radium electrolyzer. Makes the radium armor and tools, and the isolated ingot.", 15, 1, METAL, SYS_RADIUM, "ra_electrolyzer");
-            bonus("ra_isolated", "isolatedradiumingot", "Isolated radium ingot", "Smithing table: a lead ingot, the radium ingot, then another lead ingot.", 16, 1, METAL, SYS_RADIUM, "ra_ingot");
+            add("ra_isolated", "isolatedradiumingot", "Isolated radium ingot", "Smithing table: a lead ingot, the radium ingot, then another lead ingot.", 16, 1, METAL, SYS_RADIUM, "ra_ingot");
             bonus("ra_helmet", "radium_armor_helmet", "Radium helmet", "3.6 times netherite. Full set: 6 extra hearts, speed, night vision, no radiation.", 16, 3, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
             bonus("ra_chestplate", "radium_armor_chestplate", "Radium chestplate", "3.6 times netherite. Full set: 6 extra hearts, speed, night vision, no radiation.", 16, 4, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
             bonus("ra_leggings", "radium_armor_leggings", "Radium leggings", "3.6 times netherite. Full set: 6 extra hearts, speed, night vision, no radiation.", 16, 5, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
@@ -238,7 +238,7 @@ public final class UraniumTechTree {
             bonus("st_terminal", "storage_terminal", "Storage terminal", "Search (@mod, #tag), sort, take and store everything. Built-in 3x3 crafting grid fed by the network.", 12, 5, MACHINE, SYS_RADIUM, "st_drive");
             bonus("st_bus", "import_bus", "Import bus", "Pulls from the block it touches into the network, with filters.", 12, 6, MACHINE, SYS_RADIUM, "st_drive");
             bonus("st_workbench", "cell_workbench", "Cell workbench", "Partition a cell, add equal distribution or overflow void cards.", 12, 7, MACHINE, SYS_RADIUM, "st_cell");
-            bonus("st_wireless", "wireless_access_point", "Wireless access", "Foot of the wireless relay. Range cards add 16 blocks each. Works alone; masts on top deploy its dish.", 13, 5, MACHINE, SYS_RADIUM, "st_terminal");
+            bonus("st_wireless", "wireless_access_point", "Wireless access", "Foot of the wireless relay. Range cards add up to 512 blocks each. Works alone; masts on top deploy its dish.", 13, 5, MACHINE, SYS_RADIUM, "st_terminal");
             bonus("st_mast", "relay_mast", "Relay mast", "Two on an access point, or three with base plates: the dish opens, and height no longer counts in the range.", 13, 9, METAL, SYS_RADIUM, "st_wireless");
             bonus("st_plate", "relay_base", "Relay base plate", "Eight around an access point with three masts. Storage cables connect to it.", 14, 9, METAL, SYS_RADIUM, "st_mast");
             // Autocraft (2026-12-17)
@@ -295,11 +295,11 @@ public final class UraniumTechTree {
             add("concrete", "reinforcedconcrete", "Reinforced concrete", "Reactor shielding.", 4, 13, METAL, SYS_URANIUM, "lead");
 
             // 2026-12-27 : descendu dans les metaux, en bonus. Le piston hydraulique et le dissipateur des machines du thorium en ont besoin.
-            bonus("coolantpipe", "coolantpipe", "Coolant pipe", "Carries coolant to the reactor. Also a part of hydraulic pistons and heat sinks.", 3, 4, MATIERE, SYS_METALS, "shaper");
+            add("coolantpipe", "coolantpipe", "Coolant pipe", "Carries coolant to the reactor. Also a part of hydraulic pistons and heat sinks.", 3, 4, MATIERE, SYS_METALS, "shaper");
             add("waterpump", "waterpump", "Water pump", "Pumps water for cooling.", 2, 16, MACHINE, SYS_URANIUM, "steel");
             add("water_vial", "watervial", "Water vial", "Vial filled with water.", 5, 11, FLUIDE, SYS_URANIUM, "empty_vial", "waterpump");
             // 2026-12-22 : la Faconneuse fabrique toutes les machines ; elle manquait dans l'arbre.
-            bonus("shaper", "shaper", "Shaper", "5x5 crafting machine: the machines of the mod are made in it. Runs on FE; feed it coal by hand to start.", 2, 4, MACHINE, SYS_METALS, "steel");
+            add("shaper", "shaper", "Shaper", "5x5 crafting machine: the machines of the mod are made in it. Runs on FE; feed it coal by hand to start.", 2, 4, MACHINE, SYS_METALS, "steel");
             add("hammer", "steel_hammer", "Steel hammer", "Used to press pellets.", 3, 3, EQUIPEMENT, SYS_METALS, "steel", "lead");
 
             add("zicron", "zicron", "Zicron", "Raw zirconium.", 2, 17, MATIERE, SYS_URANIUM, "zicron_ore");
@@ -314,23 +314,23 @@ public final class UraniumTechTree {
             add("fuelrod", "fuelrod", "Fuel rod", "Pellets in a zicronium cladding.", 9, 11, NUCLEAIRE, SYS_URANIUM, "pellet", "zicronium");
             add("reactor", "reactor", "Fission reactor", "5 wide, 5 high, 5 deep: concrete floor, casings, three fuel channels in the center and a control rod drive in the roof. This block is its controller, on the floor in the middle of the front face.", 10, 12, NUCLEAIRE, SYS_URANIUM, "fuelrod", "concrete");
             // 2026-12-28 : le reacteur est une structure ; ses pieces sont des bonus, pour ne pas reculer les parties deja avancees
-            bonus("rc_casing", "reactor_casing", "Reactor casing", "Walls and roof of the fission reactor: 72 of them. Turbine glass works too.", 7, 13, METAL, SYS_URANIUM, "concrete");
-            bonus("rc_channel", "fuel_channel", "Fuel channel", "Three of them, one on another, in the center of the fission reactor.", 8, 13, NUCLEAIRE, SYS_URANIUM, "zicronium");
-            bonus("rc_drive", "control_rod_drive", "Control rod drive", "Middle of the roof of the fission reactor. The rods rise with the power.", 9, 13, MACHINE, SYS_URANIUM, "cp_control");
+            add("rc_casing", "reactor_casing", "Reactor casing", "Walls and roof of the fission reactor: 72 of them. Turbine glass works too.", 7, 13, METAL, SYS_URANIUM, "concrete");
+            add("rc_channel", "fuel_channel", "Fuel channel", "Three of them, one on another, in the center of the fission reactor.", 8, 13, NUCLEAIRE, SYS_URANIUM, "zicronium");
+            add("rc_drive", "control_rod_drive", "Control rod drive", "Middle of the roof of the fission reactor. The rods rise with the power.", 9, 13, MACHINE, SYS_URANIUM, "cp_control");
             add("spent", "spentfuelrod", "Spent fuel rod", "Waste from the reactor. Inside, uranium 238 caught neutrons, became U-239, then Np-239, then plutonium 239.", 11, 11, NUCLEAIRE, SYS_URANIUM, "reactor");
 
             // Boss de fin du systeme Uranium (2026-12-22) : Vaelkor remplace le poisson-chat. L'id du noeud ne change pas : la progression des joueurs est gardee.
-            bonus("meltdown_sigil", "meltdown_sigil", "Meltdown sigil", "Use it to leave for Vaelkor's vault. Everyone in the circle comes along. You get it back if you lose.", 11, 13, NUCLEAIRE, SYS_URANIUM, "spent");
+            add("meltdown_sigil", "meltdown_sigil", "Meltdown sigil", "Use it to leave for Vaelkor's vault. Everyone in the circle comes along. You get it back if you lose.", 11, 13, NUCLEAIRE, SYS_URANIUM, "spent");
             kill("gate_uranium", "vaelkor_spawn_egg", "Vaelkor, the Meltdown Knight", "Boss. Call him with a meltdown sigil and defeat him to unlock the plastics tier. Three forms: the ceiling opens for the last one.", 12, 11, NUCLEAIRE, SYS_URANIUM, "vaelkor", "meltdown_sigil");
             bonus("vaelkor_sword", "vaelkor_greatsword", "Vaelkor's greatsword", "Dropped by Vaelkor, one per player. Right click: corium wave.", 12, 9, EQUIPEMENT, SYS_URANIUM, "gate_uranium");
             // 2026-12-25 : turbine a vapeur et securite du reacteur (moteur : UraniumReactor)
-            bonus("tb_duct", "steam_duct", "Steam duct", "Carries steam from any side of the reactor to a turbine. Up to 256 ducts.", 9, 14, ENERGIE, SYS_URANIUM, "reactor");
-            bonus("tb_casing", "turbine_casing", "Turbine casing", "Shell of the steam turbine, a 3 x 3 x 5 machine. Turbine glass works too.", 10, 14, METAL, SYS_URANIUM, "reactor");
-            bonus("tb_rotor", "turbine_rotor", "Turbine rotor", "Three of them in a line, in the middle of the turbine.", 11, 14, ENERGIE, SYS_URANIUM, "tb_casing");
-            bonus("tb_controller", "turbine_controller", "Steam turbine", "Center of the front face. Right click: it tells you which block is missing. One reactor + one turbine = about 1 900 FE/t.", 12, 15, MACHINE, SYS_URANIUM, "tb_rotor");
-            bonus("tb_inlet", "turbine_inlet", "Steam inlet", "Center of the back face. Link it to the reactor with steam ducts.", 9, 15, ENERGIE, SYS_URANIUM, "tb_duct");
-            bonus("tb_condenser", "turbine_condenser", "Turbine condenser", "In place of a casing. Give it water with coolant pipes, or the turbine runs at 35%.", 10, 15, FLUIDE, SYS_URANIUM, "tb_casing");
-            bonus("tb_port", "turbine_power_port", "Turbine power port", "In place of a casing. Cables against it carry the power away.", 11, 15, ENERGIE, SYS_URANIUM, "tb_casing");
+            add("tb_duct", "steam_duct", "Steam duct", "Carries steam from any side of the reactor to a turbine. Up to 256 ducts.", 9, 14, ENERGIE, SYS_URANIUM, "reactor");
+            add("tb_casing", "turbine_casing", "Turbine casing", "Shell of the steam turbine, a 3 x 3 x 5 machine. Turbine glass works too.", 10, 14, METAL, SYS_URANIUM, "reactor");
+            add("tb_rotor", "turbine_rotor", "Turbine rotor", "Three of them in a line, in the middle of the turbine.", 11, 14, ENERGIE, SYS_URANIUM, "tb_casing");
+            add("tb_controller", "turbine_controller", "Steam turbine", "Center of the front face. Right click: it tells you which block is missing. One reactor + one turbine = about 1 900 FE/t.", 12, 15, MACHINE, SYS_URANIUM, "tb_rotor");
+            add("tb_inlet", "turbine_inlet", "Steam inlet", "Center of the back face. Link it to the reactor with steam ducts.", 9, 15, ENERGIE, SYS_URANIUM, "tb_duct");
+            add("tb_condenser", "turbine_condenser", "Turbine condenser", "In place of a casing. Give it water with coolant pipes, or the turbine runs at 35%.", 10, 15, FLUIDE, SYS_URANIUM, "tb_casing");
+            add("tb_port", "turbine_power_port", "Turbine power port", "In place of a casing. Cables against it carry the power away.", 11, 15, ENERGIE, SYS_URANIUM, "tb_casing");
             bonus("rc_alarm", "reactor_alarm", "Reactor alarm", "Rings above 75% heat. Within 16 blocks of a reactor, it unlocks auto-SCRAM.", 10, 17, ENERGIE, SYS_URANIUM, "reactor");
             bonus("rc_monitor", "reactor_monitor", "Reactor monitor", "The control room from a distance: every reactor within 64 blocks.", 11, 17, MACHINE, SYS_URANIUM, "rc_alarm");
             bonus("waste_cask", "waste_cask", "Waste cask", "Holds nuclear waste, but wears out: put it below Y 0 with concrete or lead around it. In a plain chest, waste irradiates you.", 12, 13, NUCLEAIRE, SYS_URANIUM, "spent");
@@ -381,7 +381,7 @@ public final class UraniumTechTree {
             add("hz_boots", "hazmat_suit_boots", "Hazmat boots", "Each hazmat piece blocks 25% of radiation; the full suit blocks all of it.", 11, 12, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
             add("pl_geiger", "geigercounter", "Geiger counter", "Hold it to read radiation (rad/s) and your dose. Radioactive items, running reactors and the wasteland irradiate you.", 11, 14, EQUIPEMENT, SYS_PLASTICS, "pl_sheet", "processor");
             // Boss des plastiques (2026-12-28) : Bakel, porte vers le radium.
-            bonus("master_mold", "master_mold", "Master mold", "Use it to leave for Bakel's casting hall. Everyone in the circle comes along. You get it back if you lose.", 13, 9, NUCLEAIRE, SYS_PLASTICS, "pl_sheet");
+            add("master_mold", "master_mold", "Master mold", "Use it to leave for Bakel's casting hall. Everyone in the circle comes along. You get it back if you lose.", 13, 9, NUCLEAIRE, SYS_PLASTICS, "pl_sheet");
             kill("gate_plastics", "bakel_spawn_egg", "Bakel, the Molten Colossus", "Boss. Call it with a master mold and defeat it to unlock the radium tier. Lure it into the blue circles: the cold makes it brittle. Three forms: the ceiling opens for the last one.", 14, 10, NUCLEAIRE, SYS_PLASTICS, "bakel", "master_mold");
             bonus("polymer_maul", "polymer_maul", "Bakel's press-maul", "Dropped by Bakel, one per player. Right click: a ring of resin that hits and glues everything around.", 14, 8, EQUIPEMENT, SYS_PLASTICS, "gate_plastics");
             bonus("md_iodine", "iodine_tablets", "Iodine tablets", "Dose -150 at once, and half the radiation for 2 minutes. Made from dried kelp.", 9, 14, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
@@ -416,7 +416,7 @@ public final class UraniumTechTree {
             bonus("pt_shovel", "polonium_shovel", "Polonium shovel", "Polonium shovel.", 11, 11, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
             bonus("pt_hoe", "polonium_hoe", "Polonium hoe", "Polonium hoe.", 11, 12, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
             // Boss du Polonium (2026-12-23) : Vesper, porte vers le plutonium depuis le 2026-12-27.
-            bonus("masked_invitation", "masked_invitation", "Masked invitation", "Use it to leave for Vesper's salon. Everyone in the circle comes along. You get it back if you lose.", 9, 6, NUCLEAIRE, SYS_POLONIUM, "po_ingot");
+            add("masked_invitation", "masked_invitation", "Masked invitation", "Use it to leave for Vesper's salon. Everyone in the circle comes along. You get it back if you lose.", 9, 6, NUCLEAIRE, SYS_POLONIUM, "po_ingot");
             kill("vesper", "vesper_spawn_egg", "Vesper", "The Silent Dose, boss of this tier. Call her with a masked invitation and defeat her to unlock the plutonium tier. Watch your dose, and step into the green circles to drink the antidote. Three forms: the ceiling opens for the last one.", 9, 8, NUCLEAIRE, SYS_POLONIUM, "vesper", "masked_invitation");
             bonus("vesper_needle", "vesper_needle", "Vesper's needle", "Dropped by Vesper, one per player. Right click: vanish; your next hit is a backstab.", 8, 10, EQUIPEMENT, SYS_POLONIUM, "vesper");
             bonus("antidote_charm", "antidote_charm", "Antidote charm", "Dropped by Vesper, one per player. In its relic slot ({relics}): no poison, no wither, and radiation slowly leaves you.", 10, 10, EQUIPEMENT, SYS_POLONIUM, "vesper");
@@ -461,21 +461,21 @@ public final class UraniumTechTree {
             bonus("put_hoe", "plutonium_hoe", "Plutonium hoe", "A garden tool, heated to 600 degrees.", 24, 6, EQUIPEMENT, SYS_PLUTONIUM, "pu_ingot");
             add("core", "plutoniumcore", "Plutonium core", "Fissile core.", 20, 10, NUCLEAIRE, SYS_PLUTONIUM, "dioxide");
             // Boss final (2026-12-22) : Rufus, the Demon Core (moteur : UraniumRufus, dimension : UraniumGroundZero).
-            bonus("critical_assembly", "critical_assembly", "Critical assembly", "It cannot be crafted: find the gate to Ground Zero in the Wasteland. Right click it with a Plutonium core to arm it, then again to leave. You can come back for free until Rufus falls.", 21, 10, NUCLEAIRE, SYS_PLUTONIUM, "core");
+            add("critical_assembly", "critical_assembly", "Critical assembly", "It cannot be crafted: find the gate to Ground Zero in the Wasteland. Right click it with a Plutonium core to arm it, then again to leave. You can come back for free until Rufus falls.", 21, 10, NUCLEAIRE, SYS_PLUTONIUM, "core");
             kill("rufus", "demon_core_spawn_egg", "Rufus, the Demon Core", "Boss of Ground Zero. Defeat him to unlock fusion. Four forms. Hide behind the lead monoliths when it says so, and stand in a blue circle when gravity turns.", 22, 10, NUCLEAIRE, SYS_PLUTONIUM, "demon_core", "critical_assembly");
             bonus("slotin_screwdriver", "slotin_screwdriver", "Slotin's screwdriver", "Dropped by Rufus. Right click: Cherenkov beam. Sneak + right click: blink.", 23, 9, EQUIPEMENT, SYS_PLUTONIUM, "rufus");
             bonus("sleeping_core", "sleeping_core", "Sleeping core", "Dropped by Rufus. Whoever carries it is immune to radiation.", 23, 11, NUCLEAIRE, SYS_PLUTONIUM, "rufus");
             // Uriel (2026-12-23), obligatoire depuis le 2026-12-27, the First Light (moteur : UraniumUriel, dimension : UraniumEmpyrean).
-            bonus("trinitite", "trinitite", "Trinitite", "Dropped by Rufus. Desert sand turned to glass by the very first bomb.", 23, 10, NUCLEAIRE, SYS_PLUTONIUM, "rufus");
-            bonus("halo_of_trinity", "halo_of_trinity", "Halo of Trinity", "Right click to rise to the Empyrean, with everyone standing around you. It is never used up, and it brings you back once the fight is over.", 24, 10, NUCLEAIRE, SYS_PLUTONIUM, "trinitite");
+            add("trinitite", "trinitite", "Trinitite", "Dropped by Rufus. Desert sand turned to glass by the very first bomb.", 23, 10, NUCLEAIRE, SYS_PLUTONIUM, "rufus");
+            add("halo_of_trinity", "halo_of_trinity", "Halo of Trinity", "Right click to rise to the Empyrean, with everyone standing around you. It is never used up, and it brings you back once the fight is over.", 24, 10, NUCLEAIRE, SYS_PLUTONIUM, "trinitite");
             kill("uriel", "uriel_spawn_egg", "Uriel, the First Light", "Boss of the Empyrean, much harder than Rufus. Defeat it to reach the last one. Four phases, four places. When a hand of light opens, run: if it closes on you, no armor and no totem will save you.", 25, 10, NUCLEAIRE, SYS_PLUTONIUM, "uriel", "halo_of_trinity");
             bonus("fiat_lux", "fiat_lux", "Fiat Lux", "Dropped by Uriel. Right click: crescent of light. Sneak + right click: five pillars where you look.", 26, 9, EQUIPEMENT, SYS_PLUTONIUM, "uriel");
             bonus("wings_of_uriel", "wings_of_uriel", "Wings of Uriel", "Dropped by Uriel. Worn in place of the chestplate: free flight, and six times the protection of a netherite chestplate.", 26, 11, EQUIPEMENT, SYS_PLUTONIUM, "uriel");
             // Boss ultime (2026-12-26) : Ylem, the First Matter (moteur : UraniumYlem, dimension : UraniumGenesis).
-            bonus("quintessence", "primordial_quintessence", "Primordial Quintessence", "Every boss leaves an essence: Vaelkor, Donar, Orlogar, Vesper, Rufus and Uriel. Join all six with steel.", 27, 10, NUCLEAIRE, SYS_PLUTONIUM, "uriel");
-            bonus("singularity_seed", "singularity_seed", "Singularity Seed", "The quintessence and one of every metal: lead, zirconium, thorium, uranium, bismuth, radium, polonium, plutonium.", 28, 10, NUCLEAIRE, SYS_PLUTONIUM, "quintessence");
-            bonus("horizon_key", "horizon_key", "Horizon Key", "Right click a complete Horizon Gate with it: the way to the First Second opens, and stays open. It is never used up.", 28, 9, EQUIPEMENT, SYS_PLUTONIUM, "quintessence");
-            bonus("horizon_frame", "horizon_frame", "Horizon Frame", "28 of them make the Horizon Gate: a full rectangle, 5 wide and 7 high inside. The key shows where blocks are missing.", 28, 8, MATIERE, SYS_PLUTONIUM, "quintessence");
+            add("quintessence", "primordial_quintessence", "Primordial Quintessence", "Every boss leaves an essence: Vaelkor, Donar, Orlogar, Vesper, Rufus and Uriel. Join all six with steel.", 27, 10, NUCLEAIRE, SYS_PLUTONIUM, "uriel");
+            add("singularity_seed", "singularity_seed", "Singularity Seed", "The quintessence and one of every metal: lead, zirconium, thorium, uranium, bismuth, radium, polonium, plutonium.", 28, 10, NUCLEAIRE, SYS_PLUTONIUM, "quintessence");
+            add("horizon_key", "horizon_key", "Horizon Key", "Right click a complete Horizon Gate with it: the way to the First Second opens, and stays open. It is never used up.", 28, 9, EQUIPEMENT, SYS_PLUTONIUM, "quintessence");
+            add("horizon_frame", "horizon_frame", "Horizon Frame", "28 of them make the Horizon Gate: a full rectangle, 5 wide and 7 high inside. The key shows where blocks are missing.", 28, 8, MATIERE, SYS_PLUTONIUM, "quintessence");
             kill("ylem", "ylem_spawn_egg", "Ylem, the First Matter", "Ultimate boss, end of the tree. Set the Singularity Seed on the altar of the temple. Nine phases: he becomes every boss you have beaten, one after the other, then all at once. When he falls, do not put your sword away.", 29, 10, NUCLEAIRE, SYS_PLUTONIUM, "ylem", "singularity_seed", "horizon_key", "horizon_frame");
             bonus("axis_blade", "axis_blade", "Axis, the First Blade", "Dropped by Ylem, 60% of the time. Right click: six stars fall where you look. Sneak + right click: an event horizon. He may leave his scythe instead (30%), or the sword of his last form (10%).", 30, 9, EQUIPEMENT, SYS_PLUTONIUM, "ylem");
             bonus("ylem_trophy", "ylem_trophy", "Head of Ylem", "Dropped by Ylem, the last boss there is. Put it where everyone can see it.", 30, 11, EQUIPEMENT, SYS_PLUTONIUM, "ylem");
@@ -622,34 +622,34 @@ public final class UraniumTechTree {
             // =========================================================================
             // Demande de Paul du 2026-12-27 : energie, vehicules, aliments, cellules, butin des boss. Tout est en bonus : seuls les boss sont des portes.
             // =========================================================================
-            bonus("en_lv", "low_voltage_cable", "Low voltage cable", "Copper and wool, for the first machines. 128 FE per tick for the whole line. Put a battery between it and ordinary cables.", 2, 9, ENERGIE, SYS_METALS, "lead");
-            bonus("en_coal", "coal_generator", "Coal generator", "40 FE per tick. Coal lasts 40 seconds, a coal block almost 7 minutes. Enough to run a shaper.", 3, 9, ENERGIE, SYS_METALS, "lead", "en_lv");
-            bonus("en_oil", "oil_generator", "Oil generator", "160 FE per tick. Bitumen, heavy residue and naphtha give more than they cost to refine.", 16, 2, ENERGIE, SYS_RADIUM, "ra_ingot", "en_coal");
-            bonus("ec_shell", "containment_shell", "Containment shell", "Hollow cube around an energy core: 26, 98 or 218 of them.", 23, 15, METAL, SYS_PLUTONIUM, "pu_ingot");
-            bonus("ec_stabilizer", "core_stabilizer", "Core stabilizer", "Four of them, level with the core, one empty block away from the shell.", 23, 16, ENERGIE, SYS_PLUTONIUM, "pu_ingot");
-            bonus("ec_core", "energy_core", "Energy core", "200 million, 2 billion or 20 billion FE, by size. If the shell opens, it leaks and bites, but breaks nothing.", 24, 15, ENERGIE, SYS_PLUTONIUM, "ec_shell", "ec_stabilizer");
-            bonus("ec_up", "uplink_pylon", "Uplink pylon", "Sends the power of its cables to the nearest core: 64 blocks away, then 192, then from any dimension.", 25, 15, ENERGIE, SYS_PLUTONIUM, "ec_core");
-            bonus("ec_down", "downlink_pylon", "Downlink pylon", "Draws power from the nearest core into its cables.", 25, 16, ENERGIE, SYS_PLUTONIUM, "ec_core");
-            bonus("fu_casing", "fusion_casing", "Fusion casing", "Shell of the fusion reactor. Glass, ports and condensers go in its place.", 24, 13, METAL, SYS_PLUTONIUM, "rl_shard");
-            bonus("fu_magnet", "fusion_magnet", "Fusion magnet", "41 of them hold the plasma. Wound with Donar's coils.", 24, 14, ENERGIE, SYS_PLUTONIUM, "rl_shard", "rl_coil");
-            bonus("fu_controller", "fusion_controller", "Fusion reactor", "7 wide, 3 high, 7 deep, corners cut. Burns plutonium ingots and nothing else: 12,000 FE per tick, one ingot a minute. It needs 4 million FE to start, and water in two condensers.", 25, 13, MACHINE, SYS_PLUTONIUM, "fu_casing", "fu_magnet");
+            add("en_lv", "low_voltage_cable", "Low voltage cable", "Copper and wool, for the first machines. 128 FE per tick for the whole line. Put a battery between it and ordinary cables.", 2, 9, ENERGIE, SYS_METALS, "lead");
+            add("en_coal", "coal_generator", "Coal generator", "40 FE per tick. Coal lasts 40 seconds, a coal block almost 7 minutes. Enough to run a shaper.", 3, 9, ENERGIE, SYS_METALS, "lead", "en_lv");
+            add("en_oil", "oil_generator", "Oil generator", "160 FE per tick. Bitumen, heavy residue and naphtha give more than they cost to refine.", 16, 2, ENERGIE, SYS_RADIUM, "ra_ingot", "en_coal");
+            add("ec_shell", "containment_shell", "Containment shell", "Hollow cube around an energy core: 26, 98 or 218 of them.", 23, 15, METAL, SYS_PLUTONIUM, "pu_ingot");
+            add("ec_stabilizer", "core_stabilizer", "Core stabilizer", "Four of them, level with the core, one empty block away from the shell.", 23, 16, ENERGIE, SYS_PLUTONIUM, "pu_ingot");
+            add("ec_core", "energy_core", "Energy core", "200 million, 2 billion or 20 billion FE, by size. If the shell opens, it leaks and bites, but breaks nothing.", 24, 15, ENERGIE, SYS_PLUTONIUM, "ec_shell", "ec_stabilizer");
+            add("ec_up", "uplink_pylon", "Uplink pylon", "Sends the power of its cables to the nearest core: 64 blocks away, then 192, then from any dimension. Takes range cards.", 25, 15, ENERGIE, SYS_PLUTONIUM, "ec_core");
+            add("ec_down", "downlink_pylon", "Downlink pylon", "Draws power from the nearest core into its cables.", 25, 16, ENERGIE, SYS_PLUTONIUM, "ec_core");
+            add("fu_casing", "fusion_casing", "Fusion casing", "Shell of the fusion reactor. Glass, ports and condensers go in its place.", 24, 13, METAL, SYS_PLUTONIUM, "rl_shard");
+            add("fu_magnet", "fusion_magnet", "Fusion magnet", "41 of them hold the plasma. Wound with Donar's coils.", 24, 14, ENERGIE, SYS_PLUTONIUM, "rl_shard", "rl_coil");
+            add("fu_controller", "fusion_controller", "Fusion reactor", "7 wide, 3 high, 7 deep, corners cut. Burns plutonium ingots and nothing else: 12,000 FE per tick, one ingot a minute. It needs 4 million FE to start, and water in two condensers.", 25, 13, MACHINE, SYS_PLUTONIUM, "fu_casing", "fu_magnet");
 
             // composants et accessoires qui se fabriquaient sans etre dans l'arbre
-            bonus("cp_plate", "steel_plate", "Steel plate", "Two steel give two plates. Every machine starts here.", 0, 14, METAL, SYS_METALS, "steel");
-            bonus("cp_lead", "lead_plate", "Lead plate", "Stops radiation.", 0, 15, METAL, SYS_METALS, "lead");
-            bonus("cp_gear", "steel_gear", "Steel gear", "Plates around an iron ingot.", 1, 14, METAL, SYS_METALS, "cp_plate");
-            bonus("cp_coil", "copper_coil", "Copper coil", "Copper wound around iron.", 1, 15, METAL, SYS_METALS, "start");
-            bonus("cp_motor", "electric_motor", "Electric motor", "Gear, coils and plates.", 2, 14, MATIERE, SYS_METALS, "cp_gear", "cp_coil");
-            bonus("cp_casing", "machine_casing", "Machine casing", "Frame of the bigger machines.", 2, 15, METAL, SYS_METALS, "cp_gear");
-            bonus("cp_piston", "hydraulic_piston", "Hydraulic piston", "A piston driven by a coolant pipe.", 3, 14, MATIERE, SYS_METALS, "cp_plate", "coolantpipe");
-            bonus("cp_sink", "heat_sink", "Heat sink", "Copper fins around a coolant pipe.", 3, 15, MATIERE, SYS_METALS, "cp_plate", "coolantpipe");
-            bonus("cp_circuit", "circuit_board", "Circuit board", "Copper tracks and redstone on pressed paper.", 0, 16, MATIERE, SYS_METALS, "start");
-            bonus("cp_capacitor", "capacitor", "Capacitor", "Two sheets of copper, paper in between.", 1, 16, MATIERE, SYS_METALS, "start");
-            bonus("cp_engraver", "engravingtool", "Engraving tool", "Diamond tip on a steel shaft.", 0, 17, MATIERE, SYS_METALS, "steel");
-            bonus("cp_engraved", "engravedsilicon", "Engraved silicon", "Smelt quartz in a blast furnace for silicon, then engrave it: the tool wears out on three wafers.", 1, 17, MATIERE, SYS_METALS, "cp_engraver");
-            bonus("cp_shield", "radiation_shield", "Radiation shield", "Lead plates and reinforced concrete, in layers.", 5, 13, METAL, SYS_URANIUM, "concrete", "cp_lead");
-            bonus("cp_control", "control_unit", "Control unit", "Processors, circuits and a capacitor: the brain of every powered machine.", 4, 17, MATIERE, SYS_URANIUM, "processor", "cp_circuit", "cp_capacitor");
-            bonus("tb_glass", "turbine_glass", "Turbine glass", "Takes the place of a casing, in every large machine.", 10, 16, METAL, SYS_URANIUM, "tb_casing");
+            add("cp_plate", "steel_plate", "Steel plate", "Two steel give two plates. Every machine starts here.", 0, 14, METAL, SYS_METALS, "steel");
+            add("cp_lead", "lead_plate", "Lead plate", "Stops radiation.", 0, 15, METAL, SYS_METALS, "lead");
+            add("cp_gear", "steel_gear", "Steel gear", "Plates around an iron ingot.", 1, 14, METAL, SYS_METALS, "cp_plate");
+            add("cp_coil", "copper_coil", "Copper coil", "Copper wound around iron.", 1, 15, METAL, SYS_METALS, "start");
+            add("cp_motor", "electric_motor", "Electric motor", "Gear, coils and plates.", 2, 14, MATIERE, SYS_METALS, "cp_gear", "cp_coil");
+            add("cp_casing", "machine_casing", "Machine casing", "Frame of the bigger machines.", 2, 15, METAL, SYS_METALS, "cp_gear");
+            add("cp_piston", "hydraulic_piston", "Hydraulic piston", "A piston driven by a coolant pipe.", 3, 14, MATIERE, SYS_METALS, "cp_plate", "coolantpipe");
+            add("cp_sink", "heat_sink", "Heat sink", "Copper fins around a coolant pipe.", 3, 15, MATIERE, SYS_METALS, "cp_plate", "coolantpipe");
+            add("cp_circuit", "circuit_board", "Circuit board", "Copper tracks and redstone on pressed paper.", 0, 16, MATIERE, SYS_METALS, "start");
+            add("cp_capacitor", "capacitor", "Capacitor", "Two sheets of copper, paper in between.", 1, 16, MATIERE, SYS_METALS, "start");
+            add("cp_engraver", "engravingtool", "Engraving tool", "Diamond tip on a steel shaft.", 0, 17, MATIERE, SYS_METALS, "steel");
+            add("cp_engraved", "engravedsilicon", "Engraved silicon", "Smelt quartz in a blast furnace for silicon, then engrave it: the tool wears out on three wafers.", 1, 17, MATIERE, SYS_METALS, "cp_engraver");
+            add("cp_shield", "radiation_shield", "Radiation shield", "Lead plates and reinforced concrete, in layers.", 5, 13, METAL, SYS_URANIUM, "concrete", "cp_lead");
+            add("cp_control", "control_unit", "Control unit", "Processors, circuits and a capacitor: the brain of every powered machine.", 4, 17, MATIERE, SYS_URANIUM, "processor", "cp_circuit", "cp_capacitor");
+            add("tb_glass", "turbine_glass", "Turbine glass", "Takes the place of a casing, in every large machine.", 10, 16, METAL, SYS_URANIUM, "tb_casing");
             bonus("teleporter", "teleporteur", "Teleporter", "10,000 FE per trip. Everyone who comes within 16 blocks discovers it.", 7, 5, ENERGIE, SYS_RADIUM, "ram", "cp_control");
             bonus("st_c4k", "item_cell_4k", "4k item cell", "4,096 bytes, 63 types.", 9, 7, MATIERE, SYS_RADIUM, "st_cell");
             bonus("st_c16k", "item_cell_16k", "16k item cell", "16,384 bytes, 63 types.", 9, 8, MATIERE, SYS_RADIUM, "st_c4k");
@@ -664,7 +664,13 @@ public final class UraniumTechTree {
             bonus("st_remote", "wireless_terminal", "Wireless terminal", "The storage terminal in your hand, within range of an access point.", 14, 5, EQUIPEMENT, SYS_RADIUM, "st_wireless");
             bonus("st_equal", "equal_distribution_card", "Equal distribution card", "Every type in the cell gets the same share.", 10, 10, MATIERE, SYS_RADIUM, "st_workbench");
             bonus("st_overflow", "overflow_card", "Overflow card", "What no longer fits is destroyed.", 11, 10, MATIERE, SYS_RADIUM, "st_workbench");
-            bonus("st_range", "range_card", "Range card", "16 more blocks for an access point.", 12, 10, MATIERE, SYS_RADIUM, "st_wireless");
+            bonus("st_range", "range_card", "Range card I", "16 more blocks, for an access point or an energy pylon. 4 cards at most.", 12, 10, MATIERE, SYS_RADIUM, "st_wireless");
+            bonus("st_range2", "range_card_2", "Range card II", "32 more blocks.", 12, 11, MATIERE, SYS_RADIUM, "st_range");
+            bonus("st_range3", "range_card_3", "Range card III", "64 more blocks.", 12, 12, MATIERE, SYS_RADIUM, "st_range2");
+            bonus("st_range4", "range_card_4", "Range card IV", "128 more blocks.", 10, 11, MATIERE, SYS_POLONIUM, "st_range3");
+            bonus("st_range5", "range_card_5", "Range card V", "256 more blocks. The antenna keeps its area loaded.", 26, 13, MATIERE, SYS_PLUTONIUM, "st_range4");
+            bonus("st_range6", "range_card_6", "Range card VI", "512 more blocks. Four of them cover 2 km.", 26, 14, MATIERE, SYS_PLUTONIUM, "st_range5");
+            bonus("st_dimension", "dimension_module", "Interdimensional module", "Any distance, any dimension: your storage and your energy follow you everywhere.", 27, 14, MATIERE, SYS_PLUTONIUM, "st_range5");
 
             UraniumFirearms.nodes(); // deuxieme serie d'armes a feu, sous les lames
             UraniumArsenalTree.nodes(); // armes et boucliers par metal : une seule case par metal
@@ -674,11 +680,11 @@ public final class UraniumTechTree {
             bonus("wr_dial", "critical_dial", "Critical dial", "Relic of Rufus. The lower your health, the harder you hit: up to 30% more.", 22, 14, EQUIPEMENT, SYS_PLUTONIUM, "rufus");
             bonus("wr_feather", "seraph_feather", "Seraph feather", "Relic of Uriel. No fall damage, and your wounds close when nothing hits you.", 26, 12, EQUIPEMENT, SYS_PLUTONIUM, "uriel");
             bonus("wr_ember", "first_ember", "The first ember", "Relic of Ylem. 5 hearts, 10% damage, and the percentages of your other relics count half as much again.", 30, 12, EQUIPEMENT, SYS_PLUTONIUM, "ylem");
-            bonus("rl_coil", "thunder_coil", "Thunder coil", "Dropped by Donar, 3 per player. For fusion magnets and heavy engines.", 11, 3, MATIERE, SYS_THORIUM, "thorium_boss");
+            add("rl_coil", "thunder_coil", "Thunder coil", "Dropped by Donar, 3 per player. For fusion magnets and heavy engines.", 11, 3, MATIERE, SYS_THORIUM, "thorium_boss");
             bonus("rl_plate", "knight_plate", "Meltdown plate", "Dropped by Vaelkor, 4 per player. Armor of the fighting vehicles.", 12, 10, MATIERE, SYS_URANIUM, "gate_uranium");
             bonus("rl_escapement", "eternal_escapement", "Eternal escapement", "Dropped by Orlogar, 2 per player. For turrets, aircraft and wormholes.", 15, 3, MATIERE, SYS_RADIUM, "gate_radium");
             bonus("rl_extract", "silent_extract", "Silent extract", "Dropped by Vesper, 3 per player. Makes the syrup that removes all radiation.", 9, 10, MATIERE, SYS_POLONIUM, "vesper");
-            bonus("rl_shard", "critical_shard", "Critical shard", "Dropped by Rufus, 3 per player. Two light a fusion reactor.", 23, 12, MATIERE, SYS_PLUTONIUM, "rufus");
+            add("rl_shard", "critical_shard", "Critical shard", "Dropped by Rufus, 3 per player. Two light a fusion reactor.", 23, 12, MATIERE, SYS_PLUTONIUM, "rufus");
             bonus("rl_prism", "first_light_prism", "First light prism", "Dropped by Uriel, 2 per player. For the largest storage cells.", 26, 10, MATIERE, SYS_PLUTONIUM, "uriel");
             bonus("black_hole", "black_hole", "Black hole", "Dropped by Ylem, one per player, when he falls for good.", 30, 10, NUCLEAIRE, SYS_PLUTONIUM, "ylem");
             bonus("pocket_wormhole", "pocket_wormhole", "Pocket wormhole", "Right click: any teleporter you have discovered, in any dimension. Sneak: set an anchor on a block, or return to it. 1 million FE from a core in range, or a plutonium ingot.", 31, 10, EQUIPEMENT, SYS_PLUTONIUM, "black_hole", "rl_escapement", "horizon_frame");
@@ -1176,7 +1182,7 @@ public final class UraniumTechTree {
             // 2026-12-09 : reseau de stockage (UM-5)
             "storage_item_cell_1k",
             "storage_item_cell_4k", "storage_item_cell_16k", "storage_item_cell_64k", "storage_fluid_cell_1k", "storage_fluid_cell_4k",
-            "storage_fluid_cell_16k", "storage_equal_card", "storage_overflow_card", "storage_range_card", "storage_wireless_terminal",
+            "storage_fluid_cell_16k", "storage_equal_card", "storage_overflow_card", "storage_range_card", "range_card_2_recipe", "range_card_3_recipe", "range_card_4_recipe", "range_card_5_recipe", "range_card_6_recipe", "dimension_module_recipe", "storage_wireless_terminal",
             "storage_network_tool",
             // 2026-12-13 : polonium (UM-7)
             "bismuth_target_recipe", "poloniumingottoblock_recipe", "poloniumblocktoingot_recipe",
@@ -1585,6 +1591,33 @@ public final class UraniumTechTree {
             return true;
         }
 
+        // Bonus devenus obligatoires le 2026-12-29 (demande de Frivolus) : tout ce qu'il faut pour fabriquer un objet obligatoire, et les machines cles.
+        // Pour revoir la liste : node tools/atelier/necessaire.js
+        static final Set<String> SINCE_2912 = Set.of(
+                "cp_capacitor", "shaper", "cp_casing", "cp_gear", "cp_plate", "cp_motor", "cp_coil", "cp_circuit", "cp_engraved", "cp_engraver",
+                "cp_lead", "cp_sink", "coolantpipe", "cp_piston", "en_lv", "en_coal", "rl_coil", "fusion_beacon", "cp_control", "cp_shield",
+                "meltdown_sigil", "master_mold", "ra_isolated", "winding_key", "en_oil", "masked_invitation", "rl_shard", "singularity_seed", "horizon_key", "horizon_frame",
+                "quintessence", "halo_of_trinity", "trinitite", "critical_assembly", "rc_casing", "rc_channel", "rc_drive", "tb_duct", "tb_casing", "tb_rotor",
+                "tb_controller", "tb_inlet", "tb_condenser", "tb_port", "tb_glass", "ec_shell", "ec_stabilizer", "ec_core", "ec_up", "ec_down",
+                "fu_casing", "fu_magnet", "fu_controller");
+        static final String MARK_2912 = "mark_2912";
+
+        /** Une seule fois par joueur : un palier deja franchi le reste, ses cases devenues obligatoires sont donnees. */
+        static boolean migrate2912(Set<String> have) {
+            if (!have.add(MARK_2912)) return false;
+            for (TechSystem s : TechTree.SYSTEMS) {
+                List<String> gift = new ArrayList<>();
+                boolean past = true;
+                for (TechNode n : TechTree.BY_ID.values()) {
+                    if (n.system() != s || n.bonus() || have.contains(n.id())) continue;
+                    if (SINCE_2912.contains(n.id())) gift.add(n.id()); else if (!n.auto()) { past = false; break; }
+                }
+                if (!past) break;
+                have.addAll(gift);
+            }
+            return true;
+        }
+
         static boolean systemOpen(Set<String> have, TechSystem sys) {
             for (TechSystem s : TechTree.SYSTEMS) {
                 if (s == sys) return true;
@@ -1645,7 +1678,8 @@ public final class UraniumTechTree {
                 }
                 // Bakel est arrive le 2026-12-28 : qui avait deja depasse les plastiques n'a pas a revenir en arriere
                 if (!have.contains("gate_plastics") && have.stream().anyMatch(id -> { TechNode n = TechTree.BY_ID.get(id); return n != null && !n.bonus() && TechTree.SYSTEMS.indexOf(n.system()) > TechTree.SYSTEMS.indexOf(TechTree.SYS_PLASTICS); })) { have.add("gate_plastics"); have.add("master_mold"); sp.setData(UNLOCKED, have); }
-                if (have.removeIf(id -> id.startsWith("vb_") || id.startsWith("ws_"))) sp.setData(UNLOCKED, have); // familles vanilla, retirees de l'arbre
+                boolean moved = migrate2912(have);
+                if (have.removeIf(id -> id.startsWith("vb_") || id.startsWith("ws_")) | moved) sp.setData(UNLOCKED, have); // familles vanilla, retirees de l'arbre
                 sync(sp);
             }
 
@@ -1666,6 +1700,7 @@ public final class UraniumTechTree {
             private static int setAll(CommandSourceStack src, java.util.Collection<ServerPlayer> players, boolean unlock) {
                 for (ServerPlayer p : players) {
                     Set<String> s = new LinkedHashSet<>();
+                    s.add(MARK_2912);
                     if (unlock) s.addAll(TechTree.BY_ID.keySet());
                     p.setData(UNLOCKED, s);
                     sync(p);
@@ -1718,7 +1753,7 @@ public final class UraniumTechTree {
                     if (n.kill() == null || have.contains(n.id())) continue;
                     if (!TechTree.full(n.kill()).equals(type)) continue;
                     // a plusieurs, un seul joueur fabrique l'objet d'appel : les autres recoivent son noeud avec la victoire
-                    for (String p : n.parents()) { TechNode q = TechTree.BY_ID.get(p); if (q != null && q.bonus() && canUse(have, q)) have.add(p); }
+                    for (String p : n.parents()) { TechNode q = TechTree.BY_ID.get(p); if (q != null && q.kill() == null && canUse(have, q)) have.add(p); }
                     if (!canUse(have, n)) continue;
                     have.add(n.id());
                     changed = true;
@@ -5627,7 +5662,7 @@ public final class UraniumTechTree {
                     .at(2, 1, 1).put("st_controller", 2, 1, 1).put("st_drive", 3, 1, 1).put("wireless_access_point", 2, 2, 1, 0.2f);
             s.step("Right-click the access point with the wireless terminal to link it. Then right-click in the air anywhere in range to open the terminal.")
                     .at(2, 2, 1).flow("wireless_terminal", 1, 0.5f, 2.2f, 2.5f, 1.5f, 2.6f, 1.8f, 2.4f, 2.6f, 1.5f);
-            s.step("Base range: 32 blocks. Each range card put in the access point (right-click with it) adds 16 blocks, 4 cards at most. Sneak-right-click empty-handed to take them back. Same dimension only.")
+            s.step("Base range: 32 blocks. Range cards (right-click with them) add 16 to 512 blocks each, 4 cards at most. An interdimensional module removes every limit, even between dimensions. Sneak-right-click empty-handed to take them back.")
                     .at(2, 2, 1).flow("range_card", 3, 4.5f, 2.2f, 2.5f, 3.5f, 2.6f, 1.8f, 2.6f, 2.6f, 1.5f);
             return s;
         }

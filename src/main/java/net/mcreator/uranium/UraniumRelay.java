@@ -72,7 +72,7 @@ import static net.mcreator.uranium.UraniumReactor.path;
 /**
  * Relais sans fil (2026-12-27, demande de Paul). Code personnalise verrouille ; modeles et recettes : tools/atelier/relais.js.
  *
- * Le point d'acces d'avant est le pied du relais : meme nom, meme inventaire de 4 cartes, meme portee (32 + 16 par carte), donc rien a migrer. Seul, il marche comme avant.
+ * Le point d'acces d'avant est le pied du relais : meme nom, meme inventaire de 4 cartes ; portee : 32 blocs, plus les cartes (UraniumCards), donc rien a migrer. Seul, il marche comme avant.
  * Structure facultative au-dessus : 2 mats (« Mast »), ou 3 mats et 8 plaques autour du pied (« Station »). Deploye, il ne compte plus la hauteur : la portee se mesure a plat.
  * Etat garde dans les donnees du bloc et envoye au client : rlLevel (0, 1, 2), rlOnline, rlCards, rlBusy (heure de fin d'emission).
  *
@@ -101,8 +101,10 @@ public final class UraniumRelay {
     }
 
     /** Vrai si le joueur est a portee : distance ordinaire pour un pied seul, a plat pour un relais deploye. */
-    static boolean reaches(Player p, BlockPos ap, Container be) {
-        double r = UraniumStorage.range(be), dx = p.getBlockX() - ap.getX(), dz = p.getBlockZ() - ap.getZ(), dy = level(p.level(), ap) > 0 ? 0 : p.getBlockY() - ap.getY();
+    static boolean reaches(Player p, Level home, BlockPos ap, Container be) {
+        if (UraniumCards.anywhere(be)) return true;
+        if (home != p.level()) return false;
+        double r = UraniumStorage.range(be), dx = p.getBlockX() - ap.getX(), dz = p.getBlockZ() - ap.getZ(), dy = level(home, ap) > 0 ? 0 : p.getBlockY() - ap.getY();
         return dx * dx + dy * dy + dz * dz <= r * r;
     }
 
@@ -115,6 +117,8 @@ public final class UraniumRelay {
         if (Math.floorMod(now, 10L) != 0 || !(be instanceof Container c)) return;
         CompoundTag d = be.getPersistentData();
         UraniumStorage.Network n = UraniumStorage.Networks.get(l, p);
+        // loin ou depuis une autre dimension : le reseau doit rester charge pour repondre
+        if (Math.floorMod(now, 40L) == 0) { UraniumCards.keep(l, p, UraniumCards.anywhere(c) || UraniumStorage.range(c) > UraniumCards.FAR ? UraniumCards.chunks(p, n.members) : java.util.Set.of()); }
         int lv = level(l, p), was = d.getIntOr("rlLevel", 0), cards = UraniumStorage.rangeCards(c);
         boolean on = n.online(), lit = d.getBooleanOr("rlOnline", false);
         if (lv != was || on != lit || cards != d.getIntOr("rlCards", -1)) {
@@ -165,8 +169,9 @@ public final class UraniumRelay {
         busy(l, ap);
     }
 
-    static void opened(ServerPlayer p, BlockPos ap) {
+    static void opened(ServerPlayer p, ServerLevel home, BlockPos ap) {
         ServerLevel l = p.level();
+        if (home != l) { UraniumVfx.play(l, UraniumVfx.FLARE, hand(p), Vec3.ZERO, 0.5, 0xB06CFF); sound(l, p.blockPosition(), "block.portal.trigger", 0.15f, 2f); busy(home, ap); return; }
         link(l, hand(p), top(l, ap), 0.8);
         sound(l, p.blockPosition(), "block.note_block.bit", 0.4f, 1.8f);
         busy(l, ap);
@@ -179,8 +184,9 @@ public final class UraniumRelay {
     }
 
     /** Un transfert depuis le terminal sans fil. */
-    static void moved(ServerPlayer p, BlockPos ap) {
+    static void moved(ServerPlayer p, ServerLevel home, BlockPos ap) {
         ServerLevel l = p.level();
+        if (home != l) { UraniumVfx.play(l, UraniumVfx.EMBERS, hand(p), Vec3.ZERO, 0.3, 0xB06CFF); busy(home, ap); return; }
         Vec3 h = hand(p), t = top(l, ap), d = t.subtract(h);
         UraniumVfx.play(l, UraniumVfx.STREAM, h, d.normalize().scale(Math.min(5, d.length())), 3, CYAN);
         busy(l, ap);
@@ -189,7 +195,7 @@ public final class UraniumRelay {
 
     /** Anneaux de portee, pour ce joueur seulement. */
     static void scan(ServerPlayer p, BlockPos ap, Container be) {
-        UraniumBosses.toPlayer(p, UraniumBosses.SCAN, Vec3.atBottomCenterOf(ap), UraniumStorage.range(be), UraniumStorage.rangeCards(be), level(p.level(), ap), 170, UraniumStorage.Networks.get(p.level(), ap).online() ? CYAN : UraniumVfx.FAULT);
+        UraniumBosses.toPlayer(p, UraniumBosses.SCAN, Vec3.atBottomCenterOf(ap), Math.min(UraniumCards.FAR, UraniumStorage.range(be)), UraniumStorage.rangeCards(be), level(p.level(), ap), 170, UraniumStorage.Networks.get(p.level(), ap).online() ? CYAN : UraniumVfx.FAULT);
         sound(p.level(), ap, "block.conduit.ambient.short", 1, 1.6f);
     }
 

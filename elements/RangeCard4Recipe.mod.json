@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:Poloniumingot"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "",
+      "CUSTOM:Poloniumingot",
+      "",
+      "CUSTOM:RangeCard3",
+      "CUSTOM:ControlUnit",
+      "CUSTOM:RangeCard3",
+      "",
+      "Items.REDSTONE",
+      ""
+    ],
+    "recipeReturnStack": "CUSTOM:RangeCard4",
+    "name": "range_card_4_recipe",
+    "namespace": "mod"
+  }
+}

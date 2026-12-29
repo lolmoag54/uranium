@@ -1408,7 +1408,9 @@ public final class UraniumStorage {
         return n;
     }
 
-    static int range(Container ap) { return 32 + 16 * rangeCards(ap); }
+    /** Portee en blocs, sans compter le module inter-dimensionnel. */
+    static int range(Container ap) { return 32 + UraniumCards.reach(ap); }
+    static String reach(Container ap) { return UraniumCards.anywhere(ap) ? "everywhere, in any dimension" : range(ap) + " blocks"; }
 
     // ===================================================================== clics droits
     static void consume(PlayerInteractEvent e) {
@@ -1476,18 +1478,12 @@ public final class UraniumStorage {
             }
             return;
         }
-        if (r == Role.ACCESS_POINT && is(held, CARD_RANGE)) {
+        if (r == Role.ACCESS_POINT && UraniumCards.fits(held)) {
             consume(e);
             if (sp != null && be instanceof Container ap) {
-                for (int i = 0; i < ap.getContainerSize(); i++) {
-                    if (ap.getItem(i).isEmpty()) {
-                        ap.setItem(i, held.copyWithCount(1));
-                        held.consume(1, p);
-                        be.setChanged();
-                        break;
-                    }
-                }
-                sp.sendOverlayMessage(Component.literal("Wireless range: " + range(ap) + " blocks (" + rangeCards(ap) + "/" + ap.getContainerSize() + " range cards)"));
+                boolean in = UraniumCards.insert(p, held, ap);
+                be.setChanged();
+                sp.sendOverlayMessage(in ? Component.literal("Wireless range: " + reach(ap) + " (" + rangeCards(ap) + "/" + ap.getContainerSize() + " cards)") : UraniumCards.full());
                 UraniumRelay.scan(sp, pos, ap);
             }
             return;
@@ -1534,7 +1530,7 @@ public final class UraniumStorage {
                         }
                         be.setChanged();
                     }
-                    sp.sendOverlayMessage(Component.literal("Wireless range: " + range(ap) + " blocks. Right-click with a range card to extend it, sneak to take them back."));
+                    sp.sendOverlayMessage(Component.literal("Wireless range: " + reach(ap) + ". Right-click with a range card to extend it, sneak to take them back."));
                     UraniumRelay.scan(sp, pos, ap);
                 }
             }
@@ -1561,8 +1557,9 @@ public final class UraniumStorage {
             UraniumRelay.refused(sp);
             return;
         }
-        UraniumRelay.opened(sp, ap);
-        TerminalMenu.open(sp, ap, true, s.getHoverName());
+        ServerLevel home = UraniumCards.world(sp, b.dim());
+        UraniumRelay.opened(sp, home, ap);
+        TerminalMenu.open(sp, home, ap, true, s.getHoverName());
     }
 
     static void networkTool(ServerPlayer pl, Level level, BlockPos pos, BlockEntity be) {
@@ -2202,25 +2199,30 @@ public final class UraniumStorage {
             else say(Component.literal("Missing in the network: " + String.join(", ", missing)).withStyle(ChatFormatting.RED));
         }
 
-        static void open(ServerPlayer sp, BlockPos pos, boolean wireless, Component title) {
-            sp.openMenu(new SimpleProvider(title, (id, inv) -> new TerminalMenu(id, inv, pos, wireless)), buf -> {
+        /** Le monde du relais : pas forcement celui du joueur, avec un module inter-dimensionnel. Null cote client. */
+        ServerLevel home;
+
+        static void open(ServerPlayer sp, BlockPos pos, boolean wireless, Component title) { open(sp, sp.level(), pos, wireless, title); }
+
+        static void open(ServerPlayer sp, ServerLevel home, BlockPos pos, boolean wireless, Component title) {
+            sp.openMenu(new SimpleProvider(title, (id, inv) -> { TerminalMenu m = new TerminalMenu(id, inv, pos, wireless); m.home = home; return m; }), buf -> {
                 buf.writeBlockPos(pos);
                 buf.writeBoolean(wireless);
             });
         }
 
         static String wirelessProblem(Player p, BlockPos ap, String dim) {
-            Level l = p.level();
-            if (!l.dimension().identifier().toString().equals(dim)) return "The access point is in another dimension.";
+            ServerLevel l = UraniumCards.world(p, dim);
+            if (l == null) return "The dimension of the access point no longer exists.";
             if (!l.isLoaded(ap) || role(l.getBlockState(ap)) != Role.ACCESS_POINT || !(l.getBlockEntity(ap) instanceof Container be))
                 return "The linked access point is gone or not loaded.";
-            int range = range(be);
-            if (!UraniumRelay.reaches(p, ap, be)) return "Out of range (" + range + " blocks).";
+            if (l != p.level() && !UraniumCards.anywhere(be)) return "The access point is in another dimension. An interdimensional module would reach it.";
+            if (!UraniumRelay.reaches(p, l, ap, be)) return "Out of range (" + range(be) + " blocks).";
             if (!Networks.get(l, ap).online()) return "The network has no power.";
             return null;
         }
 
-        Network net(Player p) { return Networks.get(p.level(), pos); }
+        Network net(Player p) { return Networks.get(home != null ? home : p.level(), pos); }
 
         @Override
         public boolean canTakeItemForPickAll(ItemStack carried, Slot target) {
@@ -2229,9 +2231,9 @@ public final class UraniumStorage {
 
         @Override
         public boolean stillValid(Player p) {
-            Level l = p.level();
+            Level l = home != null ? home : p.level();
             if (!l.isLoaded(pos)) return false;
-            if (wireless) return role(l.getBlockState(pos)) == Role.ACCESS_POINT && l.getBlockEntity(pos) instanceof Container be && UraniumRelay.reaches(p, pos, be);
+            if (wireless) return role(l.getBlockState(pos)) == Role.ACCESS_POINT && l.getBlockEntity(pos) instanceof Container be && UraniumRelay.reaches(p, l, pos, be);
             return role(l.getBlockState(pos)) == Role.TERMINAL && (p.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64 || UraniumComputer.reaches(p, pos));
         }
 
@@ -2323,7 +2325,7 @@ public final class UraniumStorage {
                 }
                 default -> {}
             }
-            if (wireless) UraniumRelay.moved(sp, pos);
+            if (wireless) UraniumRelay.moved(sp, home != null ? home : sp.level(), pos);
             broadcastChanges();
             syncTimer = 10;
         }

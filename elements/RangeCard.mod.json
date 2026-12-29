@@ -9,7 +9,7 @@
     "customProperties": {},
     "states": [],
     "animations": [],
-    "name": "Range Card",
+    "name": "Range Card I",
     "rarity": "COMMON",
     "creativeTabs": [
       "CUSTOM:Uraniumstorage"
@@ -30,7 +30,10 @@
     "damageVsEntity": 4.0,
     "attackSpeed": 1.2,
     "specialInformation": {
-      "fixedValue": []
+      "fixedValue": [
+        "+16 blocks. For a wireless access point or an energy pylon, 4 cards at most.",
+        "Right-click the antenna with it. Sneak + right-click empty-handed takes the cards back."
+      ]
     },
     "glowCondition": {
       "fixedValue": false

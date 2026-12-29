@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "bcb",
+    " d "
+  ],
+  "key": {
+    "a": "uranium:poloniumingot",
+    "b": "uranium:range_card_3",
+    "c": "uranium:control_unit",
+    "d": "minecraft:redstone"
+  },
+  "result": {
+    "id": "uranium:range_card_4",
+    "count": 1
+  }
+}

@@ -1206,6 +1206,7 @@ public final class UraniumBosses {
     @SubscribeEvent
     public static void onIncoming(LivingIncomingDamageEvent e) {
         LivingEntity b = e.getEntity();
+        if (UraniumYlem.SEALS.containsKey(b)) { e.setCanceled(true); UraniumYlem.chipSeal(b, e.getSource()); return; }
         if (!isBoss(b) || !(b.level() instanceof ServerLevel)) return;
         if (e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return; // /kill et le vide
         Fight f = fight((Mob) b);
@@ -1688,6 +1689,7 @@ public final class UraniumBosses {
                     }
                 }
                 case ANCHOR -> {
+                    c = c.add(f.b * k, 0, f.c * k); // lumiere qui glisse (Ylem)
                     double al = Math.min(1, age / 5) * Math.min(1, out * 8), pulse = 0.75 + 0.25 * Math.sin(age * 0.5);
                     band(p, c, f.a - 0.22, f.a, col(rgb, al), col(rgb, al), 40, 0.08);
                     band(p, c, 0, f.a, col(rgb, al * 0.22), col(rgb, al * 0.30 * pulse), 40, 0.07);
@@ -2049,8 +2051,8 @@ public final class UraniumBosses {
             {"THE BIG CRUNCH", "The universe closes its hand"},
             {"THE FIRST SILENCE", "Ylem has fallen"},
             {"THE FIRST SECOND", "Nothing has happened here yet"},
-            {"EVENT HORIZON", "Run out of the circle"},
-            {"GENESIS", "Stand in a blue circle"},
+            {"EVENT HORIZON", "Break the seals, or run out of the circle"},
+            {"GENESIS", "Stay in the blue light. It moves"},
             {"YLEM, WHAT REMAINS", "You only killed the part that was alive"}, // 53 a 63 : sa deuxieme vie
             {"VAELKOR, IN PIECES", "Somebody killed him twice"},
             {"DONAR, IN PIECES", "There is no thunder left in him"},
@@ -2062,9 +2064,9 @@ public final class UraniumBosses {
             {"THE LAST ECHO", "Even the dead can end"},
             {"HARVEST", "Stay right under him, or run"},
             {"ABSOLUTE ZERO", "There is nothing left to come back"},
-            {"TICKLING THE DRAGON", "Stand in a blue light"}, // 64 : la nova de Rufus releve par Ylem
+            {"TICKLING THE DRAGON", "Stay in the blue light. It moves"}, // 64 : la nova de Rufus releve par Ylem
             {"YLEM, FATHER OF NONE", "He took them all back"}, // 65 a 73 : sa troisieme vie
-            {"THE MAW", "Run. Do not let it close on you"},
+            {"THE MAW", "Break the seals, or run"},
             {"THE LAST HOUR", "Stand where nothing glows"},
             {"THE CHOIR", "Six voices, one after the other"},
             {"STILL HUNGRY", "They are screaming in there"},
@@ -2079,7 +2081,9 @@ public final class UraniumBosses {
             {"THE CASTING HALL", "Somebody left the press running"},
             {"THE PRESS", "Stand in a blue circle"},
             {"THE MOULD CLOSES", "Stand on the blue line"},
-            {"HARDENED", "It is brittle now. Break it"}
+            {"HARDENED", "It is brittle now. Break it"},
+            {"THE WHITE STAR", "Strike it, and it goes back to him"}, // 82, 83 : les regles de Ylem
+            {"GOLDEN RINGS", "Stay on the ground for gold. Jump the others"}
         };
 
         static void title(GuiGraphicsExtractor g, Font f, int w, int h, double now) {

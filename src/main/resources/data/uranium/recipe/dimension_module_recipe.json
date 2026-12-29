@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aba"
+  ],
+  "key": {
+    "a": "minecraft:ender_eye",
+    "b": "uranium:plutoniumcomponent",
+    "c": "uranium:range_card_5",
+    "d": "uranium:control_unit"
+  },
+  "result": {
+    "id": "uranium:dimension_module",
+    "count": 1
+  }
+}

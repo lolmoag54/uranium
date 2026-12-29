@@ -27,14 +27,10 @@ import javax.annotation.Nullable;
 import java.util.stream.IntStream;
 
 public class UplinkPylonBlockEntity extends RandomizableContainerBlockEntity implements WorldlyContainer {
-	private NonNullList<ItemStack> stacks = NonNullList.withSize(0, ItemStack.EMPTY);
+	private NonNullList<ItemStack> stacks = NonNullList.withSize(4, ItemStack.EMPTY);
 
 	public UplinkPylonBlockEntity(BlockPos position, BlockState state) {
 		super(UraniumModBlockEntities.UPLINK_PYLON.get(), position, state);
-	}
-
-	@Override
-	public void preRemoveSideEffects(BlockPos blockpos, BlockState blockstate) {
 	}
 
 	@Override
@@ -83,6 +79,11 @@ public class UplinkPylonBlockEntity extends RandomizableContainerBlockEntity imp
 	}
 
 	@Override
+	public int getMaxStackSize() {
+		return 1;
+	}
+
+	@Override
 	public AbstractContainerMenu createMenu(int id, Inventory inventory) {
 		return ChestMenu.threeRows(id, inventory);
 	}
@@ -104,6 +105,14 @@ public class UplinkPylonBlockEntity extends RandomizableContainerBlockEntity imp
 
 	@Override
 	public boolean canPlaceItem(int index, ItemStack stack) {
+		if (index == 0)
+			return false;
+		if (index == 1)
+			return false;
+		if (index == 2)
+			return false;
+		if (index == 3)
+			return false;
 		return true;
 	}
 
@@ -119,6 +128,14 @@ public class UplinkPylonBlockEntity extends RandomizableContainerBlockEntity imp
 
 	@Override
 	public boolean canTakeItemThroughFace(int index, ItemStack itemstack, Direction direction) {
+		if (index == 0)
+			return false;
+		if (index == 1)
+			return false;
+		if (index == 2)
+			return false;
+		if (index == 3)
+			return false;
 		return true;
 	}
 
