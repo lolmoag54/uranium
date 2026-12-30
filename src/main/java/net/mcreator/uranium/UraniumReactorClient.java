@@ -5,11 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.WeakHashMap;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
 
 import net.mcreator.uranium.client.gui.ReactorcontrolguiScreen;
 import net.mcreator.uranium.world.inventory.ReactorcontrolguiMenu;
@@ -21,37 +17,17 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
-import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import org.jspecify.annotations.Nullable;
 
 import static net.mcreator.uranium.UraniumReactor.*;
 
@@ -62,7 +38,7 @@ import static net.mcreator.uranium.UraniumReactor.*;
  *   Tout est dessine par le code : coupe du coeur en direct, cadran de chaleur, jauges, bilan electrique, securites.
  *   Les barres se reglent en cliquant dans le coeur, a la molette ou avec les boutons.
  * - Le meme panneau s'ouvre a distance depuis un ecran de controle (reactor_monitor), sans les cases, avec la courbe de chaleur.
- * - Ecran de la turbine, et rotor anime.
+ * - Ecran de la turbine. Son rotor est dans UraniumStructures.
  */
 @EventBusSubscriber(modid = UraniumReactor.MODID, value = Dist.CLIENT)
 public final class UraniumReactorClient {
@@ -727,111 +703,5 @@ public final class UraniumReactorClient {
             if (minecraft.options.keyInventory.matches(e)) { onClose(); return true; }
             return super.keyPressed(e);
         }
-    }
-
-    // ================================================================== rotor anime dans le monde
-    static final class RotorState extends BlockEntityRenderState {
-        double angle;
-        boolean formed;
-        Direction front = Direction.NORTH;
-        int light;
-    }
-
-    static final class Rotor implements BlockEntityRenderer<BlockEntity, RotorState> {
-        static final Identifier TEX = id("textures/block/turbine_blade.png");
-        static final Map<BlockEntity, double[]> SPIN = new WeakHashMap<>(); // angle, vitesse, dernier instant
-
-        Rotor(BlockEntityRendererProvider.Context c) {}
-
-        @Override public RotorState createRenderState() { return new RotorState(); }
-
-        @Override public void extractRenderState(BlockEntity be, RotorState s, float part, Vec3 cam, ModelFeatureRenderer.@Nullable CrumblingOverlay crack) {
-            BlockEntityRenderState.extractBase(be, s, crack);
-            s.formed = UraniumReactor.is(be.getBlockState(), "formed");
-            s.front = facing(be.getBlockState());
-            if (be.getLevel() == null) return;
-            BlockPos mid = part(be.getBlockPos(), s.front, 2, 0, 0);
-            s.light = LightCoordsUtil.withBlock(LevelRenderer.getLightCoords(be.getLevel(), mid.above()), Math.max(9, LightCoordsUtil.block(LevelRenderer.getLightCoords(be.getLevel(), mid))));
-            double[] q = SPIN.computeIfAbsent(be, k -> new double[]{0, 0, Double.NaN});
-            double now = be.getLevel().getGameTime() + part, dt = Double.isNaN(q[2]) ? 0 : clamp((now - q[2]) / 20, 0, 0.25);
-            q[2] = now;
-            q[1] += (be.getPersistentData().getDoubleOr("rpm", 0) / RPM * 900 - q[1]) * (1 - Math.exp(-dt / 0.8)); // 2,5 tours par seconde a plein regime : lisible a l'oeil
-            q[0] = (q[0] + q[1] * dt) % 360;
-            s.angle = q[0];
-        }
-
-        @Override public void submit(RotorState s, PoseStack ps, SubmitNodeCollector c, CameraRenderState cam) {
-            if (!s.formed) return;
-            Direction back = s.front.getOpposite();
-            ps.pushPose();
-            ps.translate(0.5, 0.5, 0.5);
-            ps.mulPose(Axis.YP.rotationDegrees(-back.toYRot())); // +Z = vers l'arriere
-            ps.mulPose(Axis.ZP.rotationDegrees((float) s.angle));
-            c.submitCustomGeometry(ps, RenderTypes.entityCutout(TEX), (pose, vc) -> blades(pose, vc, s.light));
-            ps.popPose();
-        }
-
-        /** Le rotor lance, pour le plan de montage : la turbine regarde le nord. */
-        static void preview(float t, PoseStack ps, SubmitNodeCollector c) {
-            RotorState s = new RotorState();
-            s.formed = true;
-            s.angle = t * 9 % 360;
-            s.light = 0xF000F0;
-            ps.pushPose();
-            ps.translate(0.5, 0.5, 0.5);
-            ps.mulPose(Axis.ZP.rotationDegrees((float) s.angle));
-            c.submitCustomGeometry(ps, RenderTypes.entityCutout(TEX), (pose, vc) -> blades(pose, vc, s.light));
-            ps.popPose();
-        }
-
-        /** Six etages d'aubes entre z = 0,5 et z = 3,5, de plus en plus grandes : la vapeur se detend. */
-        static void blades(PoseStack.Pose p, VertexConsumer v, int light) {
-            for (int st = 0; st < 6; st++) {
-                float z = 0.78f + st * 0.49f, r = 1.36f - 0.055f * st;
-                int n = 12;
-                for (int i = 0; i < n; i++) {
-                    double a = Math.PI * 2 * i / n + st * 0.26;
-                    float cx = (float) Math.cos(a), cy = (float) Math.sin(a), w = 0.105f, tw = 0.13f;
-                    float px = -cy * w, py = cx * w;
-                    // une aube vrillee : deux faces
-                    float x0 = cx * 0.2f, y0 = cy * 0.2f, x1 = cx * r, y1 = cy * r;
-                    quad(p, v, light, x0 - px * 0.7f, y0 - py * 0.7f, z - tw, x0 + px * 0.7f, y0 + py * 0.7f, z + tw, x1 + px * 1.5f, y1 + py * 1.5f, z + tw * 0.45f, x1 - px * 1.5f, y1 - py * 1.5f, z - tw * 0.45f);
-                }
-                // moyeu de l'etage
-                for (int i = 0; i < 8; i++) {
-                    double a0 = Math.PI / 4 * i, a1 = Math.PI / 4 * (i + 1);
-                    float h = 0.27f, ax = (float) Math.cos(a0) * h, ay = (float) Math.sin(a0) * h, bx = (float) Math.cos(a1) * h, by = (float) Math.sin(a1) * h;
-                    quad(p, v, light, ax, ay, z - 0.15f, bx, by, z - 0.15f, bx, by, z + 0.15f, ax, ay, z + 0.15f);
-                    quad(p, v, light, 0, 0, z - 0.15f, ax, ay, z - 0.15f, bx, by, z - 0.15f, 0, 0, z - 0.15f);
-                    quad(p, v, light, 0, 0, z + 0.15f, ax, ay, z + 0.15f, bx, by, z + 0.15f, 0, 0, z + 0.15f);
-                }
-            }
-        }
-
-        static void quad(PoseStack.Pose p, VertexConsumer v, int light, float ax, float ay, float az, float bx, float by, float bz, float cx, float cy, float cz, float dx, float dy, float dz) {
-            float ux = bx - ax, uy = by - ay, uz = bz - az, wx = cx - ax, wy = cy - ay, wz = cz - az;
-            float nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx, l = (float) Math.sqrt(nx * nx + ny * ny + nz * nz);
-            if (l < 1e-6f) return;
-            nx /= l; ny /= l; nz /= l;
-            vert(p, v, light, ax, ay, az, 0, 1, nx, ny, nz);
-            vert(p, v, light, bx, by, bz, 1, 1, nx, ny, nz);
-            vert(p, v, light, cx, cy, cz, 1, 0, nx, ny, nz);
-            vert(p, v, light, dx, dy, dz, 0, 0, nx, ny, nz);
-        }
-
-        static void vert(PoseStack.Pose p, VertexConsumer v, int light, float x, float y, float z, float u, float w, float nx, float ny, float nz) {
-            v.addVertex(p, x, y, z).setColor(-1).setUv(u, w).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(p, nx, ny, nz);
-        }
-
-        @Override public AABB getRenderBoundingBox(BlockEntity be) { return new AABB(be.getBlockPos()).inflate(5); }
-        @Override public boolean shouldRenderOffScreen() { return true; }
-        @Override public int getViewDistance() { return 96; }
-    }
-
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    @SuppressWarnings("unchecked")
-    public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
-        BlockEntityType<?> t = BuiltInRegistries.BLOCK_ENTITY_TYPE.getValue(id("turbine_controller"));
-        if (t != null) e.registerBlockEntityRenderer((BlockEntityType<BlockEntity>) t, Rotor::new);
     }
 }

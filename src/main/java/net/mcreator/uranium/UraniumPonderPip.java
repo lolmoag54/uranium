@@ -64,7 +64,7 @@ public final class UraniumPonderPip {
     /** Un bloc a dessiner : position du coin min, echelle par axe. */
     public record Box(BlockState state, float x, float y, float z, float sx, float sy, float sz) {}
 
-    /** Une structure finie : modele d'un seul tenant (id de UraniumStructures), « turbine » (aubes) ou « relay1 », « relay2 » (parabole). x, y, z : coin du bloc central ; t : ticks ; grow : apparition. */
+    /** Une structure finie : modele d'un seul tenant (id de UraniumStructures), ou « relay1 », « relay2 » (parabole). x, y, z : coin du bloc central ; t : ticks ; grow : apparition. */
     public record Show(String id, java.util.Set<UraniumStructures.Cell> keep, float x, float y, float z, float t, float grow) {}
 
     /** Etat envoye au PiP a chaque image (record : l'egalite sert au pool de renderers de NeoForge). */
@@ -129,8 +129,7 @@ public final class UraniumPonderPip {
                 pose.translate(w.x() + 0.5f, w.y() + 0.5f, w.z() + 0.5f);
                 pose.scale(w.grow(), w.grow(), w.grow());
                 pose.translate(-0.5f, -0.5f, -0.5f);
-                if (w.id().equals("turbine")) UraniumReactorClient.Rotor.preview(w.t(), pose, collector);
-                else if (w.id().startsWith("relay")) UraniumRelay.Client.preview(w.id().charAt(5) - '0', w.t(), pose, collector);
+                if (w.id().startsWith("relay")) UraniumRelay.Client.preview(w.id().charAt(5) - '0', w.t(), pose, collector);
                 else UraniumStructures.Client.Draw.preview(w.id(), w.keep(), w.t(), pose, collector);
                 pose.popPose();
             }

@@ -6261,7 +6261,7 @@ public final class UraniumTechTree {
                 for (UraniumBlueprints.Cell c : here) if (!c.id().isEmpty()) s.put(c.id(), c.x(), c.y() + 1, c.z(), gap * k++);
             }
             UraniumBlueprints.Cell main = p.cells().stream().filter(c -> c.role() == UraniumBlueprints.Role.CONTROLLER).findFirst().orElse(p.cells().getFirst());
-            s.step(main.role() == UraniumBlueprints.Role.CONTROLLER ? (p.main().equals("reactor") || p.main().equals("energy_core") || UraniumStructures.kind(p.main()) != null ? "Within a second a bell rings and the blocks turn into one big machine. If" : "Within a second a bell rings: it is complete. If") + " it stays silent, right click the controller: it lists what is missing and marks the first place in orange." : "The structure is complete.").at(main.x(), main.y() + 1, main.z());
+            s.step(main.role() == UraniumBlueprints.Role.CONTROLLER ? (p.main().equals("reactor") || p.main().equals("energy_core") || p.main().equals(UraniumStructures.TURBINE) || UraniumStructures.kind(p.main()) != null ? "Within a second a bell rings and the blocks turn into one big machine. If" : "Within a second a bell rings: it is complete. If") + " it stays silent, right click the controller: it lists what is missing and marks the first place in orange." : "The structure is complete.").at(main.x(), main.y() + 1, main.z());
             s.step(p.done()).at(main.x(), main.y() + 1, main.z());
             for (UraniumBlueprints.Cell c : p.cells()) if (c.role().port()) { // vers l'exterieur, par le cote le plus proche
                 float x = c.x(), y = c.y() + 1, z = c.z(), dx = c.x() == 0 ? -2 : c.x() == p.width() - 1 ? 2 : 0, dz = dx != 0 && c.z() != p.depth() - 1 ? 0 : c.z() == p.depth() - 1 ? 2 : 0;
@@ -6307,9 +6307,12 @@ public final class UraniumTechTree {
         private boolean done() { int last = scene.steps.size() - 1; return plan != null && mode == 0 && (stepIdx >= last || stepIdx == last - 1 && stepT > 0.9f); }
 
         /** Modele d'un seul tenant de ce plan, ou null s'il garde ses blocs. */
-        private String whole() { return switch (plan.main()) { case "reactor" -> UraniumStructures.FISSION; case "energy_core" -> UraniumStructures.CORE + plan.size().replaceAll("\\D", ""); default -> UraniumStructures.kind(plan.main()) != null ? plan.main() : null; }; }
+        private String whole() { return switch (plan.main()) { case "reactor" -> UraniumStructures.FISSION; case "energy_core" -> UraniumStructures.CORE + plan.size().replaceAll("\\D", ""); default -> stands(plan.main()) ? plan.main() : null; }; }
 
-        private static boolean stays(UraniumBlueprints.Cell c) { return c.role().port() || UraniumStructures.kind(c.id()) != null; }
+        /** Machines dont le controleur reste visible dans le grand modele. */
+        private static boolean stands(String id) { return UraniumStructures.kind(id) != null || id.equals(UraniumStructures.TURBINE); }
+
+        private static boolean stays(UraniumBlueprints.Cell c) { return c.role().port() || stands(c.id()); }
 
         /** Ajoute la structure finie ; renvoie les cles des cases dont le bloc a disparu dans le grand modele. */
         private java.util.Set<Long> finished(List<UraniumPonderPip.Show> shows) {
@@ -6325,12 +6328,11 @@ public final class UraniumTechTree {
             String id = whole();
             if (id != null) {
                 UraniumMultiblocks.Kind big = UraniumStructures.kind(id);
-                int cx = m.x(), cy = m.y() + (big != null ? big.work() ? 0 : big.mid() : id.equals(UraniumStructures.FISSION) ? 2 : 0), cz = m.z() + (big != null ? big.work() ? 0 : big.depth() / 2 : id.equals(UraniumStructures.FISSION) ? 2 : 0);
+                int cx = m.x(), cy = m.y() + (big != null ? big.work() ? 0 : big.mid() : id.equals(UraniumStructures.FISSION) ? 2 : 0), cz = m.z() + (big != null ? big.work() ? 0 : big.depth() / 2 : id.equals(UraniumStructures.FISSION) || id.equals(UraniumStructures.TURBINE) ? 2 : 0);
                 java.util.Set<UraniumStructures.Cell> keep = new java.util.HashSet<>();
                 for (UraniumBlueprints.Cell c : plan.cells()) if (stays(c)) keep.add(new UraniumStructures.Cell(c.x() - cx, c.y() - cy, c.z() - cz)); else gone.add(net.minecraft.core.BlockPos.asLong(c.x(), c.y() + 1, c.z()));
                 shows.add(new UraniumPonderPip.Show(id, keep, cx, cy + 1, cz, t, grow));
-            } else if (plan.main().equals("turbine_controller")) shows.add(new UraniumPonderPip.Show("turbine", java.util.Set.of(), m.x(), m.y() + 1, m.z(), t, 1f));
-            else if (plan.main().equals("wireless_access_point")) shows.add(new UraniumPonderPip.Show("relay" + (plan.size().equals("Mast") ? 1 : 2), java.util.Set.of(), m.x(), m.y() + 1, m.z(), t, 1f));
+            } else if (plan.main().equals("wireless_access_point")) shows.add(new UraniumPonderPip.Show("relay" + (plan.size().equals("Mast") ? 1 : 2), java.util.Set.of(), m.x(), m.y() + 1, m.z(), t, 1f));
             return gone;
         }
 

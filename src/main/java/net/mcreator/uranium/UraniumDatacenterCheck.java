@@ -68,16 +68,43 @@ public final class UraniumDatacenterCheck {
         ServerLevel l = e.getServer().overworld();
         time++;
         if (time == 20) { STONE = new Key(new ItemStack(Items.COBBLESTONE)); l.getChunk(A); l.getChunk(B); site(l, A); site(l, B); }
-        if (time == 20) lab(l);
+        if (time == 20) { lab(l); turbine(l); }
+        if (time == 120) try { turbineOn(l); } catch (Exception x) { bad++; UraniumMod.LOGGER.error("DC CHECK FAIL", x); }
         if (time == 60) try { order(l); } catch (Exception x) { bad++; UraniumMod.LOGGER.error("DC CHECK FAIL", x); }
         if (time == 100) try { first(l); } catch (Exception x) { bad++; UraniumMod.LOGGER.error("DC CHECK FAIL", x); }
         if (time == 180) try { second(l); } catch (Exception x) { bad++; UraniumMod.LOGGER.error("DC CHECK FAIL", x); }
         if (time == 280) {
+            is("turbine rebuilt after a repair", part(l, T.offset(1, 0, 1)), "structure_part");
             is("generator drinks the stored crude oil", oil == 20_000 && Networks.get(l, A).liquids().getOrDefault("uranium:crude_oil", 0L) < oil, true);
             is("generator refills the PDU", UraniumDatacenter.fe(l, A.east(2)) > 1000, true);
             UraniumMod.LOGGER.info("DC CHECK finished, {} failure(s)", bad);
             e.getServer().halt(false);
         }
+    }
+
+    /** Turbine a vapeur : elle se ferme en un seul modele, garde ses ports, tourne, et rend ses blocs quand on en casse un. */
+    private static final BlockPos T = new BlockPos(8, 200, 120);
+    private static String part(ServerLevel l, BlockPos p) { return UraniumReactor.path(l.getBlockState(p)); }
+
+    private static void turbine(ServerLevel l) {
+        for (int z = 0; z < 6; z++) for (int x = -1; x <= 1; x++) l.setChunkForced(T.getX() + x * 16 >> 4, T.getZ() + z * 16 - 32 >> 4, true);
+        for (int z = 0; z < 5; z++) for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++)
+            put(l, T.offset(x, y, z), x != 0 || y != 0 ? z == 4 && y == 0 ? x < 0 ? "turbine_condenser" : "turbine_power_port" : "turbine_casing" : z == 0 ? "turbine_controller" : z == 4 ? "turbine_inlet" : "turbine_rotor");
+        put(l, T.south(5), "reactor");
+        l.getBlockEntity(T.south(5)).getPersistentData().putDouble("rcTank", 16_000);
+    }
+
+    private static void turbineOn(ServerLevel l) {
+        UraniumReactor.Turbine t = UraniumReactor.turbine(l, T);
+        is("turbine complete: one model, real ports", t.formed + " " + part(l, T.offset(1, 0, 1)) + " " + part(l, T.south(2)) + " " + part(l, T.offset(-1, 0, 4)) + " " + part(l, T.offset(1, 0, 4)) + " " + part(l, T.south(4)), "true structure_part structure_part turbine_condenser turbine_power_port turbine_inlet");
+        is("turbine: every block kept in memory", UraniumReactor.path(UraniumStructures.real(l, T.south(2))) + " " + UraniumReactor.path(UraniumStructures.real(l, T.offset(1, 1, 1))), "turbine_rotor turbine_casing");
+        is("turbine turns and gives power", t.rpm > 60 && UraniumDatacenter.fe(l, T.offset(1, 0, 4)) > 0, true);
+        l.destroyBlock(T.offset(1, 1, 2), true);
+        UraniumBosses.later(30, () -> {
+            is("turbine broken: its blocks come back", part(l, T.south(2)) + " " + UraniumReactor.is(l.getBlockState(T.south(2)), "formed") + " " + part(l, T.offset(-1, -1, 0)) + " " + UraniumReactor.turbine(l, T).formed, "turbine_rotor false turbine_casing false");
+            is("one casing dropped", l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(T.offset(1, 1, 2)).inflate(3).expandTowards(0, -60, 0)).size(), 1); // elle tombe dans le vide
+            put(l, T.offset(1, 1, 2), "turbine_glass");
+        });
     }
 
     /** Baie de calcul sur la PDU du site A, et une petite salle fermee avec une baie et une machine. */
