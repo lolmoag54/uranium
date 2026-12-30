@@ -1,2144 +1,6 @@
 {
   "mod_elements": [
     {
-      "name": "ShrineYlem",
-      "type": "structure",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "shrine_ylem",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/worldgen/template_pool/shrine_ylem.json",
-          "src/main/resources/data/uranium/worldgen/structure/shrine_ylem.json"
-        ]
-      },
-      "path": "~/dimension_biome/wasteland/structures"
-    },
-    {
-      "name": "UraniumSky",
-      "type": "code",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "uranium_sky",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/UraniumSky.java"
-        ]
-      },
-      "path": "~/mob"
-    },
-    {
-      "name": "FaceReaderRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "face_reader_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/advancement/recipes/face_reader_recipe.json",
-          "src/main/resources/data/uranium/recipe/face_reader_recipe.json"
-        ]
-      },
-      "path": "~/computing/security"
-    },
-    {
-      "name": "FaceReader",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "face_reader",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/FaceReaderBlock.java",
-          "src/main/resources/assets/uranium/blockstates/face_reader.json",
-          "src/main/resources/data/uranium/loot_table/blocks/face_reader.json",
-          "src/main/resources/assets/uranium/items/face_reader.json",
-          "src/main/resources/assets/uranium/models/item/face_reader.json",
-          "src/main/resources/assets/uranium/models/block/face_reader.json"
-        ]
-      },
-      "path": "~/computing/security"
-    },
-    {
-      "name": "UraniumCamo",
-      "type": "code",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "uranium_camo",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/UraniumCamo.java"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "UraniumSecurityClient",
-      "type": "code",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "uranium_security_client",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/UraniumSecurityClient.java"
-        ]
-      },
-      "path": "~/computing/security"
-    },
-    {
-      "name": "UraniumSecurity",
-      "type": "code",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "uranium_security",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/UraniumSecurity.java"
-        ]
-      },
-      "path": "~/computing/security"
-    },
-    {
-      "name": "ArmoredGlassRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "armored_glass_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/advancement/recipes/armored_glass_recipe.json",
-          "src/main/resources/data/uranium/recipe/armored_glass_recipe.json"
-        ]
-      },
-      "path": "~/computing/security"
-    },
-    {
-      "name": "ArmoredWallRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "armored_wall_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/armored_wall_recipe.json",
-          "src/main/resources/data/uranium/advancement/recipes/armored_wall_recipe.json"
-        ]
-      },
-      "path": "~/computing/security"
-    },
-    {
-      "name": "SecurityCameraRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "security_camera_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/advancement/recipes/security_camera_recipe.json",
-          "src/main/resources/data/uranium/recipe/security_camera_recipe.json"
-        ]
-      },
-      "path": "~/computing/security"
-    },
-    {
-      "name": "SecuritySirenRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "security_siren_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/security_siren_recipe.json",
-          "src/main/resources/data/uranium/advancement/recipes/security_siren_recipe.json"
-        ]
-      },
-      "path": "~/computing/security"
-    },
-    {
-      "name": "LaserEmitterRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "laser_emitter_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/laser_emitter_recipe.json",
-          "src/main/resources/data/uranium/advancement/recipes/laser_emitter_recipe.json"
-        ]
-      },
-      "path": "~/computing/security"
-    },
-    {
-      "name": "KeypadRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "keypad_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/keypad_recipe.json",
-          "src/main/resources/data/uranium/advancement/recipes/keypad_recipe.json"
-        ]
-      },
-      "path": "~/computing/security"
-    },
-    {
-      "name": "BadgeReaderRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "badge_reader_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/advancement/recipes/badge_reader_recipe.json",
-          "src/main/resources/data/uranium/recipe/badge_reader_recipe.json"
-        ]
-      },
-      "path": "~/computing/security"
-    },
-    {
-      "name": "ArmoredDoorRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "armored_door_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/advancement/recipes/armored_door_recipe.json",
-          "src/main/resources/data/uranium/recipe/armored_door_recipe.json"
-        ]
-      },
-      "path": "~/computing/security"
-    },
-    {
-      "name": "ArmoredGlass",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "armored_glass",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/ArmoredGlassBlock.java",
-          "src/main/resources/assets/uranium/blockstates/armored_glass.json",
-          "src/main/resources/data/uranium/loot_table/blocks/armored_glass.json",
-          "src/main/resources/assets/uranium/items/armored_glass.json",
-          "src/main/resources/assets/uranium/models/item/armored_glass.json",
-          "src/main/resources/assets/uranium/models/block/armored_glass.json"
-        ]
-      },
-      "path": "~/computing/security"
-    },
-    {
-      "name": "ArmoredWall",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "armored_wall",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/ArmoredWallBlock.java",
-          "src/main/resources/assets/uranium/blockstates/armored_wall.json",
-          "src/main/resources/data/uranium/loot_table/blocks/armored_wall.json",
-          "src/main/resources/assets/uranium/items/armored_wall.json",
-          "src/main/resources/assets/uranium/models/item/armored_wall.json",
-          "src/main/resources/assets/uranium/models/block/armored_wall.json"
-        ]
-      },
-      "path": "~/computing/security"
-    },
-    {
-      "name": "ArmoredDoor",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "armored_door",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/ArmoredDoorBlock.java",
-          "src/main/resources/assets/uranium/blockstates/armored_door.json",
-          "src/main/resources/data/uranium/loot_table/blocks/armored_door.json",
-          "src/main/resources/assets/uranium/items/armored_door.json",
-          "src/main/resources/assets/uranium/models/item/armored_door.json",
-          "src/main/resources/assets/uranium/models/block/armored_door.json"
-        ]
-      },
-      "path": "~/computing/security"
-    },
-    {
-      "name": "SecurityCamera",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "security_camera",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/SecurityCameraBlock.java",
-          "src/main/resources/assets/uranium/blockstates/security_camera.json",
-          "src/main/resources/data/uranium/loot_table/blocks/security_camera.json",
-          "src/main/resources/assets/uranium/items/security_camera.json",
-          "src/main/resources/assets/uranium/models/item/security_camera.json",
-          "src/main/resources/assets/uranium/models/block/security_camera.json"
-        ]
-      },
-      "path": "~/computing/security"
-    },
-    {
-      "name": "SecuritySiren",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "security_siren",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/SecuritySirenBlock.java",
-          "src/main/resources/assets/uranium/blockstates/security_siren.json",
-          "src/main/resources/data/uranium/loot_table/blocks/security_siren.json",
-          "src/main/resources/assets/uranium/items/security_siren.json",
-          "src/main/resources/assets/uranium/models/item/security_siren.json",
-          "src/main/resources/assets/uranium/models/block/security_siren.json"
-        ]
-      },
-      "path": "~/computing/security"
-    },
-    {
-      "name": "LaserEmitter",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "laser_emitter",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/LaserEmitterBlock.java",
-          "src/main/resources/assets/uranium/blockstates/laser_emitter.json",
-          "src/main/resources/data/uranium/loot_table/blocks/laser_emitter.json",
-          "src/main/resources/assets/uranium/items/laser_emitter.json",
-          "src/main/resources/assets/uranium/models/item/laser_emitter.json",
-          "src/main/resources/assets/uranium/models/block/laser_emitter.json"
-        ]
-      },
-      "path": "~/computing/security"
-    },
-    {
-      "name": "Keypad",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "keypad",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/KeypadBlock.java",
-          "src/main/resources/assets/uranium/blockstates/keypad.json",
-          "src/main/resources/data/uranium/loot_table/blocks/keypad.json",
-          "src/main/resources/assets/uranium/items/keypad.json",
-          "src/main/resources/assets/uranium/models/item/keypad.json",
-          "src/main/resources/assets/uranium/models/block/keypad.json"
-        ]
-      },
-      "path": "~/computing/security"
-    },
-    {
-      "name": "BadgeReader",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "badge_reader",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/BadgeReaderBlock.java",
-          "src/main/resources/assets/uranium/blockstates/badge_reader.json",
-          "src/main/resources/data/uranium/loot_table/blocks/badge_reader.json",
-          "src/main/resources/assets/uranium/items/badge_reader.json",
-          "src/main/resources/assets/uranium/models/item/badge_reader.json",
-          "src/main/resources/assets/uranium/models/block/badge_reader.json"
-        ]
-      },
-      "path": "~/computing/security"
-    },
-    {
-      "name": "FluidCabinet",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "fluid_cabinet",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/FluidCabinetBlock.java",
-          "src/main/java/net/mcreator/uranium/block/entity/FluidCabinetBlockEntity.java",
-          "src/main/resources/assets/uranium/blockstates/fluid_cabinet.json",
-          "src/main/resources/data/uranium/loot_table/blocks/fluid_cabinet.json",
-          "src/main/resources/assets/uranium/items/fluid_cabinet.json",
-          "src/main/resources/assets/uranium/models/item/fluid_cabinet.json",
-          "src/main/resources/assets/uranium/models/block/fluid_cabinet.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "UraniumDatacenterClient",
-      "type": "code",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "uranium_datacenter_client",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/UraniumDatacenterClient.java"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "UraniumDatacenter",
-      "type": "code",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "uranium_datacenter",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/UraniumDatacenter.java"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "DiskRepairKitRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "disk_repair_kit_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/disk_repair_kit_recipe.json",
-          "src/main/resources/data/uranium/advancement/recipes/disk_repair_kit_recipe.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "AccessBadgeRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "access_badge_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/access_badge_recipe.json",
-          "src/main/resources/data/uranium/advancement/recipes/access_badge_recipe.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "SiteLinkKeyRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "site_link_key_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/site_link_key_recipe.json",
-          "src/main/resources/data/uranium/advancement/recipes/site_link_key_recipe.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "TapeCartridgeRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "tape_cartridge_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/advancement/recipes/tape_cartridge_recipe.json",
-          "src/main/resources/data/uranium/recipe/tape_cartridge_recipe.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "UpsModuleRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "ups_module_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/ups_module_recipe.json",
-          "src/main/resources/data/uranium/advancement/recipes/ups_module_recipe.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "SwitchModuleRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "switch_module_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/advancement/recipes/switch_module_recipe.json",
-          "src/main/resources/data/uranium/recipe/switch_module_recipe.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "CompressionModuleRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "compression_module_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/advancement/recipes/compression_module_recipe.json",
-          "src/main/resources/data/uranium/recipe/compression_module_recipe.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "RaidControllerRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "raid_controller_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/advancement/recipes/raid_controller_recipe.json",
-          "src/main/resources/data/uranium/recipe/raid_controller_recipe.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "BadgeDoorRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "badge_door_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/advancement/recipes/badge_door_recipe.json",
-          "src/main/resources/data/uranium/recipe/badge_door_recipe.json"
-        ]
-      },
-      "path": "~/computing/security"
-    },
-    {
-      "name": "ContainmentRoofRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "containment_roof_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/containment_roof_recipe.json",
-          "src/main/resources/data/uranium/advancement/recipes/containment_roof_recipe.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "ContainmentPanelRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "containment_panel_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/advancement/recipes/containment_panel_recipe.json",
-          "src/main/resources/data/uranium/recipe/containment_panel_recipe.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "CableTrayRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "cable_tray_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/cable_tray_recipe.json",
-          "src/main/resources/data/uranium/advancement/recipes/cable_tray_recipe.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "PerforatedTileRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "perforated_tile_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/advancement/recipes/perforated_tile_recipe.json",
-          "src/main/resources/data/uranium/recipe/perforated_tile_recipe.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "RaisedFloorRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "raised_floor_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/advancement/recipes/raised_floor_recipe.json",
-          "src/main/resources/data/uranium/recipe/raised_floor_recipe.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "DiskRepairKit",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "disk_repair_kit",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/disk_repair_kit.json",
-          "src/main/java/net/mcreator/uranium/item/DiskRepairKitItem.java",
-          "src/main/resources/assets/uranium/models/item/disk_repair_kit.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "AccessBadge",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "access_badge",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/item/AccessBadgeItem.java",
-          "src/main/resources/assets/uranium/models/item/access_badge.json",
-          "src/main/resources/assets/uranium/items/access_badge.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "SiteLinkKey",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "site_link_key",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/site_link_key.json",
-          "src/main/resources/assets/uranium/models/item/site_link_key.json",
-          "src/main/java/net/mcreator/uranium/item/SiteLinkKeyItem.java"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "TapeCartridge",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "tape_cartridge",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/item/TapeCartridgeItem.java",
-          "src/main/resources/assets/uranium/items/tape_cartridge.json",
-          "src/main/resources/assets/uranium/models/item/tape_cartridge.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "UpsModule",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "ups_module",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/item/UpsModuleItem.java",
-          "src/main/resources/assets/uranium/items/ups_module.json",
-          "src/main/resources/assets/uranium/models/item/ups_module.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "SwitchModule",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "switch_module",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/item/SwitchModuleItem.java",
-          "src/main/resources/assets/uranium/items/switch_module.json",
-          "src/main/resources/assets/uranium/models/item/switch_module.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "CompressionModule",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "compression_module",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/compression_module.json",
-          "src/main/java/net/mcreator/uranium/item/CompressionModuleItem.java",
-          "src/main/resources/assets/uranium/models/item/compression_module.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "RaidController",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "raid_controller",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/raid_controller.json",
-          "src/main/resources/assets/uranium/models/item/raid_controller.json",
-          "src/main/java/net/mcreator/uranium/item/RaidControllerItem.java"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "BadgeDoor",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "badge_door",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/BadgeDoorBlock.java",
-          "src/main/resources/assets/uranium/blockstates/badge_door.json",
-          "src/main/resources/data/uranium/loot_table/blocks/badge_door.json",
-          "src/main/resources/assets/uranium/items/badge_door.json",
-          "src/main/resources/assets/uranium/models/item/badge_door.json",
-          "src/main/resources/assets/uranium/models/block/badge_door.json"
-        ]
-      },
-      "path": "~/computing/security"
-    },
-    {
-      "name": "ContainmentRoof",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "containment_roof",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/ContainmentRoofBlock.java",
-          "src/main/resources/assets/uranium/blockstates/containment_roof.json",
-          "src/main/resources/data/uranium/loot_table/blocks/containment_roof.json",
-          "src/main/resources/assets/uranium/items/containment_roof.json",
-          "src/main/resources/assets/uranium/models/item/containment_roof.json",
-          "src/main/resources/assets/uranium/models/block/containment_roof.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "ContainmentPanel",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "containment_panel",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/ContainmentPanelBlock.java",
-          "src/main/resources/assets/uranium/blockstates/containment_panel.json",
-          "src/main/resources/data/uranium/loot_table/blocks/containment_panel.json",
-          "src/main/resources/assets/uranium/items/containment_panel.json",
-          "src/main/resources/assets/uranium/models/item/containment_panel.json",
-          "src/main/resources/assets/uranium/models/block/containment_panel.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "CableTray",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "cable_tray",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/CableTrayBlock.java",
-          "src/main/resources/assets/uranium/blockstates/cable_tray.json",
-          "src/main/resources/data/uranium/loot_table/blocks/cable_tray.json",
-          "src/main/resources/assets/uranium/items/cable_tray.json",
-          "src/main/resources/assets/uranium/models/item/cable_tray.json",
-          "src/main/resources/assets/uranium/models/block/cable_tray.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "PerforatedTile",
-      "type": "block",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "perforated_tile",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/perforated_tile.json",
-          "src/main/resources/assets/uranium/blockstates/perforated_tile.json",
-          "src/main/resources/assets/uranium/models/item/perforated_tile.json",
-          "src/main/resources/assets/uranium/models/block/perforated_tile.json",
-          "src/main/java/net/mcreator/uranium/block/PerforatedTileBlock.java",
-          "src/main/resources/data/uranium/loot_table/blocks/perforated_tile.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "RaisedFloor",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "raised_floor",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/RaisedFloorBlock.java",
-          "src/main/resources/assets/uranium/blockstates/raised_floor.json",
-          "src/main/resources/data/uranium/loot_table/blocks/raised_floor.json",
-          "src/main/resources/assets/uranium/items/raised_floor.json",
-          "src/main/resources/assets/uranium/models/item/raised_floor.json",
-          "src/main/resources/assets/uranium/models/block/raised_floor.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "BackupGenerator",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "backup_generator",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/BackupGeneratorBlock.java",
-          "src/main/java/net/mcreator/uranium/block/entity/BackupGeneratorBlockEntity.java",
-          "src/main/resources/assets/uranium/blockstates/backup_generator.json",
-          "src/main/resources/data/uranium/loot_table/blocks/backup_generator.json",
-          "src/main/resources/assets/uranium/items/backup_generator.json",
-          "src/main/resources/assets/uranium/models/item/backup_generator.json",
-          "src/main/resources/assets/uranium/models/block/backup_generator.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "DatacenterLink",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "datacenter_link",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/DatacenterLinkBlock.java",
-          "src/main/java/net/mcreator/uranium/block/entity/DatacenterLinkBlockEntity.java",
-          "src/main/resources/assets/uranium/blockstates/datacenter_link.json",
-          "src/main/resources/data/uranium/loot_table/blocks/datacenter_link.json",
-          "src/main/resources/assets/uranium/items/datacenter_link.json",
-          "src/main/resources/assets/uranium/models/item/datacenter_link.json",
-          "src/main/resources/assets/uranium/models/block/datacenter_link.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "TapeLibrary",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "tape_library",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/TapeLibraryBlock.java",
-          "src/main/java/net/mcreator/uranium/block/entity/TapeLibraryBlockEntity.java",
-          "src/main/resources/assets/uranium/blockstates/tape_library.json",
-          "src/main/resources/data/uranium/loot_table/blocks/tape_library.json",
-          "src/main/resources/assets/uranium/items/tape_library.json",
-          "src/main/resources/assets/uranium/models/item/tape_library.json",
-          "src/main/resources/assets/uranium/models/block/tape_library.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "OpsConsole",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "ops_console",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/OpsConsoleBlock.java",
-          "src/main/java/net/mcreator/uranium/block/entity/OpsConsoleBlockEntity.java",
-          "src/main/resources/assets/uranium/blockstates/ops_console.json",
-          "src/main/resources/data/uranium/loot_table/blocks/ops_console.json",
-          "src/main/resources/assets/uranium/items/ops_console.json",
-          "src/main/resources/assets/uranium/models/item/ops_console.json",
-          "src/main/resources/assets/uranium/models/block/ops_console.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "PowerDistributionUnit",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "power_distribution_unit",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/PowerDistributionUnitBlock.java",
-          "src/main/java/net/mcreator/uranium/block/entity/PowerDistributionUnitBlockEntity.java",
-          "src/main/resources/assets/uranium/blockstates/power_distribution_unit.json",
-          "src/main/resources/data/uranium/loot_table/blocks/power_distribution_unit.json",
-          "src/main/resources/assets/uranium/items/power_distribution_unit.json",
-          "src/main/resources/assets/uranium/models/item/power_distribution_unit.json",
-          "src/main/resources/assets/uranium/models/block/power_distribution_unit.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "ServerCabinet",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "server_cabinet",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/ServerCabinetBlock.java",
-          "src/main/java/net/mcreator/uranium/block/entity/ServerCabinetBlockEntity.java",
-          "src/main/resources/assets/uranium/blockstates/server_cabinet.json",
-          "src/main/resources/data/uranium/loot_table/blocks/server_cabinet.json",
-          "src/main/resources/assets/uranium/items/server_cabinet.json",
-          "src/main/resources/assets/uranium/models/item/server_cabinet.json",
-          "src/main/resources/assets/uranium/models/block/server_cabinet.json"
-        ]
-      },
-      "path": "~/computing/datacenter"
-    },
-    {
-      "name": "CopilotScarfRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_scarf_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/copilot_scarf_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "CopilotScarf",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_scarf",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/copilot_scarf.json",
-          "src/main/java/net/mcreator/uranium/item/CopilotScarfItem.java",
-          "src/main/resources/assets/uranium/models/item/copilot_scarf.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "CopilotPadsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_pads_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/copilot_pads_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "CopilotPads",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_pads",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/copilot_pads.json",
-          "src/main/java/net/mcreator/uranium/item/CopilotPadsItem.java",
-          "src/main/resources/assets/uranium/models/item/copilot_pads.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "CopilotWingsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_wings_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/copilot_wings_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "CopilotWings",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_wings",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/copilot_wings.json",
-          "src/main/java/net/mcreator/uranium/item/CopilotWingsItem.java",
-          "src/main/resources/assets/uranium/models/item/copilot_wings.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "CopilotTowersRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_towers_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/copilot_towers_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "CopilotTowers",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_towers",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/copilot_towers.json",
-          "src/main/java/net/mcreator/uranium/item/CopilotTowersItem.java",
-          "src/main/resources/assets/uranium/models/item/copilot_towers.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "CopilotCapeRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_cape_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/copilot_cape_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "CopilotCape",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_cape",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/copilot_cape.json",
-          "src/main/java/net/mcreator/uranium/item/CopilotCapeItem.java",
-          "src/main/resources/assets/uranium/models/item/copilot_cape.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "CopilotVisorRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_visor_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/copilot_visor_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "CopilotVisor",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_visor",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/copilot_visor.json",
-          "src/main/java/net/mcreator/uranium/item/CopilotVisorItem.java",
-          "src/main/resources/assets/uranium/models/item/copilot_visor.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "CopilotGogglesRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_goggles_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/copilot_goggles_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "CopilotGoggles",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_goggles",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/copilot_goggles.json",
-          "src/main/java/net/mcreator/uranium/item/CopilotGogglesItem.java",
-          "src/main/resources/assets/uranium/models/item/copilot_goggles.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "CopilotTopHatRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_top_hat_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/copilot_top_hat_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "CopilotTopHat",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_top_hat",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/copilot_top_hat.json",
-          "src/main/java/net/mcreator/uranium/item/CopilotTopHatItem.java",
-          "src/main/resources/assets/uranium/models/item/copilot_top_hat.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "CopilotHardHatRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_hard_hat_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/copilot_hard_hat_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "CopilotHardHat",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_hard_hat",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/copilot_hard_hat.json",
-          "src/main/java/net/mcreator/uranium/item/CopilotHardHatItem.java",
-          "src/main/resources/assets/uranium/models/item/copilot_hard_hat.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "CopilotTuftsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_tufts_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/copilot_tufts_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "CopilotTufts",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_tufts",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/copilot_tufts.json",
-          "src/main/java/net/mcreator/uranium/item/CopilotTuftsItem.java",
-          "src/main/resources/assets/uranium/models/item/copilot_tufts.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "CopilotHornsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_horns_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/copilot_horns_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "CopilotHorns",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_horns",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/copilot_horns.json",
-          "src/main/java/net/mcreator/uranium/item/CopilotHornsItem.java",
-          "src/main/resources/assets/uranium/models/item/copilot_horns.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "StrixLegsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "strix_legs_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/strix_legs_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "StrixLegs",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "strix_legs",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/strix_legs.json",
-          "src/main/java/net/mcreator/uranium/item/StrixLegsItem.java",
-          "src/main/resources/assets/uranium/models/item/strix_legs.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "StrixRightArmRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "strix_right_arm_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/strix_right_arm_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "StrixRightArm",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "strix_right_arm",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/strix_right_arm.json",
-          "src/main/java/net/mcreator/uranium/item/StrixRightArmItem.java",
-          "src/main/resources/assets/uranium/models/item/strix_right_arm.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "StrixLeftArmRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "strix_left_arm_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/strix_left_arm_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "StrixLeftArm",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "strix_left_arm",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/strix_left_arm.json",
-          "src/main/java/net/mcreator/uranium/item/StrixLeftArmItem.java",
-          "src/main/resources/assets/uranium/models/item/strix_left_arm.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "StrixHeadRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "strix_head_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/strix_head_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "StrixHead",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "strix_head",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/strix_head.json",
-          "src/main/java/net/mcreator/uranium/item/StrixHeadItem.java",
-          "src/main/resources/assets/uranium/models/item/strix_head.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "StrixTorsoRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "strix_torso_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/strix_torso_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "StrixTorso",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "strix_torso",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/strix_torso.json",
-          "src/main/java/net/mcreator/uranium/item/StrixTorsoItem.java",
-          "src/main/resources/assets/uranium/models/item/strix_torso.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "ColossusHangarRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "colossus_hangar_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/colossus_hangar_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "ColossusHangar",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "colossus_hangar",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/ColossusHangarBlock.java",
-          "src/main/java/net/mcreator/uranium/block/entity/ColossusHangarBlockEntity.java",
-          "src/main/resources/assets/uranium/blockstates/colossus_hangar.json",
-          "src/main/resources/data/uranium/loot_table/blocks/colossus_hangar.json",
-          "src/main/resources/assets/uranium/items/colossus_hangar.json",
-          "src/main/resources/assets/uranium/models/item/colossus_hangar.json",
-          "src/main/resources/assets/uranium/models/block/colossus_hangar.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "AurochsLegsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "aurochs_legs_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/aurochs_legs_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "AurochsLegs",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "aurochs_legs",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/aurochs_legs.json",
-          "src/main/java/net/mcreator/uranium/item/AurochsLegsItem.java",
-          "src/main/resources/assets/uranium/models/item/aurochs_legs.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "AurochsRightArmRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "aurochs_right_arm_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/aurochs_right_arm_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "AurochsRightArm",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "aurochs_right_arm",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/aurochs_right_arm.json",
-          "src/main/java/net/mcreator/uranium/item/AurochsRightArmItem.java",
-          "src/main/resources/assets/uranium/models/item/aurochs_right_arm.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "AurochsLeftArmRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "aurochs_left_arm_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/aurochs_left_arm_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "AurochsLeftArm",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "aurochs_left_arm",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/aurochs_left_arm.json",
-          "src/main/java/net/mcreator/uranium/item/AurochsLeftArmItem.java",
-          "src/main/resources/assets/uranium/models/item/aurochs_left_arm.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "AurochsHeadRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "aurochs_head_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/aurochs_head_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "AurochsHead",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "aurochs_head",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/aurochs_head.json",
-          "src/main/java/net/mcreator/uranium/item/AurochsHeadItem.java",
-          "src/main/resources/assets/uranium/models/item/aurochs_head.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "AurochsTorsoRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "aurochs_torso_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/aurochs_torso_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "AurochsTorso",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "aurochs_torso",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/aurochs_torso.json",
-          "src/main/java/net/mcreator/uranium/item/AurochsTorsoItem.java",
-          "src/main/resources/assets/uranium/models/item/aurochs_torso.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "UraniumCopilot",
-      "type": "code",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "uranium_copilot",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/UraniumCopilot.java"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "UraniumColossus",
-      "type": "code",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "uranium_colossus",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/UraniumColossus.java"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "BrainScannerRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "brain_scanner_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/brain_scanner_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "BrainScanner",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "brain_scanner",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/BrainScannerBlock.java",
-          "src/main/java/net/mcreator/uranium/block/entity/BrainScannerBlockEntity.java",
-          "src/main/resources/assets/uranium/blockstates/brain_scanner.json",
-          "src/main/resources/data/uranium/loot_table/blocks/brain_scanner.json",
-          "src/main/resources/assets/uranium/items/brain_scanner.json",
-          "src/main/resources/assets/uranium/models/item/brain_scanner.json",
-          "src/main/resources/assets/uranium/models/block/brain_scanner.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "ColossusBayRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "colossus_bay_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/colossus_bay_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "ColossusBay",
-      "type": "block",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "colossus_bay",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/uranium/block/ColossusBayBlock.java",
-          "src/main/java/net/mcreator/uranium/block/entity/ColossusBayBlockEntity.java",
-          "src/main/resources/assets/uranium/blockstates/colossus_bay.json",
-          "src/main/resources/data/uranium/loot_table/blocks/colossus_bay.json",
-          "src/main/resources/assets/uranium/items/colossus_bay.json",
-          "src/main/resources/assets/uranium/models/item/colossus_bay.json",
-          "src/main/resources/assets/uranium/models/block/colossus_bay.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "CopilotBodyRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_body_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/copilot_body_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "CopilotBody",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "copilot_body",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/copilot_body.json",
-          "src/main/java/net/mcreator/uranium/item/CopilotBodyItem.java",
-          "src/main/resources/assets/uranium/models/item/copilot_body.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "IndustrialBrain",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "industrial_brain",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/industrial_brain.json",
-          "src/main/java/net/mcreator/uranium/item/IndustrialBrainItem.java",
-          "src/main/resources/assets/uranium/models/item/industrial_brain.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "BlankBrainRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "blank_brain_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/blank_brain_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "BlankBrain",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "blank_brain",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/blank_brain.json",
-          "src/main/java/net/mcreator/uranium/item/BlankBrainItem.java",
-          "src/main/resources/assets/uranium/models/item/blank_brain.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "PlutoniumColossusCoreRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "plutonium_colossus_core_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/plutonium_colossus_core_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "PlutoniumColossusCore",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "plutonium_colossus_core",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/plutonium_colossus_core.json",
-          "src/main/java/net/mcreator/uranium/item/PlutoniumColossusCoreItem.java",
-          "src/main/resources/assets/uranium/models/item/plutonium_colossus_core.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "PlutoniumColossusArmorRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "plutonium_colossus_armor_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/plutonium_colossus_armor_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "PlutoniumColossusArmor",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "plutonium_colossus_armor",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/plutonium_colossus_armor.json",
-          "src/main/java/net/mcreator/uranium/item/PlutoniumColossusArmorItem.java",
-          "src/main/resources/assets/uranium/models/item/plutonium_colossus_armor.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "PlutoniumColossusWeaponsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "plutonium_colossus_weapons_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/plutonium_colossus_weapons_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "PlutoniumColossusWeapons",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "plutonium_colossus_weapons",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/plutonium_colossus_weapons.json",
-          "src/main/java/net/mcreator/uranium/item/PlutoniumColossusWeaponsItem.java",
-          "src/main/resources/assets/uranium/models/item/plutonium_colossus_weapons.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "PoloniumColossusCoreRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "polonium_colossus_core_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/polonium_colossus_core_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "PoloniumColossusCore",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "polonium_colossus_core",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/polonium_colossus_core.json",
-          "src/main/java/net/mcreator/uranium/item/PoloniumColossusCoreItem.java",
-          "src/main/resources/assets/uranium/models/item/polonium_colossus_core.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "PoloniumColossusArmorRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "polonium_colossus_armor_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/polonium_colossus_armor_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "PoloniumColossusArmor",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "polonium_colossus_armor",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/polonium_colossus_armor.json",
-          "src/main/java/net/mcreator/uranium/item/PoloniumColossusArmorItem.java",
-          "src/main/resources/assets/uranium/models/item/polonium_colossus_armor.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "PoloniumColossusWeaponsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "polonium_colossus_weapons_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/polonium_colossus_weapons_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "PoloniumColossusWeapons",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "polonium_colossus_weapons",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/polonium_colossus_weapons.json",
-          "src/main/java/net/mcreator/uranium/item/PoloniumColossusWeaponsItem.java",
-          "src/main/resources/assets/uranium/models/item/polonium_colossus_weapons.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "RadiumColossusCoreRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "radium_colossus_core_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/radium_colossus_core_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "RadiumColossusCore",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "radium_colossus_core",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/radium_colossus_core.json",
-          "src/main/java/net/mcreator/uranium/item/RadiumColossusCoreItem.java",
-          "src/main/resources/assets/uranium/models/item/radium_colossus_core.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "RadiumColossusArmorRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "radium_colossus_armor_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/radium_colossus_armor_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "RadiumColossusArmor",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "radium_colossus_armor",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/radium_colossus_armor.json",
-          "src/main/java/net/mcreator/uranium/item/RadiumColossusArmorItem.java",
-          "src/main/resources/assets/uranium/models/item/radium_colossus_armor.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "RadiumColossusWeaponsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "radium_colossus_weapons_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/radium_colossus_weapons_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "RadiumColossusWeapons",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "radium_colossus_weapons",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/radium_colossus_weapons.json",
-          "src/main/java/net/mcreator/uranium/item/RadiumColossusWeaponsItem.java",
-          "src/main/resources/assets/uranium/models/item/radium_colossus_weapons.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "UraniumColossusCoreRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "uranium_colossus_core_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/uranium_colossus_core_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "UraniumColossusCore",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "uranium_colossus_core",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/uranium_colossus_core.json",
-          "src/main/java/net/mcreator/uranium/item/UraniumColossusCoreItem.java",
-          "src/main/resources/assets/uranium/models/item/uranium_colossus_core.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "UraniumColossusArmorRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "uranium_colossus_armor_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/uranium_colossus_armor_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "UraniumColossusArmor",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "uranium_colossus_armor",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/uranium_colossus_armor.json",
-          "src/main/java/net/mcreator/uranium/item/UraniumColossusArmorItem.java",
-          "src/main/resources/assets/uranium/models/item/uranium_colossus_armor.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "UraniumColossusWeaponsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "uranium_colossus_weapons_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/uranium_colossus_weapons_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "UraniumColossusWeapons",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "uranium_colossus_weapons",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/uranium_colossus_weapons.json",
-          "src/main/java/net/mcreator/uranium/item/UraniumColossusWeaponsItem.java",
-          "src/main/resources/assets/uranium/models/item/uranium_colossus_weapons.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "ThoriumColossusCoreRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "thorium_colossus_core_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/thorium_colossus_core_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "ThoriumColossusCore",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "thorium_colossus_core",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/thorium_colossus_core.json",
-          "src/main/java/net/mcreator/uranium/item/ThoriumColossusCoreItem.java",
-          "src/main/resources/assets/uranium/models/item/thorium_colossus_core.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "ThoriumColossusArmorRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "thorium_colossus_armor_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/thorium_colossus_armor_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "ThoriumColossusArmor",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "thorium_colossus_armor",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/thorium_colossus_armor.json",
-          "src/main/java/net/mcreator/uranium/item/ThoriumColossusArmorItem.java",
-          "src/main/resources/assets/uranium/models/item/thorium_colossus_armor.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "ThoriumColossusWeaponsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "thorium_colossus_weapons_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/thorium_colossus_weapons_recipe.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
-      "name": "ThoriumColossusWeapons",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "thorium_colossus_weapons",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/thorium_colossus_weapons.json",
-          "src/main/java/net/mcreator/uranium/item/ThoriumColossusWeaponsItem.java",
-          "src/main/resources/assets/uranium/models/item/thorium_colossus_weapons.json"
-        ]
-      },
-      "path": "~/colosses"
-    },
-    {
       "name": "UraniumMachineScreens",
       "type": "code",
       "compiles": true,
@@ -3310,17 +1172,6 @@
       "compiles": true,
       "locked_code": false,
       "registry_name": "vehiclescreativetab",
-      "metadata": {
-        "files": []
-      },
-      "path": "~/creative tab"
-    },
-    {
-      "name": "Colossuscreativetab",
-      "type": "tab",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "colossuscreativetab",
       "metadata": {
         "files": []
       },
@@ -29054,6 +26905,2155 @@
         ]
       },
       "path": "~/computing/stockage/objets"
+    },
+    {
+      "name": "ShrineYlem",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "shrine_ylem",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/worldgen/template_pool/shrine_ylem.json",
+          "src/main/resources/data/uranium/worldgen/structure/shrine_ylem.json"
+        ]
+      },
+      "path": "~/dimension_biome/wasteland/structures"
+    },
+    {
+      "name": "UraniumSky",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_sky",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumSky.java"
+        ]
+      },
+      "path": "~/mob"
+    },
+    {
+      "name": "FaceReaderRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "face_reader_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/face_reader_recipe.json",
+          "src/main/resources/data/uranium/recipe/face_reader_recipe.json"
+        ]
+      },
+      "path": "~/computing/security"
+    },
+    {
+      "name": "FaceReader",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "face_reader",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/FaceReaderBlock.java",
+          "src/main/resources/assets/uranium/blockstates/face_reader.json",
+          "src/main/resources/data/uranium/loot_table/blocks/face_reader.json",
+          "src/main/resources/assets/uranium/items/face_reader.json",
+          "src/main/resources/assets/uranium/models/item/face_reader.json",
+          "src/main/resources/assets/uranium/models/block/face_reader.json"
+        ]
+      },
+      "path": "~/computing/security"
+    },
+    {
+      "name": "UraniumCamo",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_camo",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumCamo.java"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "UraniumSecurityClient",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_security_client",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumSecurityClient.java"
+        ]
+      },
+      "path": "~/computing/security"
+    },
+    {
+      "name": "UraniumSecurity",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_security",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumSecurity.java"
+        ]
+      },
+      "path": "~/computing/security"
+    },
+    {
+      "name": "ArmoredGlassRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "armored_glass_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/armored_glass_recipe.json",
+          "src/main/resources/data/uranium/recipe/armored_glass_recipe.json"
+        ]
+      },
+      "path": "~/computing/security"
+    },
+    {
+      "name": "ArmoredWallRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "armored_wall_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/armored_wall_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/armored_wall_recipe.json"
+        ]
+      },
+      "path": "~/computing/security"
+    },
+    {
+      "name": "SecurityCameraRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "security_camera_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/security_camera_recipe.json",
+          "src/main/resources/data/uranium/recipe/security_camera_recipe.json"
+        ]
+      },
+      "path": "~/computing/security"
+    },
+    {
+      "name": "SecuritySirenRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "security_siren_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/security_siren_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/security_siren_recipe.json"
+        ]
+      },
+      "path": "~/computing/security"
+    },
+    {
+      "name": "LaserEmitterRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "laser_emitter_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/laser_emitter_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/laser_emitter_recipe.json"
+        ]
+      },
+      "path": "~/computing/security"
+    },
+    {
+      "name": "KeypadRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "keypad_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/keypad_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/keypad_recipe.json"
+        ]
+      },
+      "path": "~/computing/security"
+    },
+    {
+      "name": "BadgeReaderRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "badge_reader_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/badge_reader_recipe.json",
+          "src/main/resources/data/uranium/recipe/badge_reader_recipe.json"
+        ]
+      },
+      "path": "~/computing/security"
+    },
+    {
+      "name": "ArmoredDoorRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "armored_door_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/armored_door_recipe.json",
+          "src/main/resources/data/uranium/recipe/armored_door_recipe.json"
+        ]
+      },
+      "path": "~/computing/security"
+    },
+    {
+      "name": "ArmoredGlass",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "armored_glass",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/ArmoredGlassBlock.java",
+          "src/main/resources/assets/uranium/blockstates/armored_glass.json",
+          "src/main/resources/data/uranium/loot_table/blocks/armored_glass.json",
+          "src/main/resources/assets/uranium/items/armored_glass.json",
+          "src/main/resources/assets/uranium/models/item/armored_glass.json",
+          "src/main/resources/assets/uranium/models/block/armored_glass.json"
+        ]
+      },
+      "path": "~/computing/security"
+    },
+    {
+      "name": "ArmoredWall",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "armored_wall",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/ArmoredWallBlock.java",
+          "src/main/resources/assets/uranium/blockstates/armored_wall.json",
+          "src/main/resources/data/uranium/loot_table/blocks/armored_wall.json",
+          "src/main/resources/assets/uranium/items/armored_wall.json",
+          "src/main/resources/assets/uranium/models/item/armored_wall.json",
+          "src/main/resources/assets/uranium/models/block/armored_wall.json"
+        ]
+      },
+      "path": "~/computing/security"
+    },
+    {
+      "name": "ArmoredDoor",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "armored_door",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/ArmoredDoorBlock.java",
+          "src/main/resources/assets/uranium/blockstates/armored_door.json",
+          "src/main/resources/data/uranium/loot_table/blocks/armored_door.json",
+          "src/main/resources/assets/uranium/items/armored_door.json",
+          "src/main/resources/assets/uranium/models/item/armored_door.json",
+          "src/main/resources/assets/uranium/models/block/armored_door.json"
+        ]
+      },
+      "path": "~/computing/security"
+    },
+    {
+      "name": "SecurityCamera",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "security_camera",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/SecurityCameraBlock.java",
+          "src/main/resources/assets/uranium/blockstates/security_camera.json",
+          "src/main/resources/data/uranium/loot_table/blocks/security_camera.json",
+          "src/main/resources/assets/uranium/items/security_camera.json",
+          "src/main/resources/assets/uranium/models/item/security_camera.json",
+          "src/main/resources/assets/uranium/models/block/security_camera.json"
+        ]
+      },
+      "path": "~/computing/security"
+    },
+    {
+      "name": "SecuritySiren",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "security_siren",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/SecuritySirenBlock.java",
+          "src/main/resources/assets/uranium/blockstates/security_siren.json",
+          "src/main/resources/data/uranium/loot_table/blocks/security_siren.json",
+          "src/main/resources/assets/uranium/items/security_siren.json",
+          "src/main/resources/assets/uranium/models/item/security_siren.json",
+          "src/main/resources/assets/uranium/models/block/security_siren.json"
+        ]
+      },
+      "path": "~/computing/security"
+    },
+    {
+      "name": "LaserEmitter",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "laser_emitter",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/LaserEmitterBlock.java",
+          "src/main/resources/assets/uranium/blockstates/laser_emitter.json",
+          "src/main/resources/data/uranium/loot_table/blocks/laser_emitter.json",
+          "src/main/resources/assets/uranium/items/laser_emitter.json",
+          "src/main/resources/assets/uranium/models/item/laser_emitter.json",
+          "src/main/resources/assets/uranium/models/block/laser_emitter.json"
+        ]
+      },
+      "path": "~/computing/security"
+    },
+    {
+      "name": "Keypad",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "keypad",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/KeypadBlock.java",
+          "src/main/resources/assets/uranium/blockstates/keypad.json",
+          "src/main/resources/data/uranium/loot_table/blocks/keypad.json",
+          "src/main/resources/assets/uranium/items/keypad.json",
+          "src/main/resources/assets/uranium/models/item/keypad.json",
+          "src/main/resources/assets/uranium/models/block/keypad.json"
+        ]
+      },
+      "path": "~/computing/security"
+    },
+    {
+      "name": "BadgeReader",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "badge_reader",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/BadgeReaderBlock.java",
+          "src/main/resources/assets/uranium/blockstates/badge_reader.json",
+          "src/main/resources/data/uranium/loot_table/blocks/badge_reader.json",
+          "src/main/resources/assets/uranium/items/badge_reader.json",
+          "src/main/resources/assets/uranium/models/item/badge_reader.json",
+          "src/main/resources/assets/uranium/models/block/badge_reader.json"
+        ]
+      },
+      "path": "~/computing/security"
+    },
+    {
+      "name": "FluidCabinet",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "fluid_cabinet",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/FluidCabinetBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/FluidCabinetBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/fluid_cabinet.json",
+          "src/main/resources/data/uranium/loot_table/blocks/fluid_cabinet.json",
+          "src/main/resources/assets/uranium/items/fluid_cabinet.json",
+          "src/main/resources/assets/uranium/models/item/fluid_cabinet.json",
+          "src/main/resources/assets/uranium/models/block/fluid_cabinet.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "UraniumDatacenterClient",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_datacenter_client",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumDatacenterClient.java"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "UraniumDatacenter",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_datacenter",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumDatacenter.java"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "DiskRepairKitRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "disk_repair_kit_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/disk_repair_kit_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/disk_repair_kit_recipe.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "AccessBadgeRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "access_badge_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/access_badge_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/access_badge_recipe.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "SiteLinkKeyRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "site_link_key_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/site_link_key_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/site_link_key_recipe.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "TapeCartridgeRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "tape_cartridge_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/tape_cartridge_recipe.json",
+          "src/main/resources/data/uranium/recipe/tape_cartridge_recipe.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "UpsModuleRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "ups_module_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/ups_module_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/ups_module_recipe.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "SwitchModuleRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "switch_module_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/switch_module_recipe.json",
+          "src/main/resources/data/uranium/recipe/switch_module_recipe.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "CompressionModuleRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "compression_module_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/compression_module_recipe.json",
+          "src/main/resources/data/uranium/recipe/compression_module_recipe.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "RaidControllerRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "raid_controller_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/raid_controller_recipe.json",
+          "src/main/resources/data/uranium/recipe/raid_controller_recipe.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "BadgeDoorRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "badge_door_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/badge_door_recipe.json",
+          "src/main/resources/data/uranium/recipe/badge_door_recipe.json"
+        ]
+      },
+      "path": "~/computing/security"
+    },
+    {
+      "name": "ContainmentRoofRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "containment_roof_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/containment_roof_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/containment_roof_recipe.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "ContainmentPanelRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "containment_panel_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/containment_panel_recipe.json",
+          "src/main/resources/data/uranium/recipe/containment_panel_recipe.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "CableTrayRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "cable_tray_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/cable_tray_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/cable_tray_recipe.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "PerforatedTileRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "perforated_tile_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/perforated_tile_recipe.json",
+          "src/main/resources/data/uranium/recipe/perforated_tile_recipe.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "RaisedFloorRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "raised_floor_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/advancement/recipes/raised_floor_recipe.json",
+          "src/main/resources/data/uranium/recipe/raised_floor_recipe.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "DiskRepairKit",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "disk_repair_kit",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/disk_repair_kit.json",
+          "src/main/java/net/mcreator/uranium/item/DiskRepairKitItem.java",
+          "src/main/resources/assets/uranium/models/item/disk_repair_kit.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "AccessBadge",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "access_badge",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/AccessBadgeItem.java",
+          "src/main/resources/assets/uranium/models/item/access_badge.json",
+          "src/main/resources/assets/uranium/items/access_badge.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "SiteLinkKey",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "site_link_key",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/site_link_key.json",
+          "src/main/resources/assets/uranium/models/item/site_link_key.json",
+          "src/main/java/net/mcreator/uranium/item/SiteLinkKeyItem.java"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "TapeCartridge",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "tape_cartridge",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/TapeCartridgeItem.java",
+          "src/main/resources/assets/uranium/items/tape_cartridge.json",
+          "src/main/resources/assets/uranium/models/item/tape_cartridge.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "UpsModule",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "ups_module",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/UpsModuleItem.java",
+          "src/main/resources/assets/uranium/items/ups_module.json",
+          "src/main/resources/assets/uranium/models/item/ups_module.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "SwitchModule",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "switch_module",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/item/SwitchModuleItem.java",
+          "src/main/resources/assets/uranium/items/switch_module.json",
+          "src/main/resources/assets/uranium/models/item/switch_module.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "CompressionModule",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "compression_module",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/compression_module.json",
+          "src/main/java/net/mcreator/uranium/item/CompressionModuleItem.java",
+          "src/main/resources/assets/uranium/models/item/compression_module.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "RaidController",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "raid_controller",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/raid_controller.json",
+          "src/main/resources/assets/uranium/models/item/raid_controller.json",
+          "src/main/java/net/mcreator/uranium/item/RaidControllerItem.java"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "BadgeDoor",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "badge_door",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/BadgeDoorBlock.java",
+          "src/main/resources/assets/uranium/blockstates/badge_door.json",
+          "src/main/resources/data/uranium/loot_table/blocks/badge_door.json",
+          "src/main/resources/assets/uranium/items/badge_door.json",
+          "src/main/resources/assets/uranium/models/item/badge_door.json",
+          "src/main/resources/assets/uranium/models/block/badge_door.json"
+        ]
+      },
+      "path": "~/computing/security"
+    },
+    {
+      "name": "ContainmentRoof",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "containment_roof",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/ContainmentRoofBlock.java",
+          "src/main/resources/assets/uranium/blockstates/containment_roof.json",
+          "src/main/resources/data/uranium/loot_table/blocks/containment_roof.json",
+          "src/main/resources/assets/uranium/items/containment_roof.json",
+          "src/main/resources/assets/uranium/models/item/containment_roof.json",
+          "src/main/resources/assets/uranium/models/block/containment_roof.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "ContainmentPanel",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "containment_panel",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/ContainmentPanelBlock.java",
+          "src/main/resources/assets/uranium/blockstates/containment_panel.json",
+          "src/main/resources/data/uranium/loot_table/blocks/containment_panel.json",
+          "src/main/resources/assets/uranium/items/containment_panel.json",
+          "src/main/resources/assets/uranium/models/item/containment_panel.json",
+          "src/main/resources/assets/uranium/models/block/containment_panel.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "CableTray",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "cable_tray",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/CableTrayBlock.java",
+          "src/main/resources/assets/uranium/blockstates/cable_tray.json",
+          "src/main/resources/data/uranium/loot_table/blocks/cable_tray.json",
+          "src/main/resources/assets/uranium/items/cable_tray.json",
+          "src/main/resources/assets/uranium/models/item/cable_tray.json",
+          "src/main/resources/assets/uranium/models/block/cable_tray.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "PerforatedTile",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "perforated_tile",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/perforated_tile.json",
+          "src/main/resources/assets/uranium/blockstates/perforated_tile.json",
+          "src/main/resources/assets/uranium/models/item/perforated_tile.json",
+          "src/main/resources/assets/uranium/models/block/perforated_tile.json",
+          "src/main/java/net/mcreator/uranium/block/PerforatedTileBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/perforated_tile.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "RaisedFloor",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "raised_floor",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/RaisedFloorBlock.java",
+          "src/main/resources/assets/uranium/blockstates/raised_floor.json",
+          "src/main/resources/data/uranium/loot_table/blocks/raised_floor.json",
+          "src/main/resources/assets/uranium/items/raised_floor.json",
+          "src/main/resources/assets/uranium/models/item/raised_floor.json",
+          "src/main/resources/assets/uranium/models/block/raised_floor.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "BackupGenerator",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "backup_generator",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/BackupGeneratorBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/BackupGeneratorBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/backup_generator.json",
+          "src/main/resources/data/uranium/loot_table/blocks/backup_generator.json",
+          "src/main/resources/assets/uranium/items/backup_generator.json",
+          "src/main/resources/assets/uranium/models/item/backup_generator.json",
+          "src/main/resources/assets/uranium/models/block/backup_generator.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "DatacenterLink",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "datacenter_link",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/DatacenterLinkBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/DatacenterLinkBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/datacenter_link.json",
+          "src/main/resources/data/uranium/loot_table/blocks/datacenter_link.json",
+          "src/main/resources/assets/uranium/items/datacenter_link.json",
+          "src/main/resources/assets/uranium/models/item/datacenter_link.json",
+          "src/main/resources/assets/uranium/models/block/datacenter_link.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "TapeLibrary",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "tape_library",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/TapeLibraryBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/TapeLibraryBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/tape_library.json",
+          "src/main/resources/data/uranium/loot_table/blocks/tape_library.json",
+          "src/main/resources/assets/uranium/items/tape_library.json",
+          "src/main/resources/assets/uranium/models/item/tape_library.json",
+          "src/main/resources/assets/uranium/models/block/tape_library.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "OpsConsole",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "ops_console",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/OpsConsoleBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/OpsConsoleBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/ops_console.json",
+          "src/main/resources/data/uranium/loot_table/blocks/ops_console.json",
+          "src/main/resources/assets/uranium/items/ops_console.json",
+          "src/main/resources/assets/uranium/models/item/ops_console.json",
+          "src/main/resources/assets/uranium/models/block/ops_console.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "PowerDistributionUnit",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "power_distribution_unit",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/PowerDistributionUnitBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/PowerDistributionUnitBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/power_distribution_unit.json",
+          "src/main/resources/data/uranium/loot_table/blocks/power_distribution_unit.json",
+          "src/main/resources/assets/uranium/items/power_distribution_unit.json",
+          "src/main/resources/assets/uranium/models/item/power_distribution_unit.json",
+          "src/main/resources/assets/uranium/models/block/power_distribution_unit.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "ServerCabinet",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "server_cabinet",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/ServerCabinetBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/ServerCabinetBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/server_cabinet.json",
+          "src/main/resources/data/uranium/loot_table/blocks/server_cabinet.json",
+          "src/main/resources/assets/uranium/items/server_cabinet.json",
+          "src/main/resources/assets/uranium/models/item/server_cabinet.json",
+          "src/main/resources/assets/uranium/models/block/server_cabinet.json"
+        ]
+      },
+      "path": "~/computing/datacenter"
+    },
+    {
+      "name": "CopilotScarfRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_scarf_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_scarf_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotScarf",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_scarf",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_scarf.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotScarfItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_scarf.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotPadsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_pads_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_pads_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotPads",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_pads",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_pads.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotPadsItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_pads.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotWingsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_wings_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_wings_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotWings",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_wings",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_wings.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotWingsItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_wings.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotTowersRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_towers_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_towers_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotTowers",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_towers",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_towers.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotTowersItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_towers.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotCapeRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_cape_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_cape_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotCape",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_cape",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_cape.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotCapeItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_cape.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotVisorRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_visor_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_visor_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotVisor",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_visor",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_visor.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotVisorItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_visor.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotGogglesRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_goggles_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_goggles_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotGoggles",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_goggles",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_goggles.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotGogglesItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_goggles.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotTopHatRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_top_hat_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_top_hat_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotTopHat",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_top_hat",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_top_hat.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotTopHatItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_top_hat.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotHardHatRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_hard_hat_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_hard_hat_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotHardHat",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_hard_hat",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_hard_hat.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotHardHatItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_hard_hat.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotTuftsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_tufts_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_tufts_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotTufts",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_tufts",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_tufts.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotTuftsItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_tufts.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotHornsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_horns_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_horns_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotHorns",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_horns",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_horns.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotHornsItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_horns.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "StrixLegsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "strix_legs_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/strix_legs_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "StrixLegs",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "strix_legs",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/strix_legs.json",
+          "src/main/java/net/mcreator/uranium/item/StrixLegsItem.java",
+          "src/main/resources/assets/uranium/models/item/strix_legs.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "StrixRightArmRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "strix_right_arm_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/strix_right_arm_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "StrixRightArm",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "strix_right_arm",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/strix_right_arm.json",
+          "src/main/java/net/mcreator/uranium/item/StrixRightArmItem.java",
+          "src/main/resources/assets/uranium/models/item/strix_right_arm.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "StrixLeftArmRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "strix_left_arm_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/strix_left_arm_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "StrixLeftArm",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "strix_left_arm",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/strix_left_arm.json",
+          "src/main/java/net/mcreator/uranium/item/StrixLeftArmItem.java",
+          "src/main/resources/assets/uranium/models/item/strix_left_arm.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "StrixHeadRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "strix_head_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/strix_head_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "StrixHead",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "strix_head",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/strix_head.json",
+          "src/main/java/net/mcreator/uranium/item/StrixHeadItem.java",
+          "src/main/resources/assets/uranium/models/item/strix_head.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "StrixTorsoRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "strix_torso_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/strix_torso_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "StrixTorso",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "strix_torso",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/strix_torso.json",
+          "src/main/java/net/mcreator/uranium/item/StrixTorsoItem.java",
+          "src/main/resources/assets/uranium/models/item/strix_torso.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "ColossusHangarRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "colossus_hangar_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/colossus_hangar_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "ColossusHangar",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "colossus_hangar",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/ColossusHangarBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/ColossusHangarBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/colossus_hangar.json",
+          "src/main/resources/data/uranium/loot_table/blocks/colossus_hangar.json",
+          "src/main/resources/assets/uranium/items/colossus_hangar.json",
+          "src/main/resources/assets/uranium/models/item/colossus_hangar.json",
+          "src/main/resources/assets/uranium/models/block/colossus_hangar.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "AurochsLegsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "aurochs_legs_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/aurochs_legs_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "AurochsLegs",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "aurochs_legs",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/aurochs_legs.json",
+          "src/main/java/net/mcreator/uranium/item/AurochsLegsItem.java",
+          "src/main/resources/assets/uranium/models/item/aurochs_legs.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "AurochsRightArmRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "aurochs_right_arm_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/aurochs_right_arm_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "AurochsRightArm",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "aurochs_right_arm",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/aurochs_right_arm.json",
+          "src/main/java/net/mcreator/uranium/item/AurochsRightArmItem.java",
+          "src/main/resources/assets/uranium/models/item/aurochs_right_arm.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "AurochsLeftArmRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "aurochs_left_arm_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/aurochs_left_arm_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "AurochsLeftArm",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "aurochs_left_arm",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/aurochs_left_arm.json",
+          "src/main/java/net/mcreator/uranium/item/AurochsLeftArmItem.java",
+          "src/main/resources/assets/uranium/models/item/aurochs_left_arm.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "AurochsHeadRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "aurochs_head_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/aurochs_head_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "AurochsHead",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "aurochs_head",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/aurochs_head.json",
+          "src/main/java/net/mcreator/uranium/item/AurochsHeadItem.java",
+          "src/main/resources/assets/uranium/models/item/aurochs_head.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "AurochsTorsoRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "aurochs_torso_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/aurochs_torso_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "AurochsTorso",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "aurochs_torso",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/aurochs_torso.json",
+          "src/main/java/net/mcreator/uranium/item/AurochsTorsoItem.java",
+          "src/main/resources/assets/uranium/models/item/aurochs_torso.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "UraniumCopilot",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_copilot",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumCopilot.java"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "UraniumColossus",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_colossus",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumColossus.java"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "BrainScannerRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "brain_scanner_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/brain_scanner_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "BrainScanner",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "brain_scanner",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/BrainScannerBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/BrainScannerBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/brain_scanner.json",
+          "src/main/resources/data/uranium/loot_table/blocks/brain_scanner.json",
+          "src/main/resources/assets/uranium/items/brain_scanner.json",
+          "src/main/resources/assets/uranium/models/item/brain_scanner.json",
+          "src/main/resources/assets/uranium/models/block/brain_scanner.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "ColossusBayRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "colossus_bay_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/colossus_bay_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "ColossusBay",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "colossus_bay",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/ColossusBayBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/ColossusBayBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/colossus_bay.json",
+          "src/main/resources/data/uranium/loot_table/blocks/colossus_bay.json",
+          "src/main/resources/assets/uranium/items/colossus_bay.json",
+          "src/main/resources/assets/uranium/models/item/colossus_bay.json",
+          "src/main/resources/assets/uranium/models/block/colossus_bay.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotBodyRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_body_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_body_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotBody",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_body",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_body.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotBodyItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_body.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "IndustrialBrain",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "industrial_brain",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/industrial_brain.json",
+          "src/main/java/net/mcreator/uranium/item/IndustrialBrainItem.java",
+          "src/main/resources/assets/uranium/models/item/industrial_brain.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "BlankBrainRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "blank_brain_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/blank_brain_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "BlankBrain",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "blank_brain",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/blank_brain.json",
+          "src/main/java/net/mcreator/uranium/item/BlankBrainItem.java",
+          "src/main/resources/assets/uranium/models/item/blank_brain.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PlutoniumColossusCoreRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_colossus_core_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutonium_colossus_core_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PlutoniumColossusCore",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_colossus_core",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/plutonium_colossus_core.json",
+          "src/main/java/net/mcreator/uranium/item/PlutoniumColossusCoreItem.java",
+          "src/main/resources/assets/uranium/models/item/plutonium_colossus_core.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PlutoniumColossusArmorRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_colossus_armor_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutonium_colossus_armor_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PlutoniumColossusArmor",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_colossus_armor",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/plutonium_colossus_armor.json",
+          "src/main/java/net/mcreator/uranium/item/PlutoniumColossusArmorItem.java",
+          "src/main/resources/assets/uranium/models/item/plutonium_colossus_armor.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PlutoniumColossusWeaponsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_colossus_weapons_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutonium_colossus_weapons_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PlutoniumColossusWeapons",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_colossus_weapons",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/plutonium_colossus_weapons.json",
+          "src/main/java/net/mcreator/uranium/item/PlutoniumColossusWeaponsItem.java",
+          "src/main/resources/assets/uranium/models/item/plutonium_colossus_weapons.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PoloniumColossusCoreRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_colossus_core_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polonium_colossus_core_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PoloniumColossusCore",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_colossus_core",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/polonium_colossus_core.json",
+          "src/main/java/net/mcreator/uranium/item/PoloniumColossusCoreItem.java",
+          "src/main/resources/assets/uranium/models/item/polonium_colossus_core.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PoloniumColossusArmorRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_colossus_armor_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polonium_colossus_armor_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PoloniumColossusArmor",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_colossus_armor",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/polonium_colossus_armor.json",
+          "src/main/java/net/mcreator/uranium/item/PoloniumColossusArmorItem.java",
+          "src/main/resources/assets/uranium/models/item/polonium_colossus_armor.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PoloniumColossusWeaponsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_colossus_weapons_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polonium_colossus_weapons_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PoloniumColossusWeapons",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_colossus_weapons",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/polonium_colossus_weapons.json",
+          "src/main/java/net/mcreator/uranium/item/PoloniumColossusWeaponsItem.java",
+          "src/main/resources/assets/uranium/models/item/polonium_colossus_weapons.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "RadiumColossusCoreRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_colossus_core_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/radium_colossus_core_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "RadiumColossusCore",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_colossus_core",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/radium_colossus_core.json",
+          "src/main/java/net/mcreator/uranium/item/RadiumColossusCoreItem.java",
+          "src/main/resources/assets/uranium/models/item/radium_colossus_core.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "RadiumColossusArmorRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_colossus_armor_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/radium_colossus_armor_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "RadiumColossusArmor",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_colossus_armor",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/radium_colossus_armor.json",
+          "src/main/java/net/mcreator/uranium/item/RadiumColossusArmorItem.java",
+          "src/main/resources/assets/uranium/models/item/radium_colossus_armor.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "RadiumColossusWeaponsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_colossus_weapons_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/radium_colossus_weapons_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "RadiumColossusWeapons",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_colossus_weapons",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/radium_colossus_weapons.json",
+          "src/main/java/net/mcreator/uranium/item/RadiumColossusWeaponsItem.java",
+          "src/main/resources/assets/uranium/models/item/radium_colossus_weapons.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "UraniumColossusCoreRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_colossus_core_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/uranium_colossus_core_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "UraniumColossusCore",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_colossus_core",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/uranium_colossus_core.json",
+          "src/main/java/net/mcreator/uranium/item/UraniumColossusCoreItem.java",
+          "src/main/resources/assets/uranium/models/item/uranium_colossus_core.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "UraniumColossusArmorRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_colossus_armor_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/uranium_colossus_armor_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "UraniumColossusArmor",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_colossus_armor",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/uranium_colossus_armor.json",
+          "src/main/java/net/mcreator/uranium/item/UraniumColossusArmorItem.java",
+          "src/main/resources/assets/uranium/models/item/uranium_colossus_armor.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "UraniumColossusWeaponsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_colossus_weapons_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/uranium_colossus_weapons_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "UraniumColossusWeapons",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_colossus_weapons",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/uranium_colossus_weapons.json",
+          "src/main/java/net/mcreator/uranium/item/UraniumColossusWeaponsItem.java",
+          "src/main/resources/assets/uranium/models/item/uranium_colossus_weapons.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "ThoriumColossusCoreRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_colossus_core_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/thorium_colossus_core_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "ThoriumColossusCore",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_colossus_core",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/thorium_colossus_core.json",
+          "src/main/java/net/mcreator/uranium/item/ThoriumColossusCoreItem.java",
+          "src/main/resources/assets/uranium/models/item/thorium_colossus_core.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "ThoriumColossusArmorRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_colossus_armor_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/thorium_colossus_armor_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "ThoriumColossusArmor",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_colossus_armor",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/thorium_colossus_armor.json",
+          "src/main/java/net/mcreator/uranium/item/ThoriumColossusArmorItem.java",
+          "src/main/resources/assets/uranium/models/item/thorium_colossus_armor.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "ThoriumColossusWeaponsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_colossus_weapons_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/thorium_colossus_weapons_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "ThoriumColossusWeapons",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_colossus_weapons",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/thorium_colossus_weapons.json",
+          "src/main/java/net/mcreator/uranium/item/ThoriumColossusWeaponsItem.java",
+          "src/main/resources/assets/uranium/models/item/thorium_colossus_weapons.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "Colossuscreativetab",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "colossuscreativetab",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/creative tab"
     }
   ],
   "variable_elements": [
