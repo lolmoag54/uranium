@@ -477,6 +477,7 @@ public final class UraniumRigClient {
             boolean two = UraniumBosses.phase(mob) >= 4;
             for (int h = 0; h < (two ? 2 : 1); h++) {
                 UraniumBosses.Client.Seen s = h == 0 ? right : left;
+                s.exact = true;
                 if (!clip.loop && mob.isAlive()) for (int j = 0; j < 8; j++) {
                     double k = j / 8.0;
                     Vec3 pos = new Vec3(Mth.lerp(k, mob.xo, mob.getX()), Mth.lerp(k, mob.yo, mob.getY()), Mth.lerp(k, mob.zo, mob.getZ())).add(pushO.lerp(push, k));
@@ -964,7 +965,7 @@ public final class UraniumRigClient {
         }
         frame++;
         java.util.List<UraniumBosses.Client.Live> live = new java.util.ArrayList<>(), swords = new java.util.ArrayList<>();
-        for (UraniumBosses.Client.Live l : UraniumBosses.Client.LIVE) if (l.f().kind() == UraniumBosses.SWORD) swords.add(l); else if (l.f().kind() >= UraniumBosses.QUILL) live.add(l);
+        for (UraniumBosses.Client.Live l : UraniumBosses.Client.LIVE) if (l.f().kind() == UraniumBosses.SWORD) swords.add(l); else if (l.f().kind() >= UraniumBosses.QUILL && !UraniumBossArt.Client.mine(l.f())) live.add(l);
         java.util.List<Vec3[]> giants = new java.util.ArrayList<>();
         for (Map.Entry<Mob, Body> x : BODIES.entrySet()) {
             Body b = x.getKey().isRemoved() ? null : x.getValue();

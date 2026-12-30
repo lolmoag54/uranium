@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/altar_ylem",
+  "textures": {
+    "0": "uranium:block/altar_ylem",
+    "all": "uranium:block/altar_ylem",
+    "particle": "uranium:block/altar_ylem"
+  }
+}

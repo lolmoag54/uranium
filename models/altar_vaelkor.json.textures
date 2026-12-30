@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "altar_vaelkor",
+        "particle": "altar_vaelkor"
+      }
+    }
+  }
+}

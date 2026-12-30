@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "altar_uriel_b",
+        "particle": "altar_uriel_b"
+      }
+    }
+  }
+}

@@ -1,6 +1,75 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "uranium:item/vaelkor_greatsword"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "uranium:item/vaelkor_greatsword"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "uranium:item/vaelkor_greatsword",
+      "model": {
+        "type": "uranium:boss_arm",
+        "mesh": "vaelkor_greatsword",
+        "parts": [
+          {
+            "id": "tip",
+            "at": [
+              0,
+              1.15625,
+              0
+            ],
+            "axis": "u",
+            "bob": 0.35,
+            "rate": 1.7
+          },
+          {
+            "id": "chipa",
+            "at": [
+              -0.1875,
+              1.05,
+              0
+            ],
+            "axis": "x",
+            "bob": 0.5,
+            "rate": 1.3,
+            "phase": 1,
+            "swing": 9
+          },
+          {
+            "id": "chipb",
+            "at": [
+              0.21875,
+              0.85625,
+              0
+            ],
+            "axis": "x",
+            "bob": 0.45,
+            "rate": 1.5,
+            "phase": 3,
+            "swing": -11
+          },
+          {
+            "id": "chipc",
+            "at": [
+              0.1125,
+              1.20625,
+              0
+            ],
+            "axis": "x",
+            "bob": 0.4,
+            "rate": 1.1,
+            "phase": 4.4,
+            "swing": 8
+          }
+        ]
+      }
+    }
   }
 }

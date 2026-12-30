@@ -265,7 +265,7 @@ public final class UraniumYlem extends UraniumBosses.Fight {
         closing();
         if (atk == 0) { if (due()) start(phase() == 20 ? SPLIT : SHIFT); else prowl(); }
         else {
-            run();
+            cued(false);
             if (atk != 0 && atk != DEATH && atk != ABSENT && atk != POSSESS && t >= length(atk)) finishAttack();
         }
         if (b.isRemoved()) return;

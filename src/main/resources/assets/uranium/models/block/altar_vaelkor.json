@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/altar_vaelkor",
+  "textures": {
+    "0": "uranium:block/altar_vaelkor",
+    "all": "uranium:block/altar_vaelkor",
+    "particle": "uranium:block/altar_vaelkor"
+  }
+}

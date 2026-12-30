@@ -1,7 +1,76 @@
 {
-  "parent": "uranium:custom/axis_scythe",
+  "parent": "item/generated",
   "textures": {
-    "0": "uranium:block/axis_scythe",
-    "particle": "uranium:item/axis_scythe"
+    "layer0": "uranium:item/axis_scythe"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        55
+      ],
+      "translation": [
+        0,
+        3.823,
+        0.531
+      ],
+      "scale": [
+        1.53,
+        1.53,
+        1.53
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -55
+      ],
+      "translation": [
+        0,
+        3.823,
+        0.531
+      ],
+      "scale": [
+        1.53,
+        1.53,
+        1.53
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        60
+      ],
+      "translation": [
+        1.13,
+        2.145,
+        1.413
+      ],
+      "scale": [
+        0.952,
+        0.952,
+        0.952
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -60
+      ],
+      "translation": [
+        1.13,
+        2.145,
+        1.413
+      ],
+      "scale": [
+        0.952,
+        0.952,
+        0.952
+      ]
+    }
   }
 }

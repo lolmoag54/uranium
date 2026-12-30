@@ -3,12 +3,12 @@
   "_type": "tool",
   "definition": {
     "toolType": "Sword",
-    "renderType": 1,
+    "renderType": 0,
     "blockingRenderType": 0,
     "texture": "axis_dawn",
-    "customModelName": "axis_dawn:default",
+    "customModelName": "Normal",
     "blockingModelName": "Normal blocking",
-    "guiTexture": "axis_dawn",
+    "guiTexture": "",
     "name": "Axis, the Last Light",
     "rarity": "EPIC",
     "specialInformation": {
@@ -21,10 +21,10 @@
     "creativeTabs": [
       "CUSTOM:Bossescreativetab"
     ],
-    "efficiency": 68.0,
+    "efficiency": 68,
     "attackSpeed": 1.6,
     "enchantability": 110,
-    "damageVsEntity": 72.0,
+    "damageVsEntity": 72,
     "usageCount": 18000,
     "glowCondition": {
       "fixedValue": false

@@ -5,15 +5,15 @@
     "structure": "shrine_uriel",
     "projection": "rigid",
     "ignoredBlocks": [],
-    "spacing": 28,
-    "separation": 11,
+    "spacing": 14,
+    "separation": 7,
     "restrictionBiomes": [
       "CUSTOM:TrinititeDesert",
       "CUSTOM:NuclearWinter",
       "CUSTOM:CoriumBadlands"
     ],
     "terrainAdaptation": "beard_thin",
-    "generationStep": "SURFACE_STRUCTURES",
+    "generationStep": "STRONGHOLDS",
     "surfaceDetectionType": "WORLD_SURFACE_WG",
     "useStartHeight": true,
     "startHeightProviderType": "UNIFORM",

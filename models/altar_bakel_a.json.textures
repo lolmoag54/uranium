@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "altar_bakel_a",
+        "particle": "altar_bakel_a"
+      }
+    }
+  }
+}

@@ -1,7 +1,76 @@
 {
-  "parent": "uranium:custom/minute_hand",
+  "parent": "item/generated",
   "textures": {
-    "layer0": "uranium:block/minute_hand",
-    "particle": "uranium:item/minute_hand"
+    "layer0": "uranium:item/minute_hand"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        55
+      ],
+      "translation": [
+        0,
+        5.586,
+        0.22
+      ],
+      "scale": [
+        1.19,
+        1.19,
+        1.19
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -55
+      ],
+      "translation": [
+        0,
+        5.586,
+        0.22
+      ],
+      "scale": [
+        1.19,
+        1.19,
+        1.19
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        60
+      ],
+      "translation": [
+        1.13,
+        3.658,
+        1.007
+      ],
+      "scale": [
+        0.816,
+        0.816,
+        0.816
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -60
+      ],
+      "translation": [
+        1.13,
+        3.658,
+        1.007
+      ],
+      "scale": [
+        0.816,
+        0.816,
+        0.816
+      ]
+    }
   }
 }

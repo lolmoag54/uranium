@@ -1057,7 +1057,7 @@ public final class UraniumWires {
         Thing(Item.Properties p) { super(p); }
         @Override public void appendHoverText(ItemStack s, Item.TooltipContext c, TooltipDisplay d, Consumer<Component> out, TooltipFlag f) { super.appendHoverText(s, c, d, out, f); lines(getDescriptionId(), out); }
     }
-    static final class Placed extends BlockItem {
+    static class Placed extends BlockItem {
         Placed(Block b, Item.Properties p) { super(b, p); }
         @Override public void appendHoverText(ItemStack s, Item.TooltipContext c, TooltipDisplay d, Consumer<Component> out, TooltipFlag f) { super.appendHoverText(s, c, d, out, f); lines(getDescriptionId(), out); }
     }

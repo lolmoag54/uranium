@@ -5,8 +5,8 @@
     "structure": "shrine_donar",
     "projection": "rigid",
     "ignoredBlocks": [],
-    "spacing": 22,
-    "separation": 9,
+    "spacing": 14,
+    "separation": 7,
     "restrictionBiomes": [
       "CUSTOM:Sulfuricwasteland",
       "CUSTOM:YellowcakeFlats",
@@ -14,7 +14,7 @@
       "CUSTOM:CoolantMarsh"
     ],
     "terrainAdaptation": "beard_thin",
-    "generationStep": "SURFACE_STRUCTURES",
+    "generationStep": "STRONGHOLDS",
     "surfaceDetectionType": "WORLD_SURFACE_WG",
     "useStartHeight": true,
     "startHeightProviderType": "UNIFORM",

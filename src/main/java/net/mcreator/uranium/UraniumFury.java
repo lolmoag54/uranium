@@ -143,6 +143,7 @@ public final class UraniumFury {
             if (!alive(f, atk)) return;
             fx(f, UraniumBosses.PILLAR, p, r * 0.45, 8 + r, 0, 9, col);
             fx(f, UraniumBosses.RING, p, 0.4, r * 1.5, 0.8, 8, col);
+            UraniumBossArt.scar(f.l, p, r * 0.95, 70, col);
             UraniumBosses.parts(f.l, new BlockParticleOption(ParticleTypes.BLOCK, UraniumBosses.floor(f.l, p)), p.add(0, 0.2, 0), 16, r * 0.3, 0.2);
             snd(f, p, "entity.generic.explode", 0.9, 1.3);
             for (LivingEntity e : foes(f, p, r + 1)) if (e.position().subtract(p).horizontalDistance() < r + e.getBbWidth() / 2) push(f, e, p, dmg, 0.6, 0.5, 15);
@@ -575,7 +576,7 @@ public final class UraniumFury {
             if (t >= 38 && t % 6 == 0) for (ServerPlayer q : players(f, 40)) {
                 boolean ok = false;
                 for (Vec3 s : m.spots) if (q.position().subtract(s).horizontalDistance() < 2.9) ok = true;
-                if (!ok) { UraniumVesper.dose(q, 7.5f); UraniumBosses.parts(f.l, UraniumBosses.dust(hue(f), 1.4f), q.position().add(0, 1.6, 0), 8, 0.4, 0.02); }
+                if (!ok) { UraniumVesper.dose(q, 7.5f); UraniumBossArt.burst(f.l, "hit", q.position().add(0, 0.9, 0), Vec3.ZERO, 0.6, hue(f)); }
             }
             if (t % 3 == 0) for (int i = 0; i < 4; i++) { Vec3 q = floor(f, m.c.add(UraniumBosses.dir(f.rnd.nextInt(360)).scale(f.rnd.nextDouble() * 20))); UraniumBosses.parts(f.l, ParticleTypes.CHERRY_LEAVES, q.add(0, 7, 0), 3, 1.5, 0.02); fx(f, UraniumBosses.RING, q, 0.1, 0.9, 0.2, 6, hue(f)); }
             if (t % 12 == 0) snd(f, m.c, "weather.rain", 1.2, 0.7);

@@ -486,8 +486,8 @@ public final class UraniumTechTree {
             // Boss ultime (2026-12-26) : Ylem, the First Matter (moteur : UraniumYlem, dimension : UraniumGenesis).
             add("quintessence", "primordial_quintessence", "Primordial Quintessence", "Every boss leaves an essence: Vaelkor, Donar, Orlogar, Vesper, Rufus and Uriel. Join all six with steel.", 27, 10, NUCLEAIRE, SYS_PLUTONIUM, "uriel");
             add("singularity_seed", "singularity_seed", "Singularity Seed", "The quintessence and one of every metal: lead, zirconium, thorium, uranium, bismuth, radium, polonium, plutonium.", 28, 10, NUCLEAIRE, SYS_PLUTONIUM, "quintessence");
-            add("horizon_key", "horizon_key", "Horizon Key", "Right click a complete Horizon Gate with it: the way to the First Second opens, and stays open. It is never used up.", 28, 9, EQUIPEMENT, SYS_PLUTONIUM, "quintessence");
-            add("horizon_frame", "horizon_frame", "Horizon Frame", "28 of them make the Horizon Gate: a full rectangle, 5 wide and 7 high inside. The key shows where blocks are missing.", 28, 8, MATIERE, SYS_PLUTONIUM, "quintessence");
+            add("horizon_key", "horizon_key", "Horizon Key", "Set it on the altar of Ylem, in the Wasteland: the gate behind the altar opens the way to the First Second, and stays open. A gate you built yourself works too. The key is never used up.", 28, 9, EQUIPEMENT, SYS_PLUTONIUM, "quintessence");
+            add("horizon_frame", "horizon_frame", "Horizon Frame", "28 of them make a Horizon Gate anywhere you like: a full rectangle, 5 wide and 7 high inside. The key shows where blocks are missing. The altar of Ylem already has its own.", 28, 8, MATIERE, SYS_PLUTONIUM, "quintessence");
             kill("ylem", "ylem_spawn_egg", "Ylem, the First Matter", "Ultimate boss, end of the tree. Set the Singularity Seed on the altar of the temple. Nine phases: he becomes every boss you have beaten, one after the other, then all at once. When he falls, do not put your sword away.", 29, 10, NUCLEAIRE, SYS_PLUTONIUM, "ylem", "singularity_seed", "horizon_key", "horizon_frame");
             bonus("axis_blade", "axis_blade", "Axis, the First Blade", "Dropped by Ylem, 60% of the time. Right click: six stars fall where you look. Sneak + right click: an event horizon. He may leave his scythe instead (30%), or the sword of his last form (10%).", 30, 9, EQUIPEMENT, SYS_PLUTONIUM, "ylem");
             bonus("ylem_trophy", "ylem_trophy", "Head of Ylem", "Dropped by Ylem, the last boss there is. Put it where everyone can see it.", 30, 11, EQUIPEMENT, SYS_PLUTONIUM, "ylem");
@@ -5748,7 +5748,7 @@ public final class UraniumTechTree {
         private static Scene shrineScene() {
             Scene s = new Scene().step("Every boss waits in the radioactive wasteland. Build a Wasteland gate, strike it with the igniter, and walk through it.").at(2, 1, 2).put("mb_gate", 2, 1, 2, 0.1f);
             s.step("Over there, hold the summoning item of the boss and right click: a trail of light flies toward its shrine, with the distance and the direction.").at(2, 1, 2).flow("fusion_beacon", 1, 0.5f, 2.4f, 0.5f, 2.5f, 2.6f, 2.5f, 4.5f, 2.4f, 4.5f);
-            s.step("Each shrine has an altar in the middle. The item it waits for floats above it.").at(3, 1, 3).put("uranium:boss_altar", 3, 1, 3, 0.1f);
+            s.step("Every boss has its own shrine, and its own altar in the middle. The item the altar waits for floats above it.").at(3, 1, 3).put("altar_donar", 3, 1, 3, 0.1f);
             s.step("Set the item on the altar. Everyone in the circle leaves with you for the fight. If you lose, the item comes back.").at(3, 1, 3).flow("fusion_beacon", 1, 1.5f, 1.8f, 1.5f, 2.5f, 2.4f, 2.5f, 3.5f, 2.3f, 3.5f);
             return s;
         }

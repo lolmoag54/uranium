@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/altar_orlogar",
+  "textures": {
+    "0": "uranium:block/altar_orlogar",
+    "all": "uranium:block/altar_orlogar",
+    "particle": "uranium:block/altar_orlogar"
+  }
+}

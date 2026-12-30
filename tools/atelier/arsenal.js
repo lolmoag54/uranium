@@ -1,7 +1,7 @@
 // Armes de melee et boucliers par metal (2026-12-27, demande de Paul) : images, modeles, recettes, noeuds, textes et enchantements. MCreator FERME.
 // node tools/atelier/arsenal.js [planche.png]     Les listes (types, metaux, boucliers) et les nombres sont dans UraniumArsenal.java, lus ici : une seule source.
 // Un type nouveau : une ligne t(...) dans Java, son dessin dans SHAPE, sa recette dans GRID. Un metal nouveau : une ligne m(...), sa palette dans LOOK, sa place dans PLACE.
-const fs = require('fs'), mc = require('./mc.js'), { paint, poly, rect, circ, ring, sub, mir, arc, gear, P, G, rod, crack, both, C } = require('./outils.js'), { cube, build, quads } = require('./blocks.js'), { M, sheet, hex, mix, h2, fbm } = require('./art.js'), { render } = require('./view.js'), MF = require('./melee_fines.js'), FC = require('./facettes.js'), { A, D, J } = mc;
+const fs = require('fs'), mc = require('./mc.js'), { paint, poly, rect, circ, ring, sub, mir, arc, gear, P, G, rod, crack, both, C } = require('./outils.js'), { cube, build, quads } = require('./blocks.js'), { M, sheet, hex, mix, h2, fbm } = require('./art.js'), { render } = require('./view.js'), MF = require('./melee_fines.js'), FC = require('./facettes.js'), { A, D, J } = mc, { display } = MF;
 const SRC = mc.read(`${J}UraniumArsenal.java`), str = '"((?:[^"\\\\]|\\\\.)*)"', num = '(-?[\\d.]+)', BOARD = [];
 const TYPES = [...SRC.matchAll(new RegExp(`^ +t\\(${str}, ${str}, ${num}, ${num}, ${num}, ${str}((?:, [A-Z_]+)*)\\);`, 'gm'))].map(m => ({ id: m[1], name: m[2], text: m[6], traits: m[7].split(', ').filter(Boolean) }));
 const METALS = [...SRC.matchAll(new RegExp(`^ +m\\(${str}, ${str}, ${str}, (\\d+), (\\d+), (\\d+), ${str}\\);`, 'gm'))].map(m => ({ id: m[1], name: m[2], ingot: m[3], text: m[7] }));
@@ -47,11 +47,6 @@ const SHAPE = {
 
 // ------------------------------------------------------------------ taille en main : [echelle, prise le long du manche (u)]. La main reste sur la prise, quelle que soit la taille.
 const HAND = { dagger: [.85, 6], parrying_dagger: [.85, 6], longsword: [1.2, 5], greatsword: [1.6, 5], katana: [1.25, 6], rapier: [1.25, 5], saber: [1.2, 5], battleaxe: [1.45, 7], war_axe: [1.1, 6], warhammer: [1.45, 8], mace: [1.1, 5], halberd: [1.9, 11], glaive: [1.9, 11], pike: [2.3, 11], lance: [2.1, 2], quarterstaff: [1.75, 15], scythe: [1.75, 11], javelin: [1.5, 14], throwing_knife: [.75, 11], tomahawk: [.95, 7], cestus: [.75, 13] };
-const off = u => (u * Math.SQRT1_2 + 4) / 2 - 8, r3 = v => v.map(x => Math.round(x * 1000) / 1000);
-function display([k, u]) {
-  const f = (rot, T, s0, s) => { const a = (45 + rot) * Math.PI / 180, q = Math.SQRT2 * (s0 * off(4) - s * off(u)); return { translation: r3([T[0], T[1] + Math.sin(a) * q, T[2] + Math.cos(a) * q]), scale: r3([s, s, s]) }; }, lean = k > 1.1 ? 60 : 25, third = f(55, [0, 4, .5], .85, .85 * k), first = f(lean, [1.13, k < 1 ? 5 : 3.2, 1.13], .68, .68 * (1 + (k - 1) * (k < 1 ? .3 : .5))); // les longues penchent vers l'avant, sinon la pointe vient dans l'oeil
-  return { thirdperson_righthand: { rotation: [0, -90, 55], ...third }, thirdperson_lefthand: { rotation: [0, 90, -55], ...third }, firstperson_righthand: { rotation: [0, -90, lean], ...first }, firstperson_lefthand: { rotation: [0, 90, -lean], ...first } };
-}
 const MELEE = {}; MF.ATLAS.image().save(mc.abs(`${A}textures/entities/melee_fines.png`)); // armes en volume (melee_fines.js) : maillages dans gun_meshes/melee.mesh, dessine par client/renderer/item/MeleeRenderer 
 const one = (id, m) => mc.json(`${A}items/${id}.json`, { model: m }), plain = id => ({ type: 'minecraft:model', model: `uranium:item/${id}` });
 for (const t of TYPES) { if (!SHAPE[t.id] || !HAND[t.id]) throw new Error('dessin manquant : ' + t.id); mc.json(`${A}models/item/arsenal_${t.id}.json`, { parent: 'item/generated', display: display(HAND[t.id]) }); }

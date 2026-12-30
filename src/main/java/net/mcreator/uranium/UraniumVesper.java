@@ -226,7 +226,6 @@ final class UraniumVesper extends UraniumBosses.Fight {
     boolean cut(LivingEntity e, float dmg, float tox, Vec3 push) {
         if (!UraniumBosses.hurt(l, b, e, dmg, push, 6)) return false;
         if (e instanceof ServerPlayer p) dose(p, UraniumBosses.poise(b) < 0 ? tox * 0.6f : two ? tox * 1.25f : tox);
-        UraniumBosses.parts(l, UraniumBosses.dust(color(), 1.4f), e.position().add(0, e.getBbHeight() * 0.6, 0), 12, 0.3, 0.05);
         return true;
     }
 
@@ -893,8 +892,7 @@ final class UraniumVesper extends UraniumBosses.Fight {
         for (Mob m : l.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(24))) if (m.getTarget() == p && !UraniumBosses.isBoss(m)) m.setTarget(null);
         UraniumBosses.parts(l, ParticleTypes.LARGE_SMOKE, p.position().add(0, 1, 0), 26, 0.4, 0.03);
         UraniumBosses.parts(l, ParticleTypes.CHERRY_LEAVES, p.position().add(0, 1.4, 0), 14, 0.6, 0.05);
-        UraniumBosses.fx(l, UraniumBosses.RING, p.position(), 0.4, 3, 0.8, 8, VIOLET);
-        UraniumBosses.sound(l, p.position(), "entity.illusioner.mirror_move", 1.4f, 0.8f);
+        UraniumBossArt.with(UraniumBossArt.VESPER, () -> UraniumBossArms.vanish(l, p));
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
@@ -907,9 +905,7 @@ final class UraniumVesper extends UraniumBosses.Fight {
         e.setAmount(e.getAmount() * 2);
         x.addEffect(new MobEffectInstance(MobEffects.POISON, 120, 2));
         p.removeEffect(MobEffects.INVISIBILITY);
-        UraniumBosses.fx(l, UraniumBosses.RAYS, x.position().add(0, x.getBbHeight() * 0.6, 0), 2.6, 0, 0, 8, ROSE);
-        UraniumBosses.sound(l, x.position(), "entity.player.attack.crit", 2, 0.7f);
-        UraniumBosses.sound(l, x.position(), "block.glass.break", 1, 1.6f);
+        UraniumBossArt.with(UraniumBossArt.VESPER, () -> UraniumBossArms.stab(l, p, x));
     }
 
     // ================================================================== client : la jauge de dose

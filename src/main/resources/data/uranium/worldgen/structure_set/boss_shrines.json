@@ -1,0 +1,46 @@
+{
+  "structures": [
+    {
+      "structure": "uranium:shrine_donar",
+      "weight": 5
+    },
+    {
+      "structure": "uranium:shrine_vaelkor",
+      "weight": 4
+    },
+    {
+      "structure": "uranium:shrine_bakel",
+      "weight": 6
+    },
+    {
+      "structure": "uranium:shrine_orlogar",
+      "weight": 4
+    },
+    {
+      "structure": "uranium:shrine_vesper",
+      "weight": 4
+    },
+    {
+      "structure": "uranium:shrine_uriel",
+      "weight": 3
+    },
+    {
+      "structure": "uranium:shrine_ylem",
+      "weight": 2
+    },
+    {
+      "structure": "uranium:ground_zero_gate",
+      "weight": 3
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 14,
+    "separation": 7,
+    "salt": 1929122900,
+    "exclusion_zone": {
+      "other_set": "uranium:dead_city_ruins",
+      "chunk_count": 6
+    }
+  }
+}

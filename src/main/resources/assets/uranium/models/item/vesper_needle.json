@@ -1,7 +1,76 @@
 {
-  "parent": "uranium:custom/vesper_needle",
+  "parent": "item/generated",
   "textures": {
-    "layer0": "uranium:block/vesper_needle",
-    "particle": "uranium:item/vesper_needle"
+    "layer0": "uranium:item/vesper_needle"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        55
+      ],
+      "translation": [
+        0,
+        5.335,
+        0.265
+      ],
+      "scale": [
+        1.148,
+        1.148,
+        1.148
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -55
+      ],
+      "translation": [
+        0,
+        5.335,
+        0.265
+      ],
+      "scale": [
+        1.148,
+        1.148,
+        1.148
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        60
+      ],
+      "translation": [
+        1.13,
+        3.56,
+        1.034
+      ],
+      "scale": [
+        0.799,
+        0.799,
+        0.799
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -60
+      ],
+      "translation": [
+        1.13,
+        3.56,
+        1.034
+      ],
+      "scale": [
+        0.799,
+        0.799,
+        0.799
+      ]
+    }
   }
 }

@@ -16,7 +16,7 @@ const convex = p => { const u = Math.sign(area2(p)); return p.every((a, i) => { 
 const inset = (pts, d) => { const s = area2(pts) > 0 ? 1 : -1, n = pts.length; return pts.map((p, i) => { const a = pts[(i + n - 1) % n], c = pts[(i + 1) % n], e = unit2([p[0] - a[0], p[1] - a[1]]), f = unit2([c[0] - p[0], c[1] - p[1]]), m = unit2([-(e[1] + f[1]) * s, (e[0] + f[0]) * s]), k = Math.max(.5, m[0] * -e[1] * s + m[1] * e[0] * s); return [p[0] + m[0] * d / k, p[1] + m[1] * d / k]; }); };
 const unit2 = v => { const l = Math.hypot(...v) || 1; return [v[0] / l, v[1] / l]; };
 /** Coupe un polygone 3D par un plan axe = v ; garde le cote voulu. */
-const clip = (p, ax, v, side) => { const o = []; p.forEach((a, i) => { const b = p[(i + 1) % p.length], da = (a[ax] - v) * side, db = (b[ax] - v) * side; if (da >= 0) o.push(a); if (da > 1e-7 && db < -1e-7 || da < -1e-7 && db > 1e-7) { const t = da / (da - db); o.push(a.map((x, k) => x + (b[k] - x) * t)); } }); return o; };
+const clip = (p, ax, v, side) => { const o = []; p.forEach((a, i) => { const b = p[(i + 1) % p.length], da = (a[ax] - v) * side, db = (b[ax] - v) * side; if (da > -1e-7) o.push(a); if (da > 1e-7 && db < -1e-7 || da < -1e-7 && db > 1e-7) { const t = da / (da - db); o.push(a.map((x, k) => x + (b[k] - x) * t)); } }); return o; };
 
 // ------------------------------------------------------------------ image des matieres : 8 x 10 cases de 128 px. Une matiere pleine prend 4 cases (dessus, cote, dessous, arete), une lueur une seule (derniere ligne).
 const TILE = 128, COLS = 8, ROWS = 10;

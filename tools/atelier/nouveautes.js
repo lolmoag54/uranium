@@ -1,4 +1,4 @@
-// Blocs et objets du 2026-12-29 au soir (demande de Frivolus) : autel des boss, porte du Wasteland, mat et tete de l'eolienne, demi-sphere de Rufus, panneau solaire. MCreator FERME.
+// Blocs et objets du 2026-12-29 au soir (demande de Frivolus) : porte du Wasteland, mat et tete de l'eolienne, demi-sphere de Rufus, panneau solaire. Les autels des boss ont leur generateur : autels.js. MCreator FERME.
 // node tools/atelier/nouveautes.js [planche.png]   Comportements : UraniumShrines, UraniumGate, UraniumWind. Grands modeles animes : structures.js.
 const mc = require('./mc.js'), { cube: c, model, blockModel, BOARD, M, sheet } = require('./blocks.js'), { Img, hex, mul, mix, clamp, h2, vn } = require('./art.js'), { A, D, J } = mc;
 const T = `${A}textures/item/`, u = id => id.includes(':') ? id : 'uranium:' + id, V = i => 'minecraft:' + i;
@@ -13,13 +13,6 @@ function put(id, title, tip, boxes, seed, state, drop = true) {
   words('block', id, title, tip); mc.lang(`item.uranium.${id}`, title);
 }
 const facing = id => ({ variants: Object.fromEntries(ROT.map(([f, a]) => [`facing=${f}`, m(id, y(a))])) });
-
-// ------------------------------------------------------------------ l'autel : un socle de pierre noire, quatre griffes d'acier, une coupe
-const rune = col => (x, y0, w, h, s) => { const on = (Math.abs(x - w / 2) < 1 && y0 > 2 && y0 < h - 3) || (Math.abs(Math.abs(x - w / 2) - 4) < .8 && y0 > h * .3 && y0 < h * .7) || (Math.abs(y0 - h / 2) < .8 && Math.abs(x - w / 2) < 5); return on ? [...mix(hex(col), [255, 255, 255], .2), 1] : [...mul(hex('#2b2d33'), .85 + .3 * vn(x / 3, y0 / 3, s)), 0]; };
-const slate = (x, y0, w, h, s) => [...mul(hex('#34363d'), .8 + .38 * vn(x / 4, y0 / 4, s) + .06 * h2(x, y0, s)), 0];
-put('boss_altar', 'Boss Altar', ['Found in the shrines of the Wasteland. Each one calls a single boss.', 'Set the summoning item of that boss on it.'], [
-  c(1, 0, 1, 14, 3, 14, slate), c(2.5, 3, 2.5, 11, 1, 11, M.dark), c(3.5, 4, 3.5, 9, 6, 9, slate, { faces: { north: rune('#ffb84a'), south: rune('#ffb84a'), east: rune('#ffb84a'), west: rune('#ffb84a') } }), c(2.5, 10, 2.5, 11, 1.4, 11, M.dark), c(1.5, 11.4, 1.5, 13, 1.6, 13, slate), c(4, 13, 4, 8, .5, 8, M.glow('#ffd9a0'), { light: 12 }),
-  ...[[1, 1], [12.4, 1], [1, 12.4], [12.4, 12.4]].flatMap(([x, z]) => [c(x, 11, z, 2.6, 4.6, 2.6, M.steel), c(x + .6, 15.4, z + .6, 1.4, 1.6, 1.4, M.copper)])], 401, { variants: Object.fromEntries([0, 1, 2, 3, 4, 5].map(i => [`boss=${i}`, m('boss_altar')])) }, false);
 
 // ------------------------------------------------------------------ la demi-sphere de beryllium : l'autre moitie de Rufus
 { const im = new Img(16, 16); for (let y0 = 0; y0 < 16; y0++) for (let x = 0; x < 16; x++) { const X = x - 7.5, Y = y0 - 9.5, r = Math.hypot(X, Y * 1.05); if (Y > .6 && Math.hypot(X, Y * 2.7) < 6.9) { const q = Math.hypot(X, (Y - .8) * 2.7); im.set(x, y0, [...(q < 2.4 ? mix([240, 253, 255], hex('#2ea8ff'), clamp(q / 3)) : q < 4.4 ? hex('#2b3038') : mul(hex('#c9ced6'), 1.08)), 255]); continue; } if (Y > .6 || r > 7.3) continue; const k = .72 + .5 * clamp((-X - Y) / 12 + .4) + .05 * h2(x, y0, 3); im.set(x, y0, [...(r > 6.5 ? hex('#3a3f48') : mul(hex('#a8afb9'), k)), 255]); } im.set(4, 5, [250, 252, 255, 255]); im.set(5, 4, [238, 242, 250, 255]); im.save(mc.abs(`${T}beryllium_half.png`)); BOARD.push(['beryllium_half', im]); }

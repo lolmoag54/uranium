@@ -1,7 +1,76 @@
 {
-  "parent": "uranium:custom/fiat_lux",
+  "parent": "item/generated",
   "textures": {
-    "layer0": "uranium:block/fiat_lux",
-    "particle": "uranium:item/fiat_lux"
+    "layer0": "uranium:item/fiat_lux"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        55
+      ],
+      "translation": [
+        0,
+        6.338,
+        0.088
+      ],
+      "scale": [
+        1.275,
+        1.275,
+        1.275
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -55
+      ],
+      "translation": [
+        0,
+        6.338,
+        0.088
+      ],
+      "scale": [
+        1.275,
+        1.275,
+        1.275
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        60
+      ],
+      "translation": [
+        1.13,
+        4.019,
+        0.911
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -60
+      ],
+      "translation": [
+        1.13,
+        4.019,
+        0.911
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    }
   }
 }

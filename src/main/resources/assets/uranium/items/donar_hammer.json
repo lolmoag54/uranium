@@ -1,6 +1,100 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "uranium:item/donar_hammer"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "uranium:item/donar_hammer"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "uranium:item/donar_hammer",
+      "model": {
+        "type": "uranium:boss_arm",
+        "mesh": "donar_hammer",
+        "parts": [
+          {
+            "id": "rotor",
+            "at": [
+              0,
+              0.91875,
+              0
+            ],
+            "axis": "x",
+            "spin": 210
+          },
+          {
+            "id": "arca",
+            "at": [
+              0,
+              0.91875,
+              0
+            ],
+            "axis": "u",
+            "flick": [
+              5,
+              0
+            ]
+          },
+          {
+            "id": "arcb",
+            "at": [
+              0,
+              0.91875,
+              0
+            ],
+            "axis": "u",
+            "flick": [
+              5,
+              2
+            ]
+          },
+          {
+            "id": "arcc",
+            "at": [
+              0,
+              0.91875,
+              0
+            ],
+            "axis": "u",
+            "flick": [
+              5,
+              3
+            ]
+          },
+          {
+            "id": "arcd",
+            "at": [
+              0,
+              0.91875,
+              0
+            ],
+            "axis": "u",
+            "flick": [
+              7,
+              1
+            ]
+          },
+          {
+            "id": "arce",
+            "at": [
+              0,
+              0.91875,
+              0
+            ],
+            "axis": "u",
+            "flick": [
+              7,
+              4
+            ]
+          }
+        ]
+      }
+    }
   }
 }

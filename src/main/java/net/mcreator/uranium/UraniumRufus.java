@@ -1151,7 +1151,7 @@ final class UraniumRufus extends UraniumBosses.Fight {
             if (plan != 0 && t > 8) { int m = plan; plan = 0; start(m); }
             else if (plan == 0 && waves.isEmpty() || shade > 260) { UraniumBosses.fx(l, UraniumBosses.IMPLODE, pos().add(0, 4, 0), 6, 0, 0, 14, 0x7A5AA8); b.discard(); return; }
         } else {
-            run();
+            cued(false);
             if (atk != 0 && t >= length(atk)) end(5);
         }
         hover();

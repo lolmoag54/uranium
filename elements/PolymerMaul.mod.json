@@ -3,12 +3,12 @@
   "_type": "tool",
   "definition": {
     "toolType": "Sword",
-    "renderType": 1,
+    "renderType": 0,
     "blockingRenderType": 0,
     "texture": "polymer_maul",
-    "customModelName": "polymer_maul:default",
+    "customModelName": "Normal",
     "blockingModelName": "Normal blocking",
-    "guiTexture": "polymer_maul",
+    "guiTexture": "",
     "name": "Bakel's Press-Maul",
     "rarity": "EPIC",
     "specialInformation": {
@@ -19,10 +19,10 @@
     "creativeTabs": [
       "CUSTOM:Bossescreativetab"
     ],
-    "efficiency": 47.0,
+    "efficiency": 47,
     "attackSpeed": 0.9,
     "enchantability": 78,
-    "damageVsEntity": 58.0,
+    "damageVsEntity": 58,
     "usageCount": 10600,
     "glowCondition": {
       "fixedValue": false

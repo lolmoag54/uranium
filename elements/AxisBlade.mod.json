@@ -3,12 +3,12 @@
   "_type": "tool",
   "definition": {
     "toolType": "Sword",
-    "renderType": 1,
+    "renderType": 0,
     "blockingRenderType": 0,
     "texture": "axis_blade",
-    "customModelName": "axis_blade:default",
+    "customModelName": "Normal",
     "blockingModelName": "Normal blocking",
-    "guiTexture": "axis_blade",
+    "guiTexture": "",
     "name": "Axis, the First Blade",
     "rarity": "EPIC",
     "specialInformation": {
@@ -20,10 +20,10 @@
     "creativeTabs": [
       "CUSTOM:Bossescreativetab"
     ],
-    "efficiency": 58.0,
+    "efficiency": 58,
     "attackSpeed": 1.6,
     "enchantability": 95,
-    "damageVsEntity": 52.0,
+    "damageVsEntity": 52,
     "usageCount": 13200,
     "glowCondition": {
       "fixedValue": false

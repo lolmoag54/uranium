@@ -125,9 +125,8 @@ final class UraniumBakel extends UraniumBosses.Fight {
     }
 
     void clear() {
-        for (Goo g : goo) g.end();
+        for (Goo g : goo) g.show(2, 9);
         goo.clear();
-        for (Glob g : globs) if (g.e != null) g.e.discard();
         globs.clear();
         for (Figure f : figures) f.end();
         figures.clear();
@@ -224,23 +223,21 @@ final class UraniumBakel extends UraniumBosses.Fight {
         final double r;
         int age;
         final int life;
-        Entity e;
         Goo(Vec3 p, double r, int life) {
             this.p = p;
             this.r = r;
             this.life = life;
-            e = EntityType.BLOCK_DISPLAY.create(l, EntitySpawnReason.TRIGGERED);
-            if (e != null) { show(0.1); l.addFreshEntity(e); }
+            show(0, (life - 9) % 10 + 11);
         }
-        void show(double k) { UraniumBosses.display(l, e, p.add(0, 0.02, 0), (two ? Blocks.MAGMA_BLOCK : Blocks.HONEY_BLOCK).defaultBlockState(), r * 1.7 * k, 0.10, r * 1.7 * k, 0, (p.x + p.z) % 3, 0, 6, true); }
-        void end() { if (e != null) e.discard(); }
+        /** Un dessin par tranche de dix ticks : le froid peut l'effacer avant la fin. part : 0 elle s'etale, 1 elle reste, 2 elle se retire. */
+        void show(int part, int dur) { UraniumBosses.fx(l, UraniumBossArt.POOL, p, r, part, 0, dur, color()); }
     }
 
     void puddle(Vec3 where, double r, int life) {
         Vec3 p = floor(where);
         if (home != null && p.subtract(home).horizontalDistance() > 26) return;
         for (Goo g : goo) if (g.p.distanceTo(p) < g.r * 0.6) { g.age = Math.min(g.age, 10); return; }
-        if (goo.size() > 22) { goo.get(0).end(); goo.remove(0); }
+        if (goo.size() > 22) goo.remove(0);
         goo.add(new Goo(p, r, life));
     }
 
@@ -248,11 +245,10 @@ final class UraniumBakel extends UraniumBosses.Fight {
         for (Iterator<Goo> it = goo.iterator(); it.hasNext(); ) {
             Goo g = it.next();
             g.age++;
-            if (g.age == 2 && g.e != null) g.show(1);
-            if (g.age == g.life - 8 && g.e != null) g.show(0.05);
+            if (g.age == g.life - 9) g.show(2, 9);
+            else if (g.age > 10 && g.age < g.life && (g.life - 9 - g.age) % 10 == 0) g.show(1, 11);
             boolean iced = vent >= 0 && g.p.subtract(spot(vent)).horizontalDistance() < 3.4;
-            if (g.age >= g.life || iced) { if (iced) UraniumBosses.parts(l, ParticleTypes.SNOWFLAKE, g.p.add(0, 0.3, 0), 12, g.r * 0.5, 0.03); g.end(); it.remove(); continue; }
-            if (g.age % 12 == 0) UraniumBosses.fx(l, UraniumBosses.CIRCLE, g.p, g.r, 0, 0, 13, color());
+            if (g.age >= g.life || iced) { if (iced) UraniumBosses.parts(l, ParticleTypes.SNOWFLAKE, g.p.add(0, 0.3, 0), 12, g.r * 0.5, 0.03); it.remove(); continue; }
             if (g.age % 9 == 0) UraniumBosses.parts(l, ParticleTypes.LAVA, g.p.add(0, 0.2, 0), 1, g.r * 0.4, 0);
             if (g.age < 8 || g.age % 10 != 0) continue;
             for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, new AABB(g.p, g.p).inflate(g.r, 1.2, g.r))) {
@@ -265,37 +261,23 @@ final class UraniumBakel extends UraniumBosses.Fight {
     }
 
     // ------------------------------------------------------------------ paquets de resine lances
-    static final class Glob { Vec3 a, b; int age, dur; double r, high; Entity e; }
+    static final class Glob { Vec3 b; int age, dur; double r; }
 
     void lob(Vec3 from, Vec3 where, int dur, double r) {
         Glob g = new Glob();
-        g.a = from;
         g.b = floor(where);
         g.dur = dur;
         g.r = r;
-        g.high = 2.5 + from.distanceTo(g.b) * 0.12;
-        g.e = EntityType.BLOCK_DISPLAY.create(l, EntitySpawnReason.TRIGGERED);
-        if (g.e != null) { ball(g, 0); l.addFreshEntity(g.e); }
+        UraniumBossArt.orb(l, from, g.b, 0.5, 2.5 + from.distanceTo(g.b) * 0.12, dur, color());
         globs.add(g);
         UraniumBosses.fx(l, UraniumBosses.CIRCLE, g.b, r, 0, 0, dur, two ? ROSE : WARN);
-    }
-
-    void ball(Glob g, double k) {
-        Vec3 p = new Vec3(Mth.lerp(k, g.a.x, g.b.x), Mth.lerp(k, g.a.y, g.b.y) + Math.sin(Math.PI * k) * g.high, Mth.lerp(k, g.a.z, g.b.z));
-        UraniumBosses.slide = 1;
-        UraniumBosses.middle = true;
-        UraniumBosses.display(l, g.e, p, (two ? Blocks.MAGMA_BLOCK : Blocks.HONEY_BLOCK).defaultBlockState(), 0.9, 0.9, 0.9, 0, k * 7, k * 9, 1, true);
-        UraniumBosses.middle = false;
-        UraniumBosses.slide = 0;
-        if (g.age % 2 == 0) UraniumBosses.parts(l, UraniumBosses.dust(color(), 1.5f), p, 3, 0.15, 0.01);
     }
 
     void tickGlobs() {
         for (Iterator<Glob> it = globs.iterator(); it.hasNext(); ) {
             Glob g = it.next();
             g.age++;
-            if (g.age < g.dur) { if (g.e != null) ball(g, g.age / (double) g.dur); continue; }
-            if (g.e != null) g.e.discard();
+            if (g.age < g.dur) continue;
             it.remove();
             if (atk == DEATH || atk == PHASE) continue;
             goopy(g.b, 0.8);
@@ -825,21 +807,14 @@ final class UraniumBakel extends UraniumBosses.Fight {
         e.setCancellationResult(InteractionResult.SUCCESS);
         if (!(e.getLevel() instanceof ServerLevel l)) return;
         e.getItemStack().hurtAndBreak(3, p, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
-        Vec3 c = p.position().add(UraniumBosses.dir(p.getYRot()).scale(2.4));
-        c = new Vec3(c.x, UraniumBosses.ground(l, c.x, p.getY(), c.z), c.z);
-        UraniumBosses.fx(l, UraniumBosses.RING, c, 0.5, 7, 0.9, 9, AMBER);
-        UraniumBosses.fx(l, UraniumBosses.PILLAR, c, 1.2, 5, 0, 10, AMBER);
-        UraniumBosses.fx(l, UraniumBosses.CIRCLE, c, 5.5, 0, 0, 60, AMBER);
-        UraniumBosses.fx(l, UraniumBosses.SHAKE, c, 0.7, 0, 0, 10, 0);
+        Vec3 at = p.position().add(UraniumBosses.dir(p.getYRot()).scale(2.4)), c = new Vec3(at.x, UraniumBosses.ground(l, at.x, p.getY(), at.z), at.z);
         UraniumBosses.rocks(l, c, 3, 12, 14, new java.util.Random());
         UraniumBosses.parts(l, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.HONEY_BLOCK.defaultBlockState()), c.add(0, 0.5, 0), 70, 1.8, 0.2);
-        UraniumBosses.sound(l, c, "item.mace.smash_ground_heavy", 1.8f, 0.6f);
-        UraniumBosses.sound(l, c, "block.honey_block.break", 2, 0.5f);
+        UraniumBossArt.with(UraniumBossArt.BAKEL, () -> UraniumBossArms.press(l, p, c));
         for (LivingEntity x : l.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(5.5, 2.5, 5.5))) {
             if (x == p || x instanceof Player || !x.isAlive() || x.position().subtract(c).horizontalDistance() > 5.8) continue;
-            Vec3 d = x.position().subtract(c).multiply(1, 0, 1);
-            d = d.lengthSqr() < 0.01 ? Vec3.ZERO : d.normalize();
-            UraniumBosses.hurt(l, p, x, 14, new Vec3(d.x * 0.5, 0.45, d.z * 0.5), 0);
+            Vec3 v = x.position().subtract(c).multiply(1, 0, 1), d = v.lengthSqr() < 0.01 ? Vec3.ZERO : v.normalize();
+            UraniumBossArt.with(UraniumBossArt.BAKEL, () -> { UraniumBosses.hurt(l, p, x, 14, new Vec3(d.x * 0.5, 0.45, d.z * 0.5), 0); UraniumBossArms.glue(l, x); });
             if (!UraniumBosses.isBoss(x)) x.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100, 3), p);
         }
     }

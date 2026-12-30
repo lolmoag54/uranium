@@ -73,8 +73,8 @@ public class UraniumShade {
 
     /** Un grand effet qui passe devant un boss s'allege : on doit toujours voir ce qu'il prepare. x, y, z : par rapport a la camera. */
     static float veil(float x, float y, float z, float size, net.minecraft.world.phys.Vec3 cam) {
-        if (size < 0.3f || WHO.isEmpty()) return 1;
-        double k = 1;
+        double k = Math.clamp((0.75 - size / Math.sqrt(x * x + y * y + z * z + 1e-4)) / 0.35, 0, 1); // collee a l'oeil, elle boucherait la vue
+        if (size < 0.3f || WHO.isEmpty()) return (float) k;
         for (int i = 0; i < WHO.size(); i++) {
             net.minecraft.world.phys.Vec3 b = WHO.get(i).subtract(cam);
             double far = b.length(), r = WIDE.get(i);

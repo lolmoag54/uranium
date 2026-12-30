@@ -402,6 +402,7 @@ public final class UraniumForgeClient {
         void trail(int atk) {
             UraniumBosses.Client.Seen s = UraniumBosses.Client.BOSSES.get(mob);
             if (s == null || !mob.isAlive()) return;
+            s.exact = true;
             for (int j = 0; j < 6; j++) {
                 double k = j / 6.0;
                 Vec3 pos = new Vec3(Mth.lerp(k, mob.xo, mob.getX()), Mth.lerp(k, mob.yo, mob.getY()), Mth.lerp(k, mob.zo, mob.getZ()));

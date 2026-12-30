@@ -202,7 +202,7 @@ const BOSS = {
   bakel: ['FFB03A', 'FF6AB0', 'goo', 'bubble', { 1: 'slam', 2: 'dash', 3: 'stun', 4: 'hurl', 5: 'summon', 6: 'slam', 7: 'whirl', 8: 'roar', 9: 'dash', 10: 'change', 11: 'stun', 12: 'arrive', 13: 'die', 14: 'charge', 15: 'nova', 16: 'summon' }],
 };
 for (const id in BOSS) {
-  const [c, d, t, u, atk] = BOSS[id], B = 'boss/' + id + '/';
+  const [, , t, u, atk] = BOSS[id], B = 'boss/' + id + '/', c = '@', d = '@+0.35'; // la couleur vient de la phase du boss (UraniumBosses.Client.tint)
   fx(B + 'aura1', Big([orbit(c, 1.2, 1.3, 40, t, .14), rise(c, 1.5, 1.2, 'glow', .07, .05)], 1.5));
   fx(B + 'aura2', Big([orbit(c, 2, 1.5, 40, t, .16), rise(d, 2, 1.4, u, .12, .06), L('wisp', { sh: 'ring', r: 1.4, ch: .6, l: 26, s: [.3, .6], c: d, a: .4, up: .03 })], 1.5));
   fx(B + 'aura3', Big([orbit(d, 3, 1.7, 36, t, .19), rise(c, 3, 1.6, u, .14, .08), L('bolt', { ch: .25, sh: 'ball', r: 1.2, l: 4, s: .9, c: [w(d, .7), d], roll: 1 }), L('ring', { ch: .12, l: 20, s: [.4, 2.4], c: d, m: 'floor', a: .5 })], 1.5));
@@ -210,6 +210,27 @@ for (const id in BOSS) {
   // la meme brique reprise plus tard dans le combat est plus chargee, avec une signature en plus
   const used = {}, SIGN = [() => [shafts(d, 9, 1.8, 1.8), orbit(d, 7, 1.9, 30, u, .2)], () => [arcs(c, 5, 1.5), L('ring', { n: 3, over: 9, l: 14, s: [.4, 3.6], c: d, m: 'floor', a: .6 })], () => [L(u, { n: 16, sh: 'helix', r: 1.5, up: .05, l: 36, s: [.24, .08], c: [w(d), d], sw: -.1, roll: 1 })], () => [L('rune', { n: 18, sh: 'sphere', r: 2, l: 30, s: [.12, .05], c: [w(c), c], pull: .01 }), wave(d, 4.4, 16)], () => [L('twinkle', { n: 14, sh: 'sphere', r: 2.4, l: 24, s: [.05, .4], c: ['FFFFFF', d] }), gather(c, 14, 4, 22, u, .16)], () => [L('shaft', { n: 1, l: 30, s: [2.4, 4], c: [w(d), d], a: .5, in: .2 }), arcs(d, 7, 1.8)]];
   for (const n of Object.keys(atk).map(Number).sort((a, b) => a - b)) { const alt = n % 2 ? [c, t] : [d, u], k = used[atk[n]] = (used[atk[n]] || 0) + 1; fx(B + 'atk' + n, Big([KIT[atk[n]](alt[0], alt[1]), k > 1 ? SIGN[(k - 2) % 6]() : null])); }
+}
+
+// ================================================================== style de chaque boss (UraniumBossArt) : ce que ses effets, et ceux de son arme, projettent
+// (n particules, v vitesse, o forme) => couches. « @ » : couleur de l'effet.
+const MATTER = {
+  vaelkor: (n, v, o) => [L('shard', { n, out: [v * .4, v], up: .14, g: 1, solid: 1, dull: 1, l: [18, 36], s: .1, c: ['4A4038', '1E1A18'], roll: 1, spin: .2, ...o }), L('goo', { n: n * .8, out: [v * .3, v], up: .16, g: 1, solid: 1, l: [14, 32], s: [.13, .05], c: ['@+0.7', '@'], ...o })],
+  donar: (n, v, o) => [L('spark', { n: n * 1.4, out: [v * .5, v * 1.3], up: .1, g: .6, solid: 1, l: [8, 20], s: [.1, .03], c: ['FFFFFF', '@'], m: 'streak', ...o }), L('bolt', { n: n * .35, out: [.02, v * .3], l: [2, 5], s: [.9, .6], c: ['FFFFFF', '@'], roll: 1, ...o })],
+  bakel: (n, v, o) => [L('goo', { n: n * 1.2, out: [v * .3, v], up: .18, g: 1, solid: 1, l: [18, 38], s: [.18, .07], c: ['@+0.5', '@-0.1'], ...o }), L('bubble', { n: n * .5, out: [.02, v * .4], up: .03, l: [20, 40], s: [.06, .2], c: ['FFFFFF', '@'], a: .7, ...o })],
+  orlogar: (n, v, o) => [L('gear', { n: n * .6, out: [v * .4, v], up: .14, g: .9, solid: 1, l: [22, 44], s: [.18, .14], c: ['F0D890', '8A6A2A'], roll: 1, spin: .25, ...o }), L('bit', { n, out: [v * .3, v], up: .05, l: [16, 34], s: [.07, .02], c: ['@+0.6', '@'], ...o }), L('dial', { n: n * .15, out: [.01, .04], up: .03, l: [18, 30], s: [.2, .6], c: '@', a: .7, ...o })],
+  vesper: (n, v, o) => [L('petal', { n: n * 1.2, out: [v * .3, v], up: .07, g: .08, wob: .014, l: [28, 60], s: [.15, .1], c: ['@+0.4', '@-0.25'], roll: 1, spin: .14, ...o }), L('smoke', { n: n * .3, out: [.02, v * .4], up: .02, l: [18, 34], s: [.2, .8], c: ['2A1030', '0E0412'], a: .5, dull: 1, roll: 1, ...o })],
+  rufus: (n, v, o) => [L('bit', { n: n * 1.4, out: [v * .4, v * 1.1], up: .04, l: [14, 34], s: [.09, .02], c: ['FFFFFF', '@'], drag: .9, ...o }), L('atom', { n: n * .15, out: [.02, .06], l: [18, 30], s: [.25, .7], c: ['@+0.6', '@'], a: .8, spin: .06, ...o }), L('hex', { n: n * .3, out: [v * .3, v * .7], l: [16, 30], s: [.2, .1], c: ['@+0.4', '@'], a: .7, roll: 1, ...o })],
+  uriel: (n, v, o) => [L('feather', { n: n * .8, out: [v * .3, v], up: .09, g: .05, wob: .012, l: [34, 70], s: [.2, .15], c: ['FFFFFF', '@+0.2'], roll: 1, spin: .06, ...o }), L('twinkle', { n, out: [v * .2, v * .8], up: .03, l: [14, 34], s: [.2, .03], c: ['FFFFFF', '@'], roll: 1, ...o })],
+  ylem: (n, v, o) => [L('twinkle', { n: n * 1.3, out: [v * .2, v], l: [20, 46], s: [.2, .02], c: ['FFFFFF', '@'], roll: 1, drag: .93, ...o }), L('comet', { n: n * .5, out: [v * .5, v * 1.2], l: [12, 26], s: [.34, .1], c: ['@+0.5', '@-0.4'], m: 'streak', ...o })],
+};
+for (const id in MATTER) {
+  const m = MATTER[id], A = 'art/' + id + '_';
+  fx(A + 'hit', m(9, .32, {}), L('slash', { l: 5, s: [.6, 1.2], c: [w('@', .8), '@'], roll: 1 }));
+  fx(A + 'ring', m(16, .42, { sh: 'ring', r: .7 }));
+  fx(A + 'rise', m(7, .10, { sh: 'ring', r: .8, up: [.12, .34] }));
+  fx(A + 'burst', m(22, .55, { sh: 'sphere', r: .4 }));
+  fx(A + 'cut', m(6, .16, { sh: 'arc', r: 1.6 }));
 }
 
 // ================================================================== mini-boss et creatures : presence, coup recu, mort

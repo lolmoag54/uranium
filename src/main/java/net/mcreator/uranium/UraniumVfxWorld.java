@@ -183,7 +183,7 @@ public final class UraniumVfxWorld {
             if (swing) {
                 String[] w = UraniumArsenal.style(x.getMainHandItem());
                 boolean mine = x == m.player && m.options.getCameraType().isFirstPerson();
-                if (w != null) {
+                if (!UraniumBossArms.Client.swing(x, mine) && w != null) {
                     Vec3 f = x.getLookAngle(), at = w[1].equals("smash") && !mine ? x.position().add(f.multiply(1.4, 0, 1.4)).add(0, 0.1, 0) : x.getEyePosition().add(f.scale(mine ? 2.1 : 1.2)).add(0, -0.35, 0);
                     if (!mine || !w[1].equals("smash")) run("melee/" + w[0] + "/" + w[1], at, f, mine ? 0.8 : 1, 0xFFFFFF);
                 }
@@ -202,10 +202,10 @@ public final class UraniumVfxWorld {
             boolean boss = UraniumBosses.isBoss(x);
             if (boss) {
                 double k = Mth.clamp(h / 3.6, 0.8, 2.6);
-                int a = UraniumBosses.attack(x), p = UraniumBosses.phase(x);
-                if (a != s.attack) { s.attack = a; if (a > 0 && !first) run("boss/" + id + "/atk" + a, a == UraniumBosses.fightDeath(x) ? c : x.position().add(0, h * 0.3, 0), x.getLookAngle(), k, 0xFFFFFF); }
-                if (hit) run("boss/" + id + "/hurt", c.add(R.nextGaussian() * x.getBbWidth() * 0.3, R.nextGaussian() * h * 0.2, R.nextGaussian() * x.getBbWidth() * 0.3), Vec3.ZERO, k, 0xFFFFFF);
-                if (x.isAlive() && (x.tickCount + x.getId()) % 6 == 0) run("boss/" + id + "/aura" + Mth.clamp(id.equals("ylem") ? 1 + p / 3 : p, 1, 3), x.position().add(0, h * 0.25, 0), Vec3.ZERO, k, 0xFFFFFF);
+                int a = UraniumBosses.attack(x), p = UraniumBosses.phase(x), c0 = UraniumBosses.Client.tint((net.minecraft.world.entity.Mob) x);
+                if (a != s.attack) { s.attack = a; if (a > 0 && !first) run("boss/" + id + "/atk" + a, a == UraniumBosses.fightDeath(x) ? c : x.position().add(0, h * 0.3, 0), x.getLookAngle(), k, c0); }
+                if (hit) run("boss/" + id + "/hurt", c.add(R.nextGaussian() * x.getBbWidth() * 0.3, R.nextGaussian() * h * 0.2, R.nextGaussian() * x.getBbWidth() * 0.3), Vec3.ZERO, k, c0);
+                if (x.isAlive() && (x.tickCount + x.getId()) % 6 == 0) run("boss/" + id + "/aura" + Mth.clamp(id.equals("ylem") ? 1 + p / 3 : p, 1, 3), x.position().add(0, h * 0.25, 0), Vec3.ZERO, k, c0);
                 return;
             }
             double k = Mth.clamp(Math.max(h / 1.6, x.getBbWidth() / 1.2), 0.45, 2.2);

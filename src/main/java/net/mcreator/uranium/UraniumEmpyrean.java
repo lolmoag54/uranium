@@ -234,7 +234,9 @@ public final class UraniumEmpyrean {
         return null;
     }
 
-    static void depart(ServerLevel l, Vec3 c) {
+    static void depart(ServerLevel l, Vec3 c) { UraniumBossArt.with(UraniumBossArt.URIEL, () -> leave(l, c)); }
+
+    private static void leave(ServerLevel l, Vec3 c) {
         UraniumBosses.fx(l, UraniumBosses.CIRCLE, c.add(0, 0.05, 0), 6, 0, 0, 70, GOLD);
         UraniumBosses.fx(l, UraniumBosses.IMPLODE, c.add(0, 2, 0), 9, 0, 0, 66, GOLD);
         UraniumBosses.fx(l, UraniumBosses.RAYS, c.add(0, 2.4, 0), 5, 0, 0, 70, 0xFFF3D0);
@@ -328,7 +330,7 @@ public final class UraniumEmpyrean {
             p.swing(InteractionHand.MAIN_HAND);
             if (!(p.level() instanceof ServerLevel l)) return;
             s.hurtAndBreak(big ? 4 : 1, p, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
-            if (big) judgment(l, p); else crescent(l, p);
+            UraniumBossArt.with(UraniumBossArt.URIEL, () -> { if (big) judgment(l, p); else crescent(l, p); });
         }
     }
 
@@ -356,14 +358,12 @@ public final class UraniumEmpyrean {
     static void crescent(ServerLevel l, Player p) {
         Vec3 d = p.getLookAngle(), from = p.getEyePosition().add(0, -0.3, 0);
         java.util.Set<Entity> done = new java.util.HashSet<>();
-        UraniumBosses.sound(l, p.position(), "entity.player.attack.sweep", 1.4f, 0.7f);
-        UraniumBosses.sound(l, p.position(), "block.amethyst_block.resonate", 1.4f, 1.5f);
+        UraniumBossArms.daylight(l, p, from, d, 9, 1.9);
         for (int i = 0; i < 9; i++) {
             int k = i;
             UraniumBosses.later(1 + i, () -> {
                 Vec3 c = from.add(d.scale(1.5 + k * 1.9));
-                Vec3 side = d.cross(new Vec3(0, 1, 0)).normalize(), a = c.add(side.scale(1.9)), b = c.subtract(side.scale(1.9)), v = b.subtract(a);
-                UraniumBosses.fx(l, UraniumBosses.BEAM, a, v.x, v.y, v.z, 14 << 8 | 5, 0xFFE9A8);
+                Vec3 side = d.cross(new Vec3(0, 1, 0)).normalize(), a = c.add(side.scale(1.9)), b = c.subtract(side.scale(1.9));
                 for (LivingEntity t : foes(l, p, new AABB(a, b).inflate(1.1))) if (done.add(t)) UraniumBosses.hurt(l, p, t, 9, new Vec3(d.x * 0.5, 0.15, d.z * 0.5), 0);
             });
         }
@@ -373,7 +373,7 @@ public final class UraniumEmpyrean {
     static void judgment(ServerLevel l, Player p) {
         Vec3 eye = p.getEyePosition(), to = eye.add(p.getLookAngle().scale(30));
         Vec3 c = l.clip(new net.minecraft.world.level.ClipContext(eye, to, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getLocation();
-        UraniumBosses.sound(l, p.position(), "block.bell.use", 3, 0.6f);
+        UraniumBossArms.sun(l, p, c);
         for (int i = 0; i < 5; i++) {
             double a = Math.PI * 2 * i / 4;
             Vec3 q = i == 4 ? c : c.add(Math.cos(a) * 3.4, 0, Math.sin(a) * 3.4), g = new Vec3(q.x, UraniumBosses.ground(l, q.x, q.y, q.z), q.z);
@@ -382,6 +382,8 @@ public final class UraniumEmpyrean {
             UraniumBosses.later(at, () -> {
                 UraniumBosses.fx(l, UraniumBosses.PILLAR, g, 1.7, 22, 0, 12, 0xFFF3D0);
                 UraniumBosses.fx(l, UraniumBosses.SHAKE, g, 0.3, 0, 0, 8, 0);
+                UraniumBosses.fx(l, UraniumBosses.RING, g, 0.4, 3.4, 0.8, 9, 0xFFE9A8);
+                UraniumBossArt.scar(l, g, 2, 60, 0xFFE9A8);
                 UraniumBosses.sound(l, g, "entity.lightning_bolt.impact", 1.5f, 1.3f);
                 for (LivingEntity t : foes(l, p, new AABB(g.x - 2.2, g.y - 1, g.z - 2.2, g.x + 2.2, g.y + 6, g.z + 2.2))) UraniumBosses.hurt(l, p, t, 12, new Vec3(0, 0.5, 0), 0);
             });

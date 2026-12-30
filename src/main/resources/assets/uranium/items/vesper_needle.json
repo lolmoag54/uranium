@@ -1,6 +1,73 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "uranium:item/vesper_needle"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "uranium:item/vesper_needle"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "uranium:item/vesper_needle",
+      "model": {
+        "type": "uranium:boss_arm",
+        "mesh": "vesper_needle",
+        "parts": [
+          {
+            "id": "thread",
+            "at": [
+              0,
+              0,
+              0
+            ],
+            "axis": "u",
+            "spin": 150
+          },
+          {
+            "id": "petala",
+            "at": [
+              0,
+              0.59375,
+              0
+            ],
+            "axis": "u",
+            "spin": 55,
+            "bob": 1.1,
+            "rate": 1.3
+          },
+          {
+            "id": "petalb",
+            "at": [
+              0,
+              0.78125,
+              0
+            ],
+            "axis": "u",
+            "spin": -42,
+            "bob": 0.9,
+            "rate": 1.1,
+            "phase": 2
+          },
+          {
+            "id": "petalc",
+            "at": [
+              0,
+              0.96875,
+              0
+            ],
+            "axis": "u",
+            "spin": 64,
+            "bob": 0.8,
+            "rate": 1.6,
+            "phase": 4
+          }
+        ]
+      }
+    }
   }
 }

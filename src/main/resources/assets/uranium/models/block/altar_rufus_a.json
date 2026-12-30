@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/altar_rufus_a",
+  "textures": {
+    "0": "uranium:block/altar_rufus_a",
+    "all": "uranium:block/altar_rufus_a",
+    "particle": "uranium:block/altar_rufus_a"
+  }
+}

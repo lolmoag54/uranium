@@ -1,0 +1,15 @@
+{
+  "parent": "uranium:block/altar_donar",
+  "transform": {
+    "origin": [
+      0.5,
+      0,
+      0.5
+    ],
+    "scale": [
+      1.6,
+      1.6,
+      1.6
+    ]
+  }
+}

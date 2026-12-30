@@ -765,11 +765,7 @@ final class UraniumOrlogar extends UraniumBosses.Fight {
         if (!(e.getLevel() instanceof ServerLevel l)) return;
         e.getItemStack().hurtAndBreak(4, p, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
         Vec3 c = p.position();
-        UraniumBosses.fx(l, UraniumBosses.SPHERE, c.add(0, 1, 0), 0.5, STOP_RANGE, 0, 12, RADIUM);
-        UraniumBosses.fx(l, UraniumBosses.CIRCLE, c.add(0, 0.05, 0), STOP_RANGE, 0, 0, STOP_TICKS, RADIUM);
-        UraniumBosses.fx(l, UraniumBosses.SHAKE, c, 0.3, 0, 0, 8, 0);
-        UraniumBosses.sound(l, c, "block.bell.use", 1.5f, 0.6f);
-        UraniumBosses.sound(l, c, "block.beacon.deactivate", 1.5f, 1.5f);
+        UraniumBossArt.with(UraniumBossArt.ORLOGAR, () -> UraniumBossArms.stop(l, p, STOP_RANGE, STOP_TICKS));
         for (Mob m : l.getEntitiesOfClass(Mob.class, new AABB(c, c).inflate(STOP_RANGE))) {
             if (!m.isAlive() || m.distanceToSqr(p) > STOP_RANGE * STOP_RANGE || m.isVehicle()) continue;
             if (m instanceof net.minecraft.world.entity.TamableAnimal a && a.isTame()) continue;
@@ -783,6 +779,7 @@ final class UraniumOrlogar extends UraniumBosses.Fight {
             }
             m.setDeltaMovement(Vec3.ZERO);
             FROZEN.put(m, new Frozen(l.getGameTime() + STOP_TICKS, p));
+            UraniumBossArt.with(UraniumBossArt.ORLOGAR, () -> UraniumBossArms.frozen(l, m, STOP_TICKS));
         }
     }
 
@@ -794,10 +791,11 @@ final class UraniumOrlogar extends UraniumBosses.Fight {
         if (!m.isAlive() || l.getGameTime() >= f.until) {
             FROZEN.remove(m);
             if (!m.isAlive()) return;
-            UraniumBosses.fx(l, UraniumBosses.RAYS, m.position().add(0, m.getBbHeight() * 0.5, 0), 1.6, 0, 0, 7, RADIUM);
-            UraniumBosses.sound(l, m.position(), "block.note_block.bell", 1, 1.4f);
             m.invulnerableTime = 0;
-            if (f.by.isAlive() && f.by.level() == l) UraniumBosses.hurt(l, f.by, m, 8, Vec3.ZERO, 0); // le temps la rattrape
+            UraniumBossArt.with(UraniumBossArt.ORLOGAR, () -> {
+                UraniumBossArms.thaw(l, m);
+                if (f.by.isAlive() && f.by.level() == l) UraniumBosses.hurt(l, f.by, m, 8, Vec3.ZERO, 0); // le temps la rattrape
+            });
             return;
         }
         if (m.invulnerableTime > 0) m.invulnerableTime--; // on peut la frapper normalement

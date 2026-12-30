@@ -3,10 +3,10 @@
   "_type": "tool",
   "definition": {
     "toolType": "Sword",
-    "renderType": 1,
+    "renderType": 0,
     "blockingRenderType": 0,
     "texture": "donar_hammer",
-    "customModelName": "donar_hammer:default",
+    "customModelName": "Normal",
     "blockingModelName": "Normal blocking",
     "guiTexture": "",
     "name": "Donar's Hammer",
@@ -19,10 +19,10 @@
     "creativeTabs": [
       "CUSTOM:Bossescreativetab"
     ],
-    "efficiency": 45.0,
-    "attackSpeed": 1.0,
+    "efficiency": 45,
+    "attackSpeed": 1,
     "enchantability": 75,
-    "damageVsEntity": 48.0,
+    "damageVsEntity": 48,
     "usageCount": 10200,
     "glowCondition": {
       "fixedValue": false

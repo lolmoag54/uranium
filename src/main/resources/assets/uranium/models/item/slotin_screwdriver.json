@@ -1,7 +1,76 @@
 {
-  "parent": "uranium:custom/slotin_screwdriver",
+  "parent": "item/generated",
   "textures": {
-    "layer0": "uranium:block/slotin_screwdriver",
-    "particle": "uranium:item/slotin_screwdriver"
+    "layer0": "uranium:item/slotin_screwdriver"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        55
+      ],
+      "translation": [
+        0,
+        6.499,
+        0.059
+      ],
+      "scale": [
+        1.105,
+        1.105,
+        1.105
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -55
+      ],
+      "translation": [
+        0,
+        6.499,
+        0.059
+      ],
+      "scale": [
+        1.105,
+        1.105,
+        1.105
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        60
+      ],
+      "translation": [
+        1.13,
+        4.443,
+        0.797
+      ],
+      "scale": [
+        0.782,
+        0.782,
+        0.782
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -60
+      ],
+      "translation": [
+        1.13,
+        4.443,
+        0.797
+      ],
+      "scale": [
+        0.782,
+        0.782,
+        0.782
+      ]
+    }
   }
 }

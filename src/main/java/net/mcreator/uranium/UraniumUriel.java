@@ -170,7 +170,7 @@ final class UraniumUriel extends UraniumBosses.Fight {
         if (lonely > 140 && !film(atk)) { giveUp(); return; }
         if (atk == 0) prowl();
         else {
-            run();
+            cued(false);
             if (atk != 0 && t >= length(atk)) finishAttack();
         }
         if (!film(atk)) keep();

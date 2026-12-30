@@ -1,6 +1,96 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "uranium:item/minute_hand"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "uranium:item/minute_hand"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "uranium:item/minute_hand",
+      "model": {
+        "type": "uranium:boss_arm",
+        "mesh": "minute_hand",
+        "parts": [
+          {
+            "id": "gear",
+            "at": [
+              0,
+              0.3875,
+              0
+            ],
+            "axis": "x",
+            "tick": 15
+          },
+          {
+            "id": "gearb",
+            "at": [
+              -0.25,
+              0.3375,
+              0
+            ],
+            "axis": "x",
+            "tick": -30
+          },
+          {
+            "id": "gearc",
+            "at": [
+              0.25,
+              0.3375,
+              0
+            ],
+            "axis": "x",
+            "tick": -30
+          },
+          {
+            "id": "hour",
+            "at": [
+              0,
+              0.3875,
+              0
+            ],
+            "axis": "x",
+            "tick": 1
+          },
+          {
+            "id": "minute",
+            "at": [
+              0,
+              0.3875,
+              0
+            ],
+            "axis": "x",
+            "tick": 12
+          },
+          {
+            "id": "escape",
+            "at": [
+              0,
+              0.85625,
+              0
+            ],
+            "axis": "x",
+            "tick": 45
+          },
+          {
+            "id": "bell",
+            "at": [
+              0,
+              -0.16875,
+              0
+            ],
+            "axis": "x",
+            "swing": 13,
+            "rate": 3.14159
+          }
+        ]
+      }
+    }
   }
 }
