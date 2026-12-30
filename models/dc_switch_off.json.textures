@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "dc_switch_off",
+        "particle": "dc_switch_off"
+      }
+    }
+  }
+}

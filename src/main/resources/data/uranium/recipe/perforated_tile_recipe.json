@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PgP",
+    "S S",
+    "SkS"
+  ],
+  "key": {
+    "P": "uranium:steel_plate",
+    "g": "minecraft:glass_pane",
+    "S": "uranium:steel",
+    "k": "uranium:storage_cable"
+  },
+  "result": {
+    "id": "uranium:perforated_tile",
+    "count": 4
+  }
+}

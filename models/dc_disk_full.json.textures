@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "dc_disk_full",
+        "particle": "dc_disk_full"
+      }
+    }
+  }
+}

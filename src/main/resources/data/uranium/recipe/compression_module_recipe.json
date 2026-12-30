@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "POP",
+    "XhX",
+    "dcd"
+  ],
+  "key": {
+    "P": "uranium:steel_plate",
+    "O": "uranium:poloniumingot",
+    "X": "uranium:prossesor",
+    "h": "uranium:heat_sink",
+    "d": "uranium:dram",
+    "c": "uranium:circuit_board"
+  },
+  "result": {
+    "id": "uranium:compression_module",
+    "count": 1
+  }
+}

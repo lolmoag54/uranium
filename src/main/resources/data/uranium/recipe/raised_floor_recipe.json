@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "S S",
+    "SkS"
+  ],
+  "key": {
+    "P": "uranium:steel_plate",
+    "S": "uranium:steel",
+    "k": "uranium:storage_cable"
+  },
+  "result": {
+    "id": "uranium:raised_floor",
+    "count": 8
+  }
+}

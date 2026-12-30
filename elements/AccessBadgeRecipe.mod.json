@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 2,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:Plasticsheet"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:Plasticsheet",
+      "CUSTOM:Plasticsheet",
+      "CUSTOM:Plasticsheet",
+      "CUSTOM:Plasticsheet",
+      "CUSTOM:CircuitBoard",
+      "CUSTOM:Plasticsheet",
+      "",
+      "",
+      ""
+    ],
+    "recipeReturnStack": "CUSTOM:AccessBadge",
+    "name": "access_badge_recipe",
+    "namespace": "mod"
+  }
+}

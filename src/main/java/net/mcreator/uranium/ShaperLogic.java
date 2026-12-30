@@ -275,6 +275,13 @@ public final class ShaperLogic {
         add(list, "uranium:climate_panel", 1, 160, 1, "AgggA", "AgXgA", "AiziA", "AcCcA", "AAfAA");
         add(list, "uranium:climate_remote", 1, 160, 1, ".....", ".gXg.", ".pip.", ".pRp.", ".....");
         add(list, "uranium:server_rack", 1, 160, 1, "AiiiA", "AuXuA", "AdmdA", "AxsxA", "ACfCA");
+        // 2026-12-30 : datacenter (tools/atelier/datacenter.js)
+        add(list, "uranium:server_cabinet", 1, 160, 1, "AagaA", "aizia", "gcfcg", "aizia", "AasaA");
+        add(list, "uranium:power_distribution_unit", 1, 160, 1, "AaoaA", "anona", "aofoa", "anzna", "AaaaA");
+        add(list, "uranium:ops_console", 1, 160, 1, "agggg", "agXga", "aizia", "accca", "aafaa");
+        add(list, "uranium:tape_library", 1, 400, 1, "awgwa", "gxyxg", "azfza", "gxuxg", "aacaa");
+        add(list, "uranium:datacenter_link", 1, 400, 1, "awewa", "ezuze", "wcfcw", "aizia", "aaoaa");
+        add(list, "uranium:backup_generator", 1, 160, 1, "aaaaa", "axoxa", "akFka", "anzna", "AAfAA");
         // 2026-12-29 : grande climatisation, et coeurs des ateliers (UraniumWorkshops)
         add(list, "uranium:climate_ceiling_unit", 1, 200, 1, "AsgsA", "oxoxo", "AsCsA", "aizia", "AAfAA");
         add(list, "uranium:scroll_compressor", 1, 96, 1, "aaaaa", "aoxoa", "asksa", "aoxoa", "aaaaa");

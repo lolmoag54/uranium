@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "dc_disk_off",
+        "particle": "dc_disk_off"
+      }
+    }
+  }
+}

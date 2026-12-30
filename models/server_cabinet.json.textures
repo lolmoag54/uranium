@@ -1,0 +1,18 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "server_cabinet",
+        "particle": "server_cabinet"
+      }
+    },
+    "on": {
+      "name": "on",
+      "map": {
+        "0": "server_cabinet_on",
+        "particle": "server_cabinet_on"
+      }
+    }
+  }
+}

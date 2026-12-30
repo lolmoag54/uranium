@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,formed=true": {
+      "model": "uranium:block/power_distribution_unit_0"
+    },
+    "facing=north,formed=false": {
+      "model": "uranium:block/power_distribution_unit"
+    },
+    "facing=east,formed=true": {
+      "model": "uranium:block/power_distribution_unit_0",
+      "y": 90
+    },
+    "facing=east,formed=false": {
+      "model": "uranium:block/power_distribution_unit",
+      "y": 90
+    },
+    "facing=south,formed=true": {
+      "model": "uranium:block/power_distribution_unit_0",
+      "y": 180
+    },
+    "facing=south,formed=false": {
+      "model": "uranium:block/power_distribution_unit",
+      "y": 180
+    },
+    "facing=west,formed=true": {
+      "model": "uranium:block/power_distribution_unit_0",
+      "y": 270
+    },
+    "facing=west,formed=false": {
+      "model": "uranium:block/power_distribution_unit",
+      "y": 270
+    }
+  }
+}

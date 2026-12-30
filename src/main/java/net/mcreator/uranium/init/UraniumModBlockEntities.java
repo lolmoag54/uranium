@@ -137,6 +137,12 @@ public class UraniumModBlockEntities {
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OilGeneratorBlockEntity>> OIL_GENERATOR = register("oil_generator", UraniumModBlocks.OIL_GENERATOR, OilGeneratorBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EnergyCoreBlockEntity>> ENERGY_CORE = register("energy_core", UraniumModBlocks.ENERGY_CORE, EnergyCoreBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LowVoltageCableBlockEntity>> LOW_VOLTAGE_CABLE = register("low_voltage_cable", UraniumModBlocks.LOW_VOLTAGE_CABLE, LowVoltageCableBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ServerCabinetBlockEntity>> SERVER_CABINET = register("server_cabinet", UraniumModBlocks.SERVER_CABINET, ServerCabinetBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PowerDistributionUnitBlockEntity>> POWER_DISTRIBUTION_UNIT = register("power_distribution_unit", UraniumModBlocks.POWER_DISTRIBUTION_UNIT, PowerDistributionUnitBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OpsConsoleBlockEntity>> OPS_CONSOLE = register("ops_console", UraniumModBlocks.OPS_CONSOLE, OpsConsoleBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TapeLibraryBlockEntity>> TAPE_LIBRARY = register("tape_library", UraniumModBlocks.TAPE_LIBRARY, TapeLibraryBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DatacenterLinkBlockEntity>> DATACENTER_LINK = register("datacenter_link", UraniumModBlocks.DATACENTER_LINK, DatacenterLinkBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BackupGeneratorBlockEntity>> BACKUP_GENERATOR = register("backup_generator", UraniumModBlocks.BACKUP_GENERATOR, BackupGeneratorBlockEntity::new);
 
 	// Start of user code block custom block entities
 	// End of user code block custom block entities
@@ -311,5 +317,11 @@ public class UraniumModBlockEntities {
 		event.registerBlockEntity(Capabilities.Item.BLOCK, ENERGY_CORE.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, LOW_VOLTAGE_CABLE.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Energy.BLOCK, LOW_VOLTAGE_CABLE.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
+		event.registerBlockEntity(Capabilities.Item.BLOCK, SERVER_CABINET.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, POWER_DISTRIBUTION_UNIT.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, OPS_CONSOLE.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, TAPE_LIBRARY.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, DATACENTER_LINK.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, BACKUP_GENERATOR.get(), WorldlyContainerWrapper::new);
 	}
 }

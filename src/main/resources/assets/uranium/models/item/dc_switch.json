@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/dc_switch",
+  "textures": {
+    "0": "uranium:block/dc_switch",
+    "particle": "uranium:block/dc_switch"
+  }
+}

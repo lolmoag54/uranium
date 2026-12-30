@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/dc_raid",
+  "textures": {
+    "0": "uranium:block/dc_raid",
+    "particle": "uranium:item/raid_controller"
+  }
+}

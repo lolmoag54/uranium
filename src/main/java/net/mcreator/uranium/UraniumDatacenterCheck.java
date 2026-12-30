@@ -1,0 +1,144 @@
+package net.mcreator.uranium;
+
+import java.util.List;
+import java.util.UUID;
+import com.mojang.authlib.GameProfile;
+import net.mcreator.uranium.UraniumStorage.CellSpec;
+import net.mcreator.uranium.UraniumStorage.Key;
+import net.mcreator.uranium.UraniumStorage.Network;
+import net.mcreator.uranium.UraniumStorage.Networks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+/**
+ * Controle automatique du datacenter : ne fait rien sans la variable d'environnement URANIUM_DC_CHECK.
+ * A lancer sur un monde jetable : URANIUM_DC_CHECK=1 ./gradlew runServer ; il batit deux sites dans le ciel, verifie, ecrit « DC CHECK » dans le journal et arrete le serveur.
+ */
+@EventBusSubscriber(modid = "uranium")
+public final class UraniumDatacenterCheck {
+    private UraniumDatacenterCheck() {}
+    private static final boolean RUN = System.getenv("URANIUM_DC_CHECK") != null;
+    private static final BlockPos A = new BlockPos(8, 200, 8), B = new BlockPos(1000, 200, 8);
+    private static Key STONE; // cree au premier tick : les objets ne sont pas prets au chargement du mod
+    private static int time, bad;
+
+    private static void is(String what, Object got, Object want) {
+        boolean ok = want.equals(got);
+        if (!ok) bad++;
+        UraniumMod.LOGGER.info("DC CHECK {} {}: {}{}", ok ? "ok  " : "FAIL", what, got, ok ? "" : ", expected " + want);
+    }
+
+    private static void put(ServerLevel l, BlockPos p, String id) { l.setBlock(p, UraniumReactor.block(id).defaultBlockState(), 3); }
+    private static ItemStack thing(String id) { return new ItemStack(UraniumReactor.item(id)); }
+    private static long stock(ServerLevel l, BlockPos p) { return Networks.get(l, p).contents().getOrDefault(STONE, 0L); }
+
+    private static void site(ServerLevel l, BlockPos o) {
+        for (int x = 0; x < 9; x++) { l.setChunkForced(o.getX() + x >> 4, o.getZ() >> 4, true); put(l, o.offset(x, -1, 0), "raised_floor"); }
+        String[] row = {"storage_controller", "server_cabinet", "power_distribution_unit", "ops_console", "tape_library", "datacenter_link", "storage_terminal", "backup_generator"};
+        for (int x = 0; x < row.length; x++) put(l, o.offset(x, 0, 0), row[x]);
+        put(l, o.offset(8, 0, 0), "badge_door");
+        put(l, o.offset(8, 1, 0), "badge_door");
+        Container c = (Container) l.getBlockEntity(o.east());
+        String[] in = {"item_cell_1k", "item_cell_1k", "item_cell_1k", "raid_controller", "compression_module", "ups_module", "switch_module"};
+        for (int i = 0; i < in.length; i++) c.setItem(i, thing(in[i]));
+        ((Container) l.getBlockEntity(o.east(4))).setItem(0, thing("tape_cartridge"));
+        UraniumDatacenter.push(l, o, 100_000);
+        UraniumDatacenter.push(l, o.east(2), 400_000);
+    }
+
+    @SubscribeEvent
+    public static void tick(ServerTickEvent.Post e) {
+        if (!RUN) return;
+        ServerLevel l = e.getServer().overworld();
+        time++;
+        if (time == 20) { STONE = new Key(new ItemStack(Items.COBBLESTONE)); l.getChunk(A); l.getChunk(B); site(l, A); site(l, B); }
+        if (time == 100) try { first(l); } catch (Exception x) { bad++; UraniumMod.LOGGER.error("DC CHECK FAIL", x); }
+        if (time == 180) try { second(l); } catch (Exception x) { bad++; UraniumMod.LOGGER.error("DC CHECK FAIL", x); }
+        if (time == 280) {
+            is("generator refills the PDU", UraniumDatacenter.fe(l, A.east(2)) > 1000, true);
+            UraniumMod.LOGGER.info("DC CHECK finished, {} failure(s)", bad);
+            e.getServer().halt(false);
+        }
+    }
+
+    private static void first(ServerLevel l) {
+        BlockEntity be = l.getBlockEntity(A.east());
+        Container c = (Container) be;
+        Network n = Networks.get(l, A);
+        is("network online", n.online(), true);
+        is("cabinet lit by the PDU", UraniumDatacenter.on(be), true);
+        is("UPS charged", UraniumDatacenter.fe(l, A.east()) > 90_000, true);
+        is("capacity, RAID and compression", n.totals()[1], 3 * (long) (1024 * 0.75 * 1.5));
+        is("bus budget with a switch", UraniumDatacenter.budget(n, A), 32);
+        is("insert", n.insert(STONE, 5000, false), 5000L);
+        is("stored on disk 1", CellSpec.data(c.getItem(0)).items().size(), 1);
+        UraniumDatacenter.fail(l, A.east(), be, 0, "check");
+        is("RAID hides one failure", stock(l, A), 5000L);
+        c.setItem(3, ItemStack.EMPTY);
+        is("offline without RAID", stock(l, A), 0L);
+        c.setItem(3, thing("raid_controller"));
+        for (int i = 0; i < UraniumDatacenter.REBUILD; i++) UraniumDatacenter.rebuild(l, A.east(), be, n);
+        is("rebuilt, nothing lost", stock(l, A), 5000L);
+        is("old disk empty, still failed", UraniumDatacenter.blank(c.getItem(0)) && UraniumDatacenter.failed(c.getItem(0)), true);
+        UraniumDatacenter.mark(c.getItem(0), false);
+        is("repaired disk is like new", ItemStack.isSameItemSameComponents(c.getItem(0), thing("item_cell_1k")), true);
+        BlockEntity lib = l.getBlockEntity(A.east(4));
+        is("archive", UraniumDatacenter.archive(n, lib, STONE, 3000), 3000L);
+        is("disks after archive", stock(l, A), 2000L);
+        is("recall", UraniumDatacenter.recall(n, lib, STONE, 512), 512L);
+        is("disks and tape", stock(l, A) + UraniumDatacenter.archived(n).get(STONE), 5000L);
+
+        FakePlayer p = new FakePlayer(l, new GameProfile(UUID.fromString("00000000-0000-0000-0000-00000000dc01"), "DcCheck"));
+        CompoundTag conf = UraniumDatacenter.edit(n);
+        conf.putBoolean("locked", true);
+        long[] got = new long[1];
+        for (int lv = 0; lv <= 3; lv++) {
+            UraniumDatacenter.grant(conf, p.getUUID().toString(), "DcCheck", lv);
+            UraniumDatacenter.as(p, () -> got[0] = n.extract(STONE, 10, false));
+            is("take at level " + lv, got[0], lv >= 3 ? 10L : 0L);
+            UraniumDatacenter.as(p, () -> got[0] = n.insert(STONE, 10, false));
+            is("store at level " + lv, got[0], lv >= 2 ? 10L : 0L);
+        }
+        is("buses are not limited", n.extract(STONE, 1, true), 1L);
+        is("history lines", UraniumDatacenter.conf(n).getListOrEmpty("log").size(), 2);
+        put(l, A.west(), "storage_controller");
+        is("a second controller does not unlock", UraniumDatacenter.access(Networks.get(l, A), p), 3);
+        l.removeBlock(A.west(), false);
+        conf.putBoolean("locked", false);
+
+        UraniumDatacenter.join(l.getBlockEntity(A.east(5)), "minecraft:overworld", B.east(5));
+        UraniumDatacenter.join(l.getBlockEntity(B.east(5)), "minecraft:overworld", A.east(5));
+        is("site link reads the other base", stock(l, B), stock(l, A));
+        is("take through the link", Networks.get(l, B).extract(STONE, 100, false), 100L);
+        is("both sites agree", stock(l, B), stock(l, A));
+        // coupure : la PDU et la baie du site A tombent a zero
+        UraniumDatacenter.pull(l, A.east(2), 400_000);
+        UraniumDatacenter.pull(l, A.east(), 400_000);
+        got[0] = stock(l, A);
+        kept = got[0];
+    }
+
+    private static long kept;
+
+    private static void second(ServerLevel l) {
+        is("cabinet dark after the cut", UraniumDatacenter.on(l.getBlockEntity(A.east())), false);
+        is("its disks are offline", Networks.get(l, A).local().size(), 0);
+        List<String> al = UraniumDatacenter.alerts(l, Networks.get(l, A));
+        is("alert raised", al.stream().anyMatch(s -> s.startsWith("2Cabinet without power")), true);
+        Container c = (Container) l.getBlockEntity(A.east());
+        long sum = 0;
+        for (int i = 0; i < 3; i++) for (var s : CellSpec.data(c.getItem(i)).items()) sum += s.count();
+        is("content still on the disks", sum, kept);
+        ((Container) l.getBlockEntity(A.east(7))).setItem(0, new ItemStack(UraniumReactor.item("naphtha"), 8));
+    }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "kXk",
+    "cRc"
+  ],
+  "key": {
+    "P": "uranium:steel_plate",
+    "k": "uranium:storage_cable",
+    "X": "uranium:prossesor",
+    "c": "uranium:circuit_board",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "uranium:switch_module",
+    "count": 1
+  }
+}

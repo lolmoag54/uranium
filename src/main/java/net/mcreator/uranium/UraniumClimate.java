@@ -582,6 +582,7 @@ public final class UraniumClimate {
         if (s.isAir()) return false;
         Block b = s.getBlock();
         if (b instanceof DoorBlock) return !s.getValue(DoorBlock.OPEN);
+        if (UraniumReactor.path(s).equals(UraniumDatacenter.DOOR)) return !UraniumReactor.is(s, "open");
         if (b instanceof TrapDoorBlock) return !s.getValue(TrapDoorBlock.OPEN);
         if (UraniumStructures.PART != null && s.is(UraniumStructures.PART)) return !UraniumStructures.real(l, p).isAir(); // une grande machine dans un mur le ferme
         if (s.isCollisionShapeFullBlock(l, p)) return true;
@@ -595,6 +596,12 @@ public final class UraniumClimate {
 
     // ===================================================================== etat d'une dimension
     static final Map<ServerLevel, Site> SITES = new WeakHashMap<>();
+
+    /** Temperature d'une baie du reseau de stockage, ou NaN si elle n'est dans aucune salle. */
+    static double bayTemp(ServerLevel l, BlockPos p) {
+        for (Room r : site(l).rooms) { double[] b = r.bays.get(p); if (b != null) return b[0]; }
+        return Double.NaN;
+    }
 
     static Site site(ServerLevel l) { return SITES.computeIfAbsent(l, Site::new); }
 
@@ -665,7 +672,7 @@ public final class UraniumClimate {
         void track(BlockPos p, BlockState s) {
             Kind k = kind(s);
             UraniumStorage.Role r = UraniumStorage.role(s);
-            if (r != null && r != UraniumStorage.Role.CABLE) storage.add(p.immutable());
+            if (r != null && r != UraniumStorage.Role.CABLE && r != UraniumStorage.Role.FIBER) storage.add(p.immutable());
             else storage.remove(p);
             if (k != Kind.RACK) racks.remove(p);
             if (k != Kind.INDOOR && indoors.remove(p) != null || k != Kind.OUTDOOR && outdoors.remove(p) != null) circuitsDirty = true;
@@ -798,7 +805,7 @@ public final class UraniumClimate {
             for (Indoor u : indoors.values()) ensureRoom(u.pos, u.facing, false);
             for (BlockPos p : storage) {
                 UraniumStorage.Role r = UraniumStorage.role(level.getBlockState(p));
-                if (r == UraniumStorage.Role.CONTROLLER || r == UraniumStorage.Role.DRIVE || r == UraniumStorage.Role.ASSEMBLER) ensureRoom(p, null, true);
+                if (r == UraniumStorage.Role.CONTROLLER || r == UraniumStorage.Role.DRIVE || r == UraniumStorage.Role.ASSEMBLER || r == UraniumStorage.Role.CABINET) ensureRoom(p, null, true);
             }
             // deux pieces reunies (cloison retiree) : une seule salle, a la temperature moyenne
             for (int i = 0; i < rooms.size(); i++) for (int j = rooms.size() - 1; j > i; j--) {
@@ -876,10 +883,12 @@ public final class UraniumClimate {
                             }
                         }
                     } else if (role == UraniumStorage.Role.CONTROLLER && !n.controllers.isEmpty() && n.controllers.get(0).equals(p)) r.controllers.add(p);
+                    boolean cabinet = role == UraniumStorage.Role.CABINET;
+                    if (cabinet) kw = UraniumDatacenter.heat(level, p); // elle chauffe des qu'elle est alimentee
                     r.storageKw += kw;
                     double[] b = r.bays.computeIfAbsent(p, k -> new double[] { r.temp, 0 });
                     b[1] = kw;
-                    b[0] += (r.inlet(p) + 12 * kw - b[0]) * DT / 6;
+                    b[0] += (r.inlet(p) + (cabinet ? 1.2 * kw - UraniumDatacenter.chill(level, p) : 12 * kw) - b[0]) * DT / 6;
                 }
                 r.rackKw = 0;
                 for (Rack k : r.racks) k.built = !level.isLoaded(k.pos) || UraniumWorkshops.free(level, k.pos);
@@ -1160,7 +1169,7 @@ public final class UraniumClimate {
 
     static boolean relevant(BlockState s) {
         UraniumStorage.Role r = UraniumStorage.role(s);
-        return kind(s) != null || r != null && r != UraniumStorage.Role.CABLE;
+        return kind(s) != null || r != null && r != UraniumStorage.Role.CABLE && r != UraniumStorage.Role.FIBER;
     }
 
     @SubscribeEvent
@@ -1350,10 +1359,10 @@ public final class UraniumClimate {
             for (Rack k : r.racks) bl.add(rackTag(k));
             for (var e : r.bays.entrySet()) {
                 UraniumStorage.Role role = r.storage.get(e.getKey());
-                if (role != UraniumStorage.Role.CONTROLLER && role != UraniumStorage.Role.DRIVE && role != UraniumStorage.Role.ASSEMBLER) continue;
+                if (role != UraniumStorage.Role.CONTROLLER && role != UraniumStorage.Role.DRIVE && role != UraniumStorage.Role.ASSEMBLER && role != UraniumStorage.Role.CABINET) continue;
                 CompoundTag b = new CompoundTag();
                 b.putLong("p", e.getKey().asLong());
-                b.putString("n", role == UraniumStorage.Role.CONTROLLER ? "Controller" : role == UraniumStorage.Role.DRIVE ? "Drive bay" : "Assembler");
+                b.putString("n", role == UraniumStorage.Role.CONTROLLER ? "Controller" : role == UraniumStorage.Role.DRIVE ? "Drive bay" : role == UraniumStorage.Role.CABINET ? "Cabinet" : "Assembler");
                 b.putFloat("t", (float) e.getValue()[0]);
                 b.putFloat("kw", (float) e.getValue()[1]);
                 bl.add(b);

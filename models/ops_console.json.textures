@@ -1,0 +1,18 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "ops_console",
+        "particle": "ops_console"
+      }
+    },
+    "on": {
+      "name": "on",
+      "map": {
+        "0": "ops_console_on",
+        "particle": "ops_console_on"
+      }
+    }
+  }
+}

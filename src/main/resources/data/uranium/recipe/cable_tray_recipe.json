@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    "kkk",
+    "PPP"
+  ],
+  "key": {
+    "S": "uranium:steel",
+    "k": "uranium:storage_cable",
+    "P": "uranium:steel_plate"
+  },
+  "result": {
+    "id": "uranium:cable_tray",
+    "count": 6
+  }
+}

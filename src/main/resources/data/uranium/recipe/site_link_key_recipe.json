@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " e ",
+    "cXc",
+    " P "
+  ],
+  "key": {
+    "e": "minecraft:ender_pearl",
+    "c": "uranium:circuit_board",
+    "X": "uranium:prossesor",
+    "P": "uranium:steel_plate"
+  },
+  "result": {
+    "id": "uranium:site_link_key",
+    "count": 1
+  }
+}

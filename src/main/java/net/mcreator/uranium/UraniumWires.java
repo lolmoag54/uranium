@@ -145,7 +145,7 @@ public final class UraniumWires {
     static {
         spec(Role.SOURCE, Volt.LOW, "solarpanel", "windturbine", "coal_generator", "oil_generator", "alternator");
         spec(Role.SOURCE, Volt.HIGH, "turbine_power_port", "reactor", "downlink_pylon");
-        spec(Role.LOAD, Volt.HIGH, "machine_port", "uplink_pylon");
+        spec(Role.LOAD, Volt.HIGH, "machine_port", "uplink_pylon", "power_distribution_unit");
         spec(Role.STORE, Volt.LOW, "grossebatterie");
         SPECS.put("wire_connector", new Spec(Role.JUNCTION, null, 600, 1, 8));
         SPECS.put("high_voltage_insulator", new Spec(Role.JUNCTION, null, 12000, 1, 8));

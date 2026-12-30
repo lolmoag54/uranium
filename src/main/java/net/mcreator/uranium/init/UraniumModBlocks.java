@@ -233,6 +233,18 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> FUSION_CASING;
 	public static final DeferredBlock<Block> LOW_VOLTAGE_CABLE;
 	public static final DeferredBlock<Block> CORE_STABILIZER;
+	public static final DeferredBlock<Block> SERVER_CABINET;
+	public static final DeferredBlock<Block> POWER_DISTRIBUTION_UNIT;
+	public static final DeferredBlock<Block> OPS_CONSOLE;
+	public static final DeferredBlock<Block> TAPE_LIBRARY;
+	public static final DeferredBlock<Block> DATACENTER_LINK;
+	public static final DeferredBlock<Block> BACKUP_GENERATOR;
+	public static final DeferredBlock<Block> RAISED_FLOOR;
+	public static final DeferredBlock<Block> PERFORATED_TILE;
+	public static final DeferredBlock<Block> CABLE_TRAY;
+	public static final DeferredBlock<Block> CONTAINMENT_PANEL;
+	public static final DeferredBlock<Block> CONTAINMENT_ROOF;
+	public static final DeferredBlock<Block> BADGE_DOOR;
 	static {
 		CLIMATE_CEILING_UNIT = register("climate_ceiling_unit", ClimateCeilingUnitBlock::new);
 		CLIMATE_PLANT_CONTROLLER = register("climate_plant_controller", ClimatePlantControllerBlock::new);
@@ -451,6 +463,18 @@ public class UraniumModBlocks {
 		FUSION_CASING = register("fusion_casing", FusionCasingBlock::new);
 		LOW_VOLTAGE_CABLE = register("low_voltage_cable", LowVoltageCableBlock::new);
 		CORE_STABILIZER = register("core_stabilizer", CoreStabilizerBlock::new);
+		SERVER_CABINET = register("server_cabinet", ServerCabinetBlock::new);
+		POWER_DISTRIBUTION_UNIT = register("power_distribution_unit", PowerDistributionUnitBlock::new);
+		OPS_CONSOLE = register("ops_console", OpsConsoleBlock::new);
+		TAPE_LIBRARY = register("tape_library", TapeLibraryBlock::new);
+		DATACENTER_LINK = register("datacenter_link", DatacenterLinkBlock::new);
+		BACKUP_GENERATOR = register("backup_generator", BackupGeneratorBlock::new);
+		RAISED_FLOOR = register("raised_floor", RaisedFloorBlock::new);
+		PERFORATED_TILE = register("perforated_tile", PerforatedTileBlock::new);
+		CABLE_TRAY = register("cable_tray", CableTrayBlock::new);
+		CONTAINMENT_PANEL = register("containment_panel", ContainmentPanelBlock::new);
+		CONTAINMENT_ROOF = register("containment_roof", ContainmentRoofBlock::new);
+		BADGE_DOOR = register("badge_door", BadgeDoorBlock::new);
 	}
 
 	// Start of user code block custom blocks

@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "badge_door_open",
+        "particle": "badge_door_open"
+      }
+    }
+  }
+}

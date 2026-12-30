@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "raised_floor",
+        "particle": "raised_floor"
+      }
+    }
+  }
+}

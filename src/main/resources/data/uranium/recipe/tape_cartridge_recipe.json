@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ppp",
+    "dUd",
+    "pRp"
+  ],
+  "key": {
+    "p": "uranium:plasticsheet",
+    "d": "uranium:dram",
+    "U": "uranium:plutoniumingot",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "uranium:tape_cartridge",
+    "count": 1
+  }
+}

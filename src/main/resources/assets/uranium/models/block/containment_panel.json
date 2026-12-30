@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/containment_panel",
+  "textures": {
+    "0": "uranium:block/containment_panel",
+    "all": "uranium:block/containment_panel",
+    "particle": "uranium:block/containment_panel"
+  }
+}

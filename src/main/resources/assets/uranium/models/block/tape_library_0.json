@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/tape_library",
+  "textures": {
+    "0": "uranium:block/tape_library_on",
+    "all": "uranium:block/tape_library_on",
+    "particle": "uranium:block/tape_library_on"
+  }
+}

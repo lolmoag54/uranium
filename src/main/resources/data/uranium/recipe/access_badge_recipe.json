@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ppp",
+    "pcp"
+  ],
+  "key": {
+    "p": "uranium:plasticsheet",
+    "c": "uranium:circuit_board"
+  },
+  "result": {
+    "id": "uranium:access_badge",
+    "count": 2
+  }
+}

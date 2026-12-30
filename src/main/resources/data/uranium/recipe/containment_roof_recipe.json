@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    "GGG",
+    "PGP"
+  ],
+  "key": {
+    "P": "uranium:steel_plate",
+    "G": "minecraft:glass"
+  },
+  "result": {
+    "id": "uranium:containment_roof",
+    "count": 6
+  }
+}

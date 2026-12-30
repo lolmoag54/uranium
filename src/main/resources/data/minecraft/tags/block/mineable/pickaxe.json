@@ -195,6 +195,18 @@
     "uranium:crusher_drum",
     "uranium:corium_crust",
     "uranium:waterpump",
-    "uranium:reprocessingplant"
+    "uranium:reprocessingplant",
+    "uranium:server_cabinet",
+    "uranium:power_distribution_unit",
+    "uranium:ops_console",
+    "uranium:tape_library",
+    "uranium:datacenter_link",
+    "uranium:backup_generator",
+    "uranium:raised_floor",
+    "uranium:perforated_tile",
+    "uranium:cable_tray",
+    "uranium:containment_panel",
+    "uranium:containment_roof",
+    "uranium:badge_door"
   ]
 }

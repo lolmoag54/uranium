@@ -669,6 +669,26 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> VEHICLE_WHEEL;
 	public static final DeferredItem<Item> BOILED_CLAW;
 	public static final DeferredItem<Item> LEAD_BADGER;
+	public static final DeferredItem<Item> SERVER_CABINET;
+	public static final DeferredItem<Item> POWER_DISTRIBUTION_UNIT;
+	public static final DeferredItem<Item> OPS_CONSOLE;
+	public static final DeferredItem<Item> TAPE_LIBRARY;
+	public static final DeferredItem<Item> DATACENTER_LINK;
+	public static final DeferredItem<Item> BACKUP_GENERATOR;
+	public static final DeferredItem<Item> RAISED_FLOOR;
+	public static final DeferredItem<Item> PERFORATED_TILE;
+	public static final DeferredItem<Item> CABLE_TRAY;
+	public static final DeferredItem<Item> CONTAINMENT_PANEL;
+	public static final DeferredItem<Item> CONTAINMENT_ROOF;
+	public static final DeferredItem<Item> BADGE_DOOR;
+	public static final DeferredItem<Item> RAID_CONTROLLER;
+	public static final DeferredItem<Item> COMPRESSION_MODULE;
+	public static final DeferredItem<Item> SWITCH_MODULE;
+	public static final DeferredItem<Item> UPS_MODULE;
+	public static final DeferredItem<Item> TAPE_CARTRIDGE;
+	public static final DeferredItem<Item> SITE_LINK_KEY;
+	public static final DeferredItem<Item> ACCESS_BADGE;
+	public static final DeferredItem<Item> DISK_REPAIR_KIT;
 	static {
 		CLIMATE_CEILING_UNIT = register("climate_ceiling_unit", ClimateCeilingUnitBlock.Item::new);
 		CLIMATE_PLANT_CONTROLLER = register("climate_plant_controller", ClimatePlantControllerBlock.Item::new);
@@ -1313,6 +1333,26 @@ public class UraniumModItems {
 		VEHICLE_WHEEL = register("vehicle_wheel", VehicleWheelItem::new);
 		BOILED_CLAW = register("boiled_claw", BoiledClawItem::new);
 		LEAD_BADGER = register("lead_badger", LeadBadgerItem::new);
+		SERVER_CABINET = register("server_cabinet", ServerCabinetBlock.Item::new);
+		POWER_DISTRIBUTION_UNIT = register("power_distribution_unit", PowerDistributionUnitBlock.Item::new);
+		OPS_CONSOLE = register("ops_console", OpsConsoleBlock.Item::new);
+		TAPE_LIBRARY = register("tape_library", TapeLibraryBlock.Item::new);
+		DATACENTER_LINK = register("datacenter_link", DatacenterLinkBlock.Item::new);
+		BACKUP_GENERATOR = register("backup_generator", BackupGeneratorBlock.Item::new);
+		RAISED_FLOOR = register("raised_floor", RaisedFloorBlock.Item::new);
+		PERFORATED_TILE = register("perforated_tile", PerforatedTileBlock.Item::new);
+		CABLE_TRAY = register("cable_tray", CableTrayBlock.Item::new);
+		CONTAINMENT_PANEL = register("containment_panel", ContainmentPanelBlock.Item::new);
+		CONTAINMENT_ROOF = register("containment_roof", ContainmentRoofBlock.Item::new);
+		BADGE_DOOR = register("badge_door", BadgeDoorBlock.Item::new);
+		RAID_CONTROLLER = register("raid_controller", RaidControllerItem::new);
+		COMPRESSION_MODULE = register("compression_module", CompressionModuleItem::new);
+		SWITCH_MODULE = register("switch_module", SwitchModuleItem::new);
+		UPS_MODULE = register("ups_module", UpsModuleItem::new);
+		TAPE_CARTRIDGE = register("tape_cartridge", TapeCartridgeItem::new);
+		SITE_LINK_KEY = register("site_link_key", SiteLinkKeyItem::new);
+		ACCESS_BADGE = register("access_badge", AccessBadgeItem::new);
+		DISK_REPAIR_KIT = register("disk_repair_kit", DiskRepairKitItem::new);
 	}
 
 	// Start of user code block custom items

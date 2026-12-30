@@ -145,7 +145,8 @@ public final class UraniumStorage {
 
     static final int IMPORT = 0, EXPORT = 1, STORAGE = 2;
 
-    enum Role { CONTROLLER, CABLE, DRIVE, TERMINAL, BUS, WORKBENCH, IO_PORT, ACCESS_POINT, ENCODER, ASSEMBLER, PLATE } // PLATE : plaque du relais, conduit le reseau comme un cable
+    enum Role { CONTROLLER, CABLE, DRIVE, TERMINAL, BUS, WORKBENCH, IO_PORT, ACCESS_POINT, ENCODER, ASSEMBLER, PLATE, // PLATE : plaque du relais, conduit le reseau comme un cable
+        CABINET, PDU, CONSOLE, TAPES, LINK, GENERATOR, FIBER } // datacenter (UraniumDatacenter) ; FIBER : faux plancher et chemin de cables, conduisent aussi
 
     static Block block(String n) {
         Block b = BuiltInRegistries.BLOCK.getValue(id(n));
@@ -178,6 +179,13 @@ public final class UraniumStorage {
         put(m, UraniumRelay.PLATE, Role.PLATE);
         put(m, PATTERN_ENCODER, Role.ENCODER);
         put(m, ASSEMBLER, Role.ASSEMBLER);
+        put(m, "server_cabinet", Role.CABINET);
+        put(m, "power_distribution_unit", Role.PDU);
+        put(m, "ops_console", Role.CONSOLE);
+        put(m, "tape_library", Role.TAPES);
+        put(m, "datacenter_link", Role.LINK);
+        put(m, "backup_generator", Role.GENERATOR);
+        for (String s : new String[] { "raised_floor", "perforated_tile", "cable_tray" }) put(m, s, Role.FIBER);
         put(m, CABLE, Role.CABLE);
         for (String s : CABLE_SHAPES) put(m, CABLE + "_" + s, Role.CABLE);
         String[] buses = { IMPORT_BUS, EXPORT_BUS, STORAGE_BUS };
@@ -270,7 +278,7 @@ public final class UraniumStorage {
         r.playToClient(TerminalSync.TYPE, TerminalSync.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientData.accept(p)));
         r.playToClient(TerminalRecipes.TYPE, TerminalRecipes.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientData.acceptRecipes(p)));
         r.playToServer(TerminalAction.TYPE, TerminalAction.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
-            if (ctx.player() instanceof ServerPlayer sp && sp.containerMenu instanceof TerminalMenu tm) tm.handle(sp, p);
+            if (ctx.player() instanceof ServerPlayer sp && sp.containerMenu instanceof TerminalMenu tm) UraniumDatacenter.as(sp, () -> tm.handle(sp, p));
         }));
     }
 
@@ -282,7 +290,8 @@ public final class UraniumStorage {
     static final Queue<PendingChunk> PENDING = new ConcurrentLinkedQueue<>();
 
     static boolean ticks(Role r, BlockState s) {
-        return r == Role.CONTROLLER || r == Role.IO_PORT || r == Role.ACCESS_POINT || (r == Role.BUS && busMode(s) != STORAGE);
+        return r == Role.CONTROLLER || r == Role.IO_PORT || r == Role.ACCESS_POINT || (r == Role.BUS && busMode(s) != STORAGE)
+                || r.compareTo(Role.CABINET) >= 0 && r != Role.FIBER;
     }
 
     static void track(Level l, BlockPos p) { TICKING.computeIfAbsent(l, k -> new HashSet<>()).add(p.immutable()); }
@@ -349,6 +358,7 @@ public final class UraniumStorage {
                 case BUS -> tickBus(level, p, s, be);
                 case IO_PORT -> tickIoPort(level, p, be);
                 case ACCESS_POINT -> UraniumRelay.tick(level, p, be);
+                case CABINET, PDU, CONSOLE, TAPES, LINK, GENERATOR -> UraniumDatacenter.tick(level, p, r, be);
                 default -> {}
             }
         }
@@ -699,9 +709,10 @@ public final class UraniumStorage {
     }
 
     // Une cellule dans un lecteur (le lecteur est l'inventaire MCreator du bloc storage_drive).
-    record CellStore(BlockEntity drive, int slot) implements Store {
+    // spec : celle du disque, corrigee par le RAID et la compression dans une baie du datacenter.
+    record CellStore(BlockEntity drive, int slot, CellSpec spec) implements Store {
         ItemStack cell() { return ((Container) drive).getItem(slot); }
-        CellSpec spec() { return cellSpec(cell()); }
+        void touched() { drive.setChanged(); UraniumDatacenter.busy(drive, slot); }
         public int priority() { return partOf(drive).priority(); }
 
         public boolean has(Key k) {
@@ -709,10 +720,10 @@ public final class UraniumStorage {
             return false;
         }
 
-        public long insert(Key k, long a, boolean sim) { long r = spec().insert(cell(), k, a, sim); if (!sim && r > 0) drive.setChanged(); return r; }
-        public long extract(Key k, long a, boolean sim) { long r = spec().extract(cell(), k, a, sim); if (!sim && r > 0) drive.setChanged(); return r; }
-        public long insertFluid(String f, long a, boolean sim) { long r = spec().insertFluid(cell(), f, a, sim); if (!sim && r > 0) drive.setChanged(); return r; }
-        public long extractFluid(String f, long a, boolean sim) { long r = spec().extractFluid(cell(), f, a, sim); if (!sim && r > 0) drive.setChanged(); return r; }
+        public long insert(Key k, long a, boolean sim) { long r = spec().insert(cell(), k, a, sim); if (!sim && r > 0) touched(); return r; }
+        public long extract(Key k, long a, boolean sim) { long r = spec().extract(cell(), k, a, sim); if (!sim && r > 0) touched(); return r; }
+        public long insertFluid(String f, long a, boolean sim) { long r = spec().insertFluid(cell(), f, a, sim); if (!sim && r > 0) touched(); return r; }
+        public long extractFluid(String f, long a, boolean sim) { long r = spec().extractFluid(cell(), f, a, sim); if (!sim && r > 0) touched(); return r; }
 
         public void collect(Map<Key, Long> out) {
             for (StoredItem it : CellSpec.data(cell()).items()) out.merge(new Key(it.stack()), it.count(), Long::sum);
@@ -841,11 +852,12 @@ public final class UraniumStorage {
         final Level level;
         final Set<BlockPos> members = new HashSet<>();
         final List<BlockPos> controllers = new ArrayList<>(), drives = new ArrayList<>(), buses = new ArrayList<>(),
-                terminals = new ArrayList<>(), others = new ArrayList<>(), assemblers = new ArrayList<>();
+                terminals = new ArrayList<>(), others = new ArrayList<>(), assemblers = new ArrayList<>(),
+                cabinets = new ArrayList<>(), pdus = new ArrayList<>(), consoles = new ArrayList<>(), tapes = new ArrayList<>(), links = new ArrayList<>(), generators = new ArrayList<>();
         Map<BlockPos, BlockPos> parents; // chemins vers le controleur, calcules a la demande par UraniumRelay
         Network(Level level) { this.level = level; }
 
-        int energyCost() { return 8 + drives.size() * 8 + buses.size() * 4 + terminals.size() * 4 + others.size() * 4 + assemblers.size() * 8; }
+        int energyCost() { return 8 + drives.size() * 8 + buses.size() * 4 + terminals.size() * 4 + others.size() * 4 + assemblers.size() * 8 + consoles.size() * 4; } // les baies paient leur propre courant
 
         // En ligne si le controleur principal a pu payer son energie il y a moins de 3 ticks.
         boolean online() {
@@ -857,13 +869,21 @@ public final class UraniumStorage {
             return t != null && level.getGameTime() - t <= 2;
         }
 
+        /** Tout ce qui est rangeable : ce reseau d'abord, puis les sites relies. */
         List<Store> stores() {
+            List<Store> out = local();
+            out.addAll(UraniumDatacenter.remote(this));
+            return out;
+        }
+
+        List<Store> local() {
             List<Store> out = new ArrayList<>();
             for (BlockPos p : drives) {
                 if (!level.isLoaded(p) || !(level.getBlockEntity(p) instanceof Container d)) continue;
                 BlockEntity be = (BlockEntity) d;
-                for (int i = 0; i < d.getContainerSize(); i++) if (isCell(d.getItem(i))) out.add(new CellStore(be, i));
+                for (int i = 0; i < d.getContainerSize(); i++) if (isCell(d.getItem(i)) && !UraniumDatacenter.failed(d.getItem(i))) out.add(new CellStore(be, i, cellSpec(d.getItem(i))));
             }
+            for (BlockPos p : cabinets) if (level.isLoaded(p) && level.getBlockEntity(p) instanceof BlockEntity be) UraniumDatacenter.collect(be, out);
             for (BlockPos p : buses) {
                 if (!level.isLoaded(p)) continue;
                 BlockEntity be = level.getBlockEntity(p);
@@ -879,34 +899,39 @@ public final class UraniumStorage {
 
         // Insere : d'abord la ou l'objet est deja range, puis par priorite.
         long insert(Key k, long amount, boolean sim) {
-            if (!online() || amount <= 0 || !storable(k.proto)) return 0;
+            if (!online() || amount <= 0 || !storable(k.proto) || !UraniumDatacenter.allowed(this, UraniumDatacenter.DEPOSIT)) return 0;
             List<Store> st = stores();
             long left = amount;
             for (Store s : st) if (left > 0 && s.has(k)) left -= s.insert(k, left, sim);
             for (Store s : st) if (left > 0 && !s.has(k)) left -= s.insert(k, left, sim);
+            if (!sim && left < amount) { UraniumDatacenter.touch(this, k); UraniumDatacenter.log(this, k.proto.getHoverName().getString(), amount - left, true); }
             return amount - left;
         }
 
         long extract(Key k, long amount, boolean sim) {
-            if (!online() || amount <= 0) return 0;
-            List<Store> st = stores();
+            if (!online() || amount <= 0 || !UraniumDatacenter.allowed(this, UraniumDatacenter.WITHDRAW)) return 0;
+            List<Store> st = local();
             Collections.reverse(st); // on vide d'abord ce qui a la priorite la plus basse
+            st.addAll(UraniumDatacenter.remote(this));
             long got = 0;
             for (Store s : st) if (got < amount) got += s.extract(k, amount - got, sim);
+            if (!sim && got > 0) { UraniumDatacenter.touch(this, k); UraniumDatacenter.log(this, k.proto.getHoverName().getString(), got, false); }
             return got;
         }
 
         long insertFluid(String f, long amount, boolean sim) {
-            if (!online()) return 0;
+            if (!online() || !UraniumDatacenter.allowed(this, UraniumDatacenter.DEPOSIT)) return 0;
             long left = amount;
             for (Store s : stores()) if (left > 0) left -= s.insertFluid(f, left, sim);
+            if (!sim) UraniumDatacenter.log(this, f + " (mB)", amount - left, true);
             return amount - left;
         }
 
         long extractFluid(String f, long amount, boolean sim) {
-            if (!online()) return 0;
+            if (!online() || !UraniumDatacenter.allowed(this, UraniumDatacenter.WITHDRAW)) return 0;
             long got = 0;
             for (Store s : stores()) if (got < amount) got += s.extractFluid(f, amount - got, sim);
+            if (!sim) UraniumDatacenter.log(this, f + " (mB)", got, false);
             return got;
         }
 
@@ -976,7 +1001,13 @@ public final class UraniumStorage {
                     case BUS -> n.buses.add(p);
                     case TERMINAL -> n.terminals.add(p);
                     case ASSEMBLER -> { if (!(level instanceof ServerLevel w) || UraniumWorkshops.free(w, p)) n.assemblers.add(p); }
-                    case CABLE, PLATE -> {}
+                    case CABLE, PLATE, FIBER -> {}
+                    case CABINET -> n.cabinets.add(p);
+                    case PDU -> n.pdus.add(p);
+                    case CONSOLE -> n.consoles.add(p);
+                    case TAPES -> n.tapes.add(p);
+                    case LINK -> n.links.add(p);
+                    case GENERATOR -> n.generators.add(p);
                     default -> n.others.add(p);
                 }
                 for (Direction d : Direction.values()) {
@@ -993,6 +1024,7 @@ public final class UraniumStorage {
                 }
             }
             n.controllers.sort(Comparator.comparingLong(BlockPos::asLong));
+            n.consoles.sort(Comparator.comparingLong(BlockPos::asLong));
             for (BlockPos p : n.members) m.put(p, n);
             return n;
         }
@@ -1170,6 +1202,11 @@ public final class UraniumStorage {
 
         // Demande depuis le terminal. Renvoie le message pour le joueur.
         static Component request(ServerPlayer sp, Network n, Key k, long amount) {
+            if (UraniumDatacenter.access(n, sp) < UraniumDatacenter.WITHDRAW) return Component.literal("Your access level does not allow crafting.").withStyle(ChatFormatting.RED);
+            return request(sp.getUUID(), n, k, amount);
+        }
+
+        static Component request(UUID who, Network n, Key k, long amount) {
             if (!n.online()) return Component.literal("The network has no power.").withStyle(ChatFormatting.RED);
             if (n.assemblers.isEmpty()) return Component.literal("Put a crafting assembler on the network first.").withStyle(ChatFormatting.RED);
             Map<Key, PatternData> pats = n.patterns();
@@ -1189,8 +1226,8 @@ public final class UraniumStorage {
                 }
                 return Component.literal(b.toString()).withStyle(ChatFormatting.RED);
             }
-            JOBS.computeIfAbsent(n.level, l -> new ArrayList<>()).add(new Job(anchor, sp.getUUID(), amount + "x " + name(k), pl.steps));
-            int speed = Math.min(8, n.assemblers.size());
+            JOBS.computeIfAbsent(n.level, l -> new ArrayList<>()).add(new Job(anchor, who, amount + "x " + name(k), pl.steps));
+            int speed = Math.min(8, n.assemblers.size()) + 2 * UraniumDatacenter.switches(n);
             long secs = Math.max(1, (pl.steps.size() + speed - 1) / speed / 2);
             return Component.literal("Crafting " + amount + "x " + name(k) + ": " + pl.steps.size() + " steps, about " + secs + " s.").withStyle(ChatFormatting.GREEN);
         }
@@ -1204,7 +1241,7 @@ public final class UraniumStorage {
         static void tick(ServerLevel level, Network n, BlockPos ctrl) {
             List<Job> all = JOBS.get(level);
             if (all == null || all.isEmpty() || level.getGameTime() % 10 != 0) return;
-            int speed = Math.min(8, n.assemblers.size());
+            int speed = n.assemblers.isEmpty() ? 0 : Math.min(8, n.assemblers.size()) + 2 * UraniumDatacenter.switches(n);
             for (Iterator<Job> it = all.iterator(); it.hasNext(); ) {
                 Job j = it.next();
                 if (!j.anchor.equals(ctrl)) continue;
@@ -1309,7 +1346,7 @@ public final class UraniumStorage {
         if (Pipes.tick(level, n, bus, pos)) UraniumRelay.pulse(level, n, pos, bus.mode == IMPORT, bus.mode == IMPORT ? UraniumRelay.IN : UraniumRelay.OUT);
         Container c = bus.targetContainer();
         if (c == null) return;
-        int budget = 16;
+        int full = UraniumDatacenter.budget(n, pos), budget = full;
         ContainerStore cs = new ContainerStore(c, bus, bus.target().getOpposite());
         if (bus.mode == IMPORT) {
             for (int i : cs.slots()) {
@@ -1337,7 +1374,7 @@ public final class UraniumStorage {
                 budget -= (int) got;
             }
         }
-        if (budget < 16) UraniumRelay.pulse(level, n, pos, bus.mode == IMPORT, bus.mode == IMPORT ? UraniumRelay.IN : UraniumRelay.OUT);
+        if (budget < full) UraniumRelay.pulse(level, n, pos, bus.mode == IMPORT, bus.mode == IMPORT ? UraniumRelay.IN : UraniumRelay.OUT);
     }
 
     /**
@@ -1432,7 +1469,7 @@ public final class UraniumStorage {
             return;
         }
         Network n = Networks.get(level, pos);
-        if (!n.online()) return;
+        if (!n.online() || UraniumDatacenter.failed(cell)) return; // un disque en panne ne se lit pas : kit de reparation
         CellData d = CellSpec.data(cell);
         long budget = 512;
         boolean done;
@@ -1540,6 +1577,7 @@ public final class UraniumStorage {
         ItemStack held = e.getItemStack();
         ServerPlayer sp = p instanceof ServerPlayer s ? s : null;
         BlockEntity be = level.getBlockEntity(pos);
+        if (UraniumDatacenter.click(e, r, p, sp, held)) return;
 
         // objets qui agissent sur le bloc
         if (is(held, NETWORK_TOOL)) {
@@ -1642,7 +1680,7 @@ public final class UraniumStorage {
 
     static void networkTool(ServerPlayer pl, Level level, BlockPos pos, BlockEntity be) {
         Role r = role(level.getBlockState(pos));
-        if (pl.isShiftKeyDown() && be != null && (r == Role.DRIVE || r == Role.BUS)) {
+        if (pl.isShiftKeyDown() && be != null && (r == Role.DRIVE || r == Role.BUS || r == Role.CABINET)) {
             int p = (partOf(be).priority() + 1) % 10;
             savePart(be, partOf(be).withPriority(p));
             pl.sendOverlayMessage(Component.literal("Priority set to " + p + " (higher is filled first)"));
@@ -1655,7 +1693,7 @@ public final class UraniumStorage {
         pl.sendSystemMessage(Component.literal("Storage network").withStyle(ChatFormatting.GOLD));
         pl.sendSystemMessage(Component.literal(" Status: " + (n.controllers.isEmpty() ? "no controller" : n.online() ? "online" : "no power"))
                 .withStyle(n.online() ? ChatFormatting.GREEN : ChatFormatting.RED));
-        pl.sendSystemMessage(Component.literal(" Blocks: " + n.members.size() + " | drives: " + n.drives.size() + " | buses: " + n.buses.size() + " | terminals: " + n.terminals.size()));
+        pl.sendSystemMessage(Component.literal(" Blocks: " + n.members.size() + " | drives: " + n.drives.size() + " | buses: " + n.buses.size() + " | terminals: " + n.terminals.size() + " | cabinets: " + n.cabinets.size()));
         pl.sendSystemMessage(Component.literal(" Usage: " + n.energyCost() + " FE/t | stored: " + energy + " FE"));
         pl.sendSystemMessage(Component.literal(" Space: " + t[0] + " / " + t[1] + " bytes | types: " + t[2]));
         if (be != null && r == Role.DRIVE) pl.sendSystemMessage(Component.literal(" This drive: priority " + partOf(be).priority() + " (sneak-click to change)"));
@@ -1674,6 +1712,7 @@ public final class UraniumStorage {
                 CellData d = CellSpec.data(s);
                 out.add(Component.literal(c.usedBytes(d) + " / " + c.bytes() + " bytes used").withStyle(ChatFormatting.GRAY));
                 out.add(Component.literal(c.types(d) + " / " + c.maxTypes() + " types").withStyle(ChatFormatting.GRAY));
+                if (UraniumDatacenter.failed(s)) out.add(Component.literal("Failed: content safe but offline. Use a disk repair kit.").withStyle(ChatFormatting.RED));
                 if (!d.partition().isEmpty()) out.add(Component.literal("Partitioned: " + d.partition().size() + " filter(s)").withStyle(ChatFormatting.AQUA));
                 if (d.equal()) out.add(Component.literal("Equal distribution card").withStyle(ChatFormatting.YELLOW));
                 if (d.overflow()) out.add(Component.literal("Overflow void card").withStyle(ChatFormatting.RED));
@@ -2225,8 +2264,12 @@ public final class UraniumStorage {
         @Override
         public void removed(Player p) {
             super.removed(p);
-            if (p instanceof ServerPlayer) returnGrid(p);
+            if (p instanceof ServerPlayer) UraniumDatacenter.as(p, () -> returnGrid(p));
         }
+
+        // Tout ce que le joueur fait dans ce menu passe par ses droits et par l'historique du datacenter.
+        @Override
+        public void clicked(int slot, int button, ContainerInput input, Player p) { UraniumDatacenter.as(p, () -> super.clicked(slot, button, input, p)); }
 
         void say(Component c) {
             msg = c.getString();
@@ -2283,6 +2326,7 @@ public final class UraniumStorage {
         static void open(ServerPlayer sp, BlockPos pos, boolean wireless, Component title) { open(sp, sp.level(), pos, wireless, title); }
 
         static void open(ServerPlayer sp, ServerLevel home, BlockPos pos, boolean wireless, Component title) {
+            if (UraniumDatacenter.refused(sp, Networks.get(home, pos), UraniumDatacenter.READ)) return;
             sp.openMenu(new SimpleProvider(title, (id, inv) -> { TerminalMenu m = new TerminalMenu(id, inv, pos, wireless); m.home = home; return m; }), buf -> {
                 buf.writeBlockPos(pos);
                 buf.writeBoolean(wireless);
@@ -2310,7 +2354,7 @@ public final class UraniumStorage {
         @Override
         public boolean stillValid(Player p) {
             Level l = home != null ? home : p.level();
-            if (!l.isLoaded(pos)) return false;
+            if (!l.isLoaded(pos) || p instanceof ServerPlayer && UraniumDatacenter.access(net(p), p) < UraniumDatacenter.READ) return false;
             if (wireless) return role(l.getBlockState(pos)) == Role.ACCESS_POINT && l.getBlockEntity(pos) instanceof Container be && UraniumRelay.reaches(p, l, pos, be);
             return role(l.getBlockState(pos)) == Role.TERMINAL && (p.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64 || UraniumComputer.reaches(p, pos));
         }

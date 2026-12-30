@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "cable_tray",
+        "particle": "cable_tray"
+      }
+    }
+  }
+}
