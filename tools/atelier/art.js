@@ -11,6 +11,7 @@ class Img {
   set(x, y, c, a = 255) { if (x < 0 || y < 0 || x >= this.w || y >= this.h) return; const i = (y * this.w + x) * 4; this.d[i] = c[0]; this.d[i + 1] = c[1]; this.d[i + 2] = c[2]; this.d[i + 3] = c[3] ?? a; }
   blit(o, x, y) { for (let j = 0; j < o.h; j++) for (let i = 0; i < o.w; i++) { const c = o.get(i, j); if (c[3]) this.set(x + i, y + j, c); } return this; }
   save(file) {
+    if (fs.existsSync(file)) { const o = Img.load(file); if (o.w === this.w && o.h === this.h && !Buffer.compare(Buffer.from(o.d.buffer), Buffer.from(this.d.buffer))) return this; } // memes pixels : le fichier ne bouge pas
     const raw = Buffer.alloc((this.w * 4 + 1) * this.h);
     for (let y = 0; y < this.h; y++) Buffer.from(this.d.buffer, y * this.w * 4, this.w * 4).copy(raw, y * (this.w * 4 + 1) + 1);
     const chunk = (t, b) => { const o = Buffer.alloc(b.length + 12); o.writeUInt32BE(b.length, 0); o.write(t, 4, 'ascii'); b.copy(o, 8); o.writeUInt32BE(crc(o.subarray(4, b.length + 8)), b.length + 8); return o; };
@@ -86,7 +87,7 @@ const LIGHT = { up: 1.14, north: 1, south: .92, east: .86, west: .86, down: .62 
 function face(img, glow, x0, y0, w, h, mat, dir, seed) {
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     let [r, g, b, e] = mat(x, y, w, h, seed), k = LIGHT[dir] ?? 1;
-    if (e < .3 && w > 3 && h > 3) { if (y === 0 || x === 0) k *= 1.2; if (y === h - 1 || x === w - 1) k *= .72; }
+    if (e < .3 && w > 3 && h > 3 && !mat.smooth) { if (y === 0 || x === 0) k *= 1.2; if (y === h - 1 || x === w - 1) k *= .72; }
     if (e >= .3) k = 1;
     img.set(x0 + x, y0 + y, [r * k, g * k, b * k, 255]);
     if (glow && e > .02) glow.set(x0 + x, y0 + y, [r, g, b, Math.round(255 * clamp(e))]);

@@ -2,14 +2,15 @@
 // node tools/atelier/vfx.js [planche.png]    L'ordre de LIST est celui des constantes SPARK, GLOW... de UraniumVfx.java : ajouter a la fin.
 const mc = require('./mc.js'), { Img, sheet, fbm, vn, h2, clamp } = require('./art.js'), { A, J } = mc;
 const draw = (n, f) => { const im = new Img(n, n); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const [v, a] = f((x + .5) / n * 2 - 1, (y + .5) / n * 2 - 1, x, y); if (a > .01) im.set(x, y, [255 * clamp(v), 255 * clamp(v), 255 * clamp(v)], Math.round(255 * clamp(a))); } return im; };
-const puff = s => (x, y, i, j) => { const r = Math.hypot(x, y) + (fbm(i / 5, j / 5, s) - .5) * .9; return [.72 + .5 * fbm(i / 6, j / 6, s + 3) - .22 * y, clamp((1 - r) * 2.2) * .85]; };
+/** Volute : des boules de fumee eclairees d'en haut a gauche, sans un pixel sur le bord (sinon la particule montre son carre). */
+const puff = s => { const B = Array.from({ length: 12 }, (_, k) => { const a = k * 2.4 + h2(k, 1, s), d = .5 * Math.sqrt(k / 12); return [Math.cos(a) * d, Math.sin(a) * d, .27 + .17 * h2(k, 2, s)]; }); return (x, y, i, j) => { const n = fbm(i / 7, j / 7, s) - .5; let z = 0, l = 0; for (const [u, v, r] of B) { const q = 1 - Math.hypot(x - u, y - v) / r + n * .45; if (q > z) { z = q; l = ((u - x) * .55 + (v - y) * .85) / r; } } return [.68 + .36 * l + .10 * z + n * .22, clamp(z * 2.4) * clamp((1 - Math.hypot(x, y)) * 6) * .86]; }; };
 /** Bande animee : f(t de 0 a 1, numero) donne le dessin d'une image. */
 const strip = (n, k, size, f) => Array.from({ length: k }, (_, i) => [`${n}_${i}`, size, f(i / (k - 1), i), n]);
 const LIST = [
   ['spark', 16, (x, y) => { const w = .16 * (1 - Math.abs(y)); return [1, Math.abs(y) < 1 ? clamp(1.5 - Math.abs(x) / Math.max(.03, w)) * (1 - Math.abs(y) ** 2) : 0]; }],
   ['glow', 128, (x, y) => { const r = Math.hypot(x, y); return [1, clamp(1 - r) ** 2.2]; }],
   ['star', 64, (x, y) => { const r = Math.hypot(x, y), a = Math.atan2(y, x), k = .3 + .7 * Math.abs(Math.cos(a * 2.5 + .4)) ** 5 + .12 * vn(a * 3, 2, 5); return [1, clamp((k - r) * 3.2)]; }],
-  ['smoke_a', 32, puff(11)], ['smoke_b', 32, puff(29)], ['smoke_c', 32, puff(47)],
+  ['smoke_a', 64, puff(11)], ['smoke_b', 64, puff(29)], ['smoke_c', 64, puff(47)],
   ['ring', 128, (x, y) => { const r = Math.hypot(x, y), d = (r - .86) / .1; return [1, r < 1 ? Math.max(Math.exp(-d * d * 2), clamp(r - .2) * .28 * (r < .86 ? 1 : 0)) : 0]; }],
   ['scorch', 32, (x, y, i, j) => { const r = Math.hypot(x, y) + (vn(Math.atan2(y, x) * 2.4 + 9, 3, 7) - .5) * .5 + (h2(i, j, 3) - .5) * .12; return [.16 + .2 * h2(i, j, 8), clamp((.9 - r) * 1.7) * .85]; }],
   ['drop', 16, (x, y) => { const r = Math.hypot(x, y * .8); return [.8 + .3 * (y < 0 ? 1 : 0), r < .55 ? .85 : 0]; }],

@@ -47,7 +47,7 @@ public final class ShaperRecipeBook {
         Button b = Button.builder(Component.literal("Recipes"), btn -> Minecraft.getInstance().setScreen(new RecipeScreen(s)))
                 .bounds(left + 143, top + 24, 44, 14)
                 .tooltip(Tooltip.create(Component.literal("Shaper recipe book")))
-                .build();
+                .build(UraniumReactorClient.Steel::new);
         e.addListener(b);
     }
 

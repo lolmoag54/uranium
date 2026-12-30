@@ -2195,7 +2195,7 @@ public final class UraniumStorage {
         int lastHash = 1;
         boolean sentRecipes;
         String msg = "";
-        int msgCol = 0xFF404040;
+        int msgCol = 0xFFD8DEE6;
         long msgUntil;
 
         public TerminalMenu(int id, Inventory inv, net.minecraft.network.FriendlyByteBuf buf) { this(id, inv, buf.readBlockPos(), buf.readBoolean()); }
@@ -2293,7 +2293,7 @@ public final class UraniumStorage {
             msg = c.getString();
             var col = c.getStyle().getColor();
             int v = col == null ? -1 : col.getValue();
-            msgCol = v == 0xFF5555 ? 0xFFB02020 : v == 0x55FF55 ? 0xFF207020 : 0xFF303060;
+            msgCol = v == 0xFF5555 ? 0xFFFF6A5E : v == 0x55FF55 ? 0xFF57D66B : 0xFFA9C4E0;
             msgUntil = player.level().getGameTime() + 400;
             syncTimer = 10;
         }
@@ -2665,24 +2665,21 @@ public final class UraniumStorage {
         }
     }
 
-    // Petite boite a outils de dessin facon interface vanilla (panneaux gris biseautes, emplacements).
+    // Petite boite a outils de dessin : cadre et cases de tous les ecrans du mod (UraniumReactorClient.steel, well).
     static final class Ui {
+        static final int INK = 0xFFD8DEE6, DIM = 0xFF8C98A6, BAD = 0xFFFF6A5E, BLUE = 0xFF7CB8E6, STEEL = 0xFF5D6875, ACCENT = 0xFF5F9FC4;
+        /** Case fantome (filtre, motif) : bleutee, on n'y range rien. */
+        static void ghost(GuiGraphicsExtractor g, int x, int y, int w) {
+            g.fill(x - 1, y - 1, x + w + 1, y + 17, 0xFF3F5268);
+            g.fill(x, y, x + w, y + 16, 0xFF182230);
+        }
         static int bw(net.minecraft.client.gui.Font f, String s, int min) { return Math.max(min, f.width(s) + 10); }
         static void panel(GuiGraphicsExtractor g, int x, int y, int w, int h) {
-            g.fill(x, y, x + w, y + h, 0xFF000000);
-            g.fill(x + 1, y + 1, x + w - 1, y + h - 1, 0xFFC6C6C6);
-            g.fill(x + 1, y + 1, x + w - 2, y + 2, 0xFFFFFFFF);
-            g.fill(x + 1, y + 1, x + 2, y + h - 2, 0xFFFFFFFF);
-            g.fill(x + 2, y + h - 2, x + w - 1, y + h - 1, 0xFF555555);
-            g.fill(x + w - 2, y + 2, x + w - 1, y + h - 1, 0xFF555555);
+            UraniumReactorClient.steel(g, x, y, w, h, 15, ACCENT);
         }
 
         static void slot(GuiGraphicsExtractor g, int x, int y) {
-            g.fill(x - 1, y - 1, x + 17, y + 17, 0xFF8B8B8B);
-            g.fill(x - 1, y - 1, x + 16, y, 0xFF373737);
-            g.fill(x - 1, y - 1, x, y + 16, 0xFF373737);
-            g.fill(x, y + 16, x + 17, y + 17, 0xFFFFFFFF);
-            g.fill(x + 16, y, x + 17, y + 17, 0xFFFFFFFF);
+            UraniumReactorClient.well(g, x, y);
         }
 
         static void playerSlots(GuiGraphicsExtractor g, int x0, int y0) {
@@ -2748,19 +2745,19 @@ public final class UraniumStorage {
             addRenderableWidget(search);
             int x = leftPos + RP + 6;
             addRenderableWidget(Button.builder(Component.literal("Clear"), b -> send(TerminalAction.CLEAR_GRID, ItemStack.EMPTY, "", 0, false))
-                    .bounds(x, topPos + 78, 46, 14).tooltip(tip("Put the crafting grid back into the network")).build());
+                    .bounds(x, topPos + 78, 46, 14).tooltip(tip("Put the crafting grid back into the network")).build(UraniumReactorClient.Steel::new));
             sortBtn = addRenderableWidget(Button.builder(Component.literal(SORTS[sort]), b -> {
                 sort = (sort + 1) % 3;
                 b.setMessage(Component.literal(SORTS[sort]));
-            }).bounds(x + 48, topPos + 78, 46, 14).tooltip(tip("Sort the network: name (A-Z), count or mod")).build());
+            }).bounds(x + 48, topPos + 78, 46, 14).tooltip(tip("Sort the network: name (A-Z), count or mod")).build(UraniumReactorClient.Steel::new));
             addRenderableWidget(Button.builder(Component.literal("Store"), b -> send(TerminalAction.DEPOSIT, ItemStack.EMPTY, "", 0, false))
-                    .bounds(x, topPos + 94, 46, 14).tooltip(tip("Put your whole inventory (not the hotbar) into the network")).build());
+                    .bounds(x, topPos + 94, 46, 14).tooltip(tip("Put your whole inventory (not the hotbar) into the network")).build(UraniumReactorClient.Steel::new));
             liquids = addRenderableWidget(Button.builder(Component.literal(onlyFluids ? "Items" : "Fluids"), b -> {
                 onlyFluids = !onlyFluids;
                 scroll = 0;
                 lastSort = -1;
                 b.setMessage(Component.literal(onlyFluids ? "Items" : "Fluids"));
-            }).bounds(x + 48, topPos + 94, 46, 14).tooltip(tip("Show the liquids only, and how to store them")).build());
+            }).bounds(x + 48, topPos + 94, 46, 14).tooltip(tip("Show the liquids only, and how to store them")).build(UraniumReactorClient.Steel::new));
             amount = new EditBox(font, leftPos + RP + 58, topPos + 124, 36, 12, Component.literal("Craft amount"));
             amount.setMaxLength(4);
             amount.setValue("1");
@@ -2850,21 +2847,21 @@ public final class UraniumStorage {
             for (int r = 0; r < ROWS; r++) for (int c = 0; c < COLS; c++) Ui.slot(g, leftPos + GX + c * 18, topPos + GY + r * 18);
             // barre de defilement
             int bx = leftPos + 174, by = topPos + GY - 1, bh = ROWS * 18;
-            g.fill(bx, by, bx + 12, by + bh, 0xFF8B8B8B);
+            UraniumReactorClient.frame(g, bx, by, 12, bh, 0xFF0B0E12);
             int ms = maxScroll();
             int ky = ms == 0 ? by : by + Math.round((bh - 15) * (scroll / (float) ms));
-            g.fill(bx + 1, ky, bx + 11, ky + 15, ms == 0 ? 0xFFAAAAAA : 0xFFE0E0E0);
+            g.fill(bx + 1, ky, bx + 11, ky + 15, ms == 0 ? 0xFF39424D : 0xFF8794A2);
             Ui.playerSlots(g, leftPos, topPos + TerminalMenu.PY);
             // table de craft
             for (int i = 0; i < 9; i++) Ui.slot(g, leftPos + TerminalMenu.CX + (i % 3) * 18, topPos + TerminalMenu.CY + (i / 3) * 18);
             int ax = leftPos + 257, ay = topPos + 46;
-            g.fill(ax, ay - 1, ax + 10, ay + 2, 0xFF555555);
-            for (int i = 0; i < 4; i++) g.fill(ax + 10 + i, ay - 4 + i, ax + 11 + i, ay + 5 - i, 0xFF555555);
-            g.fill(leftPos + TerminalMenu.RX - 3, topPos + TerminalMenu.RY - 3, leftPos + TerminalMenu.RX + 19, topPos + TerminalMenu.RY + 19, 0xFF8B8B8B);
+            g.fill(ax, ay - 1, ax + 10, ay + 2, Ui.STEEL);
+            for (int i = 0; i < 4; i++) g.fill(ax + 10 + i, ay - 4 + i, ax + 11 + i, ay + 5 - i, Ui.STEEL);
+            g.fill(leftPos + TerminalMenu.RX - 3, topPos + TerminalMenu.RY - 3, leftPos + TerminalMenu.RX + 19, topPos + TerminalMenu.RY + 19, 0xFF33556B);
             Ui.slot(g, leftPos + TerminalMenu.RX, topPos + TerminalMenu.RY);
             // separateurs du panneau de droite
-            g.fill(leftPos + RP + 5, topPos + 112, leftPos + W - 5, topPos + 113, 0xFF8B8B8B);
-            g.fill(leftPos + RP + 5, topPos + 160, leftPos + W - 5, topPos + 161, 0xFF8B8B8B);
+            g.fill(leftPos + RP + 5, topPos + 112, leftPos + W - 5, topPos + 113, 0xFF39424D);
+            g.fill(leftPos + RP + 5, topPos + 160, leftPos + W - 5, topPos + 161, 0xFF39424D);
             for (int i = 0; i < ROWS * COLS; i++) {
                 int idx = scroll * COLS + i;
                 if (idx >= view.size()) break;
@@ -2872,7 +2869,7 @@ public final class UraniumStorage {
                 int x = leftPos + GX + (i % COLS) * 18, y = topPos + GY + (i / COLS) * 18;
                 boolean ghost = e.count() == 0 && e.fluid() == null;
                 g.item(e.stack(), x, y);
-                if (ghost) g.fill(x, y, x + 16, y + 16, 0x70C6C6C6);
+                if (ghost) g.fill(x, y, x + 16, y + 16, 0x9012161B);
                 if (e.fluid() != null) {
                     g.fill(x, y, x + 3, y + 3, 0xFF3FA9F5);
                     Ui.smallText(g, font, e.count() < 1000 ? e.count() + "mB" : Ui.fmt(e.count() / 1000) + "B", x + 17, y + 17, 0xFFFFFFFF);
@@ -2896,23 +2893,23 @@ public final class UraniumStorage {
         @Override
         protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
             steps(g);
-            g.text(font, font.plainSubstrByWidth(title.getString(), 94), 8, 6, 0xFF404040, false);
+            g.text(font, font.plainSubstrByWidth(title.getString(), 94), 8, 6, Ui.INK, false);
             TerminalSync s = ClientData.last;
             boolean ok = s != null && s.containerId() == menu.containerId;
             String st;
             int col;
-            if (!ok) { st = "Connecting..."; col = 0xFF404040; }
-            else if (!s.online()) { st = "Offline: the controller needs power"; col = 0xFFB02020; }
-            else if (onlyFluids) { st = s.room() < 0 ? "No fluid cell" : "Room for " + Ui.fmt(s.room() / 1000) + " more buckets"; col = s.room() < 1000 ? 0xFFB02020 : 0xFF2060A0; }
-            else { st = Ui.fmt(s.used()) + " / " + Ui.fmt(s.total()) + " bytes - " + s.types() + " types"; col = 0xFF404040; }
+            if (!ok) { st = "Connecting..."; col = Ui.INK; }
+            else if (!s.online()) { st = "Offline: controller has no power"; col = Ui.BAD; }
+            else if (onlyFluids) { st = s.room() < 0 ? "No fluid cell" : "Room for " + Ui.fmt(s.room() / 1000) + " more buckets"; col = s.room() < 1000 ? Ui.BAD : Ui.BLUE; }
+            else { st = Ui.fmt(s.used()) + " / " + Ui.fmt(s.total()) + " bytes - " + s.types() + " types"; col = Ui.INK; }
             g.text(font, font.plainSubstrByWidth(st, LW - 14), 8, GY + ROWS * 18 + 5, col, false);
-            g.text(font, playerInventoryTitle, 8, TerminalMenu.PY - 11, 0xFF404040, false);
+            g.text(font, playerInventoryTitle, 8, TerminalMenu.PY - 11, Ui.INK, false);
             int x = RP + 6;
-            g.text(font, "Crafting", x, 6, 0xFF404040, false);
-            g.text(font, "Autocraft", x, 116, 0xFF404040, false);
-            g.text(font, "Amount", x, 127, 0xFF606060, false);
+            g.text(font, "Crafting", x, 6, Ui.INK, false);
+            g.text(font, "Autocraft", x, 116, Ui.INK, false);
+            g.text(font, "Amount", x, 127, Ui.DIM, false);
             String jobs = ok && !s.status().isEmpty() ? s.status() : "No pattern job";
-            g.text(font, font.plainSubstrByWidth(jobs, W - RP - 12), x, 145, ok && !s.status().isEmpty() ? 0xFF2060A0 : 0xFF808080, false);
+            g.text(font, font.plainSubstrByWidth(jobs, W - RP - 12), x, 145, ok && !s.status().isEmpty() ? Ui.BLUE : Ui.DIM, false);
             // messages (autocraft, grille) : dans l'interface, plus dans le chat
             if (ok && !s.msg().isEmpty()) {
                 List<net.minecraft.util.FormattedCharSequence> ls = font.split(Component.literal(s.msg()), W - RP - 12);
@@ -2920,7 +2917,7 @@ public final class UraniumStorage {
             } else {
                 List<net.minecraft.util.FormattedCharSequence> ls = font.split(Component.literal(onlyFluids ? "Full bucket: click the list to pour it. Empty bucket: click a liquid. By itself: an import bus facing a liquid." :
                         "Click an item to take it, or to craft with it. Alt+click: its recipe. Ctrl+click an orange item: autocraft. Water, lava...: press Fluids."), W - RP - 12);
-                for (int i = 0; i < Math.min(8, ls.size()); i++) g.text(font, ls.get(i), x, 166 + i * 9, 0xFF808080, false);
+                for (int i = 0; i < Math.min(8, ls.size()); i++) g.text(font, ls.get(i), x, 166 + i * 9, Ui.DIM, false);
             }
         }
 
@@ -3029,14 +3026,14 @@ public final class UraniumStorage {
             super.init();
             int w = Ui.bw(font, "Blacklist", 56);
             modeBtn = addRenderableWidget(Button.builder(Component.literal("Whitelist"), b -> press(0)).bounds(leftPos + 8, topPos + 58, w, 14)
-                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Whitelist: only the filter items. Blacklist: everything except them."))).build());
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Whitelist: only the filter items. Blacklist: everything except them."))).build(UraniumReactorClient.Steel::new));
             int cw = Ui.bw(font, "Clear", 36);
             addRenderableWidget(Button.builder(Component.literal("Clear"), b -> press(3)).bounds(leftPos + 10 + w, topPos + 58, cw, 14)
-                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Empty the filter"))).build());
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Empty the filter"))).build(UraniumReactorClient.Steel::new));
             addRenderableWidget(Button.builder(Component.literal("-"), b -> press(1)).bounds(leftPos + 116, topPos + 58, 14, 14)
-                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Lower priority"))).build());
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Lower priority"))).build(UraniumReactorClient.Steel::new));
             addRenderableWidget(Button.builder(Component.literal("+"), b -> press(2)).bounds(leftPos + 154, topPos + 58, 14, 14)
-                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Higher priority (filled / used first)"))).build());
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Higher priority (filled / used first)"))).build(UraniumReactorClient.Steel::new));
         }
 
         @Override
@@ -3051,11 +3048,11 @@ public final class UraniumStorage {
 
         @Override
         protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
-            g.text(font, font.plainSubstrByWidth(title.getString(), 160), 8, 6, 0xFF404040, false);
+            g.text(font, font.plainSubstrByWidth(title.getString(), 160), 8, 6, Ui.INK, false);
             String what = menu.mode.get() == EXPORT ? "Export: item, or bucket = liquid" : menu.mode.get() == IMPORT ? "Filter (empty = all, liquids too)" : "Filter (empty = all items)";
-            g.text(font, font.plainSubstrByWidth(what, 160), 8, 24, 0xFF606060, false);
+            g.text(font, font.plainSubstrByWidth(what, 160), 8, 24, Ui.DIM, false);
             String p = "P " + menu.prio.get();
-            g.text(font, p, 142 - font.width(p) / 2, 61, 0xFF404040, false);
+            g.text(font, p, 142 - font.width(p) / 2, 61, Ui.INK, false);
         }
     }
 
@@ -3079,7 +3076,7 @@ public final class UraniumStorage {
             for (int i = 0; i < 4; i++) {
                 final int id = i;
                 addRenderableWidget(Button.builder(Component.literal(labels[i]), b -> press(id)).bounds(x, topPos + 58, w[i], 14)
-                        .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(tips[i]))).build());
+                        .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(tips[i]))).build(UraniumReactorClient.Steel::new));
                 x += w[i] + gap;
             }
         }
@@ -3091,18 +3088,17 @@ public final class UraniumStorage {
             Ui.slot(g, leftPos + 8, topPos + 20);
             for (int i = 0; i < 18; i++) {
                 int x = leftPos + 44 + (i % 9) * 14, y = topPos + 20 + (i / 9) * 18;
-                g.fill(x - 1, y - 1, x + 15, y + 17, 0xFF7A7A8F);
-                g.fill(x, y, x + 14, y + 16, 0xFF9A9AB0);
+                Ui.ghost(g, x, y, 14);
             }
             Ui.playerSlots(g, leftPos, topPos + 84);
         }
 
         @Override
         protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
-            g.text(font, font.plainSubstrByWidth(title.getString(), 160), 8, 6, 0xFF404040, false);
+            g.text(font, font.plainSubstrByWidth(title.getString(), 160), 8, 6, Ui.INK, false);
             int f = menu.flags.get();
             String cards = (f & 4) == 0 ? "Put a cell on the left" : "Cards: " + ((f & 1) != 0 ? "Equal " : "") + ((f & 2) != 0 ? "Void" : "") + ((f & 3) == 0 ? "none" : "");
-            g.text(font, font.plainSubstrByWidth(cards, 160), 8, 74, 0xFF404040, false);
+            g.text(font, font.plainSubstrByWidth(cards, 160), 8, 74, Ui.INK, false);
         }
     }
 
@@ -3115,7 +3111,7 @@ public final class UraniumStorage {
             int w = Ui.bw(font, "Mode", 36);
             addRenderableWidget(Button.builder(Component.literal("Mode"), b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 0))
                     .bounds(leftPos + 88 - w / 2, topPos + 58, w, 14)
-                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Switch between emptying and filling the cell"))).build());
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Switch between emptying and filling the cell"))).build(UraniumReactorClient.Steel::new));
         }
 
         @Override
@@ -3124,15 +3120,15 @@ public final class UraniumStorage {
             Ui.panel(g, leftPos, topPos, imageWidth, imageHeight);
             Ui.slot(g, leftPos + 52, topPos + 35);
             Ui.slot(g, leftPos + 108, topPos + 35);
-            g.fill(leftPos + 74, topPos + 42, leftPos + 102, topPos + 45, 0xFF555555);
+            g.fill(leftPos + 74, topPos + 42, leftPos + 102, topPos + 45, Ui.STEEL);
             Ui.playerSlots(g, leftPos, topPos + 84);
         }
 
         @Override
         protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
-            g.text(font, font.plainSubstrByWidth(title.getString(), 160), 8, 6, 0xFF404040, false);
+            g.text(font, font.plainSubstrByWidth(title.getString(), 160), 8, 6, Ui.INK, false);
             String m = menu.mode.get() == 0 ? "Empty: cell -> network" : "Fill: network -> cell";
-            g.text(font, m, 88 - font.width(m) / 2, 20, 0xFF404040, false);
+            g.text(font, m, 88 - font.width(m) / 2, 20, Ui.INK, false);
         }
     }
 
@@ -3148,11 +3144,11 @@ public final class UraniumStorage {
             super.init();
             int x = leftPos + 104, w = 44;
             addRenderableWidget(Button.builder(Component.literal("Encode"), b -> press(0)).bounds(x, topPos + 17, w, 14)
-                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Write the recipe of the grid on the blank pattern (top right) into the bottom right slot"))).build());
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Write the recipe of the grid on the blank pattern (top right) into the bottom right slot"))).build(UraniumReactorClient.Steel::new));
             addRenderableWidget(Button.builder(Component.literal("Load"), b -> press(2)).bounds(x, topPos + 35, w, 14)
-                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Copy the recipe of an encoded pattern put in the top right slot into the grid"))).build());
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Copy the recipe of an encoded pattern put in the top right slot into the grid"))).build(UraniumReactorClient.Steel::new));
             addRenderableWidget(Button.builder(Component.literal("Clear"), b -> press(1)).bounds(x, topPos + 53, w, 14)
-                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Empty the grid"))).build());
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Empty the grid"))).build(UraniumReactorClient.Steel::new));
         }
 
         @Override
@@ -3161,23 +3157,22 @@ public final class UraniumStorage {
             Ui.panel(g, leftPos, topPos, imageWidth, imageHeight);
             for (int i = 0; i < 9; i++) {
                 int x = leftPos + 8 + (i % 3) * 18, y = topPos + 17 + (i / 3) * 18;
-                g.fill(x - 1, y - 1, x + 17, y + 17, 0xFF7A7A8F);
-                g.fill(x, y, x + 16, y + 16, 0xFF9A9AB0);
+                Ui.ghost(g, x, y, 16);
             }
             int ax = leftPos + 65, ay = topPos + 43;
-            g.fill(ax, ay - 1, ax + 8, ay + 2, 0xFF555555);
-            for (int i = 0; i < 4; i++) g.fill(ax + 8 + i, ay - 4 + i, ax + 9 + i, ay + 5 - i, 0xFF555555);
+            g.fill(ax, ay - 1, ax + 8, ay + 2, Ui.STEEL);
+            for (int i = 0; i < 4; i++) g.fill(ax + 8 + i, ay - 4 + i, ax + 9 + i, ay + 5 - i, Ui.STEEL);
             Ui.slot(g, leftPos + 82, topPos + 35);
             Ui.slot(g, leftPos + 152, topPos + 17);
             Ui.slot(g, leftPos + 152, topPos + 53);
-            g.fill(leftPos + 159, topPos + 36, leftPos + 161, topPos + 51, 0xFF555555);
+            g.fill(leftPos + 159, topPos + 36, leftPos + 161, topPos + 51, Ui.STEEL);
             Ui.playerSlots(g, leftPos, topPos + 84);
         }
 
         @Override
         protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
-            g.text(font, font.plainSubstrByWidth(title.getString(), 160), 8, 6, 0xFF404040, false);
-            g.text(font, playerInventoryTitle, 8, 73, 0xFF404040, false);
+            g.text(font, font.plainSubstrByWidth(title.getString(), 160), 8, 6, Ui.INK, false);
+            g.text(font, playerInventoryTitle, 8, 73, Ui.INK, false);
         }
 
         @Override
@@ -3210,8 +3205,8 @@ public final class UraniumStorage {
 
         @Override
         protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
-            g.text(font, title, 8, 6, 0xFF404040, false);
-            g.text(font, "Encoded patterns", 8, 72, 0xFF606060, false);
+            g.text(font, title, 8, 6, Ui.INK, false);
+            g.text(font, "Encoded patterns", 8, 72, Ui.DIM, false);
         }
     }
 }

@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "uranium:block/bismuthiniteore_0"
+      },
+      {
+        "model": "uranium:block/bismuthiniteore_0",
+        "y": 180
+      },
+      {
+        "model": "uranium:block/bismuthiniteore_1"
+      },
+      {
+        "model": "uranium:block/bismuthiniteore_1",
+        "y": 180
+      },
+      {
+        "model": "uranium:block/bismuthiniteore_2"
+      },
+      {
+        "model": "uranium:block/bismuthiniteore_2",
+        "y": 180
+      }
+    ]
+  }
+}

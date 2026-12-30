@@ -30,6 +30,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 
 import static net.mcreator.uranium.UraniumReactorClient.*;
@@ -45,7 +46,7 @@ import static net.mcreator.uranium.UraniumReactorClient.*;
 public final class UraniumMachineScreens {
     private UraniumMachineScreens() {}
 
-    enum Art { CRUSH, SPIN, SPLIT, CHEM, GROW, SEAL, SCAN, ELECTRO, POOL, PUREX, KILN, MELT, FORGE, BAND, MILL, STIR, ROLL, VAPOR, WASH, TOWER, COIL, BEAM, DRY, PRINT, VAULT }
+    enum Art { CRUSH, SPIN, SPLIT, CHEM, GROW, SEAL, SCAN, ELECTRO, POOL, PUREX, KILN, MELT, FORGE, BAND, MILL, STIR, ROLL, VAPOR, WASH, TOWER, COIL, BEAM, DRY, PRINT, VAULT, BURN, ENGINE, CELL }
 
     /** Une recette « entree+entree>sortie*2+sortie%20 » (% : chance). */
     record Rec(List<ItemStack> in, List<ItemStack> out, List<Integer> chance, List<Component> tip) {
@@ -123,6 +124,15 @@ public final class UraniumMachineScreens {
         if (at == null) return;
         Inventory inv = Minecraft.getInstance().player.getInventory();
         e.setNewScreen(SPECS.containsKey(n) ? new Machine(s.getMenu(), inv, s.getTitle(), SPECS.get(n), at) : new ShaperguiScreen(s.getMenu(), inv, s.getTitle(), at));
+    }
+
+    /** Infobulles en plaque d'acier : objets du mod partout, tout le reste dans nos seuls ecrans. Dessins : tools/atelier/infobulles.js. */
+    @SubscribeEvent
+    public static void tooltip(RenderTooltipEvent.Texture e) {
+        if (e.getTexture() != null) return;
+        var s = Minecraft.getInstance().screen;
+        if (s != null && s.getClass().getName().startsWith("net.mcreator.uranium.") || !e.getItemStack().isEmpty() && BuiltInRegistries.ITEM.getKey(e.getItemStack().getItem()).getNamespace().equals(UraniumMultiblocks.MODID))
+            e.setTexture(UraniumReactor.id(e.getComponents().size() > 1 ? "steel" : "steel_line"));
     }
 
     private static List<Component> text(String s) { List<Component> l = new ArrayList<>(); for (String q : s.split("\n")) l.add(Component.literal(q)); return l; }
@@ -518,6 +528,36 @@ public final class UraniumMachineScreens {
                 case VAULT -> {
                     p.disc(0, 2, 24, STEEL); p.disc(0, 2, 21, 0xFF0C1014); p.glow(0, 2, 21, c, 0.3 + 0.5 * power); p.item(in, 0, 2, 1.1);
                     for (int i = 0; i < 3; i++) { double q = t * 1.6 + i * Math.PI * 2 / 3; p.line(Math.cos(q) * 13, 2 + Math.sin(q) * 13, Math.cos(q) * 20, 2 + Math.sin(q) * 20, 3, c); } for (int i = 0; i < 8; i++) p.disc(Math.cos(i * 0.785) * 22.5, 2 + Math.sin(i * 0.785) * 22.5, 1, SHINE);
+                }
+                case BURN, ENGINE -> { // foyer ou trois pistons, puis l'arbre et l'alternateur
+                    p.metal(-54, 21, 108, 6, SHADE);
+                    if (art == Art.BURN) {
+                        p.metal(-40, -28, 9, 14, SHADE); p.metal(-48, -15, 38, 36, STEEL); p.box(-44, -9, 30, 24, 0xFF140C0A);
+                        if (run) { p.flames(-43, 13, 28, 17, t); p.glow(-29, 5, 17, FIRE, 0.35); for (int i = 0; i < 5; i++) { double f = (t * 0.5 + i * 0.2) % 1; p.box(-38 + f * 9 + Math.sin(t * 2 + i) * 1.5, -28 - f * 6, 2 + 2 * f, 2, alpha(0xFF9AA2AA, 0.5 * (1 - f))); } }
+                        for (int i = 0; i < 9; i++) p.box(-43 + i * 3.1, 11.5 + i % 2, 3, 3.5, mix(0xFF2A2624, FIRE, run ? 0.35 + 0.3 * Math.sin(t * 3 + i * 1.7) : 0));
+                        for (int i = 0; i < 6; i++) p.box(-41 + i * 5, -9, 1.2, 24, SHADE);
+                        p.metal(-46, 15, 34, 3, 0xFF3A4049);
+                    } else {
+                        p.metal(-48, 0, 48, 21, 0xFF5E342E); p.box(-45, 9, 42, 8, 0xFF140C0A);
+                        for (int i = 0; i < 3; i++) {
+                            double q = t * 9 + i * 2.1, h = run ? Math.sin(q) * 4 : 0, x = -46 + i * 15;
+                            p.metal(x, -26, 13, 26, STEEL); p.box(x + 2, -23, 9, 23, 0xFF0C1014);
+                            if (run) p.box(x + 2, -23, 9, 9 + h, alpha(mix(EMBER, FIRE, 0.5 + 0.5 * Math.sin(q)), 0.45 + 0.4 * Math.sin(q + 1)));
+                            p.metal(x + 2, -14 + h, 9, 5, SHINE); p.line(x + 6.5, -9 + h, x + 6.5 + Math.cos(q) * 3, 13, 1, STEEL); p.disc(x + 6.5 + Math.cos(q) * 3, 13, 2.4, SHADE);
+                        }
+                    }
+                    p.box(-8, 1, 24, 3, SHINE); p.box(-8, 3, 24, 1, SHADE); p.metal(-3, -3, 5, 11, STEEL);
+                    p.disc(28, 2, 19, STEEL); p.disc(28, 2, 16.5, 0xFF0C1014); if (run) p.glow(28, 2, 16, c, 0.25);
+                    for (int i = 0; i < 6; i++) { double q = t * 8 + i * Math.PI / 3; p.line(28 + Math.cos(q) * 5, 2 + Math.sin(q) * 5, 28 + Math.cos(q) * 14, 2 + Math.sin(q) * 14, 2.8, i % 2 == 0 ? 0xFFB0683E : 0xFF6E4030); }
+                    p.disc(28, 2, 5.5, STEEL); p.disc(28, 2, 2.2, run ? lite : SHADE); for (int i = 0; i < 8; i++) p.disc(28 + Math.cos(i * 0.785) * 17.8, 2 + Math.sin(i * 0.785) * 17.8, 0.8, SHINE);
+                    p.box(46, 0, 24, 5, SHADE); p.box(46, 1, 24, 3, 0xFF12171C); if (run) for (double q = (t * 24) % 7; q < 22; q += 7) p.box(46 + q, 1.5, 3, 2, c);
+                }
+                case CELL -> { // plasma tenu par quatre stabilisateurs : il grossit avec le stock
+                    double r = 5 + 11 * Math.sqrt(u);
+                    p.disc(0, 0, 26, SHADE); p.disc(0, 0, 24.5, 0xFF0A0E13); p.glow(0, 0, 24, c, 0.2 + 0.25 * u);
+                    for (int i = 0; i < 3; i++) for (int j = 0; j < 9; j++) { double q = t * (0.9 + i * 0.5) * (i % 2 == 0 ? 1 : -1) + i * 2 + j * 0.16, d = 22.5 - i * 2.4; p.line(Math.cos(q) * d, Math.sin(q) * d, Math.cos(q + 0.17) * d, Math.sin(q + 0.17) * d, 0.6, alpha(lite, 0.25 + 0.07 * j)); }
+                    for (int i = 0; i < 4; i++) { double q = i * Math.PI / 2, x = Math.cos(q), y = Math.sin(q); if (run) p.line(x * 21, y * 21, x * r, y * r, 0.5 + 0.35 * Math.sin(t * 9 + i * 1.6), alpha(lite, 0.8)); p.line(x * 20, y * 20, x * 28, y * 28, 3.4, STEEL); p.line(x * 19.4, y * 19.4, x * 20.6, y * 20.6, 2, run ? c : SHADE); }
+                    p.disc(0, 0, r, mix(c, 0xFF0B1A2A, 0.5)); p.disc(Math.sin(t * 2) * 0.6, Math.cos(t * 1.7) * 0.6, r * 0.68, mix(c, 0xFF0B1A2A, run ? 0.1 : 0.6)); if (run) p.disc(0, 0, r * 0.34, lite);
                 }
                 case PRINT -> {
                     p.metal(-14, 14, 28, 4, SHADE); double x = run ? Math.sin(t * 5) * 11 : -11, y = 13 - 24 * u;

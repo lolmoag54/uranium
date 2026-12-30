@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "uranium:block/thoriumore_0"
+      },
+      {
+        "model": "uranium:block/thoriumore_0",
+        "y": 180
+      },
+      {
+        "model": "uranium:block/thoriumore_1"
+      },
+      {
+        "model": "uranium:block/thoriumore_1",
+        "y": 180
+      },
+      {
+        "model": "uranium:block/thoriumore_2"
+      },
+      {
+        "model": "uranium:block/thoriumore_2",
+        "y": 180
+      }
+    ]
+  }
+}

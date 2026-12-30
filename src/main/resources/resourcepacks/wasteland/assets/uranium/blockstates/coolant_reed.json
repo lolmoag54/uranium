@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "uranium:block/coolant_reed_0"
+      },
+      {
+        "model": "uranium:block/coolant_reed_1"
+      },
+      {
+        "model": "uranium:block/coolant_reed_2"
+      }
+    ]
+  }
+}

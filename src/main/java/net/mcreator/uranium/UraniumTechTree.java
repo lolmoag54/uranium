@@ -1960,7 +1960,7 @@ public final class UraniumTechTree {
                 Button b = Button.builder(buttonLabel(), btn -> open(s))
                         .bounds(p[0], p[1], 20, 20)
                         .tooltip(Tooltip.create(Component.literal("Uranium Tech Tree")))
-                        .build();
+                        .build(UraniumReactorClient.Steel::new);
                 e.addListener(b);
                 invButton = b;
                 invOwner = s;

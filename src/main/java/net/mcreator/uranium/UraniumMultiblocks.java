@@ -701,7 +701,7 @@ public final class UraniumMultiblocks {
             @Override
             protected void init() {
                 super.init();
-                if (menu.kind == Kind.ARMS) { int[] id = {3, 1, 2, 4}, x = {70, 84, 116, 130}; String[] s = {"\u00ab", "\u2039", "\u203a", "\u00bb"}; for (int i = 0; i < 4; i++) { int n = id[i]; addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.literal(s[i]), b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, n)).bounds(leftPos + x[i], topPos + 7, 13, 14).build()); } }
+                if (menu.kind == Kind.ARMS) { int[] id = {3, 1, 2, 4}, x = {70, 84, 116, 130}; String[] s = {"\u00ab", "\u2039", "\u203a", "\u00bb"}; for (int i = 0; i < 4; i++) { int n = id[i]; addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.literal(s[i]), b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, n)).bounds(leftPos + x[i], topPos + 7, 13, 14).build(UraniumReactorClient.Steel::new)); } }
             }
 
             @Override List<UraniumMachineScreens.Rec> recipes() { return list; }

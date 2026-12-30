@@ -179,14 +179,14 @@ public final class UraniumDatacenterClient {
                 UraniumStorage.Ui.slot(g, x, y);
                 if (UraniumDatacenter.failed(menu.slots.get(i).getItem())) g.fill(x, y, x + 16, y + 16, 0x90FF2020);
             }
-            g.fill(leftPos + 8, topPos + 60, leftPos + 168, topPos + 82, DARK);
+            frame(g, leftPos + 7, topPos + 59, 162, 24, 0xFF0D1116);
             UraniumStorage.Ui.playerSlots(g, leftPos, topPos + 94);
         }
 
         @Override
         protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
-            g.text(font, title, 8, 6, 0xFF404040, false);
-            g.text(font, playerInventoryTitle, 8, 84, 0xFF404040, false);
+            g.text(font, title, 8, 6, INK, false);
+            g.text(font, playerInventoryTitle, 8, 84, INK, false);
             int t = menu.info[0].get(), build = menu.info[4].get(), lost = menu.info[6].get();
             boolean on = menu.info[5].get() == 1;
             small(g, font, on ? "ONLINE" : "NO POWER", 12, 63, on ? GOOD : BAD, 0.85f);
@@ -223,11 +223,11 @@ public final class UraniumDatacenterClient {
             int x = leftPos, y = topPos, state = v(0), load = v(2) - 1;
             boolean on = (state & 1) != 0, run = (state & 8) != 0;
             UraniumStorage.Ui.panel(g, x, y, imageWidth, imageHeight);
-            g.fill(x + 8, y + 17, x + 168, y + 58, DARK);
+            frame(g, x + 7, y + 17, 162, 41, 0xFF0D1116);
             for (int i = 0; i < 2; i++) {
                 int by = y + 30 + i * 9;
                 small(g, font, i == 0 ? "CPU" : "GPU", x + 12, by, INK, 0.8f);
-                g.fill(x + 30, by, x + 90, by + 6, 0xFF0B0D10);
+                g.fill(x + 30, by, x + 90, by + 6, 0xFF2A323C);
                 g.fill(x + 31, by + 1, x + 31 + 58 * Math.min(100, v(3 + i)) / 100, by + 5, i == 0 ? COLD : 0xFFB58CFF);
                 small(g, font, v(3 + i) + "%", x + 93, by, INK, 0.8f);
             }
@@ -248,12 +248,12 @@ public final class UraniumDatacenterClient {
 
         @Override
         protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
-            g.text(font, title, 8, 6, 0xFF404040, false);
-            small(g, font, "CPU", 9, 60, 0xFF404040, 0.75f);
-            small(g, font, "GPU", 54, 60, 0xFF404040, 0.75f);
-            small(g, font, "RAM", 99, 60, 0xFF404040, 0.75f);
-            small(g, font, "Patterns (needs a CPU)", 9, 104, 0xFF404040, 0.75f);
-            small(g, font, playerInventoryTitle.getString(), 9, 133, 0xFF404040, 0.75f);
+            g.text(font, title, 8, 6, INK, false);
+            small(g, font, "CPU", 9, 60, DIM, 0.75f);
+            small(g, font, "GPU", 54, 60, DIM, 0.75f);
+            small(g, font, "RAM", 99, 60, DIM, 0.75f);
+            small(g, font, "Patterns (needs a CPU)", 9, 104, INK, 0.75f);
+            small(g, font, playerInventoryTitle.getString(), 9, 133, INK, 0.75f);
             b.tips(g, mx, my);
         }
     }

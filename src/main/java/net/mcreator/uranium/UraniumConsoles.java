@@ -245,9 +245,7 @@ final class UraniumConsoles {
         }
 
         private void slot(GuiGraphicsExtractor g, int x, int y) {
-            g.fill(x, y, x + 18, y + 18, 0xFFE6E6E6);
-            g.fill(x, y, x + 17, y + 17, 0xFF3A3F46);
-            g.fill(x + 1, y + 1, x + 17, y + 17, 0xFF8B8B8B);
+            well(g, x + 1, y + 1);
         }
         private void inventory(GuiGraphicsExtractor g, int x, int y) { for (int r = 0; r < 4; r++) for (int c = 0; c < 9; c++) slot(g, x + c * 18, y + (r == 3 ? 58 : r * 18)); }
 

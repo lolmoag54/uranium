@@ -1,6 +1,6 @@
 // Energie (2026-12-27, demande de Paul) : cable basse tension, generateurs a charbon et a petrole, coeur d'energie et pylones, reacteur a fusion.
 // node tools/atelier/energie.js [planche.png]   (MCreator FERME, puis tabs.js en dernier). Logique : UraniumPower.java, UraniumGrid.java, UraniumMultiblocks.java (fusion).
-const mc = require('./mc.js'), { cube: c, block, cloneBlock, model, blockModel, common, craft, BOARD, M, sheet } = require('./blocks.js'), { Img, hex, mul, h2 } = require('./art.js'), { A, D, J, UP } = mc;
+const mc = require('./mc.js'), { cube: c, block, cloneBlock, model, blockModel, common, craft, BOARD, M, sheet } = require('./blocks.js'), { hex, mul, h2 } = require('./art.js'), { A, D, J, UP } = mc;
 const TAB = 'Energycreativetab', P = '~/energy', el = (e, r) => ['CUSTOM:' + e, 'uranium:' + r];
 const paint = M.paint, HOT = '#ff8a2a', CYAN = '#6ae8ff', VIOLET = '#c77dff';
 
@@ -146,13 +146,6 @@ X('FusionCasingRecipe', 'fusion_casing_recipe', ['PTP', 'l l', 'PTP'], el('Fusio
 X('FusionMagnetRecipe', 'fusion_magnet_recipe', ['CtC', 'PuP', 'CtC'], el('FusionMagnet', 'fusion_magnet'), 14, PF);
 X('FusionControllerRecipe', 'fusion_controller_recipe', ['PUP', 'sus', 'PQP'], el('FusionController', 'fusion_controller'), 1, PF);
 
-// ------------------------------------------------------------------ interfaces : panneau standard, cases et pastille propres a chaque machine (panelGui de multiblocks.js)
-const SCR = `${A}textures/screens/`;
-for (const [id, color, slots] of [['coal', '#ffb84a', [[66, 37]]], ['oil', '#ff7a3c', [[66, 37]]], ['core', CYAN, []], ['fusion', VIOLET, [[66, 37]]]]) {
-  const p = Img.load(mc.abs(`${SCR}rc_m_crush.png`)), bg = p.get(20, 40), dot = p.get(165, 8); for (let y = 30; y < 60; y++) for (let x = 60; x < 150; x++) p.set(x, y, bg);
-  for (const [sx, sy] of slots) for (let y = 0; y < 18; y++) for (let x = 0; x < 18; x++) p.set(sx + x, sy - 1 + y, [...hex(y === 0 || x === 0 ? '#373737' : y === 17 || x === 17 ? '#ffffff' : '#8b8b8b'), 255]);
-  for (let y = 3; y < 13; y++) for (let x = 158; x < 172; x++) { const q = p.get(x, y); if (Math.abs(q[0] - dot[0]) + Math.abs(q[1] - dot[1]) + Math.abs(q[2] - dot[2]) < 40) p.set(x, y, [...hex(color), 255]); } p.save(mc.abs(`${SCR}rc_m_${id}.png`)); BOARD.push([id, p]);
-}
 mc.element('UraniumPower', 'code', { reg: 'uranium_power', locked: true, path: P, files: [`${J}UraniumPower.java`] });
 mc.save();
 if (process.argv[2]) sheet(BOARD, process.argv[2], { cols: 6, cell: 260 });

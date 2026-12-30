@@ -1,6 +1,19 @@
 {
   "mod_elements": [
     {
+      "name": "UraniumSky",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_sky",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumSky.java"
+        ]
+      },
+      "path": "~/mob"
+    },
+    {
       "name": "FaceReaderRecipe",
       "type": "recipe",
       "compiles": true,

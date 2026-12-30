@@ -35,7 +35,8 @@ const quads = (boxes, seed) => { const { im, el, W } = build(boxes, seed); retur
 function model(id, boxes, seed, tex = id, display = DISPLAY) {
   const { im, el, W } = build(boxes, seed); im.save(mc.abs(`${A}textures/block/${tex}.png`));
   mc.json(`models/${id}.json`, { credit: "Made with the mod's workshop script (tools/atelier)", textures: { 0: tex, particle: tex }, elements: el, display });
-  mc.json(`models/${id}.json.textures`, { mappings: { default: { name: 'default', map: { 0: tex, particle: tex } } } });
+  let known = {}; try { known = JSON.parse(mc.read(`models/${id}.json.textures`)).mappings; } catch {} // variantes (on, fault) dont MCreator se sert : on les garde
+  mc.json(`models/${id}.json.textures`, { mappings: { ...known, default: { name: 'default', map: { 0: tex, particle: tex } } } });
   mc.json(`${A}models/custom/${id}.json`, { credit: "Made with the mod's workshop script (tools/atelier)", elements: el, display });
   const q = faces(el, im, W);
   BOARD.push([id, render(q, { w: 300, h: 300, yaw: 215, pitch: 24 })]); return { im, q };

@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "uranium:block/ash_shrub_0"
+      },
+      {
+        "model": "uranium:block/ash_shrub_1"
+      },
+      {
+        "model": "uranium:block/ash_shrub_2"
+      }
+    ]
+  }
+}

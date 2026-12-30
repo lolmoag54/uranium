@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "uranium:block/rawuranium_0"
+      },
+      {
+        "model": "uranium:block/rawuranium_0",
+        "y": 180
+      },
+      {
+        "model": "uranium:block/rawuranium_1"
+      },
+      {
+        "model": "uranium:block/rawuranium_1",
+        "y": 180
+      },
+      {
+        "model": "uranium:block/rawuranium_2"
+      },
+      {
+        "model": "uranium:block/rawuranium_2",
+        "y": 180
+      }
+    ]
+  }
+}

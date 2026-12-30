@@ -42,7 +42,7 @@ import static net.mcreator.uranium.UraniumReactor.*;
  */
 @EventBusSubscriber(modid = UraniumReactor.MODID, value = Dist.CLIENT)
 public final class UraniumReactorClient {
-    static final int INK = 0xFFD8DEE6, DIM = 0xFF8C98A6, DARK = 0xFF1B1F26, DEEP = 0xFF101318, MID = 0xFF2A3038, LINE = 0xFF4A5462,
+    static final int INK = 0xFFD8DEE6, DIM = 0xFF8C98A6, DARK = 0xFF14181E, DEEP = 0xFF101318, MID = 0xFF2A3038, LINE = 0xFF4A5462,
             COLD = 0xFF4FB4FF, HOT = 0xFFFF5A3C, GOOD = 0xFF57D66B, WARN = 0xFFF0B93A, BAD = 0xFFFF4B4B, STEAMY = 0xFFC9D6E2;
     static final int W = 331, H = 240;
 
@@ -96,6 +96,23 @@ public final class UraniumReactorClient {
         g.fill(x + 1, y + 1, x + w - 1, y + h - 1, fill);
     }
 
+    /** Cadre d'acier commun a tous les ecrans du mod : arete claire, fond bleu-noir, bandeau de titre souligne a la hauteur head. */
+    static void steel(GuiGraphicsExtractor g, int x, int y, int w, int h, int head, int accent) {
+        g.fill(x, y, x + w, y + h, 0xFF000000);
+        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, 0xFF3B434D);
+        g.fill(x + 1, y + 1, x + w - 1, y + 2, 0xFF7A8591);
+        g.fill(x + 1, y + 2, x + 2, y + h - 1, 0xFF606B77);
+        g.fill(x + 3, y + 3, x + w - 3, y + h - 3, 0xFF1B2026);
+        g.fill(x + 3, y + 3, x + w - 3, y + head, 0xFF11151A);
+        g.fill(x + 3, y + head, x + w - 3, y + head + 1, mix(accent, 0xFF11151A, 0.3));
+    }
+
+    /** Case d'objet, x et y : son coin interieur. */
+    static void well(GuiGraphicsExtractor g, int x, int y) {
+        frame(g, x - 1, y - 1, 18, 18, 0xFF12161B);
+        g.fill(x, y, x + 16, y + 1, 0xFF090B0E);
+    }
+
     /** Panneau sombre a quatre vis, comme les autres machines. */
     static void panel(GuiGraphicsExtractor g, int x, int y, int w, int h) {
         frame(g, x, y, w, h, DARK);
@@ -135,6 +152,21 @@ public final class UraniumReactorClient {
         g.fill(Math.round(cx) - 2, Math.round(cy) - 2, Math.round(cx) + 2, Math.round(cy) + 2, 0xFFB9C2CC);
         g.text(font, value, Math.round(cx - font.width(value) / 2f), Math.round(cy + r * 0.28f), INK, false);
         small(g, font, unit, cx - font.width(unit) * 0.35f, cy + r * 0.28f + 10, DIM, 0.7f);
+    }
+
+    /** Bouton du jeu en plaque d'acier : Button.builder(...).build(Steel::new). Clavier, infobulle et narration ne changent pas. */
+    static final class Steel extends net.minecraft.client.gui.components.Button {
+        Steel(Builder b) { super(b); }
+
+        @Override
+        protected void extractContents(GuiGraphicsExtractor g, int mx, int my, float partial) {
+            int x = getX(), y = getY(), w = getWidth(), h = getHeight();
+            boolean over = active && isHoveredOrFocused();
+            g.fill(x, y, x + w, y + h, 0xFF05070A);
+            g.fill(x + 1, y + 1, x + w - 1, y + h - 1, over ? 0xFF7A8591 : LINE);
+            g.fillGradient(x + 2, y + 2, x + w - 1, y + h - 1, over ? 0xFF46505C : 0xFF343C46, over ? 0xFF2E3640 : 0xFF20262D);
+            extractDefaultLabel(g.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));
+        }
     }
 
     record Zone(int x, int y, int w, int h, Runnable run, String tip) { boolean in(double mx, double my) { return mx >= x && my >= y && mx < x + w && my < y + h; } }
@@ -182,13 +214,7 @@ public final class UraniumReactorClient {
         }
 
         void shell(GuiGraphicsExtractor g, int left, int top, int w, int h, String title, int lamp) {
-            g.fill(left, top, left + w, top + h, 0xFF000000);
-            g.fill(left + 1, top + 1, left + w - 1, top + h - 1, 0xFFC6C6C6);
-            g.fill(left + 1, top + 1, left + w - 2, top + 2, 0xFFFFFFFF);
-            g.fill(left + 1, top + 1, left + 2, top + h - 2, 0xFFFFFFFF);
-            g.fill(left + 2, top + h - 2, left + w - 1, top + h - 1, 0xFF555555);
-            g.fill(left + w - 2, top + 2, left + w - 1, top + h - 1, 0xFF555555);
-            g.fill(left + 4, top + 4, left + w - 4, top + 17, DARK);
+            steel(g, left, top, w, h, 17, lamp);
             g.text(font, title, left + 8, top + 7, INK, false);
             g.fill(left + w - 14, top + 7, left + w - 7, top + 14, lamp);
         }
@@ -434,18 +460,14 @@ public final class UraniumReactorClient {
         }
 
         void slot(GuiGraphicsExtractor g, int x, int y, String name) {
-            g.fill(x, y, x + 18, y + 18, 0xFFE6E6E6);
-            g.fill(x, y, x + 17, y + 17, 0xFF3A3F46);
-            g.fill(x + 1, y + 1, x + 17, y + 17, 0xFF8B8B8B);
+            well(g, x + 1, y + 1);
             small(g, font, name, x + 21, y + 7, DIM, 0.75f);
         }
 
         void inventory(GuiGraphicsExtractor g, int left, int top) {
             for (int r = 0; r < 4; r++) for (int c = 0; c < 9; c++) {
                 int x = left + 85 + c * 18, y = top + (r == 3 ? 217 : 159 + r * 18);
-                g.fill(x, y, x + 18, y + 18, 0xFFFFFFFF);
-                g.fill(x, y, x + 17, y + 17, 0xFF373737);
-                g.fill(x + 1, y + 1, x + 17, y + 17, 0xFF8B8B8B);
+                well(g, x + 1, y + 1);
             }
         }
 
@@ -692,7 +714,7 @@ public final class UraniumReactorClient {
                 }
             }
             small(g, font, "C controller   R rotor (x3)   S steam inlet", left + 12, top + 107, INK, 0.75f);
-            small(g, font, "Grey: casing or glass. Swap at least one for a condenser, one for a power port.", left + 12, top + 116, INK, 0.7f);
+            small(g, font, "Grey: casing or glass, but one condenser and one power port.", left + 12, top + 116, INK, 0.7f);
             small(g, font, "Shell " + v.getIntOr("casings", 0) + "/40   Rotors " + v.getIntOr("rotors", 0) + "/3   Condensers " + v.getIntOr("condensers", 0) + "   Ports " + v.getIntOr("ports", 0), left + 12, top + 127, DIM, 0.75f);
             b.button(g, mx, my, left + 170, top + 135, 74, 13, "SHOW ME", false, WARN, "Outlines the missing block in the world", v.contains("at") ? () -> { order(SHOW, pos, 0); onClose(); } : null);
         }
