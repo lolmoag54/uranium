@@ -158,14 +158,16 @@ public final class UraniumDatacenter {
 
     /** Une dalle perforee devant le pied de la colonne amene de l'air froid ; sous un toit de confinement, il ne se melange pas a l'air chaud. */
     static double chill(Level l, BlockPos p) {
-        if (role(l.getBlockState(p)) != Role.CABINET) return 0;
+        if (!tower(l, p)) return 0;
         Direction f = UraniumStorage.facing(l.getBlockState(p));
         BlockPos q = p, front = p.relative(f);
-        for (int i = 0; i < 4 && role(l.getBlockState(q.below())) == Role.CABINET; i++) q = q.below();
+        for (int i = 0; i < 4 && tower(l, q.below()); i++) q = q.below();
         if (!l.isLoaded(front) || !path(l.getBlockState(q.relative(f).below())).equals(TILE)) return 0;
         for (int i = 1; i <= 4; i++) if (path(l.getBlockState(front.above(i))).equals(ROOF)) return 8;
         return 4;
     }
+
+    private static boolean tower(Level l, BlockPos p) { Role r = role(l.getBlockState(p)); return r == Role.CABINET || r == Role.RACK; }
 
     static int modules(Network n, String id) { int k = 0; for (BlockPos p : n.cabinets) { Container c = bay(n.level, p); if (c != null && on((BlockEntity) c)) k += count(c, id); } return k; }
     static int switches(Network n) { return Math.min(4, modules(n, SWITCH)); }
@@ -275,7 +277,7 @@ public final class UraniumDatacenter {
             for (int i = 0; i < c.getContainerSize(); i++) if (UraniumStorage.isCell(c.getItem(i)) && failed(c.getItem(i)) && !blank(c.getItem(i))) bad = i;
             for (int i = 0; i < c.getContainerSize(); i++) { ItemStack s = c.getItem(i); if (s.is(c.getItem(bad).getItem()) && !failed(s) && CellSpec.data(s).equals(CellData.EMPTY)) spare = i; }
         }
-        int done = spare < 0 ? 0 : d.getIntOr("dcBuild", 0) + 1;
+        int done = spare < 0 ? 0 : d.getIntOr("dcBuild", 0) + 1 + (n == null ? 0 : UraniumRack.speed(n, UraniumRack.REBUILD, 12));
         if (done > 0) { busy(be, bad); busy(be, spare); }
         if (done >= REBUILD) {
             ItemStack from = c.getItem(bad);
@@ -294,6 +296,8 @@ public final class UraniumDatacenter {
         List<BlockPos> all = new ArrayList<>(n.cabinets);
         all.addAll(n.tapes);
         all.addAll(n.links);
+        all.addAll(n.racks);
+        all.addAll(n.controllers);
         for (BlockPos q : all) {
             Container c = p.closerThan(q, REACH) ? bay(l, q) : null;
             if (c == null && !(p.closerThan(q, REACH) && l.isLoaded(q))) continue;
@@ -621,6 +625,7 @@ public final class UraniumDatacenter {
             if (t >= HOT && !(t <= top)) top = t;
         }
         if (hot > 0) out.add((top >= BURNING ? "2" : "1") + hot + " cabinet" + (hot > 1 ? "s" : "") + " too hot, up to " + Math.round(top) + " C: disks may fail");
+        for (BlockPos p : n.racks) { UraniumClimate.Rack k = UraniumRack.at(l, p); if (k != null && k.on && (k.hot || !k.powered)) out.add((k.hot ? "2Compute rack shut down, too hot" : "1Compute rack without power") + " (" + p.toShortString() + ")"); }
         for (BlockPos p : n.pdus) if (fe(l, p) < PDU_FE / 4) out.add((fe(l, p) == 0 ? "2PDU without power" : "1PDU low") + " (" + p.toShortString() + ")");
         for (BlockPos p : n.links) if (joined(l, p) == null) out.add("1Site link down (" + p.toShortString() + ")");
         for (BlockPos p : n.generators) { Container c = bay(l, p); if (c != null && UraniumPower.fuel(UraniumPower.Kind.OIL, c.getItem(0)) == 0 && ((BlockEntity) c).getPersistentData().getIntOr("dcFuel", 0) == 0) out.add("1Backup generator without fuel (" + p.toShortString() + ")"); }
@@ -663,15 +668,20 @@ public final class UraniumDatacenter {
         int need = r == Role.TERMINAL || r == Role.CONSOLE || r == Role.WORKBENCH || r == Role.ENCODER || r == Role.ACCESS_POINT && UraniumStorage.is(held, UraniumStorage.WIRELESS_TERMINAL) ? READ : ADMIN;
         if (n != null && refused(sp, n, need)) { UraniumStorage.consume(e); return true; }
         BlockEntity be = l.getBlockEntity(pos);
-        if (UraniumStorage.is(held, KIT) && (r == Role.CABINET || r == Role.DRIVE)) {
+        if (UraniumStorage.is(held, KIT) && r == Role.CABINET) {
             UraniumStorage.consume(e);
             if (sp != null && be instanceof Container c) repair(sp, pos, c, held);
             return true;
         }
         if (UraniumStorage.is(held, UraniumStorage.NETWORK_TOOL)) return false;
         switch (r) {
+            case RACK -> {
+                if (held.getItem() instanceof net.minecraft.world.item.BlockItem b && UraniumClimate.isPlumbing(b.getBlock().defaultBlockState())) return false; // un cable se pose contre elle
+                UraniumStorage.consume(e);
+                if (sp != null) UraniumRack.open(sp, pos, q -> false);
+            }
             case CABINET, TAPES -> { UraniumStorage.consume(e); if (sp != null && be instanceof Container c) open(sp, pos, c); }
-            case PDU -> { UraniumStorage.consume(e); if (sp != null) sp.sendOverlayMessage(Component.literal(String.format(java.util.Locale.ROOT, "PDU: %,d / %,d FE, feeds %d cabinets. Wire it at 2,400 V.", fe(l, pos), PDU_FE, n.cabinets.stream().filter(q -> q.closerThan(pos, REACH)).count()))); }
+            case PDU -> { UraniumStorage.consume(e); if (sp != null) sp.sendOverlayMessage(Component.literal(String.format(java.util.Locale.ROOT, "PDU: %,d / %,d FE, feeds %d cabinets and %d compute racks. Wire it at 2,400 V.", fe(l, pos), PDU_FE, n.cabinets.stream().filter(q -> q.closerThan(pos, REACH)).count(), n.racks.stream().filter(q -> q.closerThan(pos, REACH)).count()))); }
             case GENERATOR -> { UraniumStorage.consume(e); if (sp != null && be instanceof Container c) refuel(sp, pos, c, held); }
             case LINK -> { UraniumStorage.consume(e); if (sp != null && be != null) pair(sp, pos, be, held); }
             case CONSOLE -> {
@@ -870,7 +880,7 @@ public final class UraniumDatacenter {
 
     // ================================================================== console : ce que voit l'ecran, et ses ordres
     static final Map<UUID, BlockPos> VIEWERS = new HashMap<>();
-    static final int CLOSE = 0, DROP_RULE = 1, RULE_MIN = 2, RULE_AUTO = 3, LOCK = 4, LEVEL = 5, DROP_USER = 6, FETCH = 7, MUTE = 8;
+    static final int CLOSE = 0, DROP_RULE = 1, RULE_MIN = 2, RULE_AUTO = 3, LOCK = 4, LEVEL = 5, DROP_USER = 6, FETCH = 7, MUTE = 8, RACK_POWER = 9, RACK_TASK = 10;
 
     @SubscribeEvent
     public static void stopped(ServerStoppedEvent e) { VIEWERS.clear(); DOORS.clear(); SEEN.clear(); RECALL.clear(); BUSY.clear(); }
@@ -914,6 +924,12 @@ public final class UraniumDatacenter {
             case LEVEL -> { if (u != null && !o.who.equals(me)) u.putInt("lv", Math.clamp(o.arg, READ, ADMIN)); }
             case DROP_USER -> { if (u != null && !o.who.equals(me)) list(c, "users").remove((Object) u); }
             case FETCH -> { for (Key k : archived(n).keySet()) if (k.hash == o.arg) recalls(l, n).add(k); }
+            case RACK_POWER, RACK_TASK -> {
+                UraniumClimate.Rack k = null;
+                for (BlockPos q : n.racks) if (Long.toString(q.asLong()).equals(o.who)) k = UraniumRack.at(l, q);
+                if (k == null) return;
+                if (o.op == RACK_POWER) UraniumRack.power(k); else UraniumRack.task(k, o.arg);
+            }
             case MUTE -> c.putBoolean("mute", !c.getBooleanOr("mute", false));
             default -> { return; }
         }
@@ -956,6 +972,25 @@ public final class UraniumDatacenter {
             cabs.add(k);
         }
         t.put("cabs", cabs);
+        ListTag racks = new ListTag();
+        for (BlockPos q : n.racks) {
+            UraniumClimate.Rack x = UraniumRack.at(l, q);
+            if (x == null) continue;
+            draw += (int) Math.round(x.kw * UraniumClimate.FE_PER_KW);
+            if (racks.size() >= 32) continue;
+            CompoundTag k = new CompoundTag();
+            k.putLong("p", q.asLong());
+            k.putInt("task", x.task);
+            k.putBoolean("on", x.on);
+            k.putBoolean("run", x.running());
+            k.putBoolean("busy", x.busy);
+            k.putString("st", x.hot ? "Too hot" : !x.powered ? "No power" : !x.on ? "Off" : !x.running() ? "Room too hot" : x.load >= 0 ? "Fixed load" : x.task == UraniumRack.REPAIR && x.fix > 0 ? "Repairing " + (int) (x.fix * 100 / UraniumRack.REPAIR_TIME) + "%" : x.busy ? "Working" : "Idle");
+            k.putString("parts", "CPU " + x.cpus + "  GPU " + x.gpus + "  RAM " + x.rams);
+            k.putFloat("t", (float) x.temp);
+            k.putInt("cost", (int) Math.round(x.kw * UraniumClimate.FE_PER_KW));
+            racks.add(k);
+        }
+        t.put("racks", racks);
         t.putInt("draw", draw);
         t.putInt("ups", stored);
         long pdu = 0;

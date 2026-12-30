@@ -16,7 +16,7 @@
     "displayFluidOverlay": false,
     "states": [
       {
-        "texture": "server_rack",
+        "texture": "server_rack_on",
         "textureTop": "",
         "textureLeft": "",
         "textureFront": "",
@@ -28,12 +28,12 @@
         "hasCustomBoundingBox": false,
         "boundingBoxes": [
           {
-            "mx": 0.0,
-            "my": 0.0,
-            "mz": 0.0,
-            "Mx": 16.0,
-            "My": 16.0,
-            "Mz": 16.0,
+            "mx": 0,
+            "my": 0,
+            "mz": 0,
+            "Mx": 16,
+            "My": 16,
+            "Mz": 16,
             "subtract": false
           }
         ],
@@ -50,7 +50,7 @@
         ]
       },
       {
-        "texture": "server_rack",
+        "texture": "server_rack_fault",
         "textureTop": "",
         "textureLeft": "",
         "textureFront": "",
@@ -62,12 +62,12 @@
         "hasCustomBoundingBox": false,
         "boundingBoxes": [
           {
-            "mx": 0.0,
-            "my": 0.0,
-            "mz": 0.0,
-            "Mx": 16.0,
-            "My": 16.0,
-            "Mz": 16.0,
+            "mx": 0,
+            "my": 0,
+            "mz": 0,
+            "Mx": 16,
+            "My": 16,
+            "Mz": 16,
             "subtract": false
           }
         ],
@@ -88,7 +88,7 @@
     "itemTexture": "",
     "particleTexture": "",
     "blockSetType": "OAK",
-    "leavesParticleChance": 0.0,
+    "leavesParticleChance": 0,
     "tintType": "No tint",
     "isItemTinted": false,
     "hasTransparency": true,
@@ -97,12 +97,12 @@
     "disableOffset": false,
     "boundingBoxes": [
       {
-        "mx": 0.0,
-        "my": 0.0,
-        "mz": 0.0,
-        "Mx": 16.0,
-        "My": 16.0,
-        "Mz": 16.0,
+        "mx": 0,
+        "my": 0,
+        "mz": 0,
+        "Mx": 16,
+        "My": 16,
+        "Mz": 16,
         "subtract": false
       }
     ],
@@ -119,8 +119,8 @@
     "specialInformation": {
       "fixedValue": []
     },
-    "hardness": 2.0,
-    "resistance": 6.0,
+    "hardness": 2,
+    "resistance": 6,
     "hasGravity": false,
     "isWaterloggable": false,
     "hasBlockItem": true,
@@ -137,7 +137,7 @@
     "xpAmountMax": 0,
     "useLootTableForDrops": false,
     "requiresCorrectTool": false,
-    "enchantPowerBonus": 0.0,
+    "enchantPowerBonus": 0,
     "plantsGrowOn": false,
     "canRedstoneConnect": false,
     "hasCustomOpacity": false,
@@ -147,7 +147,7 @@
     "isReplaceable": false,
     "canProvidePower": false,
     "emittedRedstonePower": {
-      "fixedValue": 15.0
+      "fixedValue": 15
     },
     "colorOnMap": "DEFAULT",
     "noteBlockInstrument": "harp",
@@ -160,8 +160,8 @@
     "fireSpreadSpeed": 0,
     "isLadder": false,
     "slipperiness": 0.6,
-    "speedFactor": 1.0,
-    "jumpFactor": 1.0,
+    "speedFactor": 1,
+    "jumpFactor": 1,
     "reactionToPushing": "NORMAL",
     "isNotColidable": false,
     "soundOnStep": "METAL",
@@ -172,7 +172,7 @@
     "placeSound": "",
     "stepSound": "",
     "luminance": {
-      "fixedValue": 0.0
+      "fixedValue": 0
     },
     "unbreakable": false,
     "vanillaToolTier": "NONE",
@@ -180,21 +180,17 @@
     "sensitiveToVibration": false,
     "vibrationalEvents": [],
     "vibrationSensitivityRadius": {
-      "fixedValue": 7.0
+      "fixedValue": 7
     },
     "hasInventory": true,
     "guiBoundTo": "",
     "openGUIOnRightClick": false,
-    "inventorySize": 1,
+    "inventorySize": 17,
     "inventoryStackSize": 1,
-    "inventoryDropWhenDestroyed": false,
+    "inventoryDropWhenDestroyed": true,
     "inventoryComparatorPower": false,
-    "inventoryOutSlotIDs": [
-      0
-    ],
-    "inventoryInSlotIDs": [
-      0
-    ],
+    "inventoryOutSlotIDs": [],
+    "inventoryInSlotIDs": [],
     "hasEnergyStorage": true,
     "energyInitial": 0,
     "energyCapacity": 40000,

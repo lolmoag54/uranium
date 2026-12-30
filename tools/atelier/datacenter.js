@@ -58,7 +58,7 @@ const genset = on => [
 ];
 const BLOCKS = [ // [element, titre, eteint, allume, cases, reserve FE, infobulles]
   ['ServerCabinet', 'Server Cabinet', cabinet, 12, 400000, ['12 bays: storage cells, RAID, compression, network and UPS modules.', 'Powered by a power distribution unit on the same network. Stack them.']],
-  ['PowerDistributionUnit', 'Power Distribution Unit', pdu, 0, 400000, ['Needs 2,400 V: link its terminal with high voltage wire.', 'Feeds every cabinet, tape library and site link of its network within 32 blocks.']],
+  ['PowerDistributionUnit', 'Power Distribution Unit', pdu, 0, 400000, ['Needs 2,400 V: link its terminal with high voltage wire.', 'Feeds the controller, cabinets, compute racks, tapes and site links of its network within 32 blocks.']],
   ['OpsConsole', 'Operations Console', consoleScreen, 0, 0, ['Fill, heat, power, disks, access, alerts and history of the network.', 'Right-click with an item: watch its stock. With a badge: let its owner in.']],
   ['TapeLibrary', 'Tape Library', tape, 8, 40000, ['Holds 8 tape cartridges. Archives what nobody uses when the disks are nearly full.', 'Slow: ask for an archived item on the operations console.']],
   ['DatacenterLink', 'Datacenter Link', link, 0, 40000, ['Two linked sites share their storage, at any distance and in any dimension.', 'Pair them with a site link key. Keeps its own site loaded.']],
@@ -160,8 +160,8 @@ lines(`${J}ShaperLogic.java`, ls => { drop(ls, /datacenter \(tools\/atelier\/dat
   ls.splice(i + 1, 0, '        // 2026-12-30 : datacenter (tools/atelier/datacenter.js)', ...SHAPER.map(([r, fe, ...rows]) => `        add(list, "uranium:${r}", 1, ${fe}, 1, ${rows.map(x => `"${x}"`).join(', ')});`)); });
 const NODES = [], node = (id, item, title, text, col, row, cat, sys, ...from) => NODES.push(`            bonus("${id}", "${item}", "${title}", "${text}", ${col}, ${row}, ${cat}, SYS_${sys}, ${from.map(x => `"${x}"`).join(', ')});`);
 const W = 60; // rangees libres sous les autres branches
-node('dc_cabinet', 'server_cabinet', 'Server cabinet', 'Twelve bays behind a glass door: storage cells and modules, each with its lights. Feed it with a power distribution unit.', 0, W, 'MACHINE', 'RADIUM', 'st_drive');
-node('dc_pdu', 'power_distribution_unit', 'Power distribution unit', 'Takes 2,400 V and feeds every cabinet of its network within 32 blocks.', 1, W, 'MACHINE', 'RADIUM', 'dc_cabinet');
+node('dc_cabinet', 'server_cabinet', 'Server cabinet', 'Twelve bays behind a glass door: storage cells and modules, each with its lights. The network keeps its items there. Feed it with a power distribution unit.', 0, W, 'MACHINE', 'RADIUM', 'st_controller');
+node('dc_pdu', 'power_distribution_unit', 'Power distribution unit', 'Takes 2,400 V and feeds the controller, every cabinet and every compute rack of its network within 32 blocks.', 1, W, 'MACHINE', 'RADIUM', 'dc_cabinet');
 node('dc_ups', 'ups_module', 'UPS module', '100,000 FE of reserve in a cabinet. It also keeps the storage controller alive through a power cut.', 2, W, 'MATIERE', 'RADIUM', 'dc_pdu');
 node('dc_genset', 'backup_generator', 'Backup generator', 'Starts by itself when the power distribution unit runs low.', 3, W, 'MACHINE', 'RADIUM', 'dc_pdu');
 node('dc_switch', 'switch_module', 'Network switch', 'Faster buses and autocrafting, up to four on a network. The terminal is always instant.', 0, W + 1, 'MATIERE', 'RADIUM', 'dc_cabinet');

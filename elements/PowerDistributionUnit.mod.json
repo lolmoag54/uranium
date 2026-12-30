@@ -81,7 +81,7 @@
     "specialInformation": {
       "fixedValue": [
         "Needs 2,400 V: link its terminal with high voltage wire.",
-        "Feeds every cabinet, tape library and site link of its network within 32 blocks."
+        "Feeds the controller, cabinets, compute racks, tapes and site links of its network within 32 blocks."
       ]
     },
     "hardness": 3.5,

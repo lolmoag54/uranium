@@ -4,14 +4,14 @@
       "name": "default",
       "map": {
         "0": "storage_controller",
-        "1": "server_core_off"
+        "particle": "storage_controller"
       }
     },
     "on": {
       "name": "on",
       "map": {
         "0": "storage_controller_on",
-        "1": "server_core"
+        "particle": "storage_controller_on"
       }
     }
   }

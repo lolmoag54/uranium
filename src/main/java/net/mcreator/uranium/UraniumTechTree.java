@@ -235,10 +235,9 @@ public final class UraniumTechTree {
             bonus("st_cpu", "centralunit", "Central unit", "Computing unit for big cells and the controller.", 9, 5, MACHINE, SYS_RADIUM, "st_board");
             bonus("st_controller", "storage_controller", "Storage controller", "Heart of the storage network. Feed it FE with a wire (8 FE/t + 4 to 8 per device).", 10, 5, MACHINE, SYS_RADIUM, "st_cpu", "st_dram");
             bonus("st_cable", "storage_cable", "Storage cable", "Links storage devices to the controller. Does not carry FE.", 10, 6, MATIERE, SYS_RADIUM, "st_controller");
-            bonus("st_drive", "storage_drive", "Storage drive", "Holds 10 storage cells. Priority with the network tool.", 11, 5, MACHINE, SYS_RADIUM, "st_controller");
-            bonus("st_cell", "item_cell_1k", "1k item cell", "The 1k item cell: 1,024 bytes, 63 types. Bigger ones and fluid cells follow.", 11, 6, MATIERE, SYS_RADIUM, "st_drive");
-            bonus("st_terminal", "storage_terminal", "Storage terminal", "Search (@mod, #tag), sort, take and store everything. Built-in 3x3 crafting grid fed by the network.", 12, 5, MACHINE, SYS_RADIUM, "st_drive");
-            bonus("st_bus", "import_bus", "Import bus", "Pulls from the block it touches into the network, with filters. It drinks liquids too, if the network has a fluid cell.", 12, 6, MACHINE, SYS_RADIUM, "st_drive");
+            bonus("st_cell", "item_cell_1k", "1k item cell", "The 1k item cell: 1,024 bytes, 63 types. Bigger ones and fluid cells follow.", 11, 6, MATIERE, SYS_RADIUM, "st_controller");
+            bonus("st_terminal", "storage_terminal", "Storage terminal", "Search (@mod, #tag), sort, take and store everything. Built-in 3x3 crafting grid fed by the network.", 12, 5, MACHINE, SYS_RADIUM, "st_controller");
+            bonus("st_bus", "import_bus", "Import bus", "Pulls from the block it touches into the network, with filters. It drinks liquids too, if the network has a fluid cell.", 12, 6, MACHINE, SYS_RADIUM, "st_controller");
             bonus("st_workbench", "cell_workbench", "Cell workbench", "Partition a cell, add equal distribution or overflow void cards.", 12, 7, MACHINE, SYS_RADIUM, "st_cell");
             bonus("st_wireless", "wireless_access_point", "Wireless access", "Foot of the wireless relay. Range cards add up to 512 blocks each. Works alone; masts on top deploy its dish.", 13, 5, MACHINE, SYS_RADIUM, "st_terminal");
             bonus("st_mast", "relay_mast", "Relay mast", "Two on an access point, or three with base plates: the dish opens, and height no longer counts in the range.", 13, 9, METAL, SYS_RADIUM, "st_wireless");
@@ -257,7 +256,7 @@ public final class UraniumTechTree {
             bonus("cl_plant", "climate_plant_controller", "Climate plant", "5 wide, 4 high, 5 deep. 240 kW of cooling or heating on one R32 circuit, as much as 8 outdoor units.", 14, 10, MACHINE, SYS_RADIUM, "cl_scroll");
             bonus("cl_panel", "climate_panel", "Climate control panel", "Rooms, R32 circuits, power, temperature history and alarms. Also in the storage terminal.", 12, 8, MACHINE, SYS_RADIUM, "cl_indoor");
             bonus("cl_remote", "climate_remote", "Climate remote", "Right click an indoor unit to pair it, then control that unit from 48 blocks away.", 12, 9, EQUIPEMENT, SYS_RADIUM, "cl_indoor");
-            bonus("cl_rack", "server_rack", "Compute rack", "CPU and GPU servers: each one speeds up the autocrafting of its room, up to 3. They get hot: cool the room. Structure: 1 wide, 2 high, 1 deep.", 13, 8, MACHINE, SYS_RADIUM, "cl_indoor");
+            bonus("cl_rack", "server_rack", "Compute rack", "Put computer CPUs, GPUs and RAM in it and pick its job: autocrafting, RAID rebuilding, disk repair or faster machines. With a CPU it crafts patterns by itself. It gets hot. Structure: 1 wide, 2 high, 1 deep.", 13, 8, MACHINE, SYS_RADIUM, "cl_indoor");
 
             // Portail Wasteland
             bonus("critical_eye", "critical_eye", "Critical eye", "Right click it in the Wasteland: it looks toward the nearest gate to Ground Zero. In reactor, laboratory and military chests, or crafted.", 2, 6, EQUIPEMENT, SYS_RADIUM, "portal");
@@ -695,12 +694,12 @@ public final class UraniumTechTree {
             bonus("st_c4k", "item_cell_4k", "4k item cell", "4,096 bytes, 63 types.", 9, 7, MATIERE, SYS_RADIUM, "st_cell");
             bonus("st_c16k", "item_cell_16k", "16k item cell", "16,384 bytes, 63 types.", 9, 8, MATIERE, SYS_RADIUM, "st_c4k");
             bonus("st_c64k", "item_cell_64k", "64k item cell", "65,536 bytes, 63 types.", 9, 9, MATIERE, SYS_RADIUM, "st_c16k");
-            bonus("st_f1k", "fluid_cell_1k", "1k fluid cell", "Goes in a storage drive, like an item cell. Then shift-click a full bucket in the terminal, or put an import bus against water, a tank or a pump.", 8, 7, MATIERE, SYS_RADIUM, "st_cell");
+            bonus("st_f1k", "fluid_cell_1k", "1k fluid cell", "Goes in a server cabinet, like an item cell. Then shift-click a full bucket in the terminal, or put an import bus against water, a tank or a pump.", 8, 7, MATIERE, SYS_RADIUM, "st_cell");
             bonus("st_f4k", "fluid_cell_4k", "4k fluid cell", "4,096 bytes, 5 types.", 8, 8, MATIERE, SYS_RADIUM, "st_f1k");
             bonus("st_f16k", "fluid_cell_16k", "16k fluid cell", "16,384 bytes, 5 types.", 8, 9, MATIERE, SYS_RADIUM, "st_f4k");
             bonus("st_export", "export_bus", "Export bus", "Takes from the network and pushes into the block it touches.", 15, 5, MATIERE, SYS_RADIUM, "st_bus");
             bonus("st_storage", "storage_bus", "Storage bus", "Makes a chest part of the network.", 15, 6, MATIERE, SYS_RADIUM, "st_bus");
-            bonus("st_io", "io_port", "IO port", "Empties cells into the network, or fills them.", 15, 7, MATIERE, SYS_RADIUM, "st_drive");
+            bonus("st_io", "io_port", "IO port", "Empties cells into the network, or fills them.", 15, 7, MATIERE, SYS_RADIUM, "st_controller");
             bonus("st_tool", "network_tool", "Network tool", "Sets priorities, and tells what is wrong with a network.", 15, 8, EQUIPEMENT, SYS_RADIUM, "st_controller");
             bonus("st_remote", "wireless_terminal", "Wireless terminal", "The storage terminal in your hand, within range of an access point.", 14, 5, EQUIPEMENT, SYS_RADIUM, "st_wireless");
             bonus("st_equal", "equal_distribution_card", "Equal distribution card", "Every type in the cell gets the same share.", 10, 10, MATIERE, SYS_RADIUM, "st_workbench");
@@ -837,8 +836,8 @@ public final class UraniumTechTree {
             bonus("pc_monitor", "pc_monitor", "PC screen", "Every machine around the PC on one screen: what it does, its power, and its own interface, opened from here. Better parts reach further and run higher tiers.", 2, 53, MACHINE, SYS_THORIUM, "pc_bench");
             bonus("pc_cable", "video_cable", "Video cable", "Right-click the PC, then the screen. 16 blocks at most. You get it back with the screen.", 3, 53, MATIERE, SYS_THORIUM, "pc_monitor");
             // Datacenter (tools/atelier/datacenter.js, moteur : UraniumDatacenter) : tout en bonus
-            bonus("dc_cabinet", "server_cabinet", "Server cabinet", "Twelve bays behind a glass door: storage cells and modules, each with its lights. Feed it with a power distribution unit.", 0, 60, MACHINE, SYS_RADIUM, "st_drive");
-            bonus("dc_pdu", "power_distribution_unit", "Power distribution unit", "Takes 2,400 V and feeds every cabinet of its network within 32 blocks.", 1, 60, MACHINE, SYS_RADIUM, "dc_cabinet");
+            bonus("dc_cabinet", "server_cabinet", "Server cabinet", "Twelve bays behind a glass door: storage cells and modules, each with its lights. The network keeps its items there. Feed it with a power distribution unit.", 0, 60, MACHINE, SYS_RADIUM, "st_controller");
+            bonus("dc_pdu", "power_distribution_unit", "Power distribution unit", "Takes 2,400 V and feeds the controller, every cabinet and every compute rack of its network within 32 blocks.", 1, 60, MACHINE, SYS_RADIUM, "dc_cabinet");
             bonus("dc_ups", "ups_module", "UPS module", "100,000 FE of reserve in a cabinet. It also keeps the storage controller alive through a power cut.", 2, 60, MATIERE, SYS_RADIUM, "dc_pdu");
             bonus("dc_genset", "backup_generator", "Backup generator", "Starts by itself when the power distribution unit runs low.", 3, 60, MACHINE, SYS_RADIUM, "dc_pdu");
             bonus("dc_switch", "switch_module", "Network switch", "Faster buses and autocrafting, up to four on a network. The terminal is always instant.", 0, 61, MATIERE, SYS_RADIUM, "dc_cabinet");
@@ -5256,7 +5255,7 @@ public final class UraniumTechTree {
                 "pu_purifier", "mox_fab", "pu_foundry", "ra_electrolyzer",
                 "pl_extractor", "pl_column", "pl_cracker", "pl_reactor",
                 // 2026-12-17 (retour de Paul) : le stockage et l'autocraft ont aussi leur guide "How it works"
-                "st_controller", "st_cable", "st_drive", "st_cell", "st_terminal", "st_bus", "st_workbench", "st_wireless",
+                "st_controller", "st_cable", "dc_cabinet", "dc_pdu", "st_cell", "st_terminal", "st_bus", "st_workbench", "st_wireless",
                 "st_pattern", "st_encoder", "st_assembler",
                 // 2026-12-22 : la Faconneuse
                 "shaper",
@@ -5356,7 +5355,7 @@ public final class UraniumTechTree {
                 case "pl_column": return plColumnScene();
                 case "pl_cracker": return plCrackerScene();
                 case "pl_reactor": return plReactorScene();
-                case "st_controller", "st_cable", "st_drive", "st_cell": return stNetworkScene();
+                case "st_controller", "st_cable", "dc_cabinet", "dc_pdu", "st_cell": return stNetworkScene();
                 case "st_f1k": return stFluidScene();
                 case "wind", "wd_mast", "wd_rotor": return windScene();
                 case "portal", "fusion_beacon": return shrineScene();
@@ -5695,13 +5694,15 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The storage controller is the heart of the network. Every storage block linked to it shares the same items and fluids.")
                     .at(2, 1, 1).put("st_controller", 2, 1, 1);
-            stBase(s, "Power it with a wire at 120 V: 8 FE/t, plus 4 to 8 per drive, bus, terminal and assembler. Without power the whole network goes offline.");
+            stBase(s, "Power it with a wire at 120 V: 8 FE/t, plus 4 to 8 per bus, terminal and assembler. Without power the whole network goes offline.");
             s.step("Storage blocks connect when they touch, or through storage cables. Storage cables only carry the network, not FE.")
-                    .at(3, 1, 0).put("st_drive", 3, 1, 1, 0.1f).put("st_cable", 3, 1, 0, 0.3f).put("st_cable", 4, 1, 0, 0.45f);
-            s.step("The storage drive holds 10 storage cells. Right-click it and put the cells in; a green, yellow or red dot shows how full each cell is.")
+                    .at(3, 1, 0).put("dc_cabinet", 3, 1, 1, 0.1f).put("st_cable", 3, 1, 0, 0.3f).put("st_cable", 4, 1, 0, 0.45f);
+            s.step("The server cabinet holds the storage cells, up to 12 cells and modules. Right-click it and put them in; the light of each one tells how it is doing.")
                     .at(3, 1, 1).flow("item_cell_1k", 2, 4.2f, 1.6f, 2.4f, 3.6f, 1.6f, 1.6f, 3.5f, 1.4f, 1.5f);
-            s.step("Item cells 1k, 4k, 16k and 64k count bytes: up to 63 item types each. Fluid cells 1k to 16k hold up to 5 fluids: their own guide shows how to fill them. Several drives add their space together.")
+            s.step("Item cells 1k, 4k, 16k and 64k count bytes: up to 63 item types each. Fluid cells 1k to 16k hold up to 5 fluids: their own guide shows how to fill them. Several cabinets add their space together.")
                     .at(3, 1, 1).flow("fluid_cell_1k", 1, 4.2f, 1.6f, 2.4f, 3.6f, 1.6f, 1.6f, 3.5f, 1.4f, 1.5f);
+            s.step("A cabinet has no plug: a power distribution unit on the same network feeds the controller, every cabinet and every compute rack within 32 blocks. Wire it at 2,400 V.")
+                    .at(4, 1, 1).put("dc_pdu", 4, 1, 1, 0.1f);
             s.step("Add a storage terminal to see and use everything (see its own guide). The network tool shows the status, energy and space of a network.")
                     .at(1, 1, 1).put("st_terminal", 1, 1, 1, 0.1f);
             return s;
@@ -5710,8 +5711,8 @@ public final class UraniumTechTree {
         /** 2026-12-29 (demande de Frivolus) : comment mettre un liquide dans le reseau. */
         private static Scene stFluidScene() {
             Scene s = new Scene()
-                    .step("Liquids need a fluid cell. Right-click a storage drive and put the fluid cell in it, next to the item cells. Without one, the network refuses every liquid.")
-                    .at(3, 1, 1).put("st_controller", 2, 1, 1).put("st_drive", 3, 1, 1).put("st_terminal", 1, 1, 1).flow("fluid_cell_1k", 1, 4.2f, 1.6f, 2.4f, 3.6f, 1.6f, 1.6f, 3.5f, 1.4f, 1.5f);
+                    .step("Liquids need a fluid cell. Right-click a server cabinet and put the fluid cell in it, next to the item cells. Without one, the network refuses every liquid.")
+                    .at(3, 1, 1).put("st_controller", 2, 1, 1).put("dc_cabinet", 3, 1, 1).put("st_terminal", 1, 1, 1).flow("fluid_cell_1k", 1, 4.2f, 1.6f, 2.4f, 3.6f, 1.6f, 1.6f, 3.5f, 1.4f, 1.5f);
             s.step("By hand: open the terminal and shift-click a full bucket, or hold it and click the list. The liquid goes in and the empty bucket comes back.")
                     .at(1, 1, 1).flow("minecraft:water_bucket", 1, 0.4f, 1.6f, 3.2f, 1.5f, 1.8f, 1.5f);
             s.step("By itself: put an import bus on the network, with its mouth against water, lava, a tank or a water pump. It sucks 2 buckets per second.")
@@ -5742,7 +5743,7 @@ public final class UraniumTechTree {
         private static Scene stTerminalScene() {
             Scene s = new Scene()
                     .step("The storage terminal is the window on the network: every item and fluid of every cell, in one list.")
-                    .at(1, 1, 1).put("st_controller", 2, 1, 1).put("st_drive", 3, 1, 1).put("st_terminal", 1, 1, 1, 0.2f);
+                    .at(1, 1, 1).put("st_controller", 2, 1, 1).put("dc_cabinet", 3, 1, 1).put("st_terminal", 1, 1, 1, 0.2f);
             s.step("Left side: left-click takes a stack, right-click half, shift-click sends it to your inventory. Click with an item in hand to store it. Empty bucket on a fluid: 1000 mB.")
                     .at(1, 1, 1).flow("minecraft:iron_ingot", 2, 1.5f, 1.6f, 1.5f, 1.2f, 2.2f, 2.4f, 0.6f, 1.6f, 3.4f);
             s.step("Search by name, @mod or #tag. The sort button switches between name, count and mod. Store inventory sends your whole inventory (not the hotbar) to the network.")
@@ -5759,7 +5760,7 @@ public final class UraniumTechTree {
         private static Scene stBusScene() {
             Scene s = new Scene()
                     .step("Buses link the network to normal containers. They face the container they work on.")
-                    .at(2, 1, 1).put("st_controller", 2, 1, 1).put("st_drive", 3, 1, 1)
+                    .at(2, 1, 1).put("st_controller", 2, 1, 1).put("dc_cabinet", 3, 1, 1)
                     .put("import_bus", 1, 1, 1, 0.2f).put("minecraft:barrel", 0, 1, 1, 0.35f);
             s.step("Import bus: pulls the items of the container into the network, a few at a time. Put it on a furnace or a machine output to collect its products.")
                     .at(1, 1, 1).flow("minecraft:iron_ingot", 2, 0.5f, 1.6f, 1.5f, 1.5f, 1.6f, 1.5f, 2.5f, 1.6f, 1.5f);
@@ -5788,7 +5789,7 @@ public final class UraniumTechTree {
         private static Scene stWirelessScene() {
             Scene s = new Scene()
                     .step("The wireless access point lets a wireless terminal reach the network from a distance.")
-                    .at(2, 1, 1).put("st_controller", 2, 1, 1).put("st_drive", 3, 1, 1).put("wireless_access_point", 2, 2, 1, 0.2f);
+                    .at(2, 1, 1).put("st_controller", 2, 1, 1).put("dc_cabinet", 3, 1, 1).put("wireless_access_point", 2, 2, 1, 0.2f);
             s.step("Right-click the access point with the wireless terminal to link it. Then right-click in the air anywhere in range to open the terminal.")
                     .at(2, 2, 1).flow("wireless_terminal", 1, 0.5f, 2.2f, 2.5f, 1.5f, 2.6f, 1.8f, 2.4f, 2.6f, 1.5f);
             s.step("Base range: 32 blocks. Range cards (right-click with them) add 16 to 512 blocks each, 4 cards at most. An interdimensional module removes every limit, even between dimensions. Sneak-right-click empty-handed to take them back.")
@@ -5812,12 +5813,12 @@ public final class UraniumTechTree {
         private static Scene stAssemblerScene() {
             Scene s = new Scene()
                     .step("The crafting assembler joins the storage network and holds 9 encoded patterns. Each assembler is one more worker.")
-                    .at(3, 1, 1).put("st_controller", 2, 1, 1).put("st_drive", 1, 1, 1).put("st_assembler", 3, 1, 1, 0.2f).put("st_terminal", 2, 2, 1, 0.3f);
+                    .at(3, 1, 1).put("st_controller", 2, 1, 1).put("dc_cabinet", 1, 1, 1).put("st_assembler", 3, 1, 1, 0.2f).put("st_terminal", 2, 2, 1, 0.3f);
             s.step("Put encoded patterns in it. In the storage terminal, the items of the patterns get an orange corner, even when you have none.")
                     .at(3, 1, 1).flow("encoded_pattern", 3, 4.5f, 1.8f, 2.5f, 3.5f, 1.6f, 1.5f);
             s.step("Set the amount on the right of the terminal and Ctrl+click (or middle-click) an orange item. Sub-crafts are planned too: a stick pattern uses the plank pattern if you only have logs.")
                     .at(2, 2, 1).flow("minecraft:oak_log", 2, 1.5f, 1.6f, 1.5f, 3.5f, 1.6f, 1.5f).flow("minecraft:stick", 2, 3.5f, 1.6f, 1.5f, 1.5f, 1.6f, 1.5f);
-            s.step("Speed: one step per assembler every half second (8 at most). Energy: 40 FE per step from the controller. If something is missing, the terminal says what and how much; nothing is lost.")
+            s.step("Speed: one step per assembler every half second (8 at most). Compute racks with a CPU count as assemblers and hold patterns too. Energy: 40 FE per step from the controller. If something is missing, the terminal says what and how much; nothing is lost.")
                     .at(3, 1, 1);
             return s;
         }

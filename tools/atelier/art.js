@@ -111,7 +111,7 @@ function sheet(list, file, { cols = 6, cell = 168 } = {}) {
   list.forEach(([, s], n) => { const k = Math.min((cell - 8) / s.w, (cell - 8) / s.h), ks = k >= 1 ? Math.floor(k) : k, X = (n % cols) * cell + 4, Y = Math.floor(n / cols) * cell + 4; for (let y = 0; y < Math.floor(s.h * ks); y++) for (let x = 0; x < Math.floor(s.w * ks); x++) { const c = s.get(Math.floor(x / ks), Math.floor(y / ks)); if (c[3] > 8) im.set(X + x, Y + y, [...mix(im.get(X + x, Y + y), c, c[3] / 255), 255]); } });
   return im.save(file);
 }
-/** Direction artistique du mod (2026-12-30) : ternit une matiere. Les gris deviennent l'acier bleu-noir de storage_drive, les peintures vives s'usent, les lueurs baissent un peu. */
+/** Direction artistique du mod (2026-12-30) : ternit une matiere. Les gris deviennent l'acier bleu-noir d'io_port, les peintures vives s'usent, les lueurs baissent un peu. */
 const DULL = new Map(), dull = m => { // m.raw : deja dans la DA (plaques)
   if (m.raw) return m;
   if (!DULL.has(m)) DULL.set(m, (...a) => {

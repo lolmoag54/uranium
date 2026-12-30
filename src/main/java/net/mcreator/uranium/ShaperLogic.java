@@ -249,7 +249,6 @@ public final class ShaperLogic {
         add(list, "uranium:polymerizationreactor", 1, 128, 1, "AIAIA", "IAGAI", "AYyYA", "IAzAI", "AIAIA");
         add(list, "uranium:steamcracker", 1, 128, 1, "ACsCA", "CAYAC", "AKHKA", "CAzAC", "ACACA");
         add(list, "uranium:storage_bus", 1, 160, 1, "ACzCA", "CAJAC", "XJyJX", "CAiAC", "ACXCA");
-        add(list, "uranium:storage_drive", 1, 160, 1, "ACiCA", "CAdAC", "AcmcA", "CAdAC", "ACfCA");
         add(list, "uranium:storage_terminal", 1, 160, 1, "ACiCA", "CAgAC", "AXrXA", "CAcAC", "ACfCA");
         add(list, "uranium:sublimationfurnace", 1, 240, 1, "ABABA", "BAsAB", "APHPA", "BAzAB", "ABABA");
         add(list, "uranium:wireless_access_point", 1, 160, 1, "ACeCA", "CAzAC", "AXcXA", "CAiAC", "ACeCA");

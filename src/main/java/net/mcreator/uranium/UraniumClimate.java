@@ -87,7 +87,7 @@ public final class UraniumClimate {
     static final double UNIT_KW = 15, OUTDOOR_KW = 30; // une unite et un groupe simples
     static final double CEILING_SIZE = 3, PLANT_SIZE = 8; // unite de plafond : 45 kW ; centrale : 240 kW
     /** Salle agreable : les joueurs y guerissent, les machines y vont plus vite, les cultures y poussent. */
-    static final double NICE_LOW = 18, NICE_HIGH = 26, MACHINE_BONUS = 0.25;
+    static final double NICE_LOW = 18, NICE_HIGH = 26;
     static final double UA_WALL = 0.003;          // kW/K par face de mur
     static final double SLOW_AT = 45, SLOW_END = 41, STOP_AT = 58, STOP_END = 43;
     static final double RACK_IDLE = 0.4, RACK_CPU = 2.2, RACK_GPU = 3.4, RACK_SLOW = 90, RACK_STOP = 105;
@@ -219,7 +219,10 @@ public final class UraniumClimate {
 
     static final class Rack extends Device {
         boolean on = true, powered, hot, built = true; // built : sa colonne est complete, ou baie d'avant
-        int load = -1; // -1 : AUTO (suit le reseau de stockage de la salle), sinon 0 a 100 %
+        int load = -1; // -1 : AUTO (suit sa tache), sinon 0 a 100 %, pour essayer le refroidissement
+        int task, cpus, gpus, rams; // tache et sommes des paliers de ses pieces : UraniumRack
+        boolean busy; // sa tache a du travail
+        double fix; // secondes deja passees sur le disque a reparer
         double cpu, gpu, temp = 20, inlet = 20, kw, owed;
 
         Rack(BlockPos p, BlockState s) { super(p, s); }
@@ -228,6 +231,8 @@ public final class UraniumClimate {
             super.read(t);
             on = t.getBooleanOr("on", true);
             load = t.getIntOr("load", -1);
+            task = t.getIntOr("task", 0);
+            fix = t.getDoubleOr("fix", 0);
             temp = t.getDoubleOr("temp", 20);
         }
 
@@ -235,26 +240,32 @@ public final class UraniumClimate {
             super.write(t);
             t.putBoolean("on", on);
             t.putInt("load", load);
+            t.putInt("task", task);
+            t.putDouble("fix", fix);
             t.putDouble("temp", temp);
         }
 
         boolean running() { return on && built && powered && !hot && (room == null || room.stage < 2); }
 
-        void step() {
-            inlet = room == null ? 20 : room.inlet(pos);
+        boolean slowed() { return temp > RACK_SLOW || room != null && room.stage == 1; }
+
+        void step(ServerLevel l) {
+            inlet = (room == null ? 20 : room.inlet(pos)) - (l.isLoaded(pos) ? UraniumDatacenter.chill(l, pos) : 0);
+            UraniumRack.read(l, this);
             boolean run = running();
             double c, g;
+            busy = run && load < 0 && UraniumRack.work(l, this);
             if (load >= 0) c = g = load / 100.0;
             else {
-                boolean jobs = room != null && room.crafting;
-                c = 0.08 + (jobs ? 0.85 : 0) + Math.min(0.1, room == null ? 0 : room.buses * 0.02);
-                g = 0.04 + (jobs ? 0.7 : 0);
+                boolean gpuWork = task != UraniumRack.CRAFT;
+                c = 0.08 + (busy ? gpuWork ? 0.4 : 0.85 : 0) + Math.min(0.1, room == null ? 0 : room.buses * 0.02);
+                g = 0.04 + (busy ? gpuWork ? 0.9 : 0.7 : 0);
             }
-            if (temp > RACK_SLOW || (room != null && room.stage == 1)) { c = Math.min(c, 0.5); g = Math.min(g, 0.5); }
+            if (slowed()) { c = Math.min(c, 0.5); g = Math.min(g, 0.5); }
             if (!run) c = g = 0;
             cpu += clamp(c - cpu, -0.15, 0.1);
             gpu += clamp(g - gpu, -0.15, 0.1);
-            kw = run ? RACK_IDLE + RACK_CPU * cpu + RACK_GPU * gpu : 0;
+            kw = run ? RACK_IDLE + RACK_CPU * cpu * (1 + 0.06 * cpus) + RACK_GPU * gpu * (1 + 0.06 * gpus) + 0.03 * rams : 0;
             temp += (inlet + (kw > 0 ? 6 : 0) + 7 * kw - temp) * DT / 6;
             if (temp > RACK_STOP) hot = true;
             if (temp < 60) hot = false;
@@ -482,6 +493,7 @@ public final class UraniumClimate {
         final float[] history = new float[HISTORY];
         int samples;
         final List<Rack> racks = new ArrayList<>();
+        long machineAt = -1000; // derniere fois qu'une machine de la salle tournait
         final List<Indoor> units = new ArrayList<>();
         final Map<BlockPos, UraniumStorage.Role> storage = new LinkedHashMap<>();
         final Map<BlockPos, double[]> bays = new HashMap<>(); // baies du reseau : { temperature, kW }
@@ -672,7 +684,7 @@ public final class UraniumClimate {
         void track(BlockPos p, BlockState s) {
             Kind k = kind(s);
             UraniumStorage.Role r = UraniumStorage.role(s);
-            if (r != null && r != UraniumStorage.Role.CABLE && r != UraniumStorage.Role.FIBER) storage.add(p.immutable());
+            if (r != null && r != UraniumStorage.Role.CABLE && r != UraniumStorage.Role.FIBER && r != UraniumStorage.Role.RACK) storage.add(p.immutable());
             else storage.remove(p);
             if (k != Kind.RACK) racks.remove(p);
             if (k != Kind.INDOOR && indoors.remove(p) != null || k != Kind.OUTDOOR && outdoors.remove(p) != null) circuitsDirty = true;
@@ -805,7 +817,7 @@ public final class UraniumClimate {
             for (Indoor u : indoors.values()) ensureRoom(u.pos, u.facing, false);
             for (BlockPos p : storage) {
                 UraniumStorage.Role r = UraniumStorage.role(level.getBlockState(p));
-                if (r == UraniumStorage.Role.CONTROLLER || r == UraniumStorage.Role.DRIVE || r == UraniumStorage.Role.ASSEMBLER || r == UraniumStorage.Role.CABINET) ensureRoom(p, null, true);
+                if (r == UraniumStorage.Role.CONTROLLER || r == UraniumStorage.Role.ASSEMBLER || r == UraniumStorage.Role.CABINET) ensureRoom(p, null, true);
             }
             // deux pieces reunies (cloison retiree) : une seule salle, a la temperature moyenne
             for (int i = 0; i < rooms.size(); i++) for (int j = rooms.size() - 1; j > i; j--) {
@@ -872,14 +884,14 @@ public final class UraniumClimate {
                     UraniumStorage.Network n = UraniumStorage.Networks.get(level, p);
                     double kw = 0;
                     if (n.online()) {
-                        boolean big = role == UraniumStorage.Role.CONTROLLER || role == UraniumStorage.Role.DRIVE || role == UraniumStorage.Role.ASSEMBLER;
+                        boolean big = role == UraniumStorage.Role.CONTROLLER || role == UraniumStorage.Role.ASSEMBLER;
                         kw = (big ? 2 : 1) / FE_PER_KW;
                         if (role == UraniumStorage.Role.BUS) r.buses++;
                         if (role == UraniumStorage.Role.CONTROLLER && n.controllers.get(0).equals(p)) {
                             r.controllers.add(p);
                             if (!UraniumStorage.Crafting.jobs(level, p).isEmpty()) {
                                 r.crafting = true;
-                                kw += Math.min(8, n.assemblers.size()) * (1 + boost(r)) * UraniumStorage.Crafting.FE_PER_STEP / 10.0 / FE_PER_KW;
+                                kw += Math.min(8, UraniumRack.makers(n).size()) * (1 + UraniumRack.rounds(r, n)) * UraniumStorage.Crafting.FE_PER_STEP / 10.0 / FE_PER_KW;
                             }
                         }
                     } else if (role == UraniumStorage.Role.CONTROLLER && !n.controllers.isEmpty() && n.controllers.get(0).equals(p)) r.controllers.add(p);
@@ -892,9 +904,9 @@ public final class UraniumClimate {
                 }
                 r.rackKw = 0;
                 for (Rack k : r.racks) k.built = !level.isLoaded(k.pos) || UraniumWorkshops.free(level, k.pos);
-                for (Rack k : r.racks) { k.step(); r.rackKw += k.kw; }
+                for (Rack k : r.racks) { k.step(level); r.rackKw += k.kw; }
             }
-            for (Rack k : racks.values()) if (k.room == null) { k.built = !level.isLoaded(k.pos) || UraniumWorkshops.free(level, k.pos); k.step(); }
+            for (Rack k : racks.values()) if (k.room == null) { k.built = !level.isLoaded(k.pos) || UraniumWorkshops.free(level, k.pos); k.step(level); }
             for (Circuit c : circuits) c.step(this);
             for (Room r : rooms) {
                 if (!level.isLoaded(r.seed)) continue;
@@ -1099,25 +1111,6 @@ public final class UraniumClimate {
             if (t != null) t.addAll(paused);
         }
 
-        /** Les baies de calcul en AUTO accelerent l'autocraft de leur salle : une etape de plus par assembleur et par baie (3 au plus). */
-        void boostCrafting() {
-            if (level.getGameTime() % 10 != 0) return;
-            for (Room r : rooms) {
-                if (!r.crafting || r.stage > 0) continue;
-                int n = boost(r);
-                for (BlockPos c : r.controllers) for (int i = 0; i < n; i++) {
-                    UraniumStorage.Network net = UraniumStorage.Networks.get(level, c);
-                    if (net.online()) UraniumStorage.Crafting.tick(level, net, c);
-                }
-            }
-        }
-
-        static int boost(Room r) {
-            int n = 0;
-            for (Rack k : r.racks) if (k.load < 0 && k.running()) n++;
-            return Math.min(3, n);
-        }
-
         void tick() {
             clock++;
             for (Circuit c : circuits) c.pay(level);
@@ -1129,7 +1122,6 @@ public final class UraniumClimate {
                 r.owed -= n;
                 r.powered = take(level, r.pos, n);
             }
-            boostCrafting();
             if (clock % 20 == 0) validate();
             if (clock % STEP == 0) step();
         }
@@ -1230,7 +1222,7 @@ public final class UraniumClimate {
     }
 
     // ===================================================================== interfaces : qui regarde quoi
-    static final int V_DASHBOARD = 0, V_UNIT = 1, V_RACK = 2, V_AIR = 3;
+    static final int V_DASHBOARD = 0, V_UNIT = 1, V_AIR = 3;
 
     /** kind : ecran ouvert ; pos : appareil commande ; anchor et range : ou le joueur doit rester. */
     record Session(net.minecraft.resources.ResourceKey<Level> dim, int kind, BlockPos pos, BlockPos anchor, int range, int tab) {}
@@ -1261,7 +1253,6 @@ public final class UraniumClimate {
         Site site = site(p.level());
         CompoundTag t = switch (s.kind()) {
             case V_UNIT -> site.indoors.get(s.pos()) == null ? null : unitTag(site.indoors.get(s.pos()));
-            case V_RACK -> site.racks.get(s.pos()) == null ? null : rackTag(site.racks.get(s.pos()));
             default -> dashboard(site, s.anchor());
         };
         if (t == null) {
@@ -1302,18 +1293,10 @@ public final class UraniumClimate {
         CompoundTag c = new CompoundTag();
         c.putLong("p", r.pos.asLong());
         c.putString("n", "Compute rack");
-        c.putBoolean("on", r.on);
-        c.putBoolean("run", r.running());
-        c.putBoolean("hot", r.hot);
-        c.putInt("load", r.load);
         c.putFloat("cpu", (float) r.cpu);
         c.putFloat("gpu", (float) r.gpu);
         c.putFloat("t", (float) r.temp);
-        c.putFloat("in", (float) r.inlet);
         c.putFloat("kw", (float) r.kw);
-        c.putString("room", r.room == null ? "No room" : r.room.name());
-        c.putFloat("rt", r.room == null ? 20 : (float) r.room.temp);
-        c.putBoolean("power", r.powered);
         return c;
     }
 
@@ -1359,10 +1342,10 @@ public final class UraniumClimate {
             for (Rack k : r.racks) bl.add(rackTag(k));
             for (var e : r.bays.entrySet()) {
                 UraniumStorage.Role role = r.storage.get(e.getKey());
-                if (role != UraniumStorage.Role.CONTROLLER && role != UraniumStorage.Role.DRIVE && role != UraniumStorage.Role.ASSEMBLER && role != UraniumStorage.Role.CABINET) continue;
+                if (role != UraniumStorage.Role.CONTROLLER && role != UraniumStorage.Role.ASSEMBLER && role != UraniumStorage.Role.CABINET) continue;
                 CompoundTag b = new CompoundTag();
                 b.putLong("p", e.getKey().asLong());
-                b.putString("n", role == UraniumStorage.Role.CONTROLLER ? "Controller" : role == UraniumStorage.Role.DRIVE ? "Drive bay" : role == UraniumStorage.Role.CABINET ? "Cabinet" : "Assembler");
+                b.putString("n", role == UraniumStorage.Role.CONTROLLER ? "Controller" : role == UraniumStorage.Role.CABINET ? "Cabinet" : "Assembler");
                 b.putFloat("t", (float) e.getValue()[0]);
                 b.putFloat("kw", (float) e.getValue()[1]);
                 bl.add(b);
@@ -1465,7 +1448,7 @@ public final class UraniumClimate {
         @Override public Type<View> type() { return TYPE; }
     }
 
-    static final int REFRESH = 0, OPEN_FROM_TERMINAL = 1, POWER = 2, SETPOINT = 3, MODE = 4, FAN_SPEED = 5, RACK_POWER = 6, RACK_LOAD = 7,
+    static final int REFRESH = 0, OPEN_FROM_TERMINAL = 1, POWER = 2, SETPOINT = 3, MODE = 4, FAN_SPEED = 5,
             FAULT = 8, RANDOM = 9, OPEN_UNIT = 10, BACK = 11, CLOSE = 12, ROOM_SETPOINT = 13, OPEN_RACK = 14;
 
     public record Order(int op, long pos, int value) implements CustomPacketPayload {
@@ -1504,19 +1487,17 @@ public final class UraniumClimate {
         switch (o.op()) {
             case BACK -> { if (s.tab() >= 100) open(p, V_DASHBOARD, s.anchor(), s.anchor(), s.range(), 0); }
             case OPEN_UNIT -> { if (board && site.indoors.containsKey(pos)) open(p, V_UNIT, pos, s.anchor(), s.range(), 100); }
-            case OPEN_RACK -> { if (board && site.racks.containsKey(pos)) open(p, V_RACK, pos, s.anchor(), s.range(), 100); }
+            case OPEN_RACK -> {
+                if (!board || !site.racks.containsKey(pos) || UraniumDatacenter.refused(p, UraniumStorage.Networks.get(p.level(), pos), UraniumDatacenter.ADMIN)) return;
+                SESSIONS.remove(p.getUUID());
+                UraniumRack.open(p, pos, q -> q.blockPosition().distSqr(s.anchor()) <= (double) s.range() * s.range());
+                return;
+            }
             case RANDOM -> { if (board) { site.randomFaults = !site.randomFaults; site.saved.setDirty(); } }
             case ROOM_SETPOINT -> {
                 if (board) for (Room r : site.rooms) if (r.id == o.value() && r.dist(s.anchor()) < 160) for (Indoor u : r.units) command(p, u, SETPOINT, u.setpoint + (o.pos() > 0 ? 1 : -1));
             }
             case POWER, SETPOINT, MODE, FAN_SPEED -> { Indoor u = site.indoors.get(pos); if (u != null) command(p, u, o.op(), o.value()); }
-            case RACK_POWER, RACK_LOAD -> {
-                Rack r = site.racks.get(pos);
-                if (r == null) return;
-                if (o.op() == RACK_POWER) r.on = !r.on;
-                else r.load = Math.max(-1, Math.min(100, o.value()));
-                r.dirty = true;
-            }
             case FAULT -> { if (board) testFault(p, site.device(pos), o.value()); }
             default -> {}
         }
@@ -1565,7 +1546,8 @@ public final class UraniumClimate {
         if (e.getHand() != InteractionHand.MAIN_HAND) return;
         BlockPos pos = e.getPos();
         Kind k = kind(e.getLevel().getBlockState(pos));
-        if (k == null || k == Kind.LINE || UraniumReactor.path(e.getLevel().getBlockState(pos)).equals(PLANT)) return; // la centrale : UraniumMultiblocks
+        if (k == null || k == Kind.LINE || k == Kind.RACK || // la baie : UraniumDatacenter.click
+                 UraniumReactor.path(e.getLevel().getBlockState(pos)).equals(PLANT)) return; // la centrale : UraniumMultiblocks
         ItemStack held = e.getItemStack();
         String item = UraniumStorage.itemId(held);
         boolean part = item.equals(PART_MOTOR) || item.equals(PART_BOARD) || item.equals(PART_COIL);
@@ -1584,7 +1566,6 @@ public final class UraniumClimate {
                     p.sendOverlayMessage(Component.literal("Remote paired with this indoor unit."));
                 } else open(p, V_UNIT, pos, pos, 10, 0);
             }
-            case RACK -> open(p, V_RACK, pos, pos, 10, 0);
             case OUTDOOR -> open(p, V_DASHBOARD, pos, pos, 10, 1);
             default -> open(p, V_DASHBOARD, pos, pos, 10, 0);
         }
@@ -1648,6 +1629,17 @@ public final class UraniumClimate {
         Site s = SITES.get(l);
         Room r = s == null ? null : s.roomOf(p, front);
         return r != null && r.nice();
+    }
+
+    /** Pas en plus, en quarts, donnes par les baies de calcul de la salle qui touche la machine. */
+    static int overclock(ServerLevel l, BlockPos a, Direction front, BlockPos b, boolean running) {
+        Site s = SITES.get(l);
+        if (s == null) return 0;
+        Room r = s.roomOf(a, front), o = r == null || r.racks.isEmpty() ? s.roomOf(b, front.getOpposite()) : null;
+        if (o != null) r = o;
+        if (r == null) return 0;
+        if (running) r.machineAt = l.getGameTime();
+        return UraniumRack.overclock(r);
     }
 
     /** L'air d'une salle fermee et climatisee est filtre : la radioactivite de l'air du Wasteland n'y entre pas. */

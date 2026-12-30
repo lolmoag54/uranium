@@ -67,6 +67,8 @@ public final class UraniumDatacenterCheck {
         ServerLevel l = e.getServer().overworld();
         time++;
         if (time == 20) { STONE = new Key(new ItemStack(Items.COBBLESTONE)); l.getChunk(A); l.getChunk(B); site(l, A); site(l, B); }
+        if (time == 20) lab(l);
+        if (time == 60) try { order(l); } catch (Exception x) { bad++; UraniumMod.LOGGER.error("DC CHECK FAIL", x); }
         if (time == 100) try { first(l); } catch (Exception x) { bad++; UraniumMod.LOGGER.error("DC CHECK FAIL", x); }
         if (time == 180) try { second(l); } catch (Exception x) { bad++; UraniumMod.LOGGER.error("DC CHECK FAIL", x); }
         if (time == 280) {
@@ -76,7 +78,70 @@ public final class UraniumDatacenterCheck {
         }
     }
 
+    /** Baie de calcul sur la PDU du site A, et une petite salle fermee avec une baie et une machine. */
+    private static final BlockPos R = A.offset(2, 1, 0), LAB = new BlockPos(8, 200, 60);
+
+    private static void lab(ServerLevel l) {
+        put(l, R, "server_rack");
+        Container c = (Container) l.getBlockEntity(R);
+        for (int i = 0; i < 8; i++) c.setItem(i, thing(i < 2 ? "plutonium_cpu" : i < 4 ? "uranium_gpu" : "thorium_ram"));
+        ItemStack pattern = thing("encoded_pattern");
+        pattern.set(UraniumStorage.PATTERN, new UraniumStorage.PatternData(List.of(new UraniumStorage.FilterEntry(0, net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(new ItemStack(Items.OAK_LOG)))),
+                net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(new ItemStack(Items.OAK_PLANKS, 4))));
+        c.setItem(UraniumRack.PATTERNS, pattern);
+        for (BlockPos p : BlockPos.betweenClosed(LAB.offset(-3, -1, -3), LAB.offset(3, 3, 3))) {
+            l.setChunkForced(p.getX() >> 4, p.getZ() >> 4, true);
+            boolean wall = Math.abs(p.getX() - LAB.getX()) == 3 || Math.abs(p.getZ() - LAB.getZ()) == 3 || p.getY() == LAB.getY() - 1 || p.getY() == LAB.getY() + 3;
+            if (wall) l.setBlock(p, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
+        }
+        put(l, LAB, "server_rack");
+        put(l, LAB.east(2), "crusher");
+        put(l, LAB.offset(2, 1, 0), "crusher_drum"); // sa coque complete
+        UraniumDatacenter.push(l, LAB, 4000);
+    }
+
+    private static void order(ServerLevel l) {
+        Network n = Networks.get(l, A);
+        UraniumClimate.Rack k = UraniumRack.at(l, R), w = UraniumRack.at(l, LAB);
+        is("rack on the network, fed by the PDU", n.racks.contains(R) && UraniumDatacenter.fe(l, R) > 10_000 && k.running(), true);
+        is("controller fed by the PDU", UraniumDatacenter.fe(l, A) > 5000, true);
+        is("tiers of its parts", k.cpus + " " + k.gpus + " " + k.rams, "10 4 4");
+        is("speed with its CPUs", UraniumRack.speed(k, UraniumRack.CRAFT), 6);
+        is("makers without any assembler", UraniumRack.makers(n).size(), 6);
+        is("pattern of the rack known", n.patterns().containsKey(new Key(new ItemStack(Items.OAK_PLANKS))), true);
+        n.insert(new Key(new ItemStack(Items.OAK_LOG)), 100, false);
+        is("virtual crafting accepted", UraniumStorage.Crafting.request(new UUID(0, 0), n, new Key(new ItemStack(Items.OAK_PLANKS)), 400).getString().startsWith("Crafting 400x"), true);
+        w.task = UraniumRack.OVERCLOCK;
+        is("bare rack does the minimum", UraniumRack.speed(w, UraniumRack.OVERCLOCK), 1);
+        is("a part only fits its own slot", UraniumRack.fits(0, thing("plutonium_gpu")) || UraniumRack.fits(UraniumRack.PATTERNS, thing("blank_pattern")), false);
+    }
+
+    /** Le reste des taches, avant la coupure de courant. */
+    private static void racks(ServerLevel l) {
+        Network n = Networks.get(l, A);
+        Container c = (Container) l.getBlockEntity(A.east());
+        UraniumClimate.Rack k = UraniumRack.at(l, R);
+        is("400 planks crafted by the rack alone in 2 s", n.extract(new Key(new ItemStack(Items.OAK_PLANKS)), 1000, false), 400L);
+        is("logs used", n.extract(new Key(new ItemStack(Items.OAK_LOG)), 1000, true), 0L);
+        k.task = UraniumRack.REPAIR;
+        is("no job left for autocrafting", UraniumRack.canCraft(n), false);
+        UraniumDatacenter.fail(l, A.east(), l.getBlockEntity(A.east()), 2, "check");
+        int steps = 0;
+        while (UraniumDatacenter.failed(c.getItem(2)) && steps++ < 1000) UraniumRack.work(l, k);
+        is("disk repaired by the rack, half seconds", steps, 200);
+        k.task = UraniumRack.REBUILD;
+        is("faster rebuild", UraniumRack.speed(n, UraniumRack.REBUILD, 12), 3);
+        k.task = UraniumRack.CRAFT;
+        is("machine overclocked in its room", UraniumReactor.data(l, LAB.east(2)).getIntOr("mbOver", 0), 1);
+        k.load = 100;
+        is("a fixed load works for nobody", UraniumRack.makers(n).size() + UraniumRack.rounds(null, n), 0);
+        k.load = -1;
+        l.destroyBlock(LAB, true);
+        is("a bare rack is gone from its room", UraniumRack.at(l, LAB) == null, true);
+    }
+
     private static void first(ServerLevel l) {
+        racks(l);
         BlockEntity be = l.getBlockEntity(A.east());
         Container c = (Container) be;
         Network n = Networks.get(l, A);
@@ -172,6 +237,9 @@ public final class UraniumDatacenterCheck {
         for (int i = 0; i < 3; i++) for (var s : CellSpec.data(c.getItem(i)).items()) sum += s.count();
         is("content still on the disks", sum, kept);
         is("door closed by itself", UraniumReactor.is(l.getBlockState(A.east(8)), "open"), false);
+        is("the rack keeps running on its own reserve", UraniumRack.at(l, R).running(), true);
+        l.destroyBlock(R, true);
+        is("a broken rack drops its parts and patterns", l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(R).inflate(2)).stream().mapToInt(x -> x.getItem().getCount()).sum(), 10);
         l.destroyBlock(B.east(), true);
         is("a broken cabinet drops its modules", l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(B.east()).inflate(3)).stream().mapToInt(x -> x.getItem().getCount()).sum(), 8);
         ((Container) l.getBlockEntity(A.east(7))).setItem(0, new ItemStack(UraniumReactor.item("naphtha"), 8));

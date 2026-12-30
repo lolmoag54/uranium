@@ -62,7 +62,7 @@ public final class UraniumDatacenterClient {
     }
 
     @SubscribeEvent
-    public static void screens(RegisterMenuScreensEvent e) { e.register(BAY_MENU, BayScreen::new); }
+    public static void screens(RegisterMenuScreensEvent e) { e.register(BAY_MENU, BayScreen::new); e.register(UraniumRack.MENU, RackScreen::new); }
 
     static void accept(View v) {
         Minecraft mc = Minecraft.getInstance();
@@ -196,6 +196,67 @@ public final class UraniumDatacenterClient {
         }
     }
 
+    // ================================================================== baie de calcul
+    static final String[] TASK_TIPS = {"Speeds up the autocrafting of its network and of its room.\nWith a CPU it also crafts the patterns below by itself.\nBetter CPUs: faster. RAM: longer and more jobs.",
+            "Rebuilds RAID disks faster in the cabinets of its network.\nBetter GPUs: faster.", "Repairs the failed disks of its network, one by one, without a kit.\nBetter GPUs: faster.",
+            "Speeds up the finished machines of its room, up to twice as fast.\nThey also use more power. Better GPUs: faster."};
+
+    public static final class RackScreen extends AbstractContainerScreen<UraniumRack.RackMenu> {
+        final Board b = new Board();
+
+        public RackScreen(UraniumRack.RackMenu m, Inventory inv, Component t) { super(m, inv, t, 176, 224); }
+
+        private int v(int i) { return menu.info[i].get(); }
+        private void press(int id) { minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id); }
+        private void key(GuiGraphicsExtractor g, int mx, int my, int x, int y, int w, String s, boolean lit, int col, String tip, int id) {
+            b.button(g, mx, my, x, y, w, 13, "", lit, col, tip, () -> press(id));
+            small(g, font, s, x + w / 2f - font.width(s) * 0.35f, y + 4, lit ? 0xFFFFFFFF : INK, 0.7f);
+        }
+
+        @Override public boolean mouseClicked(MouseButtonEvent e, boolean dbl) { return b.click(e) || super.mouseClicked(e, dbl); }
+
+        @Override
+        public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float a) {
+            super.extractBackground(g, mx, my, a);
+            b.frameTime();
+            int x = leftPos, y = topPos, state = v(0), load = v(2) - 1;
+            boolean on = (state & 1) != 0, run = (state & 8) != 0;
+            UraniumStorage.Ui.panel(g, x, y, imageWidth, imageHeight);
+            g.fill(x + 8, y + 17, x + 168, y + 58, DARK);
+            for (int i = 0; i < 2; i++) {
+                int by = y + 30 + i * 9;
+                small(g, font, i == 0 ? "CPU" : "GPU", x + 12, by, INK, 0.8f);
+                g.fill(x + 30, by, x + 90, by + 6, 0xFF0B0D10);
+                g.fill(x + 31, by + 1, x + 31 + 58 * Math.min(100, v(3 + i)) / 100, by + 5, i == 0 ? COLD : 0xFFB58CFF);
+                small(g, font, v(3 + i) + "%", x + 93, by, INK, 0.8f);
+            }
+            for (int i = 0; i < UraniumRack.SIZE; i++) UraniumStorage.Ui.slot(g, x + menu.slots.get(i).x, y + menu.slots.get(i).y);
+            UraniumStorage.Ui.playerSlots(g, x, y + 142);
+            key(g, mx, my, x + 7, y + 88, 20, on ? "ON" : "OFF", on, GOOD, "Power", 0);
+            int[] w = {28, 34, 31, 43};
+            for (int i = 0, bx = x + 29; i < 4; bx += w[i++] + 2) key(g, mx, my, bx, y + 88, w[i], UraniumRack.TASKS[i], v(1) == i, i == UraniumRack.OVERCLOCK ? WARN : COLD, TASK_TIPS[i], 10 + i);
+            key(g, mx, my, x + 118, y + 102, 50, load < 0 ? "Load: AUTO" : "Load: " + load + "%", load >= 0, WARN, "AUTO: does its task.\nA fixed load does nothing useful: it only makes heat, to test the cooling.", 1);
+            String st = (state & 4) != 0 ? "Shut down: too hot" : (state & 2) == 0 ? "No power: PDU or wire" : !on ? "Off" : !run ? "Stopped: room too hot" : load >= 0 ? "Fixed load" : v(8) != 2 && v(1) != UraniumRack.OVERCLOCK ? v(8) == 0 ? "Not on a storage network" : "Storage network offline"
+                    : v(1) == UraniumRack.REPAIR && v(9) > 0 ? "Repairing a disk: " + v(9) + "%" : (state & 16) != 0 ? "Working" : "Waiting for work";
+            small(g, font, st, x + 12, y + 20, run ? v(8) != 2 && load < 0 && v(1) != UraniumRack.OVERCLOCK ? WARN : GOOD : on ? BAD : DIM, 0.85f);
+            small(g, font, "x" + v(10), x + 152, y + 20, INK, 0.85f);
+            small(g, font, v(5) / 10 + " C", x + 118, y + 30, v(5) >= 900 ? BAD : v(5) >= 750 ? WARN : INK, 0.8f);
+            small(g, font, "air " + v(6) / 10 + " C", x + 118, y + 39, DIM, 0.8f);
+            small(g, font, String.format(Locale.ROOT, "Heat %.1f kW, uses %.0f FE/t", v(7) / 100.0, v(7) / 100.0 * UraniumClimate.FE_PER_KW), x + 12, y + 49, INK, 0.8f);
+        }
+
+        @Override
+        protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
+            g.text(font, title, 8, 6, 0xFF404040, false);
+            small(g, font, "CPU", 9, 60, 0xFF404040, 0.75f);
+            small(g, font, "GPU", 54, 60, 0xFF404040, 0.75f);
+            small(g, font, "RAM", 99, 60, 0xFF404040, 0.75f);
+            small(g, font, "Patterns (needs a CPU)", 9, 104, 0xFF404040, 0.75f);
+            small(g, font, playerInventoryTitle.getString(), 9, 133, 0xFF404040, 0.75f);
+            b.tips(g, mx, my);
+        }
+    }
+
     // ================================================================== console de supervision
     static final class Ops extends Screen {
         static final int W = 340, H = 226;
@@ -243,7 +304,7 @@ public final class UraniumDatacenterClient {
             int px = x + 10, py = y + 39;
             switch (tab) {
                 case 0 -> overview(g, px, py, mx, my);
-                case 1 -> cabinets(g, px, py);
+                case 1 -> cabinets(g, px, py, mx, my);
                 case 2 -> stock(g, px, py, mx, my);
                 case 3 -> people(g, px, py, mx, my);
                 case 4 -> history(g, px, py);
@@ -302,11 +363,36 @@ public final class UraniumDatacenterClient {
             }
         }
 
-        void cabinets(GuiGraphicsExtractor g, int x, int y) {
+        void rack(GuiGraphicsExtractor g, CompoundTag c, int x, int y, int mx, int my) {
+            Font f = b.font;
+            String who = Long.toString(c.getLongOr("p", 0)), st = c.getStringOr("st", "");
+            boolean on = c.getBooleanOr("on", false), run = c.getBooleanOr("run", false);
+            float t = c.getFloatOr("t", 20);
+            g.fill(x, y, x + 312, y + 23, 0xFF20262D);
+            g.fill(x, y, x + 2, y + 23, run ? COLD : on ? BAD : DIM);
+            small(g, f, "Compute " + BlockPos.of(c.getLongOr("p", 0)).toShortString(), x + 6, y + 3, INK, 0.8f);
+            small(g, f, st, x + 6, y + 13, run ? c.getBooleanOr("busy", false) ? GOOD : DIM : on ? BAD : DIM, 0.75f);
+            b.zones.add(new Zone(x, y, 100, 23, null, c.getStringOr("parts", "")));
+            int[] w = {28, 34, 31, 43};
+            b.button(g, mx, my, x + 104, y + 5, 20, 13, "", on, GOOD, null, admin() ? () -> send(RACK_POWER, 0, who) : null);
+            small(g, f, on ? "ON" : "OFF", x + 114 - f.width(on ? "ON" : "OFF") * 0.35f, y + 9, INK, 0.7f);
+            for (int i = 0, bx = x + 126; i < 4; bx += w[i++] + 2) {
+                int k = i;
+                boolean lit = c.getIntOr("task", 0) == i;
+                b.button(g, mx, my, bx, y + 5, w[i], 13, "", lit, i == UraniumRack.OVERCLOCK ? WARN : COLD, TASK_TIPS[i], admin() ? () -> send(RACK_TASK, k, who) : null);
+                small(g, f, UraniumRack.TASKS[i], bx + w[i] / 2f - f.width(UraniumRack.TASKS[i]) * 0.35f, y + 9, lit ? 0xFFFFFFFF : INK, 0.7f);
+            }
+            small(g, f, Math.round(t) + " C", x + 274, y + 3, t >= UraniumClimate.RACK_SLOW ? BAD : t >= 75 ? WARN : INK, 0.8f);
+            small(g, f, c.getIntOr("cost", 0) + " FE/t", x + 274, y + 13, DIM, 0.75f);
+        }
+
+        void cabinets(GuiGraphicsExtractor g, int x, int y, int mx, int my) {
             Font f = b.font;
             List<CompoundTag> l = list("cabs");
-            if (l.isEmpty()) { g.centeredText(f, "No server cabinet on this network.", x + 160, y + 80, DIM); return; }
+            l.addAll(list("racks"));
+            if (l.isEmpty()) { g.centeredText(f, "No server cabinet or compute rack on this network.", x + 160, y + 80, DIM); return; }
             for (CompoundTag c : page(g, l, 7, x, y, 175)) {
+                if (c.contains("task")) { rack(g, c, x, y, mx, my); y += 25; continue; }
                 boolean on = c.getBooleanOr("on", false);
                 float t = c.getFloatOr("t", Float.NaN);
                 g.fill(x, y, x + 312, y + 23, 0xFF20262D);

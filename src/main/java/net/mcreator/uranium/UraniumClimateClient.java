@@ -65,7 +65,6 @@ public final class UraniumClimateClient {
         if (!v.open()) return;
         mc.setScreen(switch (v.kind()) {
             case V_UNIT -> new RemoteScreen(v.data());
-            case V_RACK -> new RackScreen(v.data());
             default -> new DashboardScreen(v.data());
         });
     }
@@ -436,45 +435,6 @@ public final class UraniumClimateClient {
                 return Character.toUpperCase(s.charAt(0)) + s.substring(1);
             }
             return "Fault";
-        }
-    }
-
-    // ===================================================================== baie de calcul
-    static final class RackScreen extends Base {
-        RackScreen(CompoundTag d) { super(V_RACK, "Compute rack", 176, 168, d); }
-
-        @Override void draw(GuiGraphicsExtractor g, int mx, int my) {
-            long p = data.getLongOr("p", 0);
-            boolean on = data.getBooleanOr("on", false), run = data.getBooleanOr("run", false);
-            int load = data.getIntOr("load", -1), x = left + 7, y = top + 20, pw = w - 14;
-            double kw = f(data, "kw"), t = f(data, "t");
-            panel(g, x, y, pw, 82);
-            small(g, data.getStringOr("room", "") + "  " + n1(f(data, "rt")) + " °C", x + 6, y + 6, DIM);
-            String[] n = { "CPU", "GPU" };
-            for (int i = 0; i < 2; i++) {
-                double v = f(data, i == 0 ? "cpu" : "gpu");
-                g.text(font, n[i], x + 6, y + 17 + i * 14, INK, false);
-                bar(g, x + 30, y + 16 + i * 14, 94, 9, v, i == 0 ? COLD : 0xFFB58CFF);
-                g.text(font, Math.round(v * 100) + "%", x + 129, y + 17 + i * 14, INK, false);
-            }
-            g.text(font, "Rack", x + 6, y + 46, INK, false);
-            g.text(font, n1(t) + " °C", x + 50, y + 46, heatColor(t, 25, 100), false);
-            small(g, "air in " + n1(f(data, "in")) + " °C", x + 102, y + 47, DIM);
-            g.text(font, "Heat", x + 6, y + 57, INK, false);
-            g.text(font, n1(kw) + " kW   " + fe(kw) + " FE/t", x + 50, y + 57, 0xFFFFFFFF, false);
-            String st = data.getBooleanOr("hot", false) ? "Shut down: too hot" : !data.getBooleanOr("power", false) ? "No power: connect a wire" : !on ? "Off"
-                    : !run ? "Stopped: room too hot" : load < 0 ? "Follows the storage network of the room" : "Fixed load";
-            small(g, st, x + 6, y + 71, run ? GOOD : on ? BAD : DIM);
-            y += 88;
-            button(g, mx, my, x, y, 44, 16, on ? "ON" : "OFF", on, GOOD, null, () -> order(RACK_POWER, p, 0));
-            button(g, mx, my, x + 50, y, pw - 50, 16, "AUTO", load < 0, GOOD, "Works for the storage network of the room: each rack speeds up autocrafting (3 racks at most)", () -> order(RACK_LOAD, p, -1));
-            y += 21;
-            int[] v = { 0, 25, 50, 75, 100 };
-            for (int i = 0; i < 5; i++) {
-                int q = v[i];
-                button(g, mx, my, x + i * 33, y, 30, 16, q + "%", load == q, mix(COLD, HOT, q / 100.0), "Fixed CPU and GPU load, to test the cooling", () -> order(RACK_LOAD, p, q));
-            }
-            button(g, mx, my, x, y + 21, pw, 13, back() ? "Back to the dashboard" : "Close", false, INK, null, this::onClose);
         }
     }
 

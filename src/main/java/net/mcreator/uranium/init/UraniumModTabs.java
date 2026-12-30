@@ -297,7 +297,6 @@ public class UraniumModTabs {
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.uraniumstorage")).icon(() -> new ItemStack(UraniumModBlocks.STORAGE_TERMINAL.get())).displayItems((parameters, tabData) -> {
 				tabData.accept(UraniumModBlocks.STORAGE_CONTROLLER.get().asItem());
 				tabData.accept(UraniumModBlocks.STORAGE_CABLE.get().asItem());
-				tabData.accept(UraniumModBlocks.STORAGE_DRIVE.get().asItem());
 				tabData.accept(UraniumModBlocks.STORAGE_TERMINAL.get().asItem());
 				tabData.accept(UraniumModItems.ITEM_CELL_1K.get());
 				tabData.accept(UraniumModItems.ITEM_CELL_4K.get());

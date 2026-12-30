@@ -13841,25 +13841,6 @@
       "path": "~/achievement"
     },
     {
-      "name": "StorageDrive",
-      "type": "block",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "storage_drive",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/items/storage_drive.json",
-          "src/main/resources/assets/uranium/blockstates/storage_drive.json",
-          "src/main/resources/assets/uranium/models/item/storage_drive.json",
-          "src/main/resources/assets/uranium/models/block/storage_drive.json",
-          "src/main/java/net/mcreator/uranium/block/StorageDriveBlock.java",
-          "src/main/java/net/mcreator/uranium/block/entity/StorageDriveBlockEntity.java",
-          "src/main/resources/data/uranium/loot_table/blocks/storage_drive.json"
-        ]
-      },
-      "path": "~/computing/stockage/blocs"
-    },
-    {
       "name": "Thdryprogress",
       "type": "procedure",
       "compiles": true,
@@ -22524,7 +22505,7 @@
       "name": "ServerRack",
       "type": "block",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "server_rack",
       "metadata": {
         "files": [
@@ -28091,7 +28072,6 @@
       "~IoPort@CUSTOM:IoPort",
       "~CellWorkbench@CUSTOM:CellWorkbench",
       "~StorageCableSEW@CUSTOM:StorageCableSEW",
-      "~StorageDrive@CUSTOM:StorageDrive",
       "~StorageCable@CUSTOM:StorageCable",
       "~ThoriumoreDeepslate@CUSTOM:ThoriumoreDeepslate",
       "~StorageCableNSWD@CUSTOM:StorageCableNSWD",
@@ -28210,7 +28190,9 @@
       "CUSTOM:ContainmentPanel",
       "CUSTOM:ContainmentRoof",
       "CUSTOM:CableTray",
-      "CUSTOM:BadgeDoor"
+      "CUSTOM:BadgeDoor",
+      "CUSTOM:RaisedFloor",
+      "CUSTOM:PerforatedTile"
     ],
     "BLOCKS:minecraft:needs_iron_tool": [
       "~CoreStabilizer@CUSTOM:CoreStabilizer",
@@ -28738,7 +28720,6 @@
     "CUSTOM:Uraniumstorage": [
       "StorageController",
       "StorageCable",
-      "StorageDrive",
       "StorageTerminal",
       "ItemCell1k",
       "ItemCell4k",
@@ -29372,7 +29353,6 @@
       "block.uranium.metallurgicalfurnace": "Metallurgical Furnace",
       "block.uranium.storage_controller": "Storage Controller",
       "block.uranium.storage_cable": "Storage Cable",
-      "block.uranium.storage_drive": "Storage Drive",
       "block.uranium.storage_terminal": "Storage Terminal",
       "block.uranium.import_bus": "Import Bus",
       "block.uranium.export_bus": "Export Bus",
@@ -29402,7 +29382,6 @@
       "block.uranium.depositioncell": "Deposition Cell",
       "block.uranium.poloniumdissolver": "Target Dissolver",
       "item.uranium.storage_controller": "Storage Controller",
-      "item.uranium.storage_drive": "Storage Drive",
       "item.uranium.storage_terminal": "Storage Terminal",
       "item.uranium.import_bus": "Import Bus",
       "item.uranium.export_bus": "Export Bus",

@@ -4,21 +4,21 @@
       "name": "default",
       "map": {
         "0": "server_rack",
-        "1": "server_rack_leds_off"
+        "particle": "server_rack"
       }
     },
     "on": {
       "name": "on",
       "map": {
-        "0": "server_rack",
-        "1": "server_rack_leds"
+        "0": "server_rack_on",
+        "particle": "server_rack_on"
       }
     },
     "fault": {
       "name": "fault",
       "map": {
-        "0": "server_rack",
-        "1": "server_rack_leds_fault"
+        "0": "server_rack_fault",
+        "particle": "server_rack_fault"
       }
     }
   }

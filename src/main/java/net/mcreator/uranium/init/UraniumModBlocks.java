@@ -16,6 +16,18 @@ import java.util.function.Function;
 
 public class UraniumModBlocks {
 	public static final DeferredRegister.Blocks REGISTRY = DeferredRegister.createBlocks(UraniumMod.MODID);
+	public static final DeferredBlock<Block> BADGE_DOOR;
+	public static final DeferredBlock<Block> CONTAINMENT_ROOF;
+	public static final DeferredBlock<Block> CONTAINMENT_PANEL;
+	public static final DeferredBlock<Block> CABLE_TRAY;
+	public static final DeferredBlock<Block> PERFORATED_TILE;
+	public static final DeferredBlock<Block> RAISED_FLOOR;
+	public static final DeferredBlock<Block> BACKUP_GENERATOR;
+	public static final DeferredBlock<Block> DATACENTER_LINK;
+	public static final DeferredBlock<Block> TAPE_LIBRARY;
+	public static final DeferredBlock<Block> OPS_CONSOLE;
+	public static final DeferredBlock<Block> POWER_DISTRIBUTION_UNIT;
+	public static final DeferredBlock<Block> SERVER_CABINET;
 	public static final DeferredBlock<Block> CLIMATE_CEILING_UNIT;
 	public static final DeferredBlock<Block> CLIMATE_PLANT_CONTROLLER;
 	public static final DeferredBlock<Block> SCROLL_COMPRESSOR;
@@ -131,7 +143,6 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> STORAGE_CABLE_NSWD;
 	public static final DeferredBlock<Block> THORIUMORE_DEEPSLATE;
 	public static final DeferredBlock<Block> STORAGE_CABLE;
-	public static final DeferredBlock<Block> STORAGE_DRIVE;
 	public static final DeferredBlock<Block> STORAGE_CABLE_SEW;
 	public static final DeferredBlock<Block> CELL_WORKBENCH;
 	public static final DeferredBlock<Block> IO_PORT;
@@ -233,19 +244,19 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> FUSION_CASING;
 	public static final DeferredBlock<Block> LOW_VOLTAGE_CABLE;
 	public static final DeferredBlock<Block> CORE_STABILIZER;
-	public static final DeferredBlock<Block> SERVER_CABINET;
-	public static final DeferredBlock<Block> POWER_DISTRIBUTION_UNIT;
-	public static final DeferredBlock<Block> OPS_CONSOLE;
-	public static final DeferredBlock<Block> TAPE_LIBRARY;
-	public static final DeferredBlock<Block> DATACENTER_LINK;
-	public static final DeferredBlock<Block> BACKUP_GENERATOR;
-	public static final DeferredBlock<Block> RAISED_FLOOR;
-	public static final DeferredBlock<Block> PERFORATED_TILE;
-	public static final DeferredBlock<Block> CABLE_TRAY;
-	public static final DeferredBlock<Block> CONTAINMENT_PANEL;
-	public static final DeferredBlock<Block> CONTAINMENT_ROOF;
-	public static final DeferredBlock<Block> BADGE_DOOR;
 	static {
+		BADGE_DOOR = register("badge_door", BadgeDoorBlock::new);
+		CONTAINMENT_ROOF = register("containment_roof", ContainmentRoofBlock::new);
+		CONTAINMENT_PANEL = register("containment_panel", ContainmentPanelBlock::new);
+		CABLE_TRAY = register("cable_tray", CableTrayBlock::new);
+		PERFORATED_TILE = register("perforated_tile", PerforatedTileBlock::new);
+		RAISED_FLOOR = register("raised_floor", RaisedFloorBlock::new);
+		BACKUP_GENERATOR = register("backup_generator", BackupGeneratorBlock::new);
+		DATACENTER_LINK = register("datacenter_link", DatacenterLinkBlock::new);
+		TAPE_LIBRARY = register("tape_library", TapeLibraryBlock::new);
+		OPS_CONSOLE = register("ops_console", OpsConsoleBlock::new);
+		POWER_DISTRIBUTION_UNIT = register("power_distribution_unit", PowerDistributionUnitBlock::new);
+		SERVER_CABINET = register("server_cabinet", ServerCabinetBlock::new);
 		CLIMATE_CEILING_UNIT = register("climate_ceiling_unit", ClimateCeilingUnitBlock::new);
 		CLIMATE_PLANT_CONTROLLER = register("climate_plant_controller", ClimatePlantControllerBlock::new);
 		SCROLL_COMPRESSOR = register("scroll_compressor", ScrollCompressorBlock::new);
@@ -361,7 +372,6 @@ public class UraniumModBlocks {
 		STORAGE_CABLE_NSWD = register("storage_cable_nswd", StorageCableNSWDBlock::new);
 		THORIUMORE_DEEPSLATE = register("thoriumore_deepslate", ThoriumoreDeepslateBlock::new);
 		STORAGE_CABLE = register("storage_cable", StorageCableBlock::new);
-		STORAGE_DRIVE = register("storage_drive", StorageDriveBlock::new);
 		STORAGE_CABLE_SEW = register("storage_cable_sew", StorageCableSEWBlock::new);
 		CELL_WORKBENCH = register("cell_workbench", CellWorkbenchBlock::new);
 		IO_PORT = register("io_port", IoPortBlock::new);
@@ -463,18 +473,6 @@ public class UraniumModBlocks {
 		FUSION_CASING = register("fusion_casing", FusionCasingBlock::new);
 		LOW_VOLTAGE_CABLE = register("low_voltage_cable", LowVoltageCableBlock::new);
 		CORE_STABILIZER = register("core_stabilizer", CoreStabilizerBlock::new);
-		SERVER_CABINET = register("server_cabinet", ServerCabinetBlock::new);
-		POWER_DISTRIBUTION_UNIT = register("power_distribution_unit", PowerDistributionUnitBlock::new);
-		OPS_CONSOLE = register("ops_console", OpsConsoleBlock::new);
-		TAPE_LIBRARY = register("tape_library", TapeLibraryBlock::new);
-		DATACENTER_LINK = register("datacenter_link", DatacenterLinkBlock::new);
-		BACKUP_GENERATOR = register("backup_generator", BackupGeneratorBlock::new);
-		RAISED_FLOOR = register("raised_floor", RaisedFloorBlock::new);
-		PERFORATED_TILE = register("perforated_tile", PerforatedTileBlock::new);
-		CABLE_TRAY = register("cable_tray", CableTrayBlock::new);
-		CONTAINMENT_PANEL = register("containment_panel", ContainmentPanelBlock::new);
-		CONTAINMENT_ROOF = register("containment_roof", ContainmentRoofBlock::new);
-		BADGE_DOOR = register("badge_door", BadgeDoorBlock::new);
 	}
 
 	// Start of user code block custom blocks

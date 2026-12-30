@@ -116,7 +116,7 @@ public final class UraniumBlueprints {
         String done = k.steps() ? "Hoppers and wires work against any side of the finished machine. Right-click any part of it to open it." : switch (k) {
             case ASSEMBLER -> "Storage cables must touch the assembler block itself. Right-click any part of the machine to open it.";
             case SHOWER -> "Coolant pipes must touch the shower head. Walk in: it washes you.";
-            case RACK -> "Cool its room. Right-click any part of it to open it.";
+            case RACK -> "Storage cables, raised floors and wires must touch the rack block itself. Cool its room. Right-click any part of it to open it.";
             case TELEPORTER -> "Wires work against any side. Right-click any part of it to choose a destination.";
             default -> "Right-click any part of it to open it.";
         };
