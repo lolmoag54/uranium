@@ -594,7 +594,6 @@ public final class UraniumClimate {
         if (s.isAir()) return false;
         Block b = s.getBlock();
         if (b instanceof DoorBlock) return !s.getValue(DoorBlock.OPEN);
-        if (UraniumReactor.path(s).equals(UraniumDatacenter.DOOR)) return !UraniumReactor.is(s, "open");
         if (b instanceof TrapDoorBlock) return !s.getValue(TrapDoorBlock.OPEN);
         if (UraniumStructures.PART != null && s.is(UraniumStructures.PART)) return !UraniumStructures.real(l, p).isAir(); // une grande machine dans un mur le ferme
         if (s.isCollisionShapeFullBlock(l, p)) return true;

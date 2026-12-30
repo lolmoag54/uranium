@@ -278,6 +278,7 @@ public final class ShaperLogic {
         add(list, "uranium:server_cabinet", 1, 160, 1, "AagaA", "aizia", "gcfcg", "aizia", "AasaA");
         add(list, "uranium:power_distribution_unit", 1, 160, 1, "AaoaA", "anona", "aofoa", "anzna", "AaaaA");
         add(list, "uranium:ops_console", 1, 160, 1, "agggg", "agXga", "aizia", "accca", "aafaa");
+        add(list, "uranium:fluid_cabinet", 1, 160, 1, "AagaA", "aYzYa", "gQfQg", "aYxYa", "AasaA");
         add(list, "uranium:tape_library", 1, 400, 1, "awgwa", "gxyxg", "azfza", "gxuxg", "aacaa");
         add(list, "uranium:datacenter_link", 1, 400, 1, "awewa", "ezuze", "wcfcw", "aizia", "aaoaa");
         add(list, "uranium:backup_generator", 1, 160, 1, "aaaaa", "axoxa", "akFka", "anzna", "AAfAA");

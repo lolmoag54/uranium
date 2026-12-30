@@ -58,6 +58,7 @@ public final class UraniumDatacenterClient {
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
         e.registerBlockEntityRenderer(UraniumModBlockEntities.SERVER_CABINET.get(), Rack::new);
+        e.registerBlockEntityRenderer(UraniumModBlockEntities.FLUID_CABINET.get(), Rack::new);
         e.registerBlockEntityRenderer(UraniumModBlockEntities.OPS_CONSOLE.get(), Wall::new);
     }
 
@@ -260,7 +261,7 @@ public final class UraniumDatacenterClient {
     // ================================================================== console de supervision
     static final class Ops extends Screen {
         static final int W = 340, H = 226;
-        static final String[] TABS = {"OVERVIEW", "CABINETS", "STOCK", "ACCESS", "HISTORY", "TAPES"}, LEVELS = {"NONE", "READ", "DEPOSIT", "WITHDRAW", "ADMIN"};
+        static final String[] TABS = {"OVERVIEW", "CABINETS", "STOCK", "ACCESS", "HISTORY", "TAPES", "CAMERAS"}, LEVELS = {"NONE", "READ", "DEPOSIT", "WITHDRAW", "ADMIN"};
         final Board b = new Board();
         CompoundTag v;
         int tab, scroll;
@@ -297,8 +298,8 @@ public final class UraniumDatacenterClient {
             b.shell(g, x, y, W, H, "OPERATIONS CONSOLE", al.isEmpty() ? GOOD : grave ? b.time % 1 < 0.5 ? BAD : 0xFF501818 : WARN);
             for (int i = 0; i < TABS.length; i++) {
                 int k = i;
-                b.button(g, mx, my, x + 5 + i * 55, y + 19, 54, 13, "", tab == i, COLD, null, () -> { tab = k; scroll = 0; });
-                small(g, b.font, TABS[i], x + 32 + i * 55 - b.font.width(TABS[i]) * 0.375f, y + 23, tab == i ? 0xFFFFFFFF : INK, 0.75f);
+                b.button(g, mx, my, x + 5 + i * 47, y + 19, 46, 13, "", tab == i, COLD, null, () -> { tab = k; scroll = 0; });
+                small(g, b.font, TABS[i], x + 28 + i * 47 - b.font.width(TABS[i]) * 0.35f, y + 23, tab == i ? 0xFFFFFFFF : INK, 0.7f);
             }
             panel(g, x + 5, y + 34, W - 10, H - 39);
             int px = x + 10, py = y + 39;
@@ -308,7 +309,8 @@ public final class UraniumDatacenterClient {
                 case 2 -> stock(g, px, py, mx, my);
                 case 3 -> people(g, px, py, mx, my);
                 case 4 -> history(g, px, py);
-                default -> tapes(g, px, py, mx, my);
+                case 5 -> tapes(g, px, py, mx, my);
+                default -> cameras(g, px, py, mx, my);
             }
             b.tips(g, mx, my);
         }
@@ -347,6 +349,9 @@ public final class UraniumDatacenterClient {
             line(g, "Site links", up[1] == 0 ? "none" : up[0] + " / " + up[1] + " up", x, y + 100, up[0] < up[1] ? WARN : INK);
             line(g, "Tapes", Integer.toString(v.getIntOr("tapes", 0)), x, y + 113, INK);
             line(g, "Autocraft", v.getStringOr("jobs", "").isEmpty() ? "-" : v.getStringOr("jobs", ""), x, y + 126, INK);
+            int flow = v.getIntOr("flow", 0);
+            line(g, "Cooling", flow > 0 ? "water, " + flow + " mB/s" : "air only", x, y + 139, flow > 0 ? COLD : INK);
+            b.zones.add(new Zone(x, y + 137, 150, 11, null, "Water in the fluid cells of the network cools\nits cabinets and compute racks by 6 C.\nIt never touches the last " + UraniumDatacenter.WATER_KEPT / 1000 + " buckets."));
             boolean mute = v.getBooleanOr("mute", false);
             b.button(g, mx, my, x, y + 160, 80, 14, mute ? "ALARM OFF" : "ALARM ON", !mute, WARN, "Sound of the console when something serious happens.", admin() ? () -> send(MUTE, 0, "") : null);
             var al = v.getListOrEmpty("alerts");
@@ -455,6 +460,22 @@ public final class UraniumDatacenterClient {
                 small(g, f, u.getStringOr("n", "?"), x + 6, y + 5, INK, 0.85f);
                 for (int k = READ; k <= ADMIN; k++) { int q = k; b.button(g, mx, my, x + 92 + (k - 1) * 50, y + 2, 49, 13, "", lv == k, k == ADMIN ? WARN : COLD, null, me ? null : () -> send(LEVEL, q, id)); small(g, f, LEVELS[k], x + 116 + (k - 1) * 50 - f.width(LEVELS[k]) * 0.35f, y + 6, lv == k ? 0xFFFFFFFF : DIM, 0.7f); }
                 b.button(g, mx, my, x + 296, y + 2, 13, 13, "x", false, BAD, "Remove from the list", me ? null : () -> send(DROP_USER, 0, id));
+                y += 19;
+            }
+        }
+
+        void cameras(GuiGraphicsExtractor g, int x, int y, int mx, int my) {
+            Font f = b.font;
+            List<CompoundTag> l = list("cams");
+            if (l.isEmpty()) { g.centeredText(f, "No security camera within " + UraniumSecurity.SIGHT + " blocks.", x + 160, y + 74, DIM); g.centeredText(f, "Others see yours only on a restricted network you run.", x + 160, y + 88, DIM); return; }
+            for (CompoundTag c : page(g, l, 9, x, y, 176)) {
+                BlockPos q = BlockPos.of(c.getLongOr("p", 0));
+                int k = l.indexOf(c);
+                g.fill(x, y, x + 312, y + 17, 0xFF20262D);
+                small(g, f, String.format(Locale.ROOT, "CAM %02d", k + 1), x + 6, y + 5, COLD, 0.85f);
+                small(g, f, q.toShortString(), x + 60, y + 5, INK, 0.8f);
+                small(g, f, c.getStringOr("n", ""), x + 150, y + 5, DIM, 0.8f);
+                b.button(g, mx, my, x + 262, y + 2, 47, 13, "WATCH", false, COLD, null, () -> minecraft.setScreen(new UraniumSecurityClient.Feed(this, l, k)));
                 y += 19;
             }
         }

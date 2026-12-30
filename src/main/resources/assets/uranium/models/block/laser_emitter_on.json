@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/laser_emitter",
+  "textures": {
+    "0": "uranium:block/laser_emitter_on",
+    "all": "uranium:block/laser_emitter_on",
+    "particle": "uranium:block/laser_emitter_on"
+  }
+}

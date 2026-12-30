@@ -80,7 +80,7 @@
     "name": "Server Cabinet",
     "specialInformation": {
       "fixedValue": [
-        "12 bays: storage cells, RAID, compression, network and UPS modules.",
+        "12 bays: item cells, RAID, compression, network and UPS modules.",
         "Powered by a power distribution unit on the same network. Stack them."
       ]
     },

@@ -93,7 +93,7 @@ public final class UraniumDatacenter {
     private UraniumDatacenter() {}
 
     static final String RAID = "raid_controller", COMPRESS = "compression_module", SWITCH = "switch_module", UPS = "ups_module", TAPE = "tape_cartridge",
-            KEY = "site_link_key", BADGE = "access_badge", KIT = "disk_repair_kit", DOOR = "badge_door", TILE = "perforated_tile", ROOF = "containment_roof", TRAY = "cable_tray";
+            KEY = "site_link_key", BADGE = "access_badge", KIT = "disk_repair_kit", FLUIDS = "fluid_cabinet", TILE = "perforated_tile", ROOF = "containment_roof", TRAY = "cable_tray";
     /** Combien de modules de chaque sorte servent dans une baie. */
     static final Map<String, Integer> MODULES = Map.of(RAID, 1, COMPRESS, 2, SWITCH, 4, UPS, 3);
     static final CellSpec TAPE_SPEC = new CellSpec(1L << 24, false, 255);
@@ -124,6 +124,7 @@ public final class UraniumDatacenter {
     @SubscribeEvent
     public static void plugs(RegisterCapabilitiesEvent e) {
         e.registerBlockEntity(Capabilities.Energy.BLOCK, UraniumModBlockEntities.SERVER_CABINET.get(), (be, side) -> be.getEnergyStorage());
+        e.registerBlockEntity(Capabilities.Energy.BLOCK, UraniumModBlockEntities.FLUID_CABINET.get(), (be, side) -> be.getEnergyStorage());
         e.registerBlockEntity(Capabilities.Energy.BLOCK, UraniumModBlockEntities.POWER_DISTRIBUTION_UNIT.get(), (be, side) -> be.getEnergyStorage());
         e.registerBlockEntity(Capabilities.Energy.BLOCK, UraniumModBlockEntities.TAPE_LIBRARY.get(), (be, side) -> be.getEnergyStorage());
         e.registerBlockEntity(Capabilities.Energy.BLOCK, UraniumModBlockEntities.DATACENTER_LINK.get(), (be, side) -> be.getEnergyStorage());
@@ -159,6 +160,24 @@ public final class UraniumDatacenter {
     /** Une dalle perforee devant le pied de la colonne amene de l'air froid ; sous un toit de confinement, il ne se melange pas a l'air chaud. */
     static double chill(Level l, BlockPos p) {
         if (!tower(l, p)) return 0;
+        return air(l, p) + (Networks.get(l, p).wet >= l.getGameTime() ? WATER_CHILL : 0);
+    }
+
+    static final int WATER_CHILL = 6, WATER_PER_KW = 5, WATER_KEPT = 16_000; // degres gagnes ; mB par seconde et par kW ; mB laisses aux seaux et a l'autocraft, sinon une arrivee lente est bue avant de faire un seau
+
+    /** Refroidissement liquide : une fois par seconde, le controleur preleve l'eau des cellules de fluide selon la chaleur des baies. */
+    static void cool(ServerLevel l, Network n) {
+        double kw = 0;
+        for (BlockPos p : n.cabinets) if (l.isLoaded(p)) kw += heat(l, p);
+        for (BlockPos p : n.racks) { UraniumClimate.Rack k = UraniumRack.at(l, p); if (k != null) kw += k.kw; }
+        String water = UraniumStorage.fluidId(net.minecraft.world.level.material.Fluids.WATER);
+        int need = (int) Math.ceil(kw * WATER_PER_KW);
+        boolean ok = need > 0 && n.extractFluid(water, need + WATER_KEPT, true) >= need + WATER_KEPT;
+        if (ok) { n.extractFluid(water, need, false); n.wet = l.getGameTime() + 40; }
+        n.flow = ok ? need : 0;
+    }
+
+    private static double air(Level l, BlockPos p) {
         Direction f = UraniumStorage.facing(l.getBlockState(p));
         BlockPos q = p, front = p.relative(f);
         for (int i = 0; i < 4 && tower(l, q.below()); i++) q = q.below();
@@ -327,6 +346,10 @@ public final class UraniumDatacenter {
                 s.shrink(1);
                 if (bucket) c.setItem(0, new ItemStack(Items.BUCKET));
                 left += f;
+            } else { // sinon le petrole des cellules de fluide, un seau a la fois
+                String crude = UraniumStorage.fluidId(net.mcreator.uranium.init.UraniumModFluids.CRUDE_OIL.get());
+                Network n = Networks.get(l, p);
+                if (n.extractFluid(crude, 1000, true) >= 1000) { n.extractFluid(crude, 1000, false); left += UraniumPower.fuel(UraniumPower.Kind.OIL, new ItemStack(UraniumArmory.item(UraniumOil.CRUDE))); }
             }
         }
         boolean run = low != null && left > 0;
@@ -609,6 +632,7 @@ public final class UraniumDatacenter {
     // ------------------------------------------------------------------ alertes : « 2 » grave, « 1 » a surveiller
     static List<String> alerts(ServerLevel l, Network n) {
         List<String> out = new ArrayList<>();
+        UraniumSecurity.alerts(l, n, out);
         int hot = 0;
         double top = Double.NaN;
         if (n.controllers.isEmpty()) out.add("2No storage controller on this network");
@@ -628,7 +652,7 @@ public final class UraniumDatacenter {
         for (BlockPos p : n.racks) { UraniumClimate.Rack k = UraniumRack.at(l, p); if (k != null && k.on && (k.hot || !k.powered)) out.add((k.hot ? "2Compute rack shut down, too hot" : "1Compute rack without power") + " (" + p.toShortString() + ")"); }
         for (BlockPos p : n.pdus) if (fe(l, p) < PDU_FE / 4) out.add((fe(l, p) == 0 ? "2PDU without power" : "1PDU low") + " (" + p.toShortString() + ")");
         for (BlockPos p : n.links) if (joined(l, p) == null) out.add("1Site link down (" + p.toShortString() + ")");
-        for (BlockPos p : n.generators) { Container c = bay(l, p); if (c != null && UraniumPower.fuel(UraniumPower.Kind.OIL, c.getItem(0)) == 0 && ((BlockEntity) c).getPersistentData().getIntOr("dcFuel", 0) == 0) out.add("1Backup generator without fuel (" + p.toShortString() + ")"); }
+        for (BlockPos p : n.generators) { Container c = bay(l, p); if (c != null && UraniumPower.fuel(UraniumPower.Kind.OIL, c.getItem(0)) == 0 && ((BlockEntity) c).getPersistentData().getIntOr("dcFuel", 0) == 0 && n.liquids().getOrDefault("uranium:crude_oil", 0L) < 1000) out.add("1Backup generator without fuel (" + p.toShortString() + ")"); }
         long[] b = n.online() ? n.totals() : new long[3];
         if (b[1] > 0 && b[0] > b[1] * 0.9) out.add("1Disks " + b[0] * 100 / b[1] + "% full");
         for (Tag t : conf(n).getListOrEmpty("rules")) if (t instanceof CompoundTag r && r.getBooleanOr("low", false)) out.add("1Low stock: " + stack(l, r).getHoverName().getString() + ", " + r.getLongOr("have", 0) + " of " + r.getLongOr("min", 0));
@@ -791,70 +815,12 @@ public final class UraniumDatacenter {
         u.putInt("lv", level);
     }
 
-    /** Toute la colonne de portes autour de ce bloc. */
-    private static List<BlockPos> column(Level l, BlockPos p) {
-        List<BlockPos> out = new ArrayList<>();
-        BlockPos q = p;
-        while (out.size() < 8 && path(l.getBlockState(q.below())).equals(DOOR)) { q = q.below(); out.add(q); }
-        out.clear();
-        for (; out.size() < 8 && path(l.getBlockState(q)).equals(DOOR); q = q.above()) out.add(q);
-        return out;
-    }
-
-    /** Un reseau verrouille qui touche cette porte, ou null. */
-    private static @Nullable Network guard(Level l, BlockPos p) {
-        for (BlockPos q : column(l, p)) for (Direction d : Direction.values()) {
-            BlockPos o = q.relative(d);
-            if (!l.isLoaded(o) || role(l.getBlockState(o)) == null) continue;
-            Network n = Networks.get(l, o);
-            if (conf(n).getBooleanOr("locked", false)) return n;
-        }
-        return null;
-    }
-
-    private static boolean carries(Player p) {
-        for (int i = 0; i < p.getInventory().getContainerSize(); i++) { ItemStack s = p.getInventory().getItem(i); if (UraniumStorage.is(s, BADGE) && tag(s).getStringOr("dcId", "").equals(p.getUUID().toString())) return true; }
-        return false;
-    }
-
-    /** Fermetures a venir. shortcut: en memoire seulement, une porte ouverte a l'arret du serveur le reste jusqu'au prochain clic ; utiliser scheduleTick si cela gene. */
-    private static final Map<ServerLevel, Map<BlockPos, Long>> DOORS = new WeakHashMap<>();
-
-    private static void swing(ServerLevel l, BlockPos p, boolean open) {
-        for (BlockPos q : column(l, p)) UraniumReactor.set(l, q, "open", open);
-        sound(l, p, open ? "minecraft:block.iron_door.open" : "minecraft:block.iron_door.close", SoundSource.BLOCKS, 0.7f, 1.3f);
-        if (open) DOORS.computeIfAbsent(l, k -> new HashMap<>()).put(p.immutable(), l.getGameTime() + 60); else DOORS.getOrDefault(l, new HashMap<>()).remove(p);
-    }
-
-    @SubscribeEvent(priority = EventPriority.LOW)
-    public static void door(PlayerInteractEvent.RightClickBlock e) {
-        BlockState s = e.getLevel().getBlockState(e.getPos());
-        if (!path(s).equals(DOOR) || e.getEntity().isSecondaryUseActive() && !e.getItemStack().isEmpty()) return;
-        UraniumStorage.consume(e);
-        if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)) return;
-        Network n = guard(p.level(), e.getPos());
-        if (n != null && access(n, p) < READ) { refused(p, n, READ); return; }
-        if (n != null && !carries(p)) { p.sendOverlayMessage(Component.literal("Carry your own access badge to open this door.").withStyle(ChatFormatting.RED)); return; }
-        swing(p.level(), column(p.level(), e.getPos()).get(0), !is(s, "open"));
-    }
-
-    @SubscribeEvent
-    public static void levelTick(LevelTickEvent.Post e) {
-        if (!(e.getLevel() instanceof ServerLevel l) || l.getGameTime() % 10 != 0) return;
-        for (var d : new HashMap<>(DOORS.getOrDefault(l, Map.of())).entrySet()) {
-            if (d.getValue() > l.getGameTime() || !l.isLoaded(d.getKey())) continue;
-            List<BlockPos> col = column(l, d.getKey());
-            if (col.isEmpty()) DOORS.get(l).remove(d.getKey());
-            else if (l.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new AABB(d.getKey()).expandTowards(0, col.size() - 1, 0)).isEmpty()) swing(l, d.getKey(), false);
-        }
-    }
-
     // ------------------------------------------------------------------ casser et poser sur un reseau verrouille
     @SubscribeEvent
     public static void broken(BreakBlockEvent e) {
         if (!(e.getLevel() instanceof ServerLevel l)) return;
         Role r = role(e.getState());
-        Network n = r != null ? Networks.get(l, e.getPos()) : path(e.getState()).equals(DOOR) ? guard(l, e.getPos()) : null;
+        Network n = r != null ? Networks.get(l, e.getPos()) : null;
         if (n == null) return;
         if (refused(e.getPlayer(), n, ADMIN)) e.setCanceled(true);
         else if (r == Role.CONTROLLER) { // les reglages passent au controleur suivant, s'il y en a un
@@ -883,7 +849,7 @@ public final class UraniumDatacenter {
     static final int CLOSE = 0, DROP_RULE = 1, RULE_MIN = 2, RULE_AUTO = 3, LOCK = 4, LEVEL = 5, DROP_USER = 6, FETCH = 7, MUTE = 8, RACK_POWER = 9, RACK_TASK = 10;
 
     @SubscribeEvent
-    public static void stopped(ServerStoppedEvent e) { VIEWERS.clear(); DOORS.clear(); SEEN.clear(); RECALL.clear(); BUSY.clear(); }
+    public static void stopped(ServerStoppedEvent e) { VIEWERS.clear(); SEEN.clear(); RECALL.clear(); BUSY.clear(); }
 
     static boolean near(Player p, BlockPos pos) { return p.isAlive() && p.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64; }
 
@@ -949,6 +915,7 @@ public final class UraniumDatacenter {
         long[] b = n.online() ? n.totals() : new long[3];
         t.putLongArray("space", b);
         t.putInt("sw", switches(n));
+        t.putInt("flow", n.wet >= l.getGameTime() ? n.flow : 0);
         t.putString("jobs", n.online() ? UraniumStorage.Crafting.status(n) : "");
         int draw = 0, stored = 0;
         ListTag cabs = new ListTag();
@@ -1003,6 +970,7 @@ public final class UraniumDatacenter {
         ListTag al = new ListTag();
         for (String s : alerts(l, n)) if (al.size() < 40) al.add(net.minecraft.nbt.StringTag.valueOf(s));
         t.put("alerts", al);
+        t.put("cams", UraniumSecurity.cameras(l, pos, n, p));
         ListTag rl = new ListTag();
         for (Tag x : c.getListOrEmpty("rules")) if (x instanceof CompoundTag r) { CompoundTag k = r.copy(); k.putInt("h", new Key(stack(l, r)).hash); rl.add(k); }
         t.put("rules", rl);
@@ -1030,31 +998,38 @@ public final class UraniumDatacenter {
     }
 
     private static void open(ServerPlayer p, BlockPos pos, Container c) {
-        p.openMenu(new UraniumStorage.SimpleProvider(p.level().getBlockState(pos).getBlock().getName(), (id, inv) -> new BayMenu(id, inv, c, pos)), b -> { b.writeBlockPos(pos); b.writeVarInt(c.getContainerSize()); });
+        p.openMenu(new UraniumStorage.SimpleProvider(p.level().getBlockState(pos).getBlock().getName(), (id, inv) -> new BayMenu(id, inv, c, pos)), b -> { b.writeBlockPos(pos); b.writeVarInt(c.getContainerSize()); b.writeBoolean(wet(c)); });
     }
 
-    static boolean fits(Container c, int size, ItemStack s) {
+    static boolean wet(Container c) { return c instanceof BlockEntity be && path(be.getBlockState()).equals(FLUIDS); }
+
+    /** Les cellules de fluide ont leur baie. Celles qui sont deja dans une baie ordinaire marchent toujours. */
+    static boolean fits(Container c, int size, boolean wet, ItemStack s) {
         if (size == 8) return UraniumStorage.is(s, TAPE);
-        return UraniumStorage.isCell(s) || MODULES.containsKey(UraniumStorage.itemId(s)) && count(c, UraniumStorage.itemId(s)) < MODULES.get(UraniumStorage.itemId(s));
+        CellSpec x = cellSpec(s);
+        if (x != null) return x.fluid() == wet;
+        return MODULES.containsKey(UraniumStorage.itemId(s)) && count(c, UraniumStorage.itemId(s)) < MODULES.get(UraniumStorage.itemId(s));
     }
 
     public static final class BayMenu extends AbstractContainerMenu {
         final Container c;
         final BlockPos pos;
         final int size;
+        final boolean wet;
         /** Temperature en dixiemes, consommation, reserve en pour cent, capacite en pour cent, reconstruction en pour cent, allume, disques perdus. */
         final DataSlot[] info = new DataSlot[7];
 
-        public BayMenu(int id, Inventory inv, RegistryFriendlyByteBuf b) { this(id, inv, null, b.readBlockPos(), b.readVarInt()); }
-        BayMenu(int id, Inventory inv, Container c, BlockPos pos) { this(id, inv, c, pos, c.getContainerSize()); }
+        public BayMenu(int id, Inventory inv, RegistryFriendlyByteBuf b) { this(id, inv, null, b.readBlockPos(), b.readVarInt(), b.readBoolean()); }
+        BayMenu(int id, Inventory inv, Container c, BlockPos pos) { this(id, inv, c, pos, c.getContainerSize(), wet(c)); }
 
-        private BayMenu(int id, Inventory inv, @Nullable Container real, BlockPos pos, int n) {
+        private BayMenu(int id, Inventory inv, @Nullable Container real, BlockPos pos, int n, boolean wet) {
             super(BAY_MENU, id);
             this.size = n == 8 ? 8 : 12;
+            this.wet = wet;
             this.c = real != null ? real : new SimpleContainer(size);
             this.pos = pos;
             int w = size / 2;
-            for (int i = 0; i < size; i++) addSlot(new UraniumStorage.FilterSlot(c, i, 88 - w * 9 + i % w * 18, 20 + i / w * 18, s -> fits(c, size, s)) {
+            for (int i = 0; i < size; i++) addSlot(new UraniumStorage.FilterSlot(c, i, 88 - w * 9 + i % w * 18, 20 + i / w * 18, s -> fits(c, size, wet, s)) {
                 @Override public int getMaxStackSize() { return 1; }
             });
             UraniumStorage.addPlayerSlots(this, inv, 8, 94, this::addSlot);
@@ -1076,7 +1051,7 @@ public final class UraniumDatacenter {
 
         @Override
         public ItemStack quickMoveStack(Player p, int index) {
-            return UraniumStorage.quickMove(this, slots, index, size, (s, own) -> own ? moveItemStackTo(s, size, size + 36, true) : fits(c, size, s) && moveItemStackTo(s, 0, size, false));
+            return UraniumStorage.quickMove(this, slots, index, size, (s, own) -> own ? moveItemStackTo(s, size, size + 36, true) : fits(c, size, wet, s) && moveItemStackTo(s, 0, size, false));
         }
     }
 }

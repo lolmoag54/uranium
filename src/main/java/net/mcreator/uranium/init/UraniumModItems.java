@@ -26,6 +26,15 @@ import java.util.function.Function;
 @EventBusSubscriber
 public class UraniumModItems {
 	public static final DeferredRegister.Items REGISTRY = DeferredRegister.createItems(UraniumMod.MODID);
+	public static final DeferredItem<Item> ARMORED_GLASS;
+	public static final DeferredItem<Item> ARMORED_WALL;
+	public static final DeferredItem<Item> ARMORED_DOOR;
+	public static final DeferredItem<Item> SECURITY_CAMERA;
+	public static final DeferredItem<Item> SECURITY_SIREN;
+	public static final DeferredItem<Item> LASER_EMITTER;
+	public static final DeferredItem<Item> KEYPAD;
+	public static final DeferredItem<Item> BADGE_READER;
+	public static final DeferredItem<Item> FLUID_CABINET;
 	public static final DeferredItem<Item> DISK_REPAIR_KIT;
 	public static final DeferredItem<Item> ACCESS_BADGE;
 	public static final DeferredItem<Item> SITE_LINK_KEY;
@@ -689,6 +698,15 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> BOILED_CLAW;
 	public static final DeferredItem<Item> LEAD_BADGER;
 	static {
+		ARMORED_GLASS = register("armored_glass", ArmoredGlassBlock.Item::new);
+		ARMORED_WALL = register("armored_wall", ArmoredWallBlock.Item::new);
+		ARMORED_DOOR = register("armored_door", ArmoredDoorBlock.Item::new);
+		SECURITY_CAMERA = register("security_camera", SecurityCameraBlock.Item::new);
+		SECURITY_SIREN = register("security_siren", SecuritySirenBlock.Item::new);
+		LASER_EMITTER = register("laser_emitter", LaserEmitterBlock.Item::new);
+		KEYPAD = register("keypad", KeypadBlock.Item::new);
+		BADGE_READER = register("badge_reader", BadgeReaderBlock.Item::new);
+		FLUID_CABINET = register("fluid_cabinet", FluidCabinetBlock.Item::new);
 		DISK_REPAIR_KIT = register("disk_repair_kit", DiskRepairKitItem::new);
 		ACCESS_BADGE = register("access_badge", AccessBadgeItem::new);
 		SITE_LINK_KEY = register("site_link_key", SiteLinkKeyItem::new);

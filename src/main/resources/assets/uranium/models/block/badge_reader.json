@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/badge_reader",
+  "textures": {
+    "0": "uranium:block/badge_reader",
+    "all": "uranium:block/badge_reader",
+    "particle": "uranium:block/badge_reader"
+  }
+}

@@ -32,6 +32,14 @@ const cabinet = on => [
   c(.4, 2, .3, 15.2, 12, .15, glass, { thin: true, skip: ['up', 'down', 'east', 'west', 'south'] }), c(0, 2, .1, .8, 12, .7, M.dark), c(15.2, 2, .1, .8, 12, .7, M.dark), c(14.4, 6.6, -.4, .7, 2.8, .5, STEEL),
   c(1, 14.7, -.15, 14, .5, .15, lamp(on, CYAN), L(on, 14)), c(1, .8, -.15, 2.4, .5, .15, lamp(on, GREEN), L(on)), c(11, .5, -.15, 4, 1, .15, M.hazard, { thin: true }),
 ];
+/** La meme baie, plombee : deux colonnes montantes devant, une pompe et ses vannes sur le toit, des jauges de niveau sur les flancs. */
+const BLUE = '#3f8cff', gauge = on => px((x, y, w, h) => { const u = x % 30, k = Math.floor(x / 30); if (u < 9 || u > 20 || y < 12 || y > h - 13) return (x + y) % 23 === 0 ? '#3b424a' : '#343a42'; if (u < 11 || u > 18 || y < 14 || y > h - 15) return '#7d868f'; if (y % 10 === 0 && u > 15) return '#c3cad0'; return y > 20 + 14 * k ? (on ? lit(k === 2 ? AMBER : BLUE) : '#24405f') : '#0c0e11'; });
+const tanks = on => [
+  ...cabinet(on).slice(0, -3).map(b => b.p[0] === 0 && b.s[2] === 15.2 ? { ...b, faces: { west: gauge(on) } } : b.p[0] === 14.4 && b.s[2] === 15.2 ? { ...b, faces: { east: gauge(on) } } : b),
+  c(1, 14.7, -.15, 14, .5, .15, lamp(on, BLUE), L(on, 14)), c(1, .8, -.15, 2.4, .5, .15, lamp(on, GREEN), L(on)),
+  c(.1, 1.2, -.6, .9, 13.6, .9, M.copper), c(15, 1.2, -.6, .9, 13.6, .9, M.copper), ...[3, 8, 12.6].flatMap(y => [c(-.1, y, -.8, 1.3, .7, 1.3, M.gun), c(14.8, y, -.8, 1.3, .7, 1.3, M.gun)]),
+  c(5, .3, -.5, 6, 1.4, .7, M.paint('#2f5f8f', .25)), c(7.4, .5, -.9, 1.2, 1, .5, M.paint('#b8352a', .1)),
+];
 const pdu = on => [
   c(0, 0, 0, 16, 1.4, 16, M.dark), c(.4, 1.4, .6, 15.2, 13.2, 15, M.paint('#4d565f', .25), { faces: { east: M.vent, west: M.vent } }), c(0, 14.6, 0, 16, 1.4, 16, M.dark), c(1.4, 9, .3, 6, 4.6, .3, on ? px((x, y, w, h) => y > h - 4 ? '#0d1a14' : x % 8 < 5 && y > h - 6 - (h2(Math.floor(x / 8), 2, 4) * (h - 10)) ? lit(GREEN) : [...hex('#0d1a14'), .8]) : BLACK, { ...(on ? { light: 12 } : {}) }),
   ...n(4).map(i => c(9 + i * 1.6, 9.6, .1, 1, 3, .5, i < 3 ? M.gun : M.paint('#b8352a', .05))), ...n(4).map(i => c(9 + i * 1.6, 13, .35, 1, .5, .25, lamp(on, i < 3 ? GREEN : AMBER), L(on))),
@@ -57,7 +65,8 @@ const genset = on => [
   c(1.6, 10.6, 3, 12.8, 1.2, 10, M.dark), c(3, 11.8, 9.6, 2, 4, 2, M.rust), c(2.7, 15, 9.3, 2.6, .8, 2.6, M.dark), c(7, 11.8, 4, 6, 1.6, 6, STEEL), c(8, 13.4, 5, 4, .6, 4, M.gun),
 ];
 const BLOCKS = [ // [element, titre, eteint, allume, cases, reserve FE, infobulles]
-  ['ServerCabinet', 'Server Cabinet', cabinet, 12, 400000, ['12 bays: storage cells, RAID, compression, network and UPS modules.', 'Powered by a power distribution unit on the same network. Stack them.']],
+  ['ServerCabinet', 'Server Cabinet', cabinet, 12, 400000, ['12 bays: item cells, RAID, compression, network and UPS modules.', 'Powered by a power distribution unit on the same network. Stack them.']],
+  ['FluidCabinet', 'Fluid Cabinet', tanks, 12, 400000, ['12 bays for fluid cells and modules. Powered like a server cabinet.', 'Its water cools the datacenter, its liquids replace buckets in autocrafting, its crude oil feeds the backup generator.']],
   ['PowerDistributionUnit', 'Power Distribution Unit', pdu, 0, 400000, ['Needs 2,400 V: link its terminal with high voltage wire.', 'Feeds the controller, cabinets, compute racks, tapes and site links of its network within 32 blocks.']],
   ['OpsConsole', 'Operations Console', consoleScreen, 0, 0, ['Fill, heat, power, disks, access, alerts and history of the network.', 'Right-click with an item: watch its stock. With a badge: let its owner in.']],
   ['TapeLibrary', 'Tape Library', tape, 8, 40000, ['Holds 8 tape cartridges. Archives what nobody uses when the disks are nearly full.', 'Slow: ask for an archived item on the operations console.']],
@@ -65,7 +74,7 @@ const BLOCKS = [ // [element, titre, eteint, allume, cases, reserve FE, infobull
   ['BackupGenerator', 'Backup Generator', genset, 1, 40000, ['Starts by itself when a power distribution unit of its network runs low.', 'Burns the same fuels as the oil generator. Right-click with fuel to fill it.']],
 ];
 BLOCKS.forEach(([name, title, shape, slots, energy, tip], i) => {
-  const reg = mc.snake(name); cloneBlock('TurbineController', name, title, tip, { slots, formed: true, boxes: shape(false), on: shape(true), seed: 430 + i, p: P, tab: TAB });
+  const reg = mc.snake(name); if (name === 'FluidCabinet') i = 40; else if (i) i--; cloneBlock('TurbineController', name, title, tip, { slots, formed: true, boxes: shape(false), on: shape(true), seed: 430 + i, p: P, tab: TAB });
   const f = `${J}block/entity/${name}BlockEntity.java`; let e = mc.read(f).replace('return IntStream.range(0, this.getContainerSize()).toArray();', 'return new int[0];').replace('\nimport java.util.stream.IntStream;\n', '').replace(/(boolean canPlaceItem\([^)]*\) \{\n\t\treturn )true/, '$1false');
   // le client ne recoit que l'etat des voyants : une cellule pleine pese trop lourd pour partir a chaque clignotement
   e = e.replace('return this.saveWithFullMetadata(lookupProvider);', 'CompoundTag tag = new CompoundTag(), data = new CompoundTag();\n\t\tdata.putString("dcLed", getPersistentData().getStringOr("dcLed", ""));\n\t\ttag.put("NeoForgeData", data);\n\t\treturn tag;');
@@ -81,7 +90,7 @@ BLOCKS.forEach(([name, title, shape, slots, energy, tip], i) => {
   const g = `${J}block/${name}Block.java`; mc.write(g, mc.read(g).replace('.requiresCorrectToolForDrops()', '')); const h = `elements/${name}.mod.json`, q = JSON.parse(mc.read(h)); q.definition.requiresCorrectTool = false; mc.json(h, q);
   loose(name, reg);
 });
-for (const t of ['server_cabinet', 'tape_library']) for (const s of ['', '_on']) glassy(t + s);
+for (const t of ['server_cabinet', 'fluid_cabinet', 'tape_library']) for (const s of ['', '_on']) glassy(t + s);
 
 /** Bloc verrouille : MCreator l'oublie dans ses listes d'outils (voir computer.js). */
 function loose(name, reg) {
@@ -103,22 +112,12 @@ const pane = [c(0, 0, 7, 16, .8, 2, M.dark), c(0, 15.2, 7, 16, .8, 2, M.dark), c
 const roof = [c(0, 13, 0, 16, 1, 1, M.dark), c(0, 13, 15, 16, 1, 1, M.dark), c(0, 13, 1, 1, 1, 14, M.dark), c(15, 13, 1, 1, 1, 14, M.dark), c(1, 13.3, 1, 14, .4, 14, glass, { skip: ['north', 'south', 'east', 'west'] })];
 block('ContainmentPanel', 'Containment Panel', pane, { ...S, seed: 453, sound: 'GLASS', tip: ['Glass wall that closes a server aisle.'] });
 block('ContainmentRoof', 'Containment Roof', roof, { ...S, rot: false, seed: 454, sound: 'GLASS', tip: ['Glass roof, up to 4 blocks above perforated tiles: it keeps the cold air on the cabinets.'] });
-const DOOR = [...pane, c(12.4, 6, 6.4, .8, 4, 3.2, STEEL), c(1.2, 6.4, 6.6, 2, 3, .4, M.gun), c(1.6, 8.4, 6.4, 1.2, .5, .3, M.glow(RED), { light: 12, thin: true })];
-block('BadgeDoor', 'Badge Door', DOOR, { ...S, seed: 455, sound: 'GLASS', tip: ['Sliding glass door. Stack them: the whole column opens together, and closes by itself.', 'On a restricted network, opens only to people carrying their own badge.'] });
-model('badge_door_open', [c(0, 0, 7, 16, .4, 2, M.dark), c(0, 15.2, 7, 16, .8, 2, M.dark), c(0, .4, 7, 1.6, 14.8, 2, M.dark), c(14, .4, 6.6, 2, 14.8, 2.8, M.dark), c(1.6, 8.4, 6.6, .8, .5, .4, M.glow(GREEN), { light: 12, thin: true })], 456);
-mc.json(`${A}models/block/badge_door_open.json`, { parent: 'uranium:custom/badge_door_open', textures: { all: 'uranium:block/badge_door_open', particle: 'uranium:block/badge_door_open', 0: 'uranium:block/badge_door_open' } });
-for (const t of ['containment_panel', 'containment_roof', 'badge_door']) glassy(t);
+for (const t of ['containment_panel', 'containment_roof']) glassy(t);
 /** Forme de collision : les blocs de blocks.js sont pleins par defaut. */
 const shape = (name, body) => { const f = `${J}block/${name}Block.java`; mc.write(f, mc.read(f).replace('\t@Override\n\tpublic VoxelShape getVisualShape', `\t@Override\n\tprotected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {\n${body}\n\t}\n\n\t@Override\n\tpublic VoxelShape getVisualShape`)); if (!mc.read(f).includes('getShape(')) throw new Error(name + ' : forme'); };
 const thin = '\t\treturn state.getValue(FACING).getAxis() == Direction.Axis.Z ? box(0, 0, 7, 16, 16, 9) : box(7, 0, 0, 9, 16, 16);';
 shape('ContainmentPanel', thin); shape('ContainmentRoof', '\t\treturn box(0, 13, 0, 16, 14, 16);'); shape('CableTray', '\t\treturn state.getValue(FACING).getAxis() == Direction.Axis.Z ? box(1, 11, 0, 15, 16, 16) : box(0, 11, 1, 16, 16, 15);');
-shape('BadgeDoor', '\t\tif (state.getValue(OPEN))\n\t\t\treturn switch (state.getValue(FACING)) {\n\t\t\t\tcase SOUTH -> box(0, 0, 7, 2, 16, 9);\n\t\t\t\tcase EAST -> box(7, 0, 14, 9, 16, 16);\n\t\t\t\tcase WEST -> box(7, 0, 0, 9, 16, 2);\n\t\t\t\tdefault -> box(14, 0, 7, 16, 16, 9);\n\t\t\t};\n' + thin);
-{ const f = `${J}block/BadgeDoorBlock.java`; let s = mc.read(f);
-  s = s.replace('\tpublic static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;\n', '\tpublic static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;\n\tpublic static final BooleanProperty OPEN = BlockStateProperties.OPEN;\n').replace('builder.add(FACING);', 'builder.add(FACING, OPEN);').replace('setValue(FACING, Direction.NORTH)', 'setValue(FACING, Direction.NORTH).setValue(OPEN, false)')
-    .replace('import net.minecraft.world.level.block.state.properties.EnumProperty;', 'import net.minecraft.world.level.block.state.properties.EnumProperty;\nimport net.minecraft.world.level.block.state.properties.BooleanProperty;\nimport net.minecraft.world.level.block.state.properties.BlockStateProperties;');
-  if (!s.includes('builder.add(FACING, OPEN)')) throw new Error('porte'); mc.write(f, s);
-  mc.json(`${A}blockstates/badge_door.json`, { variants: Object.fromEntries([['north', 0], ['east', 90], ['south', 180], ['west', 270]].flatMap(([d, y]) => [false, true].map(o => [`facing=${d},open=${o}`, { model: `uranium:block/badge_door${o ? '_open' : ''}`, ...(y ? { y } : {}) }]))) }); }
-for (const [e, r] of [['ContainmentPanel', 'containment_panel'], ['ContainmentRoof', 'containment_roof'], ['CableTray', 'cable_tray'], ['BadgeDoor', 'badge_door']]) loose(e, r);
+for (const [e, r] of [['ContainmentPanel', 'containment_panel'], ['ContainmentRoof', 'containment_roof'], ['CableTray', 'cable_tray']]) loose(e, r);
 
 // ------------------------------------------------------------------ objets
 const ITEMS = [
@@ -146,7 +145,7 @@ for (const [name, title, stack, tip, art] of FLATS) { const reg = mc.snake(name)
 const K = { P: el('SteelPlate', 'steel_plate'), S: el('Steel', 'steel'), c: el('CircuitBoard', 'circuit_board'), q: el('Capacitor', 'capacitor'), h: el('HeatSink', 'heat_sink'), k: el('StorageCable', 'storage_cable'), G: ['Blocks.GLASS', 'minecraft:glass'], X: el('Prossesor', 'prossesor'), d: el('DRAM', 'dram'), p: el('Plasticsheet', 'plasticsheet'), R: ['Items.REDSTONE', 'minecraft:redstone'], g: ['Blocks.GLASS_PANE', 'minecraft:glass_pane'], O: el('Poloniumingot', 'poloniumingot'), U: el('Plutoniumingot', 'plutoniumingot'), e: ['Items.ENDER_PEARL', 'minecraft:ender_pearl'], M: el('ElectricMotor', 'electric_motor') };
 for (const [k, [e]] of Object.entries(K)) if (e.startsWith('CUSTOM:') && !mc.R.mod_elements.some(x => 'CUSTOM:' + x.name === e && x.registry_name === K[k][1].slice(8))) throw new Error('element inconnu : ' + e);
 const RECIPES = [], X = (name, rows, count = 1) => { const reg = mc.snake(name), keys = [...new Set(rows.join(''))].filter(x => x !== ' '); craft(name + 'Recipe', reg + '_recipe', rows, Object.fromEntries(keys.map(x => [x, K[x]])), el(name, reg), count, P); RECIPES.push(reg + '_recipe'); };
-X('RaisedFloor', ['PPP', 'S S', 'SkS'], 8); X('PerforatedTile', ['PgP', 'S S', 'SkS'], 4); X('CableTray', ['S S', 'kkk', 'PPP'], 6); X('ContainmentPanel', ['PPP', 'GGG', 'PPP'], 6); X('ContainmentRoof', ['PGP', 'GGG', 'PGP'], 6); X('BadgeDoor', ['PPP', 'GcG', 'PMP'], 2);
+X('RaisedFloor', ['PPP', 'S S', 'SkS'], 8); X('PerforatedTile', ['PgP', 'S S', 'SkS'], 4); X('CableTray', ['S S', 'kkk', 'PPP'], 6); X('ContainmentPanel', ['PPP', 'GGG', 'PPP'], 6); X('ContainmentRoof', ['PGP', 'GGG', 'PGP'], 6);
 X('RaidController', ['POP', 'cXc', 'dqd']); X('CompressionModule', ['POP', 'XhX', 'dcd']); X('SwitchModule', ['PPP', 'kXk', 'cRc']); X('UpsModule', ['PPP', 'qqq', 'cRc']);
 X('TapeCartridge', ['ppp', 'dUd', 'pRp']); X('SiteLinkKey', [' e ', 'cXc', ' P ']); X('AccessBadge', ['ppp', 'pcp'], 2); X('DiskRepairKit', [' S ', 'pcp', 'pRp'], 2);
 
@@ -154,6 +153,7 @@ X('TapeCartridge', ['ppp', 'dUd', 'pRp']); X('SiteLinkKey', [' e ', 'cXc', ' P '
 const lines = (f, fn) => { const t = mc.read(f), nl = t.includes('\r\n') ? '\r\n' : '\n', ls = t.split(nl); fn(ls); mc.write(f, ls.join(nl)); }, drop = (ls, re) => { for (let i = ls.length - 1; i >= 0; i--) if (re.test(ls[i])) ls.splice(i, 1); };
 const SHAPER = [
   ['server_cabinet', 160, 'AagaA', 'aizia', 'gcfcg', 'aizia', 'AasaA'], ['power_distribution_unit', 160, 'AaoaA', 'anona', 'aofoa', 'anzna', 'AaaaA'], ['ops_console', 160, 'agggg', 'agXga', 'aizia', 'accca', 'aafaa'],
+  ['fluid_cabinet', 160, 'AagaA', 'aYzYa', 'gQfQg', 'aYxYa', 'AasaA'],
   ['tape_library', 400, 'awgwa', 'gxyxg', 'azfza', 'gxuxg', 'aacaa'], ['datacenter_link', 400, 'awewa', 'ezuze', 'wcfcw', 'aizia', 'aaoaa'], ['backup_generator', 160, 'aaaaa', 'axoxa', 'akFka', 'anzna', 'AAfAA'],
 ];
 lines(`${J}ShaperLogic.java`, ls => { drop(ls, /datacenter \(tools\/atelier\/datacenter\.js\)/); SHAPER.forEach(([r]) => drop(ls, new RegExp(`add\\(list, "uranium:${r}"`))); const i = ls.findIndex(l => l.includes('add(list, "uranium:server_rack"')); if (i < 0) throw new Error('Faconneuse');
@@ -164,6 +164,7 @@ node('dc_cabinet', 'server_cabinet', 'Server cabinet', 'Twelve bays behind a gla
 node('dc_pdu', 'power_distribution_unit', 'Power distribution unit', 'Takes 2,400 V and feeds the controller, every cabinet and every compute rack of its network within 32 blocks.', 1, W, 'MACHINE', 'RADIUM', 'dc_cabinet');
 node('dc_ups', 'ups_module', 'UPS module', '100,000 FE of reserve in a cabinet. It also keeps the storage controller alive through a power cut.', 2, W, 'MATIERE', 'RADIUM', 'dc_pdu');
 node('dc_genset', 'backup_generator', 'Backup generator', 'Starts by itself when the power distribution unit runs low.', 3, W, 'MACHINE', 'RADIUM', 'dc_pdu');
+node('dc_fluid', 'fluid_cabinet', 'Fluid cabinet', 'Twelve bays for fluid cells. Water cools the whole datacenter by 6 C, any liquid replaces its bucket in autocrafting, and crude oil feeds the backup generator.', 4, W, 'MACHINE', 'RADIUM', 'dc_cabinet', 'st_f1k');
 node('dc_switch', 'switch_module', 'Network switch', 'Faster buses and autocrafting, up to four on a network. The terminal is always instant.', 0, W + 1, 'MATIERE', 'RADIUM', 'dc_cabinet');
 node('dc_console', 'ops_console', 'Operations console', 'The whole datacenter on a wall: disks, heat, power, access, stock alerts and history.', 1, W + 1, 'MACHINE', 'RADIUM', 'dc_cabinet');
 node('dc_badge', 'access_badge', 'Access badge', 'Put your name on it, then an administrator scans it on the console and gives you your rights.', 2, W + 1, 'EQUIPEMENT', 'RADIUM', 'dc_console');
@@ -173,7 +174,6 @@ node('dc_tile', 'perforated_tile', 'Perforated tile', 'Cold air in front of the 
 node('dc_tray', 'cable_tray', 'Cable tray', 'Colored fibers under the ceiling. Links storage blocks like a storage cable.', 2, W + 2, 'MATIERE', 'RADIUM', 'dc_floor');
 node('dc_panel', 'containment_panel', 'Aisle containment', 'Glass walls and roof around a server aisle.', 3, W + 2, 'MATIERE', 'RADIUM', 'dc_floor');
 node('dc_roof', 'containment_roof', 'Containment roof', 'Keeps the cold air of the perforated tiles on the cabinets.', 4, W + 2, 'MATIERE', 'RADIUM', 'dc_panel');
-node('dc_door', 'badge_door', 'Badge door', 'Sliding glass door that reads the badge you carry.', 5, W + 2, 'MATIERE', 'RADIUM', 'dc_panel', 'dc_badge');
 node('dc_raid', 'raid_controller', 'RAID controller', 'One failed disk keeps working, and is rebuilt on an empty one. Costs a quarter of the capacity.', 0, W, 'MATIERE', 'POLONIUM', 'po_ingot', 'dc_cabinet');
 node('dc_compress', 'compression_module', 'Compression module', '50% more capacity in the cabinet, for more power and more heat.', 1, W, 'MATIERE', 'POLONIUM', 'po_ingot', 'dc_cabinet');
 node('dc_tapes', 'tape_library', 'Tape library', 'A robot that archives what nobody uses. Huge and slow: ask for an item on the operations console.', 12, W, 'MACHINE', 'PLUTONIUM', 'pu_ingot', 'dc_console');
@@ -184,6 +184,6 @@ lines(`${J}UraniumTechTree.java`, ls => { drop(ls, /^ +bonus\("dc_/); drop(ls, /
   const k = ls.findIndex(l => l.includes('RECIPE_FILES = {')), all = ls.join('\n'), add = RECIPES.map(r => `"${r}"`).filter(x => !all.includes(x)); if (add.length) ls.splice(k + 1, 0, '                ' + add.join(', ') + ','); });
 
 for (const [e, r] of [['UraniumDatacenter', 'uranium_datacenter'], ['UraniumDatacenterClient', 'uranium_datacenter_client']]) mc.element(e, 'code', { reg: r, locked: true, path: P, files: [`${J}${e}.java`] });
-{ const o = mc.R.tab_element_order && mc.R.tab_element_order['CUSTOM:' + TAB]; if (o) for (const e of [...BLOCKS.map(b => b[0]), 'RaisedFloor', 'PerforatedTile', 'CableTray', 'ContainmentPanel', 'ContainmentRoof', 'BadgeDoor', ...ITEMS.map(i => i[0]), ...FLATS.map(i => i[0])]) if (!o.includes(e)) o.push(e); }
-mc.save(); console.log(BLOCKS.length + 6, 'blocs,', ITEMS.length + FLATS.length, 'objets,', RECIPES.length + SHAPER.length, 'recettes,', NODES.length, 'noeuds');
+{ const o = mc.R.tab_element_order && mc.R.tab_element_order['CUSTOM:' + TAB]; if (o) for (const e of [...BLOCKS.map(b => b[0]), 'RaisedFloor', 'PerforatedTile', 'CableTray', 'ContainmentPanel', 'ContainmentRoof', ...ITEMS.map(i => i[0]), ...FLATS.map(i => i[0])]) if (!o.includes(e)) o.push(e); }
+mc.save(); console.log(BLOCKS.length + 5, 'blocs,', ITEMS.length + FLATS.length, 'objets,', RECIPES.length + SHAPER.length, 'recettes,', NODES.length, 'noeuds');
 if (process.argv[2]) sheet(BOARD, process.argv[2], { cols: 7, cell: 230 });

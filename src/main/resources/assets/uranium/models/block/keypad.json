@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/keypad",
+  "textures": {
+    "0": "uranium:block/keypad",
+    "all": "uranium:block/keypad",
+    "particle": "uranium:block/keypad"
+  }
+}

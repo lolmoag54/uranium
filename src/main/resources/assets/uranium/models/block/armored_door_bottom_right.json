@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/armored_door_bottom_right",
+  "textures": {
+    "0": "uranium:block/armored_door_bottom_right",
+    "all": "uranium:block/armored_door_bottom_right",
+    "particle": "uranium:block/armored_door_bottom_right"
+  }
+}

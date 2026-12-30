@@ -361,6 +361,15 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.SITE_LINK_KEY.get());
 				tabData.accept(UraniumModItems.ACCESS_BADGE.get());
 				tabData.accept(UraniumModItems.DISK_REPAIR_KIT.get());
+				tabData.accept(UraniumModBlocks.FLUID_CABINET.get().asItem());
+				tabData.accept(UraniumModBlocks.ARMORED_DOOR.get().asItem());
+				tabData.accept(UraniumModBlocks.BADGE_READER.get().asItem());
+				tabData.accept(UraniumModBlocks.KEYPAD.get().asItem());
+				tabData.accept(UraniumModBlocks.LASER_EMITTER.get().asItem());
+				tabData.accept(UraniumModBlocks.SECURITY_SIREN.get().asItem());
+				tabData.accept(UraniumModBlocks.SECURITY_CAMERA.get().asItem());
+				tabData.accept(UraniumModBlocks.ARMORED_WALL.get().asItem());
+				tabData.accept(UraniumModBlocks.ARMORED_GLASS.get().asItem());
 			}).withTabsBefore(POLONIUM.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> COMPUTERSCREATIVETAB = REGISTRY.register("computerscreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.computerscreativetab")).icon(() -> new ItemStack(UraniumModBlocks.PC_MONITOR.get())).displayItems((parameters, tabData) -> {

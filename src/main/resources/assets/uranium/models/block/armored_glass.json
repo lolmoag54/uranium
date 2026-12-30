@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/armored_glass",
+  "textures": {
+    "0": "uranium:block/armored_glass",
+    "all": "uranium:block/armored_glass",
+    "particle": "uranium:block/armored_glass"
+  }
+}

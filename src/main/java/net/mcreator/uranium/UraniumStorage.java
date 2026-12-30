@@ -181,6 +181,7 @@ public final class UraniumStorage {
         put(m, ASSEMBLER, Role.ASSEMBLER);
         put(m, UraniumClimate.RACK, Role.RACK);
         put(m, "server_cabinet", Role.CABINET);
+        put(m, UraniumDatacenter.FLUIDS, Role.CABINET);
         put(m, "power_distribution_unit", Role.PDU);
         put(m, "ops_console", Role.CONSOLE);
         put(m, "tape_library", Role.TAPES);
@@ -853,6 +854,8 @@ public final class UraniumStorage {
                 terminals = new ArrayList<>(), others = new ArrayList<>(), assemblers = new ArrayList<>(),
                 cabinets = new ArrayList<>(), pdus = new ArrayList<>(), consoles = new ArrayList<>(), tapes = new ArrayList<>(), links = new ArrayList<>(), generators = new ArrayList<>();
         Map<BlockPos, BlockPos> parents; // chemins vers le controleur, calcules a la demande par UraniumRelay
+        long wet; // refroidi a l'eau jusqu'a ce tick : UraniumDatacenter.cool
+        int flow; // eau bue la derniere seconde, en mB
         Network(Level level) { this.level = level; }
 
         int energyCost() { return 8 + buses.size() * 4 + terminals.size() * 4 + others.size() * 4 + assemblers.size() * 8 + consoles.size() * 4; } // les baies (stockage et calcul) paient leur propre courant
@@ -952,6 +955,13 @@ public final class UraniumStorage {
                     if (d != null) m.putIfAbsent(new Key(d.output().create()), d);
                 }
             }
+            return m;
+        }
+
+        /** Liquides en reserve, en mB. */
+        Map<String, Long> liquids() {
+            Map<String, Long> m = new HashMap<>();
+            if (online()) for (Store s : stores()) s.collectFluids(m);
             return m;
         }
 
@@ -1215,7 +1225,14 @@ public final class UraniumStorage {
             BlockPos anchor = n.controllers.get(0);
             int ram = UraniumRack.memory(n), most = MAX_STEPS + 1024 * ram, queue = MAX_JOBS + ram;
             if (jobs(n.level, anchor).size() >= queue) return Component.literal("Too many crafting jobs (" + queue + " max).").withStyle(ChatFormatting.RED);
-            Plan pl = new Plan(pats, n.contents(), most);
+            Map<Key, Long> have = n.contents();
+            Map<String, Long> tank = n.liquids();
+            Set<Key> buckets = new HashSet<>();
+            for (PatternData p : pats.values()) for (Key b : p.ingredients().keySet()) {
+                String f = liquid(b);
+                if (f != null && buckets.add(b)) have.merge(b, tank.getOrDefault(f, 0L) / 1000, Long::sum);
+            }
+            Plan pl = new Plan(pats, have, most);
             pl.craft(k, amount, 0);
             if (pl.tooBig) return Component.literal("Too big: more than " + most + " crafting steps. RAM in a compute rack raises this limit.").withStyle(ChatFormatting.RED);
             if (!pl.missing.isEmpty()) {
@@ -1286,20 +1303,35 @@ public final class UraniumStorage {
         }
 
         // Une etape : prend les ingredients dans le reseau, fait la recette d'etabli, range resultat et restes.
+        /** Le liquide d'un seau plein ordinaire, ou null. Un seau de poisson a un contenu, mais ce n'est pas le seau de son liquide. */
+        static String liquid(Key k) {
+            return k.proto.getItem() instanceof BucketItem b && b.content != Fluids.EMPTY && b.content.getBucket() == b && new Key(new ItemStack(b)).equals(k) ? fluidId(b.content) : null;
+        }
+
         static String runStep(ServerLevel level, Network n, PatternData p, BlockPos ctrl) {
-            Map<Key, Long> need = p.ingredients();
-            for (Map.Entry<Key, Long> e : need.entrySet())
-                if (n.extract(e.getKey(), e.getValue(), true) < e.getValue()) return "missing " + name(e.getKey()) + ".";
+            Map<Key, Long> need = p.ingredients(), poured = new HashMap<>(); // seaux absents, verses depuis les cellules de fluide
+            for (Map.Entry<Key, Long> e : need.entrySet()) {
+                long miss = e.getValue() - n.extract(e.getKey(), e.getValue(), true);
+                if (miss <= 0) continue;
+                String f = liquid(e.getKey());
+                if (f == null || n.extractFluid(f, miss * 1000, true) < miss * 1000) return "missing " + name(e.getKey()) + ".";
+                poured.put(e.getKey(), miss);
+            }
             CraftingInput in = CraftingInput.of(3, 3, p.grid());
             Optional<RecipeHolder<CraftingRecipe>> r = level.recipeAccess().getRecipeFor(RecipeType.CRAFTING, in, level);
             if (r.isEmpty()) return "the pattern for " + p.output().create().getHoverName().getString() + " no longer matches a recipe.";
             ItemStack result = r.get().value().assemble(in);
             if (result.isEmpty()) return "empty recipe result.";
             NonNullList<ItemStack> rest = r.get().value().getRemainingItems(in);
-            for (Map.Entry<Key, Long> e : need.entrySet()) n.extract(e.getKey(), e.getValue(), false);
+            for (Map.Entry<Key, Long> e : need.entrySet()) n.extract(e.getKey(), e.getValue() - poured.getOrDefault(e.getKey(), 0L), false);
+            long ghosts = 0; // seaux vides que la recette rendrait pour un liquide venu d'une cellule : ils n'ont jamais existe
+            for (Map.Entry<Key, Long> e : poured.entrySet()) { n.extractFluid(liquid(e.getKey()), e.getValue() * 1000, false); ghosts += e.getValue(); }
             List<ItemStack> outs = new ArrayList<>();
             outs.add(result);
-            for (ItemStack s : rest) if (!s.isEmpty()) outs.add(s);
+            for (ItemStack s : rest) {
+                if (ghosts > 0 && s.is(Items.BUCKET)) { int q = (int) Math.min(ghosts, s.getCount()); s = s.copyWithCount(s.getCount() - q); ghosts -= q; }
+                if (!s.isEmpty()) outs.add(s);
+            }
             for (ItemStack s : outs) {
                 ItemStack left = n.insertStack(s);
                 if (!left.isEmpty()) Block.popResource(level, ctrl.above(), left); // reseau plein : jamais d'objet perdu
@@ -1333,6 +1365,7 @@ public final class UraniumStorage {
             if (on) {
                 int more = level.getGameTime() % 10 == 0 && !Crafting.jobs(level, pos).isEmpty() ? UraniumRack.rounds(UraniumClimate.site(level).roomOf(pos, null), n) : 0;
                 for (int i = 0; i <= more; i++) Crafting.tick(level, n, pos); // un tour, plus ceux des baies de calcul
+                if (level.getGameTime() % 20 == 0) UraniumDatacenter.cool(level, n);
             }
         } else on = n.online();
         Property<?> p = s.getBlock().getStateDefinition().getProperty("active");
@@ -2442,7 +2475,7 @@ public final class UraniumStorage {
                     n.insertFluid(fluidId(bi.content), 1000, false);
                     setCarried(new ItemStack(Items.BUCKET));
                     say(Component.literal("Poured 1 bucket.").withStyle(ChatFormatting.DARK_GREEN));
-                } else say(Component.literal("No room for this liquid: put a fluid cell in a server cabinet.").withStyle(ChatFormatting.RED));
+                } else say(Component.literal("No room for this liquid: put a fluid cell in a fluid cabinet.").withStyle(ChatFormatting.RED));
                 return;
             }
             if (one) {
@@ -2835,7 +2868,7 @@ public final class UraniumStorage {
                 if (ghost) g.fill(x, y, x + 16, y + 16, 0x70C6C6C6);
                 if (e.fluid() != null) {
                     g.fill(x, y, x + 3, y + 3, 0xFF3FA9F5);
-                    Ui.smallText(g, font, Ui.fmt(e.count() / 1000) + "B", x + 17, y + 17, 0xFFFFFFFF);
+                    Ui.smallText(g, font, e.count() < 1000 ? e.count() + "mB" : Ui.fmt(e.count() / 1000) + "B", x + 17, y + 17, 0xFFFFFFFF);
                 } else if (e.count() > 0) Ui.smallText(g, font, Ui.fmt(e.count()), x + 17, y + 17, 0xFFFFFFFF);
                 if (e.craft()) g.fill(x, y, x + 3, y + 3, 0xFFFFA020);
                 else if (ghost && e.recipe()) g.fill(x, y, x + 3, y + 3, 0xFF4080FF);
@@ -2847,7 +2880,7 @@ public final class UraniumStorage {
         private void steps(GuiGraphicsExtractor g) {
             TerminalSync s = ClientData.last;
             if (!onlyFluids || !view.isEmpty() || s == null || s.containerId() != menu.containerId) return;
-            String[] how = s.room() < 0 ? new String[] { "1. Craft a fluid cell.", "2. Right-click a server cabinet,", "    put the cell in a slot.", "3. Come back here with a", "    full bucket." }
+            String[] how = s.room() < 0 ? new String[] { "1. Craft a fluid cell.", "2. Right-click a fluid cabinet,", "    put the cell in a slot.", "3. Come back here with a", "    full bucket." }
                     : new String[] { "Empty. To fill it:", "- click here with a full bucket,", "- or an import bus on a cable,", "  facing water, lava, a tank", "  or a water pump." };
             g.fill(GX, GY, GX + COLS * 18, GY + 60, 0xE0202A33);
             for (int i = 0; i < how.length; i++) g.text(font, how[i], GX + 4, GY + 5 + i * 11, 0xFFE8EDF1, false);
@@ -2863,7 +2896,7 @@ public final class UraniumStorage {
             int col;
             if (!ok) { st = "Connecting..."; col = 0xFF404040; }
             else if (!s.online()) { st = "Offline: the controller needs power"; col = 0xFFB02020; }
-            else if (onlyFluids) { st = s.room() < 0 ? "No fluid cell in a drive" : "Room for " + Ui.fmt(s.room() / 1000) + " more buckets"; col = s.room() < 1000 ? 0xFFB02020 : 0xFF2060A0; }
+            else if (onlyFluids) { st = s.room() < 0 ? "No fluid cell" : "Room for " + Ui.fmt(s.room() / 1000) + " more buckets"; col = s.room() < 1000 ? 0xFFB02020 : 0xFF2060A0; }
             else { st = Ui.fmt(s.used()) + " / " + Ui.fmt(s.total()) + " bytes - " + s.types() + " types"; col = 0xFF404040; }
             g.text(font, font.plainSubstrByWidth(st, LW - 14), 8, GY + ROWS * 18 + 5, col, false);
             g.text(font, playerInventoryTitle, 8, TerminalMenu.PY - 11, 0xFF404040, false);

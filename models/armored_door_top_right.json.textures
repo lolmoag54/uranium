@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "armored_door_top_right",
+        "particle": "armored_door_top_right"
+      }
+    }
+  }
+}

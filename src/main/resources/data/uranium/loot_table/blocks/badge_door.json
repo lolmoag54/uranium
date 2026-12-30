@@ -12,7 +12,16 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "uranium:badge_door"
+          "name": "uranium:badge_door",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "uranium:badge_door",
+              "properties": {
+                "half": "lower"
+              }
+            }
+          ]
         }
       ]
     }

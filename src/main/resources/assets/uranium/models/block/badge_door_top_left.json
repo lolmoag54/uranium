@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/badge_door_top_left",
+  "textures": {
+    "0": "uranium:block/badge_door_top_left",
+    "all": "uranium:block/badge_door_top_left",
+    "particle": "uranium:block/badge_door_top_left"
+  }
+}

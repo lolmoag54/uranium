@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 2,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:SteelPlate"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:SteelPlate",
+      "Blocks.GLASS",
+      "CUSTOM:SteelPlate",
+      "Items.REDSTONE",
+      "CUSTOM:Prossesor",
+      "Items.REDSTONE",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:Capacitor",
+      "CUSTOM:SteelPlate"
+    ],
+    "recipeReturnStack": "CUSTOM:LaserEmitter",
+    "name": "laser_emitter_recipe",
+    "namespace": "mod"
+  }
+}

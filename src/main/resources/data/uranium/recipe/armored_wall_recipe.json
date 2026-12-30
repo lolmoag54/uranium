@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PBP",
+    "BPB",
+    "PBP"
+  ],
+  "key": {
+    "P": "uranium:steel_plate",
+    "B": "uranium:reinforcedconcrete"
+  },
+  "result": {
+    "id": "uranium:armored_wall",
+    "count": 8
+  }
+}

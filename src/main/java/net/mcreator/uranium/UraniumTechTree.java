@@ -694,7 +694,7 @@ public final class UraniumTechTree {
             bonus("st_c4k", "item_cell_4k", "4k item cell", "4,096 bytes, 63 types.", 9, 7, MATIERE, SYS_RADIUM, "st_cell");
             bonus("st_c16k", "item_cell_16k", "16k item cell", "16,384 bytes, 63 types.", 9, 8, MATIERE, SYS_RADIUM, "st_c4k");
             bonus("st_c64k", "item_cell_64k", "64k item cell", "65,536 bytes, 63 types.", 9, 9, MATIERE, SYS_RADIUM, "st_c16k");
-            bonus("st_f1k", "fluid_cell_1k", "1k fluid cell", "Goes in a server cabinet, like an item cell. Then shift-click a full bucket in the terminal, or put an import bus against water, a tank or a pump.", 8, 7, MATIERE, SYS_RADIUM, "st_cell");
+            bonus("st_f1k", "fluid_cell_1k", "1k fluid cell", "Goes in a fluid cabinet. Then shift-click a full bucket in the terminal, or put an import bus against water, a tank or a pump.", 8, 7, MATIERE, SYS_RADIUM, "st_cell");
             bonus("st_f4k", "fluid_cell_4k", "4k fluid cell", "4,096 bytes, 5 types.", 8, 8, MATIERE, SYS_RADIUM, "st_f1k");
             bonus("st_f16k", "fluid_cell_16k", "16k fluid cell", "16,384 bytes, 5 types.", 8, 9, MATIERE, SYS_RADIUM, "st_f4k");
             bonus("st_export", "export_bus", "Export bus", "Takes from the network and pushes into the block it touches.", 15, 5, MATIERE, SYS_RADIUM, "st_bus");
@@ -840,6 +840,7 @@ public final class UraniumTechTree {
             bonus("dc_pdu", "power_distribution_unit", "Power distribution unit", "Takes 2,400 V and feeds the controller, every cabinet and every compute rack of its network within 32 blocks.", 1, 60, MACHINE, SYS_RADIUM, "dc_cabinet");
             bonus("dc_ups", "ups_module", "UPS module", "100,000 FE of reserve in a cabinet. It also keeps the storage controller alive through a power cut.", 2, 60, MATIERE, SYS_RADIUM, "dc_pdu");
             bonus("dc_genset", "backup_generator", "Backup generator", "Starts by itself when the power distribution unit runs low.", 3, 60, MACHINE, SYS_RADIUM, "dc_pdu");
+            bonus("dc_fluid", "fluid_cabinet", "Fluid cabinet", "Twelve bays for fluid cells. Water cools the whole datacenter by 6 C, any liquid replaces its bucket in autocrafting, and crude oil feeds the backup generator.", 4, 60, MACHINE, SYS_RADIUM, "dc_cabinet", "st_f1k");
             bonus("dc_switch", "switch_module", "Network switch", "Faster buses and autocrafting, up to four on a network. The terminal is always instant.", 0, 61, MATIERE, SYS_RADIUM, "dc_cabinet");
             bonus("dc_console", "ops_console", "Operations console", "The whole datacenter on a wall: disks, heat, power, access, stock alerts and history.", 1, 61, MACHINE, SYS_RADIUM, "dc_cabinet");
             bonus("dc_badge", "access_badge", "Access badge", "Put your name on it, then an administrator scans it on the console and gives you your rights.", 2, 61, EQUIPEMENT, SYS_RADIUM, "dc_console");
@@ -849,13 +850,22 @@ public final class UraniumTechTree {
             bonus("dc_tray", "cable_tray", "Cable tray", "Colored fibers under the ceiling. Links storage blocks like a storage cable.", 2, 62, MATIERE, SYS_RADIUM, "dc_floor");
             bonus("dc_panel", "containment_panel", "Aisle containment", "Glass walls and roof around a server aisle.", 3, 62, MATIERE, SYS_RADIUM, "dc_floor");
             bonus("dc_roof", "containment_roof", "Containment roof", "Keeps the cold air of the perforated tiles on the cabinets.", 4, 62, MATIERE, SYS_RADIUM, "dc_panel");
-            bonus("dc_door", "badge_door", "Badge door", "Sliding glass door that reads the badge you carry.", 5, 62, MATIERE, SYS_RADIUM, "dc_panel", "dc_badge");
             bonus("dc_raid", "raid_controller", "RAID controller", "One failed disk keeps working, and is rebuilt on an empty one. Costs a quarter of the capacity.", 0, 60, MATIERE, SYS_POLONIUM, "po_ingot", "dc_cabinet");
             bonus("dc_compress", "compression_module", "Compression module", "50% more capacity in the cabinet, for more power and more heat.", 1, 60, MATIERE, SYS_POLONIUM, "po_ingot", "dc_cabinet");
             bonus("dc_tapes", "tape_library", "Tape library", "A robot that archives what nobody uses. Huge and slow: ask for an item on the operations console.", 12, 60, MACHINE, SYS_PLUTONIUM, "pu_ingot", "dc_console");
             bonus("dc_tape", "tape_cartridge", "Tape cartridge", "16,777,216 bytes, 255 types.", 13, 60, MATIERE, SYS_PLUTONIUM, "dc_tapes");
             bonus("dc_link", "datacenter_link", "Datacenter link", "Two sites, one storage, at any distance and in any dimension.", 12, 61, MACHINE, SYS_PLUTONIUM, "pu_ingot", "dc_cabinet");
             bonus("dc_key", "site_link_key", "Site link key", "Right-click one datacenter link, then the other.", 13, 61, EQUIPEMENT, SYS_PLUTONIUM, "dc_link");
+            // Securite (tools/atelier/securite.js, moteur : UraniumSecurity) : tout en bonus
+            bonus("sec_door", "badge_door", "Badge door", "A door that reads the badge in your hand. Its owner sneaks and right-clicks with a badge to accept it.", 0, 64, MACHINE, SYS_RADIUM, "dc_badge");
+            bonus("sec_reader", "badge_reader", "Badge reader", "Redstone for three seconds when an accepted badge is shown: it opens any door or machine.", 1, 64, MACHINE, SYS_RADIUM, "dc_badge");
+            bonus("sec_keypad", "keypad", "Keypad", "The same with a code of 4 to 8 digits. Three mistakes lock it for 30 seconds.", 2, 64, MACHINE, SYS_RADIUM, "sec_reader");
+            bonus("sec_laser", "laser_emitter", "Laser emitter", "Two of them face to face, up to 8 blocks apart. Who cuts the beam without being accepted starts the alarm.", 3, 64, MACHINE, SYS_RADIUM, "sec_reader");
+            bonus("sec_siren", "security_siren", "Security siren", "Sounds with redstone, or when a laser within 24 blocks is crossed.", 4, 64, MACHINE, SYS_RADIUM, "sec_laser");
+            bonus("sec_camera", "security_camera", "Security camera", "Put it on a wall and watch its picture on an operations console.", 0, 65, MACHINE, SYS_RADIUM, "dc_console");
+            bonus("sec_wall", "armored_wall", "Armored wall", "Only the player who placed it can break it. Explosions do nothing to it.", 1, 65, MATIERE, SYS_RADIUM, "dc_panel");
+            bonus("sec_glass", "armored_glass", "Armored glass", "The same, to see through.", 2, 65, MATIERE, SYS_RADIUM, "sec_wall");
+            bonus("sec_vault", "armored_door", "Armored door", "Deaf to redstone: only the badge readers and keypads of its owner, within 4 blocks, open it.", 3, 65, MACHINE, SYS_RADIUM, "sec_wall", "sec_reader");
             bonus("fd_glowfin", "raw_glowfin", "Raw glowfin", "Schools of them swim in the oceans. Night vision, 15 seconds.", 0, 11, MATIERE, SYS_METALS, "start");
             bonus("fd_grilled", "grilled_glowfin", "Grilled glowfin", "Night vision, 2 minutes.", 1, 11, MATIERE, SYS_METALS, "fd_glowfin");
             bonus("fd_claw", "crawler_claw", "Brine crawler claw", "From the crabs of the ocean floor. Raw, it slows you.", 0, 12, MATIERE, SYS_METALS, "start");
@@ -1210,6 +1220,7 @@ public final class UraniumTechTree {
 
     static final class RecipeIndex {
         static final String[] RECIPE_FILES = {
+                "armored_door_recipe", "badge_reader_recipe", "keypad_recipe", "laser_emitter_recipe", "security_siren_recipe", "security_camera_recipe", "armored_wall_recipe", "armored_glass_recipe",
                 "raised_floor_recipe", "perforated_tile_recipe", "cable_tray_recipe", "containment_panel_recipe", "containment_roof_recipe", "badge_door_recipe", "raid_controller_recipe", "compression_module_recipe", "switch_module_recipe", "ups_module_recipe", "tape_cartridge_recipe", "site_link_key_recipe", "access_badge_recipe", "disk_repair_kit_recipe",
                 "thorium_mainboard_recipe", "uranium_mainboard_recipe", "radium_mainboard_recipe", "polonium_mainboard_recipe", "plutonium_mainboard_recipe", "thorium_cpu_recipe", "uranium_cpu_recipe", "radium_cpu_recipe", "polonium_cpu_recipe", "plutonium_cpu_recipe", "thorium_cooler_recipe", "uranium_cooler_recipe", "radium_cooler_recipe", "polonium_cooler_recipe", "plutonium_cooler_recipe", "thorium_ram_recipe", "uranium_ram_recipe", "radium_ram_recipe", "polonium_ram_recipe", "plutonium_ram_recipe", "thorium_gpu_recipe", "uranium_gpu_recipe", "radium_gpu_recipe", "polonium_gpu_recipe", "plutonium_gpu_recipe", "thorium_ssd_recipe", "uranium_ssd_recipe", "radium_ssd_recipe", "polonium_ssd_recipe", "plutonium_ssd_recipe", "thorium_psu_recipe", "uranium_psu_recipe", "radium_psu_recipe", "polonium_psu_recipe", "plutonium_psu_recipe", "pc_bench_recipe", "pc_case_recipe", "pc_monitor_recipe", "video_cable_recipe",
                 "taiga_truck_recipe", "dune_technical_recipe", "trail_boss_recipe", "field_wrecker_recipe", "atlas_hauler_recipe", "outback_carrier_recipe", "ridge_runner_recipe", "boulder_mrap_recipe", "tin_ox_recipe", "steppe_apc_recipe", "surf_apc_recipe", "drover_apc_recipe", "warden_ifv_recipe", "marmot_ifv_recipe", "needle_aa_recipe", "boreal_ifv_recipe", "fjord_runner_recipe", "night_heron_recipe", "bulwark_apc_recipe", "storm_petrel_recipe", "tundra_mbt_recipe", "vanguard_mbt_recipe", "sable_mbt_recipe", "bastion_mbt_recipe", "hammerfall_spg_recipe", "paragon_spg_recipe", "citadel_mbt_recipe", "iron_drake_recipe", "thunder_asp_recipe",
@@ -5711,8 +5722,8 @@ public final class UraniumTechTree {
         /** 2026-12-29 (demande de Frivolus) : comment mettre un liquide dans le reseau. */
         private static Scene stFluidScene() {
             Scene s = new Scene()
-                    .step("Liquids need a fluid cell. Right-click a server cabinet and put the fluid cell in it, next to the item cells. Without one, the network refuses every liquid.")
-                    .at(3, 1, 1).put("st_controller", 2, 1, 1).put("dc_cabinet", 3, 1, 1).put("st_terminal", 1, 1, 1).flow("fluid_cell_1k", 1, 4.2f, 1.6f, 2.4f, 3.6f, 1.6f, 1.6f, 3.5f, 1.4f, 1.5f);
+                    .step("Liquids need a fluid cell. Right-click a fluid cabinet and put the fluid cell in it: it has the power supply and the cable of a server cabinet. Without one, the network refuses every liquid.")
+                    .at(3, 1, 1).put("st_controller", 2, 1, 1).put("dc_fluid", 3, 1, 1).put("st_terminal", 1, 1, 1).flow("fluid_cell_1k", 1, 4.2f, 1.6f, 2.4f, 3.6f, 1.6f, 1.6f, 3.5f, 1.4f, 1.5f);
             s.step("By hand: open the terminal and shift-click a full bucket, or hold it and click the list. The liquid goes in and the empty bucket comes back.")
                     .at(1, 1, 1).flow("minecraft:water_bucket", 1, 0.4f, 1.6f, 3.2f, 1.5f, 1.8f, 1.5f);
             s.step("By itself: put an import bus on the network, with its mouth against water, lava, a tank or a water pump. It sucks 2 buckets per second.")

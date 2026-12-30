@@ -51,8 +51,9 @@ public final class UraniumDatacenterCheck {
         for (int x = 0; x < 9; x++) { l.setChunkForced(o.getX() + x >> 4, o.getZ() >> 4, true); put(l, o.offset(x, -1, 0), "raised_floor"); }
         String[] row = {"storage_controller", "server_cabinet", "power_distribution_unit", "ops_console", "tape_library", "datacenter_link", "storage_terminal", "backup_generator"};
         for (int x = 0; x < row.length; x++) put(l, o.offset(x, 0, 0), row[x]);
-        put(l, o.offset(8, 0, 0), "badge_door");
-        put(l, o.offset(8, 1, 0), "badge_door");
+        put(l, o.offset(1, 1, 0), UraniumDatacenter.FLUIDS);
+        Container w = (Container) l.getBlockEntity(o.offset(1, 1, 0));
+        for (int i = 0; i < 2; i++) w.setItem(i, thing("fluid_cell_1k"));
         Container c = (Container) l.getBlockEntity(o.east());
         String[] in = {"item_cell_1k", "item_cell_1k", "item_cell_1k", "raid_controller", "compression_module", "ups_module", "switch_module"};
         for (int i = 0; i < in.length; i++) c.setItem(i, thing(in[i]));
@@ -72,6 +73,7 @@ public final class UraniumDatacenterCheck {
         if (time == 100) try { first(l); } catch (Exception x) { bad++; UraniumMod.LOGGER.error("DC CHECK FAIL", x); }
         if (time == 180) try { second(l); } catch (Exception x) { bad++; UraniumMod.LOGGER.error("DC CHECK FAIL", x); }
         if (time == 280) {
+            is("generator drinks the stored crude oil", oil == 20_000 && Networks.get(l, A).liquids().getOrDefault("uranium:crude_oil", 0L) < oil, true);
             is("generator refills the PDU", UraniumDatacenter.fe(l, A.east(2)) > 1000, true);
             UraniumMod.LOGGER.info("DC CHECK finished, {} failure(s)", bad);
             e.getServer().halt(false);
@@ -89,6 +91,9 @@ public final class UraniumDatacenterCheck {
         pattern.set(UraniumStorage.PATTERN, new UraniumStorage.PatternData(List.of(new UraniumStorage.FilterEntry(0, net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(new ItemStack(Items.OAK_LOG)))),
                 net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(new ItemStack(Items.OAK_PLANKS, 4))));
         c.setItem(UraniumRack.PATTERNS, pattern);
+        ItemStack acid = thing("encoded_pattern"); // une recette au seau d'eau
+        acid.set(UraniumStorage.PATTERN, new UraniumStorage.PatternData(List.of(entry(0, Items.WATER_BUCKET), entry(1, Items.GUNPOWDER), entry(2, Items.GUNPOWDER)), net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(thing("sulfuricacid_bucket"))));
+        c.setItem(UraniumRack.PATTERNS + 1, acid);
         for (BlockPos p : BlockPos.betweenClosed(LAB.offset(-3, -1, -3), LAB.offset(3, 3, 3))) {
             l.setChunkForced(p.getX() >> 4, p.getZ() >> 4, true);
             boolean wall = Math.abs(p.getX() - LAB.getX()) == 3 || Math.abs(p.getZ() - LAB.getZ()) == 3 || p.getY() == LAB.getY() - 1 || p.getY() == LAB.getY() + 3;
@@ -100,8 +105,16 @@ public final class UraniumDatacenterCheck {
         UraniumDatacenter.push(l, LAB, 4000);
     }
 
+    private static UraniumStorage.FilterEntry entry(int slot, net.minecraft.world.item.Item i) { return new UraniumStorage.FilterEntry(slot, net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(new ItemStack(i))); }
+
     private static void order(ServerLevel l) {
         Network n = Networks.get(l, A);
+        Container fc = (Container) l.getBlockEntity(A.offset(1, 1, 0));
+        is("a fluid cell only fits the fluid cabinet", UraniumDatacenter.fits(fc, 12, UraniumDatacenter.wet(fc), thing("fluid_cell_1k")) && !UraniumDatacenter.fits(fc, 12, false, thing("fluid_cell_1k")) && !UraniumDatacenter.fits(fc, 12, true, thing("item_cell_1k")), true);
+        is("water stored", n.insertFluid("minecraft:water", 500_000, false), 500_000L);
+        Networks.get(l, B).insertFluid("minecraft:water", 1000, false);
+        n.insert(new Key(new ItemStack(Items.GUNPOWDER)), 8, false);
+        is("bucket recipe accepted without any bucket", UraniumStorage.Crafting.request(new UUID(0, 1), n, new Key(thing("sulfuricacid_bucket")), 4).getString().startsWith("Crafting 4x"), true);
         UraniumClimate.Rack k = UraniumRack.at(l, R), w = UraniumRack.at(l, LAB);
         is("rack on the network, fed by the PDU", n.racks.contains(R) && UraniumDatacenter.fe(l, R) > 10_000 && k.running(), true);
         is("controller fed by the PDU", UraniumDatacenter.fe(l, A) > 5000, true);
@@ -123,6 +136,14 @@ public final class UraniumDatacenterCheck {
         UraniumClimate.Rack k = UraniumRack.at(l, R);
         is("400 planks crafted by the rack alone in 2 s", n.extract(new Key(new ItemStack(Items.OAK_PLANKS)), 1000, false), 400L);
         is("logs used", n.extract(new Key(new ItemStack(Items.OAK_LOG)), 1000, true), 0L);
+        long drunk = 500_000 - n.extractFluid("minecraft:water", 1_000_000, true);
+        is("4 buckets of acid poured from the cells", n.extract(new Key(thing("sulfuricacid_bucket")), 100, false), 4L);
+        is("no empty bucket appeared", n.extract(new Key(new ItemStack(Items.BUCKET)), 100, true), 0L);
+        is("water: 4 buckets, plus the cooling", drunk > 4000 && n.wet >= l.getGameTime() && n.flow > 0, true);
+        is("cooling leaves a lone bucket alone", Networks.get(l, B).liquids().get("minecraft:water"), 1000L);
+        double cold = UraniumDatacenter.chill(l, A.east());
+        n.wet = 0;
+        is("6 C cooler with water", cold - UraniumDatacenter.chill(l, A.east()), 6.0);
         k.task = UraniumRack.REPAIR;
         is("no job left for autocrafting", UraniumRack.canCraft(n), false);
         UraniumDatacenter.fail(l, A.east(), l.getBlockEntity(A.east()), 2, "check");
@@ -148,7 +169,7 @@ public final class UraniumDatacenterCheck {
         is("network online", n.online(), true);
         is("cabinet lit by the PDU", UraniumDatacenter.on(be), true);
         is("UPS charged", UraniumDatacenter.fe(l, A.east()) > 90_000, true);
-        is("capacity, RAID and compression", n.totals()[1], 3 * (long) (1024 * 0.75 * 1.5));
+        is("capacity, RAID and compression", n.totals()[1], 3 * (long) (1024 * 0.75 * 1.5) + 2 * 1024);
         is("bus budget with a switch", UraniumDatacenter.budget(n, A), 32);
         is("insert", n.insert(STONE, 5000, false), 5000L);
         is("stored on disk 1", CellSpec.data(c.getItem(0)).items().size(), 1);
@@ -192,18 +213,11 @@ public final class UraniumDatacenterCheck {
         is("a reader cannot break the cabinet", p.gameMode.destroyBlock(A.east()) || l.getBlockState(A.east()).isAir(), false);
         use(l, p, new ItemStack(UraniumReactor.item("export_bus")), A.east().below(), net.minecraft.core.Direction.SOUTH);
         is("a reader cannot plug a bus", l.getBlockState(A.east().below().south()).isAir(), true);
-        use(l, p, ItemStack.EMPTY, A.east(8), net.minecraft.core.Direction.SOUTH);
-        is("door shut without badge", UraniumReactor.is(l.getBlockState(A.east(8)), "open"), false);
-        ItemStack badge = thing("access_badge");
-        p.setItemInHand(InteractionHand.MAIN_HAND, badge);
-        p.gameMode.useItem(p, l, badge, InteractionHand.MAIN_HAND);
-        is("badge signed", UraniumDatacenter.tag(badge).getStringOr("dcName", ""), "DcCheck");
-        use(l, p, badge, A.east(8), net.minecraft.core.Direction.SOUTH);
-        is("door open with badge, both halves", UraniumReactor.is(l.getBlockState(A.east(8)), "open") && UraniumReactor.is(l.getBlockState(A.east(8).above()), "open"), true);
         UraniumDatacenter.grant(conf, p.getUUID().toString(), "DcCheck", 4);
         use(l, p, new ItemStack(UraniumReactor.item("export_bus")), A.east().below(), net.minecraft.core.Direction.SOUTH);
         is("an administrator plugs it", l.getBlockState(A.east().below().south()).isAir(), false);
         is("and removes it", p.gameMode.destroyBlock(A.east().below().south()), true);
+        security(l, p, n);
         conf.putBoolean("locked", false);
         UraniumDatacenter.fail(l, A.east(), be, 1, "check");
         use(l, p, thing("disk_repair_kit"), A.east(), net.minecraft.core.Direction.SOUTH);
@@ -227,21 +241,117 @@ public final class UraniumDatacenterCheck {
 
     private static long kept;
 
+    // ------------------------------------------------------------------ securite : une salle a part, son proprietaire et un voleur
+    private static final BlockPos S = new BlockPos(8, 200, 40), DOOR = S.offset(1, 0, 1), VAULT = S.offset(-1, 0, 1), LASER = S.offset(0, 0, 6);
+    private static boolean open(ServerLevel l, BlockPos p) { return UraniumReactor.is(l.getBlockState(p), "open") && UraniumReactor.is(l.getBlockState(p.above()), "open"); }
+    private static boolean lit(ServerLevel l, BlockPos p) { return UraniumReactor.is(l.getBlockState(p), "lit"); }
+
+    private static ItemStack signed(ServerLevel l, FakePlayer p) {
+        ItemStack b = thing("access_badge");
+        p.setItemInHand(InteractionHand.MAIN_HAND, b);
+        p.gameMode.useItem(p, l, b, InteractionHand.MAIN_HAND);
+        return b;
+    }
+
+    private static void security(ServerLevel l, FakePlayer p, Network n) {
+        var up = net.minecraft.core.Direction.UP;
+        var south = net.minecraft.core.Direction.SOUTH;
+        FakePlayer thief = new FakePlayer(l, new GameProfile(UUID.fromString("00000000-0000-0000-0000-00000000dc02"), "Thief"));
+        thief.setData(UraniumTechTree.TechTreeCommon.UNLOCKED, new java.util.HashSet<>(UraniumTechTree.TechTree.BY_ID.keySet()));
+        for (FakePlayer q : List.of(p, thief)) { q.setGameMode(net.minecraft.world.level.GameType.SURVIVAL); q.snapTo(S.getX() + 0.5, S.getY(), S.getZ() + 3.5); }
+        for (BlockPos q : BlockPos.betweenClosed(S.offset(-4, -1, -1), S.offset(4, -1, 7))) { l.setChunkForced(q.getX() >> 4, q.getZ() >> 4, true); l.setBlock(q, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3); }
+        ItemStack badge = signed(l, p), stolen = signed(l, thief);
+        is("badge signed", UraniumDatacenter.tag(badge).getStringOr("dcName", ""), "DcCheck");
+
+        use(l, p, thing("badge_door"), DOOR.below(), up);
+        is("a real door, two halves", UraniumReactor.path(l.getBlockState(DOOR)).equals("badge_door") && UraniumReactor.path(l.getBlockState(DOOR.above())).equals("badge_door"), true);
+        use(l, p, ItemStack.EMPTY, DOOR, south);
+        is("shut without badge", open(l, DOOR), false);
+        use(l, thief, stolen, DOOR, south);
+        is("shut for a stranger", open(l, DOOR), false);
+        thief.setShiftKeyDown(true);
+        use(l, thief, stolen, DOOR.above(), south);
+        thief.setShiftKeyDown(false);
+        use(l, thief, stolen, DOOR, south);
+        is("a stranger cannot add himself", open(l, DOOR), false);
+        use(l, p, badge, DOOR, south);
+        is("open for its owner", open(l, DOOR), true);
+        use(l, p, badge, DOOR, south);
+        p.setShiftKeyDown(true);
+        use(l, p, stolen, DOOR.above(), south);
+        p.setShiftKeyDown(false);
+        use(l, thief, stolen, DOOR.above(), south);
+        is("open for an accepted badge", open(l, DOOR), true);
+        thief.gameMode.destroyBlock(DOOR.above());
+        is("only the owner breaks it", l.getBlockState(DOOR.above()).isAir(), false);
+
+        for (int y = 0; y < 2; y++) use(l, p, thing("armored_wall"), S.above(y - 1), up);
+        is("armored wall placed", UraniumReactor.path(l.getBlockState(S.above())), "armored_wall");
+        thief.gameMode.destroyBlock(S);
+        is("wall keeps the thief out", UraniumReactor.path(l.getBlockState(S)), "armored_wall");
+        use(l, p, thing("badge_reader"), S.above(), south);
+        use(l, p, thing("keypad"), S, south);
+        use(l, p, thing("armored_door"), VAULT.below(), up);
+        BlockPos reader = S.offset(0, 1, 1), pad = S.offset(0, 0, 1);
+        l.setBlock(VAULT.west(), net.minecraft.world.level.block.Blocks.REDSTONE_BLOCK.defaultBlockState(), 3);
+        is("armored door deaf to redstone", open(l, VAULT), false);
+        use(l, thief, stolen, reader, south);
+        is("reader refuses", lit(l, reader), false);
+        use(l, p, badge, reader, south);
+        is("reader: signal, and the armored door opens", lit(l, reader) && l.hasNeighborSignal(reader.east()) && open(l, VAULT), true);
+        UraniumSecurity.lit(l, reader, false);
+        is("then closes", open(l, VAULT), false);
+        use(l, thief, ItemStack.EMPTY, pad, south);
+        UraniumSecurity.typed(thief, new UraniumSecurity.Code(pad.asLong(), "9999"));
+        is("a stranger does not choose the code", UraniumSecurity.card(l, pad).getStringOr("c", ""), "");
+        use(l, p, ItemStack.EMPTY, pad, south);
+        UraniumSecurity.typed(p, new UraniumSecurity.Code(pad.asLong(), "4821"));
+        UraniumSecurity.typed(thief, new UraniumSecurity.Code(pad.asLong(), "4821"));
+        is("right code: signal, and the armored door opens", lit(l, pad) && open(l, VAULT), true);
+        UraniumSecurity.lit(l, pad, false);
+        for (int i = 0; i < 3; i++) UraniumSecurity.typed(thief, new UraniumSecurity.Code(pad.asLong(), "000" + i));
+        UraniumSecurity.typed(thief, new UraniumSecurity.Code(pad.asLong(), "4821"));
+        is("three mistakes lock the keypad", lit(l, pad), false);
+
+        for (int x : new int[] {-3, 3}) l.setBlock(LASER.offset(x, 0, 0), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
+        use(l, p, thing("laser_emitter"), LASER.west(3), net.minecraft.core.Direction.EAST);
+        use(l, p, thing("laser_emitter"), LASER.east(3), net.minecraft.core.Direction.WEST);
+        use(l, p, thing("security_siren"), LASER.east(3), south);
+        use(l, p, thing("security_camera"), LASER.west(3), south);
+        is("beam between two emitters", LASER.east(2).equals(UraniumSecurity.mate(l, LASER.west(2), net.minecraft.core.Direction.EAST)), true);
+        is("camera on the console, for its owner only", UraniumSecurity.cameras(l, A.east(3), n, p).size(), 1);
+        CompoundTag conf = UraniumDatacenter.edit(n);
+        conf.putBoolean("locked", false);
+        is("not for a stranger", UraniumSecurity.cameras(l, A.east(3), n, thief).size(), 0);
+        conf.putBoolean("locked", true);
+        thief.snapTo(LASER.getX() + 0.5, LASER.getY(), LASER.getZ() + 0.5);
+        thief.setInvulnerable(true);
+        l.addNewPlayer(thief); // le faisceau cherche de vrais joueurs dans le monde
+        intruder = thief;
+    }
+
+    private static FakePlayer intruder;
+    private static long oil;
+
     private static void second(ServerLevel l) {
         is("cabinet dark after the cut", UraniumDatacenter.on(l.getBlockEntity(A.east())), false);
-        is("its disks are offline", Networks.get(l, A).local().size(), 0);
+        is("its disks are offline, the two fluid cells live on their own reserve", Networks.get(l, A).local().size(), 2);
         List<String> al = UraniumDatacenter.alerts(l, Networks.get(l, A));
         is("alert raised", al.stream().anyMatch(s -> s.startsWith("2Cabinet without power")), true);
         Container c = (Container) l.getBlockEntity(A.east());
         long sum = 0;
         for (int i = 0; i < 3; i++) for (var s : CellSpec.data(c.getItem(i)).items()) sum += s.count();
         is("content still on the disks", sum, kept);
-        is("door closed by itself", UraniumReactor.is(l.getBlockState(A.east(8)), "open"), false);
+        is("door closed by itself", open(l, DOOR), false);
+        is("laser cut: redstone, siren and console alert", lit(l, LASER.west(2)) + " " + lit(l, LASER.offset(3, 0, 1)) + " " + al.stream().anyMatch(s -> s.startsWith("2Intruder: Thief")), "true true true");
+        intruder.discard();
+        l.explode(null, S.getX() + 0.5, S.getY() + 1, S.getZ() + 3.5, 8, net.minecraft.world.level.Level.ExplosionInteraction.TNT);
+        is("armor survives a blast", UraniumReactor.path(l.getBlockState(S)) + " " + UraniumReactor.path(l.getBlockState(VAULT)) + " " + UraniumReactor.path(l.getBlockState(DOOR)), "armored_wall armored_door badge_door");
         is("the rack keeps running on its own reserve", UraniumRack.at(l, R).running(), true);
         l.destroyBlock(R, true);
-        is("a broken rack drops its parts and patterns", l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(R).inflate(2)).stream().mapToInt(x -> x.getItem().getCount()).sum(), 10);
+        is("a broken rack drops its parts and patterns", l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(R).inflate(2)).stream().mapToInt(x -> x.getItem().getCount()).sum(), 11);
         l.destroyBlock(B.east(), true);
         is("a broken cabinet drops its modules", l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(B.east()).inflate(3)).stream().mapToInt(x -> x.getItem().getCount()).sum(), 8);
-        ((Container) l.getBlockEntity(A.east(7))).setItem(0, new ItemStack(UraniumReactor.item("naphtha"), 8));
+        oil = Networks.get(l, A).insertFluid("uranium:crude_oil", 20_000, false); // rien dans le groupe : il doit puiser dans les cellules
     }
 }

@@ -22,6 +22,7 @@ import net.mcreator.uranium.UraniumMod;
 @EventBusSubscriber
 public class UraniumModBlockEntities {
 	public static final DeferredRegister<BlockEntityType<?>> REGISTRY = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, UraniumMod.MODID);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidCabinetBlockEntity>> FLUID_CABINET = register("fluid_cabinet", UraniumModBlocks.FLUID_CABINET, FluidCabinetBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BackupGeneratorBlockEntity>> BACKUP_GENERATOR = register("backup_generator", UraniumModBlocks.BACKUP_GENERATOR, BackupGeneratorBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DatacenterLinkBlockEntity>> DATACENTER_LINK = register("datacenter_link", UraniumModBlocks.DATACENTER_LINK, DatacenterLinkBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TapeLibraryBlockEntity>> TAPE_LIBRARY = register("tape_library", UraniumModBlocks.TAPE_LIBRARY, TapeLibraryBlockEntity::new);
@@ -152,6 +153,7 @@ public class UraniumModBlockEntities {
 
 	@SubscribeEvent
 	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+		event.registerBlockEntity(Capabilities.Item.BLOCK, FLUID_CABINET.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, BACKUP_GENERATOR.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, DATACENTER_LINK.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, TAPE_LIBRARY.get(), WorldlyContainerWrapper::new);

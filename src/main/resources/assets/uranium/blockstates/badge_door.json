@@ -1,34 +1,124 @@
 {
   "variants": {
-    "facing=north,open=false": {
-      "model": "uranium:block/badge_door"
+    "facing=north,half=lower,hinge=left,open=false": {
+      "model": "uranium:block/badge_door_bottom_left"
     },
-    "facing=north,open=true": {
-      "model": "uranium:block/badge_door_open"
-    },
-    "facing=east,open=false": {
-      "model": "uranium:block/badge_door",
-      "y": 90
-    },
-    "facing=east,open=true": {
-      "model": "uranium:block/badge_door_open",
-      "y": 90
-    },
-    "facing=south,open=false": {
-      "model": "uranium:block/badge_door",
-      "y": 180
-    },
-    "facing=south,open=true": {
-      "model": "uranium:block/badge_door_open",
-      "y": 180
-    },
-    "facing=west,open=false": {
-      "model": "uranium:block/badge_door",
+    "facing=north,half=lower,hinge=right,open=true": {
+      "model": "uranium:block/badge_door_bottom_left_on",
       "y": 270
     },
-    "facing=west,open=true": {
-      "model": "uranium:block/badge_door_open",
+    "facing=east,half=lower,hinge=left,open=false": {
+      "model": "uranium:block/badge_door_bottom_left",
+      "y": 90
+    },
+    "facing=east,half=lower,hinge=right,open=true": {
+      "model": "uranium:block/badge_door_bottom_left_on"
+    },
+    "facing=south,half=lower,hinge=left,open=false": {
+      "model": "uranium:block/badge_door_bottom_left",
+      "y": 180
+    },
+    "facing=south,half=lower,hinge=right,open=true": {
+      "model": "uranium:block/badge_door_bottom_left_on",
+      "y": 90
+    },
+    "facing=west,half=lower,hinge=left,open=false": {
+      "model": "uranium:block/badge_door_bottom_left",
       "y": 270
+    },
+    "facing=west,half=lower,hinge=right,open=true": {
+      "model": "uranium:block/badge_door_bottom_left_on",
+      "y": 180
+    },
+    "facing=north,half=lower,hinge=right,open=false": {
+      "model": "uranium:block/badge_door_bottom_right"
+    },
+    "facing=north,half=lower,hinge=left,open=true": {
+      "model": "uranium:block/badge_door_bottom_right_on",
+      "y": 90
+    },
+    "facing=east,half=lower,hinge=right,open=false": {
+      "model": "uranium:block/badge_door_bottom_right",
+      "y": 90
+    },
+    "facing=east,half=lower,hinge=left,open=true": {
+      "model": "uranium:block/badge_door_bottom_right_on",
+      "y": 180
+    },
+    "facing=south,half=lower,hinge=right,open=false": {
+      "model": "uranium:block/badge_door_bottom_right",
+      "y": 180
+    },
+    "facing=south,half=lower,hinge=left,open=true": {
+      "model": "uranium:block/badge_door_bottom_right_on",
+      "y": 270
+    },
+    "facing=west,half=lower,hinge=right,open=false": {
+      "model": "uranium:block/badge_door_bottom_right",
+      "y": 270
+    },
+    "facing=west,half=lower,hinge=left,open=true": {
+      "model": "uranium:block/badge_door_bottom_right_on"
+    },
+    "facing=north,half=upper,hinge=left,open=false": {
+      "model": "uranium:block/badge_door_top_left"
+    },
+    "facing=north,half=upper,hinge=right,open=true": {
+      "model": "uranium:block/badge_door_top_left_on",
+      "y": 270
+    },
+    "facing=east,half=upper,hinge=left,open=false": {
+      "model": "uranium:block/badge_door_top_left",
+      "y": 90
+    },
+    "facing=east,half=upper,hinge=right,open=true": {
+      "model": "uranium:block/badge_door_top_left_on"
+    },
+    "facing=south,half=upper,hinge=left,open=false": {
+      "model": "uranium:block/badge_door_top_left",
+      "y": 180
+    },
+    "facing=south,half=upper,hinge=right,open=true": {
+      "model": "uranium:block/badge_door_top_left_on",
+      "y": 90
+    },
+    "facing=west,half=upper,hinge=left,open=false": {
+      "model": "uranium:block/badge_door_top_left",
+      "y": 270
+    },
+    "facing=west,half=upper,hinge=right,open=true": {
+      "model": "uranium:block/badge_door_top_left_on",
+      "y": 180
+    },
+    "facing=north,half=upper,hinge=right,open=false": {
+      "model": "uranium:block/badge_door_top_right"
+    },
+    "facing=north,half=upper,hinge=left,open=true": {
+      "model": "uranium:block/badge_door_top_right_on",
+      "y": 90
+    },
+    "facing=east,half=upper,hinge=right,open=false": {
+      "model": "uranium:block/badge_door_top_right",
+      "y": 90
+    },
+    "facing=east,half=upper,hinge=left,open=true": {
+      "model": "uranium:block/badge_door_top_right_on",
+      "y": 180
+    },
+    "facing=south,half=upper,hinge=right,open=false": {
+      "model": "uranium:block/badge_door_top_right",
+      "y": 180
+    },
+    "facing=south,half=upper,hinge=left,open=true": {
+      "model": "uranium:block/badge_door_top_right_on",
+      "y": 270
+    },
+    "facing=west,half=upper,hinge=right,open=false": {
+      "model": "uranium:block/badge_door_top_right",
+      "y": 270
+    },
+    "facing=west,half=upper,hinge=left,open=true": {
+      "model": "uranium:block/badge_door_top_right_on"
     }
   }
 }

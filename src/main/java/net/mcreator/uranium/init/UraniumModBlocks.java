@@ -16,6 +16,15 @@ import java.util.function.Function;
 
 public class UraniumModBlocks {
 	public static final DeferredRegister.Blocks REGISTRY = DeferredRegister.createBlocks(UraniumMod.MODID);
+	public static final DeferredBlock<Block> ARMORED_GLASS;
+	public static final DeferredBlock<Block> ARMORED_WALL;
+	public static final DeferredBlock<Block> ARMORED_DOOR;
+	public static final DeferredBlock<Block> SECURITY_CAMERA;
+	public static final DeferredBlock<Block> SECURITY_SIREN;
+	public static final DeferredBlock<Block> LASER_EMITTER;
+	public static final DeferredBlock<Block> KEYPAD;
+	public static final DeferredBlock<Block> BADGE_READER;
+	public static final DeferredBlock<Block> FLUID_CABINET;
 	public static final DeferredBlock<Block> BADGE_DOOR;
 	public static final DeferredBlock<Block> CONTAINMENT_ROOF;
 	public static final DeferredBlock<Block> CONTAINMENT_PANEL;
@@ -245,6 +254,15 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> LOW_VOLTAGE_CABLE;
 	public static final DeferredBlock<Block> CORE_STABILIZER;
 	static {
+		ARMORED_GLASS = register("armored_glass", ArmoredGlassBlock::new);
+		ARMORED_WALL = register("armored_wall", ArmoredWallBlock::new);
+		ARMORED_DOOR = register("armored_door", ArmoredDoorBlock::new);
+		SECURITY_CAMERA = register("security_camera", SecurityCameraBlock::new);
+		SECURITY_SIREN = register("security_siren", SecuritySirenBlock::new);
+		LASER_EMITTER = register("laser_emitter", LaserEmitterBlock::new);
+		KEYPAD = register("keypad", KeypadBlock::new);
+		BADGE_READER = register("badge_reader", BadgeReaderBlock::new);
+		FLUID_CABINET = register("fluid_cabinet", FluidCabinetBlock::new);
 		BADGE_DOOR = register("badge_door", BadgeDoorBlock::new);
 		CONTAINMENT_ROOF = register("containment_roof", ContainmentRoofBlock::new);
 		CONTAINMENT_PANEL = register("containment_panel", ContainmentPanelBlock::new);
