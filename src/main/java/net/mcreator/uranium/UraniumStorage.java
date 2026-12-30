@@ -975,7 +975,7 @@ public final class UraniumStorage {
                     case DRIVE -> n.drives.add(p);
                     case BUS -> n.buses.add(p);
                     case TERMINAL -> n.terminals.add(p);
-                    case ASSEMBLER -> n.assemblers.add(p);
+                    case ASSEMBLER -> { if (!(level instanceof ServerLevel w) || UraniumWorkshops.free(w, p)) n.assemblers.add(p); }
                     case CABLE, PLATE -> {}
                     default -> n.others.add(p);
                 }

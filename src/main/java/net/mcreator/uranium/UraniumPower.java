@@ -88,7 +88,7 @@ public final class UraniumPower {
     /** FE par objet. Charbon : 40 secondes a 40 FE/t (1 600 jusqu'au 2026-12-29, soit 2 secondes). Le petrole rend plus que ce que coutent son extraction (8 000) et sa distillation (18 000). */
     static final Map<Kind, Map<String, Integer>> FUEL = Map.of(
             Kind.COAL, Map.of("minecraft:coal", 32000, "minecraft:charcoal", 32000, "minecraft:coal_block", 320000),
-            Kind.OIL, Map.of("uranium:bitumen", 24000, "uranium:heavyresidue", 40000, "uranium:naphtha", 48000));
+            Kind.OIL, Map.of("uranium:bitumen", 24000, "uranium:heavyresidue", 40000, "uranium:naphtha", 48000, UraniumOil.CRUDE, 1000 * UraniumOil.FE_PER_MB));
 
     // coeur, par palier (0 = structure incomplete)
     static final long[] CAPACITY = {0, 200_000_000L, 2_000_000_000L, 20_000_000_000L};
@@ -111,9 +111,15 @@ public final class UraniumPower {
         int left = d.getIntOr("pwLeft", 0), fe = d.getIntOr("pwFe", 0), was = fe;
         boolean room = fe + k.rate <= k.buffer, lit = false;
         if (left <= 0 && room) {
-            int f = fuel(k, inv.getItem(0));
-            if (f > 0) {
+            int f = fuel(k, inv.getItem(0)), oil = d.getIntOr("pwOil", 0); // « pwOil » : brut recu par pipeline, brule d'abord
+            if (k == Kind.OIL && oil >= UraniumOil.BURN) {
+                d.putInt("pwOil", oil - UraniumOil.BURN);
+                left = UraniumOil.BURN * UraniumOil.FE_PER_MB / k.rate;
+                d.putInt("pwTotal", left);
+            } else if (f > 0) {
+                boolean bucket = UraniumArmory.matches(inv.getItem(0), UraniumOil.CRUDE);
                 inv.getItem(0).shrink(1);
+                if (bucket) inv.setItem(0, new ItemStack(net.minecraft.world.item.Items.BUCKET));
                 left = f / k.rate;
                 d.putInt("pwTotal", left);
             }

@@ -140,7 +140,7 @@ public final class UraniumComputer {
     /** Machines connues, par palier. Les secondes n'ont pas d'interface a ouvrir : on les surveille seulement. */
     static final String[] DRIVEN = {"",
             "shaper thoriumgrinder leachingvat precipitationdryer metallurgicalfurnace coal_generator",
-            "crusher centrifuge reactor turbine_controller vault_controller cascade_controller foundry_controller ore_plant_controller refinery_controller accelerator_controller arms_factory_controller hotwaterextractor distillationcolumn steamcracker polymerizationreactor",
+            "crusher centrifuge reactor turbine_controller vault_controller cascade_controller foundry_controller ore_plant_controller refinery_controller accelerator_controller arms_factory_controller water_pump_controller oil_pump_controller hotwaterextractor distillationcolumn steamcracker polymerizationreactor",
             "splitter closedindustrialprocessingunit crystallizer encapsulatingunit xr_fanalyser radiumelectrolyzer oil_generator storage_terminal climate_panel server_rack",
             "irradiationchannel poloniumdissolver depositioncell sublimationfurnace",
             "coolingpool reprocessingplant plutoniumpurifier calcinationfurnace moxfabricator plutoniumfoundry vitrifier energy_core fusion_controller"};
@@ -152,7 +152,7 @@ public final class UraniumComputer {
         ONLY_WATCH = Set.of(String.join(" ", WATCHED).trim().split(" +"));
     }
     /** Pour ces blocs, « formed » dit si la structure est complete ; pour les autres, s'ils tournent. */
-    private static final Set<String> STRUCTURES = Set.of("turbine_controller", "vault_controller", "cascade_controller", "foundry_controller", "energy_core", "fusion_controller", "ore_plant_controller", "refinery_controller", "accelerator_controller", "arms_factory_controller");
+    private static final Set<String> STRUCTURES = Set.of("turbine_controller", "vault_controller", "cascade_controller", "foundry_controller", "energy_core", "fusion_controller", "ore_plant_controller", "refinery_controller", "accelerator_controller", "arms_factory_controller", "water_pump_controller", "oil_pump_controller", "climate_plant_controller");
 
     private UraniumComputer() {}
 
@@ -433,7 +433,7 @@ public final class UraniumComputer {
         }
         EnergyHandler h = UraniumGrid.energy(l, w.pos, null);
         long cap = h == null ? 0 : h.getCapacityAsLong(), fe = h == null ? 0 : h.getAmountAsLong();
-        t.putInt("st", STRUCTURES.contains(w.id) && !is(b, "formed") ? INCOMPLETE : run ? WORKING : cap > 0 && fe == 0 ? NO_POWER : IDLE);
+        t.putInt("st", STRUCTURES.contains(w.id) && !is(b, "formed") || !UraniumWorkshops.free(l, w.pos) ? INCOMPLETE : run ? WORKING : cap > 0 && fe == 0 ? NO_POWER : IDLE);
         t.putInt("pct", pct);
         t.putLong("fe", fe);
         t.putLong("cap", cap);

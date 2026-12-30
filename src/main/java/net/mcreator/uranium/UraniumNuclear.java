@@ -128,6 +128,7 @@ public final class UraniumNuclear {
         UraniumReactor.sink(l, p, SHOWER_CAP);
         CompoundTag t = UraniumReactor.data(l, p);
         if (t == null) return;
+        if (!UraniumWorkshops.free(l, p)) { UraniumReactor.set(l, p, "active", false); return; }
         boolean on = false;
         double water = UraniumReactor.num(t, "rcWater");
         if (water >= SHOWER_WATER) for (ServerPlayer sp : l.getEntitiesOfClass(ServerPlayer.class, new AABB(p.getX() - 0.3, p.getY() - 3, p.getZ() - 0.3, p.getX() + 1.3, p.getY(), p.getZ() + 1.3))) {

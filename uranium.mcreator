@@ -1,6 +1,303 @@
 {
   "mod_elements": [
     {
+      "name": "UraniumMachineScreens",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_machine_screens",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumMachineScreens.java"
+        ]
+      },
+      "path": "~/machines/multiblocs"
+    },
+    {
+      "name": "UraniumWorkshops",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_workshops",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumWorkshops.java"
+        ]
+      },
+      "path": "~/machines/multiblocs"
+    },
+    {
+      "name": "ClimateCeilingUnit",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "climate_ceiling_unit",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/block/climate_ceiling_unit_0.json",
+          "src/main/resources/assets/uranium/blockstates/climate_ceiling_unit.json",
+          "src/main/java/net/mcreator/uranium/block/entity/ClimateCeilingUnitBlockEntity.java",
+          "src/main/resources/assets/uranium/models/block/climate_ceiling_unit.json",
+          "src/main/java/net/mcreator/uranium/block/ClimateCeilingUnitBlock.java",
+          "src/main/resources/assets/uranium/models/item/climate_ceiling_unit.json",
+          "src/main/resources/assets/uranium/models/block/climate_ceiling_unit_1.json",
+          "src/main/resources/data/uranium/loot_table/blocks/climate_ceiling_unit.json",
+          "src/main/resources/assets/uranium/items/climate_ceiling_unit.json"
+        ]
+      },
+      "path": "~/computing/climatisation"
+    },
+    {
+      "name": "ClimatePlantController",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "climate_plant_controller",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/entity/ClimatePlantControllerBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/climate_plant_controller.json",
+          "src/main/resources/assets/uranium/items/climate_plant_controller.json",
+          "src/main/resources/assets/uranium/models/block/climate_plant_controller.json",
+          "src/main/resources/assets/uranium/models/block/climate_plant_controller_0.json",
+          "src/main/resources/assets/uranium/models/item/climate_plant_controller.json",
+          "src/main/resources/assets/uranium/blockstates/climate_plant_controller.json",
+          "src/main/java/net/mcreator/uranium/block/ClimatePlantControllerBlock.java"
+        ]
+      },
+      "path": "~/computing/climatisation"
+    },
+    {
+      "name": "ScrollCompressor",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "scroll_compressor",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/ScrollCompressorBlock.java",
+          "src/main/resources/assets/uranium/blockstates/scroll_compressor.json",
+          "src/main/resources/assets/uranium/models/item/scroll_compressor.json",
+          "src/main/resources/assets/uranium/items/scroll_compressor.json",
+          "src/main/resources/assets/uranium/models/block/scroll_compressor.json",
+          "src/main/resources/data/uranium/loot_table/blocks/scroll_compressor.json"
+        ]
+      },
+      "path": "~/computing/climatisation"
+    },
+    {
+      "name": "GloveboxCore",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "glovebox_core",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/glovebox_core.json",
+          "src/main/java/net/mcreator/uranium/block/GloveboxCoreBlock.java",
+          "src/main/resources/assets/uranium/models/block/glovebox_core.json",
+          "src/main/resources/assets/uranium/items/glovebox_core.json",
+          "src/main/resources/assets/uranium/blockstates/glovebox_core.json",
+          "src/main/resources/data/uranium/loot_table/blocks/glovebox_core.json"
+        ]
+      },
+      "path": "~/machines/multiblocs"
+    },
+    {
+      "name": "HeatingCore",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "heating_core",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/heating_core.json",
+          "src/main/resources/assets/uranium/blockstates/heating_core.json",
+          "src/main/resources/assets/uranium/models/block/heating_core.json",
+          "src/main/resources/assets/uranium/items/heating_core.json",
+          "src/main/resources/data/uranium/loot_table/blocks/heating_core.json",
+          "src/main/java/net/mcreator/uranium/block/HeatingCoreBlock.java"
+        ]
+      },
+      "path": "~/machines/multiblocs"
+    },
+    {
+      "name": "ProcessVessel",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "process_vessel",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/process_vessel.json",
+          "src/main/resources/assets/uranium/blockstates/process_vessel.json",
+          "src/main/resources/assets/uranium/models/block/process_vessel.json",
+          "src/main/resources/assets/uranium/items/process_vessel.json",
+          "src/main/java/net/mcreator/uranium/block/ProcessVesselBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/process_vessel.json"
+        ]
+      },
+      "path": "~/machines/multiblocs"
+    },
+    {
+      "name": "UraniumConsoles",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_consoles",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumConsoles.java"
+        ]
+      },
+      "path": "~/machines/multiblocs"
+    },
+    {
+      "name": "UraniumOil",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_oil",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumOil.java",
+          "src/main/resources/data/uranium/worldgen/configured_feature/oil_field.json",
+          "src/main/resources/data/uranium/worldgen/placed_feature/oil_field.json",
+          "src/main/resources/data/uranium/neoforge/biome_modifier/oil_field.json"
+        ]
+      },
+      "path": "~/machines/multiblocs"
+    },
+    {
+      "name": "SeismicProspector",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "seismic_prospector",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/seismic_prospector.json",
+          "src/main/resources/assets/uranium/items/seismic_prospector.json",
+          "src/main/java/net/mcreator/uranium/item/SeismicProspectorItem.java"
+        ]
+      },
+      "path": "~/minerais/plastic"
+    },
+    {
+      "name": "CrudeOil",
+      "type": "fluid",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "crude_oil",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/fluid/types/CrudeOilFluidType.java",
+          "src/main/java/net/mcreator/uranium/fluid/CrudeOilFluid.java",
+          "src/main/resources/assets/uranium/blockstates/crude_oil.json",
+          "src/main/resources/assets/uranium/items/crude_oil_bucket.json",
+          "src/main/java/net/mcreator/uranium/block/CrudeOilBlock.java",
+          "src/main/resources/assets/uranium/models/block/crude_oil.json",
+          "src/main/java/net/mcreator/uranium/client/fluid/CrudeOilFluidExtension.java",
+          "src/main/java/net/mcreator/uranium/item/CrudeOilItem.java"
+        ]
+      },
+      "path": "~/minerais/plastic"
+    },
+    {
+      "name": "OilPumpController",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "oil_pump_controller",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/loot_table/blocks/oil_pump_controller.json",
+          "src/main/java/net/mcreator/uranium/block/OilPumpControllerBlock.java",
+          "src/main/resources/assets/uranium/blockstates/oil_pump_controller.json",
+          "src/main/java/net/mcreator/uranium/block/entity/OilPumpControllerBlockEntity.java",
+          "src/main/resources/assets/uranium/items/oil_pump_controller.json",
+          "src/main/resources/assets/uranium/models/item/oil_pump_controller.json",
+          "src/main/resources/assets/uranium/models/block/oil_pump_controller.json",
+          "src/main/resources/assets/uranium/models/block/oil_pump_controller_0.json"
+        ]
+      },
+      "path": "~/machines/multiblocs"
+    },
+    {
+      "name": "WaterPumpController",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "water_pump_controller",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/water_pump_controller.json",
+          "src/main/java/net/mcreator/uranium/block/WaterPumpControllerBlock.java",
+          "src/main/resources/assets/uranium/blockstates/water_pump_controller.json",
+          "src/main/resources/assets/uranium/models/block/water_pump_controller.json",
+          "src/main/java/net/mcreator/uranium/block/entity/WaterPumpControllerBlockEntity.java",
+          "src/main/resources/data/uranium/loot_table/blocks/water_pump_controller.json",
+          "src/main/resources/assets/uranium/items/water_pump_controller.json",
+          "src/main/resources/assets/uranium/models/block/water_pump_controller_0.json"
+        ]
+      },
+      "path": "~/machines/multiblocs"
+    },
+    {
+      "name": "OilPipeline",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "oil_pipeline",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/OilPipelineBlock.java",
+          "src/main/resources/assets/uranium/models/item/oil_pipeline.json",
+          "src/main/resources/assets/uranium/items/oil_pipeline.json",
+          "src/main/resources/assets/uranium/blockstates/oil_pipeline.json",
+          "src/main/resources/assets/uranium/models/block/oil_pipeline.json",
+          "src/main/resources/data/uranium/loot_table/blocks/oil_pipeline.json"
+        ]
+      },
+      "path": "~/machines/multiblocs"
+    },
+    {
+      "name": "WalkingBeam",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "walking_beam",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/walking_beam.json",
+          "src/main/resources/assets/uranium/models/item/walking_beam.json",
+          "src/main/java/net/mcreator/uranium/block/WalkingBeamBlock.java",
+          "src/main/resources/assets/uranium/models/block/walking_beam.json",
+          "src/main/resources/data/uranium/loot_table/blocks/walking_beam.json",
+          "src/main/resources/assets/uranium/blockstates/walking_beam.json"
+        ]
+      },
+      "path": "~/machines/multiblocs"
+    },
+    {
+      "name": "DrillPipe",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "drill_pipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/models/item/drill_pipe.json",
+          "src/main/resources/data/uranium/loot_table/blocks/drill_pipe.json",
+          "src/main/resources/assets/uranium/items/drill_pipe.json",
+          "src/main/java/net/mcreator/uranium/block/DrillPipeBlock.java",
+          "src/main/resources/assets/uranium/blockstates/drill_pipe.json",
+          "src/main/resources/assets/uranium/models/block/drill_pipe.json"
+        ]
+      },
+      "path": "~/machines/multiblocs"
+    },
+    {
       "name": "ShrineUriel",
       "type": "structure",
       "compiles": true,
@@ -4353,6 +4650,7 @@
           "src/main/resources/assets/uranium/models/item/gunsmith_bench.json",
           "src/main/resources/assets/uranium/blockstates/gunsmith_bench.json",
           "src/main/resources/assets/uranium/models/block/gunsmith_bench.json",
+          "src/main/java/net/mcreator/uranium/block/entity/GunsmithBenchBlockEntity.java",
           "src/main/java/net/mcreator/uranium/block/GunsmithBenchBlock.java"
         ]
       },
@@ -27339,6 +27637,17 @@
       "~RefineryController@CUSTOM:RefineryController",
       "~AcceleratorController@CUSTOM:AcceleratorController",
       "~ArmsFactoryController@CUSTOM:ArmsFactoryController",
+      "~DrillPipe@CUSTOM:DrillPipe",
+      "~WalkingBeam@CUSTOM:WalkingBeam",
+      "~OilPipeline@CUSTOM:OilPipeline",
+      "~WaterPumpController@CUSTOM:WaterPumpController",
+      "~OilPumpController@CUSTOM:OilPumpController",
+      "~ProcessVessel@CUSTOM:ProcessVessel",
+      "~HeatingCore@CUSTOM:HeatingCore",
+      "~GloveboxCore@CUSTOM:GloveboxCore",
+      "~ScrollCompressor@CUSTOM:ScrollCompressor",
+      "~ClimatePlantController@CUSTOM:ClimatePlantController",
+      "~ClimateCeilingUnit@CUSTOM:ClimateCeilingUnit",
       "CUSTOM:PcCase",
       "CUSTOM:PcBench",
       "CUSTOM:PcMonitor"
@@ -27417,7 +27726,17 @@
       "~OrePlantController@CUSTOM:OrePlantController",
       "~RefineryController@CUSTOM:RefineryController",
       "~AcceleratorController@CUSTOM:AcceleratorController",
-      "~ArmsFactoryController@CUSTOM:ArmsFactoryController"
+      "~ArmsFactoryController@CUSTOM:ArmsFactoryController",
+      "~DrillPipe@CUSTOM:DrillPipe",
+      "~WalkingBeam@CUSTOM:WalkingBeam",
+      "~OilPipeline@CUSTOM:OilPipeline",
+      "~WaterPumpController@CUSTOM:WaterPumpController",
+      "~OilPumpController@CUSTOM:OilPumpController",
+      "~ProcessVessel@CUSTOM:ProcessVessel",
+      "~HeatingCore@CUSTOM:HeatingCore",
+      "~GloveboxCore@CUSTOM:GloveboxCore",
+      "~ScrollCompressor@CUSTOM:ScrollCompressor",
+      "~ClimatePlantController@CUSTOM:ClimatePlantController"
     ],
     "ITEMS:minecraft:music_discs": [
       "~DiscYlem@CUSTOM:DiscYlem",
@@ -27637,7 +27956,15 @@
       "CollisionChamber",
       "AcceleratorCoil",
       "RefineryTray",
-      "CrusherDrum"
+      "CrusherDrum",
+      "ScrollCompressor",
+      "GloveboxCore",
+      "HeatingCore",
+      "ProcessVessel",
+      "SeismicProspector",
+      "OilPipeline",
+      "WalkingBeam",
+      "DrillPipe"
     ],
     "CUSTOM:Metalscreativetab": [
       "Leadore",
@@ -27722,7 +28049,10 @@
       "ArmsFactoryController",
       "AcceleratorController",
       "RefineryController",
-      "OrePlantController"
+      "OrePlantController",
+      "ClimatePlantController",
+      "OilPumpController",
+      "WaterPumpController"
     ],
     "CUSTOM:Thoriumcreativetab": [
       "Thoriumore",
@@ -27891,7 +28221,8 @@
       "RangeCard5",
       "RangeCard4",
       "RangeCard3",
-      "RangeCard2"
+      "RangeCard2",
+      "ClimateCeilingUnit"
     ],
     "CUSTOM:Computerscreativetab": [
       "PcBench",
@@ -28841,8 +29172,8 @@
       "item.uranium.vesper_spawn_egg": "Vesper, the Silent Dose Spawn Egg",
       "block.uranium.server_rack": "Compute Rack",
       "item.uranium.server_rack": "Compute Rack",
-      "block.uranium.climate_indoor_unit": "Indoor Cooling Unit",
-      "item.uranium.climate_indoor_unit": "Indoor Cooling Unit",
+      "block.uranium.climate_indoor_unit": "Indoor Climate Unit",
+      "item.uranium.climate_indoor_unit": "Indoor Climate Unit",
       "block.uranium.climate_outdoor_unit": "Outdoor Condensing Unit",
       "item.uranium.climate_outdoor_unit": "Outdoor Condensing Unit",
       "block.uranium.climate_panel": "Climate Control Panel",
@@ -30868,7 +31199,58 @@
       "item.uranium.wind_rotor": "Wind Rotor",
       "block.uranium.gate_frame": "Wasteland Gate Frame",
       "block.uranium.gate_frame.description_0": "23 of them, around the core, make the frame of the Wasteland gate: 7 wide, 7 high.",
-      "item.uranium.gate_frame": "Wasteland Gate Frame"
+      "item.uranium.gate_frame": "Wasteland Gate Frame",
+      "block.uranium.drill_pipe": "Drill Pipe",
+      "item.uranium.drill_pipe": "Drill Pipe",
+      "block.uranium.drill_pipe.description_0": "Two in a column at the back of the Pumpjack, above an oil field.",
+      "block.uranium.walking_beam": "Walking Beam",
+      "item.uranium.walking_beam": "Walking Beam",
+      "block.uranium.walking_beam.description_0": "Five in a line on top of the Pumpjack.",
+      "block.uranium.oil_pipeline": "Oil Pipeline",
+      "item.uranium.oil_pipeline": "Oil Pipeline",
+      "block.uranium.oil_pipeline.description_0": "Carries crude oil from a pumpjack to refineries and oil generators.",
+      "block.uranium.oil_pipeline.description_1": "Up to 256 in a line. It connects to every side by itself.",
+      "block.uranium.water_pump_controller": "Pumping Station Controller",
+      "item.uranium.water_pump_controller": "Pumping Station Controller",
+      "block.uranium.water_pump_controller.description_0": "Pumping Station, 5 wide x 3 high x 3 deep: center of the front face.",
+      "block.uranium.water_pump_controller.description_1": "Right-click: shows what is missing.",
+      "block.uranium.water_pump_controller.description_2": "Fills every coolant pipe that touches it, up to 400 mB per tick.",
+      "block.uranium.oil_pump_controller": "Pumpjack Controller",
+      "item.uranium.oil_pump_controller": "Pumpjack Controller",
+      "block.uranium.oil_pump_controller.description_0": "Pumpjack, 3 wide x 5 high x 7 deep: center of the front face, second block up.",
+      "block.uranium.oil_pump_controller.description_1": "Right-click: shows what is missing.",
+      "block.uranium.oil_pump_controller.description_2": "Stands on an oil field. Find one with a Seismic Prospector.",
+      "block.uranium.crude_oil": "Crude Oil",
+      "item.uranium.crude_oil_bucket": "Crude Oil Bucket",
+      "fluid_type.uranium.crude_oil": "Crude Oil",
+      "item.uranium.seismic_prospector": "Seismic Prospector",
+      "item.uranium.seismic_prospector.description_0": "Right-click: finds the nearest oil field, within 400 blocks.",
+      "item.uranium.seismic_prospector.description_1": "Shows how far it is and how much is left.",
+      "block.uranium.process_vessel": "Process Vessel",
+      "item.uranium.process_vessel": "Process Vessel",
+      "block.uranium.process_vessel.description_0": "Goes inside chemical machines.",
+      "block.uranium.process_vessel.description_1": "Look at a machine, then press the \"How to build\" key.",
+      "block.uranium.heating_core": "Heating Core",
+      "item.uranium.heating_core": "Heating Core",
+      "block.uranium.heating_core.description_0": "Goes inside furnaces and hot machines.",
+      "block.uranium.heating_core.description_1": "Look at a machine, then press the \"How to build\" key.",
+      "block.uranium.glovebox_core": "Glovebox",
+      "item.uranium.glovebox_core": "Glovebox",
+      "block.uranium.glovebox_core.description_0": "Goes inside machines that handle radioactive matter.",
+      "block.uranium.glovebox_core.description_1": "Look at a machine, then press the \"How to build\" key.",
+      "block.uranium.scroll_compressor": "Scroll Compressor",
+      "item.uranium.scroll_compressor": "Scroll Compressor",
+      "block.uranium.scroll_compressor.description_0": "Four of them in the corners of a climate plant.",
+      "block.uranium.climate_plant_controller": "Climate Plant Controller",
+      "item.uranium.climate_plant_controller": "Climate Plant Controller",
+      "block.uranium.climate_plant_controller.description_0": "Climate Plant, 5 wide x 4 high x 5 deep: front face, second block up.",
+      "block.uranium.climate_plant_controller.description_1": "Right-click: shows what is missing, then the climate dashboard.",
+      "block.uranium.climate_plant_controller.description_2": "240 kW of cooling or heating. Link it with refrigerant lines.",
+      "block.uranium.climate_ceiling_unit": "Ceiling Climate Unit",
+      "item.uranium.climate_ceiling_unit": "Ceiling Climate Unit",
+      "block.uranium.climate_ceiling_unit.description_0": "45 kW of cooling or heating: as much as three indoor units.",
+      "block.uranium.climate_ceiling_unit.description_1": "Hang it under the ceiling of a closed room, with a refrigerant line.",
+      "block.uranium.climate_ceiling_unit.description_2": "Right-click: its remote."
     }
   },
   "metadata": {

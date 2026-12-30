@@ -1,0 +1,18 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "climate_plant_controller",
+        "particle": "climate_plant_controller"
+      }
+    },
+    "on": {
+      "name": "on",
+      "map": {
+        "0": "climate_plant_controller_on",
+        "particle": "climate_plant_controller_on"
+      }
+    }
+  }
+}

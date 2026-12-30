@@ -16,6 +16,18 @@ import java.util.function.Function;
 
 public class UraniumModBlocks {
 	public static final DeferredRegister.Blocks REGISTRY = DeferredRegister.createBlocks(UraniumMod.MODID);
+	public static final DeferredBlock<Block> CLIMATE_CEILING_UNIT;
+	public static final DeferredBlock<Block> CLIMATE_PLANT_CONTROLLER;
+	public static final DeferredBlock<Block> SCROLL_COMPRESSOR;
+	public static final DeferredBlock<Block> GLOVEBOX_CORE;
+	public static final DeferredBlock<Block> HEATING_CORE;
+	public static final DeferredBlock<Block> PROCESS_VESSEL;
+	public static final DeferredBlock<Block> CRUDE_OIL;
+	public static final DeferredBlock<Block> OIL_PUMP_CONTROLLER;
+	public static final DeferredBlock<Block> WATER_PUMP_CONTROLLER;
+	public static final DeferredBlock<Block> OIL_PIPELINE;
+	public static final DeferredBlock<Block> WALKING_BEAM;
+	public static final DeferredBlock<Block> DRILL_PIPE;
 	public static final DeferredBlock<Block> ARMS_FACTORY_CONTROLLER;
 	public static final DeferredBlock<Block> ACCELERATOR_CONTROLLER;
 	public static final DeferredBlock<Block> REFINERY_CONTROLLER;
@@ -222,6 +234,18 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> LOW_VOLTAGE_CABLE;
 	public static final DeferredBlock<Block> CORE_STABILIZER;
 	static {
+		CLIMATE_CEILING_UNIT = register("climate_ceiling_unit", ClimateCeilingUnitBlock::new);
+		CLIMATE_PLANT_CONTROLLER = register("climate_plant_controller", ClimatePlantControllerBlock::new);
+		SCROLL_COMPRESSOR = register("scroll_compressor", ScrollCompressorBlock::new);
+		GLOVEBOX_CORE = register("glovebox_core", GloveboxCoreBlock::new);
+		HEATING_CORE = register("heating_core", HeatingCoreBlock::new);
+		PROCESS_VESSEL = register("process_vessel", ProcessVesselBlock::new);
+		CRUDE_OIL = register("crude_oil", CrudeOilBlock::new);
+		OIL_PUMP_CONTROLLER = register("oil_pump_controller", OilPumpControllerBlock::new);
+		WATER_PUMP_CONTROLLER = register("water_pump_controller", WaterPumpControllerBlock::new);
+		OIL_PIPELINE = register("oil_pipeline", OilPipelineBlock::new);
+		WALKING_BEAM = register("walking_beam", WalkingBeamBlock::new);
+		DRILL_PIPE = register("drill_pipe", DrillPipeBlock::new);
 		ARMS_FACTORY_CONTROLLER = register("arms_factory_controller", ArmsFactoryControllerBlock::new);
 		ACCELERATOR_CONTROLLER = register("accelerator_controller", AcceleratorControllerBlock::new);
 		REFINERY_CONTROLLER = register("refinery_controller", RefineryControllerBlock::new);

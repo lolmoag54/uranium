@@ -137,9 +137,11 @@ public final class UraniumReactor {
 
     // ================================================================== suivi des blocs qui travaillent
     static final Set<String> TRACKED = Set.of("reactor", "turbine_controller", "turbine_condenser", "turbine_power_port", "reactor_alarm", "waste_cask",
-            "decontamination_shower", "vault_controller", "cascade_controller", "foundry_controller", "machine_port", "fusion_controller", "ore_plant_controller", "refinery_controller", "accelerator_controller", "arms_factory_controller", "wasteland_gate", // les six derniers : UraniumMultiblocks
+            "decontamination_shower", "vault_controller", "cascade_controller", "foundry_controller", "machine_port", "fusion_controller", "ore_plant_controller", "refinery_controller", "accelerator_controller", "arms_factory_controller", "water_pump_controller", "oil_pump_controller", "wasteland_gate", // les six derniers : UraniumMultiblocks
             "coal_generator", "oil_generator", "energy_core", "uplink_pylon", "downlink_pylon", // UraniumPower
-            UraniumComputer.CASE, UraniumComputer.MONITOR);
+            UraniumComputer.CASE, UraniumComputer.MONITOR,
+            // la centrale de clim et les ateliers (UraniumMultiblocks.Kind)
+            "climate_plant_controller", "irradiationchannel", "shaper", "metallurgicalfurnace", "teleporteur", "server_rack", "crafting_assembler", "gunsmith_bench", "crusher", "centrifuge", "splitter", "closedindustrialprocessingunit", "crystallizer", "encapsulatingunit", "xr_fanalyser", "radiumelectrolyzer", "coolingpool", "reprocessingplant", "calcinationfurnace", "vitrifier", "plutoniumpurifier", "moxfabricator", "plutoniumfoundry", "poloniumdissolver", "depositioncell", "sublimationfurnace", "hotwaterextractor", "distillationcolumn", "steamcracker", "polymerizationreactor");
 
     record Pending(Level level, ChunkPos pos) {}
 
@@ -314,6 +316,13 @@ public final class UraniumReactor {
     public static boolean flux(net.minecraft.world.level.LevelAccessor w, double x, double y, double z) {
         if (!(w instanceof ServerLevel l)) return false;
         BlockPos p = BlockPos.containing(x, y, z);
+        if (touched(l, p)) return true;
+        UraniumMultiblocks.Kind k = UraniumMultiblocks.Kind.of(path(l.getBlockState(p)));
+        if (k == UraniumMultiblocks.Kind.IRRADIATION && UraniumWorkshops.isFormed(l, p)) for (int i = 1; i < k.depth(); i++) if (touched(l, part(p, UraniumWorkshops.front(l, p, k), i, 0, 0))) return true; // le tube entier compte
+        return false;
+    }
+
+    private static boolean touched(ServerLevel l, BlockPos p) {
         for (Direction d : Direction.values()) {
             BlockPos q = p.relative(d), r = path(l.getBlockState(q)).equals("reactor") ? q : UraniumStructures.reactor(l, q);
             CompoundTag t = r == null ? null : data(l, r);

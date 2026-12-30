@@ -1,0 +1,25 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "climate_ceiling_unit",
+        "particle": "climate_ceiling_unit"
+      }
+    },
+    "on": {
+      "name": "on",
+      "map": {
+        "0": "climate_ceiling_unit_on",
+        "particle": "climate_ceiling_unit"
+      }
+    },
+    "fault": {
+      "name": "fault",
+      "map": {
+        "0": "climate_ceiling_unit_fault",
+        "particle": "climate_ceiling_unit"
+      }
+    }
+  }
+}

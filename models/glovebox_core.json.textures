@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "glovebox_core",
+        "particle": "glovebox_core"
+      }
+    }
+  }
+}

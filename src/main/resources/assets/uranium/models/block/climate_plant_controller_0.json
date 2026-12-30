@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/climate_plant_controller",
+  "textures": {
+    "all": "uranium:block/climate_plant_controller_on",
+    "particle": "uranium:block/climate_plant_controller_on",
+    "0": "uranium:block/climate_plant_controller_on"
+  }
+}

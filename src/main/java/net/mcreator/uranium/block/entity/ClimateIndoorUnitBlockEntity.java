@@ -90,7 +90,7 @@ public class ClimateIndoorUnitBlockEntity extends RandomizableContainerBlockEnti
 
 	@Override
 	public Component getDisplayName() {
-		return Component.literal("Indoor Cooling Unit");
+		return Component.literal("Indoor Climate Unit");
 	}
 
 	@Override

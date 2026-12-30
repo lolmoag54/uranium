@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/walking_beam",
+  "textures": {
+    "all": "uranium:block/walking_beam",
+    "particle": "uranium:block/walking_beam",
+    "0": "uranium:block/walking_beam"
+  }
+}

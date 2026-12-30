@@ -120,7 +120,7 @@ import static net.mcreator.uranium.UraniumReactor.path;
 @EventBusSubscriber(modid = UraniumBosses.MODID)
 public final class UraniumStructures {
     static final String FUSION = "fusion_controller", CORE = "energy_core", FISSION = "fission_reactor", REACTOR = "reactor";
-    private static final Set<String> MINE = Set.of("containment_shell", "core_stabilizer", "turbine_glass", "fusion_casing", "fusion_magnet", "industrial_casing", "crusher_drum", "refinery_tray", "accelerator_coil", "collision_chamber", "assembly_arm", "gate_frame"), REACTOR_MINE = Set.of("reinforcedconcrete", "reactor_casing", "turbine_glass", "fuel_channel", "control_rod_drive");
+    private static final Set<String> MINE = Set.of("containment_shell", "core_stabilizer", "turbine_glass", "fusion_casing", "fusion_magnet", "industrial_casing", "crusher_drum", "refinery_tray", "accelerator_coil", "collision_chamber", "assembly_arm", "gate_frame", "waterpump", "drill_pipe", "walking_beam", "process_vessel", "heating_core", "glovebox_core", "scroll_compressor", "cascade_rotor", "arc_electrode"), PLAIN = Set.of("minecraft:bricks", "minecraft:iron_block", "minecraft:crafting_table"), REACTOR_MINE = Set.of("reinforcedconcrete", "reactor_casing", "turbine_glass", "fuel_channel", "control_rod_drive");
     /** Le pupitre du reacteur a fission : au sol, au milieu de la face avant. Sa case est dessinee par le controleur lui-meme. */
     static final Cell DESK = new Cell(0, -2, -2);
     static final int REACH = 6, WIDE = 9;
@@ -211,19 +211,29 @@ public final class UraniumStructures {
         int n = 0, r = half(id), h = tall(id), w = deep(id);
         Set<String> mine = id.equals(FISSION) ? REACTOR_MINE : MINE;
         Set<Cell> all = new HashSet<>(y.cells);
-        for (int i = -r; i <= r; i++) for (int j = -h; j <= h; j++) for (int k = -w; k <= w; k++) all.add(new Cell(i, j, k));
+        UraniumMultiblocks.Kind shop = kind(id) != null && kind(id).work() ? kind(id) : null;
+        if (shop != null) { for (int i = shop.r0(); i < shop.r1(); i++) for (int j = shop.u0(); j < shop.u1(); j++) for (int k = 0; k < shop.depth(); k++) all.add(new Cell(i, j, k)); }
+        else for (int i = -r; i <= r; i++) for (int j = -h; j <= h; j++) for (int k = -w; k <= w; k++) all.add(new Cell(i, j, k));
         busy = true;
         try {
             for (Cell q : all) {
                 BlockPos p = q.at(c, f);
                 BlockState s = l.getBlockState(p);
-                if (p.equals(home) || s.is(PART) || !(mine.contains(path(s)) || s.isAir() && y.cells.contains(q))) continue;
+                if (kind(id) != null && !inside(kind(id), q) && !(s.isAir() && y.cells.contains(q))) continue; // les blocs d'a cote ne font pas partie de la machine
+                if (p.equals(home) || s.is(PART) || !(mine.contains(path(s)) || shop != null && PLAIN.contains(UraniumMultiblocks.Kind.name(s)) || s.isAir() && y.cells.contains(q))) continue;
                 if (n++ % 9 == 0 && !s.isAir()) l.levelEvent(2001, p, Block.getId(s));
                 l.setBlock(p, PART.defaultBlockState().setValue(POWER, power).setValue(LIT, y.lit.contains(q)), 2 | 16);
                 if (l.getBlockEntity(p) instanceof PartEntity e) { e.set(id, home, q, turn(f), s); l.sendBlockUpdated(p, l.getBlockState(p), l.getBlockState(p), 2); }
             }
         } finally { busy = false; }
         if (n > 20) UraniumReactor.sound(l, home, "minecraft:block.anvil.land", net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 0.6f);
+    }
+
+    /** La case est-elle dans le plan de cette machine ? Repere du modele : x a droite, y en haut, z vers l'arriere, centre au milieu. */
+    private static boolean inside(UraniumMultiblocks.Kind k, Cell q) {
+        if (k.work()) return q.z >= 0 && q.z < k.depth() && q.x >= k.r0() && q.x < k.r1() && q.y >= k.u0() && q.y < k.u1(); // origine : la machine
+        int i = q.z + k.depth() / 2, u = q.y + k.mid();
+        return i >= 0 && i < k.depth() && Math.abs(q.x) <= k.width / 2 && u >= -1 && u < k.height - 1;
     }
 
     /** Rend tous les blocs d'origine de ce controleur. */
@@ -238,11 +248,12 @@ public final class UraniumStructures {
     /** Lumiere et animation : 0 eteint, 1 faible, 2 en marche, 3 plein (fusion : surchauffe). */
     static void power(ServerLevel l, String id, BlockPos c, Direction f, int power) {
         Layout y = layout(id);
+        boolean shop = kind(id) != null && kind(id).work();
         BlockState s = l.getBlockState(y.lamp.at(c, f));
-        if (!s.is(PART) || s.getValue(POWER) == power) return;
+        if (!shop && (!s.is(PART) || s.getValue(POWER) == power)) return;
         Set<Cell> on = new HashSet<>(y.lit);
         on.add(y.lamp);
-        for (Cell q : on) { BlockPos p = q.at(c, f); BlockState o = l.getBlockState(p); if (o.is(PART)) l.setBlock(p, o.setValue(POWER, power), 2 | 16); }
+        for (Cell q : on) { BlockPos p = q.at(c, f); BlockState o = l.getBlockState(p); if (o.is(PART) && o.getValue(POWER) != power) l.setBlock(p, o.setValue(POWER, power), 2 | 16); }
     }
 
     /** Une piece vient de disparaitre : au tick suivant, tout le reste est rendu, puis la machine revoit son etat. */
@@ -341,7 +352,7 @@ public final class UraniumStructures {
             if (e.home != null) {
                 if (!sl.isLoaded(e.home)) return;
                 BlockState h = sl.getBlockState(e.home);
-                if (path(h).equals(chief(e.id)) && UraniumReactor.is(h, "formed")) return;
+                if (path(h).equals(chief(e.id)) && (UraniumReactor.is(h, "formed") || kind(e.id) != null && kind(e.id).work() && UraniumWorkshops.isFormed(sl, e.home))) return;
             }
             busy = true;
             try { sl.setBlock(p, e.was, 3); } finally { busy = false; }
@@ -466,7 +477,7 @@ public final class UraniumStructures {
         @SubscribeEvent(priority = EventPriority.LOWEST)
         @SuppressWarnings("unchecked")
         public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
-            for (String id : new String[]{CORE, FUSION, REACTOR, "uplink_pylon", "downlink_pylon", "ore_plant_controller", "refinery_controller", "accelerator_controller", "arms_factory_controller", "wasteland_gate"}) if (BuiltInRegistries.BLOCK_ENTITY_TYPE.getValue(UraniumReactor.id(id)) instanceof BlockEntityType<?> t) e.registerBlockEntityRenderer((BlockEntityType<BlockEntity>) t, c -> new Draw());
+            for (String id : new String[]{CORE, FUSION, REACTOR, "uplink_pylon", "downlink_pylon", "ore_plant_controller", "refinery_controller", "accelerator_controller", "arms_factory_controller", "water_pump_controller", "oil_pump_controller", "wasteland_gate", "climate_plant_controller", "irradiationchannel", "shaper", "metallurgicalfurnace", "teleporteur", "server_rack", "crafting_assembler", "gunsmith_bench", "decontamination_shower", "crusher", "centrifuge", "splitter", "closedindustrialprocessingunit", "crystallizer", "encapsulatingunit", "xr_fanalyser", "radiumelectrolyzer", "coolingpool", "reprocessingplant", "calcinationfurnace", "vitrifier", "plutoniumpurifier", "moxfabricator", "plutoniumfoundry", "poloniumdissolver", "depositioncell", "sublimationfurnace", "hotwaterextractor", "distillationcolumn", "steamcracker", "polymerizationreactor"}) if (BuiltInRegistries.BLOCK_ENTITY_TYPE.getValue(UraniumReactor.id(id)) instanceof BlockEntityType<?> t) e.registerBlockEntityRenderer((BlockEntityType<BlockEntity>) t, c -> new Draw());
         }
 
         static final class Draw implements BlockEntityRenderer<BlockEntity, State> {
@@ -486,6 +497,9 @@ public final class UraniumStructures {
                 Direction f = facing(be.getBlockState());
                 BlockPos c = be.getBlockPos();
                 if (id.endsWith("_pylon")) { s.id = id; s.power = 2; f = Direction.NORTH; }
+                else if (kind(id) != null && kind(id).work()) { // pas de propriete « formed », ni parfois de face avant : l'entite de bloc dit tout
+                    if (UraniumWorkshops.isFormed(l, c)) { s.id = id; f = UraniumWorkshops.seen(l, c); s.power = UraniumWorkshops.running(be.getBlockState(), kind(id)) ? 2 : 0; }
+                }
                 else if (UraniumReactor.is(be.getBlockState(), "formed")) {
                     UraniumMultiblocks.Kind big = kind(id);
                     if (big != null) c = UraniumReactor.part(c, f, big.depth() / 2, 0, big.mid());
@@ -500,7 +514,7 @@ public final class UraniumStructures {
                 s.off = c.subtract(be.getBlockPos());
                 s.seed = be.getBlockPos().hashCode();
                 s.t = l.getGameTime() % 72000 + part;
-                s.light = LevelRenderer.getLightCoords(l, s.id.endsWith("_pylon") ? c.above() : c);
+                s.light = LevelRenderer.getLightCoords(l, s.id.endsWith("_pylon") ? c.above() : kind(s.id) != null && kind(s.id).work() ? c.relative(f) : c); // atelier : devant la machine, qui est un bloc plein
                 double[] q = SPIN.computeIfAbsent(be, k -> new double[]{0, 0, s.t});
                 double dt = Mth.clamp(s.t - q[2], 0, 10);
                 q[2] = s.t;
@@ -555,10 +569,34 @@ public final class UraniumStructures {
             }
 
             // ------------------------------ les quatre usines ; unites : seiziemes de bloc, comme dans structures.js
+            /**
+             * Ateliers : le nom de la piece mobile dit comment elle bouge, « geste|x,y,z|vitesse|numero » (structures.js). rx, ry, rz : tourne ; up, sx : va et vient de « vitesse » unites ;
+             * fall : tombe de « vitesse » unites, en marche ; glow : s'allume en marche ; swing : balance de « vitesse » degres.
+             */
+            private static void moving(PoseStack ps, SubmitNodeCollector out, Mesh m, String name, State s, float t, float spin, float run) {
+                String[] a = name.split("\\|"), q = a[1].split(",");
+                float v = Float.parseFloat(a[2]), n = a.length > 3 ? Float.parseFloat(a[3]) : 0;
+                if (a[0].equals("fall") && s.power == 0) return;
+                float light = a[0].equals("glow") ? 0.3f + run * (0.62f + 0.08f * Mth.sin(t * 0.3f + n)) : 1;
+                piece(ps, out, m, name, s, light, () -> {
+                    at(ps, Double.parseDouble(q[0]), Double.parseDouble(q[1]), Double.parseDouble(q[2]));
+                    switch (a[0]) {
+                        case "rx" -> ps.mulPose(Axis.XP.rotationDegrees(spin * v));
+                        case "ry" -> ps.mulPose(Axis.YP.rotationDegrees(spin * v));
+                        case "rz" -> ps.mulPose(Axis.ZP.rotationDegrees(spin * v));
+                        case "up" -> at(ps, 0, v * (0.5 - 0.5 * Math.cos(spin * 0.12 + n * 1.7)), 0);
+                        case "sx" -> at(ps, v * Math.sin(spin * 0.06 + n * 1.7), 0, 0);
+                        case "fall" -> { float k = (t / 34 + n * 0.23f) % 1; at(ps, 0, -v * k * k, 0); ps.mulPose(Axis.XP.rotationDegrees(k * 200)); }
+                        case "swing" -> ps.mulPose(Axis.ZP.rotationDegrees((float) Math.sin(spin * 0.07 + n * 1.7) * v));
+                        default -> { }
+                    }
+                });
+            }
             private static void at(PoseStack ps, double x, double y, double z) { ps.translate(x / 16, y / 16, z / 16); }
             private static void plant(PoseStack ps, SubmitNodeCollector out, @Nullable CameraRenderState cam, Mesh m, State s, float t, float spin) {
                 boolean on = s.power > 0;
                 float run = (float) Mth.clamp(s.lift / 1.7, 0, 1);
+                if (kind(s.id).work() || s.id.equals("climate_plant_controller")) { for (String k : m.parts.keySet()) moving(ps, out, m, k, s, t, spin, run); return; }
                 switch (s.id) {
                     case "ore_plant_controller" -> {
                         for (int k = -1; k <= 1; k += 2) { int q = k; piece(ps, out, m, "roller", s, 1, () -> { at(ps, 0, 25.4, 36 + q * 7.4); ps.mulPose(Axis.XP.rotationDegrees(q * spin * 3)); }); }
@@ -596,6 +634,19 @@ public final class UraniumStructures {
                         ps.popPose();
                         if (!on) return;
                         out.submitCustomGeometry(ps, RenderTypes.lightning(), (p, v) -> bunches(p, v, t, hit, s.seed));
+                    }
+                    case "water_pump_controller" -> {
+                        for (int k = -1; k <= 1; k += 2) { int q = k; piece(ps, out, m, "fan", s, 1, () -> { at(ps, q * 24, 21.8, 0); ps.mulPose(Axis.YP.rotationDegrees(q * spin * 14)); }); }
+                        if (on) for (int i = 0; i < 4; i++) { float x = (t * 1.1f + i * 20) % 80 - 40; if (Math.abs(x) < 37) piece(ps, out, m, "pulse", s, 1, () -> at(ps, x, 8, 17)); } // l'eau dans le collecteur
+                    }
+                    case "oil_pump_controller" -> { // la manivelle mene la bielle, la bielle mene le balancier ; mesures dans structures.js
+                        double turn = Math.toRadians(spin * 2.4), py = -14 + 9 * Math.cos(turn), pz = -30 + 9 * Math.sin(turn), tilt = Math.asin(9 * Math.cos(turn) / 34);
+                        double ty = 32 + 34 * Math.sin(tilt) - 1, tz = -34 * Math.cos(tilt), len = Math.hypot(ty - py, tz - pz), drop = 6 - 32 * Math.sin(tilt);
+                        piece(ps, out, m, "beam", s, 1, () -> { at(ps, 0, 32, 0); ps.mulPose(Axis.XP.rotation((float) tilt)); });
+                        piece(ps, out, m, "crank", s, 1, () -> { at(ps, 0, -14, -30); ps.mulPose(Axis.XP.rotation((float) turn)); });
+                        for (int k = -1; k <= 1; k += 2) { int q = k; piece(ps, out, m, "pitman", s, 1, () -> { at(ps, q * 13, py, pz); ps.mulPose(Axis.XP.rotation((float) Math.atan2(tz - pz, ty - py))); ps.scale(1, (float) (len / 44), 1); }); }
+                        piece(ps, out, m, "rod", s, 1, () -> at(ps, 0, drop, 32));
+                        piece(ps, out, m, "cable", s, 1, () -> { at(ps, 0, drop + 1, 31.6); ps.scale(1, (float) ((31 - drop) / 16), 1); });
                     }
                     case "wasteland_gate" -> { // run : 0 fermee, 1 ouverte
                         float open = (float) Mth.clamp((s.lift - 0.25) / 1.45, 0, 1), beat = 0.82f + 0.18f * Mth.sin(t * 0.11f);

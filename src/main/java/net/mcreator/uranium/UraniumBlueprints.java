@@ -70,7 +70,7 @@ public final class UraniumBlueprints {
             case "turbine_glass" -> Role.GLASS;
             case "turbine_power_port" -> Role.OUT;
             case "machine_port" -> Role.IN;
-            case "turbine_condenser" -> Role.WATER;
+            case "turbine_condenser", "waterpump" -> Role.WATER;
             case "turbine_inlet" -> Role.STEAM;
             case "industrial_casing", "reactor_casing", "reinforcedconcrete", "fusion_casing", "turbine_casing", UraniumPower.SHELL, UraniumGenesis.FRAME, "gate_frame" -> Role.SHELL;
             default -> Role.CORE;
@@ -80,14 +80,48 @@ public final class UraniumBlueprints {
     /** swap : « i r u » (arriere, droite, haut depuis le controleur) -> bloc pose a la place d'un carter. */
     private static Plan large(UraniumMultiblocks.Kind k, String node, Map<String, String> swap, String inside, String ports, String done, String... rules) {
         List<Cell> cells = new ArrayList<>();
-        int side = k.width / 2;
-        for (int u = -1; u < k.height - 1; u++) for (int i = 0; i < k.depth(); i++) for (int r = -side; r <= side; r++) {
+        for (int u = k.u0(); u < k.u1(); u++) for (int i = 0; i < k.depth(); i++) for (int r = k.r0(); r < k.r1(); r++) {
             String want = i == 0 && r == 0 && u == 0 ? k.id : k.want(i, r, u);
             if (want.equals("any")) continue;
             String id = want.equals("shell") ? swap.getOrDefault(i + " " + r + " " + u, k.casing()) : want;
-            cells.add(new Cell(id, r + side, u + 1, i, role(id, k.id)));
+            cells.add(new Cell(id, r - k.r0(), u - k.u0(), i, role(id, k.id)));
         }
         return new Plan(node, k.id, "", cells, inside, ports, done, List.of(rules));
+    }
+
+    /** Noeud de l'arbre de chaque atelier. */
+    private static final Map<String, String> NODES = Map.ofEntries(Map.entry("crusher", "crusher"), Map.entry("centrifuge", "centrifuge"), Map.entry("splitter", "splitter"), Map.entry("closedindustrialprocessingunit", "closed"), Map.entry("crystallizer", "crystallizer"), Map.entry("encapsulatingunit", "encapsulating"), Map.entry("xr_fanalyser", "xrf"), Map.entry("radiumelectrolyzer", "ra_electrolyzer"), Map.entry("coolingpool", "cooling_pool"), Map.entry("reprocessingplant", "reprocessing"), Map.entry("calcinationfurnace", "calcination"), Map.entry("vitrifier", "vitrifier"), Map.entry("plutoniumpurifier", "pu_purifier"), Map.entry("moxfabricator", "mox_fab"), Map.entry("plutoniumfoundry", "pu_foundry"), Map.entry("poloniumdissolver", "po_dissolver"), Map.entry("depositioncell", "po_cell"), Map.entry("sublimationfurnace", "po_furnace"), Map.entry("hotwaterextractor", "pl_extractor"), Map.entry("distillationcolumn", "pl_column"), Map.entry("steamcracker", "pl_cracker"), Map.entry("polymerizationreactor", "pl_reactor"), Map.entry("irradiationchannel", "po_channel"), Map.entry("shaper", "shaper"), Map.entry("metallurgicalfurnace", "th_furnace"), Map.entry("teleporteur", "teleporter"), Map.entry("server_rack", "cl_rack"), Map.entry("crafting_assembler", "st_assembler"), Map.entry("gunsmith_bench", "ar_bench"), Map.entry("decontamination_shower", "md_shower"));
+
+    /** Atelier : le plan est dans UraniumMultiblocks.Kind ; le port d'energie est au choix, a l'arriere si la coque a assez de carters. */
+    private static Plan workshop(UraniumMultiblocks.Kind k) {
+        Map<String, Integer> hearts = new LinkedHashMap<>();
+        boolean empty = false;
+        List<String> walls = new ArrayList<>();
+        for (int u = k.u0(); u < k.u1(); u++) for (int i = 0; i < k.depth(); i++) for (int r = k.r0(); r < k.r1(); r++) {
+            String want = i == 0 && r == 0 && u == 0 ? k.id : k.want(i, r, u);
+            if (want.isEmpty()) empty = true; else if (want.equals("shell")) walls.add(i + " " + r + " " + u); else if (!want.equals(k.id)) hearts.merge(want, 1, Integer::sum);
+        }
+        List<String> names = new ArrayList<>();
+        hearts.forEach((id, n) -> names.add(n + " x " + new ItemStack(UraniumMultiblocks.Kind.part(id)).getHoverName().getString()));
+        Map<String, String> swap = new LinkedHashMap<>();
+        boolean power = k.steps() && k != UraniumMultiblocks.Kind.FURNACE && k != UraniumMultiblocks.Kind.IRRADIATION || k == UraniumMultiblocks.Kind.TELEPORTER;
+        int back = k.depth() - 1;
+        if (walls.size() >= 9) { if (walls.contains(back + " 0 0")) swap.put(back + " 0 0", "machine_port"); for (int r : new int[]{k.r0(), k.r1() - 1}) if (walls.contains(back / 2 + " " + r + " 0")) swap.put(back / 2 + " " + r + " 0", "turbine_glass"); }
+        List<String> rules = new ArrayList<>(List.of(k.width + " wide, " + k.height + " high, " + k.depth() + " deep.", k.height == 1 ? "Everything stands on one layer." : k == UraniumMultiblocks.Kind.SHOWER ? "The shower head hangs at the top, above two empty blocks." : k.low == 0 ? "The machine itself stands on the floor, in the front row." : "The machine itself is on layer " + (k.low + 1) + ", in the front row."));
+        if (!walls.isEmpty()) rules.add("Turbine glass can replace any casing.");
+        if (k == UraniumMultiblocks.Kind.IRRADIATION) rules.add("Any of its three blocks can touch the running reactor.");
+        if (k.steps()) { rules.add("It works twice as fast as the machine alone" + (k == UraniumMultiblocks.Kind.SHAPER ? "." : ", and never overheats.")); if (k != UraniumMultiblocks.Kind.SHAPER) rules.add("Against a comfortable room (18 to 26 °C, see the climate control panel), 25% faster still."); }
+        else rules.add("It does not work until it is complete.");
+        rules.add("Machines placed before this update still work alone.");
+        String done = k.steps() ? "Hoppers and wires work against any side of the finished machine. Right-click any part of it to open it." : switch (k) {
+            case ASSEMBLER -> "Storage cables must touch the assembler block itself. Right-click any part of the machine to open it.";
+            case SHOWER -> "Coolant pipes must touch the shower head. Walk in: it washes you.";
+            case RACK -> "Cool its room. Right-click any part of it to open it.";
+            case TELEPORTER -> "Wires work against any side. Right-click any part of it to choose a destination.";
+            default -> "Right-click any part of it to open it.";
+        };
+        String inside = names.isEmpty() ? empty ? "The marked blocks stay empty." : "Nothing special goes inside." : (k.depth() > 1 ? "Inside: " : "Special blocks: ") + String.join(", ", names) + "." + (empty ? " The other blocks inside stay empty." : "");
+        return large(k, NODES.get(k.id), swap, inside, power && !walls.isEmpty() ? "A machine energy port can take the place of any casing. It is optional: a wire on the machine itself works too." : "", done, rules.toArray(String[]::new));
     }
 
     private static Plan turbine() {
@@ -183,7 +217,7 @@ public final class UraniumBlueprints {
                     "5 wide, 3 high, 7 deep.", "Turbine glass can replace any casing.", "At least one machine energy port, anywhere in the shell.", "Up to 8 ores every 5 seconds, 3 ingots for each.", "The hopper and the chimney rise 2 blocks above the roof: keep that air free to see them.");
             case REFINERY -> large(k, "mb_refinery", Map.of("2 2 0", "machine_port", "0 0 2", "turbine_glass", "0 0 4", "turbine_glass"),
                     "Five refinery trays on top of each other, in the exact middle. The forty blocks around them must stay empty.", "A machine energy port takes the place of one casing: 400 FE/t come in there.",
-                    "High voltage wire on the energy port. Hoppers and pipes work against any side: oil sand or bitumen goes in, plastic and jerrycans come out.",
+                    "High voltage wire on the energy port. Hoppers and pipes work against any side: oil sand or bitumen goes in, plastic and jerrycans come out. Oil pipelines bring crude oil.",
                     "5 wide, 7 high, 5 deep. The four corner columns are cut: leave them as they are.", "The controller is on the second layer, in the middle of the front face.", "Turbine glass can replace any casing.", "At least one machine energy port, anywhere in the shell.", "A polymerization catalyst is optional: half more plastic, twice the fuel.");
             case ACCELERATOR -> large(k, "mb_accelerator", Map.of("4 4 0", "machine_port", "4 -4 0", "machine_port", "0 -1 0", "turbine_glass", "0 1 0", "turbine_glass"),
                     "24 accelerator coils make the ring, one block behind the shell. The collision chamber goes in the exact center, on the floor of the hall.", "Machine energy ports take the place of casings. The beam draws 20,000 FE/t: several ports help.",
@@ -193,10 +227,23 @@ public final class UraniumBlueprints {
                     "Three assembly arms in a row, one free block between them. The twelve blocks around them must stay empty.", "A machine energy port takes the place of one casing: 500 FE/t come in there.",
                     "High voltage wire on the energy port. Choose a recipe with the arrows, then keep the parts coming: it never stops.",
                     "7 wide, 3 high, 5 deep.", "Turbine glass can replace any casing.", "At least one machine energy port, anywhere in the shell.", "It knows every recipe of the gunsmith bench that you have unlocked.", "Ammunition comes out twice as fast as from the bench, two for one.");
+            case WATER -> large(k, "mb_pump", Map.of("1 0 1", "machine_port"),
+                    "Two ordinary water pumps, on the left and on the right of the center.", "A machine energy port takes the place of one casing: 60 FE/t come in there.",
+                    "Coolant pipes against any side: all of them are filled at the same time. High voltage wire on the energy port.",
+                    "5 wide, 3 high, 3 deep.", "Build it against water: source blocks must touch the sides or the bottom. 8 of them give the full 400 mB per tick.", "Turbine glass can replace any casing.", "At least one machine energy port, anywhere in the shell.", "An empty bucket in hand takes water from it.");
+            case OIL -> large(k, "oi_pump", Map.of("1 1 -1", "machine_port"),
+                    "Two drill pipes in a column at the back, and five walking beams in a line on top. The rest of the frame stays empty.", "A machine energy port takes the place of one casing: 80 FE/t come in there.",
+                    "Oil pipelines from any side to a refinery or an oil generator. High voltage wire on the energy port. Buckets work too.",
+                    "3 wide, 5 high, 7 deep.", "The controller is on the second layer, in the middle of the front face.", "The drill pipe must stand within 14 blocks of the center of an oil field: use a seismic prospector.", "At least one machine energy port, in place of a casing.", "20 mB per tick, until the field runs dry. Then 2 mB per tick, for ever.");
             case GATE -> large(k, "mb_gate", Map.of(),
                     "Nothing goes inside: the 25 blocks of the opening must stay empty.", "",
                     "Strike the gate with the igniter: it opens, and stays open. Walk through it. Another gate waits on the other side, and leads back here.",
                     "7 wide, 7 high, 1 deep: 23 gate frames and the core.", "The core is in the middle of the bottom row, facing you.", "Leave 3 free blocks in front and behind: the steps go there.", "The other gate is built by itself, at the same coordinates. If you break it, build one: it takes the same blocks.");
+            case CLIMATE -> large(k, "cl_plant", Map.of("4 0 0", "machine_port", "2 -2 0", "turbine_glass", "2 2 0", "turbine_glass"),
+                    "Four scroll compressors, in the corners of the inside. Everything else inside stays empty.", "A machine energy port takes the place of one casing. The plant draws only what the rooms ask for.",
+                    "Refrigerant lines against any side of it, then to the indoor and ceiling units. High voltage wire on the energy port.",
+                    "5 wide, 4 high, 5 deep.", "The controller is on the second layer, in the middle of the front face.", "Turbine glass can replace any casing.", "At least one machine energy port, anywhere in the shell.", "240 kW: as much as 8 outdoor units. It cools or heats.", "It works best outside: it takes its heat from the air around it.");
+            default -> workshop(k);
         });
         for (int t = 1; t <= 3; t++) l.add(core(t));
         l.add(relay(1));

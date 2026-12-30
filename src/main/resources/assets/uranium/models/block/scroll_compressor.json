@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/scroll_compressor",
+  "textures": {
+    "all": "uranium:block/scroll_compressor",
+    "particle": "uranium:block/scroll_compressor",
+    "0": "uranium:block/scroll_compressor"
+  }
+}

@@ -76,15 +76,18 @@ public final class UraniumClimate {
 
     // ===================================================================== noms de registre (a ne pas changer)
     static final String RACK = "server_rack", INDOOR = "climate_indoor_unit", OUTDOOR = "climate_outdoor_unit",
-            PANEL = "climate_panel", LINE = "refrigerant_line", REMOTE = "climate_remote";
+            CEILING = "climate_ceiling_unit", PLANT = "climate_plant_controller", PANEL = "climate_panel", LINE = "refrigerant_line", REMOTE = "climate_remote";
     static final String PART_MOTOR = "electric_motor", PART_BOARD = "circuit_board", PART_COIL = "copper_coil";
 
     // ===================================================================== reglages (equilibrage)
     static final double FE_PER_KW = 4;
     static final int STEP = 10;                    // un pas de simulation toutes les 10 ticks
     static final double DT = STEP / 20.0, TIME = 16;
-    static final int MAX_CELLS = 4096;             // au-dela, la piece est consideree comme ouverte
-    static final double UNIT_KW = 15, OUTDOOR_KW = 30;
+    static final int MAX_CELLS = 16384;            // au-dela, la piece est consideree comme ouverte
+    static final double UNIT_KW = 15, OUTDOOR_KW = 30; // une unite et un groupe simples
+    static final double CEILING_SIZE = 3, PLANT_SIZE = 8; // unite de plafond : 45 kW ; centrale : 240 kW
+    /** Salle agreable : les joueurs y guerissent, les machines y vont plus vite, les cultures y poussent. */
+    static final double NICE_LOW = 18, NICE_HIGH = 26, MACHINE_BONUS = 0.25;
     static final double UA_WALL = 0.003;          // kW/K par face de mur
     static final double SLOW_AT = 45, SLOW_END = 41, STOP_AT = 58, STOP_END = 43;
     static final double RACK_IDLE = 0.4, RACK_CPU = 2.2, RACK_GPU = 3.4, RACK_SLOW = 90, RACK_STOP = 105;
@@ -93,7 +96,7 @@ public final class UraniumClimate {
     static final int SET_MIN = 16, SET_MAX = 30;
     static final double[] FAN_LEVEL = { 0, 0.4, 0.7, 1 };
 
-    static final int COOL = 0, AUTO = 1, FAN = 2;
+    static final int COOL = 0, AUTO = 1, FAN = 2, HEAT = 3;
     static final int F_FAN = 1, F_PROBE = 2, F_UNIT = 4, F_COMM = 8, F_COMPRESSOR = 16, F_LEAK = 32;
     static final int[] INDOOR_FAULTS = { F_FAN, F_PROBE, F_UNIT, F_COMM }, OUTDOOR_FAULTS = { F_COMPRESSOR, F_FAN, F_LEAK };
 
@@ -129,7 +132,9 @@ public final class UraniumClimate {
             m = new IdentityHashMap<>();
             put(m, RACK, Kind.RACK);
             put(m, INDOOR, Kind.INDOOR);
+            put(m, CEILING, Kind.INDOOR);
             put(m, OUTDOOR, Kind.OUTDOOR);
+            put(m, PLANT, Kind.OUTDOOR);
             put(m, PANEL, Kind.PANEL);
             put(m, LINE, Kind.LINE);
             for (String sh : UraniumStorage.CABLE_SHAPES) put(m, LINE + "_" + sh, Kind.LINE);
@@ -165,8 +170,11 @@ public final class UraniumClimate {
 
     static boolean carriesR32(BlockGetter l, BlockPos p) {
         Kind k = kind(l.getBlockState(p));
-        return k == Kind.LINE || k == Kind.INDOOR || k == Kind.OUTDOOR;
+        return k == Kind.LINE || k == Kind.INDOOR || k == Kind.OUTDOOR || plant(l, p) != null;
     }
+
+    /** La centrale dont ce bloc est une piece, ou null. */
+    static BlockPos plant(BlockGetter l, BlockPos p) { return l.getBlockEntity(p) instanceof UraniumStructures.PartEntity e && e.id.equals(PLANT) ? e.home : null; }
 
     static void updateLine(Level l, BlockPos pos) {
         if (!l.isLoaded(pos)) return;
@@ -210,7 +218,7 @@ public final class UraniumClimate {
     }
 
     static final class Rack extends Device {
-        boolean on = true, powered, hot;
+        boolean on = true, powered, hot, built = true; // built : sa colonne est complete, ou baie d'avant
         int load = -1; // -1 : AUTO (suit le reseau de stockage de la salle), sinon 0 a 100 %
         double cpu, gpu, temp = 20, inlet = 20, kw, owed;
 
@@ -230,7 +238,7 @@ public final class UraniumClimate {
             t.putDouble("temp", temp);
         }
 
-        boolean running() { return on && powered && !hot && (room == null || room.stage < 2); }
+        boolean running() { return on && built && powered && !hot && (room == null || room.stage < 2); }
 
         void step() {
             inlet = room == null ? 20 : room.inlet(pos);
@@ -254,17 +262,18 @@ public final class UraniumClimate {
     }
 
     static final class Indoor extends Device {
-        boolean on = true, cooling;
-        int mode = COOL, setpoint = 22, fan; // fan 0 = AUTO, 1 a 3
-        double demand, fanSpeed, cool, supply = 20, probe = 20, integral, overload;
+        boolean on = true, cooling, heating; // heating : l'unite demande du chaud, pas du froid
+        int mode = AUTO, setpoint = 22, fan; // fan 0 = AUTO, 1 a 3
+        final double size; // 1 : unite murale, CEILING_SIZE : unite de plafond
+        double demand, fanSpeed, cool, supply = 20, probe = 20, integral, overload; // cool : kW retires a la salle, negatif en chauffage
         Circuit circuit;
 
-        Indoor(BlockPos p, BlockState s) { super(p, s); }
+        Indoor(BlockPos p, BlockState s) { super(p, s); size = UraniumReactor.path(s).equals(CEILING) ? CEILING_SIZE : 1; }
 
         @Override void read(CompoundTag t) {
             super.read(t);
             on = t.getBooleanOr("on", true);
-            mode = t.getIntOr("mode", COOL);
+            mode = t.getIntOr("mode", AUTO);
             setpoint = t.getIntOr("set", 22);
             fan = t.getIntOr("fan", 0);
         }
@@ -280,11 +289,15 @@ public final class UraniumClimate {
         double roomTemp() { return room == null ? 20 : room.temp; }
         boolean running() { return on && !has(F_UNIT) && circuit != null && circuit.powered; }
         double airflow() { return Math.max(0.04, fanSpeed); }
-        double fanKw() { return running() ? 0.02 + 0.55 * fanSpeed * fanSpeed * fanSpeed : 0; }
+        double fanKw() { return running() ? size * (0.02 + 0.55 * fanSpeed * fanSpeed * fanSpeed) : 0; }
+        /** Part de cette unite dans l'electricite du circuit, ventilateur compris. */
+        double acKw() { return fanKw() + (circuit == null || circuit.cool <= 0 ? 0 : (circuit.compressorKw + circuit.outFanKw) * Math.min(1, Math.abs(cool) / (circuit.reverse ? circuit.heat : circuit.cool))); }
         /** Ce que le groupe exterieur recoit : sans communication, il reste sur une demande fixe. */
         double seenDemand() { return !running() ? 0 : has(F_COMM) && mode != FAN ? 0.4 : demand; }
+        /** Demande que le circuit peut servir : un circuit ne fait que du froid ou que du chaud a la fois. */
+        double served() { return circuit != null && circuit.reverse == heating ? seenDemand() : 0; }
 
-        // Regulation : la sonde mesure, un regulateur PI choisit la demande de froid, le ventilateur suit.
+        // Regulation : la sonde mesure, un regulateur PI choisit la demande de froid ou de chaud, le ventilateur suit. En AUTO, l'unite change de sens a 1,5 degre d'ecart.
         void think() {
             if (!has(F_PROBE)) probe += (roomTemp() - probe) * 0.5;
             double target = 0;
@@ -302,7 +315,10 @@ public final class UraniumClimate {
                     demand = 0.5;
                     cooling = true;
                 } else {
-                    double err = probe - setpoint - (mode == AUTO ? 0.5 : 0);
+                    double gap = probe - setpoint;
+                    boolean warm = mode == HEAT || mode == AUTO && (heating ? gap < 1.5 : gap < -1.5);
+                    if (warm != heating) { heating = warm; cooling = false; integral = 0; }
+                    double err = heating ? -gap : gap;
                     if (cooling ? err < -0.8 : err > 0.3) cooling = !cooling;
                     integral = cooling ? clamp(integral + 0.012 * err, -0.3, 0.7) : 0;
                     demand = cooling ? clamp(0.3 + 0.3 * err + integral, 0.08, 1) : 0;
@@ -317,9 +333,13 @@ public final class UraniumClimate {
 
     static final class Outdoor extends Device {
         double fanSpeed, ambient = 20, owed;
+        final double size; // 1 : groupe simple, PLANT_SIZE : centrale en plusieurs blocs
         Circuit circuit;
 
-        Outdoor(BlockPos p, BlockState s) { super(p, s); }
+        Outdoor(BlockPos p, BlockState s) { super(p, s); size = UraniumReactor.path(s).equals(PLANT) ? PLANT_SIZE : 1; }
+
+        /** D'ou vient l'electricite : le groupe lui-meme, ou les ports de la centrale. */
+        List<BlockPos> supply(ServerLevel l) { return size == 1 ? List.of(pos) : UraniumMultiblocks.machine(l, pos).ports; }
     }
 
     // ===================================================================== circuit frigorifique : groupes exterieurs + liaisons + unites interieures
@@ -328,7 +348,7 @@ public final class UraniumClimate {
         final List<Outdoor> outdoors = new ArrayList<>();
         final List<Indoor> indoors = new ArrayList<>();
         int pipes;
-        boolean powered;
+        boolean powered, reverse; // reverse : pompe a chaleur, le circuit tourne a l'envers
         int limit; // 1 : pressostat haute pression, 2 : basse pression (batterie qui givre)
         double speed, te = 18, tc = 22, flow, cool, compressorKw, outFanKw, inFanKw, heat, ambient = 20, rest;
         UraniumClimateR32.Cycle cycle = UraniumClimateR32.cycle(18, 22, 6, 4, 0.7);
@@ -338,49 +358,56 @@ public final class UraniumClimate {
         double totalKw() { return compressorKw + outFanKw + inFanKw; }
 
         void step(Site site) {
-            double demand = 0, uae = 0, tr = 0, w = 0;
+            double demand = 0, uae = 0, tr = 0, w = 0, cold = 0, warm = 0;
             inFanKw = 0;
             for (Indoor u : indoors) {
                 u.think();
-                double d = u.seenDemand();
+                if (u.heating) warm += u.seenDemand() * u.size; else cold += u.seenDemand() * u.size;
+            }
+            // la vanne d'inversion : le sens le plus demande gagne, et ne change que compresseur a l'arret
+            boolean want = warm > cold * (reverse ? 0.7 : 1.4), turning = cold + warm > 0 && want != reverse;
+            if (turning && speed == 0) { reverse = want; turning = false; double x = te; te = tc; tc = x; }
+            for (Indoor u : indoors) {
+                double d = u.served() * u.size;
                 demand += d * UNIT_KW;
                 inFanKw += u.fanKw();
                 if (d > 0) {
-                    uae += 1.15 * Math.pow(u.airflow(), 0.65);
+                    uae += u.size * 1.15 * Math.pow(u.airflow(), 0.65);
                     tr += d * u.roomTemp();
                     w += d;
                 }
             }
-            int ok = 0;
-            double uac = 0, charge = 1;
+            double ok = 0, uac = 0, charge = 1;
             ambient = 0;
             for (Outdoor o : outdoors) {
                 o.ambient = site.outside(o.pos);
                 ambient += o.ambient / outdoors.size();
-                if (!o.has(F_COMPRESSOR)) ok++;
+                if (!o.has(F_COMPRESSOR)) ok += o.size;
                 if (o.has(F_LEAK)) charge = Math.min(charge, 0.45);
-                uac += 2.3 * Math.pow(Math.max(0.05, o.fanSpeed), 0.6);
+                uac += o.size * 2.3 * Math.pow(Math.max(0.05, o.fanSpeed), 0.6);
             }
-            double target = !powered || ok == 0 || w == 0 ? 0 : demand / (OUTDOOR_KW * ok);
+            double target = !powered || ok == 0 || w == 0 || turning ? 0 : demand / (OUTDOOR_KW * ok);
             if (target > 0) target = clamp(target / charge, 0.15, 1);
             rest += DT;
             if (speed == 0 && target > 0 && rest < (limit > 0 ? 20 : 6)) target = 0; // delai avant redemarrage du compresseur
-            limit = speed == 0 ? limit : tc > 62 ? 1 : te < -6 ? 2 : 0; // pressostats : le compresseur ralentit, puis s'arrete
+            limit = speed == 0 ? limit : tc > 62 ? 1 : te < (reverse ? -32 : -6) ? 2 : 0; // pressostats : le compresseur ralentit, puis s'arrete
             if (limit > 0 && speed > 0) target = Math.min(target, speed < 0.12 ? 0 : speed - 0.08);
             boolean was = speed > 0;
             speed = target == 0 ? 0 : speed + clamp(target - speed, -0.1, 0.06);
             if (was && speed == 0) rest = 0;
             outFanKw = 0;
             for (Outdoor o : outdoors) {
-                double f = speed > 0 && !o.has(F_FAN) ? clamp(0.3 + (tc - ambient - 8) / 14, 0.3, 1) : 0;
+                double f = speed > 0 && !o.has(F_FAN) ? reverse ? 0.4 + 0.6 * speed : clamp(0.3 + (tc - ambient - 8) / 14, 0.3, 1) : 0;
                 o.fanSpeed += clamp(f - o.fanSpeed, -0.15, 0.15);
                 if (o.fanSpeed < 0.01) o.fanSpeed = 0;
-                if (powered) outFanKw += 0.02 + 0.75 * o.fanSpeed * o.fanSpeed * o.fanSpeed;
+                if (powered) outFanKw += o.size * (0.02 + 0.75 * o.fanSpeed * o.fanSpeed * o.fanSpeed);
             }
             if (speed > 0) {
                 tr /= w;
-                te += 0.35 * (clamp(tr - cool / Math.max(0.02, uae), -20, 25) - te);
-                tc += 0.35 * (clamp(ambient + heat / Math.max(0.05, uac), Math.max(20, te + 5), 70) - tc);
+                // l'evaporateur prend la chaleur, le condenseur la rend : dedans et dehors s'echangent en chauffage
+                double from = reverse ? ambient : tr, to = reverse ? tr : ambient, ue = reverse ? uac : uae, uc = reverse ? uae : uac;
+                te += 0.35 * (clamp(from - cool / Math.max(0.02, ue), reverse ? -36 : -20, 25) - te);
+                tc += 0.35 * (clamp(to + heat / Math.max(0.05, uc), Math.max(20, te + 5), 70) - tc);
                 cycle = UraniumClimateR32.cycle(te, tc, charge < 1 ? 18 : 6, charge < 1 ? 1 : 5, 0.56 + 0.16 * speed);
                 flow = 0.121 * ok * speed * charge * UraniumClimateR32.density(te) / UraniumClimateR32.density(10);
                 cool = Math.max(0, flow * cycle.cooling());
@@ -400,10 +427,11 @@ public final class UraniumClimate {
                 flow = cool = compressorKw = heat = 0;
             }
             double sum = 0;
-            for (Indoor u : indoors) sum += u.seenDemand() * Math.sqrt(u.airflow());
+            for (Indoor u : indoors) sum += u.served() * u.size * Math.sqrt(u.airflow());
             for (Indoor u : indoors) {
-                u.cool = sum == 0 ? 0 : cool * u.seenDemand() * Math.sqrt(u.airflow()) / sum;
-                double s = u.fanSpeed == 0 ? u.roomTemp() : Math.max(Math.min(te + 1, u.roomTemp()), u.roomTemp() - u.cool / (1.05 * u.airflow()));
+                u.cool = sum == 0 ? 0 : (reverse ? -heat : cool) * u.served() * u.size * Math.sqrt(u.airflow()) / sum;
+                double s = u.fanSpeed == 0 ? u.roomTemp() : u.roomTemp() - u.cool / (1.05 * u.airflow() * u.size);
+                s = u.cool < 0 ? Math.min(s, Math.max(tc - 1, u.roomTemp())) : Math.max(s, Math.min(te + 1, u.roomTemp()));
                 u.supply += (s - u.supply) * 0.4;
             }
         }
@@ -411,16 +439,18 @@ public final class UraniumClimate {
         // Paye l'electricite de tout le circuit, a chaque tick, sur les groupes exterieurs (branches aux cables FE du mod).
         void pay(ServerLevel l) {
             if (outdoors.isEmpty()) { powered = false; return; }
-            double fe = Math.max(0.05, totalKw()) * FE_PER_KW / outdoors.size();
+            double all = 0;
+            for (Outdoor o : outdoors) all += o.size;
+            double fe = Math.max(0.05, totalKw()) * FE_PER_KW / all;
             boolean ok = true;
             for (Outdoor o : outdoors) {
-                o.owed += fe;
+                o.owed += fe * o.size;
                 int n = (int) o.owed;
-                if (!powered && energy(l, o.pos) < 60) { ok = false; o.owed = 0; continue; }
-                if (n > 0) {
-                    if (take(l, o.pos, n)) o.owed -= n;
-                    else { ok = false; o.owed = 0; }
-                }
+                List<BlockPos> from = o.supply(l);
+                long has = 0;
+                for (BlockPos p : from) has += energy(l, p);
+                if (has < (powered ? n : 60 * o.size)) { ok = false; o.owed = 0; continue; }
+                for (BlockPos p : from) { int q = (int) Math.min(n, energy(l, p)); if (q > 0 && take(l, p, q)) { n -= q; o.owed -= q; } }
             }
             powered = ok;
         }
@@ -444,6 +474,9 @@ public final class UraniumClimate {
         BlockPos seed;
         LongOpenHashSet cells = new LongOpenHashSet();
         boolean open = true, crafting, scanned, wasClosed;
+        long due; // prochain examen des murs
+        long[] air = {}; // les memes cases que cells, pour en tirer au hasard
+        double warm;     // kW apportes par le chauffage
         int faces, stage, empty, buses; // stage 0 normal, 1 ralenti, 2 coupe
         double temp, ambient = 20, heat, cool, leak, storageKw, rackKw, overload;
         final float[] history = new float[HISTORY];
@@ -460,7 +493,12 @@ public final class UraniumClimate {
             this.temp = temp;
         }
 
-        String name() { return (open ? "Open area " : "Server room ") + id; }
+        String name() { return (open ? "Open area " : racks.isEmpty() && storage.isEmpty() ? "Room " : "Server room ") + id; }
+        /** Fermee, climatisee, et ni trop chaude ni trop froide. */
+        boolean nice() { return !open && temp >= NICE_LOW && temp <= NICE_HIGH && conditioned(); }
+        boolean conditioned() { for (Indoor u : units) if (u.running()) return true; return false; }
+        /** kW a fournir pour tenir la consigne : plus de zero, du froid ; moins de zero, du chaud. */
+        double need() { double s = units.isEmpty() ? 22 : setpoint(); return heat + ua() * (ambient - s); }
         double capacity() { return 40 + cells.size() * 4.8; }          // kJ/K : air + murs + materiel
         double ua() { return UA_WALL * faces + (open ? 0.5 + 0.02 * cells.size() : 0); }
 
@@ -521,6 +559,7 @@ public final class UraniumClimate {
             scanned = true;
             if (!leaks) {
                 cells = seen;
+                air = seen.toLongArray();
                 faces = f;
                 open = false;
                 wasClosed = true;
@@ -544,6 +583,7 @@ public final class UraniumClimate {
         Block b = s.getBlock();
         if (b instanceof DoorBlock) return !s.getValue(DoorBlock.OPEN);
         if (b instanceof TrapDoorBlock) return !s.getValue(TrapDoorBlock.OPEN);
+        if (UraniumStructures.PART != null && s.is(UraniumStructures.PART)) return !UraniumStructures.real(l, p).isAir(); // une grande machine dans un mur le ferme
         if (s.isCollisionShapeFullBlock(l, p)) return true;
         Identifier i = BuiltInRegistries.BLOCK.getKey(b);
         String n = i.getPath();
@@ -569,7 +609,7 @@ public final class UraniumClimate {
         final Map<String, Alert> alerts = new LinkedHashMap<>();
         final Set<BlockPos> paused = new HashSet<>();
         final Saved saved;
-        boolean circuitsDirty = true, randomFaults = true;
+        boolean circuitsDirty = true, randomFaults;
         int nextRoom = 1;
         long clock;
 
@@ -577,7 +617,7 @@ public final class UraniumClimate {
             level = l;
             saved = l.getDataStorage().computeIfAbsent(Saved.TYPE);
             CompoundTag t = saved.raw;
-            randomFaults = t.getBooleanOr("random_faults", true);
+            randomFaults = t.getBooleanOr("breakdowns", false); // 2026-12-29 : eteintes au depart, au choix dans l'onglet ALARMS
             nextRoom = t.getIntOr("next", 1);
             for (var e : t.getListOrEmpty("rooms")) {
                 if (!(e instanceof CompoundTag r)) continue;
@@ -593,7 +633,7 @@ public final class UraniumClimate {
 
         CompoundTag save() {
             CompoundTag t = new CompoundTag();
-            t.putBoolean("random_faults", randomFaults);
+            t.putBoolean("breakdowns", randomFaults);
             t.putInt("next", nextRoom);
             ListTag l = new ListTag();
             for (Room r : rooms) {
@@ -631,6 +671,10 @@ public final class UraniumClimate {
             if (k != Kind.INDOOR && indoors.remove(p) != null || k != Kind.OUTDOOR && outdoors.remove(p) != null) circuitsDirty = true;
             if (k == null) return;
             if (k == Kind.LINE) circuitsDirty = true;
+            if (UraniumReactor.path(s).equals(PLANT) && !UraniumReactor.is(s, "formed")) { // une centrale ne compte qu'une fois complete
+                if (outdoors.remove(p) != null) circuitsDirty = true;
+                return;
+            }
             Device d = device(p);
             if (d != null && d.facing == UraniumStorage.facing(s)) return;
             d = switch (k) {
@@ -696,14 +740,19 @@ public final class UraniumClimate {
                     if (o != null) { o.circuit = c; c.outdoors.add(o); }
                     else if (u != null) { u.circuit = c; c.indoors.add(u); }
                     else c.pipes++;
-                    for (Direction d : Direction.values()) {
-                        BlockPos n = p.relative(d);
-                        if (!seen.contains(n) && level.isLoaded(n) && carriesR32(level, n)) { seen.add(n); q.add(n); }
+                    Set<BlockPos> next = new HashSet<>();
+                    if (o != null && o.size > 1) for (BlockPos x : BlockPos.betweenClosed(p.offset(-6, -3, -6), p.offset(6, 5, 6))) // toutes les pieces de la centrale touchent la ligne
+                        if (level.isLoaded(x) && p.equals(plant(level, x))) for (Direction d : Direction.values()) next.add(x.relative(d).immutable());
+                    for (Direction d : Direction.values()) next.add(p.relative(d));
+                    for (BlockPos n : next) {
+                        BlockPos home = level.isLoaded(n) ? plant(level, n) : null;
+                        if (home != null) n = home; // une piece de centrale vaut son controleur
+                        if (!seen.contains(n) && level.isLoaded(n) && carriesR32(level, n) && (home == null || outdoors.containsKey(n))) { seen.add(n); q.add(n); }
                     }
                 }
                 for (Circuit x : old) if (x.outdoors.stream().anyMatch(a -> a.pos.equals(start))) {
                     c.powered = x.powered; c.speed = x.speed; c.te = x.te; c.tc = x.tc; c.cool = x.cool; c.heat = x.heat;
-                    c.limit = x.limit; c.compressorKw = x.compressorKw; c.inFanKw = x.inFanKw; c.outFanKw = x.outFanKw; c.rest = x.rest;
+                    c.limit = x.limit; c.compressorKw = x.compressorKw; c.inFanKw = x.inFanKw; c.outFanKw = x.outFanKw; c.rest = x.rest; c.reverse = x.reverse;
                 }
                 circuits.add(c);
             }
@@ -741,7 +790,10 @@ public final class UraniumClimate {
 
         void updateRooms() {
             boolean loading = !pendingIn(level).isEmpty();
-            for (Room r : rooms) if (Math.floorMod(clock / STEP + r.id, 4L) == 0) r.scan(level);
+            for (Room r : rooms) if (clock >= r.due) { // une petite salle toutes les 2 s, une tres grande toutes les 10 s
+                r.scan(level);
+                r.due = clock + 40 + r.cells.size() / 100 + r.id % 4 * STEP;
+            }
             for (Rack r : racks.values()) ensureRoom(r.pos, r.facing, false);
             for (Indoor u : indoors.values()) ensureRoom(u.pos, u.facing, false);
             for (BlockPos p : storage) {
@@ -830,27 +882,29 @@ public final class UraniumClimate {
                     b[0] += (r.inlet(p) + 12 * kw - b[0]) * DT / 6;
                 }
                 r.rackKw = 0;
+                for (Rack k : r.racks) k.built = !level.isLoaded(k.pos) || UraniumWorkshops.free(level, k.pos);
                 for (Rack k : r.racks) { k.step(); r.rackKw += k.kw; }
             }
-            for (Rack k : racks.values()) if (k.room == null) k.step();
+            for (Rack k : racks.values()) if (k.room == null) { k.built = !level.isLoaded(k.pos) || UraniumWorkshops.free(level, k.pos); k.step(); }
             for (Circuit c : circuits) c.step(this);
             for (Room r : rooms) {
                 if (!level.isLoaded(r.seed)) continue;
-                r.cool = 0;
+                r.cool = r.warm = 0;
                 double fans = 0;
-                for (Indoor u : r.units) { r.cool += u.circuit == null ? 0 : u.cool; fans += u.fanKw(); }
+                for (Indoor u : r.units) { double q = u.circuit == null ? 0 : u.cool; r.cool += Math.max(0, q); r.warm += Math.max(0, -q); fans += u.fanKw(); }
                 r.heat = r.storageKw + r.rackKw + fans;
-                for (Outdoor o : outdoors.values()) if (o.room == r && !r.open && o.circuit != null) r.heat += o.circuit.heat / o.circuit.outdoors.size();
+                for (Outdoor o : outdoors.values()) if (o.room == r && !r.open && o.circuit != null) r.heat += (o.circuit.reverse ? -o.circuit.cool : o.circuit.heat) / o.circuit.outdoors.size();
                 r.ambient = around(r);
                 r.leak = r.ua() * (r.ambient - r.temp);
                 double k = TIME * DT / r.capacity(), damp = 1 + k * r.ua();
-                r.temp = clamp(r.temp + k * (r.heat + r.leak - r.cool) / damp, -20, 95);
+                r.temp = clamp(r.temp + k * (r.heat + r.leak + r.warm - r.cool) / damp, -20, 95);
                 int st = r.stage == 2 ? r.temp < STOP_END ? 0 : 2 : r.temp >= STOP_AT ? 2 : r.stage == 1 ? r.temp < SLOW_END ? 0 : 1 : r.temp >= SLOW_AT ? 1 : 0;
                 if (st == 2 && r.stage != 2) for (BlockPos p : r.controllers) showController(p, false);
                 r.stage = st;
                 if (clock % HISTORY_TICKS == 0) r.sample();
             }
             faults();
+            comfort();
             findAlerts();
             for (Rack k : racks.values()) status(k.pos, k.hot || k.room != null && k.room.stage == 2 && k.on ? 2 : k.kw > 0 ? 1 : 0);
             for (Indoor u : indoors.values()) status(u.pos, u.faults != 0 ? 2 : u.running() ? 1 : 0);
@@ -880,6 +934,35 @@ public final class UraniumClimate {
             BlockState s = level.getBlockState(p);
             if (s.getBlock().getStateDefinition().getProperty("status") instanceof IntegerProperty i && s.getValue(i) != v)
                 level.setBlock(p, s.setValue(i, v), Block.UPDATE_CLIENTS);
+        }
+
+        // ---- confort : joueurs, cultures (2026-12-29)
+        final Map<UUID, Integer> inside = new HashMap<>();
+
+        Room roomAt(BlockPos p) { for (Room r : rooms) if (!r.open && r.cells.contains(p.asLong())) return r; return null; }
+
+        void comfort() {
+            for (ServerPlayer p : level.players()) {
+                Room r = roomAt(BlockPos.containing(p.getEyePosition()));
+                if (r != null && !r.conditioned()) r = null;
+                int id = r == null ? 0 : r.id, old = inside.getOrDefault(p.getUUID(), 0);
+                if (id != old) {
+                    inside.put(p.getUUID(), id);
+                    if (r != null) p.sendOverlayMessage(Component.literal(String.format(Locale.ROOT, "%s: %.0f °C%s", r.name(), r.temp, r.nice() ? ", comfortable" : r.temp > NICE_HIGH ? ", too warm" : ", too cold")).withStyle(r.nice() ? ChatFormatting.GREEN : r.temp > NICE_HIGH ? ChatFormatting.GOLD : ChatFormatting.AQUA));
+                }
+                if (r != null && r.nice() && clock % 80 == 0 && p.getHealth() < p.getMaxHealth() && p.getFoodData().getFoodLevel() > 6) p.heal(1);
+            }
+            for (Room r : rooms) { // une serre : les plantes d'une salle agreable poussent deux fois plus vite
+                if (!r.nice() || r.air.length == 0 || !level.isLoaded(r.seed)) continue;
+                double tries = r.air.length * STEP * 3 / 4096.0;
+                int n = Math.min(64, (int) tries + (level.getRandom().nextDouble() < tries % 1 ? 1 : 0));
+                for (int i = 0; i < n; i++) {
+                    BlockPos p = BlockPos.of(r.air[level.getRandom().nextInt(r.air.length)]);
+                    if (!level.isLoaded(p)) continue;
+                    BlockState s = level.getBlockState(p);
+                    if (s.isRandomlyTicking() && s.getBlock() instanceof net.minecraft.world.level.block.BonemealableBlock) s.randomTick(level, p, level.getRandom());
+                }
+            }
         }
 
         // ---- pannes
@@ -916,10 +999,10 @@ public final class UraniumClimate {
                 double demand = 0;
                 int active = 0;
                 for (Indoor u : r.units) if (u.running() && u.mode != FAN) { active++; demand += u.demand; }
-                boolean lacking = active > 0 && demand / active > 0.95 && r.temp > r.setpoint() + 2;
+                boolean lacking = active > 0 && demand / active > 0.95 && Math.abs(r.temp - r.setpoint()) > 2;
                 r.overload = lacking ? r.overload + DT : 0;
-                if (r.overload > 30) alert(out, "cap" + r.id, 1, n + ": not enough cooling capacity", r.seed);
-                if (r.open && !r.units.isEmpty()) alert(out, "open" + r.id, 1, n + " is not closed: the cold air escapes", r.seed);
+                if (r.overload > 30) alert(out, "cap" + r.id, 1, n + ": not enough climate power, add units", r.seed);
+                if (r.open && !r.units.isEmpty()) alert(out, "open" + r.id, 1, n + " is not closed: the treated air escapes", r.seed);
             }
             for (Rack k : racks.values()) if (k.hot) alert(out, "rack" + k.pos, 2, "Server rack at " + k.at() + " shut down (" + Math.round(k.temp) + " C)", k.pos);
             for (Indoor u : indoors.values()) {
@@ -948,6 +1031,8 @@ public final class UraniumClimate {
                     c.putInt("f", u.facing.ordinal());
                     c.putFloat("v", (float) u.fanSpeed);
                     c.putBoolean("cold", u.supply < u.roomTemp() - 1.5);
+                    c.putBoolean("warm", u.supply > u.roomTemp() + 1.5);
+                    c.putBoolean("big", u.size > 1);
                     l.add(c);
                 }
                 for (Rack r : racks.values()) if (r.kw > 0.5 && r.pos.distSqr(p.blockPosition()) < 40 * 40) {
@@ -967,6 +1052,8 @@ public final class UraniumClimate {
                     c.putLong("p", o.pos.asLong());
                     c.putInt("f", o.facing.ordinal());
                     c.putFloat("v", (float) o.fanSpeed);
+                    c.putBoolean("cold", o.circuit != null && o.circuit.reverse);
+                    c.putBoolean("big", o.size > 1);
                     l.add(c);
                 }
                 boolean had = AIRFLOW.contains(p.getUUID());
@@ -1084,6 +1171,7 @@ public final class UraniumClimate {
         if (s == null && !relevant(e.getState())) return;
         if (s == null) s = site(l);
         s.track(pos, e.getState());
+        for (Room r : s.rooms) if (r.due > s.clock + 10 && (r.cells.contains(pos.asLong()) || r.touches(pos))) r.due = s.clock + 10; // un mur a change
         boolean near = false;
         for (Direction d : Direction.values()) near |= l.isLoaded(pos.relative(d)) && carriesR32(l, pos.relative(d));
         if (!near && kind(e.getState()) == null) return;
@@ -1113,7 +1201,7 @@ public final class UraniumClimate {
         // Les cables FE du mod ne livrent qu'aux blocs qui declarent une connexion sur leurs faces.
         if (s.clock % 20 == 1) {
             for (BlockPos p : s.racks.keySet()) acceptCables(l, p);
-            for (BlockPos p : s.outdoors.keySet()) acceptCables(l, p);
+            for (Outdoor o : s.outdoors.values()) if (o.size == 1) acceptCables(l, o.pos);
         }
     }
 
@@ -1191,6 +1279,10 @@ public final class UraniumClimate {
         c.putFloat("dem", (float) u.demand);
         c.putFloat("cool", (float) u.cool);
         c.putFloat("fkw", (float) u.fanKw());
+        c.putBoolean("heat", u.heating);
+        c.putBoolean("wait", u.seenDemand() > 0 && u.served() == 0);
+        c.putFloat("kw", (float) (u.size * UNIT_KW));
+        c.putBoolean("nice", u.room != null && u.room.nice());
         c.putInt("circuit", u.circuit == null ? 0 : u.circuit.index);
         c.putBoolean("power", u.circuit != null && u.circuit.powered);
         c.putString("room", u.room == null ? "No room" : u.room.name());
@@ -1234,6 +1326,12 @@ public final class UraniumClimate {
             c.putInt("stage", r.stage);
             c.putFloat("heat", (float) r.heat);
             c.putFloat("cool", (float) r.cool);
+            c.putFloat("warm", (float) r.warm);
+            c.putFloat("need", (float) r.need());
+            double can = 0;
+            for (Indoor u : r.units) can += u.size * UNIT_KW;
+            c.putFloat("can", (float) can);
+            c.putBoolean("nice", r.nice());
             c.putFloat("leak", (float) r.leak);
             c.putFloat("skw", (float) r.storageKw);
             c.putFloat("rkw", (float) r.rackKw);
@@ -1243,8 +1341,7 @@ public final class UraniumClimate {
             ListTag ul = new ListTag();
             for (Indoor u : r.units) {
                 ul.add(unitTag(u));
-                ac += u.fanKw();
-                if (u.circuit != null && u.circuit.cool > 0) ac += (u.circuit.compressorKw + u.circuit.outFanKw) * u.cool / u.circuit.cool;
+                ac += u.acKw();
                 if (u.circuit != null) cs.add(u.circuit);
             }
             c.putFloat("ac", (float) ac);
@@ -1297,6 +1394,7 @@ public final class UraniumClimate {
             k.putInt("i", c.index);
             k.putBoolean("power", c.powered);
             k.putInt("limit", c.limit);
+            k.putBoolean("rev", c.reverse);
             k.putInt("pipes", c.pipes);
             k.putFloat("speed", (float) c.speed);
             k.putFloat("te", (float) c.cycle.te);
@@ -1321,7 +1419,10 @@ public final class UraniumClimate {
                 x.putInt("faults", o.faults);
                 x.putInt("tests", o.tests);
                 x.putFloat("v", (float) o.fanSpeed);
-                x.putLong("fe", energy(site.level, o.pos));
+                long fe = 0;
+                for (BlockPos q : o.supply(site.level)) fe += energy(site.level, q);
+                x.putLong("fe", fe);
+                x.putFloat("kw", (float) (o.size * OUTDOOR_KW));
                 ol.add(x);
             }
             k.put("out", ol);
@@ -1421,7 +1522,7 @@ public final class UraniumClimate {
         switch (op) {
             case POWER -> u.on = !u.on;
             case SETPOINT -> u.setpoint = Math.max(SET_MIN, Math.min(SET_MAX, v));
-            case MODE -> { if (v >= COOL && v <= FAN) { u.mode = v; u.integral = 0; } }
+            case MODE -> { if (v >= COOL && v <= HEAT) { u.mode = v; u.integral = 0; if (v != AUTO) u.heating = v == HEAT; } }
             case FAN_SPEED -> u.fan = Math.floorMod(v, 4);
             default -> {}
         }
@@ -1455,7 +1556,7 @@ public final class UraniumClimate {
         if (e.getHand() != InteractionHand.MAIN_HAND) return;
         BlockPos pos = e.getPos();
         Kind k = kind(e.getLevel().getBlockState(pos));
-        if (k == null || k == Kind.LINE) return;
+        if (k == null || k == Kind.LINE || UraniumReactor.path(e.getLevel().getBlockState(pos)).equals(PLANT)) return; // la centrale : UraniumMultiblocks
         ItemStack held = e.getItemStack();
         String item = UraniumStorage.itemId(held);
         boolean part = item.equals(PART_MOTOR) || item.equals(PART_BOARD) || item.equals(PART_COIL);
@@ -1526,13 +1627,39 @@ public final class UraniumClimate {
         Room r = s.roomOf(e.getPos(), null);
         if (r == null) return;
         double ac = 0;
-        for (Indoor u : r.units) {
-            ac += u.fanKw();
-            if (u.circuit != null && u.circuit.cool > 0) ac += (u.circuit.compressorKw + u.circuit.outFanKw) * u.cool / u.circuit.cool;
-        }
+        for (Indoor u : r.units) ac += u.acKw();
         p.sendSystemMessage(Component.literal(String.format(Locale.ROOT, " Room: %.1f C | heat: %.1f kW | cooling: %.1f kW%s", r.temp, r.heat, r.cool,
                 r.stage == 2 ? " | STOPPED (too hot)" : r.stage == 1 ? " | slowed down (hot)" : "")).withStyle(r.stage > 0 ? ChatFormatting.RED : ChatFormatting.WHITE));
         p.sendSystemMessage(Component.literal(String.format(Locale.ROOT, " Climate: %.1f FE/t | racks: %.1f FE/t", ac * FE_PER_KW, r.rackKw * FE_PER_KW)));
+    }
+
+    // ===================================================================== ce que les autres systemes demandent
+    /** Une machine qui touche une salle agreable va plus vite ; jamais plus lentement ailleurs. */
+    static boolean helps(ServerLevel l, BlockPos p, Direction front) {
+        Site s = SITES.get(l);
+        Room r = s == null ? null : s.roomOf(p, front);
+        return r != null && r.nice();
+    }
+
+    /** L'air d'une salle fermee et climatisee est filtre : la radioactivite de l'air du Wasteland n'y entre pas. */
+    static boolean filtered(ServerPlayer p) {
+        Site s = SITES.get(p.level());
+        Room r = s == null ? null : s.roomAt(BlockPos.containing(p.getEyePosition()));
+        return r != null && r.conditioned();
+    }
+
+    /** Vue de la centrale, depuis n'importe laquelle de ses pieces. */
+    static void openPlant(ServerPlayer p, BlockPos home) { open(p, V_DASHBOARD, home, home, 14, 1); }
+
+    /** Puissance de la centrale, de 0 a 1, pour ses ventilateurs. */
+    static double load(ServerLevel l, BlockPos home) { Site s = SITES.get(l); Outdoor o = s == null ? null : s.outdoors.get(home); return o == null || o.circuit == null ? 0 : o.circuit.speed; }
+
+    /** La structure vient de se fermer ou de s'ouvrir. */
+    static void plantChanged(ServerLevel l, BlockPos home) {
+        Site s = site(l);
+        s.track(home, l.getBlockState(home));
+        s.circuitsDirty = true;
+        for (BlockPos q : BlockPos.betweenClosed(home.offset(-7, -3, -7), home.offset(7, 6, 7))) if (l.isLoaded(q) && kind(l.getBlockState(q)) == Kind.LINE) updateLine(l, q.immutable());
     }
 
     private UraniumClimate() {}

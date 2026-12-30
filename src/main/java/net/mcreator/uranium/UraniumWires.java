@@ -206,7 +206,7 @@ public final class UraniumWires {
         if (!(l.getBlockEntity(p) instanceof UraniumStructures.PartEntity e) || e.home == null) return p;
         if (e.id.equals(UraniumStructures.FISSION)) return e.home;
         UraniumMultiblocks.Kind k = UraniumStructures.kind(e.id);
-        if (k != null && k.plant() && l instanceof ServerLevel s && s.isLoaded(e.home)) { List<BlockPos> ports = UraniumMultiblocks.machine(s, e.home).ports; if (!ports.isEmpty()) return ports.getFirst(); }
+        if (k != null && k.plant() && l instanceof ServerLevel s && s.isLoaded(e.home)) { List<BlockPos> ports = UraniumMultiblocks.machine(s, e.home).ports; if (!ports.isEmpty()) return ports.getFirst(); if (k.work()) return e.home; }
         return p;
     }
 

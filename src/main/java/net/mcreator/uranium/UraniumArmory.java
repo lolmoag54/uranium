@@ -153,7 +153,7 @@ public final class UraniumArmory {
     static boolean isBench(Level l, BlockPos p) { return BuiltInRegistries.BLOCK.getKey(l.getBlockState(p).getBlock()).equals(Identifier.fromNamespaceAndPath(MODID, BENCH)); }
 
     static boolean near(Player p) {
-        for (BlockPos q : BlockPos.betweenClosed(p.blockPosition().offset(-5, -4, -5), p.blockPosition().offset(5, 4, 5))) if (isBench(p.level(), q)) return true;
+        for (BlockPos q : BlockPos.betweenClosed(p.blockPosition().offset(-5, -4, -5), p.blockPosition().offset(5, 4, 5))) if (isBench(p.level(), q) && (!(p.level() instanceof net.minecraft.server.level.ServerLevel w) || UraniumWorkshops.free(w, q))) return true;
         return false;
     }
 
@@ -182,7 +182,7 @@ public final class UraniumArmory {
     /** Priorite basse : le verrou des machines de l'arbre technologique passe avant. */
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onUse(PlayerInteractEvent.RightClickBlock e) {
-        if (e.getHand() != InteractionHand.MAIN_HAND || e.getEntity().isSecondaryUseActive() || !isBench(e.getLevel(), e.getPos())) return;
+        if (e.isCanceled() || e.getHand() != InteractionHand.MAIN_HAND || e.getEntity().isSecondaryUseActive() || !isBench(e.getLevel(), e.getPos())) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         if (e.getEntity() instanceof ServerPlayer p) PacketDistributor.sendToPlayer(p, new Open());

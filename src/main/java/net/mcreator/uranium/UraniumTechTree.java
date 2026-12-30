@@ -163,7 +163,7 @@ public final class UraniumTechTree {
             add("th_solution", "thoriumsolution", "Purified thorium solution", "Thorium dissolved and purified in the leaching vat.", 4, 4, FLUIDE, SYS_THORIUM, "th_vat");
             add("th_dryer", "precipitationdryer", "Precipitation dryer", "Precipitates and dries the solution into thorium oxide.", 5, 4, MACHINE, SYS_THORIUM, "th_solution");
             add("th_oxide", "thoriumoxide", "Thorium oxide", "ThO2 powder. Smelt it in the metallurgical furnace.", 6, 4, MATIERE, SYS_THORIUM, "th_dryer");
-            add("th_furnace", "metallurgicalfurnace", "Metallurgical furnace", "Refines thorium oxide into ingots, burning coal or charcoal.", 7, 4, MACHINE, SYS_THORIUM, "th_oxide");
+            add("th_furnace", "metallurgicalfurnace", "Metallurgical furnace", "Refines thorium oxide into ingots, burning coal or charcoal. Structure: 2 wide, 2 high, 1 deep.", 7, 4, MACHINE, SYS_THORIUM, "th_oxide");
             add("th_ingot", "thoriumingot", "Thorium ingot", "Stable intermediate metal. Makes the fusion beacon that calls Donar.", 8, 4, METAL, SYS_THORIUM, "th_furnace");
             add("th_block", "thoriumblock", "Block of thorium", "Storage block: 9 thorium ingots.", 9, 3, METAL, SYS_THORIUM, "th_ingot");
             add("ta_helmet", "thorium_armor_helmet", "Thorium helmet", "Three times netherite. Full set: 4 extra hearts.", 9, 5, EQUIPEMENT, SYS_THORIUM, "th_ingot");
@@ -184,11 +184,11 @@ public final class UraniumTechTree {
             
             add("pitch", "penchblende", "Pitchblende", "Radioactive mineral, sometimes found inside uranium ore. The crusher can grind it.", 1, 0, MATIERE, SYS_RADIUM, "gate_plastics");
             add("powder", "powderedfertilizedsoil", "Pitchblende powder", "Ground pitchblende.", 3, 0, MATIERE, SYS_RADIUM, "pitch", "crusher");
-            add("splitter", "splitter", "Mineral separator", "Splits powder into concentrate and rock. Needs FE, heat and water.", 4, 0, MACHINE, SYS_RADIUM, "powder");
+            add("splitter", "splitter", "Mineral separator", "Splits powder into concentrate and rock. Needs FE, heat and water. Structure: 3 wide, 2 high, 1 deep.", 4, 0, MACHINE, SYS_RADIUM, "powder");
             add("conc", "pitchblendeconcentrate", "Pitchblende concentrate", "Concentrated output of the mineral separator.", 5, 0, NUCLEAIRE, SYS_RADIUM, "splitter");
             add("rock", "rochesteril", "Rocky residue", "Mining waste. May still be slightly radioactive.", 5, 1, MATIERE, SYS_RADIUM, "splitter");
 
-            add("closed", "closedindustrialprocessingunit", "Industrial processing unit", "Three jobs, 100 FE per tick: pitchblende concentrate gives radiferous concentrate, sand gives silicon, a validated capsule gives raw radium ore.", 6, 0, MACHINE, SYS_RADIUM, "conc");
+            add("closed", "closedindustrialprocessingunit", "Industrial processing unit", "Three jobs, 100 FE per tick: pitchblende concentrate gives radiferous concentrate, sand gives silicon, a validated capsule gives raw radium ore. Structure: 3 wide, 2 high, 2 deep.", 6, 0, MACHINE, SYS_RADIUM, "conc");
             add("radiferous_conc", "radiferousconcentrate", "Radiferous concentrate", "Pitchblende concentrate refined in the industrial processing unit.", 7, 0, NUCLEAIRE, SYS_RADIUM, "closed");
             add("silicon", "silicon", "Silicon", "Made from sand in the industrial processing unit.", 7, 1, MATIERE, SYS_RADIUM, "closed");
             add("ram", "random_acces_memory", "Random access memory", "Three DRAM chips between steel plates.", 8, 1, MATIERE, SYS_RADIUM, "st_dram");
@@ -197,15 +197,15 @@ public final class UraniumTechTree {
             add("empty_vial", "emptyvial", "Empty vial", "Glass sample vial for chemical handling.", 4, 11, MATIERE, SYS_URANIUM, "thorium_boss");
             add("sterile_vial", "sterilized_water_vial", "Sterilized water vial", "Put a water vial in a furnace with coal (or any fuel): it comes out sterilized after 10 seconds. The brewing stand needs it, a plain water vial does not work.", 6, 1, FLUIDE, SYS_RADIUM, "water_vial");
             add("liquified_conc", "liquified_radiferouscencentrate", "Liquified radiferous concentrate", "Brewing stand: a sterilized water vial at the bottom, radiferous concentrate on top.", 7, 2, FLUIDE, SYS_RADIUM, "radiferous_conc", "sterile_vial");
-            add("crystallizer", "crystallizer", "Crystallizer", "Grows crystalline compounds from processed materials.", 6, 2, MACHINE, SYS_RADIUM, "conc", "closed");
+            add("crystallizer", "crystallizer", "Crystallizer", "Grows crystalline compounds from processed materials. Structure: 1 wide, 3 high, 1 deep.", 6, 2, MACHINE, SYS_RADIUM, "conc", "closed");
             add("crystal_base", "crystaliserbase", "Crystallizer base", "Seed base consumed by the crystallizer. Found in the chests of the Wasteland, next to the empty capsules.", 7, 3, MATIERE, SYS_RADIUM, "crystallizer");
             add("radiferous_crystal", "radiferouscrystal", "Radiferous crystal", "Radioactive crystal grown from liquified concentrate.", 8, 2, NUCLEAIRE, SYS_RADIUM, "crystallizer", "liquified_conc", "crystal_base");
 
             // Encapsulation et analyse XRF des capsules
-            add("encapsulating", "encapsulatingunit", "Encapsulating unit", "Seals a radiferous crystal inside an empty capsule. Needs FE.", 9, 2, MACHINE, SYS_RADIUM, "radiferous_crystal");
+            add("encapsulating", "encapsulatingunit", "Encapsulating unit", "Seals a radiferous crystal inside an empty capsule. Needs FE. Structure: 2 wide, 1 high, 1 deep.", 9, 2, MACHINE, SYS_RADIUM, "radiferous_crystal");
             add("empty_capsule", "emptycapsule", "Empty capsule", "Hollow capsule that holds a radiferous crystal.", 9, 3, MATIERE, SYS_RADIUM, "encapsulating");
             add("rdiderous_capsule", "rdiderouscapsule", "Radiferous capsule", "Capsule sealed around a radiferous crystal. Not analysed yet.", 10, 2, NUCLEAIRE, SYS_RADIUM, "encapsulating", "empty_capsule");
-            add("xrf", "xr_fanalyser", "XRF analyser", "Analyses radiferous capsules with X-ray fluorescence. Needs FE.", 11, 2, MACHINE, SYS_RADIUM, "rdiderous_capsule");
+            add("xrf", "xr_fanalyser", "XRF analyser", "Analyses radiferous capsules with X-ray fluorescence. Needs FE. Structure: 1 wide, 2 high, 1 deep.", 11, 2, MACHINE, SYS_RADIUM, "rdiderous_capsule");
             add("valid_capsule", "radiferouscapsuleanalysed", "Validated capsule", "Radiferous capsule that passed the XRF analysis.", 12, 1, NUCLEAIRE, SYS_RADIUM, "xrf");
             add("invalid_capsule", "invalidradiferouscapsule", "Invalid capsule", "Radiferous capsule that failed the XRF analysis.", 12, 3, MATIERE, SYS_RADIUM, "xrf");
 
@@ -216,7 +216,7 @@ public final class UraniumTechTree {
             kill("gate_radium", "orlogar_spawn_egg", "Orlogar", "The Radium Clockmaker, boss of this tier. Set a winding key on the altar of the Stopped Clock, in the Wasteland, and defeat him to unlock the polonium tier. Three forms: the ceiling opens for the last one.", 14, 2, NUCLEAIRE, SYS_RADIUM, "orlogar", "winding_key");
             bonus("minute_hand", "minute_hand", "Orlogar's minute hand", "Dropped by Orlogar, one per player. Right click: stops time around you.", 15, 2, EQUIPEMENT, SYS_RADIUM, "gate_radium");
             bonus("stopped_watch", "stopped_watch", "Stopped watch", "Dropped by Orlogar, one per player. In its relic slot ({relics}), it undoes your death once every 5 minutes.", 14, 4, EQUIPEMENT, SYS_RADIUM, "gate_radium");
-            add("ra_electrolyzer", "radiumelectrolyzer", "Radium electrolyzer", "Input: raw radium ore. Output: 1 radium ingot in 10 seconds, for 120 FE per tick. Electrolysis, the way radium metal was first isolated in 1910. Made in the shaper.", 14, 1, MACHINE, SYS_RADIUM, "pitch_ore");
+            add("ra_electrolyzer", "radiumelectrolyzer", "Radium electrolyzer", "Input: raw radium ore. Output: 1 radium ingot in 10 seconds, for 120 FE per tick. Electrolysis, the way radium metal was first isolated in 1910. Made in the shaper. Structure: 3 wide, 2 high, 1 deep.", 14, 1, MACHINE, SYS_RADIUM, "pitch_ore");
             add("ra_ingot", "radiumingot", "Radium ingot", "Comes out of the radium electrolyzer. Makes the radium armor and tools, and the isolated ingot.", 15, 1, METAL, SYS_RADIUM, "ra_electrolyzer");
             add("ra_isolated", "isolatedradiumingot", "Isolated radium ingot", "Smithing table: a lead ingot, the radium ingot, then another lead ingot.", 16, 1, METAL, SYS_RADIUM, "ra_ingot");
             bonus("ra_helmet", "radium_armor_helmet", "Radium helmet", "3.6 times netherite. Full set: 6 extra hearts, speed, night vision, no radiation.", 16, 3, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
@@ -246,15 +246,18 @@ public final class UraniumTechTree {
             // Autocraft (2026-12-17)
             bonus("st_pattern", "blank_pattern", "Crafting patterns", "Blank patterns hold one crafting recipe once encoded.", 13, 6, MATIERE, SYS_RADIUM, "st_terminal");
             bonus("st_encoder", "pattern_encoder", "Pattern encoder", "Ghost 3x3 grid: press Encode to write the recipe on a blank pattern.", 14, 6, MACHINE, SYS_RADIUM, "st_pattern");
-            bonus("st_assembler", "crafting_assembler", "Crafting assembler", "Holds 9 patterns. Ctrl+click a craftable item in the terminal to autocraft it (sub-crafts included).", 14, 7, MACHINE, SYS_RADIUM, "st_pattern");
+            bonus("st_assembler", "crafting_assembler", "Crafting assembler", "Holds 9 patterns. Ctrl+click a craftable item in the terminal to autocraft it (sub-crafts included). Structure: 2 wide, 2 high, 1 deep.", 14, 7, MACHINE, SYS_RADIUM, "st_pattern");
 
             // Climatisation des salles informatiques (2026-12-23, moteur : UraniumClimate) : branche bonus sous le reseau de stockage.
             bonus("cl_outdoor", "climate_outdoor_unit", "Outdoor condensing unit", "Compressor, condenser and fans of an R32 circuit. Place it outside and feed it FE: it powers the whole circuit.", 10, 8, MACHINE, SYS_RADIUM, "st_controller");
             bonus("cl_line", "refrigerant_line", "Refrigerant line", "Carries R32 between outdoor and indoor units. It can go through walls without opening the room.", 11, 9, MATIERE, SYS_RADIUM, "cl_outdoor");
-            bonus("cl_indoor", "climate_indoor_unit", "Indoor cooling unit", "Cools a closed room to its set point: evaporator, expansion valve, fan and probe. Right click for its remote.", 11, 8, MACHINE, SYS_RADIUM, "cl_outdoor");
+            bonus("cl_indoor", "climate_indoor_unit", "Indoor climate unit", "Cools or heats a closed room to its set point. Between 18 and 26 C you heal, large machines run faster and crops grow faster. Inside: evaporator, expansion valve, fan and probe. Right click for its remote.", 11, 8, MACHINE, SYS_RADIUM, "cl_outdoor");
+            bonus("cl_ceiling", "climate_ceiling_unit", "Ceiling climate unit", "45 kW, as much as three indoor units, for halls and greenhouses. Hangs under the ceiling and blows on four sides.", 13, 10, MACHINE, SYS_RADIUM, "cl_indoor");
+            bonus("cl_scroll", "scroll_compressor", "Scroll compressor", "Four of them inside the climate plant.", 14, 8, ENERGIE, SYS_RADIUM, "cl_outdoor");
+            bonus("cl_plant", "climate_plant_controller", "Climate plant", "5 wide, 4 high, 5 deep. 240 kW of cooling or heating on one R32 circuit, as much as 8 outdoor units.", 14, 10, MACHINE, SYS_RADIUM, "cl_scroll");
             bonus("cl_panel", "climate_panel", "Climate control panel", "Rooms, R32 circuits, power, temperature history and alarms. Also in the storage terminal.", 12, 8, MACHINE, SYS_RADIUM, "cl_indoor");
             bonus("cl_remote", "climate_remote", "Climate remote", "Right click an indoor unit to pair it, then control that unit from 48 blocks away.", 12, 9, EQUIPEMENT, SYS_RADIUM, "cl_indoor");
-            bonus("cl_rack", "server_rack", "Compute rack", "CPU and GPU servers: each one speeds up the autocrafting of its room, up to 3. They get hot: cool the room.", 13, 8, MACHINE, SYS_RADIUM, "cl_indoor");
+            bonus("cl_rack", "server_rack", "Compute rack", "CPU and GPU servers: each one speeds up the autocrafting of its room, up to 3. They get hot: cool the room. Structure: 1 wide, 2 high, 1 deep.", 13, 8, MACHINE, SYS_RADIUM, "cl_indoor");
 
             // Portail Wasteland
             bonus("critical_eye", "critical_eye", "Critical eye", "Right click it in the Wasteland: it looks toward the nearest gate to Ground Zero. In reactor, laboratory and military chests, or crafted.", 2, 6, EQUIPEMENT, SYS_RADIUM, "portal");
@@ -273,7 +276,7 @@ public final class UraniumTechTree {
             add("solar", "solarpanel", "Solar panel", "Begin renewable energy.", 1, 18, ENERGIE, SYS_URANIUM, "thorium_boss", "cp_circuit", "cp_capacitor");
 
             // Traitement Uranium -> Yellowcake -> UF6 (rangées 7..8)
-            add("crusher", "crusher", "Crusher", "Crushes raw uranium ore.", 2, 7, MACHINE, SYS_URANIUM, "raw", "raw_deep");
+            add("crusher", "crusher", "Crusher", "Crushes raw uranium ore. Structure: 1 wide, 2 high, 1 deep.", 2, 7, MACHINE, SYS_URANIUM, "raw", "raw_deep");
             add("crushed", "cruched_rawuranium", "Crushed uranium", "Output of the crusher.", 3, 7, MATIERE, SYS_URANIUM, "crusher");
             add("sulfuric", "sulfuricacid_bucket", "Sulfuric acid", "Corrosive liquid bucket used to treat crushed uranium.", 3, 8, FLUIDE, SYS_URANIUM, "thorium_boss");
             add("yellowcake", "yellowcake", "Yellowcake", "Crushed uranium treated with sulfuric acid.", 4, 7, MATIERE, SYS_URANIUM, "crushed", "sulfuric");
@@ -308,14 +311,14 @@ public final class UraniumTechTree {
             add("waterpump", "waterpump", "Water pump", "Pumps water for cooling.", 2, 16, MACHINE, SYS_URANIUM, "steel");
             add("water_vial", "watervial", "Water vial", "Vial filled with water.", 5, 11, FLUIDE, SYS_URANIUM, "empty_vial", "waterpump");
             // 2026-12-22 : la Faconneuse fabrique toutes les machines ; elle manquait dans l'arbre.
-            add("shaper", "shaper", "Shaper", "5x5 crafting machine: the machines of the mod are made in it. Runs on FE; feed it coal by hand to start.", 2, 4, MACHINE, SYS_METALS, "steel");
+            add("shaper", "shaper", "Shaper", "5x5 crafting machine: the machines of the mod are made in it. Runs on FE; feed it coal by hand to start. Structure: 1 wide, 2 high, 1 deep.", 2, 4, MACHINE, SYS_METALS, "steel");
             add("hammer", "steel_hammer", "Steel hammer", "Used to press pellets.", 3, 3, EQUIPEMENT, SYS_METALS, "steel", "lead");
 
             add("zicron", "zicron", "Zicron", "Raw zirconium.", 2, 17, MATIERE, SYS_URANIUM, "zicron_ore");
             add("zicronium", "zicronium", "Zicronium", "Cladding for fuel rods.", 3, 16, METAL, SYS_URANIUM, "zicron");
 
             // Centrifugeuse, Enrichissement, Réacteur & Déchets (colonnes 6..11)
-            add("centrifuge", "centrifuge", "Centrifuge", "Separates enriched from depleted uranium.", 6, 8, MACHINE, SYS_URANIUM, "hexa", "cable", "cp_control");
+            add("centrifuge", "centrifuge", "Centrifuge", "Separates enriched from depleted uranium. Structure: 2 wide, 2 high, 1 deep.", 6, 8, MACHINE, SYS_URANIUM, "hexa", "cable", "cp_control");
             add("enriched", "enricheduranium", "Enriched uranium", "Fissile uranium.", 7, 9, NUCLEAIRE, SYS_URANIUM, "centrifuge");
             add("depleted", "depleteduranium", "Depleted uranium", "Dense by-product of enrichment.", 7, 6, NUCLEAIRE, SYS_URANIUM, "centrifuge");
 
@@ -371,16 +374,16 @@ public final class UraniumTechTree {
             // La combinaison anti-radiation et le compteur Geiger servent avec UraniumRadiation.java.
             // =========================================================================
             add("pl_oilsand", "oilsand", "Oil sand", "Sand soaked with bitumen, in sand from Y 45 to 100 (beaches, deserts). Dig it with a shovel.", 0, 10, MINERAI, SYS_PLASTICS, "gate_uranium");
-            add("pl_extractor", "hotwaterextractor", "Hot water extractor", "Washes oil sand with hot water: bitumen floats, clean sand comes back. Needs FE.", 1, 8, MACHINE, SYS_PLASTICS, "pl_oilsand", "cable");
+            add("pl_extractor", "hotwaterextractor", "Hot water extractor", "Washes oil sand with hot water: bitumen floats, clean sand comes back. Needs FE. Structure: 3 wide, 2 high, 1 deep.", 1, 8, MACHINE, SYS_PLASTICS, "pl_oilsand", "cable");
             add("pl_bitumen", "bitumen", "Bitumen", "Heavy, sticky crude extracted from oil sand.", 2, 10, MATIERE, SYS_PLASTICS, "pl_extractor");
-            add("pl_column", "distillationcolumn", "Distillation column", "Splits bitumen by boiling point: light naphtha on top, heavy residue at the bottom. Needs FE.", 3, 8, MACHINE, SYS_PLASTICS, "pl_bitumen");
+            add("pl_column", "distillationcolumn", "Distillation column", "Splits bitumen by boiling point: light naphtha on top, heavy residue at the bottom. Needs FE. Structure: 1 wide, 6 high, 1 deep.", 3, 8, MACHINE, SYS_PLASTICS, "pl_bitumen");
             add("pl_naphtha", "naphtha", "Naphtha", "Light petroleum cut, feedstock of the steam cracker.", 4, 10, FLUIDE, SYS_PLASTICS, "pl_column");
             add("pl_residue", "heavyresidue", "Heavy residue", "Bottom of the column. Mixed with gravel and sand it makes asphalt.", 4, 12, MATIERE, SYS_PLASTICS, "pl_column");
             bonus("pl_asphalt", "asphalt", "Asphalt", "Road block: you walk 30% faster on it. 4 residue + 4 gravel + 1 sand = 8.", 5, 12, MATIERE, SYS_PLASTICS, "pl_residue");
-            add("pl_cracker", "steamcracker", "Steam cracker", "Cracks naphtha with steam (a water vial) at about 850 C into ethylene. Needs a lot of FE.", 5, 8, MACHINE, SYS_PLASTICS, "pl_naphtha", "water_vial");
+            add("pl_cracker", "steamcracker", "Steam cracker", "Cracks naphtha with steam (a water vial) at about 850 C into ethylene. Needs a lot of FE. Structure: 3 wide, 3 high, 2 deep.", 5, 8, MACHINE, SYS_PLASTICS, "pl_naphtha", "water_vial");
             add("pl_ethylene", "ethylene", "Ethylene", "C2H4 gas in a canister, the monomer of polyethylene.", 6, 10, FLUIDE, SYS_PLASTICS, "pl_cracker");
             add("pl_catalyst", "polymerizationcatalyst", "Ziegler-Natta catalyst", "Iron ingot + redstone + quartz + coal (shapeless, gives 2).", 7, 12, MATIERE, SYS_PLASTICS, "pl_ethylene");
-            add("pl_reactor", "polymerizationreactor", "Polymerization reactor", "Ethylene + catalyst give 4 polyethylene pellets. Needs FE.", 8, 8, MACHINE, SYS_PLASTICS, "pl_ethylene", "pl_catalyst");
+            add("pl_reactor", "polymerizationreactor", "Polymerization reactor", "Ethylene + catalyst give 4 polyethylene pellets. Needs FE. Structure: 3 wide, 3 high, 3 deep.", 8, 8, MACHINE, SYS_PLASTICS, "pl_ethylene", "pl_catalyst");
             add("pl_pellets", "pepellets", "Polyethylene pellets", "Raw plastic. Melt them in a furnace.", 9, 10, MATIERE, SYS_PLASTICS, "pl_reactor");
             add("pl_sheet", "plasticsheet", "Plastic sheet", "Smelted polyethylene. Makes the hazmat suit, the Geiger counter and the master mold.", 10, 10, MATIERE, SYS_PLASTICS, "pl_pellets");
             bonus("pl_block", "plasticblock", "Plastic block", "Decoration: 4 plastic sheets.", 11, 8, MATIERE, SYS_PLASTICS, "pl_sheet");
@@ -395,7 +398,7 @@ public final class UraniumTechTree {
             bonus("polymer_maul", "polymer_maul", "Bakel's press-maul", "Dropped by Bakel, one per player. Right click: a ring of resin that hits and glues everything around.", 14, 8, EQUIPEMENT, SYS_PLASTICS, "gate_plastics");
             bonus("md_iodine", "iodine_tablets", "Iodine tablets", "Dose -150 at once, and half the radiation for 2 minutes. Made from dried kelp.", 9, 14, EQUIPEMENT, SYS_PLASTICS, "pl_sheet");
             bonus("md_dosimeter", "dosimeter", "Dosimeter", "Works from your inventory: shows your dose on screen and beeps when it gets serious.", 10, 14, EQUIPEMENT, SYS_PLASTICS, "pl_geiger");
-            bonus("md_shower", "decontamination_shower", "Decontamination shower", "Hang it 2 or 3 blocks above the floor and pipe water into it: it washes 20 dose per second.", 8, 14, FLUIDE, SYS_PLASTICS, "pl_sheet");
+            bonus("md_shower", "decontamination_shower", "Decontamination shower", "A casing on the floor, two empty blocks, and the head on top. Pipe water into it: it washes 20 dose per second. Structure: 1 wide, 4 high, 1 deep.", 8, 14, FLUIDE, SYS_PLASTICS, "pl_sheet");
 
             // =========================================================================
             // SYSTEME POLONIUM (ticket UM-7, 2026-12-13) : colonnes locales 0..12, entre Radium et Plutonium.
@@ -405,14 +408,14 @@ public final class UraniumTechTree {
             add("po_ore", "rawbismuth", "Bismuthinite ore", "Overworld ore (Bi2S3), stone and deepslate from Y -48 to 40. Drops raw bismuth. Iron pickaxe.", 0, 4, MINERAI, SYS_POLONIUM, "gate_radium");
             add("po_bismuth", "bismuthingot", "Bismuth ingot", "Smelt raw bismuth in a furnace. Bismuth 209 is the starting material of polonium.", 1, 4, METAL, SYS_POLONIUM, "po_ore");
             add("po_target", "bismuthtarget", "Bismuth target", "4 bismuth ingots sealed in 5 steel (crafting, gives 2). Ready to be irradiated.", 2, 4, NUCLEAIRE, SYS_POLONIUM, "po_bismuth", "steel");
-            add("po_channel", "irradiationchannel", "Irradiation channel", "Place it against a running reactor: its neutrons turn Bi-209 into Bi-210, which decays into Po-210. No FE.", 3, 2, MACHINE, SYS_POLONIUM, "po_target", "reactor");
+            add("po_channel", "irradiationchannel", "Irradiation channel", "Place it against a running reactor: its neutrons turn Bi-209 into Bi-210, which decays into Po-210. No FE. Structure: 1 wide, 1 high, 3 deep.", 3, 2, MACHINE, SYS_POLONIUM, "po_target", "reactor");
             add("po_irradiated", "irradiatedtarget", "Irradiated target", "Bismuth target holding a trace of polonium 210.", 4, 4, NUCLEAIRE, SYS_POLONIUM, "po_channel");
             add("nitric", "nitricacid", "Nitric acid", "Dissolves irradiated targets here, and spent fuel later (PUREX).", 4, 6, FLUIDE, SYS_POLONIUM, "gate_radium");
-            add("po_dissolver", "poloniumdissolver", "Target dissolver", "Dissolves the irradiated target in nitric acid. Needs FE.", 5, 2, MACHINE, SYS_POLONIUM, "po_irradiated", "nitric");
+            add("po_dissolver", "poloniumdissolver", "Target dissolver", "Dissolves the irradiated target in nitric acid. Needs FE. Structure: 1 wide, 2 high, 2 deep.", 5, 2, MACHINE, SYS_POLONIUM, "po_irradiated", "nitric");
             add("po_nitrate", "poloniumnitrate", "Bismuth-polonium nitrate", "Bismuth and polonium dissolved together.", 6, 4, FLUIDE, SYS_POLONIUM, "po_dissolver");
-            add("po_cell", "depositioncell", "Deposition cell", "Polonium plates itself onto a copper ingot from the solution (spontaneous deposition). Needs FE.", 7, 2, MACHINE, SYS_POLONIUM, "po_nitrate");
+            add("po_cell", "depositioncell", "Deposition cell", "Polonium plates itself onto a copper ingot from the solution (spontaneous deposition). Needs FE. Structure: 2 wide, 2 high, 1 deep.", 7, 2, MACHINE, SYS_POLONIUM, "po_nitrate");
             add("po_plated", "poloniumplatedcopper", "Polonium-plated copper", "Copper ingot covered with a thin polonium film.", 8, 4, MATIERE, SYS_POLONIUM, "po_cell");
-            add("po_furnace", "sublimationfurnace", "Vacuum sublimation furnace", "Heats the plated copper under vacuum: polonium evaporates and condenses as metal. The copper comes back.", 9, 2, MACHINE, SYS_POLONIUM, "po_plated");
+            add("po_furnace", "sublimationfurnace", "Vacuum sublimation furnace", "Heats the plated copper under vacuum: polonium evaporates and condenses as metal. The copper comes back. Structure: 1 wide, 3 high, 1 deep.", 9, 2, MACHINE, SYS_POLONIUM, "po_plated");
             add("po_ingot", "poloniumingot", "Polonium ingot", "Po-210 metal, warm and glowing from its own alpha decay. Makes the masked invitation that calls Vesper.", 10, 4, METAL, SYS_POLONIUM, "po_furnace");
             add("po_block", "poloniumblock", "Block of polonium", "Storage block: 9 polonium ingots.", 11, 2, METAL, SYS_POLONIUM, "po_ingot");
             add("pa_helmet", "polonium_armor_helmet", "Polonium helmet", "Four times netherite. Full set: 8 extra hearts, speed, resistance, no radiation.", 11, 3, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
@@ -433,29 +436,29 @@ public final class UraniumTechTree {
             // =========================================================================
             // 5. SYSTÈME PLUTONIUM (colonnes 12..23, rangées 7..14)
             // =========================================================================
-            add("cooling_pool", "coolingpool", "Cooling pool", "Cools spent fuel rods in water.", 12, 8, MACHINE, SYS_PLUTONIUM, "spent", "vesper");
+            add("cooling_pool", "coolingpool", "Cooling pool", "Cools spent fuel rods in water. Structure: 3 wide, 2 high, 4 deep.", 12, 8, MACHINE, SYS_PLUTONIUM, "spent", "vesper");
             add("cooled", "cooledspentfuelrod", "Cooled spent fuel rod", "Left to decay in a cooling pool.", 13, 8, NUCLEAIRE, SYS_PLUTONIUM, "cooling_pool");
 
             add("tbp", "tbpsolvent", "TBP solvent", "Tributyl phosphate in kerosene. Separates uranium, plutonium and waste.", 12, 11, FLUIDE, SYS_PLUTONIUM, "spent", "vesper");
             add("oxalic", "oxalicacid", "Oxalic acid", "Precipitates plutonium as oxalate.", 12, 12, FLUIDE, SYS_PLUTONIUM, "spent", "vesper");
 
-            add("reprocessing", "reprocessingplant", "Reprocessing plant", "PUREX: rod + nitric acid + TBP give plutonium, uranium and waste.", 14, 10, MACHINE, SYS_PLUTONIUM, "cooled", "nitric", "tbp");
+            add("reprocessing", "reprocessingplant", "Reprocessing plant", "PUREX: rod + nitric acid + TBP give plutonium, uranium and waste. Structure: 5 wide, 3 high, 4 deep.", 14, 10, MACHINE, SYS_PLUTONIUM, "cooled", "nitric", "tbp");
             add("nitrate", "plutoniumnitrate", "Plutonium nitrate", "Raw plutonium solution from the PUREX process. It still holds traces of fission products: purify it.", 15, 11, NUCLEAIRE, SYS_PLUTONIUM, "reprocessing");
             add("waste", "fissionwaste", "Fission waste", "Highly radioactive.", 15, 9, NUCLEAIRE, SYS_PLUTONIUM, "reprocessing");
-            bonus("vitrifier", "vitrifier", "Vitrifier", "Melts fission waste into glass. Glass waste is ten times weaker and never wears a cask out. Needs FE.", 16, 8, MACHINE, SYS_PLUTONIUM, "waste");
+            bonus("vitrifier", "vitrifier", "Vitrifier", "Melts fission waste into glass. Glass waste is ten times weaker and never wears a cask out. Needs FE. Structure: 3 wide, 2 high, 2 deep.", 16, 8, MACHINE, SYS_PLUTONIUM, "waste");
             bonus("vitrified", "vitrified_waste", "Vitrified waste", "Waste locked in glass: the real way to store it for good.", 17, 8, NUCLEAIRE, SYS_PLUTONIUM, "vitrifier");
 
             // 2026-12-23 : purification, fabrication du MOX et lingot (chaine complete demandee par Paul)
-            add("pu_purifier", "plutoniumpurifier", "Plutonium purifier", "Removes the last fission products from the plutonium nitrate. Needs FE.", 16, 11, MACHINE, SYS_PLUTONIUM, "nitrate");
+            add("pu_purifier", "plutoniumpurifier", "Plutonium purifier", "Removes the last fission products from the plutonium nitrate. Needs FE. Structure: 2 wide, 3 high, 1 deep.", 16, 11, MACHINE, SYS_PLUTONIUM, "nitrate");
             add("pu_purified", "purifiedplutonium", "Purified plutonium compound", "Clean plutonium, ready for the calcination furnace.", 17, 11, NUCLEAIRE, SYS_PLUTONIUM, "pu_purifier");
-            add("calcination", "calcinationfurnace", "Calcination furnace", "Calcines the purified plutonium compound with oxalic acid.", 18, 11, MACHINE, SYS_PLUTONIUM, "pu_purified", "oxalic");
+            add("calcination", "calcinationfurnace", "Calcination furnace", "Calcines the purified plutonium compound with oxalic acid. Structure: 2 wide, 2 high, 2 deep.", 18, 11, MACHINE, SYS_PLUTONIUM, "pu_purified", "oxalic");
             add("dioxide", "plutoniumdioxide", "Plutonium dioxide", "PuO2 powder. For MOX fuel, cores and the endgame component.", 19, 11, NUCLEAIRE, SYS_PLUTONIUM, "calcination");
             add("uo2", "uraniumdioxide", "Uranium dioxide", "UO2 powder. Smelt the depleted uranium that the reprocessing plant gives back.", 19, 13, NUCLEAIRE, SYS_PLUTONIUM, "po_ingot", "depleted");
-            add("mox_fab", "moxfabricator", "MOX fabricator", "Blends plutonium dioxide and uranium dioxide into mixed oxide pellets. Needs FE.", 20, 13, MACHINE, SYS_PLUTONIUM, "dioxide", "uo2");
+            add("mox_fab", "moxfabricator", "MOX fabricator", "Blends plutonium dioxide and uranium dioxide into mixed oxide pellets. Needs FE. Structure: 3 wide, 1 high, 2 deep.", 20, 13, MACHINE, SYS_PLUTONIUM, "dioxide", "uo2");
             add("mox_pellet", "moxpellet", "MOX pellet", "Mixed oxide fuel: PuO2 + UO2.", 21, 13, NUCLEAIRE, SYS_PLUTONIUM, "mox_fab");
             add("mox", "moxfuelrod", "MOX fuel rod", "Recycled reactor fuel: +50% power, runs hotter.", 22, 13, NUCLEAIRE, SYS_PLUTONIUM, "mox_pellet", "fuelrod");
             add("pu_component", "plutoniumcomponent", "Endgame plutonium component", "Plutonium dioxide, polonium, thorium and steel plates in one part.", 20, 7, NUCLEAIRE, SYS_PLUTONIUM, "dioxide", "po_ingot");
-            add("pu_foundry", "plutoniumfoundry", "Plutonium foundry", "Forges the endgame component into a plutonium-239 ingot, heated with blaze powder. Needs a lot of FE.", 21, 7, MACHINE, SYS_PLUTONIUM, "pu_component");
+            add("pu_foundry", "plutoniumfoundry", "Plutonium foundry", "Forges the endgame component into a plutonium-239 ingot, heated with blaze powder. Needs a lot of FE. Structure: 3 wide, 3 high, 3 deep.", 21, 7, MACHINE, SYS_PLUTONIUM, "pu_component");
             add("pu_ingot", "plutoniumingot", "Plutonium-239 ingot", "The last metal of the tech tree. It makes the strongest armor and tools you can craft.", 22, 7, METAL, SYS_PLUTONIUM, "pu_foundry");
             bonus("pu_block", "plutoniumblock", "Block of plutonium", "Storage block: 9 plutonium ingots. Very radioactive.", 23, 7, METAL, SYS_PLUTONIUM, "pu_ingot");
             // 2026-12-26 : equipement en plutonium (tools/atelier/plutonium.js), dernier palier avant les armes de boss
@@ -522,6 +525,7 @@ public final class UraniumTechTree {
             process("po_ingot", "po_furnace", 1, "About 10 seconds, 320 FE/t (64 000 FE). Gives the copper ingot back.", ing("poloniumplatedcopper", 1));
             addManual("pl_oilsand", new Recipe("Digging", "minecraft:iron_shovel", List.of(ing("oilsand", 1)), 1, 0,
                     "Oil sand: patches in sand from Y 45 to 100. Any shovel.", 0, 0, List.of()));
+            addManual("oi_crude", new Recipe("Pumping", "oil_pump_controller", List.of(ing("minecraft:bucket", 1)), 1, "Pumpjack on an oil field: one bucket every 2.5 seconds, 80 FE/t. A pool on the surface works too, with a bucket."));
             process("pl_bitumen", "pl_extractor", 1, "About 10 seconds, 40 FE/t. Gives the sand back.", ing("oilsand", 1));
             process("pl_naphtha", "pl_column", 1, "About 15 seconds, 60 FE/t. Also gives heavy residue.", ing("bitumen", 1));
             process("pl_residue", "pl_column", 1, "Bottom product of the distillation (with naphtha).", ing("bitumen", 1));
@@ -537,7 +541,7 @@ public final class UraniumTechTree {
             addManual("uo2", new Recipe("Furnace", "minecraft:furnace", List.of(ing("depleteduranium", 1)), 1, "Smelt depleted uranium (10 seconds)."));
             process("mox_pellet", "mox_fab", 2, "About 15 seconds, 480 FE/t (144 000 FE). Gives 2 pellets.", ing("plutoniumdioxide", 1), ing("uraniumdioxide", 1));
             for (String[] f : new String[][]{{"coal", "Lasts 40 seconds (32,000 FE)."}, {"charcoal", "Lasts 40 seconds (32,000 FE)."}, {"coal_block", "Lasts 400 seconds (320,000 FE)."}}) FUELS.computeIfAbsent("en_coal", k -> new ArrayList<>()).add(new String[]{"minecraft:" + f[0], f[1]});
-            for (String[] f : new String[][]{{"bitumen", "24,000 FE."}, {"heavyresidue", "40,000 FE."}, {"naphtha", "48,000 FE."}}) FUELS.computeIfAbsent("en_oil", k -> new ArrayList<>()).add(f);
+            for (String[] f : new String[][]{{"bitumen", "24,000 FE."}, {"heavyresidue", "40,000 FE."}, {"naphtha", "48,000 FE."}, {"crude_oil_bucket", "24,000 FE."}}) FUELS.computeIfAbsent("en_oil", k -> new ArrayList<>()).add(f);
             FUELS.computeIfAbsent("fu_controller", k -> new ArrayList<>()).add(new String[]{"plutoniumingot", "One minute, 14.4 million FE."});
             process("pu_ingot", "pu_foundry", 1, "About 15 seconds, 640 FE/t (192 000 FE).", ing("plutoniumcomponent", 1), ing("minecraft:blaze_powder", 1));
             process("vitrified", "vitrifier", 1, "About 10 seconds, 240 FE/t.", ing("fissionwaste", 1), ing("minecraft:glass", 1));
@@ -562,7 +566,7 @@ public final class UraniumTechTree {
             // ARMURERIE et GRANDES MACHINES (2026-12-26) : tout est en bonus, rien ne bloque la progression.
             // Chaque arme est dans le systeme de son materiau le plus avance : l'etabli d'armurier refuse ce qui est encore verrouille.
             // =========================================================================
-            bonus("ar_bench", "gunsmith_bench", "Gunsmith bench", "Weapons, ammo, attachments and paint kits are made here, from what you carry. No energy.", 1, 6, MACHINE, SYS_METALS, "steel");
+            bonus("ar_bench", "gunsmith_bench", "Gunsmith bench", "Weapons, ammo, attachments and paint kits are made here, from what you carry. No energy. Structure: 3 wide, 1 high, 1 deep.", 1, 6, MACHINE, SYS_METALS, "steel");
             bonus("ar_pipe", "pipe_rifle", "Scrap pipe rifle", "One round at a time, but cheap: your first weapon.", 2, 6, EQUIPEMENT, SYS_METALS, "ar_bench");
             bonus("ar_762", "ammo_762", "7.62 rounds", "For rifles and machine guns.", 3, 6, EQUIPEMENT, SYS_METALS, "ar_bench");
             bonus("ar_12g", "ammo_12g", "12 gauge shells", "For shotguns and the Lead Slinger.", 3, 7, EQUIPEMENT, SYS_METALS, "ar_bench");
@@ -583,6 +587,9 @@ public final class UraniumTechTree {
             bonus("ar_corium", "corium_launcher", "Corium launcher", "Its shells explode, but never break blocks.", 9, 22, EQUIPEMENT, SYS_URANIUM, "spent");
             bonus("ar_shell", "corium_shell", "Corium shell", "Made with corium crust from the badlands.", 10, 22, EQUIPEMENT, SYS_URANIUM, "ar_corium");
             bonus("mb_casing", "industrial_casing", "Industrial casing", "Shell of the large machines. Turbine glass works in its place.", 0, 21, METAL, SYS_URANIUM, "raw");
+            bonus("mb_vessel", "process_vessel", "Process vessel", "Glass-lined tank with a stirrer. The heart of most chemical machines.", 5, 21, METAL, SYS_URANIUM, "mb_casing");
+            bonus("mb_heater", "heating_core", "Heating core", "Coils that glow red. The heart of every furnace.", 5, 22, METAL, SYS_URANIUM, "mb_casing");
+            bonus("mb_glove", "glovebox_core", "Glovebox", "Sealed box with gloves, for what must not be touched.", 4, 21, METAL, SYS_URANIUM, "mb_casing");
             bonus("mb_port", "machine_port", "Machine energy port", "In place of a casing: a wire at 2,400 V on its terminal feeds the machine.", 0, 22, ENERGIE, SYS_URANIUM, "mb_casing");
             bonus("mb_rotor", "cascade_rotor", "Cascade rotor", "Two of them, one on the other, inside the cascade.", 1, 20, ENERGIE, SYS_URANIUM, "mb_casing");
             bonus("mb_cascade", "cascade_controller", "Enrichment cascade", "3 wide, 4 high, 3 deep. Enriches one hexafluoride out of two, against one out of five in a single centrifuge.", 2, 20, MACHINE, SYS_URANIUM, "mb_rotor", "centrifuge");
@@ -593,8 +600,16 @@ public final class UraniumTechTree {
             // 2026-12-29 : les quatre usines
             bonus("mb_drum", "crusher_drum", "Crusher drum", "Five in a line inside the ore plant.", 3, 21, METAL, SYS_URANIUM, "mb_casing");
             bonus("mb_ore", "ore_plant_controller", "Ore processing plant", "5 wide, 3 high, 7 deep. Crushes, washes and sorts 8 ores at a time: 3 ingots for each ore.", 3, 22, MACHINE, SYS_URANIUM, "mb_drum");
+            bonus("mb_pump", "water_pump_controller", "Pumping station", "5 wide, 3 high, 3 deep, against water. Fills every coolant pipe that touches it, up to 400 mB per tick.", 4, 22, MACHINE, SYS_URANIUM, "mb_port", "waterpump");
+            // 2026-12-29 : le petrole
+            bonus("oi_seismic", "seismic_prospector", "Seismic prospector", "Finds oil fields, in the Overworld and in the Wasteland. New land also shows them: a black pool in a ring of oil sand.", 0, 12, EQUIPEMENT, SYS_PLASTICS, "pl_oilsand");
+            bonus("oi_crude", "crude_oil_bucket", "Crude oil", "From a pumpjack, or scooped from a pool. Refineries turn 4 buckets into 20 plastic sheets and 2 jerrycans, oil generators burn it.", 0, 13, FLUIDE, SYS_PLASTICS, "oi_seismic");
+            bonus("oi_drill", "drill_pipe", "Drill pipe", "Two in a column at the back of the pumpjack.", 1, 12, METAL, SYS_PLASTICS, "oi_seismic");
+            bonus("oi_beam", "walking_beam", "Walking beam", "Five in a line on top of the pumpjack.", 1, 13, METAL, SYS_PLASTICS, "oi_seismic");
+            bonus("oi_pump", "oil_pump_controller", "Pumpjack", "3 wide, 5 high, 7 deep, on an oil field. Gives 20 mB of crude oil per tick for 80 FE.", 2, 12, MACHINE, SYS_PLASTICS, "oi_drill", "oi_beam");
+            bonus("oi_pipe", "oil_pipeline", "Oil pipeline", "Carries crude oil to refineries and oil generators. Up to 256 in a line.", 2, 13, METAL, SYS_PLASTICS, "oi_pump");
             bonus("mb_tray", "refinery_tray", "Refinery tray", "Five on top of each other inside the refinery.", 8, 11, METAL, SYS_PLASTICS, "pl_reactor");
-            bonus("mb_refinery", "refinery_controller", "Oil refinery", "5 wide, 7 high, 5 deep. Oil sand or bitumen in, plastic sheets and jerrycans out, in one go.", 9, 11, MACHINE, SYS_PLASTICS, "mb_tray");
+            bonus("mb_refinery", "refinery_controller", "Oil refinery", "5 wide, 7 high, 5 deep. Oil sand, bitumen or crude oil in, plastic sheets and jerrycans out, in one go.", 9, 11, MACHINE, SYS_PLASTICS, "mb_tray");
             bonus("mb_arm", "assembly_arm", "Assembly arm", "Three in a row inside the arms factory.", 8, 12, METAL, SYS_PLASTICS, "pl_sheet");
             bonus("mb_arms", "arms_factory_controller", "Arms factory", "7 wide, 3 high, 5 deep. Makes any recipe of the gunsmith bench by itself, and twice the ammunition.", 9, 12, MACHINE, SYS_PLASTICS, "mb_arm");
             bonus("mb_coil", "accelerator_coil", "Accelerator coil", "24 of them make the ring.", 28, 13, ENERGIE, SYS_PLUTONIUM, "fu_magnet");
@@ -649,7 +664,7 @@ public final class UraniumTechTree {
             bonus("el_meter", "multimeter", "Multimeter", "Tells what is wrong on a line: volts, amperes, losses, overloads.", 1, 10, EQUIPEMENT, SYS_METALS, "en_lv");
             bonus("el_alternator", "alternator", "Alternator", "Flowing water turns it: 15 FE per tick for each block of water that runs against it, 60 at most.", 0, 9, ENERGIE, SYS_METALS, "en_lv");
             add("en_coal", "coal_generator", "Coal generator", "40 FE per tick. Coal lasts 40 seconds, a coal block almost 7 minutes. Enough to run a shaper.", 3, 9, ENERGIE, SYS_METALS, "lead", "en_lv");
-            add("en_oil", "oil_generator", "Oil generator", "160 FE per tick. Bitumen, heavy residue and naphtha give more than they cost to refine.", 16, 2, ENERGIE, SYS_RADIUM, "ra_ingot", "en_coal");
+            add("en_oil", "oil_generator", "Oil generator", "160 FE per tick. Bitumen, heavy residue and naphtha give more than they cost to refine. Crude oil comes by pipeline or by bucket.", 16, 2, ENERGIE, SYS_RADIUM, "ra_ingot", "en_coal");
             add("ec_shell", "containment_shell", "Containment shell", "Hollow cube around an energy core: 26, 98 or 218 of them.", 23, 15, METAL, SYS_PLUTONIUM, "pu_ingot");
             add("ec_stabilizer", "core_stabilizer", "Core stabilizer", "Four of them, level with the core, one empty block away from the shell.", 23, 16, ENERGIE, SYS_PLUTONIUM, "pu_ingot");
             add("ec_core", "energy_core", "Energy core", "200 million, 2 billion or 20 billion FE, by size. If the shell opens, it leaks and bites, but breaks nothing.", 24, 15, ENERGIE, SYS_PLUTONIUM, "ec_shell", "ec_stabilizer");
@@ -658,7 +673,7 @@ public final class UraniumTechTree {
             bonus("el_super", "superconducting_wire", "Superconducting wire", "1,000 A over 96 blocks, without any loss.", 26, 16, ENERGIE, SYS_PLUTONIUM, "pu_ingot", "el_hv");
             add("fu_casing", "fusion_casing", "Fusion casing", "Shell of the fusion reactor. Glass, ports and condensers go in its place.", 24, 13, METAL, SYS_PLUTONIUM, "rl_shard");
             add("fu_magnet", "fusion_magnet", "Fusion magnet", "41 of them hold the plasma. Wound with Donar's coils.", 24, 14, ENERGIE, SYS_PLUTONIUM, "rl_shard", "rl_coil");
-            add("fu_controller", "fusion_controller", "Fusion reactor", "7 wide, 3 high, 7 deep, corners cut. Burns plutonium ingots and nothing else: 12,000 FE per tick, one ingot a minute. It needs 4 million FE to start, and water in two condensers.", 25, 13, MACHINE, SYS_PLUTONIUM, "fu_casing", "fu_magnet");
+            add("fu_controller", "fusion_controller", "Fusion reactor", "7 wide, 3 high, 7 deep, corners cut. Burns plutonium ingots and nothing else: 12,000 FE per tick, one ingot a minute. It needs 4 million FE to start, and water in its condensers. Between 45 and 75% heat, it gives 15% more.", 25, 13, MACHINE, SYS_PLUTONIUM, "fu_casing", "fu_magnet");
 
             // composants et accessoires qui se fabriquaient sans etre dans l'arbre
             add("cp_plate", "steel_plate", "Steel plate", "Two steel give two plates. Every machine starts here.", 0, 14, METAL, SYS_METALS, "steel");
@@ -676,7 +691,7 @@ public final class UraniumTechTree {
             add("cp_shield", "radiation_shield", "Radiation shield", "Lead plates and reinforced concrete, in layers.", 5, 13, METAL, SYS_URANIUM, "concrete", "cp_lead");
             add("cp_control", "control_unit", "Control unit", "Processors, circuits and a capacitor: the brain of every powered machine.", 4, 17, MATIERE, SYS_URANIUM, "processor", "cp_circuit", "cp_capacitor");
             add("tb_glass", "turbine_glass", "Turbine glass", "Takes the place of a casing, in every large machine.", 10, 16, METAL, SYS_URANIUM, "tb_casing");
-            bonus("teleporter", "teleporteur", "Teleporter", "10,000 FE per trip. Everyone who comes within 16 blocks discovers it.", 7, 5, ENERGIE, SYS_RADIUM, "ram", "cp_control");
+            bonus("teleporter", "teleporteur", "Teleporter", "10,000 FE per trip. Everyone who comes within 16 blocks discovers it. Structure: 3 wide, 3 high, 1 deep.", 7, 5, ENERGIE, SYS_RADIUM, "ram", "cp_control");
             bonus("st_c4k", "item_cell_4k", "4k item cell", "4,096 bytes, 63 types.", 9, 7, MATIERE, SYS_RADIUM, "st_cell");
             bonus("st_c16k", "item_cell_16k", "16k item cell", "16,384 bytes, 63 types.", 9, 8, MATIERE, SYS_RADIUM, "st_c4k");
             bonus("st_c64k", "item_cell_64k", "64k item cell", "65,536 bytes, 63 types.", 9, 9, MATIERE, SYS_RADIUM, "st_c16k");
@@ -2445,7 +2460,7 @@ public final class UraniumTechTree {
 
         private Layout layout() { return LAYOUTS.computeIfAbsent(activeSystem, TechTreeScreen::arrange); }
 
-        private static final List<String> SECTIONS = List.of("Research", "Gear", "Components", "Gunsmithing", "Attachments", "Foundry", "Storage network", "Cooling", "Wasteland loot", "Computers", "Food", "Vehicles", "Firearms");
+        private static final List<String> SECTIONS = List.of("Research", "Gear", "Components", "Gunsmithing", "Attachments", "Large machines", "Storage network", "Climate", "Wasteland loot", "Computers", "Food", "Vehicles", "Firearms");
 
         /** Armures (une rangee par tenue) et outils (armes, pioche, hache, pelle, houe). */
         private static final List<String> PIECES = List.of("helmet", "chestplate", "leggings", "boots"), TOOLS = List.of("sword", "pickaxe", "axe", "shovel", "hoe");
@@ -2467,9 +2482,9 @@ public final class UraniumTechTree {
                 case "ve_" -> "Vehicles";
                 case "pc_" -> "Computers";
                 case "cp_" -> "Components";
-                case "mb_" -> "Foundry";
+                case "mb_" -> "Large machines";
                 case "st_" -> "Storage network";
-                case "cl_" -> "Cooling";
+                case "cl_" -> "Climate";
                 case "mn_" -> "Wasteland loot";
                 case "fd_" -> n.system() == TechTree.SYS_METALS || n.system() == TechTree.SYS_RADIUM ? "Food" : "Research";
                 default -> "Research";
@@ -6194,7 +6209,7 @@ public final class UraniumTechTree {
         private static Scene planScene(UraniumBlueprints.Plan p) {
             Scene s = new Scene();
             int top = p.height();
-            String[] head = { "Layer 1, the floor", top > 3 ? "The walls, layers 2 to " + (top - 1) : "The walls, layer 2", "", "", "The controller", "Layer " + top + ", the roof" };
+            String[] head = { top > 2 ? "Layer 1, the floor" : "Layer 1", top > 3 ? "The walls, layers 2 to " + (top - 1) : "The walls, layer 2", "", "", "The controller", "Layer " + top + (top > 2 ? ", the roof" : "") };
             for (int st = 0; st < 6; st++) {
                 Map<String, Integer> n = new LinkedHashMap<>();
                 List<UraniumBlueprints.Cell> here = new ArrayList<>();
@@ -6274,7 +6289,7 @@ public final class UraniumTechTree {
             String id = whole();
             if (id != null) {
                 UraniumMultiblocks.Kind big = UraniumStructures.kind(id);
-                int cx = m.x(), cy = m.y() + (big != null ? big.mid() : id.equals(UraniumStructures.FISSION) ? 2 : 0), cz = m.z() + (big != null ? big.depth() / 2 : id.equals(UraniumStructures.FISSION) ? 2 : 0);
+                int cx = m.x(), cy = m.y() + (big != null ? big.work() ? 0 : big.mid() : id.equals(UraniumStructures.FISSION) ? 2 : 0), cz = m.z() + (big != null ? big.work() ? 0 : big.depth() / 2 : id.equals(UraniumStructures.FISSION) ? 2 : 0);
                 java.util.Set<UraniumStructures.Cell> keep = new java.util.HashSet<>();
                 for (UraniumBlueprints.Cell c : plan.cells()) if (stays(c)) keep.add(new UraniumStructures.Cell(c.x() - cx, c.y() - cy, c.z() - cz)); else gone.add(net.minecraft.core.BlockPos.asLong(c.x(), c.y() + 1, c.z()));
                 shows.add(new UraniumPonderPip.Show(id, keep, cx, cy + 1, cz, t, grow));

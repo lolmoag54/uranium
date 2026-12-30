@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/process_vessel",
+  "textures": {
+    "all": "uranium:block/process_vessel",
+    "particle": "uranium:block/process_vessel",
+    "0": "uranium:block/process_vessel"
+  }
+}

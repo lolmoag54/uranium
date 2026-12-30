@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/drill_pipe",
+  "textures": {
+    "all": "uranium:block/drill_pipe",
+    "particle": "uranium:block/drill_pipe",
+    "0": "uranium:block/drill_pipe"
+  }
+}

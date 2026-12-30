@@ -81,7 +81,7 @@ public class TeleporteurSystem {
      */
     static boolean hasSufficientEnergy(ServerLevel level, BlockPos pos) {
         EnergyHandler handler = getEnergyHandler(level, pos);
-        return handler != null && handler.getAmountAsInt() >= TELEPORT_ENERGY_COST;
+        return UraniumWorkshops.free(level, pos) && handler != null && handler.getAmountAsInt() >= TELEPORT_ENERGY_COST;
     }
 
     @SubscribeEvent
@@ -243,7 +243,7 @@ public class TeleporteurSystem {
 
     static boolean consumeStoredEnergy(ServerLevel level, BlockPos pos) {
         EnergyHandler handler = getEnergyHandler(level, pos);
-        if (handler == null) return false;
+        if (handler == null || !UraniumWorkshops.free(level, pos)) return false;
         try (Transaction tx = Transaction.openRoot()) {
             if (handler.getAmountAsInt() < TELEPORT_ENERGY_COST) return false;
             int extracted = handler.extract(TELEPORT_ENERGY_COST, tx);
@@ -414,6 +414,10 @@ class TeleporteurNetwork {
         if (!TeleporteurSystem.isTeleporteurBlock(targetLevel.getBlockState(pos))) {
             purge(dimKey, pos);
             refuse(player, "This teleporter no longer exists");
+            return;
+        }
+        if (!UraniumWorkshops.free(targetLevel, pos)) {
+            refuse(player, "The frame of this teleporter is not complete");
             return;
         }
         boolean fromSource = sourcePos != null && !sourcePos.equals(pos) && near(player, cur.dimension(), sourcePos) && findByPos(cur, sourcePos) != null

@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/oil_pipeline",
+  "textures": {
+    "all": "uranium:block/oil_pipeline",
+    "particle": "uranium:block/oil_pipeline",
+    "0": "uranium:block/oil_pipeline"
+  }
+}

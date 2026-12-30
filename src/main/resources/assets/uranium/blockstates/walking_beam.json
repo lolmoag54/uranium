@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "uranium:block/walking_beam"
+    },
+    "facing=east": {
+      "model": "uranium:block/walking_beam",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "uranium:block/walking_beam",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "uranium:block/walking_beam",
+      "y": 270
+    }
+  }
+}

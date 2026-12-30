@@ -48,7 +48,7 @@ public final class UraniumFactory {
 
     /** Raffinerie : quatre de « in », et un catalyseur s'il y en a un. */
     record Oil(String in, int plastic, int fuel, int residue) {}
-    static final List<Oil> OILS = List.of(new Oil("uranium:oilsand", 16, 1, 3), new Oil("uranium:bitumen", 16, 1, 3));
+    static final List<Oil> OILS = List.of(new Oil("uranium:oilsand", 16, 1, 3), new Oil("uranium:bitumen", 16, 1, 3), new Oil(UraniumOil.CRUDE, 20, 2, 2)); // le brut vient de la cuve (UraniumOil.CYCLE par cycle)
     static final String CATALYST = "uranium:polymerizationcatalyst";
 
     /** Accelerateur : n de « in » (et m de « add ») -> count de « out », en « ticks » a BEAM_FE par tick. */
@@ -112,13 +112,14 @@ public final class UraniumFactory {
                 fe = ORE_FE; ticks = ORE_TICKS;
             }
             case REFINERY -> {
-                int j = 0;
-                while (j < OILS.size() && count(inv, n, OILS.get(j).in) < 4) j++;
+                int j = 0, crude = d.getIntOr("oil", 0);
+                for (int i = 0; i < n; i++) if (UraniumArmory.matches(inv.getItem(i), UraniumOil.CRUDE) && crude + 1000 <= UraniumOil.TANK) { crude += 1000; d.putInt("oil", crude); inv.setItem(i, of("minecraft:bucket", 1)); } // un seau se vide dans la cuve
+                while (j < OILS.size() && (OILS.get(j).in.equals(UraniumOil.CRUDE) ? crude < UraniumOil.CYCLE : count(inv, n, OILS.get(j).in) < 4)) j++;
                 if (j == OILS.size()) return false;
                 Oil o = OILS.get(j);
                 boolean more = count(inv, n, CATALYST) > 0;
                 if (!give(inv, n, z, false, oil(o, more))) return false;
-                take(inv, n, o.in, 4);
+                if (o.in.equals(UraniumOil.CRUDE)) d.putInt("oil", crude - UraniumOil.CYCLE); else take(inv, n, o.in, 4);
                 if (more) take(inv, n, CATALYST, 1);
                 out = j; times = more ? 2 : 1; fe = OIL_FE; ticks = OIL_TICKS;
             }
@@ -179,7 +180,7 @@ public final class UraniumFactory {
 
     // ================================================================== bruits et particules ; le mouvement est dans UraniumStructures
     static void effects(ServerLevel l, BlockPos c, Direction f, UraniumMultiblocks.Kind k, long now) {
-        BlockPos o = UraniumReactor.part(c, f, k.depth() / 2, 0, k.mid());
+        BlockPos o = k.origin(c, f);
         Vec3 m = Vec3.atCenterOf(o);
         switch (k) {
             case ORE -> {
@@ -240,8 +241,10 @@ public final class UraniumFactory {
         return "Click: show or hide the list.\n" + switch (k) {
             case ACCELERATOR -> "1. Link its energy port with high voltage wire: it draws 20,000 FE/t at 2,400 V, about 84 A.\n2. Put the matter in the left slots.\n3. The beam starts by itself. If the power drops, it waits and loses nothing.";
             case ORE -> "Ores in the left slots, 300 FE/t at 2,400 V. Hoppers work on any side.";
-            case REFINERY -> "Oil sand or bitumen on the left, a catalyst if you have one. 400 FE/t at 2,400 V.";
-            case FUSION -> "1. Plutonium ingots in the slot.\n2. 4,000,000 FE at 2,400 V on the energy port to light it.\n3. Water: a coolant pipe or a pump against any side, or a water bucket in hand and right-click. Two condensers with water keep it cold for good.\n4. High voltage wire on the power port.";
+            case REFINERY -> "Oil sand or bitumen on the left, a catalyst if you have one. 400 FE/t at 2,400 V.\nCrude oil: an oil pipeline from a pumpjack against any side, or a bucket in hand and right-click. 4,000 mB make one batch.";
+            case FUSION -> "1. Plutonium ingots in the fuel slot.\n2. 4,000,000 FE at 2,400 V on the energy port to light it.\n3. Water: a coolant pipe against any side, or a water bucket in hand and right-click.\n4. Keep the heat in the green, 45 to 75%: 15% more power. The AUTO valve does it alone.\n5. High voltage wire on the power port.";
+            case WATER -> "1. Build it against water: 8 source blocks touching it give 400 mB/t.\n2. 60 FE/t at 2,400 V on the energy port.\n3. Coolant pipes against any side.";
+            case OIL -> "1. Find a field with a seismic prospector.\n2. The drill pipe must stand within 14 blocks of its center.\n3. 80 FE/t at 2,400 V on the energy port.\n4. Oil pipelines against any side, up to a refinery or an oil generator.";
             case VAULT -> "Spent fuel and waste give a weak, steady current. High voltage wire on the power port.";
             default -> "Ingredients on the left, 2,400 V on the energy port.";
         };

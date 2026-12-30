@@ -142,7 +142,7 @@ public final class UraniumRadiation {
         Level level = sp.level();
         double raw = inventoryRate(sp);
         if (reactorNearby(level, sp.blockPosition())) raw += REACTOR_NEARBY;
-        if (level.dimension().toString().contains("radioactivewasteland")) raw += WASTELAND;
+        if (level.dimension().toString().contains("radioactivewasteland") && !UraniumClimate.filtered(sp)) raw += WASTELAND; // l'air d'une salle climatisee est filtre
         raw += UraniumEnchantments.contamination(sp);
         raw += UraniumMeltdown.radiation((net.minecraft.server.level.ServerLevel) level, sp.blockPosition()); // retombees
         raw += UraniumNuclear.storage((net.minecraft.server.level.ServerLevel) level, sp.blockPosition());    // dechets mal ranges

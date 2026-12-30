@@ -26,6 +26,19 @@ import java.util.function.Function;
 @EventBusSubscriber
 public class UraniumModItems {
 	public static final DeferredRegister.Items REGISTRY = DeferredRegister.createItems(UraniumMod.MODID);
+	public static final DeferredItem<Item> CLIMATE_CEILING_UNIT;
+	public static final DeferredItem<Item> CLIMATE_PLANT_CONTROLLER;
+	public static final DeferredItem<Item> SCROLL_COMPRESSOR;
+	public static final DeferredItem<Item> GLOVEBOX_CORE;
+	public static final DeferredItem<Item> HEATING_CORE;
+	public static final DeferredItem<Item> PROCESS_VESSEL;
+	public static final DeferredItem<Item> SEISMIC_PROSPECTOR;
+	public static final DeferredItem<Item> CRUDE_OIL_BUCKET;
+	public static final DeferredItem<Item> OIL_PUMP_CONTROLLER;
+	public static final DeferredItem<Item> WATER_PUMP_CONTROLLER;
+	public static final DeferredItem<Item> OIL_PIPELINE;
+	public static final DeferredItem<Item> WALKING_BEAM;
+	public static final DeferredItem<Item> DRILL_PIPE;
 	public static final DeferredItem<Item> ARMS_FACTORY_CONTROLLER;
 	public static final DeferredItem<Item> ACCELERATOR_CONTROLLER;
 	public static final DeferredItem<Item> REFINERY_CONTROLLER;
@@ -657,6 +670,19 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> BOILED_CLAW;
 	public static final DeferredItem<Item> LEAD_BADGER;
 	static {
+		CLIMATE_CEILING_UNIT = register("climate_ceiling_unit", ClimateCeilingUnitBlock.Item::new);
+		CLIMATE_PLANT_CONTROLLER = register("climate_plant_controller", ClimatePlantControllerBlock.Item::new);
+		SCROLL_COMPRESSOR = register("scroll_compressor", ScrollCompressorBlock.Item::new);
+		GLOVEBOX_CORE = register("glovebox_core", GloveboxCoreBlock.Item::new);
+		HEATING_CORE = register("heating_core", HeatingCoreBlock.Item::new);
+		PROCESS_VESSEL = register("process_vessel", ProcessVesselBlock.Item::new);
+		SEISMIC_PROSPECTOR = register("seismic_prospector", SeismicProspectorItem::new);
+		CRUDE_OIL_BUCKET = register("crude_oil_bucket", CrudeOilItem::new);
+		OIL_PUMP_CONTROLLER = register("oil_pump_controller", OilPumpControllerBlock.Item::new);
+		WATER_PUMP_CONTROLLER = register("water_pump_controller", WaterPumpControllerBlock.Item::new);
+		OIL_PIPELINE = register("oil_pipeline", OilPipelineBlock.Item::new);
+		WALKING_BEAM = register("walking_beam", WalkingBeamBlock.Item::new);
+		DRILL_PIPE = register("drill_pipe", DrillPipeBlock.Item::new);
 		ARMS_FACTORY_CONTROLLER = register("arms_factory_controller", ArmsFactoryControllerBlock.Item::new);
 		ACCELERATOR_CONTROLLER = register("accelerator_controller", AcceleratorControllerBlock.Item::new);
 		REFINERY_CONTROLLER = register("refinery_controller", RefineryControllerBlock.Item::new);
@@ -1305,6 +1331,7 @@ public class UraniumModItems {
 
 	@SubscribeEvent
 	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+		event.registerItem(Capabilities.Fluid.ITEM, (stack, access) -> new BucketResourceHandler(access), CRUDE_OIL_BUCKET.get());
 		event.registerItem(Capabilities.Fluid.ITEM, (stack, access) -> new BucketResourceHandler(access), SULFURICACID_BUCKET.get());
 	}
 }

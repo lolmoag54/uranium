@@ -112,9 +112,14 @@ public final class UraniumClimateClient {
             case 0 -> { // unite interieure : souffle par le bas de la face avant
                 if (r.nextDouble() > 0.25 + v * 0.6) return;
                 boolean cold = c.getBooleanOr("cold", false);
+                int tint = cold ? 0x5AB8FF : c.getBooleanOr("warm", false) ? 0xFF9A4A : 0xD8E4EC;
                 double s = 0.05 + 0.13 * v;
+                if (c.getBooleanOr("big", false)) { // unite de plafond : quatre bouches, vers le bas et les cotes
+                    for (int i = 0; i < 4; i++) { Direction q = Direction.from2DDataValue(i); add(mc, new Air(mc.level, x + q.getStepX() * 0.4 + q.getStepZ() * side, y + 0.45, z + q.getStepZ() * 0.4 + q.getStepX() * side, q.getStepX() * s * 0.8, -0.03 - 0.03 * v, q.getStepZ() * s * 0.8, null, tint, 40)); }
+                    return;
+                }
                 add(mc, new Air(mc.level, x + f.getStepX() * 0.55 + sx, y + 0.15 + r.nextDouble() * 0.25, z + f.getStepZ() * 0.55 + sz,
-                        f.getStepX() * s, -0.004, f.getStepZ() * s, null, cold ? 0x5AB8FF : 0xD8E4EC, 34));
+                        f.getStepX() * s, -0.004, f.getStepZ() * s, null, tint, 34));
             }
             case 1 -> { // baie : l'air chaud monte et retourne vers la reprise de l'unite la plus proche
                 if (r.nextDouble() > v * 0.35) return;
@@ -122,9 +127,10 @@ public final class UraniumClimateClient {
                 add(mc, new Air(mc.level, x - f.getStepX() * 0.45 + sx, y + 1.02, z - f.getStepZ() * 0.45 + sz, 0, 0.035, 0, to, 0xFF5A32, 60));
             }
             default -> { // groupe exterieur : rejet d'air chaud vers le haut
+                if (c.getBooleanOr("big", false)) return; // la centrale : UraniumMultiblocks.effects
                 if (r.nextDouble() > v * 0.6) return;
                 double a = r.nextDouble() * Math.PI * 2, d = r.nextDouble() * 0.3;
-                add(mc, new Air(mc.level, x + Math.cos(a) * d, y + 1.05, z + Math.sin(a) * d, 0, 0.06 + 0.1 * v, 0, null, 0xFF7A48, 26));
+                add(mc, new Air(mc.level, x + Math.cos(a) * d, y + 1.05, z + Math.sin(a) * d, 0, 0.06 + 0.1 * v, 0, null, c.getBooleanOr("cold", false) ? 0x7AC8FF : 0xFF7A48, 26));
             }
         }
     }
@@ -332,70 +338,97 @@ public final class UraniumClimateClient {
         }
     }
 
-    // ===================================================================== telecommande : une par unite interieure
+    // ===================================================================== telecommande : une par unite interieure (refaite le 2026-12-29 : thermostat rond, chauffage)
     static final class RemoteScreen extends Base {
-        static final String[] MODES = { "COOL", "AUTO", "FAN" }, FANS = { "AUTO", "LOW", "MED", "HIGH" };
+        static final String[] MODES = { "COOL", "AUTO", "FAN", "HEAT" }, FANS = { "AUTO", "LOW", "MED", "HIGH" };
+        static final int[] ORDER = { AUTO, COOL, HEAT, FAN };
+        double needle = 20, ring;
+        boolean drag;
 
-        RemoteScreen(CompoundTag d) { super(V_UNIT, "Remote", 150, 224, d); }
+        RemoteScreen(CompoundTag d) { super(V_UNIT, d.getFloatOr("kw", 15) > 20 ? "Ceiling unit" : "Climate unit", 196, 236, d); needle = f(d, "t"); }
+
+        private static int tint(int mode, boolean heat) { return mode == COOL ? COLD : mode == HEAT ? HOT : mode == FAN ? INK : heat ? HOT : COLD; }
+        private int cx() { return left + 98; }
+        private int cy() { return top + 78; }
+        private double angle(double t) { return Math.toRadians(150 + 240 * clamp((t - 10) / 26, 0, 1)); } // de 10 a 36 degres
 
         @Override void draw(GuiGraphicsExtractor g, int mx, int my) {
             long p = data.getLongOr("p", 0);
-            boolean on = data.getBooleanOr("on", false), run = data.getBooleanOr("run", false);
-            int mode = data.getIntOr("mode", 0), set = data.getIntOr("set", 22), fan = data.getIntOr("fan", 0), faults = data.getIntOr("faults", 0);
-            double v = f(data, "v");
+            boolean on = data.getBooleanOr("on", false), run = data.getBooleanOr("run", false), heat = data.getBooleanOr("heat", false), nice = data.getBooleanOr("nice", false);
+            int mode = Math.floorMod(data.getIntOr("mode", 0), 4), set = data.getIntOr("set", 22), fan = data.getIntOr("fan", 0), faults = data.getIntOr("faults", 0);
+            double v = f(data, "v"), t = f(data, "t"), kw = f(data, "cool");
+            int col = on ? tint(mode, heat) : DIM, x = left + 7, pw = w - 14, cx = cx(), cy = cy();
             spin += frame * v * 18;
-            int x = left + 7, y = top + 20, pw = w - 14;
-            // ecran
-            frame(g, x, y, pw, 78, on ? 0xFF16302E : 0xFF14181C);
-            int lcd = on ? 0xFF9FF0D8 : 0xFF47565A;
-            small(g, data.getStringOr("room", ""), x + 5, y + 4, lcd);
-            if (on) {
-                String t = Integer.toString(set);
-                scaled(g, t, x + 8, y + 17, 0xFFFFFFFF, 3.4f);
-                scaled(g, "°C", x + 12 + Math.round(font.width(t) * 3.4f), y + 18, lcd, 1);
-                small(g, "SET", x + 13 + Math.round(font.width(t) * 3.4f), y + 32, lcd);
-                small(g, "ROOM " + n1(f(data, "t")) + " °C", x + 5, y + 50, 0xFFFFFFFF);
-                small(g, MODES[mode], x + 78, y + 14, mode == COOL ? COLD : mode == AUTO ? GOOD : INK);
-                fan(g, x + 116, y + 32, 13, spin, run ? CYAN : DIM);
-                small(g, "FAN " + FANS[fan], x + 78, y + 50, lcd);
-            } else scaled(g, "OFF", x + 45, y + 24, lcd, 2.4f);
+            if (!Double.isNaN(t)) needle = Double.isNaN(needle) ? t : needle + (t - needle) * Math.min(1, frame * 5);
+            ring += (set - ring) * Math.min(1, frame * 12);
+            panel(g, x, top + 20, pw, 118);
+            small(g, data.getStringOr("room", ""), x + 6, top + 25, DIM);
+            String power = Math.round(f(data, "kw")) + " kW unit";
+            small(g, power, x + pw - 6 - smallWidth(power), top + 25, DIM);
+            // couronne : du froid au chaud, allumee entre la salle et la consigne ; la bande verte est la zone de confort
+            double lo = Math.min(needle, ring), hi = Math.max(needle, ring);
+            for (int i = 0; i <= 78; i++) {
+                double q = 10 + i / 3.0;
+                boolean in = on && q >= lo && q <= hi;
+                int base = heatColor(q, 12, 34);
+                UraniumReactorClient.ray(g, cx, cy, angle(q), 42, 49, 1.35f, in ? mix(base, 0xFFFFFFFF, 0.25 + 0.2 * Math.sin(seconds * 5 - i * 0.4 * (heat ? 1 : -1))) : mix(0xFF101318, base, 0.32));
+                if (q >= NICE_LOW && q <= NICE_HIGH) UraniumReactorClient.ray(g, cx, cy, angle(q), 51, 53, 1.4f, mix(0xFF101318, GOOD, nice ? 1 : 0.45));
+            }
+            for (int k = 10; k <= 36; k += 2) UraniumReactorClient.ray(g, cx, cy, angle(k), k % 10 == 0 ? 36 : 38, 41, 0.4f, DIM);
+            UraniumReactorClient.ray(g, cx, cy, angle(ring), 39, 55, 1.6f, 0xFFFFFFFF); // la consigne
+            if (!Double.isNaN(t)) UraniumReactorClient.ray(g, cx, cy, angle(needle), 32, 41, 1, heatColor(needle, 12, 34));
+            zones.add(new Zone(cx - 56, cy - 56, 112, 28, null, "White mark: the set point, drag it. Colored mark: the room.\nGreen: comfortable, " + (int) NICE_LOW + " to " + (int) NICE_HIGH + " °C."));
+            String s = Integer.toString(set);
+            float k = 2.6f;
+            scaled(g, s, Math.round(cx - font.width(s) * k / 2 - 3), cy - 17, on ? 0xFFFFFFFF : DIM, k);
+            scaled(g, "°C", Math.round(cx + font.width(s) * k / 2 - 1), cy - 16, DIM, 1);
+            String room = "room " + n1(t) + "°";
+            small(g, room, cx - smallWidth(room) / 2, cy + 8, on ? INK : DIM);
+            fan(g, cx, cy + 27, 9, spin, run && v > 0.02 ? col : DIM);
+            // etat, en clair
             String st;
-            int col = GOOD;
-            if (faults != 0) { st = fault(faults); col = BAD; }
-            else if (data.getIntOr("circuit", 0) == 0) { st = "No outdoor unit linked"; col = WARN; }
-            else if (!data.getBooleanOr("power", false)) { st = "Outdoor unit has no power"; col = WARN; }
-            else if (!on) { st = "Standby"; col = DIM; }
-            else if (mode == FAN) st = "Air circulation only";
-            else if (f(data, "cool") > 0.2) { st = "Cooling: " + n1(f(data, "cool")) + " kW, air " + n1(f(data, "sup")) + " °C"; col = COLD; }
-            else st = "Set point reached";
-            g.fill(x + 4, y + 61, x + pw - 4, y + 62, 0xFF2E4B4A);
-            small(g, st, x + 5, y + 66, col);
-            // touches
-            y += 84;
-            button(g, mx, my, x, y, 40, 22, on ? "ON" : "OFF", on, GOOD, "Turn this unit on or off", () -> order(POWER, p, 0));
-            button(g, mx, my, x + 48, y, 40, 22, "-", false, COLD, "Lower the set point (min " + SET_MIN + ")", () -> order(SETPOINT, p, set - 1));
-            button(g, mx, my, x + 96, y, 40, 22, "+", false, HOT, "Raise the set point (max " + SET_MAX + ")", () -> order(SETPOINT, p, set + 1));
-            y += 28;
+            int sc = GOOD;
+            if (faults != 0) { st = fault(faults); sc = BAD; }
+            else if (data.getIntOr("circuit", 0) == 0) { st = "Not linked to an outdoor unit"; sc = WARN; }
+            else if (!data.getBooleanOr("power", false)) { st = "The outdoor unit has no power"; sc = WARN; }
+            else if (!on) { st = "Off"; sc = DIM; }
+            else if (mode == FAN) { st = "Moving the air only"; sc = INK; }
+            else if (data.getBooleanOr("wait", false)) { st = "Waiting: the circuit is " + (heat ? "cooling" : "heating") + " another room"; sc = WARN; }
+            else if (kw > 0.2) { st = "Cooling " + n1(kw) + " kW, air at " + n1(f(data, "sup")) + "°"; sc = COLD; }
+            else if (kw < -0.2) { st = "Heating " + n1(-kw) + " kW, air at " + n1(f(data, "sup")) + "°"; sc = HOT; }
+            else st = nice ? "Set point reached, comfortable" : "Set point reached";
+            small(g, st, left + w / 2 - smallWidth(st) / 2, top + 128, sc);
+            // moins et plus, de part et d'autre du cadran
+            button(g, mx, my, x + 5, top + 106, 22, 18, "-", false, COLD, "Lower the set point (min " + SET_MIN + ")", () -> order(SETPOINT, p, set - 1));
+            button(g, mx, my, x + pw - 27, top + 106, 22, 18, "+", false, HOT, "Raise the set point (max " + SET_MAX + ")", () -> order(SETPOINT, p, set + 1));
+            button(g, mx, my, x + 5, top + 36, 26, 16, on ? "ON" : "OFF", on, GOOD, "Turn this unit on or off", () -> order(POWER, p, 0));
+            int y = top + 143;
             small(g, "MODE", x, y, 0xFF404040);
-            y += 8;
-            String[] tips = { "Cools to the set point", "Eco: tolerates 0.5 °C more, the fan slows down when idle", "Moves the air without cooling" };
-            for (int i = 0; i < 3; i++) {
-                int m = i;
-                button(g, mx, my, x + i * 48, y, 40, 18, MODES[i], mode == i, i == 0 ? COLD : i == 1 ? GOOD : INK, tips[i], () -> order(MODE, p, m));
-            }
-            y += 24;
+            String[] tips = { "Cools to the set point.", "Heats and cools by itself, to stay at the set point.", "Moves the air, without heating or cooling.", "Heats to the set point: the circuit runs backwards, as a heat pump." };
+            for (int i = 0; i < 4; i++) { int m = ORDER[i]; button(g, mx, my, x + i * 46, y + 8, 44, 18, MODES[m], mode == m, m == COOL ? COLD : m == HEAT ? HOT : m == AUTO ? GOOD : INK, tips[m], () -> order(MODE, p, m)); }
+            y += 32;
             small(g, "FAN SPEED", x, y, 0xFF404040);
-            y += 8;
-            for (int i = 0; i < 4; i++) {
-                int m = i;
-                button(g, mx, my, x + i * 35, y, 31, 18, FANS[i], fan == i, CYAN, null, () -> order(FAN_SPEED, p, m));
-            }
-            y += 24;
-            small(g, "Fan " + Math.round(v * 100) + "%", x, y, 0xFF404040);
-            small(g, "Demand " + Math.round(f(data, "dem") * 100) + "%", x + 46, y, 0xFF404040);
-            small(g, fe(f(data, "fkw")) + " FE/t", x + 104, y, 0xFF404040);
-            button(g, mx, my, x, y + 9, pw, 13, back() ? "Back to the dashboard" : "Close", false, INK, null, this::onClose);
+            for (int i = 0; i < 4; i++) { int m = i; button(g, mx, my, x + i * 46, y + 8, 44, 16, FANS[i], fan == i, CYAN, null, () -> order(FAN_SPEED, p, m)); }
+            y += 29;
+            small(g, "Fan " + Math.round(v * 100) + "%", x, y + 1, 0xFF404040);
+            String de = "Demand " + Math.round(f(data, "dem") * 100) + "%", u = fe(f(data, "fkw")) + " FE/t";
+            small(g, de, left + w / 2 - smallWidth(de) / 2, y + 1, 0xFF404040);
+            small(g, u, x + pw - smallWidth(u), y + 1, 0xFF404040);
+            button(g, mx, my, x, y + 10, pw, 13, back() ? "Back to the dashboard" : "Close", false, INK, null, this::onClose);
         }
+
+        /** Tirer le repere blanc autour du cadran. */
+        private boolean turn(double mx, double my, boolean first) {
+            double dx = mx - cx(), dy = my - cy(), d = Math.hypot(dx, dy);
+            if (first && (d < 36 || d > 58)) return false;
+            int a = Math.floorMod((int) Math.round(Math.toDegrees(Math.atan2(dy, dx))) - 150, 360), to = a > 300 ? SET_MIN : (int) clamp(Math.round(a / 240.0 * 26 + 10), SET_MIN, SET_MAX); // au-dela de 300 : l'ouverture du bas, cote froid
+            if (to != data.getIntOr("set", 22)) { data.putInt("set", to); order(SETPOINT, data.getLongOr("p", 0), to); }
+            return true;
+        }
+        @Override public boolean mouseClicked(MouseButtonEvent e, boolean dbl) { for (Zone z : zones) if (z.run() != null && z.in(e.x(), e.y())) return super.mouseClicked(e, dbl); return (drag = turn(e.x(), e.y(), true)) || super.mouseClicked(e, dbl); }
+        @Override public boolean mouseDragged(MouseButtonEvent e, double dx, double dy) { return drag && turn(e.x(), e.y(), false) || super.mouseDragged(e, dx, dy); }
+        @Override public boolean mouseReleased(MouseButtonEvent e) { drag = false; return super.mouseReleased(e); }
+        @Override public boolean mouseScrolled(double mx, double my, double sx, double sy) { order(SETPOINT, data.getLongOr("p", 0), data.getIntOr("set", 22) + (int) Math.signum(sy)); return true; }
 
         static String fault(int faults) {
             for (int f : INDOOR_FAULTS) if ((faults & f) != 0) {
@@ -493,7 +526,7 @@ public final class UraniumClimateClient {
 
         // ---- salles : liste a gauche, plan de la salle choisie a droite
         void rooms(GuiGraphicsExtractor g, int mx, int my, int x, int y, List<CompoundTag> rooms, List<CompoundTag> circuits) {
-            if (rooms.isEmpty()) { none(g, x, y, "No server room nearby", "Place storage blocks, a compute rack or an indoor cooling unit in a closed room."); return; }
+            if (rooms.isEmpty()) { none(g, x, y, "No room nearby", "Place an indoor unit in any closed room: a base, a greenhouse, a workshop, a server room."); return; }
             int per = 5;
             scroll = Math.max(0, Math.min(scroll, rooms.size() - per));
             for (int i = 0; i < per && i + scroll < rooms.size(); i++) {
@@ -503,7 +536,7 @@ public final class UraniumClimateClient {
                 double t = f(r, "t"), set = f(r, "set");
                 frame(g, x, ry, 132, 31, k == room ? 0xFF2D3641 : DARK);
                 if (k == room) g.fill(x, ry, x + 2, ry + 31, CYAN);
-                g.fill(x + 6, ry + 5, x + 10, ry + 9, stage == 2 ? BAD : stage == 1 || r.getBooleanOr("open", false) ? WARN : GOOD);
+                g.fill(x + 6, ry + 5, x + 10, ry + 9, stage == 2 ? BAD : stage == 1 || r.getBooleanOr("open", false) ? WARN : r.getBooleanOr("nice", false) ? GOOD : COLD);
                 small(g, r.getStringOr("n", ""), x + 13, ry + 5, INK);
                 scaled(g, n1(t) + "°", x + 6, ry + 15, heatColor(t, 16, 50), 1.4f);
                 int id = r.getIntOr("id", 0);
@@ -511,19 +544,21 @@ public final class UraniumClimateClient {
                     small(g, "set " + n1(set) + "°", x + 53, ry + 19, DIM);
                     button(g, mx, my, x + 102, ry + 15, 12, 12, "-", false, COLD, "Lower the set point of every unit in this room", () -> order(ROOM_SETPOINT, -1, id));
                     button(g, mx, my, x + 116, ry + 15, 12, 12, "+", false, HOT, "Raise the set point of every unit in this room", () -> order(ROOM_SETPOINT, 1, id));
-                } else small(g, "no cooling unit", x + 53, ry + 19, DIM);
-                String st = stage == 2 ? "STOPPED" : stage == 1 ? "SLOWED" : "";
-                small(g, st, x + 128 - smallWidth(st), ry + 5, stage == 2 ? BAD : WARN);
+                } else small(g, "no indoor unit", x + 53, ry + 19, DIM);
+                boolean nice = r.getBooleanOr("nice", false), open = r.getBooleanOr("open", false);
+                String st = stage == 2 ? "STOPPED" : stage == 1 ? "SLOWED" : open ? "NOT CLOSED" : nice ? "COMFORT" : t < NICE_LOW ? "COLD" : t > NICE_HIGH ? "WARM" : "";
+                small(g, st, x + 128 - smallWidth(st), ry + 5, stage == 2 ? BAD : stage == 1 || open ? WARN : nice ? GOOD : t < NICE_LOW ? COLD : HOT);
                 zones.add(new Zone(x, ry, 100, 31, () -> room = k, null));
             }
             // resume de l'installation
             int on = 0, all = 0, comp = 0;
             double cool = 0, kw = 0;
             for (CompoundTag r : rooms) for (CompoundTag u : list(r, "units")) { all++; if (u.getBooleanOr("run", false)) on++; }
-            for (CompoundTag c : circuits) { cool += f(c, "cool"); kw += f(c, "comp") + f(c, "ofan") + f(c, "ifan"); if (f(c, "speed") > 0) comp++; }
+            double warm = 0;
+            for (CompoundTag c : circuits) { if (c.getBooleanOr("rev", false)) warm += f(c, "heat"); else cool += f(c, "cool"); kw += f(c, "comp") + f(c, "ofan") + f(c, "ifan"); if (f(c, "speed") > 0) comp++; }
             panel(g, x, y + 166, 132, 26);
             small(g, "Units " + on + "/" + all + "   Compressors " + comp + "/" + circuits.size(), x + 6, y + 171, INK);
-            small(g, "Cooling " + n1(cool) + " kW   " + fe(kw) + " FE/t", x + 6, y + 181, COLD);
+            small(g, (warm > cool ? "Heating " + n1(warm) : "Cooling " + n1(cool)) + " kW   " + fe(kw) + " FE/t", x + 6, y + 181, warm > cool ? HOT : COLD);
             plan(g, mx, my, x + 136, y, rooms.get(room));
         }
 
@@ -533,7 +568,7 @@ public final class UraniumClimateClient {
             int w = r.getIntOr("w", 0), h = r.getIntOr("h", 0), x0 = r.getIntOr("x0", 0), z0 = r.getIntOr("z0", 0);
             byte[] plan = r.getByteArray("plan").orElse(new byte[0]);
             List<CompoundTag> units = list(r, "units"), bays = list(r, "bays");
-            int areaW = 173, areaH = 112, px = x + 5, py = y + 5;
+            int areaW = 173, areaH = 102, px = x + 5, py = y + 5;
             if (w > 0 && h > 0 && plan.length >= w * h) {
                 int s = Math.max(3, Math.min(18, Math.min(areaW / (w + 2), areaH / (h + 2))));
                 int ox = px + (areaW - s * w) / 2, oy = py + (areaH - s * h) / 2;
@@ -556,13 +591,14 @@ public final class UraniumClimateClient {
                     if (v < 0.05) continue;
                     BlockPos p = BlockPos.of(u.getLongOr("p", 0));
                     double ux = ox + (p.getX() - x0 + 0.5) * s, uz = oy + (p.getZ() - z0 + 0.5) * s;
-                    boolean cold = f(u, "cool") > 0.2;
+                    boolean cold = f(u, "cool") > 0.2, hot = f(u, "cool") < -0.2;
                     int i = 0;
+                    if (bays.isEmpty()) for (int k = 0; k < 8; k++) stream(g, ux, uz, ux + Math.cos(k * 0.785) * s * 4, uz + Math.sin(k * 0.785) * s * 4, v, cold ? COLD : hot ? HOT : INK, k, 1); // une piece sans machines
                     for (CompoundTag b : bays) {
                         BlockPos q = BlockPos.of(b.getLongOr("p", 0));
                         double bx = ox + (q.getX() - x0 + 0.5) * s, bz = oy + (q.getZ() - z0 + 0.5) * s, d = Math.hypot(bx - ux, bz - uz);
                         if (d < 3 || i++ > 14) continue;
-                        stream(g, ux, uz, bx, bz, v, cold ? COLD : INK, i, 1);
+                        stream(g, ux, uz, bx, bz, v, cold ? COLD : hot ? HOT : INK, i, 1);
                         if (f(b, "kw") > 0.2) stream(g, bx, bz, ux, uz, v, HOT, i + 7, -1);
                     }
                 }
@@ -590,20 +626,29 @@ public final class UraniumClimateClient {
                 }
                 g.disableScissor();
             }
-            int ty = y + 121;
+            int ty = y + 111;
             g.fill(x + 5, ty - 2, x + 178, ty - 1, LINEC);
-            double heat = f(r, "heat"), cool = f(r, "cool"), max = Math.max(6, Math.max(heat, cool));
+            double heat = f(r, "heat"), cool = f(r, "cool"), warm = f(r, "warm"), max = Math.max(6, Math.max(heat, Math.max(cool, warm)));
+            boolean heating = warm > cool;
+            if (heating) cool = warm;
             small(g, "Heat", x + 6, ty + 2, INK);
             bar(g, x + 40, ty + 1, 92, 7, heat / max, HOT);
             small(g, n1(heat) + " kW", x + 137, ty + 2, HOT);
-            small(g, "Cooling", x + 6, ty + 12, INK);
-            bar(g, x + 40, ty + 11, 92, 7, cool / max, COLD);
-            small(g, n1(cool) + " kW", x + 137, ty + 12, COLD);
+            small(g, heating ? "Heating" : "Cooling", x + 6, ty + 12, INK);
+            bar(g, x + 40, ty + 11, 92, 7, cool / max, heating ? HOT : COLD);
+            small(g, n1(cool) + " kW", x + 137, ty + 12, heating ? HOT : COLD);
+            // conseil : ce que la salle demande, et ce qu'il manque
+            double need = Math.abs(f(r, "need")) * 1.15, can = f(r, "can");
+            boolean closed = !r.getBooleanOr("open", false);
+            int more = (int) Math.ceil((need - can) / UNIT_KW);
+            String advice = !closed ? "Close the walls and doors first: the air escapes." : more > 0 ? "Needs " + n1(need) + " kW: add " + (more > 2 ? (int) Math.ceil(more / CEILING_SIZE) + " ceiling unit(s), 45 kW" : more + " indoor unit(s), 15 kW") : "Needs " + n1(need) + " kW, has " + n1(can) + " kW: enough.";
+            small(g, advice, x + 6, ty + 32, !closed || more > 0 ? WARN : GOOD);
+            zones.add(new Zone(x + 5, ty + 30, 173, 9, null, "To hold the set point with the heat of the machines and of the walls.\nComfortable rooms (" + (int) NICE_LOW + " to " + (int) NICE_HIGH + " °C): you heal, large machines run 25% faster, crops grow twice as fast."));
             small(g, (r.getBooleanOr("open", false) ? "Not closed" : r.getIntOr("vol", 0) + " m³") + "   walls " + (f(r, "leak") >= 0 ? "+" : "") + n1(f(r, "leak")) + " kW   outside " + n1(f(r, "amb")) + "°", x + 6, ty + 22, DIM);
             int n = 0;
             for (CompoundTag u : units) {
                 if (n == 3) break;
-                int by = ty + 31 + n++ * 13;
+                int by = ty + 41 + n++ * 13;
                 boolean run = u.getBooleanOr("run", false), bad = u.getIntOr("faults", 0) != 0;
                 String l = "Unit " + n + "  " + (bad ? RemoteScreen.fault(u.getIntOr("faults", 0)) : !u.getBooleanOr("on", false) ? "off" : !run ? "no power"
                         : RemoteScreen.MODES[u.getIntOr("mode", 0)] + " " + u.getIntOr("set", 0) + "°, air " + n1(f(u, "sup")) + "°");
@@ -611,8 +656,8 @@ public final class UraniumClimateClient {
                 long at = u.getLongOr("p", 0);
                 button(g, mx, my, x + 136, by, 42, 11, "Remote", false, CYAN, "Open the remote of this unit", () -> order(OPEN_UNIT, at, 0));
             }
-            if (units.isEmpty()) small(g, "No cooling unit in this room.", x + 6, ty + 34, WARN);
-            else if (units.size() > 3) small(g, "+" + (units.size() - 3), x + 124, ty + 60, DIM);
+            if (units.isEmpty()) small(g, "No indoor unit in this room.", x + 6, ty + 46, WARN);
+            else if (units.size() > 3) small(g, "+" + (units.size() - 3), x + 124, ty + 70, DIM);
         }
 
         void stream(GuiGraphicsExtractor g, double ax, double ay, double bx, double by, double v, int col, int seed, int side) {
@@ -644,7 +689,7 @@ public final class UraniumClimateClient {
             for (CompoundTag o : outs) of |= o.getIntOr("faults", 0);
             for (CompoundTag u : ins) inf |= u.getIntOr("faults", 0);
             int limit = c.getIntOr("limit", 0);
-            String st = !c.getBooleanOr("power", false) ? "NO POWER" : (of & F_COMPRESSOR) != 0 && !run ? "COMPRESSOR FAULT" : limit > 0 ? limit == 1 ? "HIGH PRESSURE LIMIT" : "LOW PRESSURE LIMIT" : run ? "RUNNING" : "IDLE";
+            String st = !c.getBooleanOr("power", false) ? "NO POWER" : (of & F_COMPRESSOR) != 0 && !run ? "COMPRESSOR FAULT" : limit > 0 ? limit == 1 ? "HIGH PRESSURE LIMIT" : "LOW PRESSURE LIMIT" : run ? c.getBooleanOr("rev", false) ? "HEATING" : "COOLING" : "IDLE";
             int stc = run && limit == 0 ? GOOD : st.equals("IDLE") ? DIM : BAD;
             g.text(font, st, x + 311 - font.width(st), y + 7, stc, false);
             small(g, outs.size() + " outdoor, " + ins.size() + " indoor, " + c.getIntOr("pipes", 0) + " m of line", x + 118, y + 8, DIM);
@@ -667,8 +712,11 @@ public final class UraniumClimateClient {
             double iv = 0, ov = 0;
             for (CompoundTag u : ins) iv = Math.max(iv, f(u, "v"));
             for (CompoundTag o : outs) ov = Math.max(ov, f(o, "v"));
-            fan(g, x + 28, y + 99, 13, seconds * iv * 14, (inf & F_FAN) != 0 ? BAD : CYAN);
-            fan(g, x + 291, y + 99, 13, -seconds * ov * 14, (of & F_FAN) != 0 ? BAD : 0xFFFF9A6A);
+            boolean rev = c.getBooleanOr("rev", false); // en chauffage, l'evaporateur est dehors et le condenseur dedans
+            fan(g, x + 28, y + 99, 13, seconds * (rev ? ov : iv) * 14, ((rev ? of : inf) & F_FAN) != 0 ? BAD : CYAN);
+            fan(g, x + 291, y + 99, 13, -seconds * (rev ? iv : ov) * 14, ((rev ? inf : of) & F_FAN) != 0 ? BAD : 0xFFFF9A6A);
+            small(g, rev ? "outside" : "inside", x + 28 - smallWidth(rev ? "outside" : "inside") / 2, y + 116, DIM);
+            small(g, rev ? "inside" : "outside", x + 291 - smallWidth(rev ? "inside" : "outside") / 2, y + 116, DIM);
             // compresseur
             int cx = x + 159, col = (of & F_COMPRESSOR) != 0 ? BAD : run ? INK : DIM;
             for (int dy = -13; dy <= 13; dy++) {
@@ -745,7 +793,7 @@ public final class UraniumClimateClient {
         // ---- electricite
         void power(GuiGraphicsExtractor g, int x, int y, List<CompoundTag> rooms, List<CompoundTag> circuits) {
             double comp = 0, of = 0, inf = 0, cool = 0, sto = 0, rack = 0;
-            for (CompoundTag c : circuits) { comp += f(c, "comp"); of += f(c, "ofan"); inf += f(c, "ifan"); cool += f(c, "cool"); }
+            for (CompoundTag c : circuits) { comp += f(c, "comp"); of += f(c, "ofan"); inf += f(c, "ifan"); cool += f(c, c.getBooleanOr("rev", false) ? "heat" : "cool"); }
             for (CompoundTag r : rooms) { sto += f(r, "skw"); rack += f(r, "rkw"); }
             double ac = comp + of + inf, max = Math.max(2, Math.max(ac, Math.max(sto, rack)));
             panel(g, x, y, 319, 92);
@@ -760,32 +808,33 @@ public final class UraniumClimateClient {
                 g.text(font, s, x + 311 - font.width(s), ry, i == 3 ? 0xFFFFFFFF : INK, false);
             }
             panel(g, x, y + 95, 100, 97);
-            small(g, "COOLING POWER", x + 7, y + 102, DIM);
+            small(g, "HEAT MOVED", x + 7, y + 102, DIM);
             scaled(g, n1(cool) + " kW", x + 7, y + 111, COLD, 1.4f);
-            small(g, "EFFICIENCY (EER)", x + 7, y + 131, DIM);
+            small(g, "EFFICIENCY", x + 7, y + 131, DIM);
             scaled(g, ac > 0.2 && cool > 0.2 ? n1(cool / ac) : "--", x + 7, y + 140, GOOD, 1.4f);
-            small(g, "kW of cold per kW used", x + 7, y + 155, DIM);
+            small(g, "kW moved per kW used", x + 7, y + 155, DIM);
             long stored = 0;
             for (CompoundTag c : circuits) for (CompoundTag o : list(c, "out")) stored += o.getLongOr("fe", 0);
             small(g, "OUTDOOR UNIT BUFFER", x + 7, y + 169, DIM);
             g.text(font, UraniumStorage.Ui.fmt(stored) + " FE", x + 7, y + 178, INK, false);
             panel(g, x + 103, y + 95, 216, 97);
             int[] cx = { 109, 186, 224, 268 };
-            String[] h = { "ROOM", "HEAT", "COOLING", "CLIMATE" };
+            String[] h = { "ROOM", "HEAT", "CLIMATE", "USES" };
             for (int i = 0; i < 4; i++) small(g, h[i], x + cx[i], y + 102, DIM);
             for (int i = 0; i < Math.min(6, rooms.size()); i++) {
                 CompoundTag r = rooms.get(i);
                 int ry = y + 113 + i * 13;
                 small(g, r.getStringOr("n", ""), x + cx[0], ry, INK);
                 small(g, n1(f(r, "heat")) + " kW", x + cx[1], ry, HOT);
-                small(g, n1(f(r, "cool")) + " kW", x + cx[2], ry, COLD);
+                boolean hot = f(r, "warm") > f(r, "cool");
+                small(g, (hot ? "+" + n1(f(r, "warm")) : "-" + n1(f(r, "cool"))) + " kW", x + cx[2], ry, hot ? HOT : COLD);
                 small(g, fe(f(r, "ac")) + " FE/t", x + cx[3], ry, INK);
             }
         }
 
         // ---- courbes de temperature (15 minutes)
         void history(GuiGraphicsExtractor g, int mx, int my, int x, int y, List<CompoundTag> rooms) {
-            if (rooms.isEmpty()) { none(g, x, y, "No server room nearby", "The curves start as soon as a room is found."); return; }
+            if (rooms.isEmpty()) { none(g, x, y, "No room nearby", "The curves start as soon as a room is found."); return; }
             panel(g, x, y, 319, 192);
             int gx = x + 28, gy = y + 10, gw = 282, gh = 134;
             double lo = 100, hi = 0;
@@ -858,7 +907,7 @@ public final class UraniumClimateClient {
             }
             panel(g, x, y + 87, 319, 105);
             small(g, "TEST FAULTS", x + 7, y + 93, DIM);
-            boolean random = data.getBooleanOr("random", true);
+            boolean random = data.getBooleanOr("random", false);
             button(g, mx, my, x + 199, y + 90, 114, 12, "Random faults: " + (random ? "on" : "off"), random, WARN, "Breakdowns can happen on their own, about once every 2 hours of use", () -> order(RANDOM, 0, 0));
             List<CompoundTag> dev = new ArrayList<>();
             List<Boolean> out = new ArrayList<>();

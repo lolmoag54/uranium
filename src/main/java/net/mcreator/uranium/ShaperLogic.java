@@ -275,6 +275,13 @@ public final class ShaperLogic {
         add(list, "uranium:climate_panel", 1, 160, 1, "AgggA", "AgXgA", "AiziA", "AcCcA", "AAfAA");
         add(list, "uranium:climate_remote", 1, 160, 1, ".....", ".gXg.", ".pip.", ".pRp.", ".....");
         add(list, "uranium:server_rack", 1, 160, 1, "AiiiA", "AuXuA", "AdmdA", "AxsxA", "ACfCA");
+        // 2026-12-29 : grande climatisation, et coeurs des ateliers (UraniumWorkshops)
+        add(list, "uranium:climate_ceiling_unit", 1, 200, 1, "AsgsA", "oxoxo", "AsCsA", "aizia", "AAfAA");
+        add(list, "uranium:scroll_compressor", 1, 96, 1, "aaaaa", "aoxoa", "asksa", "aoxoa", "aaaaa");
+        add(list, "uranium:climate_plant_controller", 1, 200, 1, "hhhhh", "hizih", "hsxsh", "hizih", "hhYhh");
+        add(list, "uranium:process_vessel", 1, 64, 1, ".aaa.", "aGYGa", "aG.Ga", "aGYGa", ".aaa.");
+        add(list, "uranium:heating_core", 1, 64, 1, "aaaaa", "aoooa", "aCfCa", "aoooa", "aaaaa");
+        add(list, "uranium:glovebox_core", 1, 64, 1, "aaaaa", "aGgGa", "aPfPa", "aGgGa", "aaaaa");
         // 2026-12-25 : turbine a vapeur, securite du reacteur et dechets
         add(list, "uranium:turbine_casing", 8, 64, 2, ".aaa.", "aIAIa", "aAfAa", "aIAIa", ".aaa.");
         add(list, "uranium:turbine_glass", 8, 64, 2, ".aGa.", "GGGGG", "aGfGa", "GGGGG", ".aGa.");
@@ -294,6 +301,13 @@ public final class ShaperLogic {
         add(list, "uranium:ore_plant_controller", 1, 200, 1, "hhhhh", "hizih", "hyfyh", "hizih", "hhDhh");
         add(list, "uranium:refinery_tray", 1, 120, 1, "aaaaa", "aYsYa", "aGWGa", "aYsYa", "aaaaa");
         add(list, "uranium:refinery_controller", 1, 200, 1, "hhhhh", "hizih", "hWfWh", "hizih", "hhYhh");
+        // 2026-12-29 : pompes et petrole (UraniumOil)
+        add(list, "uranium:water_pump_controller", 1, 160, 1, "hhhhh", "hizih", "hYxYh", "hizih", "hhWhh");
+        add(list, "uranium:seismic_prospector", 1, 64, 2, ".RGR.", "aiXia", "agqga", ".aCa.", "..I..");
+        add(list, "uranium:drill_pipe", 2, 80, 2, ".aYa.", ".aIa.", ".kIk.", ".aIa.", ".aYa.");
+        add(list, "uranium:walking_beam", 5, 80, 2, "a...a", "aaaaa", "kyAyk", "aaaaa", "a...a");
+        add(list, "uranium:oil_pump_controller", 1, 200, 1, "hhhhh", "hizih", "hxkxh", "hizih", "hhNhh");
+        add(list, "uranium:oil_pipeline", 8, 40, 5, ".AAA.", "AIIIA", "AI.IA", "AIIIA", ".AAA.");
         add(list, "uranium:assembly_arm", 1, 120, 1, "..aaa", "..y.k", "..x..", ".aza.", "aaaaa");
         add(list, "uranium:arms_factory_controller", 1, 200, 1, "hhhhh", "hizih", "hxfxh", "hizih", "hhJhh");
         add(list, "uranium:accelerator_coil", 1, 400, 1, "aoooa", "oAnAo", "on.no", "oAnAo", "aoooa");
@@ -462,7 +476,9 @@ public final class ShaperLogic {
                 continue;
             }
             if (level.getBlockEntity(pos) == null) continue;
+            if (!UraniumWorkshops.free(level, pos)) continue; // posee sans son bloc de fer
             tickShaper(level, pos, state);
+            if (UraniumWorkshops.isFormed(level, pos)) tickShaper(level, pos, level.getBlockState(pos)); // complete : deux fois plus vite
         }
     }
 
@@ -498,6 +514,14 @@ public final class ShaperLogic {
         } else {
             setProgress(level, pos, state, next);
         }
+    }
+
+    /** Pour l'ecran : ce que donnerait cette grille de 25 cases, vide si rien. */
+    public static ItemStack preview(List<ItemStack> grid) {
+        net.minecraft.world.SimpleContainer inv = new net.minecraft.world.SimpleContainer(INPUTS);
+        for (int i = 0; i < Math.min(INPUTS, grid.size()); i++) inv.setItem(i, grid.get(i).copy());
+        Recipe recipe = findRecipe(inv);
+        return recipe == null ? ItemStack.EMPTY : new ItemStack(recipe.output(), recipe.count());
     }
 
     private static Recipe findRecipe(Container inv) {

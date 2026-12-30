@@ -239,7 +239,7 @@ function fusion() {
 }
 
 // ================================================================== reacteur a fission (2026-12-28, d'apres le bloc d'origine : generateurs de vapeur, cuve a dome, barres rouges, pupitre)
-const FONT = { R: '110101110101101', E: '111100110100111', A: '010101111101101', C: '011100100100011', T: '111010010010010', O: '010101101101010', S: '011100010001110', G: '011100101101011', B: '110101110101110', M: '101111111101101', P: '110101110100100', Z: '111001010100111', '-': '000000111000000', 1: '010110010010111', 2: '110001010100111' };
+const FONT = { ...{"0":"111101101101111","1":"010110010010111","2":"110001010100111","3":"110001010001110","4":"101101111001001","5":"111100110001110","6":"011100111101111","7":"111001010010010","8":"111101111101111","9":"111101111001110","A":"010101111101101","B":"110101110101110","C":"011100100100011","D":"110101101101110","E":"111100110100111","F":"111100110100100","G":"011100101101011","H":"101101111101101","I":"111010010010111","J":"001001001101010","K":"101101110101101","L":"100100100100111","M":"101111111101101","N":"110101101101101","O":"010101101101010","P":"110101110100100","Q":"010101101110011","R":"110101110101101","S":"011100010001110","T":"111010010010010","U":"101101101101111","V":"101101101101010","W":"101101111111101","X":"101101010101101","Y":"101101010010010","Z":"111001010100111"," ":"000000000000000","-":"000000111000000","a":"000011101101011","u":"000101101101011","o":"000010101101010"}, R: '110101110101101', E: '111100110100111', A: '010101111101101', C: '011100100100011', T: '111010010010010', O: '010101101101010', S: '011100010001110', G: '011100101101011', B: '110101110101110', M: '101111111101101', P: '110101110100100', Z: '111001010100111', '-': '000000111000000', 1: '010110010010111', 2: '110001010100111', H: '101101111101101', I: '111010010010111', L: '100100100100111' };
 /** Plaque gravee : texte clair sur fond sombre, centre. */
 const label = (txt, fg = '#d8d4c0', bg = '#15181c') => (x, y, w, h) => { const L = txt.length * 4 - 1, k = Math.max(1, Math.floor(Math.min((w - 2) / L, (h - 2) / 5))), i = Math.floor((x - Math.floor((w - L * k) / 2)) / k), j = Math.floor((y - Math.floor((h - 5 * k) / 2)) / k), c = txt[Math.floor(i / 4)]; return i >= 0 && j >= 0 && j < 5 && i < L && i % 4 < 3 && FONT[c][j * 3 + i % 4] === '1' ? [...hex(fg), 0] : [...hex(x === 0 || y === 0 || x === w - 1 || y === h - 1 ? '#4b525a' : bg), 0]; };
 const plate = txt => ({ soft: 1, faces: { north: label(txt) } });
@@ -323,6 +323,8 @@ const cylX = (m, x, y, z, r, len, mat, o = {}) => m.b(x, y - r * .4, z - r, len,
 const slab = (m, X, Z, y, h, mat, up, edge, at) => { for (let x = -X; x <= X; x++) for (let z = -Z; z <= Z; z++) { if (at && !at(x, z)) continue; const e = Math.abs(x) === X || Math.abs(z) === Z; m.b(x * 16 - 8, y, z * 16 - 8, 16, h, 16, mat, { faces: { up: e ? edge : up } }); } };
 /** Rambarde de (x0) a (x1) le long de x, au plan z. */
 const rail = (m, x0, x1, y, z) => { for (let x = x0; x <= x1 + .1; x += (x1 - x0) / Math.max(1, Math.round((x1 - x0) / 12))) m.b(x - .6, y, z - .6, 1.2, 9, 1.2, M.brass, { soft: 1, same: 1 }); m.b(x0, y + 8.4, z - .6, x1 - x0, 1.1, 1.1, M.brass, { soft: 1 }).b(x0, y + 4.4, z - .4, x1 - x0, .8, .8, M.brass, { soft: 1 }); };
+/** Regard d'un tuyau : de l'eau derriere des barreaux. */
+const glassy = (x, y, w, h, s) => (w > h ? x : y) % 8 < 2 ? [...hex('#8a949c'), 0] : pool(x, y, w, h, s);
 const lampPost = (m, x, y, z, c) => m.b(x - .7, y, z - .7, 1.4, 5, 1.4, M.gun, { soft: 1 }).b(x - 1.5, y + 5, z - 1.5, 3, 2.6, 3, M.glow(c), { soft: 1, light: 15 });
 
 // ------------------------------------------------------------------ usine a minerais, 5 x 3 x 7 : tremie et rouleaux a l'arriere, tambour laveur au milieu, bacs tries devant
@@ -527,8 +529,81 @@ function solar() {
   a.save(mc.abs(`${A}textures/entity/gate_vortex.png`)); b.save(mc.abs(`${A}textures/entity/gate_vortex_glow.png`));
 }
 
+// ------------------------------------------------------------------ station de pompage, 5 x 3 x 3 (2026-12-29, demande de Paul) : deux groupes verticaux, un collecteur au fond, une armoire au milieu
+function waterPump() {
+  const m = new Model('water_pump_controller', 40); m.max = [2, 2, 1];
+  slab(m, 2, 1, -24, 5, base, M.grate, M.hazard);
+  for (const s of [-1, 1]) {
+    const x = s * 24;
+    // crepine et volute, puis le moteur vertical et ses ailettes ; le ventilateur est mobile
+    m.c(x, -19, -1, 28, 2, 30, iron2, { faces: { up: iron } }); cyl(m, x, -17, 0, 11.6, 3, navy); cyl(m, x, -14, 0, 10.4, 8, blue); cyl(m, x, -6, 0, 11.6, 2.4, navy);
+    for (let a = 0; a < 360; a += 45) m.turned(['y', a, [x, 0, 0]], () => bolts(m, x, -3.2, 10, 1.6));
+    for (const [px, pz] of [[-6, -6], [6, -6], [-6, 6], [6, 6]]) m.c(x + px, -3.6, pz, 2.2, 7, 2.2, M.steel, { soft: 1 });
+    cyl(m, x, -3.6, 0, 2.4, 7, M.brass); cyl(m, x, 3.4, 0, 9, 2, navy); cyl(m, x, 5.4, 0, 7.6, 14, s > 0 ? teal : blue);
+    for (let a = 0; a < 180; a += 22.5) m.turned(['y', a, [x, 0, 0]], () => m.b(x - 9.4, 6.4, -.5, 18.8, 11.6, 1, a % 45 ? iron2 : slate, { soft: 1, same: 1 }));
+    cyl(m, x, 19.4, 0, 9.2, 2, navy); m.b(x - 5, 7, -11.4, 10, 7, 3.4, M.gun).b(x - 3.8, 10.4, -11.9, 7.6, 2.4, .6, leds, { soft: 1, light: 9 }).b(x - 3.8, 8, -11.9, 7.6, 1.4, .6, M.hazard, { soft: 1 });
+    // bouche d'aspiration devant, sous grille
+    cylZ(m, x, -11, -21, 6, 11, blue); cylZ(m, x, -11, -23.4, 7.4, 2.4, navy); m.b(x - 4.6, -15.6, -23.8, 9.2, 9.2, .6, pool, { soft: 1, light: 9 }); for (const d of [-3, 0, 3]) m.b(x + d - .5, -16, -24.2, 1, 10, .8, M.steel, { soft: 1, same: 1 });
+    // sortie vers le collecteur, clapet et volant
+    m.b(x - 3.4, -13.4, 9, 6.8, 6.8, 8, blue).b(x - 4.6, -14.6, 11, 9.2, 9.2, 1.8, M.brass, { soft: 1 }); cyl(m, x, -8, 17, 3.4, 12, blue); cyl(m, x, 3, 17, 4.8, 1.8, M.brass);
+    m.b(x - .7, 13, 16.3, 1.4, 6, 1.4, M.steel, { soft: 1 }); for (const d of [-3.6, 2.6]) m.b(x - 3.6, 18.6, 17 + d, 7.2, 1, 1, red, { soft: 1 }).b(x + d, 18.6, 13.4, 1, 1, 7.2, red, { soft: 1 }); m.b(x - 3, 18.7, 16.6, 6, .8, .8, red, { soft: 1 });
+    lampPost(m, s * 37, -19, -20, '#5ac8ff');
+    m.b(s * 38 - 1, -19, -14, 2, 17, 2, iron2).b(s * 38 - 1, -19, 12, 2, 17, 2, iron2).b(s * 38 - .7, -3, -14, 1.4, 1.4, 28, M.brass, { soft: 1 }).b(s * 38 - .5, -10, -14, 1, 1, 28, M.brass, { soft: 1 });
+  }
+  // collecteur, avec deux regards ou l'on voit passer l'eau
+  for (let k = -2; k <= 2; k++) cylX(m, k * 16 - 8, 8, 17, 5, 16, k % 2 ? glassy : blue);
+  for (const x of [-40, -24.8, -9, 7.4, 23.2, 38.4]) cylX(m, x, 8, 17, 6.4, 1.6, M.brass, { soft: 1 });
+  // armoire de commande derriere le controleur : manometres, ecran, tuyaux de mesure
+  m.b(-9, -19, -7, 18, 34, 17, navy, { faces: { up: iron2 } }).b(-10, 15, -8, 20, 2.4, 19, iron, { faces: { up: iron2 } });
+  m.b(-12, 8, -23.4, 24, 5, 13.4, iron, { faces: { up: iron2 } }).b(-7, 8.8, -24, 14, 3.4, .8, M.gun, plate('H2O')); for (const s of [-1, 1]) m.b(s * 10 - 2, -19, -24, 4, 27, 6, iron).b(s * 10 - .6, -10, -24.6, 1.2, 14, .6, neon, { soft: 1 }).b(s * 9 + (s > 0 ? 0 : -1), -8, -5, 1, 12, 11, M.vent, { soft: 1 });
+  for (const s of [-1, 1]) { m.c(s * 5, 13, -17, 6, 6, 3, M.brass).c(s * 5, 14, -18.7, 4, 4, .6, M.glow('#e8f4ff'), { soft: 1, light: 12 }).b(s * 5 - .3, 15.6, -19.2, .6, 2.4, .3, red, { soft: 1, rot: ['z', s * 35] }); }
+  m.turned(['y', 180], () => { m.b(-8, -15, -10.8, 16, 9, 1, M.vent, { soft: 1 }); });
+  m.part('fan', () => { for (let a = 0; a < 180; a += 45) m.b(-7.6, 0, -1.4, 15.2, .8, 2.8, M.steel, { rot: ['y', a, [0, 0, 0]] }); cyl(m, 0, -.4, 0, 2, 2, M.brass); });
+  m.part('pulse', () => { m.b(-3, -2.4, -4.9, 6, 4.8, 9.8, pool).b(-3, -4.9, -2.4, 6, 9.8, 4.8, pool); });
+  return m;
+}
+
+// ------------------------------------------------------------------ pompe a petrole, 3 x 5 x 7 : balancier a tete de cheval, manivelle a contrepoids, tete de puits au fond
+function pumpjack() {
+  const m = new Model('oil_pump_controller', 56); m.max = [1, 2, 3];
+  slab(m, 1, 3, -40, 4, base, M.concrete || base, M.hazard);
+  for (const s of [-1, 1]) for (let z = -48; z <= 48; z += 16) m.b(s * 15 - 2.4, -36, z - 8, 4.8, 3.4, 16, orange).b(s * 15 - 3.4, -32.8, z - 8, 6.8, 1.2, 16, iron2, { soft: 1 });
+  for (const z of [-20, -4, 14, 28]) m.b(-13, -36, z, 26, 2.6, 3, iron2);
+  // chevalet : quatre jambes qui se rejoignent sous le palier, entretoises, echelle
+  const top = [0, 27, 0], leg = 65;
+  for (const s of [-1, 1]) for (const q of [-1, 1]) m.turned(['x', -q * 10.4, top], () => m.b(s * 4 - 1.8, 27 - leg, -1.8, 3.6, leg, 3.6, orange, { rot: ['z', s * 9.6, [s * 4, 27, 0]] }));
+  for (const [y, k] of [[-18, 45], [-1.2, 28], [13, 14]]) { const w = 8 + k * .5 - 3; for (const q of [-1, 1]) { const z = q * (27 - y) * .18; m.b(-w / 2 - 1, y, z - .9, w + 2, 2, 1.8, iron2); m.b(q * w / 2 - .9, y, -(27 - y) * .18, 1.8, 2, (27 - y) * .36, iron2); } }
+  m.c(0, -1, 0, 4, 3, 4, iron2, { soft: 1 });
+  for (let y = -32; y < 24; y += 4) m.b(-3, y, -(27 - y) * .184 - 2.2, 6, .9, .9, M.brass, { soft: 1, same: 1 });
+  m.c(0, 25, 0, 15, 2.6, 11, iron, { faces: { up: dark } }); for (const s of [-1, 1]) m.b(s * 6 - 1.8, 27.4, -3, 3.6, 7.4, 6, navy).b(s * 6 - 2.2, 30, -1.8, 4.4, 3.6, 3.6, M.brass, { soft: 1 });
+  // reducteur, moteur, courroie sous carter
+  m.b(-6.6, -36, -39, 13.2, 14, 18, navy, { faces: { up: iron2 } }).b(-5.4, -22, -36, 10.8, 13, 12, navy, { faces: { up: iron } }).b(-7.4, -23, -40, 14.8, 1.6, 20, iron, { soft: 1 }); cylX(m, -12, -14, -30, 2.6, 24, M.steel); for (const s of [-1, 1]) cylX(m, s * 6.4 - .9, -14, -30, 4.4, 1.8, M.brass, { soft: 1 });
+  m.b(-9, -36, -19, 18, 3, 12, iron2); cylX(m, -8.6, -26.6, -13, 6, 15, teal); for (let i = 0; i < 5; i++) cylX(m, -6.6 + i * 2.6, -26.6, -13, 6.7, .8, slate, { soft: 1 }); cylX(m, 6.4, -26.6, -13, 4.4, 2.4, M.gun);
+  m.b(8.6, -33, -34, 2.6, 14, 27, M.hazard).b(11.2, -30, -31, .5, 8, 21, M.vent, { soft: 1 }); m.b(-4, -21, -16, 8, 3.4, 6, M.gun).b(-3, -20, -16.5, 6, 1.4, .6, leds, { soft: 1, light: 9 });
+  cyl(m, -4, -20, -9.4, 1.4, 11, soot); m.c(-4, -9.6, -9.4, 3.8, 1.2, 3.8, iron2, { soft: 1 });
+  // cadre du controleur
+  for (const s of [-1, 1]) m.b(s * 10.4 - 2.2, -36, -55, 4.4, 29, 8, iron).b(s * 10.4 - .6, -28, -55.6, 1.2, 18, .6, M.glow('#ffb347'), { soft: 1, light: 15 }); m.b(-12.6, -8, -55, 25.2, 5, 11, iron, { faces: { up: iron2 } }).b(-7, -7.2, -55.8, 14, 3.6, .8, M.gun, plate('OIL'));
+  // tete de puits : bride, vannes, presse-etoupe, depart vers la cuve
+  m.c(0, -36, 32, 17, 2, 17, iron2, { faces: { up: M.grate } }); cyl(m, 0, -34, 32, 5.4, 3, M.gun); cyl(m, 0, -31, 32, 3.6, 5, red); cyl(m, 0, -26, 32, 5, 1.8, M.brass); cyl(m, 0, -24.2, 32, 3.2, 5, red); cyl(m, 0, -19.2, 32, 4.4, 1.6, M.brass); cyl(m, 0, -17.6, 32, 2.2, 3.6, M.steel);
+  m.b(3, -30.4, 30.4, 11, 3.2, 3.2, red).b(12, -30.4, 30.4, 3.2, 3.2, 18, red).b(-9, -30, 30.8, 7, 2.4, 2.4, red).b(-11, -32, 28.8, 2, 6.4, 6.4, M.brass, { soft: 1 }).b(7, -27.4, 31.3, 1.4, 3.4, 1.4, M.steel, { soft: 1 }).b(4.6, -24.4, 29, 6.2, 1, 6, blue, { soft: 1 });
+  // cuve couchee, au fond, avec sa jauge
+  for (const x of [-10, 10]) m.b(x - 2, -36, 42, 4, 5, 12, iron2); cylX(m, -16, -23, 48, 7.6, 32, olive); for (const x of [-17, -1, 15]) cylX(m, x, -23, 48, 8.1, 2, iron2, { soft: 1 }); m.b(-3, -15.6, 46, 6, 2.4, 4, navy).b(-1, -13.4, 47, 2, 3, 2, M.brass, { soft: 1 });
+  m.turned(['y', 180], () => m.b(3, -26, -56, 11, 5, .8, M.gun, plate('OIL')).b(-9.6, -29, -56, 2.4, 11, .8, oil, { soft: 1, light: 9 }).b(-10.4, -30, -55.8, 4, 13, .6, M.gun, { soft: 1 }));
+  for (const [x, z] of [[-20, -52], [20, -52], [-20, 52], [20, 52]]) lampPost(m, x, -36, z, '#ffb347');
+  // pieces mobiles : balancier (pivot en 0,0), manivelle, bielles, tige et cables
+  m.part('beam', () => {
+    m.b(-2.6, -3, -37, 5.2, 6, 62, orange).b(-3.8, 2.6, -37, 7.6, 1.2, 62, orange).b(-3.8, -3.8, -37, 7.6, 1.2, 62, orange); for (let z = -30; z < 24; z += 9) m.b(-3.2, -2.8, z, 6.4, 5.6, 1, iron2);
+    cylX(m, -8.4, 0, 0, 2.4, 16.8, M.steel); m.b(-15, -3, -36, 30, 4, 4, iron2); for (const s of [-1, 1]) cylX(m, s * 13 - 1.8, -1, -34, 3, 3.6, M.brass);
+    for (let a = -26; a <= 26; a += 6.5) m.b(-3.6, -2, 22, 7.2, 4, 10, a % 13 ? orange : red, { rot: ['x', a, [0, 0, 0]] }); m.b(-3, -9, 20, 6, 18, 5, orange).b(-2, -10, 14, 4, 3, 10, orange, { rot: ['x', 38] });
+  });
+  m.part('crank', () => { for (const s of [-1, 1]) { m.b(s * 10 - 1.4, -4, -3, 2.8, 16, 6, iron); m.b(s * 10 - 1.9, 4, -7.6, 3.8, 11, 15.2, red).b(s * 10 - 1.9, 14, -5.4, 3.8, 2.4, 10.8, red).b(s * 10 - 2.2, 6, -2, 4.4, 6, 4, iron2); cylX(m, s * 11.8 - 1.8, 9, 0, 1.6, 3.6, M.steel); } });
+  m.part('pitman', () => { m.b(-1.1, 0, -1.5, 2.2, 44, 3, orange).b(-1.5, -2, -2.4, 3, 4.4, 4.8, iron2).b(-1.5, 41.6, -2.4, 3, 4.4, 4.8, iron2); });
+  m.part('rod', () => { m.c(0, -22, 0, 1.4, 24, 1.4, M.steel).c(0, 0, 0, 8.4, 2, 3.4, M.brass).c(0, 2, 0, 2.6, 1.6, 2.6, iron2); }).part('cable', () => { for (const x of [-3, 3]) m.b(x - .4, 0, -.4, .8, 16, .8, M.gun); });
+  return m;
+}
+
 // ================================================================== ecriture
-const ALL = [core1(), core2(), core3(), fusion(), fission(), pylon('uplink_pylon', true), pylon('downlink_pylon', false), orePlant(), refinery(), accelerator(), arms(), gate(), wind(), solar()], DONE = ALL.map(m => ({ m, still: m.quads(m.boxes, true), parts: Object.fromEntries(Object.entries(m.parts).map(([k, l]) => [k, m.quads(l, false)])) }));
+const ALL = [core1(), core2(), core3(), fusion(), fission(), pylon('uplink_pylon', true), pylon('downlink_pylon', false), orePlant(), refinery(), accelerator(), arms(), gate(), wind(), solar(), waterPump(), pumpjack(), ...require('./ateliers_modeles.js')({ Model, M, slab, cyl, cylX, cylZ, bolts, rail, plate, greeble, glowing, graph, leds, tubes, pane, glassy, pool, boil, board, winding, copper, iron, iron2, dark, base, navy, blue, teal, orange, red, olive, slate, soot, cream, white, violet, steel, drum, drum2, mesh, belt, heap, oil, hotm, beamy, neon, crystal, green, barsG, screen, rusty, rotP })], DONE = ALL.map(m => ({ m, still: m.quads(m.boxes, true), parts: Object.fromEntries(Object.entries(m.parts).map(([k, l]) => [k, m.quads(l, false)])) }));
 SOLID.pack([38, 40, 44, 255]); GLASS.pack([0, 0, 0, 0]);
 SOLID.im.save(mc.abs(`${A}textures/block/structures.png`)); GLASS.im.save(mc.abs(`${A}textures/block/structures_glass.png`));
 const uvs = q => { const { x, y, w, h } = q.f; return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]]; }, i10 = v => Math.round(v * 100);
@@ -563,7 +638,7 @@ for (const { m, still, parts } of DONE) {
   // la forme et les cases occupees servent aussi au serveur
   const s = mc.abs(`src/main/resources/data/uranium/structures/${m.id}.json`); fs.mkdirSync(require('path').dirname(s), { recursive: true }); fs.writeFileSync(s, JSON.stringify({ cells: Object.keys(cells), lit: [...new Set(still.filter(q => q.light).map(q => m.cell(q.q).join()))], shapes: shapes(m) }));
   console.log(m.id, m.boxes.length, 'boites', still.length, 'faces', Object.values(parts).flat().length, 'mobiles', Object.keys(cells).length, 'cases', Math.round(fs.statSync(f).size / 1024), 'Ko');
-  const tilt = (l, a, d) => l.map(q => ({ ...q, v: q.v.map(p => rotP(p, { a, d, o: [0, 0, 0] })) })), dyn = Object.entries(parts).flatMap(([k, l]) => k === 'ring1' ? tilt(tilt(l, 'x', 62), 'y', 40) : k === 'ring2' ? tilt(tilt(l, 'x', -58), 'y', -30) : m.id === 'fission_reactor' ? k === 'boil' ? [] : [k === 'fan' ? [15, -13, 31] : [0, 0, 3]].flatMap(o => l.map(q => ({ ...q, v: q.v.map(p => p.map((v, i) => v + o[i])) }))) : l), all = [...still, ...dyn].map(q => ({ v: q.v, uvs: uvs(q), tex: q.glass ? GLASS.im : SOLID.im, g: q.glass }));
+  const tilt = (l, a, d) => l.map(q => ({ ...q, v: q.v.map(p => rotP(p, { a, d, o: [0, 0, 0] })) })), dyn = Object.entries(parts).flatMap(([k, l]) => k.includes('|') ? l.map(q => ({ ...q, v: q.v.map(p => p.map((v, i) => v + +k.split('|')[1].split(',')[i])) })) : k === 'ring1' ? tilt(tilt(l, 'x', 62), 'y', 40) : k === 'ring2' ? tilt(tilt(l, 'x', -58), 'y', -30) : m.id === 'fission_reactor' ? k === 'boil' ? [] : [k === 'fan' ? [15, -13, 31] : [0, 0, 3]].flatMap(o => l.map(q => ({ ...q, v: q.v.map(p => p.map((v, i) => v + o[i])) }))) : l), all = [...still, ...dyn].map(q => ({ v: q.v, uvs: uvs(q), tex: q.glass ? GLASS.im : SOLID.im, g: q.glass }));
   if (m.id === 'fusion_controller') { const T = new Img(1, 1); T.set(0, 0, [255, 225, 255, 255]); const n = 40; for (let i = 0; i < n; i++) for (let j = 0; j < 8; j++) { const P = (i, j) => { const a = i / n * 6.283, b = j / 8 * 6.283, k = Math.pow(Math.abs(Math.cos(a)) ** 4 + Math.abs(Math.sin(a)) ** 4, -.25), r = 42 * k ** .55 + Math.cos(b) * 7.4; return [Math.cos(a) * r, Math.sin(b) * 7.4, Math.sin(a) * r]; }; all.push({ v: [P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)], uvs: [[0, 0], [0, 0], [0, 0], [0, 0]], tex: T, g: false }); } }
   all.sort((a, b) => a.g - b.g); if (still.length) BOARD.push([m.id, all]);
 }
@@ -602,4 +677,5 @@ for (const [id, el, up] of [['uplink_pylon', 'UplinkPylon', true], ['downlink_py
 mc.lang('block.uranium.structure_part', 'Structure', 'Structure');
 mc.element('UraniumStructures', 'code', { reg: 'uranium_structures', locked: true, path: mc.R.mod_elements.find(e => e.name === 'UraniumMultiblocks').path, files: [`${J}UraniumStructures.java`] });
 mc.save();
+if (process.argv[5]) { const want = process.argv[5].split(','); for (let i = BOARD.length - 1; i >= 0; i--) if (!want.some(w => BOARD[i][0].includes(w))) BOARD.splice(i, 1); }
 if (process.argv[2]) { sheet(PLATES, process.argv[2].replace('.png', '_pylones.png'), { cols: 2, cell: 320 }); const big = BOARD.map(([n, q]) => [n, render(q, { w: 760, h: 700, yaw: +(process.argv[3] || 45), pitch: +(process.argv[4] || 30), bg: [22, 28, 34] })]), im = new Img(1520, 700 * Math.ceil(BOARD.length / 2)); big.forEach(([, s], i) => { for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) im.set((i % 2) * 760 + x, Math.floor(i / 2) * 700 + y, s.get(x, y)); }); im.save(process.argv[2]); }

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "uranium:block/scroll_compressor"
+    },
+    "facing=east": {
+      "model": "uranium:block/scroll_compressor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "uranium:block/scroll_compressor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "uranium:block/scroll_compressor",
+      "y": 270
+    }
+  }
+}
