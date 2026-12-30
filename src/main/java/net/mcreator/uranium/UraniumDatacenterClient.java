@@ -71,7 +71,7 @@ public final class UraniumDatacenterClient {
     }
 
     // ================================================================== modules dans la baie
-    static final class Modules extends BlockEntityRenderState { float yaw; final List<@Nullable ItemStackRenderState> rows = new ArrayList<>(); }
+    static final class Modules extends BlockEntityRenderState { float yaw; int light; final List<@Nullable ItemStackRenderState> rows = new ArrayList<>(); }
 
     static final class Rack implements BlockEntityRenderer<BlockEntity, Modules> {
         private final ItemModelResolver models;
@@ -100,6 +100,7 @@ public final class UraniumDatacenterClient {
         public void extractRenderState(BlockEntity be, Modules s, float part, Vec3 cam, ModelFeatureRenderer.@Nullable CrumblingOverlay crack) {
             BlockEntityRenderState.extractBase(be, s, crack);
             s.rows.clear();
+            s.light = UraniumReactor.is(be.getBlockState(), "formed") ? 0xF000F0 : s.lightCoords; // une baie allumee brille dans le noir
             s.yaw = 180 - UraniumReactor.facing(be.getBlockState()).toYRot();
             String led = be.getPersistentData().getStringOr("dcLed", "");
             boolean on = UraniumReactor.is(be.getBlockState(), "formed");
@@ -124,7 +125,7 @@ public final class UraniumDatacenterClient {
                 if (s.rows.get(i) == null) continue;
                 ps.pushPose();
                 ps.translate(0, (5.5 - i) / 16, 0); // douze unites, de 14 a 2, la premiere en haut
-                s.rows.get(i).submit(ps, out, s.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+                s.rows.get(i).submit(ps, out, s.light, OverlayTexture.NO_OVERLAY, 0);
                 ps.popPose();
             }
             ps.popPose();
@@ -153,12 +154,12 @@ public final class UraniumDatacenterClient {
             ps.pushPose();
             ps.translate(0.5, 0.5, 0.5);
             ps.mulPose(Axis.YP.rotationDegrees(s.yaw));
-            ps.translate(0, 0.32, 11.8 / 16 - 0.5 - 0.004);
+            ps.translate(0, 0.33, 11.8 / 16 - 0.5 - 0.004);
             ps.mulPose(Axis.YP.rotationDegrees(180));
-            ps.scale(0.0115f, -0.0115f, 0.0115f);
+            ps.scale(0.0105f, -0.0105f, 0.0105f);
             for (int i = 1; i < s.text.length; i++) {
                 int col = i == 1 ? s.text[1].equals("ONLINE") ? GOOD : BAD : i == s.text.length - 1 ? lamp : 0xFF9FE8FF;
-                out.submitText(ps, -font.width(s.text[i]) / 2f, (i - 1) * 13, Component.literal(s.text[i]).getVisualOrderText(), false, Font.DisplayMode.POLYGON_OFFSET, 0xF000F0, col, 0, 0);
+                out.submitText(ps, -font.width(s.text[i]) / 2f, (i - 1) * 11, Component.literal(s.text[i]).getVisualOrderText(), false, Font.DisplayMode.POLYGON_OFFSET, 0xF000F0, col, 0, 0);
             }
             ps.popPose();
         }
@@ -274,7 +275,7 @@ public final class UraniumDatacenterClient {
             int pct = s[1] == 0 ? 0 : (int) (s[0] * 100 / s[1]), draw = v.getIntOr("draw", 0), ups = v.getIntOr("ups", 0);
             boolean online = v.getBooleanOr("online", false);
             line(g, "Status", online ? "ONLINE" : "OFFLINE", x, y, online ? GOOD : BAD);
-            line(g, "Disks", pct + "%  (" + fe(s[0]) + " / " + fe(s[1]) + " B)", x, y + 13, pct > 90 ? WARN : INK);
+            line(g, "Disks", pct + "% of " + UraniumPower.amount(s[1]) + " bytes", x, y + 13, pct > 90 ? WARN : INK);
             g.fill(x, y + 23, x + 142, y + 29, 0xFF0B0D10);
             g.fill(x + 1, y + 24, x + 1 + 140 * Math.min(100, pct) / 100, y + 28, pct > 90 ? WARN : COLD);
             line(g, "Types", Long.toString(s[2]), x, y + 35, INK);
@@ -283,7 +284,7 @@ public final class UraniumDatacenterClient {
             line(g, "Autonomy", draw == 0 ? "-" : (v.getLongOr("pdu", 0) + ups) / draw / 20 + " s without mains", x, y + 74, INK);
             line(g, "Switches", v.getIntOr("sw", 0) + " / 4", x, y + 87, INK);
             line(g, "Site links", up[1] == 0 ? "none" : up[0] + " / " + up[1] + " up", x, y + 100, up[0] < up[1] ? WARN : INK);
-            line(g, "Tape libraries", Integer.toString(v.getIntOr("tapes", 0)), x, y + 113, INK);
+            line(g, "Tapes", Integer.toString(v.getIntOr("tapes", 0)), x, y + 113, INK);
             line(g, "Autocraft", v.getStringOr("jobs", "").isEmpty() ? "-" : v.getStringOr("jobs", ""), x, y + 126, INK);
             boolean mute = v.getBooleanOr("mute", false);
             b.button(g, mx, my, x, y + 160, 80, 14, mute ? "ALARM OFF" : "ALARM ON", !mute, WARN, "Sound of the console when something serious happens.", admin() ? () -> send(MUTE, 0, "") : null);

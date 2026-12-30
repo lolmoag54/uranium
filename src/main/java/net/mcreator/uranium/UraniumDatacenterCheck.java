@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
@@ -40,6 +41,10 @@ public final class UraniumDatacenterCheck {
 
     private static void put(ServerLevel l, BlockPos p, String id) { l.setBlock(p, UraniumReactor.block(id).defaultBlockState(), 3); }
     private static ItemStack thing(String id) { return new ItemStack(UraniumReactor.item(id)); }
+    private static void use(ServerLevel l, FakePlayer p, ItemStack s, BlockPos at, net.minecraft.core.Direction side) {
+        p.setItemInHand(InteractionHand.MAIN_HAND, s);
+        p.gameMode.useItemOn(p, l, s, InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(at), side, at, false));
+    }
     private static long stock(ServerLevel l, BlockPos p) { return Networks.get(l, p).contents().getOrDefault(STONE, 0L); }
 
     private static void site(ServerLevel l, BlockPos o) {
@@ -114,10 +119,37 @@ public final class UraniumDatacenterCheck {
         put(l, A.west(), "storage_controller");
         is("a second controller does not unlock", UraniumDatacenter.access(Networks.get(l, A), p), 3);
         l.removeBlock(A.west(), false);
+        // de vrais clics, par le meme chemin qu'un joueur
+        p.setData(UraniumTechTree.TechTreeCommon.UNLOCKED, new java.util.HashSet<>(UraniumTechTree.TechTree.BY_ID.keySet()));
+        UraniumDatacenter.grant(conf, p.getUUID().toString(), "DcCheck", 1);
+        p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        p.snapTo(A.getX() + 4.5, A.getY(), A.getZ() + 2.5);
+        is("a reader cannot break the cabinet", p.gameMode.destroyBlock(A.east()) || l.getBlockState(A.east()).isAir(), false);
+        use(l, p, new ItemStack(UraniumReactor.item("export_bus")), A.east().below(), net.minecraft.core.Direction.SOUTH);
+        is("a reader cannot plug a bus", l.getBlockState(A.east().below().south()).isAir(), true);
+        use(l, p, ItemStack.EMPTY, A.east(8), net.minecraft.core.Direction.SOUTH);
+        is("door shut without badge", UraniumReactor.is(l.getBlockState(A.east(8)), "open"), false);
+        ItemStack badge = thing("access_badge");
+        p.setItemInHand(InteractionHand.MAIN_HAND, badge);
+        p.gameMode.useItem(p, l, badge, InteractionHand.MAIN_HAND);
+        is("badge signed", UraniumDatacenter.tag(badge).getStringOr("dcName", ""), "DcCheck");
+        use(l, p, badge, A.east(8), net.minecraft.core.Direction.SOUTH);
+        is("door open with badge, both halves", UraniumReactor.is(l.getBlockState(A.east(8)), "open") && UraniumReactor.is(l.getBlockState(A.east(8).above()), "open"), true);
+        UraniumDatacenter.grant(conf, p.getUUID().toString(), "DcCheck", 4);
+        use(l, p, new ItemStack(UraniumReactor.item("export_bus")), A.east().below(), net.minecraft.core.Direction.SOUTH);
+        is("an administrator plugs it", l.getBlockState(A.east().below().south()).isAir(), false);
+        is("and removes it", p.gameMode.destroyBlock(A.east().below().south()), true);
         conf.putBoolean("locked", false);
+        UraniumDatacenter.fail(l, A.east(), be, 1, "check");
+        use(l, p, thing("disk_repair_kit"), A.east(), net.minecraft.core.Direction.SOUTH);
+        is("repair kit", UraniumDatacenter.failed(c.getItem(1)), false);
+        use(l, p, new ItemStack(Items.DIAMOND), A.east(3), net.minecraft.core.Direction.SOUTH);
+        is("console watches the item", UraniumDatacenter.conf(n).getListOrEmpty("rules").size(), 1);
+        ItemStack key = thing("site_link_key");
+        use(l, p, key, B.east(5), net.minecraft.core.Direction.SOUTH);
+        use(l, p, key, A.east(5), net.minecraft.core.Direction.SOUTH);
+        is("site link key pairs both ends", UraniumDatacenter.joined(l, A.east(5)) != null && UraniumDatacenter.joined(l, B.east(5)) != null, true);
 
-        UraniumDatacenter.join(l.getBlockEntity(A.east(5)), "minecraft:overworld", B.east(5));
-        UraniumDatacenter.join(l.getBlockEntity(B.east(5)), "minecraft:overworld", A.east(5));
         is("site link reads the other base", stock(l, B), stock(l, A));
         is("take through the link", Networks.get(l, B).extract(STONE, 100, false), 100L);
         is("both sites agree", stock(l, B), stock(l, A));
@@ -139,6 +171,9 @@ public final class UraniumDatacenterCheck {
         long sum = 0;
         for (int i = 0; i < 3; i++) for (var s : CellSpec.data(c.getItem(i)).items()) sum += s.count();
         is("content still on the disks", sum, kept);
+        is("door closed by itself", UraniumReactor.is(l.getBlockState(A.east(8)), "open"), false);
+        l.destroyBlock(B.east(), true);
+        is("a broken cabinet drops its modules", l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(B.east()).inflate(3)).stream().mapToInt(x -> x.getItem().getCount()).sum(), 8);
         ((Container) l.getBlockEntity(A.east(7))).setItem(0, new ItemStack(UraniumReactor.item("naphtha"), 8));
     }
 }

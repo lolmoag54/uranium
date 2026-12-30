@@ -605,6 +605,8 @@ public final class UraniumDatacenter {
     // ------------------------------------------------------------------ alertes : « 2 » grave, « 1 » a surveiller
     static List<String> alerts(ServerLevel l, Network n) {
         List<String> out = new ArrayList<>();
+        int hot = 0;
+        double top = Double.NaN;
         if (n.controllers.isEmpty()) out.add("2No storage controller on this network");
         else if (!n.online()) out.add("2Storage controller stopped: no power, or its room is too hot");
         for (BlockPos p : n.cabinets) {
@@ -615,8 +617,10 @@ public final class UraniumDatacenter {
             int lost = lost(c);
             if (lost > 0) out.add(raid(c) && lost == 1 ? "1RAID degraded, put an empty disk of the same size" + at : "2" + lost + " failed disk" + (lost > 1 ? "s" : "") + ", content offline" + at);
             double t = UraniumClimate.bayTemp(l, p);
-            if (t >= HOT) out.add((t >= BURNING ? "2" : "1") + "Cabinet at " + Math.round(t) + " C" + at);
+            if (t >= HOT) hot++;
+            if (t >= HOT && !(t <= top)) top = t;
         }
+        if (hot > 0) out.add((top >= BURNING ? "2" : "1") + hot + " cabinet" + (hot > 1 ? "s" : "") + " too hot, up to " + Math.round(top) + " C: disks may fail");
         for (BlockPos p : n.pdus) if (fe(l, p) < PDU_FE / 4) out.add((fe(l, p) == 0 ? "2PDU without power" : "1PDU low") + " (" + p.toShortString() + ")");
         for (BlockPos p : n.links) if (joined(l, p) == null) out.add("1Site link down (" + p.toShortString() + ")");
         for (BlockPos p : n.generators) { Container c = bay(l, p); if (c != null && UraniumPower.fuel(UraniumPower.Kind.OIL, c.getItem(0)) == 0 && ((BlockEntity) c).getPersistentData().getIntOr("dcFuel", 0) == 0) out.add("1Backup generator without fuel (" + p.toShortString() + ")"); }

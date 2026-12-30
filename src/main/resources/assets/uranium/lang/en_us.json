@@ -2730,7 +2730,7 @@
   "block.uranium.cable_tray": "Cable Tray",
   "item.uranium.cable_tray": "Cable Tray",
   "block.uranium.cable_tray.description_0": "Hangs from the ceiling with its colored fibers.",
-  "block.uranium.cable_tray.description_1": "Links storage blocks like a storage cable.",
+  "block.uranium.cable_tray.description_1": "Links storage blocks like a storage cable. A bus against it moves 16 more items.",
   "block.uranium.containment_panel": "Containment Panel",
   "item.uranium.containment_panel": "Containment Panel",
   "block.uranium.containment_panel.description_0": "Glass wall that closes a server aisle.",
