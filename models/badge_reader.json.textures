@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "badge_reader",
+        "particle": "badge_reader"
+      }
+    }
+  }
+}

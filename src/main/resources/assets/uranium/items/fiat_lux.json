@@ -1,6 +1,78 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "uranium:item/fiat_lux"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "uranium:item/fiat_lux"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "uranium:item/fiat_lux",
+      "model": {
+        "type": "uranium:boss_arm",
+        "mesh": "fiat_lux",
+        "parts": [
+          {
+            "id": "wingr",
+            "at": [
+              -0.0625,
+              0.375,
+              0
+            ],
+            "axis": "x",
+            "swing": 5,
+            "rate": 1.7
+          },
+          {
+            "id": "wingl",
+            "at": [
+              0.0625,
+              0.375,
+              0
+            ],
+            "axis": "x",
+            "swing": -5,
+            "rate": 1.7
+          },
+          {
+            "id": "halo",
+            "at": [
+              0,
+              0.6375,
+              0
+            ],
+            "axis": "u",
+            "spin": 34
+          },
+          {
+            "id": "halob",
+            "at": [
+              0,
+              0.88125,
+              0
+            ],
+            "axis": "u",
+            "spin": -52
+          },
+          {
+            "id": "eye",
+            "at": [
+              0,
+              0.375,
+              0
+            ],
+            "axis": "x",
+            "swing": 14,
+            "rate": 0.8
+          }
+        ]
+      }
+    }
   }
 }

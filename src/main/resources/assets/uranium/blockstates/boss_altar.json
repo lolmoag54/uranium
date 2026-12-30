@@ -1,22 +1,124 @@
 {
   "variants": {
-    "boss=0": {
-      "model": "uranium:block/boss_altar"
+    "boss=0,facing=north": {
+      "model": "uranium:block/altar_donar_big"
     },
-    "boss=1": {
-      "model": "uranium:block/boss_altar"
+    "boss=0,facing=east": {
+      "model": "uranium:block/altar_donar_big",
+      "y": 90
     },
-    "boss=2": {
-      "model": "uranium:block/boss_altar"
+    "boss=0,facing=south": {
+      "model": "uranium:block/altar_donar_big",
+      "y": 180
     },
-    "boss=3": {
-      "model": "uranium:block/boss_altar"
+    "boss=0,facing=west": {
+      "model": "uranium:block/altar_donar_big",
+      "y": 270
     },
-    "boss=4": {
-      "model": "uranium:block/boss_altar"
+    "boss=1,facing=north": {
+      "model": "uranium:block/altar_vaelkor_big"
     },
-    "boss=5": {
-      "model": "uranium:block/boss_altar"
+    "boss=1,facing=east": {
+      "model": "uranium:block/altar_vaelkor_big",
+      "y": 90
+    },
+    "boss=1,facing=south": {
+      "model": "uranium:block/altar_vaelkor_big",
+      "y": 180
+    },
+    "boss=1,facing=west": {
+      "model": "uranium:block/altar_vaelkor_big",
+      "y": 270
+    },
+    "boss=2,facing=north": {
+      "model": "uranium:block/altar_bakel_big"
+    },
+    "boss=2,facing=east": {
+      "model": "uranium:block/altar_bakel_big",
+      "y": 90
+    },
+    "boss=2,facing=south": {
+      "model": "uranium:block/altar_bakel_big",
+      "y": 180
+    },
+    "boss=2,facing=west": {
+      "model": "uranium:block/altar_bakel_big",
+      "y": 270
+    },
+    "boss=3,facing=north": {
+      "model": "uranium:block/altar_orlogar_big"
+    },
+    "boss=3,facing=east": {
+      "model": "uranium:block/altar_orlogar_big",
+      "y": 90
+    },
+    "boss=3,facing=south": {
+      "model": "uranium:block/altar_orlogar_big",
+      "y": 180
+    },
+    "boss=3,facing=west": {
+      "model": "uranium:block/altar_orlogar_big",
+      "y": 270
+    },
+    "boss=4,facing=north": {
+      "model": "uranium:block/altar_vesper_big"
+    },
+    "boss=4,facing=east": {
+      "model": "uranium:block/altar_vesper_big",
+      "y": 90
+    },
+    "boss=4,facing=south": {
+      "model": "uranium:block/altar_vesper_big",
+      "y": 180
+    },
+    "boss=4,facing=west": {
+      "model": "uranium:block/altar_vesper_big",
+      "y": 270
+    },
+    "boss=5,facing=north": {
+      "model": "uranium:block/altar_uriel_big"
+    },
+    "boss=5,facing=east": {
+      "model": "uranium:block/altar_uriel_big",
+      "y": 90
+    },
+    "boss=5,facing=south": {
+      "model": "uranium:block/altar_uriel_big",
+      "y": 180
+    },
+    "boss=5,facing=west": {
+      "model": "uranium:block/altar_uriel_big",
+      "y": 270
+    },
+    "boss=6,facing=north": {
+      "model": "uranium:block/altar_rufus_big"
+    },
+    "boss=6,facing=east": {
+      "model": "uranium:block/altar_rufus_big",
+      "y": 90
+    },
+    "boss=6,facing=south": {
+      "model": "uranium:block/altar_rufus_big",
+      "y": 180
+    },
+    "boss=6,facing=west": {
+      "model": "uranium:block/altar_rufus_big",
+      "y": 270
+    },
+    "boss=7,facing=north": {
+      "model": "uranium:block/altar_ylem_big"
+    },
+    "boss=7,facing=east": {
+      "model": "uranium:block/altar_ylem_big",
+      "y": 90
+    },
+    "boss=7,facing=south": {
+      "model": "uranium:block/altar_ylem_big",
+      "y": 180
+    },
+    "boss=7,facing=west": {
+      "model": "uranium:block/altar_ylem_big",
+      "y": 270
     }
   }
 }

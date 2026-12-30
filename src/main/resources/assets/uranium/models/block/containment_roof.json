@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/containment_roof",
+  "textures": {
+    "0": "uranium:block/containment_roof",
+    "all": "uranium:block/containment_roof",
+    "particle": "uranium:block/containment_roof"
+  }
+}

@@ -138,7 +138,7 @@ public final class UraniumBosses {
     static final int[] TALK = {50, 131, 120, 68, 67, 110, 123, 97, 108, 125, 125, 127, 132, 91, 111, 157, 114, 83, 60, 93, 77, 23, 114, 89, 103, 61, 73, 93, 77, 61, 62, 71, 49, 74, 73, 61, 78, 94, 84, 53, 53, 55, 78, 74, 68, 57, 86, 86, 61, 62, 52, 73, 102, 71, 90, 97, 59, 50, 79, 50, 102, 141, 74, 61, 66, 87, 85, 38, 67, 67, 46, 46, 61, 74, 65};
     static final int QUILL = 20, SWORD = 21, HALO = 22, STOP = 23, COUNT = 24, HAND = 25, SPEECH = 26, SCAN = 27; // SCAN : portee du relais sans fil, dessinee par UraniumRelay
 
-    public record Fx(int kind, double x, double y, double z, float a, float b, float c, int dur, int color) implements CustomPacketPayload {
+    public record Fx(int kind, double x, double y, double z, float a, float b, float c, int dur, int color, int style) implements CustomPacketPayload {
         public static final Type<Fx> TYPE = new Type<>(Identifier.fromNamespaceAndPath(MODID, "boss_fx"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Fx> CODEC = StreamCodec.of((buf, v) -> {
             buf.writeByte(v.kind);
@@ -150,25 +150,26 @@ public final class UraniumBosses {
             buf.writeFloat(v.c);
             buf.writeVarInt(v.dur);
             buf.writeInt(v.color);
-        }, buf -> new Fx(buf.readByte(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readVarInt(), buf.readInt()));
+            buf.writeByte(v.style);
+        }, buf -> new Fx(buf.readByte(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readVarInt(), buf.readInt(), buf.readByte()));
 
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
     @SubscribeEvent
     public static void payloads(RegisterPayloadHandlersEvent e) {
-        e.registrar("bosses1").playToClient(Fx.TYPE, Fx.CODEC, (p, ctx) -> ctx.enqueueWork(() -> Client.accept(p)));
+        e.registrar("bosses2").playToClient(Fx.TYPE, Fx.CODEC, (p, ctx) -> ctx.enqueueWork(() -> Client.accept(p)));
     }
 
     static void fx(ServerLevel l, int kind, Vec3 p, double a, double b, double c, int dur, int color) {
-        PacketDistributor.sendToPlayersNear(l, null, p.x, p.y, p.z, 96, new Fx(kind, p.x, p.y, p.z, (float) a, (float) b, (float) c, dur, color));
+        PacketDistributor.sendToPlayersNear(l, null, p.x, p.y, p.z, 96, new Fx(kind, p.x, p.y, p.z, (float) a, (float) b, (float) c, dur, color, UraniumBossArt.style));
     }
 
     /** Eclair entre deux points. */
     static void bolt(ServerLevel l, Vec3 a, Vec3 b, int dur, int color) { fx(l, BOLT, a, b.x - a.x, b.y - a.y, b.z - a.z, dur, color); }
 
     static void toPlayer(ServerPlayer to, int kind, Vec3 p, double a, double b, double c, int dur, int color) {
-        PacketDistributor.sendToPlayer(to, new Fx(kind, p.x, p.y, p.z, (float) a, (float) b, (float) c, dur, color));
+        PacketDistributor.sendToPlayer(to, new Fx(kind, p.x, p.y, p.z, (float) a, (float) b, (float) c, dur, color, UraniumBossArt.style));
     }
 
     // ------------------------------------------------------------------ outils
@@ -213,6 +214,7 @@ public final class UraniumBosses {
     static boolean holds(ItemStack s, String id) { return !s.isEmpty() && BuiltInRegistries.ITEM.getKey(s.getItem()).equals(Identifier.fromNamespaceAndPath(MODID, id)); }
 
     static void sound(Level l, Vec3 p, String id, float vol, float pitch) {
+        if (UraniumBossArt.say(l, p, id, vol, pitch)) return; // le boss a son propre son
         SoundEvent s = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.withDefaultNamespace(id));
         if (s != null) l.playSound(null, p.x, p.y, p.z, s, SoundSource.HOSTILE, vol, pitch);
     }
@@ -231,6 +233,10 @@ public final class UraniumBosses {
     static ParticleOptions dust(int color, float size) { return new DustParticleOptions(color, size); }
 
     static void parts(ServerLevel l, ParticleOptions o, Vec3 p, int n, double spread, double speed) {
+        if (o.getType() == ParticleTypes.BLOCK) { // des eclats nes au visage d'un joueur lui boucheraient la vue
+            for (ServerPlayer q : l.players()) if (q.getEyePosition().distanceToSqr(p) > 5) l.sendParticles(q, o, false, false, p.x, p.y, p.z, n, spread, spread, spread, speed);
+            return;
+        }
         UraniumVfx.puffs(l, o, p.x, p.y, p.z, n, spread, spread, spread, speed);
     }
 
@@ -249,7 +255,11 @@ public final class UraniumBosses {
         return e.isAlive() && !isBoss(e) && !(e instanceof Player p && (p.isCreative() || p.isSpectator()));
     }
 
-    static void later(int ticks, Runnable r) { UraniumMod.queueServerWork(Math.max(1, ticks), r); }
+    /** Plus tard, avec le meme style (UraniumBossArt) qu'au moment de la demande. */
+    static void later(int ticks, Runnable r) {
+        int s = UraniumBossArt.style;
+        UraniumMod.queueServerWork(Math.max(1, ticks), s == 0 ? r : () -> UraniumBossArt.with(s, r));
+    }
 
     // ------------------------------------------------------------------ blocs decoratifs (Display) : pics de corium, rochers souleves
     static ListTag floats(double... v) {
@@ -323,6 +333,7 @@ public final class UraniumBosses {
         double yaw = rnd.nextDouble() * 6.28;
         spike(l, p, (rnd.nextInt(3) == 0 ? Blocks.MAGMA_BLOCK : Blocks.BLACKSTONE).defaultBlockState(), 0.55 + rnd.nextDouble() * 0.35, 1.5 + rnd.nextDouble() * 1.1, yaw, 0.15 + rnd.nextDouble() * 0.35, 9 + rnd.nextInt(5), false);
         fx(l, PILLAR, p, radius * 0.75, 3.4, 0, 9, color);
+        if (UraniumBossArt.style > 0) UraniumBossArt.scar(l, p, radius * 0.95, 34 + rnd.nextInt(16), color);
         parts(l, new BlockParticleOption(ParticleTypes.BLOCK, floor(l, p)), p.add(0, 0.3, 0), 12, 0.4, 0.2);
         parts(l, dust(color, 1.6f), p.add(0, 0.9, 0), 8, 0.35, 0.02);
         sound(l, p, "block.lava.extinguish", 0.5f, 0.6f + rnd.nextFloat() * 0.3f);
@@ -354,7 +365,8 @@ public final class UraniumBosses {
         double res = 1 - Math.min(0.8, t.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
         t.setDeltaMovement(t.getDeltaMovement().scale(0.4).add(push.scale(res)));
         t.hurtMarked = true;
-        parts(l, dust(src instanceof UrielEntity ? 0xFFE2A0 : src instanceof BakelEntity ? UraniumBakel.AMBER : GREEN, 1.3f), t.position().add(0, t.getBbHeight() * 0.6, 0), 10, 0.3, 0.05);
+        if (UraniumBossArt.style > 0) UraniumBossArt.struck(l, t, push);
+        else parts(l, dust(src instanceof UrielEntity ? 0xFFE2A0 : src instanceof BakelEntity ? UraniumBakel.AMBER : GREEN, 1.3f), t.position().add(0, t.getBbHeight() * 0.6, 0), 10, 0.3, 0.05);
         // chaque coup irradie un peu (la combinaison anti-radiation protege)
         if (t instanceof ServerPlayer sp && dose > 0 && !sp.isCreative())
             sp.setData(UraniumRadiation.DOSE, Math.min(1000, sp.getData(UraniumRadiation.DOSE) + dose * (1 - UraniumRadiation.suitPieces(sp) * 0.25)));
@@ -433,7 +445,9 @@ public final class UraniumBosses {
         /** Duree d'une attaque ; les nouvelles (UraniumFury) lisent celle de leur animation. */
         int len(int a) { return UraniumFury.mine(this, a) ? UraniumFury.length(this, a) : length(a); }
         boolean shielded() { return untouchable() || atk == UraniumFury.last(this); }
-        void act() { if (UraniumFury.mine(this, atk)) UraniumFury.run(this); else run(); }
+        void act() { cued(UraniumFury.mine(this, atk)); }
+        /** Un tick de l'attaque en cours, puis sa mise en scene. */
+        void cued(boolean fury) { int a = atk, k = t; if (fury) UraniumFury.run(this); else run(); UraniumBossCues.play(this, a, k); }
 
         void set(int a) {
             atk = a;
@@ -471,7 +485,7 @@ public final class UraniumBosses {
                 if (plan != 0 && t > 8) { int m = plan; plan = 0; start(m); }
                 else if (plan == 0 && waves.isEmpty()) { fx(l, IMPLODE, pos().add(0, 2, 0), 4, 0, 0, 12, 0x7A5AA8); b.discard(); return; }
             } else {
-                run();
+                cued(false);
                 if (atk != 0 && t >= length(atk)) end(5);
             }
             b.setYBodyRot(b.getYRot());
@@ -1200,7 +1214,7 @@ public final class UraniumBosses {
             m.yBodyRot = m.getYRot();
             m.yHeadRot = m.getYRot();
             Client.bossTick(m);
-        } else if (m.isAlive() && !m.isNoAi()) { if (UraniumYlem.STILL.contains(m)) UraniumYlem.hold(m); else fight(m).tick(); }
+        } else if (m.isAlive() && !m.isNoAi()) { UraniumBossArt.with(UraniumBossArt.of(m), () -> { if (UraniumYlem.STILL.contains(m)) UraniumYlem.hold(m); else fight(m).tick(); }); }
     }
 
     @SubscribeEvent
@@ -1219,7 +1233,7 @@ public final class UraniumBosses {
         }
         if (isBoss(e.getSource().getEntity())) { e.setCanceled(true); return; }
         f.l = (ServerLevel) b.level();
-        e.setAmount(f.incoming(e.getAmount(), e.getSource().getEntity()));
+        UraniumBossArt.with(UraniumBossArt.of(b), () -> e.setAmount(f.incoming(e.getAmount(), e.getSource().getEntity())));
     }
 
     /** Le coup fatal lance la mort mise en scene au lieu de tuer tout de suite. */
@@ -1230,7 +1244,7 @@ public final class UraniumBosses {
         Fight f = fight((Mob) b);
         if (e.getNewDamage() >= b.getHealth() - 1) {
             e.setNewDamage(Math.max(0, b.getHealth() - 1));
-            if (f.atk != f.deathId()) f.lethal();
+            if (f.atk != f.deathId()) UraniumBossArt.with(UraniumBossArt.of(b), f::lethal);
         }
     }
 
@@ -1252,11 +1266,10 @@ public final class UraniumBosses {
         e.setCancellationResult(InteractionResult.SUCCESS);
         if (!(e.getLevel() instanceof ServerLevel l)) return;
         e.getItemStack().hurtAndBreak(3, p, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
-        fissure(l, p, p.position(), p.getYRot(), 13, 10, GREEN);
-        fx(l, RING, p.position(), 0.5, 3, 0.8, 7, GREEN);
-        fx(l, SHAKE, p.position(), 0.35, 0, 0, 10, 0);
-        sound(l, p.position(), "entity.player.attack.sweep", 1.5f, 0.6f);
-        sound(l, p.position(), "entity.warden.sonic_boom", 0.6f, 1.6f);
+        UraniumBossArt.with(UraniumBossArt.VAELKOR, () -> {
+            fissure(l, p, p.position(), p.getYRot(), 13, 10, GREEN);
+            UraniumBossArms.corium(l, p);
+        });
     }
 
     // ================================================================== client : effets, barre de vie, titres, tremblements
@@ -1280,6 +1293,7 @@ public final class UraniumBosses {
             float ghost = -1, hp = -1, sum;
             int sumAt = -999, ghostHold, twoAt = -1;
             int last3;
+            boolean exact; // trainee lue sur le squelette, pas dans une table de lame
             final ArrayDeque<Sample> trail = new ArrayDeque<>();
         }
 
@@ -1305,7 +1319,7 @@ public final class UraniumBosses {
                 case STOP -> UraniumCinema.Client.freeze(f.dur);
                 case COUNT -> UraniumCinema.Client.count((int) f.a, f.dur, f.color);
                 case BLACKOUT -> { darkAt = clock; darkDur = Math.max(1, f.dur); darkColor = f.color; darkPower = f.a; }
-                default -> { LIVE.add(new Live(f, clock, RND.nextLong())); UraniumVfx.Client.accent(f); }
+                default -> { LIVE.add(new Live(f, clock, RND.nextLong())); if (f.style > 0) UraniumBossArt.Client.accept(f); else UraniumVfx.Client.accent(f); }
             }
         }
 
@@ -1336,11 +1350,11 @@ public final class UraniumBosses {
                     Player pl = Minecraft.getInstance().player;
                     double d = pl == null ? 99 : pl.distanceTo(m);
                     SHAKES.add(new double[]{clock + 7, 7, 0.55 * Mth.clamp(1.2 - d / 26, 0, 1)});
-                    SoundEvent thud = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.withDefaultNamespace("item.mace.smash_ground"));
-                    if (thud != null) m.level().playLocalSound(m.getX(), m.getY(), m.getZ(), thud, SoundSource.HOSTILE, 1.8f, 0.45f + RND.nextFloat() * 0.08f, false);
+                    m.level().playLocalSound(m.getX(), m.getY(), m.getZ(), UraniumBossArt.event("rufus_step"), SoundSource.HOSTILE, 1.8f, 0.94f + RND.nextFloat() * 0.12f, false);
                 }
                 s.step = st;
             }
+            if (v != null) s.exact = false;
             if (v != null) for (int j = 0; j < 6; j++) {
                 double k = j / 6.0;
                 Vec3 pos = new Vec3(Mth.lerp(k, m.xo, m.getX()), Mth.lerp(k, m.yo, m.getY()), Mth.lerp(k, m.zo, m.getZ()));
@@ -1360,7 +1374,7 @@ public final class UraniumBosses {
             if (mc.isPaused()) return;
             clock++;
             UraniumGroundZero.Client.tick();
-            LIVE.removeIf(l -> clock - l.born > (l.f.kind == BEAM ? l.f.dur & 255 : l.f.kind == SWORD ? (l.f.dur >> 8) + (l.f.dur & 255) : l.f.dur));
+            LIVE.removeIf(l -> clock - l.born > (UraniumBossArt.Client.packed(l.f.kind) ? l.f.dur & 255 : l.f.kind == SWORD ? (l.f.dur >> 8) + (l.f.dur & 255) : l.f.dur));
             SHAKES.removeIf(s -> s[0] <= clock);
             BOSSES.keySet().removeIf(m -> m.isRemoved() || m.level() != mc.level);
             music(mc);
@@ -1493,13 +1507,15 @@ public final class UraniumBosses {
             if (LIVE.isEmpty() && !trails && !gz) return;
             Vec3 cam = e.getLevelRenderState().cameraRenderState.pos;
             double now = clock + part();
-            List<Live> live = new ArrayList<>(LIVE);
+            List<Live> live = new ArrayList<>(), art = new ArrayList<>();
+            for (Live l : LIVE) (UraniumBossArt.Client.mine(l.f) ? art : live).add(l);
             List<Seen> seen = new ArrayList<>();
-            List<Integer> cols = new ArrayList<>();
+            List<Integer> cols = new ArrayList<>(), who = new ArrayList<>();
             for (Map.Entry<Mob, Seen> x : BOSSES.entrySet()) {
-                if (x.getKey() instanceof UrielEntity) { UraniumRigClient.Body u = UraniumRigClient.body(x.getKey()); trails = true; seen.add(u.right); cols.add(tint(x.getKey())); seen.add(u.left); cols.add(tint(x.getKey())); continue; }
+                if (x.getKey() instanceof UrielEntity) { UraniumRigClient.Body u = UraniumRigClient.body(x.getKey()); seen.add(u.right); cols.add(tint(x.getKey())); who.add(UraniumBossArt.URIEL); seen.add(u.left); cols.add(tint(x.getKey())); who.add(UraniumBossArt.URIEL); continue; }
                 seen.add(x.getValue());
                 cols.add(tint(x.getKey()));
+                who.add(UraniumBossArt.of(x.getKey()));
             }
             if (gz) UraniumShade.put(e.getSubmitNodeCollector(), e.getPoseStack(), UraniumGroundZero.Client.SKY, (pose, vc) -> UraniumGroundZero.Client.sky(new Pen(pose, vc, cam), now));
             UraniumShade.put(e.getSubmitNodeCollector(), e.getPoseStack(), RenderTypes.dragonRays(), (pose, vc) -> {
@@ -1509,8 +1525,8 @@ public final class UraniumBosses {
                     UraniumGroundZero.Client.fog(pen, now);
                 }
                 for (Live l : live) draw(pen, l, now);
-                for (int i = 0; i < seen.size(); i++) trail(pen, seen.get(i), cols.get(i), now);
             });
+            if (!art.isEmpty() || trails) UraniumShade.put(e.getSubmitNodeCollector(), e.getPoseStack(), UraniumBossArt.Client.type(), (pose, vc) -> UraniumBossArt.Client.draw(pose, vc, cam, art, seen, cols, who, now));
         }
 
         static int tint(Mob m) {
@@ -1790,23 +1806,6 @@ public final class UraniumBosses {
 
         static Vec3 sph(Vec3 c, double r, double a, double b) { return new Vec3(c.x + Math.sin(a) * Math.cos(b) * r, c.y + Math.cos(a) * r, c.z + Math.sin(a) * Math.sin(b) * r); }
 
-        static void trail(Pen p, Seen s, int rgb, double now) {
-            Sample q = null;
-            for (Sample x : new ArrayList<>(s.trail)) {
-                if (x.at > now) break;
-                if (q != null && x.at - q.at < 0.5) {
-                    double f0 = Mth.clamp(1 - (now - q.at) / 5, 0, 1) * Mth.clamp((q.v - 0.8) / 2.2, 0, 1), f1 = Mth.clamp(1 - (now - x.at) / 5, 0, 1) * Mth.clamp((x.v - 0.8) / 2.2, 0, 1);
-                    if (f0 > 0 || f1 > 0) {
-                        Vec3 a = q.g.lerp(q.p, 0.35), b = x.g.lerp(x.p, 0.35), a2 = q.g.lerp(q.p, 0.88), b2 = x.g.lerp(x.p, 0.88);
-                        int w = mix(rgb, 0xFFFFFF, 0.55);
-                        p.quad(a, b, b2, a2, col(rgb, 0), col(rgb, 0), col(rgb, f1 * 0.6), col(rgb, f0 * 0.6));
-                        p.quad(a2, b2, x.p, q.p, col(rgb, f0 * 0.6), col(rgb, f1 * 0.6), col(w, f1), col(w, f0));
-                    }
-                }
-                q = x;
-            }
-        }
-
         // ------------------------------------------------------------------ interface
         static Mob named(Component name) {
             Mob best = null;
@@ -1835,7 +1834,7 @@ public final class UraniumBosses {
             double now = clock + part();
             double fl = (now - flashAt) / flashDur;
             if (fl >= 0 && fl < 1) {
-                int a = (int) (flashPower * (1 - fl) * (1 - fl) * 255 * effects());
+                int a = (int) (Math.min(0.75, flashPower) * (1 - fl) * (1 - fl) * 255 * effects() * (mc.options.hideLightningFlash().get() ? 0.25 : 1));
                 if (a > 3) g.fill(0, 0, w, h, a << 24 | flashColor);
             }
             double dk = (now - darkAt) / darkDur;

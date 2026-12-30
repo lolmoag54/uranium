@@ -479,7 +479,7 @@ public final class UraniumReactor {
         String problem = "";
         BlockPos at;                       // premier bloc qui manque
         int casings, rotors;               // pieces deja en place
-        final List<BlockPos> condensers = new ArrayList<>(), ports = new ArrayList<>(), rotor = new ArrayList<>();
+        final List<BlockPos> condensers = new ArrayList<>(), ports = new ArrayList<>();
         List<BlockPos> reactors = List.of();
         double rpm, flow, eff, sentRpm;
         int fe;
@@ -499,6 +499,7 @@ public final class UraniumReactor {
     }
 
     private static void check(ServerLevel l, BlockPos c, Turbine t) {
+        if (!UraniumStructures.loaded(l, c)) return; // a moitie charge : ne rien conclure
         t.condensers.clear();
         t.ports.clear();
         List<BlockPos> rotors = new ArrayList<>();
@@ -509,7 +510,7 @@ public final class UraniumReactor {
         for (int i = 0; i < LENGTH; i++) for (int u = -1; u <= 1; u++) for (int r = -1; r <= 1; r++) {
             if (i == 0 && u == 0 && r == 0) continue;
             BlockPos p = part(c, f, i, r, u);
-            String has = l.isLoaded(p) ? path(l.getBlockState(p)) : "";
+            String has = path(UraniumStructures.real(l, p));
             String want = u != 0 || r != 0 ? "shell" : i == LENGTH - 1 ? "turbine_inlet" : "turbine_rotor";
             boolean ok = want.equals("shell") ? SHELL.contains(has) : want.equals(has);
             if (ok) {
@@ -526,20 +527,14 @@ public final class UraniumReactor {
         else if (t.at == null && t.ports.isEmpty()) bad = "Swap a casing for a power port";
         boolean formed = bad.isEmpty();
         t.problem = bad;
-        if (formed != t.formed) {
-            t.formed = formed;
-            if (formed) sound(l, c, "minecraft:block.beacon.activate", SoundSource.BLOCKS, 1, 0.8f);
-        }
-        for (BlockPos p : t.rotor) if (!formed && l.isLoaded(p) && path(l.getBlockState(p)).equals("turbine_rotor")) set(l, p, "formed", false);
-        t.rotor.clear();
-        if (formed) {
-            t.rotor.addAll(rotors);
-            for (BlockPos p : rotors) {
-                BlockState s = l.getBlockState(p), n = with(face(s, f), "formed", true);
-                if (n != s) l.setBlock(p, n, 2);
-            }
-        }
+        boolean was = t.formed || is(l.getBlockState(c), "formed");
+        if (formed && !t.formed) sound(l, c, "minecraft:block.beacon.activate", SoundSource.BLOCKS, 1, 0.8f);
+        t.formed = formed;
+        // « formed » cachait le rotor des turbines d'avant le grand modele : il doit etre visible quand la coque s'ouvre
+        for (BlockPos p : rotors) { BlockState s = l.getBlockState(p); if (path(s).equals("turbine_rotor")) { BlockState n = with(face(s, f), "formed", false); if (n != s) l.setBlock(p, n, 2); } }
         set(l, c, "formed", formed);
+        if (formed) UraniumStructures.close(l, UraniumStructures.TURBINE, c, part(c, f, 2, 0, 0), f, 0);
+        else if (was) UraniumStructures.open(l, c);
         t.reactors = formed ? steamSources(l, part(c, f, LENGTH - 1, 0, 0)) : List.of();
     }
 
@@ -628,6 +623,7 @@ public final class UraniumReactor {
             BlockState s = l.getBlockState(c);
             l.sendBlockUpdated(c, s, s, 2);
         }
+        if (t.formed && now % 10 == 0) { Direction f = facing(l.getBlockState(c)); UraniumStructures.power(l, UraniumStructures.TURBINE, part(c, f, 2, 0, 0), f, t.rpm <= 0 ? 0 : t.rpm < RPM / 2 ? 1 : 2); }
         if (t.rpm > 60 && now % 40 == 0) sound(l, part(c, facing(l.getBlockState(c)), 2, 0, 0), "turbine_hum", SoundSource.BLOCKS, (float) (0.4 + t.rpm / RPM), (float) (0.55 + 0.5 * t.rpm / RPM));
         if (!t.wet && now % 5 == 0) for (BlockPos p : t.condensers) UraniumVfx.play(l, UraniumVfx.VAPOR, new Vec3(p.getX() + 0.5, p.getY() + 1.1, p.getZ() + 0.5), new Vec3(0, 0.08, 0), 1.6, 0xF2F6F8);
     }
@@ -840,22 +836,25 @@ public final class UraniumReactor {
         e.setCancellationResult(InteractionResult.SUCCESS);
         if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getLevel() instanceof ServerLevel l)) return;
         BlockPos at = e.getPos().immutable();
-        Session s;
-        if (id.equals("turbine_controller")) {
-            Turbine t = turbine(l, at);
-            check(l, at, t);
-            s = new Session(V_TURBINE, at, at);
-            if (t.at != null) mark(l, p, t.at);
-        } else {
-            List<BlockPos> all = reactorsNear(l, at, MONITOR_RANGE);
-            if (all.isEmpty()) {
-                p.sendOverlayMessage(Component.literal("§eNo reactor within " + MONITOR_RANGE + " blocks of this monitor."));
-                return;
-            }
-            CompoundTag md = data(l, at);
-            BlockPos last = md == null ? null : BlockPos.of(md.getLongOr("target", 0));
-            s = new Session(V_REACTOR, at, last != null && all.contains(last) ? last : all.get(0));
+        if (id.equals("turbine_controller")) { openTurbine(p, l, at); return; }
+        List<BlockPos> all = reactorsNear(l, at, MONITOR_RANGE);
+        if (all.isEmpty()) {
+            p.sendOverlayMessage(Component.literal("§eNo reactor within " + MONITOR_RANGE + " blocks of this monitor."));
+            return;
         }
+        CompoundTag md = data(l, at);
+        BlockPos last = md == null ? null : BlockPos.of(md.getLongOr("target", 0));
+        Session s = new Session(V_REACTOR, at, last != null && all.contains(last) ? last : all.get(0));
+        SESSIONS.put(p.getUUID(), s);
+        send(p, s, true);
+    }
+
+    /** Ecran de la turbine : depuis son pupitre ou n'importe quelle piece de sa coque. */
+    static void openTurbine(ServerPlayer p, ServerLevel l, BlockPos at) {
+        Turbine t = turbine(l, at);
+        check(l, at, t);
+        Session s = new Session(V_TURBINE, at, at);
+        if (t.at != null) mark(l, p, t.at);
         SESSIONS.put(p.getUUID(), s);
         send(p, s, true);
     }

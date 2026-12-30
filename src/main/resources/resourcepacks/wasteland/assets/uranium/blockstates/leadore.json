@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "uranium:block/leadore_0"
+      },
+      {
+        "model": "uranium:block/leadore_0",
+        "y": 180
+      },
+      {
+        "model": "uranium:block/leadore_1"
+      },
+      {
+        "model": "uranium:block/leadore_1",
+        "y": 180
+      },
+      {
+        "model": "uranium:block/leadore_2"
+      },
+      {
+        "model": "uranium:block/leadore_2",
+        "y": 180
+      }
+    ]
+  }
+}

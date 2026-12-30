@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:Plasticsheet"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:Plasticsheet",
+      "CUSTOM:Plasticsheet",
+      "CUSTOM:Plasticsheet",
+      "CUSTOM:DRAM",
+      "CUSTOM:Plutoniumingot",
+      "CUSTOM:DRAM",
+      "CUSTOM:Plasticsheet",
+      "Items.REDSTONE",
+      "CUSTOM:Plasticsheet"
+    ],
+    "recipeReturnStack": "CUSTOM:TapeCartridge",
+    "name": "tape_cartridge_recipe",
+    "namespace": "mod"
+  }
+}

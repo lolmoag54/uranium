@@ -24,17 +24,11 @@ import net.mcreator.uranium.init.UraniumModBlockEntities;
 
 import javax.annotation.Nullable;
 
-import java.util.stream.IntStream;
-
 public class ServerRackBlockEntity extends RandomizableContainerBlockEntity implements WorldlyContainer {
-	private NonNullList<ItemStack> stacks = NonNullList.withSize(1, ItemStack.EMPTY);
+	private NonNullList<ItemStack> stacks = NonNullList.withSize(17, ItemStack.EMPTY);
 
 	public ServerRackBlockEntity(BlockPos position, BlockState state) {
 		super(UraniumModBlockEntities.SERVER_RACK.get(), position, state);
-	}
-
-	@Override
-	public void preRemoveSideEffects(BlockPos blockpos, BlockState blockstate) {
 	}
 
 	@Override
@@ -61,7 +55,9 @@ public class ServerRackBlockEntity extends RandomizableContainerBlockEntity impl
 
 	@Override
 	public CompoundTag getUpdateTag(HolderLookup.Provider lookupProvider) {
-		return this.saveWithFullMetadata(lookupProvider);
+		CompoundTag tag = new CompoundTag(); // le client n'a besoin que de l'etat de la structure
+		tag.put("NeoForgeData", getPersistentData().copy());
+		return tag;
 	}
 
 	@Override
@@ -109,14 +105,12 @@ public class ServerRackBlockEntity extends RandomizableContainerBlockEntity impl
 
 	@Override
 	public boolean canPlaceItem(int index, ItemStack stack) {
-		if (index == 0)
-			return false;
-		return true;
+		return false;
 	}
 
 	@Override
 	public int[] getSlotsForFace(Direction side) {
-		return IntStream.range(0, this.getContainerSize()).toArray();
+		return new int[0];
 	}
 
 	@Override
@@ -126,16 +120,13 @@ public class ServerRackBlockEntity extends RandomizableContainerBlockEntity impl
 
 	@Override
 	public boolean canTakeItemThroughFace(int index, ItemStack itemstack, Direction direction) {
-		if (index == 0)
-			return false;
-		return true;
+		return false;
 	}
 
 	private final SimpleEnergyHandler energyStorage = new SimpleEnergyHandler(40000, 4096, 4096, 0) {
 		@Override
 		protected void onEnergyChanged(int previousAmount) {
-			setChanged();
-			level.sendBlockUpdated(worldPosition, level.getBlockState(worldPosition), level.getBlockState(worldPosition), 2);
+			setChanged(); // rien a montrer au client
 		}
 	};
 

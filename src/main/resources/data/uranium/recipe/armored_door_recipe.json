@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aa",
+    "bc",
+    "aa"
+  ],
+  "key": {
+    "a": "uranium:steel_plate",
+    "b": "uranium:reinforcedconcrete",
+    "c": "uranium:electric_motor"
+  },
+  "result": {
+    "id": "uranium:armored_door",
+    "count": 1
+  }
+}

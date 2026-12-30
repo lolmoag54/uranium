@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "security_camera",
+        "particle": "security_camera"
+      }
+    }
+  }
+}

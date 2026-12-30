@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "armored_wall",
+        "particle": "armored_wall"
+      }
+    }
+  }
+}

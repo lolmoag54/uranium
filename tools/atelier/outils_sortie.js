@@ -1,5 +1,5 @@
 // Ecrit les outils de outils.js : icones, textures, modeles en relief, elements MCreator. Lance par outils.js (MCreator FERME). DRY=1 : rien n'est ecrit, sauf la planche.
-const { paint, TOOLS, YLEM } = require('./outils.js'), { Img, sheet } = require('./art.js'), { render } = require('./view.js'), mc = require('./mc.js'), { A, D, J } = mc, DRY = !!process.env.DRY, BOARD = [];
+const { paint, TOOLS } = require('./outils.js'), { Img, sheet } = require('./art.js'), { render } = require('./view.js'), mc = require('./mc.js'), { A, D, J } = mc, DRY = !!process.env.DRY, BOARD = [];
 const hand = (rotation, translation, k) => ({ rotation, translation, scale: [k, k, k] });
 /** Memes prises que « item/handheld » du jeu ; k (vu de l'exterieur) et q (a la premiere personne) agrandissent autour de la poignee, qui reste dans la main. */
 const HELD = (k = 1, q = 1) => { const T = [0, 4 + 5.92 * (k - 1), .5 - 1.05 * (k - 1)].map(v => +v.toFixed(3)), P = [1.13, 3.2 + 4.5 * (q - 1), 1.13 + 1.65 * (q - 1)].map(v => +v.toFixed(3)); return { thirdperson_righthand: hand([0, -90, 55], T, +(.85 * k).toFixed(3)), thirdperson_lefthand: hand([0, 90, -55], T, +(.85 * k).toFixed(3)), firstperson_righthand: hand([0, -90, 25], P, +(.68 * q).toFixed(3)), firstperson_lefthand: hand([0, 90, -25], P, +(.68 * q).toFixed(3)) }; };
@@ -35,18 +35,5 @@ Object.entries(TOOLS).forEach(([id, parts], q) => {
   const e = mc.R.mod_elements.find(x => x.name === el), g = `${A}models/item/${id}_gui.json`; if (!e.metadata.files.includes(g)) e.metadata.files.push(g);
 });
 
-// ------------------------------------------------------------------ les deux lames rares de Ylem. Stats finales : equilibrage.js. Pouvoirs : UraniumGenesis.onBlade. Tirage : UraniumYlem.finish.
-const RARE = {
-  axis_scythe: ['AxisScythe', 'Axis, What Remains', 2.1, ['Right click: harvest, a full turn that heals you for every hit (6 s cooldown)', 'Sneak + right click: graves burst out where you look (14 s cooldown)', 'Rare: 30% chance from Ylem']],
-  axis_dawn: ['AxisDawn', 'Axis, the Last Light', 2.0, ['Right click: a wall of light, with the strength of his six children (6 s cooldown)', 'Sneak + right click: the white sphere. It protects you, then bursts (20 s cooldown)', 'Very rare: 10% chance from Ylem']],
-};
-for (const [id, [N, name, k, tips]] of Object.entries(RARE)) {
-  write(id, paint(YLEM[id], 64, 77), paint(YLEM[id], 32, 77).im, k, 1.2); if (DRY) continue;
-  const java = `${J}item/${N}Item.java`, d = JSON.parse(mc.read('elements/AxisBlade.mod.json')).definition; Object.assign(d, { texture: id, customModelName: `${id}:default`, guiTexture: id, name, specialInformation: { fixedValue: tips } });
-  let s = mc.read(`${J}item/AxisBladeItem.java`).replace(/\r\n/g, '\n').replace(/AxisBlade/g, N).replace(/axis_blade/g, id); const line = s.match(/\t\tcomponentConsumer\.accept.*description_1"\)\);\n/)[0]; s = s.replace(line, line + line.replace('description_1', 'description_2')); mc.write(java, s);
-  mc.element(N, 'tool', { reg: id, path: '~/mob/ylem', def: d, files: [java, `${A}models/item/${id}.json`, `${A}models/item/${id}_gui.json`, `${A}items/${id}.json`] }); mc.lang(`item.uranium.${id}`, name); tips.forEach((x, i) => mc.lang(`item.uranium.${id}.description_${i}`, x)); mc.initItem(id, `register("${id}", ${N}Item::new)`);
-  const tag = `~${N}@CUSTOM:${N}`, T = mc.R.tag_elements['ITEMS:minecraft:swords'], F = 'src/main/resources/data/minecraft/tags/item/swords.json', o = JSON.parse(mc.read(F)); if (!T.includes(tag)) T.push(tag); if (!o.values.includes('uranium:' + id)) { o.values.push('uranium:' + id); mc.json(F, o); }
-  const old = `${D}tags/item/axis_blade_repair_items.json`; if (require('fs').existsSync(mc.abs(old))) mc.write(`${D}tags/item/${id}_repair_items.json`, mc.read(old));
-}
 if (!DRY) mc.save();
 if (process.argv[2]) sheet(BOARD, process.argv[2], { cols: 10, cell: 128 });

@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/power_distribution_unit",
+  "textures": {
+    "0": "uranium:block/power_distribution_unit",
+    "all": "uranium:block/power_distribution_unit",
+    "particle": "uranium:block/power_distribution_unit"
+  }
+}

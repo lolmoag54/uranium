@@ -25,6 +25,14 @@ public class UraniumModBlockEntities {
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ColossusHangarBlockEntity>> COLOSSUS_HANGAR = register("colossus_hangar", UraniumModBlocks.COLOSSUS_HANGAR, ColossusHangarBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BrainScannerBlockEntity>> BRAIN_SCANNER = register("brain_scanner", UraniumModBlocks.BRAIN_SCANNER, BrainScannerBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ColossusBayBlockEntity>> COLOSSUS_BAY = register("colossus_bay", UraniumModBlocks.COLOSSUS_BAY, ColossusBayBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidCabinetBlockEntity>> FLUID_CABINET = register("fluid_cabinet", UraniumModBlocks.FLUID_CABINET, FluidCabinetBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BackupGeneratorBlockEntity>> BACKUP_GENERATOR = register("backup_generator", UraniumModBlocks.BACKUP_GENERATOR, BackupGeneratorBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DatacenterLinkBlockEntity>> DATACENTER_LINK = register("datacenter_link", UraniumModBlocks.DATACENTER_LINK, DatacenterLinkBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TapeLibraryBlockEntity>> TAPE_LIBRARY = register("tape_library", UraniumModBlocks.TAPE_LIBRARY, TapeLibraryBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OpsConsoleBlockEntity>> OPS_CONSOLE = register("ops_console", UraniumModBlocks.OPS_CONSOLE, OpsConsoleBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PowerDistributionUnitBlockEntity>> POWER_DISTRIBUTION_UNIT = register("power_distribution_unit", UraniumModBlocks.POWER_DISTRIBUTION_UNIT,
+			PowerDistributionUnitBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ServerCabinetBlockEntity>> SERVER_CABINET = register("server_cabinet", UraniumModBlocks.SERVER_CABINET, ServerCabinetBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ClimateCeilingUnitBlockEntity>> CLIMATE_CEILING_UNIT = register("climate_ceiling_unit", UraniumModBlocks.CLIMATE_CEILING_UNIT, ClimateCeilingUnitBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ClimatePlantControllerBlockEntity>> CLIMATE_PLANT_CONTROLLER = register("climate_plant_controller", UraniumModBlocks.CLIMATE_PLANT_CONTROLLER,
 			ClimatePlantControllerBlockEntity::new);
@@ -102,7 +110,6 @@ public class UraniumModBlockEntities {
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrystallizerBlockEntity>> CRYSTALLIZER = register("crystallizer", UraniumModBlocks.CRYSTALLIZER, CrystallizerBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EncapsulatingunitBlockEntity>> ENCAPSULATINGUNIT = register("encapsulatingunit", UraniumModBlocks.ENCAPSULATINGUNIT, EncapsulatingunitBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<XRFanalyserBlockEntity>> XR_FANALYSER = register("xr_fanalyser", UraniumModBlocks.XR_FANALYSER, XRFanalyserBlockEntity::new);
-	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StorageDriveBlockEntity>> STORAGE_DRIVE = register("storage_drive", UraniumModBlocks.STORAGE_DRIVE, StorageDriveBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CellWorkbenchBlockEntity>> CELL_WORKBENCH = register("cell_workbench", UraniumModBlocks.CELL_WORKBENCH, CellWorkbenchBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<IoPortBlockEntity>> IO_PORT = register("io_port", UraniumModBlocks.IO_PORT, IoPortBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LeachingvatBlockEntity>> LEACHINGVAT = register("leachingvat", UraniumModBlocks.LEACHINGVAT, LeachingvatBlockEntity::new);
@@ -152,6 +159,13 @@ public class UraniumModBlockEntities {
 		event.registerBlockEntity(Capabilities.Item.BLOCK, COLOSSUS_HANGAR.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, BRAIN_SCANNER.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, COLOSSUS_BAY.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, FLUID_CABINET.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, BACKUP_GENERATOR.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, DATACENTER_LINK.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, TAPE_LIBRARY.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, OPS_CONSOLE.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, POWER_DISTRIBUTION_UNIT.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, SERVER_CABINET.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CLIMATE_CEILING_UNIT.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CLIMATE_PLANT_CONTROLLER.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, OIL_PUMP_CONTROLLER.get(), WorldlyContainerWrapper::new);
@@ -261,7 +275,6 @@ public class UraniumModBlockEntities {
 		event.registerBlockEntity(Capabilities.Energy.BLOCK, ENCAPSULATINGUNIT.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
 		event.registerBlockEntity(Capabilities.Item.BLOCK, XR_FANALYSER.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Energy.BLOCK, XR_FANALYSER.get(), (blockEntity, side) -> blockEntity.getEnergyStorage());
-		event.registerBlockEntity(Capabilities.Item.BLOCK, STORAGE_DRIVE.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CELL_WORKBENCH.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, IO_PORT.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, LEACHINGVAT.get(), WorldlyContainerWrapper::new);

@@ -5,15 +5,15 @@
     "structure": "shrine_bakel",
     "projection": "rigid",
     "ignoredBlocks": [],
-    "spacing": 24,
-    "separation": 10,
+    "spacing": 14,
+    "separation": 7,
     "restrictionBiomes": [
       "CUSTOM:Sulfuricwasteland",
       "CUSTOM:CoolantMarsh",
       "CUSTOM:YellowcakeFlats"
     ],
     "terrainAdaptation": "beard_thin",
-    "generationStep": "SURFACE_STRUCTURES",
+    "generationStep": "STRONGHOLDS",
     "surfaceDetectionType": "WORLD_SURFACE_WG",
     "useStartHeight": true,
     "startHeightProviderType": "UNIFORM",

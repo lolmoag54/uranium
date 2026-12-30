@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/dc_ups_off",
+  "textures": {
+    "0": "uranium:block/dc_ups_off",
+    "particle": "uranium:block/dc_ups_off"
+  }
+}

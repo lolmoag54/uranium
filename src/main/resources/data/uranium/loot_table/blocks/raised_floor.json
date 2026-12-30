@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "uranium:blocks/raised_floor",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "uranium:raised_floor"
+        }
+      ]
+    }
+  ]
+}

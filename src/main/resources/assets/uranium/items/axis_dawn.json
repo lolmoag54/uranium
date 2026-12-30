@@ -4,20 +4,84 @@
     "property": "minecraft:display_context",
     "cases": [
       {
-        "when": [
-          "gui",
-          "fixed",
-          "ground"
-        ],
+        "when": "gui",
         "model": {
           "type": "minecraft:model",
-          "model": "uranium:item/axis_dawn_gui"
+          "model": "uranium:item/axis_dawn"
         }
       }
     ],
     "fallback": {
-      "type": "minecraft:model",
-      "model": "uranium:item/axis_dawn"
+      "type": "minecraft:special",
+      "base": "uranium:item/axis_dawn",
+      "model": {
+        "type": "uranium:boss_arm",
+        "mesh": "axis_dawn",
+        "parts": [
+          {
+            "id": "ringa",
+            "at": [
+              0,
+              0.4375,
+              0
+            ],
+            "axis": "u",
+            "spin": 44
+          },
+          {
+            "id": "ringb",
+            "at": [
+              0,
+              0.4375,
+              0
+            ],
+            "axis": "x",
+            "spin": -36
+          },
+          {
+            "id": "six",
+            "at": [
+              0,
+              0.4375,
+              0
+            ],
+            "axis": "u",
+            "spin": 62
+          },
+          {
+            "id": "sun",
+            "at": [
+              0,
+              0.4375,
+              0
+            ],
+            "axis": "u",
+            "spin": -20
+          },
+          {
+            "id": "finr",
+            "at": [
+              -0.1875,
+              0.75,
+              0
+            ],
+            "axis": "v",
+            "bob": 0.28,
+            "rate": 1.6
+          },
+          {
+            "id": "finl",
+            "at": [
+              0.1875,
+              0.75,
+              0
+            ],
+            "axis": "v",
+            "bob": -0.28,
+            "rate": 1.6
+          }
+        ]
+      }
     }
   }
 }

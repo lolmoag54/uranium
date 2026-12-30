@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "uranium:block/scorched_sand_0",
+        "weight": 5
+      },
+      {
+        "model": "uranium:block/scorched_sand_0",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "uranium:block/scorched_sand_1",
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/scorched_sand_1",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/scorched_sand_2",
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/scorched_sand_2",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/scorched_sand_3"
+      },
+      {
+        "model": "uranium:block/scorched_sand_3",
+        "y": 180
+      }
+    ]
+  }
+}

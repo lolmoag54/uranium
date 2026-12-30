@@ -249,7 +249,6 @@ public final class ShaperLogic {
         add(list, "uranium:polymerizationreactor", 1, 128, 1, "AIAIA", "IAGAI", "AYyYA", "IAzAI", "AIAIA");
         add(list, "uranium:steamcracker", 1, 128, 1, "ACsCA", "CAYAC", "AKHKA", "CAzAC", "ACACA");
         add(list, "uranium:storage_bus", 1, 160, 1, "ACzCA", "CAJAC", "XJyJX", "CAiAC", "ACXCA");
-        add(list, "uranium:storage_drive", 1, 160, 1, "ACiCA", "CAdAC", "AcmcA", "CAdAC", "ACfCA");
         add(list, "uranium:storage_terminal", 1, 160, 1, "ACiCA", "CAgAC", "AXrXA", "CAcAC", "ACfCA");
         add(list, "uranium:sublimationfurnace", 1, 240, 1, "ABABA", "BAsAB", "APHPA", "BAzAB", "ABABA");
         add(list, "uranium:wireless_access_point", 1, 160, 1, "ACeCA", "CAzAC", "AXcXA", "CAiAC", "ACeCA");
@@ -275,6 +274,14 @@ public final class ShaperLogic {
         add(list, "uranium:climate_panel", 1, 160, 1, "AgggA", "AgXgA", "AiziA", "AcCcA", "AAfAA");
         add(list, "uranium:climate_remote", 1, 160, 1, ".....", ".gXg.", ".pip.", ".pRp.", ".....");
         add(list, "uranium:server_rack", 1, 160, 1, "AiiiA", "AuXuA", "AdmdA", "AxsxA", "ACfCA");
+        // 2026-12-30 : datacenter (tools/atelier/datacenter.js)
+        add(list, "uranium:server_cabinet", 1, 160, 1, "AagaA", "aizia", "gcfcg", "aizia", "AasaA");
+        add(list, "uranium:power_distribution_unit", 1, 160, 1, "AaoaA", "anona", "aofoa", "anzna", "AaaaA");
+        add(list, "uranium:ops_console", 1, 160, 1, "agggg", "agXga", "aizia", "accca", "aafaa");
+        add(list, "uranium:fluid_cabinet", 1, 160, 1, "AagaA", "aYzYa", "gQfQg", "aYxYa", "AasaA");
+        add(list, "uranium:tape_library", 1, 400, 1, "awgwa", "gxyxg", "azfza", "gxuxg", "aacaa");
+        add(list, "uranium:datacenter_link", 1, 400, 1, "awewa", "ezuze", "wcfcw", "aizia", "aaoaa");
+        add(list, "uranium:backup_generator", 1, 160, 1, "aaaaa", "axoxa", "akFka", "anzna", "AAfAA");
         // 2026-12-29 : grande climatisation, et coeurs des ateliers (UraniumWorkshops)
         add(list, "uranium:climate_ceiling_unit", 1, 200, 1, "AsgsA", "oxoxo", "AsCsA", "aizia", "AAfAA");
         add(list, "uranium:scroll_compressor", 1, 96, 1, "aaaaa", "aoxoa", "asksa", "aoxoa", "aaaaa");

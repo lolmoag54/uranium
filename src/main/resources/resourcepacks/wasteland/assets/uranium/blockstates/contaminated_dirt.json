@@ -1,0 +1,358 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "uranium:block/contaminated_dirt_0",
+        "weight": 5
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_0",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_0",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_0",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_0",
+        "x": 90,
+        "weight": 5
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_0",
+        "x": 90,
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_0",
+        "x": 90,
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_0",
+        "x": 90,
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_0",
+        "x": 180,
+        "weight": 5
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_0",
+        "x": 180,
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_0",
+        "x": 180,
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_0",
+        "x": 180,
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_0",
+        "x": 270,
+        "weight": 5
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_0",
+        "x": 270,
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_0",
+        "x": 270,
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_0",
+        "x": 270,
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_1",
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_1",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_1",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_1",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_1",
+        "x": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_1",
+        "x": 90,
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_1",
+        "x": 90,
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_1",
+        "x": 90,
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_1",
+        "x": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_1",
+        "x": 180,
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_1",
+        "x": 180,
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_1",
+        "x": 180,
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_1",
+        "x": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_1",
+        "x": 270,
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_1",
+        "x": 270,
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_1",
+        "x": 270,
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_2",
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_2",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_2",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_2",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_2",
+        "x": 90,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_2",
+        "x": 90,
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_2",
+        "x": 90,
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_2",
+        "x": 90,
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_2",
+        "x": 180,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_2",
+        "x": 180,
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_2",
+        "x": 180,
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_2",
+        "x": 180,
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_2",
+        "x": 270,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_2",
+        "x": 270,
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_2",
+        "x": 270,
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_2",
+        "x": 270,
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_3",
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_3",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_3",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_3",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_3",
+        "x": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_3",
+        "x": 90,
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_3",
+        "x": 90,
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_3",
+        "x": 90,
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_3",
+        "x": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_3",
+        "x": 180,
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_3",
+        "x": 180,
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_3",
+        "x": 180,
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_3",
+        "x": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_3",
+        "x": 270,
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_3",
+        "x": 270,
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/contaminated_dirt_3",
+        "x": 270,
+        "y": 270,
+        "weight": 2
+      }
+    ]
+  }
+}

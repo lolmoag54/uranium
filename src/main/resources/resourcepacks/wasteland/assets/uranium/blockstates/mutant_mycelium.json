@@ -1,0 +1,63 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "uranium:block/mutant_mycelium_0",
+        "weight": 4
+      },
+      {
+        "model": "uranium:block/mutant_mycelium_0",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "uranium:block/mutant_mycelium_0",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "uranium:block/mutant_mycelium_0",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "uranium:block/mutant_mycelium_1",
+        "weight": 4
+      },
+      {
+        "model": "uranium:block/mutant_mycelium_1",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "uranium:block/mutant_mycelium_1",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "uranium:block/mutant_mycelium_1",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "uranium:block/mutant_mycelium_2",
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/mutant_mycelium_2",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/mutant_mycelium_2",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/mutant_mycelium_2",
+        "y": 270,
+        "weight": 2
+      }
+    ]
+  }
+}

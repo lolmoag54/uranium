@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/altar_donar_b",
+  "textures": {
+    "0": "uranium:block/altar_donar_b",
+    "all": "uranium:block/altar_donar_b",
+    "particle": "uranium:block/altar_donar_b"
+  }
+}

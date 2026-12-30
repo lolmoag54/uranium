@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Wasteland block variants",
+    "min_format": 75,
+    "max_format": 9999
+  }
+}

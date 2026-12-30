@@ -1,0 +1,82 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "uranium:block/asphalt_0",
+        "weight": 6
+      },
+      {
+        "model": "uranium:block/asphalt_0",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "uranium:block/asphalt_0",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "uranium:block/asphalt_0",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "uranium:block/asphalt_1",
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/asphalt_1",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/asphalt_1",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/asphalt_1",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/asphalt_2",
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/asphalt_2",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/asphalt_2",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/asphalt_2",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/asphalt_3",
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/asphalt_3",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/asphalt_3",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/asphalt_3",
+        "y": 270,
+        "weight": 2
+      }
+    ]
+  }
+}

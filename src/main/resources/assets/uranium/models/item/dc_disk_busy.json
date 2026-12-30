@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/dc_disk_busy",
+  "textures": {
+    "0": "uranium:block/dc_disk_busy",
+    "particle": "uranium:block/dc_disk_busy"
+  }
+}

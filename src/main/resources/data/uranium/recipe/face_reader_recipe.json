@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "uranium:steel_plate",
+    "b": "minecraft:glass",
+    "c": "minecraft:glass_pane",
+    "d": "uranium:prossesor",
+    "e": "uranium:circuit_board"
+  },
+  "result": {
+    "id": "uranium:face_reader",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "efe"
+  ],
+  "key": {
+    "a": "uranium:steel_plate",
+    "b": "uranium:poloniumingot",
+    "c": "uranium:circuit_board",
+    "d": "uranium:prossesor",
+    "e": "uranium:dram",
+    "f": "uranium:capacitor"
+  },
+  "result": {
+    "id": "uranium:raid_controller",
+    "count": 1
+  }
+}

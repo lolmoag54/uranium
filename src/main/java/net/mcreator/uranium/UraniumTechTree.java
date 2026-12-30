@@ -235,10 +235,9 @@ public final class UraniumTechTree {
             bonus("st_cpu", "centralunit", "Central unit", "Computing unit for big cells and the controller.", 9, 5, MACHINE, SYS_RADIUM, "st_board");
             bonus("st_controller", "storage_controller", "Storage controller", "Heart of the storage network. Feed it FE with a wire (8 FE/t + 4 to 8 per device).", 10, 5, MACHINE, SYS_RADIUM, "st_cpu", "st_dram");
             bonus("st_cable", "storage_cable", "Storage cable", "Links storage devices to the controller. Does not carry FE.", 10, 6, MATIERE, SYS_RADIUM, "st_controller");
-            bonus("st_drive", "storage_drive", "Storage drive", "Holds 10 storage cells. Priority with the network tool.", 11, 5, MACHINE, SYS_RADIUM, "st_controller");
-            bonus("st_cell", "item_cell_1k", "1k item cell", "The 1k item cell: 1,024 bytes, 63 types. Bigger ones and fluid cells follow.", 11, 6, MATIERE, SYS_RADIUM, "st_drive");
-            bonus("st_terminal", "storage_terminal", "Storage terminal", "Search (@mod, #tag), sort, take and store everything. Built-in 3x3 crafting grid fed by the network.", 12, 5, MACHINE, SYS_RADIUM, "st_drive");
-            bonus("st_bus", "import_bus", "Import bus", "Pulls from the block it touches into the network, with filters. It drinks liquids too, if the network has a fluid cell.", 12, 6, MACHINE, SYS_RADIUM, "st_drive");
+            bonus("st_cell", "item_cell_1k", "1k item cell", "The 1k item cell: 1,024 bytes, 63 types. Bigger ones and fluid cells follow.", 11, 6, MATIERE, SYS_RADIUM, "st_controller");
+            bonus("st_terminal", "storage_terminal", "Storage terminal", "Search (@mod, #tag), sort, take and store everything. Built-in 3x3 crafting grid fed by the network.", 12, 5, MACHINE, SYS_RADIUM, "st_controller");
+            bonus("st_bus", "import_bus", "Import bus", "Pulls from the block it touches into the network, with filters. It drinks liquids too, if the network has a fluid cell.", 12, 6, MACHINE, SYS_RADIUM, "st_controller");
             bonus("st_workbench", "cell_workbench", "Cell workbench", "Partition a cell, add equal distribution or overflow void cards.", 12, 7, MACHINE, SYS_RADIUM, "st_cell");
             bonus("st_wireless", "wireless_access_point", "Wireless access", "Foot of the wireless relay. Range cards add up to 512 blocks each. Works alone; masts on top deploy its dish.", 13, 5, MACHINE, SYS_RADIUM, "st_terminal");
             bonus("st_mast", "relay_mast", "Relay mast", "Two on an access point, or three with base plates: the dish opens, and height no longer counts in the range.", 13, 9, METAL, SYS_RADIUM, "st_wireless");
@@ -257,7 +256,7 @@ public final class UraniumTechTree {
             bonus("cl_plant", "climate_plant_controller", "Climate plant", "5 wide, 4 high, 5 deep. 240 kW of cooling or heating on one R32 circuit, as much as 8 outdoor units.", 14, 10, MACHINE, SYS_RADIUM, "cl_scroll");
             bonus("cl_panel", "climate_panel", "Climate control panel", "Rooms, R32 circuits, power, temperature history and alarms. Also in the storage terminal.", 12, 8, MACHINE, SYS_RADIUM, "cl_indoor");
             bonus("cl_remote", "climate_remote", "Climate remote", "Right click an indoor unit to pair it, then control that unit from 48 blocks away.", 12, 9, EQUIPEMENT, SYS_RADIUM, "cl_indoor");
-            bonus("cl_rack", "server_rack", "Compute rack", "CPU and GPU servers: each one speeds up the autocrafting of its room, up to 3. They get hot: cool the room. Structure: 1 wide, 2 high, 1 deep.", 13, 8, MACHINE, SYS_RADIUM, "cl_indoor");
+            bonus("cl_rack", "server_rack", "Compute rack", "Put computer CPUs, GPUs and RAM in it and pick its job: autocrafting, RAID rebuilding, disk repair or faster machines. With a CPU it crafts patterns by itself. It gets hot. Structure: 1 wide, 2 high, 1 deep.", 13, 8, MACHINE, SYS_RADIUM, "cl_indoor");
 
             // Portail Wasteland
             bonus("critical_eye", "critical_eye", "Critical eye", "Right click it in the Wasteland: it looks toward the nearest gate to Ground Zero. In reactor, laboratory and military chests, or crafted.", 2, 6, EQUIPEMENT, SYS_RADIUM, "portal");
@@ -487,8 +486,8 @@ public final class UraniumTechTree {
             // Boss ultime (2026-12-26) : Ylem, the First Matter (moteur : UraniumYlem, dimension : UraniumGenesis).
             add("quintessence", "primordial_quintessence", "Primordial Quintessence", "Every boss leaves an essence: Vaelkor, Donar, Orlogar, Vesper, Rufus and Uriel. Join all six with steel.", 27, 10, NUCLEAIRE, SYS_PLUTONIUM, "uriel");
             add("singularity_seed", "singularity_seed", "Singularity Seed", "The quintessence and one of every metal: lead, zirconium, thorium, uranium, bismuth, radium, polonium, plutonium.", 28, 10, NUCLEAIRE, SYS_PLUTONIUM, "quintessence");
-            add("horizon_key", "horizon_key", "Horizon Key", "Right click a complete Horizon Gate with it: the way to the First Second opens, and stays open. It is never used up.", 28, 9, EQUIPEMENT, SYS_PLUTONIUM, "quintessence");
-            add("horizon_frame", "horizon_frame", "Horizon Frame", "28 of them make the Horizon Gate: a full rectangle, 5 wide and 7 high inside. The key shows where blocks are missing.", 28, 8, MATIERE, SYS_PLUTONIUM, "quintessence");
+            add("horizon_key", "horizon_key", "Horizon Key", "Set it on the altar of Ylem, in the Wasteland: the gate behind the altar opens the way to the First Second, and stays open. A gate you built yourself works too. The key is never used up.", 28, 9, EQUIPEMENT, SYS_PLUTONIUM, "quintessence");
+            add("horizon_frame", "horizon_frame", "Horizon Frame", "28 of them make a Horizon Gate anywhere you like: a full rectangle, 5 wide and 7 high inside. The key shows where blocks are missing. The altar of Ylem already has its own.", 28, 8, MATIERE, SYS_PLUTONIUM, "quintessence");
             kill("ylem", "ylem_spawn_egg", "Ylem, the First Matter", "Ultimate boss, end of the tree. Set the Singularity Seed on the altar of the temple. Nine phases: he becomes every boss you have beaten, one after the other, then all at once. When he falls, do not put your sword away.", 29, 10, NUCLEAIRE, SYS_PLUTONIUM, "ylem", "singularity_seed", "horizon_key", "horizon_frame");
             bonus("axis_blade", "axis_blade", "Axis, the First Blade", "Dropped by Ylem, 60% of the time. Right click: six stars fall where you look. Sneak + right click: an event horizon. He may leave his scythe instead (30%), or the sword of his last form (10%).", 30, 9, EQUIPEMENT, SYS_PLUTONIUM, "ylem");
             bonus("ylem_trophy", "ylem_trophy", "Head of Ylem", "Dropped by Ylem, the last boss there is. Put it where everyone can see it.", 30, 11, EQUIPEMENT, SYS_PLUTONIUM, "ylem");
@@ -607,7 +606,7 @@ public final class UraniumTechTree {
             bonus("oi_drill", "drill_pipe", "Drill pipe", "Two in a column at the back of the pumpjack.", 1, 12, METAL, SYS_PLASTICS, "oi_seismic");
             bonus("oi_beam", "walking_beam", "Walking beam", "Five in a line on top of the pumpjack.", 1, 13, METAL, SYS_PLASTICS, "oi_seismic");
             bonus("oi_pump", "oil_pump_controller", "Pumpjack", "3 wide, 5 high, 7 deep, on an oil field. Gives 20 mB of crude oil per tick for 80 FE.", 2, 12, MACHINE, SYS_PLASTICS, "oi_drill", "oi_beam");
-            bonus("oi_pipe", "oil_pipeline", "Oil pipeline", "Carries crude oil to refineries and oil generators. Up to 256 in a line.", 2, 13, METAL, SYS_PLASTICS, "oi_pump");
+            bonus("oi_pipe", "oil_pipeline", "Oil pipeline", "Carries crude oil to refineries, oil generators, fluid cabinets and import buses. Up to 256 in a line.", 2, 13, METAL, SYS_PLASTICS, "oi_pump");
             bonus("mb_tray", "refinery_tray", "Refinery tray", "Five on top of each other inside the refinery.", 8, 11, METAL, SYS_PLASTICS, "pl_reactor");
             bonus("mb_refinery", "refinery_controller", "Oil refinery", "5 wide, 7 high, 5 deep. Oil sand, bitumen or crude oil in, plastic sheets and jerrycans out, in one go.", 9, 11, MACHINE, SYS_PLASTICS, "mb_tray");
             bonus("mb_arm", "assembly_arm", "Assembly arm", "Three in a row inside the arms factory.", 8, 12, METAL, SYS_PLASTICS, "pl_sheet");
@@ -695,12 +694,12 @@ public final class UraniumTechTree {
             bonus("st_c4k", "item_cell_4k", "4k item cell", "4,096 bytes, 63 types.", 9, 7, MATIERE, SYS_RADIUM, "st_cell");
             bonus("st_c16k", "item_cell_16k", "16k item cell", "16,384 bytes, 63 types.", 9, 8, MATIERE, SYS_RADIUM, "st_c4k");
             bonus("st_c64k", "item_cell_64k", "64k item cell", "65,536 bytes, 63 types.", 9, 9, MATIERE, SYS_RADIUM, "st_c16k");
-            bonus("st_f1k", "fluid_cell_1k", "1k fluid cell", "Goes in a storage drive, like an item cell. Then shift-click a full bucket in the terminal, or put an import bus against water, a tank or a pump.", 8, 7, MATIERE, SYS_RADIUM, "st_cell");
+            bonus("st_f1k", "fluid_cell_1k", "1k fluid cell", "Goes in a fluid cabinet. Then shift-click a full bucket in the terminal, or put an import bus against water, a tank or a pump.", 8, 7, MATIERE, SYS_RADIUM, "st_cell");
             bonus("st_f4k", "fluid_cell_4k", "4k fluid cell", "4,096 bytes, 5 types.", 8, 8, MATIERE, SYS_RADIUM, "st_f1k");
             bonus("st_f16k", "fluid_cell_16k", "16k fluid cell", "16,384 bytes, 5 types.", 8, 9, MATIERE, SYS_RADIUM, "st_f4k");
             bonus("st_export", "export_bus", "Export bus", "Takes from the network and pushes into the block it touches.", 15, 5, MATIERE, SYS_RADIUM, "st_bus");
             bonus("st_storage", "storage_bus", "Storage bus", "Makes a chest part of the network.", 15, 6, MATIERE, SYS_RADIUM, "st_bus");
-            bonus("st_io", "io_port", "IO port", "Empties cells into the network, or fills them.", 15, 7, MATIERE, SYS_RADIUM, "st_drive");
+            bonus("st_io", "io_port", "IO port", "Empties cells into the network, or fills them.", 15, 7, MATIERE, SYS_RADIUM, "st_controller");
             bonus("st_tool", "network_tool", "Network tool", "Sets priorities, and tells what is wrong with a network.", 15, 8, EQUIPEMENT, SYS_RADIUM, "st_controller");
             bonus("st_remote", "wireless_terminal", "Wireless terminal", "The storage terminal in your hand, within range of an access point.", 14, 5, EQUIPEMENT, SYS_RADIUM, "st_wireless");
             bonus("st_equal", "equal_distribution_card", "Equal distribution card", "Every type in the cell gets the same share.", 10, 10, MATIERE, SYS_RADIUM, "st_workbench");
@@ -880,6 +879,38 @@ public final class UraniumTechTree {
             bonus("co_copilot_pads", "copilot_pads", "Copilot Shoulder Pads", "Dresses up your copilot robot. Only for looks.", 7, 53, EQUIPEMENT, SYS_PLASTICS, "co_body");
             bonus("co_copilot_scarf", "copilot_scarf", "Copilot Scarf", "Dresses up your copilot robot. Only for looks.", 8, 53, EQUIPEMENT, SYS_PLASTICS, "co_body");
             bonus("co_hangar", "colossus_hangar", "Colossus storage bay", "A lift that puts a colossus away underground, safe from everything, and brings it back.", 1, 55, MACHINE, SYS_PLASTICS, "co_bay");
+            // Datacenter (tools/atelier/datacenter.js, moteur : UraniumDatacenter) : tout en bonus
+            bonus("dc_cabinet", "server_cabinet", "Server cabinet", "Twelve bays behind a glass door: storage cells and modules, each with its lights. The network keeps its items there. Feed it with a power distribution unit.", 0, 60, MACHINE, SYS_RADIUM, "st_controller");
+            bonus("dc_pdu", "power_distribution_unit", "Power distribution unit", "Takes 2,400 V and feeds the controller, every cabinet and every compute rack of its network within 32 blocks.", 1, 60, MACHINE, SYS_RADIUM, "dc_cabinet");
+            bonus("dc_ups", "ups_module", "UPS module", "100,000 FE of reserve in a cabinet. It also keeps the storage controller alive through a power cut.", 2, 60, MATIERE, SYS_RADIUM, "dc_pdu");
+            bonus("dc_genset", "backup_generator", "Backup generator", "Starts by itself when the power distribution unit runs low.", 3, 60, MACHINE, SYS_RADIUM, "dc_pdu");
+            bonus("dc_fluid", "fluid_cabinet", "Fluid cabinet", "Twelve bays for fluid cells. Water cools the whole datacenter by 6 C, any liquid replaces its bucket in autocrafting, and crude oil feeds the backup generator.", 4, 60, MACHINE, SYS_RADIUM, "dc_cabinet", "st_f1k");
+            bonus("dc_switch", "switch_module", "Network switch", "Faster buses and autocrafting, up to four on a network. The terminal is always instant.", 0, 61, MATIERE, SYS_RADIUM, "dc_cabinet");
+            bonus("dc_console", "ops_console", "Operations console", "The whole datacenter on a wall: disks, heat, power, access, stock alerts and history.", 1, 61, MACHINE, SYS_RADIUM, "dc_cabinet");
+            bonus("dc_badge", "access_badge", "Access badge", "Put your name on it, then an administrator scans it on the console and gives you your rights.", 2, 61, EQUIPEMENT, SYS_RADIUM, "dc_console");
+            bonus("dc_kit", "disk_repair_kit", "Disk repair kit", "Heat, power cuts and age make disks fail. Nothing is lost: repair the disk and its content comes back.", 3, 61, EQUIPEMENT, SYS_RADIUM, "dc_cabinet");
+            bonus("dc_floor", "raised_floor", "Raised floor", "Hides the network under your feet: storage blocks standing on it are linked.", 0, 62, MATIERE, SYS_RADIUM, "dc_cabinet");
+            bonus("dc_tile", "perforated_tile", "Perforated tile", "Cold air in front of the cabinets: 4 C cooler, 8 C under a containment roof.", 1, 62, MATIERE, SYS_RADIUM, "dc_floor");
+            bonus("dc_tray", "cable_tray", "Cable tray", "Colored fibers under the ceiling. Links storage blocks like a storage cable.", 2, 62, MATIERE, SYS_RADIUM, "dc_floor");
+            bonus("dc_panel", "containment_panel", "Aisle containment", "Glass walls and roof around a server aisle.", 3, 62, MATIERE, SYS_RADIUM, "dc_floor");
+            bonus("dc_roof", "containment_roof", "Containment roof", "Keeps the cold air of the perforated tiles on the cabinets.", 4, 62, MATIERE, SYS_RADIUM, "dc_panel");
+            bonus("dc_raid", "raid_controller", "RAID controller", "One failed disk keeps working, and is rebuilt on an empty one. Costs a quarter of the capacity.", 0, 60, MATIERE, SYS_POLONIUM, "po_ingot", "dc_cabinet");
+            bonus("dc_compress", "compression_module", "Compression module", "50% more capacity in the cabinet, for more power and more heat.", 1, 60, MATIERE, SYS_POLONIUM, "po_ingot", "dc_cabinet");
+            bonus("dc_tapes", "tape_library", "Tape library", "A robot that archives what nobody uses. Huge and slow: ask for an item on the operations console.", 12, 60, MACHINE, SYS_PLUTONIUM, "pu_ingot", "dc_console");
+            bonus("dc_tape", "tape_cartridge", "Tape cartridge", "16,777,216 bytes, 255 types.", 13, 60, MATIERE, SYS_PLUTONIUM, "dc_tapes");
+            bonus("dc_link", "datacenter_link", "Datacenter link", "Two sites, one storage, at any distance and in any dimension.", 12, 61, MACHINE, SYS_PLUTONIUM, "pu_ingot", "dc_cabinet");
+            bonus("dc_key", "site_link_key", "Site link key", "Right-click one datacenter link, then the other.", 13, 61, EQUIPEMENT, SYS_PLUTONIUM, "dc_link");
+            // Securite (tools/atelier/securite.js, moteur : UraniumSecurity) : tout en bonus
+            bonus("sec_door", "badge_door", "Badge door", "A door that reads the badge in your hand. Its owner sneaks and right-clicks with a badge to accept it.", 0, 64, MACHINE, SYS_RADIUM, "dc_badge");
+            bonus("sec_reader", "badge_reader", "Badge reader", "Redstone for three seconds when an accepted badge is shown: it opens any door or machine.", 1, 64, MACHINE, SYS_RADIUM, "dc_badge");
+            bonus("sec_keypad", "keypad", "Keypad", "The same with a code of 4 to 8 digits. Three mistakes lock it for 30 seconds.", 2, 64, MACHINE, SYS_RADIUM, "sec_reader");
+            bonus("sec_laser", "laser_emitter", "Laser emitter", "Two of them face to face, up to 8 blocks apart. Who cuts the beam without being accepted starts the alarm.", 3, 64, MACHINE, SYS_RADIUM, "sec_reader");
+            bonus("sec_siren", "security_siren", "Security siren", "Sounds with redstone, or when a laser within 24 blocks is crossed.", 4, 64, MACHINE, SYS_RADIUM, "sec_laser");
+            bonus("sec_camera", "security_camera", "Security camera", "Put it on a wall and watch its picture on an operations console.", 0, 65, MACHINE, SYS_RADIUM, "dc_console");
+            bonus("sec_wall", "armored_wall", "Armored wall", "Only the player who placed it can break it. Explosions do nothing to it.", 1, 65, MATIERE, SYS_RADIUM, "dc_panel");
+            bonus("sec_glass", "armored_glass", "Armored glass", "The same, to see through.", 2, 65, MATIERE, SYS_RADIUM, "sec_wall");
+            bonus("sec_face", "face_reader", "Face reader", "Opens to the people it knows, just by looking at it. A face cannot be stolen like a badge or a code.", 4, 65, MACHINE, SYS_RADIUM, "sec_reader");
+            bonus("sec_vault", "armored_door", "Armored door", "Deaf to redstone: only the badge, face and code readers of its owner, within 4 blocks, open it.", 3, 65, MACHINE, SYS_RADIUM, "sec_wall", "sec_reader");
             bonus("fd_glowfin", "raw_glowfin", "Raw glowfin", "Schools of them swim in the oceans. Night vision, 15 seconds.", 0, 11, MATIERE, SYS_METALS, "start");
             bonus("fd_grilled", "grilled_glowfin", "Grilled glowfin", "Night vision, 2 minutes.", 1, 11, MATIERE, SYS_METALS, "fd_glowfin");
             bonus("fd_claw", "crawler_claw", "Brine crawler claw", "From the crabs of the ocean floor. Raw, it slows you.", 0, 12, MATIERE, SYS_METALS, "start");
@@ -1238,6 +1269,9 @@ public final class UraniumTechTree {
                 "colossus_hangar_recipe",
                 "aurochs_torso_recipe", "aurochs_head_recipe", "aurochs_left_arm_recipe", "aurochs_right_arm_recipe", "aurochs_legs_recipe",
                 "thorium_colossus_weapons_recipe", "thorium_colossus_armor_recipe", "thorium_colossus_core_recipe", "uranium_colossus_weapons_recipe", "uranium_colossus_armor_recipe", "uranium_colossus_core_recipe", "radium_colossus_weapons_recipe", "radium_colossus_armor_recipe", "radium_colossus_core_recipe", "polonium_colossus_weapons_recipe", "polonium_colossus_armor_recipe", "polonium_colossus_core_recipe", "plutonium_colossus_weapons_recipe", "plutonium_colossus_armor_recipe", "plutonium_colossus_core_recipe", "blank_brain_recipe", "copilot_body_recipe", "colossus_bay_recipe", "brain_scanner_recipe",
+                "face_reader_recipe",
+                "armored_door_recipe", "badge_reader_recipe", "keypad_recipe", "laser_emitter_recipe", "security_siren_recipe", "security_camera_recipe", "armored_wall_recipe", "armored_glass_recipe",
+                "raised_floor_recipe", "perforated_tile_recipe", "cable_tray_recipe", "containment_panel_recipe", "containment_roof_recipe", "badge_door_recipe", "raid_controller_recipe", "compression_module_recipe", "switch_module_recipe", "ups_module_recipe", "tape_cartridge_recipe", "site_link_key_recipe", "access_badge_recipe", "disk_repair_kit_recipe",
                 "thorium_mainboard_recipe", "uranium_mainboard_recipe", "radium_mainboard_recipe", "polonium_mainboard_recipe", "plutonium_mainboard_recipe", "thorium_cpu_recipe", "uranium_cpu_recipe", "radium_cpu_recipe", "polonium_cpu_recipe", "plutonium_cpu_recipe", "thorium_cooler_recipe", "uranium_cooler_recipe", "radium_cooler_recipe", "polonium_cooler_recipe", "plutonium_cooler_recipe", "thorium_ram_recipe", "uranium_ram_recipe", "radium_ram_recipe", "polonium_ram_recipe", "plutonium_ram_recipe", "thorium_gpu_recipe", "uranium_gpu_recipe", "radium_gpu_recipe", "polonium_gpu_recipe", "plutonium_gpu_recipe", "thorium_ssd_recipe", "uranium_ssd_recipe", "radium_ssd_recipe", "polonium_ssd_recipe", "plutonium_ssd_recipe", "thorium_psu_recipe", "uranium_psu_recipe", "radium_psu_recipe", "polonium_psu_recipe", "plutonium_psu_recipe", "pc_bench_recipe", "pc_case_recipe", "pc_monitor_recipe", "video_cable_recipe",
                 "taiga_truck_recipe", "dune_technical_recipe", "trail_boss_recipe", "field_wrecker_recipe", "atlas_hauler_recipe", "outback_carrier_recipe", "ridge_runner_recipe", "boulder_mrap_recipe", "tin_ox_recipe", "steppe_apc_recipe", "surf_apc_recipe", "drover_apc_recipe", "warden_ifv_recipe", "marmot_ifv_recipe", "needle_aa_recipe", "boreal_ifv_recipe", "fjord_runner_recipe", "night_heron_recipe", "bulwark_apc_recipe", "storm_petrel_recipe", "tundra_mbt_recipe", "vanguard_mbt_recipe", "sable_mbt_recipe", "bastion_mbt_recipe", "hammerfall_spg_recipe", "paragon_spg_recipe", "citadel_mbt_recipe", "iron_drake_recipe", "thunder_asp_recipe",
                 "ash_jackal_recipe", "scrap_technical_recipe", "sludge_tanker_recipe", "gamma_scout_recipe", "roentgen_carrier_recipe", "rad_skiff_recipe", "fallout_hover_recipe", "marsh_lander_recipe", "trinitite_ifv_recipe", "hail_spitter_recipe", "iodine_gunboat_recipe", "glow_hornet_recipe", "mortar_mole_recipe", "cinder_wasp_recipe", "cherenkov_heavy_recipe", "thorn_drifter_recipe",
@@ -1974,7 +2008,7 @@ public final class UraniumTechTree {
                 Button b = Button.builder(buttonLabel(), btn -> open(s))
                         .bounds(p[0], p[1], 20, 20)
                         .tooltip(Tooltip.create(Component.literal("Uranium Tech Tree")))
-                        .build();
+                        .build(UraniumReactorClient.Steel::new);
                 e.addListener(b);
                 invButton = b;
                 invOwner = s;
@@ -5282,7 +5316,7 @@ public final class UraniumTechTree {
                 "pu_purifier", "mox_fab", "pu_foundry", "ra_electrolyzer",
                 "pl_extractor", "pl_column", "pl_cracker", "pl_reactor",
                 // 2026-12-17 (retour de Paul) : le stockage et l'autocraft ont aussi leur guide "How it works"
-                "st_controller", "st_cable", "st_drive", "st_cell", "st_terminal", "st_bus", "st_workbench", "st_wireless",
+                "st_controller", "st_cable", "dc_cabinet", "dc_pdu", "st_cell", "st_terminal", "st_bus", "st_workbench", "st_wireless",
                 "st_pattern", "st_encoder", "st_assembler",
                 // 2026-12-22 : la Faconneuse
                 "shaper",
@@ -5382,7 +5416,7 @@ public final class UraniumTechTree {
                 case "pl_column": return plColumnScene();
                 case "pl_cracker": return plCrackerScene();
                 case "pl_reactor": return plReactorScene();
-                case "st_controller", "st_cable", "st_drive", "st_cell": return stNetworkScene();
+                case "st_controller", "st_cable", "dc_cabinet", "dc_pdu", "st_cell": return stNetworkScene();
                 case "st_f1k": return stFluidScene();
                 case "wind", "wd_mast", "wd_rotor": return windScene();
                 case "portal", "fusion_beacon": return shrineScene();
@@ -5721,13 +5755,15 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("The storage controller is the heart of the network. Every storage block linked to it shares the same items and fluids.")
                     .at(2, 1, 1).put("st_controller", 2, 1, 1);
-            stBase(s, "Power it with a wire at 120 V: 8 FE/t, plus 4 to 8 per drive, bus, terminal and assembler. Without power the whole network goes offline.");
+            stBase(s, "Power it with a wire at 120 V: 8 FE/t, plus 4 to 8 per bus, terminal and assembler. Without power the whole network goes offline.");
             s.step("Storage blocks connect when they touch, or through storage cables. Storage cables only carry the network, not FE.")
-                    .at(3, 1, 0).put("st_drive", 3, 1, 1, 0.1f).put("st_cable", 3, 1, 0, 0.3f).put("st_cable", 4, 1, 0, 0.45f);
-            s.step("The storage drive holds 10 storage cells. Right-click it and put the cells in; a green, yellow or red dot shows how full each cell is.")
+                    .at(3, 1, 0).put("dc_cabinet", 3, 1, 1, 0.1f).put("st_cable", 3, 1, 0, 0.3f).put("st_cable", 4, 1, 0, 0.45f);
+            s.step("The server cabinet holds the storage cells, up to 12 cells and modules. Right-click it and put them in; the light of each one tells how it is doing.")
                     .at(3, 1, 1).flow("item_cell_1k", 2, 4.2f, 1.6f, 2.4f, 3.6f, 1.6f, 1.6f, 3.5f, 1.4f, 1.5f);
-            s.step("Item cells 1k, 4k, 16k and 64k count bytes: up to 63 item types each. Fluid cells 1k to 16k hold up to 5 fluids: their own guide shows how to fill them. Several drives add their space together.")
+            s.step("Item cells 1k, 4k, 16k and 64k count bytes: up to 63 item types each. Fluid cells 1k to 16k hold up to 5 fluids: their own guide shows how to fill them. Several cabinets add their space together.")
                     .at(3, 1, 1).flow("fluid_cell_1k", 1, 4.2f, 1.6f, 2.4f, 3.6f, 1.6f, 1.6f, 3.5f, 1.4f, 1.5f);
+            s.step("A cabinet has no plug: a power distribution unit on the same network feeds the controller, every cabinet and every compute rack within 32 blocks. Wire it at 2,400 V.")
+                    .at(4, 1, 1).put("dc_pdu", 4, 1, 1, 0.1f);
             s.step("Add a storage terminal to see and use everything (see its own guide). The network tool shows the status, energy and space of a network.")
                     .at(1, 1, 1).put("st_terminal", 1, 1, 1, 0.1f);
             return s;
@@ -5736,8 +5772,8 @@ public final class UraniumTechTree {
         /** 2026-12-29 (demande de Frivolus) : comment mettre un liquide dans le reseau. */
         private static Scene stFluidScene() {
             Scene s = new Scene()
-                    .step("Liquids need a fluid cell. Right-click a storage drive and put the fluid cell in it, next to the item cells. Without one, the network refuses every liquid.")
-                    .at(3, 1, 1).put("st_controller", 2, 1, 1).put("st_drive", 3, 1, 1).put("st_terminal", 1, 1, 1).flow("fluid_cell_1k", 1, 4.2f, 1.6f, 2.4f, 3.6f, 1.6f, 1.6f, 3.5f, 1.4f, 1.5f);
+                    .step("Liquids need a fluid cell. Right-click a fluid cabinet and put the fluid cell in it: it has the power supply and the cable of a server cabinet. Without one, the network refuses every liquid.")
+                    .at(3, 1, 1).put("st_controller", 2, 1, 1).put("dc_fluid", 3, 1, 1).put("st_terminal", 1, 1, 1).flow("fluid_cell_1k", 1, 4.2f, 1.6f, 2.4f, 3.6f, 1.6f, 1.6f, 3.5f, 1.4f, 1.5f);
             s.step("By hand: open the terminal and shift-click a full bucket, or hold it and click the list. The liquid goes in and the empty bucket comes back.")
                     .at(1, 1, 1).flow("minecraft:water_bucket", 1, 0.4f, 1.6f, 3.2f, 1.5f, 1.8f, 1.5f);
             s.step("By itself: put an import bus on the network, with its mouth against water, lava, a tank or a water pump. It sucks 2 buckets per second.")
@@ -5760,7 +5796,7 @@ public final class UraniumTechTree {
         private static Scene shrineScene() {
             Scene s = new Scene().step("Every boss waits in the radioactive wasteland. Build a Wasteland gate, strike it with the igniter, and walk through it.").at(2, 1, 2).put("mb_gate", 2, 1, 2, 0.1f);
             s.step("Over there, hold the summoning item of the boss and right click: a trail of light flies toward its shrine, with the distance and the direction.").at(2, 1, 2).flow("fusion_beacon", 1, 0.5f, 2.4f, 0.5f, 2.5f, 2.6f, 2.5f, 4.5f, 2.4f, 4.5f);
-            s.step("Each shrine has an altar in the middle. The item it waits for floats above it.").at(3, 1, 3).put("uranium:boss_altar", 3, 1, 3, 0.1f);
+            s.step("Every boss has its own shrine, and its own altar in the middle. The item the altar waits for floats above it.").at(3, 1, 3).put("altar_donar", 3, 1, 3, 0.1f);
             s.step("Set the item on the altar. Everyone in the circle leaves with you for the fight. If you lose, the item comes back.").at(3, 1, 3).flow("fusion_beacon", 1, 1.5f, 1.8f, 1.5f, 2.5f, 2.4f, 2.5f, 3.5f, 2.3f, 3.5f);
             return s;
         }
@@ -5768,7 +5804,7 @@ public final class UraniumTechTree {
         private static Scene stTerminalScene() {
             Scene s = new Scene()
                     .step("The storage terminal is the window on the network: every item and fluid of every cell, in one list.")
-                    .at(1, 1, 1).put("st_controller", 2, 1, 1).put("st_drive", 3, 1, 1).put("st_terminal", 1, 1, 1, 0.2f);
+                    .at(1, 1, 1).put("st_controller", 2, 1, 1).put("dc_cabinet", 3, 1, 1).put("st_terminal", 1, 1, 1, 0.2f);
             s.step("Left side: left-click takes a stack, right-click half, shift-click sends it to your inventory. Click with an item in hand to store it. Empty bucket on a fluid: 1000 mB.")
                     .at(1, 1, 1).flow("minecraft:iron_ingot", 2, 1.5f, 1.6f, 1.5f, 1.2f, 2.2f, 2.4f, 0.6f, 1.6f, 3.4f);
             s.step("Search by name, @mod or #tag. The sort button switches between name, count and mod. Store inventory sends your whole inventory (not the hotbar) to the network.")
@@ -5785,7 +5821,7 @@ public final class UraniumTechTree {
         private static Scene stBusScene() {
             Scene s = new Scene()
                     .step("Buses link the network to normal containers. They face the container they work on.")
-                    .at(2, 1, 1).put("st_controller", 2, 1, 1).put("st_drive", 3, 1, 1)
+                    .at(2, 1, 1).put("st_controller", 2, 1, 1).put("dc_cabinet", 3, 1, 1)
                     .put("import_bus", 1, 1, 1, 0.2f).put("minecraft:barrel", 0, 1, 1, 0.35f);
             s.step("Import bus: pulls the items of the container into the network, a few at a time. Put it on a furnace or a machine output to collect its products.")
                     .at(1, 1, 1).flow("minecraft:iron_ingot", 2, 0.5f, 1.6f, 1.5f, 1.5f, 1.6f, 1.5f, 2.5f, 1.6f, 1.5f);
@@ -5814,7 +5850,7 @@ public final class UraniumTechTree {
         private static Scene stWirelessScene() {
             Scene s = new Scene()
                     .step("The wireless access point lets a wireless terminal reach the network from a distance.")
-                    .at(2, 1, 1).put("st_controller", 2, 1, 1).put("st_drive", 3, 1, 1).put("wireless_access_point", 2, 2, 1, 0.2f);
+                    .at(2, 1, 1).put("st_controller", 2, 1, 1).put("dc_cabinet", 3, 1, 1).put("wireless_access_point", 2, 2, 1, 0.2f);
             s.step("Right-click the access point with the wireless terminal to link it. Then right-click in the air anywhere in range to open the terminal.")
                     .at(2, 2, 1).flow("wireless_terminal", 1, 0.5f, 2.2f, 2.5f, 1.5f, 2.6f, 1.8f, 2.4f, 2.6f, 1.5f);
             s.step("Base range: 32 blocks. Range cards (right-click with them) add 16 to 512 blocks each, 4 cards at most. An interdimensional module removes every limit, even between dimensions. Sneak-right-click empty-handed to take them back.")
@@ -5838,12 +5874,12 @@ public final class UraniumTechTree {
         private static Scene stAssemblerScene() {
             Scene s = new Scene()
                     .step("The crafting assembler joins the storage network and holds 9 encoded patterns. Each assembler is one more worker.")
-                    .at(3, 1, 1).put("st_controller", 2, 1, 1).put("st_drive", 1, 1, 1).put("st_assembler", 3, 1, 1, 0.2f).put("st_terminal", 2, 2, 1, 0.3f);
+                    .at(3, 1, 1).put("st_controller", 2, 1, 1).put("dc_cabinet", 1, 1, 1).put("st_assembler", 3, 1, 1, 0.2f).put("st_terminal", 2, 2, 1, 0.3f);
             s.step("Put encoded patterns in it. In the storage terminal, the items of the patterns get an orange corner, even when you have none.")
                     .at(3, 1, 1).flow("encoded_pattern", 3, 4.5f, 1.8f, 2.5f, 3.5f, 1.6f, 1.5f);
             s.step("Set the amount on the right of the terminal and Ctrl+click (or middle-click) an orange item. Sub-crafts are planned too: a stick pattern uses the plank pattern if you only have logs.")
                     .at(2, 2, 1).flow("minecraft:oak_log", 2, 1.5f, 1.6f, 1.5f, 3.5f, 1.6f, 1.5f).flow("minecraft:stick", 2, 3.5f, 1.6f, 1.5f, 1.5f, 1.6f, 1.5f);
-            s.step("Speed: one step per assembler every half second (8 at most). Energy: 40 FE per step from the controller. If something is missing, the terminal says what and how much; nothing is lost.")
+            s.step("Speed: one step per assembler every half second (8 at most). Compute racks with a CPU count as assemblers and hold patterns too. Energy: 40 FE per step from the controller. If something is missing, the terminal says what and how much; nothing is lost.")
                     .at(3, 1, 1);
             return s;
         }
@@ -6273,7 +6309,7 @@ public final class UraniumTechTree {
                 for (UraniumBlueprints.Cell c : here) if (!c.id().isEmpty()) s.put(c.id(), c.x(), c.y() + 1, c.z(), gap * k++);
             }
             UraniumBlueprints.Cell main = p.cells().stream().filter(c -> c.role() == UraniumBlueprints.Role.CONTROLLER).findFirst().orElse(p.cells().getFirst());
-            s.step(main.role() == UraniumBlueprints.Role.CONTROLLER ? (p.main().equals("reactor") || p.main().equals("energy_core") || UraniumStructures.kind(p.main()) != null ? "Within a second a bell rings and the blocks turn into one big machine. If" : "Within a second a bell rings: it is complete. If") + " it stays silent, right click the controller: it lists what is missing and marks the first place in orange." : "The structure is complete.").at(main.x(), main.y() + 1, main.z());
+            s.step(main.role() == UraniumBlueprints.Role.CONTROLLER ? (p.main().equals("reactor") || p.main().equals("energy_core") || p.main().equals(UraniumStructures.TURBINE) || UraniumStructures.kind(p.main()) != null ? "Within a second a bell rings and the blocks turn into one big machine. If" : "Within a second a bell rings: it is complete. If") + " it stays silent, right click the controller: it lists what is missing and marks the first place in orange." : "The structure is complete.").at(main.x(), main.y() + 1, main.z());
             s.step(p.done()).at(main.x(), main.y() + 1, main.z());
             for (UraniumBlueprints.Cell c : p.cells()) if (c.role().port()) { // vers l'exterieur, par le cote le plus proche
                 float x = c.x(), y = c.y() + 1, z = c.z(), dx = c.x() == 0 ? -2 : c.x() == p.width() - 1 ? 2 : 0, dz = dx != 0 && c.z() != p.depth() - 1 ? 0 : c.z() == p.depth() - 1 ? 2 : 0;
@@ -6319,9 +6355,12 @@ public final class UraniumTechTree {
         private boolean done() { int last = scene.steps.size() - 1; return plan != null && mode == 0 && (stepIdx >= last || stepIdx == last - 1 && stepT > 0.9f); }
 
         /** Modele d'un seul tenant de ce plan, ou null s'il garde ses blocs. */
-        private String whole() { return switch (plan.main()) { case "reactor" -> UraniumStructures.FISSION; case "energy_core" -> UraniumStructures.CORE + plan.size().replaceAll("\\D", ""); default -> UraniumStructures.kind(plan.main()) != null ? plan.main() : null; }; }
+        private String whole() { return switch (plan.main()) { case "reactor" -> UraniumStructures.FISSION; case "energy_core" -> UraniumStructures.CORE + plan.size().replaceAll("\\D", ""); default -> stands(plan.main()) ? plan.main() : null; }; }
 
-        private static boolean stays(UraniumBlueprints.Cell c) { return c.role().port() || UraniumStructures.kind(c.id()) != null; }
+        /** Machines dont le controleur reste visible dans le grand modele. */
+        private static boolean stands(String id) { return UraniumStructures.kind(id) != null || id.equals(UraniumStructures.TURBINE); }
+
+        private static boolean stays(UraniumBlueprints.Cell c) { return c.role().port() || stands(c.id()); }
 
         /** Ajoute la structure finie ; renvoie les cles des cases dont le bloc a disparu dans le grand modele. */
         private java.util.Set<Long> finished(List<UraniumPonderPip.Show> shows) {
@@ -6337,12 +6376,11 @@ public final class UraniumTechTree {
             String id = whole();
             if (id != null) {
                 UraniumMultiblocks.Kind big = UraniumStructures.kind(id);
-                int cx = m.x(), cy = m.y() + (big != null ? big.work() ? 0 : big.mid() : id.equals(UraniumStructures.FISSION) ? 2 : 0), cz = m.z() + (big != null ? big.work() ? 0 : big.depth() / 2 : id.equals(UraniumStructures.FISSION) ? 2 : 0);
+                int cx = m.x(), cy = m.y() + (big != null ? big.work() ? 0 : big.mid() : id.equals(UraniumStructures.FISSION) ? 2 : 0), cz = m.z() + (big != null ? big.work() ? 0 : big.depth() / 2 : id.equals(UraniumStructures.FISSION) || id.equals(UraniumStructures.TURBINE) ? 2 : 0);
                 java.util.Set<UraniumStructures.Cell> keep = new java.util.HashSet<>();
                 for (UraniumBlueprints.Cell c : plan.cells()) if (stays(c)) keep.add(new UraniumStructures.Cell(c.x() - cx, c.y() - cy, c.z() - cz)); else gone.add(net.minecraft.core.BlockPos.asLong(c.x(), c.y() + 1, c.z()));
                 shows.add(new UraniumPonderPip.Show(id, keep, cx, cy + 1, cz, t, grow));
-            } else if (plan.main().equals("turbine_controller")) shows.add(new UraniumPonderPip.Show("turbine", java.util.Set.of(), m.x(), m.y() + 1, m.z(), t, 1f));
-            else if (plan.main().equals("wireless_access_point")) shows.add(new UraniumPonderPip.Show("relay" + (plan.size().equals("Mast") ? 1 : 2), java.util.Set.of(), m.x(), m.y() + 1, m.z(), t, 1f));
+            } else if (plan.main().equals("wireless_access_point")) shows.add(new UraniumPonderPip.Show("relay" + (plan.size().equals("Mast") ? 1 : 2), java.util.Set.of(), m.x(), m.y() + 1, m.z(), t, 1f));
             return gone;
         }
 

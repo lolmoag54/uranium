@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bcd",
+    " ea"
+  ],
+  "key": {
+    "a": "uranium:steel_plate",
+    "b": "minecraft:glass",
+    "c": "uranium:prossesor",
+    "d": "uranium:circuit_board",
+    "e": "uranium:electric_motor"
+  },
+  "result": {
+    "id": "uranium:security_camera",
+    "count": 1
+  }
+}

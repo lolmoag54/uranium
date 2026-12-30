@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "key": {
+    "a": "uranium:steel_plate",
+    "b": "minecraft:glass_pane",
+    "c": "uranium:plasticsheet",
+    "d": "uranium:circuit_board",
+    "e": "minecraft:redstone"
+  },
+  "result": {
+    "id": "uranium:badge_reader",
+    "count": 1
+  }
+}

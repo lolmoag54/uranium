@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "altar_orlogar_c",
+        "particle": "altar_orlogar_c"
+      }
+    }
+  }
+}

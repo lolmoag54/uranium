@@ -132,14 +132,14 @@ final class UraniumConsoles {
             int col = oil ? OILY : COLD, most = oil ? UraniumOil.OIL_FLOW : UraniumOil.WATER_FLOW;
             level = b.ease(level, v(5), 5);
             dial(g, font, x + 160, y + 55, 27, level / most, q -> col, String.valueOf(v(5)), "mB/t");
-            String s = !formed ? "Not complete" : switch (state) { case UraniumOil.NO_POWER -> "No power"; case UraniumOil.RUNNING -> oil && v(10) == 0 ? "Field almost dry" : "Pumping"; case UraniumOil.DRY -> oil ? "No oil below" : "No water"; case UraniumOil.FULL -> oil ? "Tank full" : v(8) == 0 ? "No pipe" : "Pipes full"; default -> "Stopped"; };
+            String s = !formed ? "Not complete" : switch (state) { case UraniumOil.NO_POWER -> "No power"; case UraniumOil.RUNNING -> oil && v(10) == 0 ? "Almost dry" : "Pumping"; case UraniumOil.DRY -> oil ? "No oil below" : "No water"; case UraniumOil.FULL -> oil ? "Tank full" : v(8) == 0 ? "No pipe" : "Pipes full"; default -> "Stopped"; };
             small(g, font, "STATUS", x + 194, y + 27, DIM, 0.75f);
             small(g, font, s, x + 194, y + 35, state == UraniumOil.RUNNING ? GOOD : state == UraniumOil.OFF ? DIM : WARN, 0.75f);
             small(g, font, oil ? "MACHINES FED" : "PIPES FED", x + 194, y + 48, DIM, 0.75f);
             small(g, font, String.valueOf(v(8)), x + 194, y + 56, INK, 1);
             if (oil) {
-                bar(g, x + 130, y + 84, 115, "CRUDE OIL TANK", fe(v(0) * UraniumOil.TANK / 1000.0) + " mB", v(0) / 1000.0, OILY, "Goes out by oil pipelines, against any side.\nOr put an empty bucket in the left slot.");
-                bar(g, x + 130, y + 101, 115, "OIL FIELD", v(11) == 0 ? "none" : fe(v(10)) + " buckets", v(11) == 0 ? 0 : (double) v(10) / v(11), 0xFF8A6A3A, "What is left under the drill pipe.\nAn empty field still gives " + UraniumOil.OIL_TRICKLE + " mB/t, for ever.");
+                bar(g, x + 130, y + 84, 115, "CRUDE OIL TANK", fe(v(0) * UraniumOil.TANK / 1000.0) + " mB", v(0) / 1000.0, OILY, "Goes out by oil pipelines, against any side.\nAlso to a fluid cabinet or an import bus.\nOr put an empty bucket in the left slot.");
+                bar(g, x + 130, y + 101, 115, "OIL FIELD", v(11) == 0 ? "none" : fe(v(10)) + " buckets", v(11) == 0 ? 0 : (double) v(10) / v(11), 0xFF8A6A3A, "What is left under the drill pipe.\nOutside a field: the oil blocks right below, one bucket each.\nAn empty field still gives " + UraniumOil.OIL_TRICKLE + " mB/t, for ever.");
                 small(g, font, state == UraniumOil.DRY ? "Find a field with a seismic" : "Feeds oil refineries and", x + 130, y + 124, DIM, 0.75f);
                 small(g, font, state == UraniumOil.DRY ? "prospector, drill within " + UraniumOil.WELL + " blocks." : "oil generators by pipeline.", x + 130, y + 132, DIM, 0.75f);
                 slot(g, x + 17, y + 165);
@@ -245,9 +245,7 @@ final class UraniumConsoles {
         }
 
         private void slot(GuiGraphicsExtractor g, int x, int y) {
-            g.fill(x, y, x + 18, y + 18, 0xFFE6E6E6);
-            g.fill(x, y, x + 17, y + 17, 0xFF3A3F46);
-            g.fill(x + 1, y + 1, x + 17, y + 17, 0xFF8B8B8B);
+            well(g, x + 1, y + 1);
         }
         private void inventory(GuiGraphicsExtractor g, int x, int y) { for (int r = 0; r < 4; r++) for (int c = 0; c < 9; c++) slot(g, x + c * 18, y + (r == 3 ? 58 : r * 18)); }
 

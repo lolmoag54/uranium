@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/fluid_cabinet",
+  "textures": {
+    "0": "uranium:block/fluid_cabinet_on",
+    "all": "uranium:block/fluid_cabinet_on",
+    "particle": "uranium:block/fluid_cabinet_on"
+  }
+}

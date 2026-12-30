@@ -16,7 +16,7 @@
     "displayFluidOverlay": false,
     "states": [
       {
-        "texture": "server_rack",
+        "texture": "server_rack_on",
         "textureTop": "",
         "textureLeft": "",
         "textureFront": "",
@@ -50,7 +50,7 @@
         ]
       },
       {
-        "texture": "server_rack",
+        "texture": "server_rack_fault",
         "textureTop": "",
         "textureLeft": "",
         "textureFront": "",
@@ -185,16 +185,12 @@
     "hasInventory": true,
     "guiBoundTo": "",
     "openGUIOnRightClick": false,
-    "inventorySize": 1,
+    "inventorySize": 17,
     "inventoryStackSize": 1,
-    "inventoryDropWhenDestroyed": false,
+    "inventoryDropWhenDestroyed": true,
     "inventoryComparatorPower": false,
-    "inventoryOutSlotIDs": [
-      0
-    ],
-    "inventoryInSlotIDs": [
-      0
-    ],
+    "inventoryOutSlotIDs": [],
+    "inventoryInSlotIDs": [],
     "hasEnergyStorage": true,
     "energyInitial": 0,
     "energyCapacity": 40000,

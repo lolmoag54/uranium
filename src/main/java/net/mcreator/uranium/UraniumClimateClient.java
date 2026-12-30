@@ -65,7 +65,6 @@ public final class UraniumClimateClient {
         if (!v.open()) return;
         mc.setScreen(switch (v.kind()) {
             case V_UNIT -> new RemoteScreen(v.data());
-            case V_RACK -> new RackScreen(v.data());
             default -> new DashboardScreen(v.data());
         });
     }
@@ -82,7 +81,7 @@ public final class UraniumClimateClient {
             int x = (s.width - UraniumStorage.TerminalScreen.W) / 2, y = (s.height - UraniumStorage.TerminalScreen.H) / 2;
             e.addListener(Button.builder(Component.literal("Climate"), b -> order(OPEN_FROM_TERMINAL, 0, 0))
                     .bounds(x + UraniumStorage.TerminalScreen.W - 54, Math.max(0, y - 14), 50, 14)
-                    .tooltip(Tooltip.create(Component.literal("Climate control: rooms, R32 circuits, power, alarms"))).build());
+                    .tooltip(Tooltip.create(Component.literal("Climate control: rooms, R32 circuits, power, alarms"))).build(UraniumReactorClient.Steel::new));
         }
 
         @SubscribeEvent
@@ -181,7 +180,7 @@ public final class UraniumClimateClient {
     }
 
     // ===================================================================== outils de dessin (memes teintes que le panneau du reacteur)
-    static final int INK = 0xFFD8DEE6, DIM = 0xFF8C98A6, DARK = 0xFF1B1F26, MID = 0xFF2A3038, LINEC = 0xFF4A5462,
+    static final int INK = 0xFFD8DEE6, DIM = 0xFF8C98A6, DARK = 0xFF14181E, MID = 0xFF2A3038, LINEC = 0xFF4A5462,
             COLD = 0xFF4FB4FF, HOT = 0xFFFF5A3C, GOOD = 0xFF57D66B, WARN = 0xFFF0B93A, BAD = 0xFFFF4B4B, CYAN = 0xFF5FE0E0;
     static final int[] SERIES = { 0xFF4FB4FF, 0xFFF0B93A, 0xFF57D66B, 0xFFE07AE0, 0xFFFF7A4A, 0xFF5FE0E0, 0xFFC8D060, 0xFFB58CFF, 0xFFFF9AB0, 0xFF9AA4B0, 0xFF80FFB0, 0xFFFFE08A };
 
@@ -278,14 +277,7 @@ public final class UraniumClimateClient {
             last = now;
             seconds += frame;
             zones.clear();
-            // cadre gris clair, barre de titre sombre et voyants : comme les autres machines
-            g.fill(left, top, left + w, top + h, 0xFF000000);
-            g.fill(left + 1, top + 1, left + w - 1, top + h - 1, 0xFFC6C6C6);
-            g.fill(left + 1, top + 1, left + w - 2, top + 2, 0xFFFFFFFF);
-            g.fill(left + 1, top + 1, left + 2, top + h - 2, 0xFFFFFFFF);
-            g.fill(left + 2, top + h - 2, left + w - 1, top + h - 1, 0xFF555555);
-            g.fill(left + w - 2, top + 2, left + w - 1, top + h - 1, 0xFF555555);
-            g.fill(left + 4, top + 4, left + w - 4, top + 17, DARK);
+            UraniumReactorClient.steel(g, left, top, w, h, 17, CYAN);
             g.text(font, title.getString().toUpperCase(Locale.ROOT), left + 8, top + 7, INK, false);
             g.fill(left + w - 14, top + 7, left + w - 7, top + 14, CYAN);
             draw(g, mx, my);
@@ -403,17 +395,17 @@ public final class UraniumClimateClient {
             button(g, mx, my, x + pw - 27, top + 106, 22, 18, "+", false, HOT, "Raise the set point (max " + SET_MAX + ")", () -> order(SETPOINT, p, set + 1));
             button(g, mx, my, x + 5, top + 36, 26, 16, on ? "ON" : "OFF", on, GOOD, "Turn this unit on or off", () -> order(POWER, p, 0));
             int y = top + 143;
-            small(g, "MODE", x, y, 0xFF404040);
+            small(g, "MODE", x, y, DIM);
             String[] tips = { "Cools to the set point.", "Heats and cools by itself, to stay at the set point.", "Moves the air, without heating or cooling.", "Heats to the set point: the circuit runs backwards, as a heat pump." };
             for (int i = 0; i < 4; i++) { int m = ORDER[i]; button(g, mx, my, x + i * 46, y + 8, 44, 18, MODES[m], mode == m, m == COOL ? COLD : m == HEAT ? HOT : m == AUTO ? GOOD : INK, tips[m], () -> order(MODE, p, m)); }
             y += 32;
-            small(g, "FAN SPEED", x, y, 0xFF404040);
+            small(g, "FAN SPEED", x, y, DIM);
             for (int i = 0; i < 4; i++) { int m = i; button(g, mx, my, x + i * 46, y + 8, 44, 16, FANS[i], fan == i, CYAN, null, () -> order(FAN_SPEED, p, m)); }
             y += 29;
-            small(g, "Fan " + Math.round(v * 100) + "%", x, y + 1, 0xFF404040);
+            small(g, "Fan " + Math.round(v * 100) + "%", x, y + 1, DIM);
             String de = "Demand " + Math.round(f(data, "dem") * 100) + "%", u = fe(f(data, "fkw")) + " FE/t";
-            small(g, de, left + w / 2 - smallWidth(de) / 2, y + 1, 0xFF404040);
-            small(g, u, x + pw - smallWidth(u), y + 1, 0xFF404040);
+            small(g, de, left + w / 2 - smallWidth(de) / 2, y + 1, DIM);
+            small(g, u, x + pw - smallWidth(u), y + 1, DIM);
             button(g, mx, my, x, y + 10, pw, 13, back() ? "Back to the dashboard" : "Close", false, INK, null, this::onClose);
         }
 
@@ -436,45 +428,6 @@ public final class UraniumClimateClient {
                 return Character.toUpperCase(s.charAt(0)) + s.substring(1);
             }
             return "Fault";
-        }
-    }
-
-    // ===================================================================== baie de calcul
-    static final class RackScreen extends Base {
-        RackScreen(CompoundTag d) { super(V_RACK, "Compute rack", 176, 168, d); }
-
-        @Override void draw(GuiGraphicsExtractor g, int mx, int my) {
-            long p = data.getLongOr("p", 0);
-            boolean on = data.getBooleanOr("on", false), run = data.getBooleanOr("run", false);
-            int load = data.getIntOr("load", -1), x = left + 7, y = top + 20, pw = w - 14;
-            double kw = f(data, "kw"), t = f(data, "t");
-            panel(g, x, y, pw, 82);
-            small(g, data.getStringOr("room", "") + "  " + n1(f(data, "rt")) + " °C", x + 6, y + 6, DIM);
-            String[] n = { "CPU", "GPU" };
-            for (int i = 0; i < 2; i++) {
-                double v = f(data, i == 0 ? "cpu" : "gpu");
-                g.text(font, n[i], x + 6, y + 17 + i * 14, INK, false);
-                bar(g, x + 30, y + 16 + i * 14, 94, 9, v, i == 0 ? COLD : 0xFFB58CFF);
-                g.text(font, Math.round(v * 100) + "%", x + 129, y + 17 + i * 14, INK, false);
-            }
-            g.text(font, "Rack", x + 6, y + 46, INK, false);
-            g.text(font, n1(t) + " °C", x + 50, y + 46, heatColor(t, 25, 100), false);
-            small(g, "air in " + n1(f(data, "in")) + " °C", x + 102, y + 47, DIM);
-            g.text(font, "Heat", x + 6, y + 57, INK, false);
-            g.text(font, n1(kw) + " kW   " + fe(kw) + " FE/t", x + 50, y + 57, 0xFFFFFFFF, false);
-            String st = data.getBooleanOr("hot", false) ? "Shut down: too hot" : !data.getBooleanOr("power", false) ? "No power: connect a wire" : !on ? "Off"
-                    : !run ? "Stopped: room too hot" : load < 0 ? "Follows the storage network of the room" : "Fixed load";
-            small(g, st, x + 6, y + 71, run ? GOOD : on ? BAD : DIM);
-            y += 88;
-            button(g, mx, my, x, y, 44, 16, on ? "ON" : "OFF", on, GOOD, null, () -> order(RACK_POWER, p, 0));
-            button(g, mx, my, x + 50, y, pw - 50, 16, "AUTO", load < 0, GOOD, "Works for the storage network of the room: each rack speeds up autocrafting (3 racks at most)", () -> order(RACK_LOAD, p, -1));
-            y += 21;
-            int[] v = { 0, 25, 50, 75, 100 };
-            for (int i = 0; i < 5; i++) {
-                int q = v[i];
-                button(g, mx, my, x + i * 33, y, 30, 16, q + "%", load == q, mix(COLD, HOT, q / 100.0), "Fixed CPU and GPU load, to test the cooling", () -> order(RACK_LOAD, p, q));
-            }
-            button(g, mx, my, x, y + 21, pw, 13, back() ? "Back to the dashboard" : "Close", false, INK, null, this::onClose);
         }
     }
 
@@ -641,7 +594,7 @@ public final class UraniumClimateClient {
             double need = Math.abs(f(r, "need")) * 1.15, can = f(r, "can");
             boolean closed = !r.getBooleanOr("open", false);
             int more = (int) Math.ceil((need - can) / UNIT_KW);
-            String advice = !closed ? "Close the walls and doors first: the air escapes." : more > 0 ? "Needs " + n1(need) + " kW: add " + (more > 2 ? (int) Math.ceil(more / CEILING_SIZE) + " ceiling unit(s), 45 kW" : more + " indoor unit(s), 15 kW") : "Needs " + n1(need) + " kW, has " + n1(can) + " kW: enough.";
+            String advice = !closed ? "The air escapes: close the walls and doors." : more > 0 ? "Needs " + n1(need) + " kW: add " + (more > 2 ? (int) Math.ceil(more / CEILING_SIZE) + " ceiling unit(s), 45 kW" : more + " indoor unit(s), 15 kW") : "Needs " + n1(need) + " kW, has " + n1(can) + " kW: enough.";
             small(g, advice, x + 6, ty + 32, !closed || more > 0 ? WARN : GOOD);
             zones.add(new Zone(x + 5, ty + 30, 173, 9, null, "To hold the set point with the heat of the machines and of the walls.\nComfortable rooms (" + (int) NICE_LOW + " to " + (int) NICE_HIGH + " °C): you heal, large machines run 25% faster, crops grow twice as fast."));
             small(g, (r.getBooleanOr("open", false) ? "Not closed" : r.getIntOr("vol", 0) + " m³") + "   walls " + (f(r, "leak") >= 0 ? "+" : "") + n1(f(r, "leak")) + " kW   outside " + n1(f(r, "amb")) + "°", x + 6, ty + 22, DIM);

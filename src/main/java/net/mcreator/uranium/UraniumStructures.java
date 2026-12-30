@@ -119,7 +119,9 @@ import static net.mcreator.uranium.UraniumReactor.path;
  */
 @EventBusSubscriber(modid = UraniumBosses.MODID)
 public final class UraniumStructures {
-    static final String FUSION = "fusion_controller", CORE = "energy_core", FISSION = "fission_reactor", REACTOR = "reactor";
+    static final String FUSION = "fusion_controller", CORE = "energy_core", FISSION = "fission_reactor", REACTOR = "reactor", TURBINE = "turbine_controller";
+    /** Turbine : condenseurs, sorties et arrivee de vapeur restent de vrais blocs, a la place choisie par le joueur. */
+    private static final Set<String> TURBINE_MINE = Set.of("turbine_casing", "turbine_glass", "turbine_rotor");
     private static final Set<String> MINE = Set.of("containment_shell", "core_stabilizer", "turbine_glass", "fusion_casing", "fusion_magnet", "industrial_casing", "crusher_drum", "refinery_tray", "accelerator_coil", "collision_chamber", "assembly_arm", "gate_frame", "waterpump", "drill_pipe", "walking_beam", "process_vessel", "heating_core", "glovebox_core", "scroll_compressor", "cascade_rotor", "arc_electrode"), PLAIN = Set.of("minecraft:bricks", "minecraft:iron_block", "minecraft:crafting_table"), REACTOR_MINE = Set.of("reinforcedconcrete", "reactor_casing", "turbine_glass", "fuel_channel", "control_rod_drive");
     /** Le pupitre du reacteur a fission : au sol, au milieu de la face avant. Sa case est dessinee par le controleur lui-meme. */
     static final Cell DESK = new Cell(0, -2, -2);
@@ -133,11 +135,11 @@ public final class UraniumStructures {
     private UraniumStructures() {}
 
     /** Bloc qui commande une structure ; demi-largeur ; demi-hauteur. */
-    static String chief(String id) { return kind(id) != null ? id : id.equals(FISSION) ? REACTOR : CORE; }
+    static String chief(String id) { return kind(id) != null || id.equals(TURBINE) ? id : id.equals(FISSION) ? REACTOR : CORE; }
     /** Fusion et usines : le modele porte le nom de son controleur. */
     static UraniumMultiblocks.Kind kind(String id) { UraniumMultiblocks.Kind k = UraniumMultiblocks.Kind.of(id); return k != null && k.big() ? k : null; }
-    private static int half(String id) { return kind(id) != null ? kind(id).width / 2 : id.equals(FISSION) ? 2 : id.charAt(id.length() - 1) - '0'; }
-    private static int deep(String id) { return kind(id) != null ? kind(id).depth() / 2 : half(id); }
+    private static int half(String id) { return kind(id) != null ? kind(id).width / 2 : id.equals(FISSION) ? 2 : id.equals(TURBINE) ? 1 : id.charAt(id.length() - 1) - '0'; }
+    private static int deep(String id) { return kind(id) != null ? kind(id).depth() / 2 : id.equals(TURBINE) ? 2 : half(id); }
     private static int tall(String id) { return kind(id) != null ? kind(id).height / 2 : half(id); }
 
     // ================================================================== plan : cases occupees et formes
@@ -188,7 +190,7 @@ public final class UraniumStructures {
                 y.lamp = y.lit.stream().filter(c -> y.cells.contains(c) && !id.equals(FISSION) && (id.equals(FUSION) ? Math.abs(c.x) < 3 && Math.abs(c.z) < 3 && (c.x != 0 || c.z != 0 || c.y != 0) : Math.max(Math.abs(c.x), Math.max(Math.abs(c.y), Math.abs(c.z))) == id.charAt(id.length() - 1) - '0'))
                         .min((a, b) -> Integer.compare(a.hashCode(), b.hashCode())).orElse(new Cell(id.equals(FUSION) ? 1 : 0, 1, 0));
                 if (id.equals(FUSION)) y.lamp = new Cell(1, 0, 0); // un aimant du centre
-                if (id.equals(FISSION) || kind(id) != null && kind(id).plant()) y.lamp = new Cell(0, 0, 0); // le coeur
+                if (id.equals(FISSION) || id.equals(TURBINE) || kind(id) != null && kind(id).plant()) y.lamp = new Cell(0, 0, 0); // le coeur
                 if (id.equals("wasteland_gate")) y.lamp = new Cell(0, 4, 0); // le milieu du linteau
             } catch (Exception e) { UraniumMod.LOGGER.error("unreadable structure: {}", id, e); }
             return y;
@@ -209,7 +211,7 @@ public final class UraniumStructures {
     static void close(ServerLevel l, String id, BlockPos home, BlockPos c, Direction f, int power) {
         Layout y = layout(id);
         int n = 0, r = half(id), h = tall(id), w = deep(id);
-        Set<String> mine = id.equals(FISSION) ? REACTOR_MINE : MINE;
+        Set<String> mine = id.equals(FISSION) ? REACTOR_MINE : id.equals(TURBINE) ? TURBINE_MINE : MINE;
         Set<Cell> all = new HashSet<>(y.cells);
         UraniumMultiblocks.Kind shop = kind(id) != null && kind(id).work() ? kind(id) : null;
         if (shop != null) { for (int i = shop.r0(); i < shop.r1(); i++) for (int j = shop.u0(); j < shop.u1(); j++) for (int k = 0; k < shop.depth(); k++) all.add(new Cell(i, j, k)); }
@@ -262,6 +264,7 @@ public final class UraniumStructures {
             open(l, home);
             if (l.isLoaded(home) && kind(path(l.getBlockState(home))) != null) UraniumMultiblocks.machine(l, home).checked = Long.MIN_VALUE / 2;
             if (l.isLoaded(home) && path(l.getBlockState(home)).equals(REACTOR)) UraniumReactor.recheck(l, home);
+            if (l.isLoaded(home) && path(l.getBlockState(home)).equals(TURBINE)) UraniumReactor.turbine(l, home).checked = Long.MIN_VALUE / 2;
             UraniumVfx.fx(l, "build/broken", Vec3.atCenterOf(at), Vec3.ZERO, 1.6, 0xFFFFFF);
         });
     }
@@ -300,7 +303,7 @@ public final class UraniumStructures {
         protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos p, Player who, BlockHitResult hit) {
             PartEntity e = at(l, p);
             if (e == null || e.home == null) return InteractionResult.PASS;
-            if (who instanceof ServerPlayer sp && l instanceof ServerLevel sl && sl.isLoaded(e.home)) { if (kind(e.id) != null) UraniumMultiblocks.open(sp, sl, e.home); else switch (chief(e.id)) { case REACTOR -> { if (sl.getBlockEntity(e.home) instanceof net.minecraft.world.MenuProvider m) sp.openMenu(m, e.home); } default -> UraniumPower.open(sp, sl, e.home); } }
+            if (who instanceof ServerPlayer sp && l instanceof ServerLevel sl && sl.isLoaded(e.home)) { if (kind(e.id) != null) UraniumMultiblocks.open(sp, sl, e.home); else switch (chief(e.id)) { case TURBINE -> UraniumReactor.openTurbine(sp, sl, e.home); case REACTOR -> { if (sl.getBlockEntity(e.home) instanceof net.minecraft.world.MenuProvider m) sp.openMenu(m, e.home); } default -> UraniumPower.open(sp, sl, e.home); } }
             return InteractionResult.SUCCESS;
         }
 
@@ -477,7 +480,7 @@ public final class UraniumStructures {
         @SubscribeEvent(priority = EventPriority.LOWEST)
         @SuppressWarnings("unchecked")
         public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
-            for (String id : new String[]{CORE, FUSION, REACTOR, "uplink_pylon", "downlink_pylon", "ore_plant_controller", "refinery_controller", "accelerator_controller", "arms_factory_controller", "water_pump_controller", "oil_pump_controller", "wasteland_gate", "climate_plant_controller", "irradiationchannel", "shaper", "metallurgicalfurnace", "teleporteur", "server_rack", "crafting_assembler", "gunsmith_bench", "decontamination_shower", "crusher", "centrifuge", "splitter", "closedindustrialprocessingunit", "crystallizer", "encapsulatingunit", "xr_fanalyser", "radiumelectrolyzer", "coolingpool", "reprocessingplant", "calcinationfurnace", "vitrifier", "plutoniumpurifier", "moxfabricator", "plutoniumfoundry", "poloniumdissolver", "depositioncell", "sublimationfurnace", "hotwaterextractor", "distillationcolumn", "steamcracker", "polymerizationreactor"}) if (BuiltInRegistries.BLOCK_ENTITY_TYPE.getValue(UraniumReactor.id(id)) instanceof BlockEntityType<?> t) e.registerBlockEntityRenderer((BlockEntityType<BlockEntity>) t, c -> new Draw());
+            for (String id : new String[]{CORE, FUSION, REACTOR, TURBINE, "uplink_pylon", "downlink_pylon", "ore_plant_controller", "refinery_controller", "accelerator_controller", "arms_factory_controller", "water_pump_controller", "oil_pump_controller", "wasteland_gate", "climate_plant_controller", "irradiationchannel", "shaper", "metallurgicalfurnace", "teleporteur", "server_rack", "crafting_assembler", "gunsmith_bench", "decontamination_shower", "crusher", "centrifuge", "splitter", "closedindustrialprocessingunit", "crystallizer", "encapsulatingunit", "xr_fanalyser", "radiumelectrolyzer", "coolingpool", "reprocessingplant", "calcinationfurnace", "vitrifier", "plutoniumpurifier", "moxfabricator", "plutoniumfoundry", "poloniumdissolver", "depositioncell", "sublimationfurnace", "hotwaterextractor", "distillationcolumn", "steamcracker", "polymerizationreactor"}) if (BuiltInRegistries.BLOCK_ENTITY_TYPE.getValue(UraniumReactor.id(id)) instanceof BlockEntityType<?> t) e.registerBlockEntityRenderer((BlockEntityType<BlockEntity>) t, c -> new Draw());
         }
 
         static final class Draw implements BlockEntityRenderer<BlockEntity, State> {
@@ -504,7 +507,8 @@ public final class UraniumStructures {
                     UraniumMultiblocks.Kind big = kind(id);
                     if (big != null) c = UraniumReactor.part(c, f, big.depth() / 2, 0, big.mid());
                     if (id.equals(REACTOR)) c = UraniumReactor.heart(c, f);
-                    for (String k : big != null ? new String[]{id} : id.equals(REACTOR) ? new String[]{FISSION} : CORES) {
+                    if (id.equals(TURBINE)) c = UraniumReactor.part(c, f, 2, 0, 0);
+                    for (String k : big != null || id.equals(TURBINE) ? new String[]{id} : id.equals(REACTOR) ? new String[]{FISSION} : CORES) {
                         BlockPos p = layout(k).lamp.at(c, f);
                         if (l.getBlockEntity(p) instanceof PartEntity e && e.id.equals(k) && be.getBlockPos().equals(e.home)) { s.id = k; s.power = l.getBlockState(p).getValue(POWER); break; }
                     }
@@ -519,7 +523,7 @@ public final class UraniumStructures {
                 double dt = Mth.clamp(s.t - q[2], 0, 10);
                 q[2] = s.t;
                 boolean plant = kind(s.id) != null && kind(s.id).plant();
-                q[1] += ((plant && s.power == 0 ? 0 : new double[]{0.25, 1, 1.7, 2.6}[s.power]) - q[1]) * (1 - Math.exp(-dt / 30));
+                q[1] += ((s.id.equals(TURBINE) ? be.getPersistentData().getDoubleOr("rpm", 0) / UraniumReactor.RPM * 1.7 : plant && s.power == 0 ? 0 : new double[]{0.25, 1, 1.7, 2.6}[s.power]) - q[1]) * (1 - Math.exp(-dt / 30));
                 q[0] += q[1] * dt;
                 s.spin = q[0];
                 s.lift = q[1];
@@ -540,6 +544,10 @@ public final class UraniumStructures {
                     piece(ps, out, m, "ring0", s, 1, () -> { ps.translate(0, Math.sin(t * 0.08) * (up ? 0.06 : 0.04), 0); ps.mulPose(Axis.YP.rotationDegrees(up ? spin * 3 : -spin * 3)); });
                     if (up) piece(ps, out, m, "core", s, 1, () -> { ps.translate(0, 0.42 + Math.sin(t * 0.1) * 0.05, 0); ps.mulPose(Axis.YP.rotationDegrees(spin * 4)); });
                     halo(ps, out, cam, up ? 0.42f : 0.3f, up ? 0x7DFF5A : 0x5AE8FF, 0.5f + 0.1f * Mth.sin(t * 0.15f));
+                } else if (s.id.equals(TURBINE)) { // 1,3 tour par seconde a plein regime : au-dela, les aubes semblent reculer
+                    ps.mulPose(Axis.YP.rotationDegrees(-90 * s.turn));
+                    piece(ps, out, m, "shaft", s, 1, () -> ps.mulPose(Axis.ZP.rotationDegrees(spin * 14)));
+                    piece(ps, out, m, "governor", s, 1, () -> { at(ps, 0, 14.4, -32); ps.mulPose(Axis.YP.rotationDegrees(spin * 9)); });
                 } else if (s.id.equals(FISSION)) {
                     ps.mulPose(Axis.YP.rotationDegrees(-90 * s.turn));
                     // q[1] suit la puissance (0,25 a 2,6) : les barres montent, l'eau s'eclaire ; a 3, surchauffe

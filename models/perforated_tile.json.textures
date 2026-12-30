@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "perforated_tile",
+        "particle": "perforated_tile"
+      }
+    }
+  }
+}

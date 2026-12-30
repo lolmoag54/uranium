@@ -1,6 +1,82 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "uranium:item/slotin_screwdriver"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "uranium:item/slotin_screwdriver"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "uranium:item/slotin_screwdriver",
+      "model": {
+        "type": "uranium:boss_arm",
+        "mesh": "slotin_screwdriver",
+        "parts": [
+          {
+            "id": "shell",
+            "at": [
+              0,
+              0.76875,
+              0
+            ],
+            "axis": "u",
+            "bob": 0.42,
+            "rate": 2.6
+          },
+          {
+            "id": "ring",
+            "at": [
+              0,
+              0.76875,
+              0
+            ],
+            "axis": "u",
+            "spin": 75
+          },
+          {
+            "id": "ringb",
+            "at": [
+              0,
+              0.76875,
+              0
+            ],
+            "axis": "u",
+            "spin": -58
+          },
+          {
+            "id": "spark",
+            "at": [
+              0,
+              0.76875,
+              0
+            ],
+            "axis": "u",
+            "flick": [
+              6,
+              1
+            ]
+          },
+          {
+            "id": "sparkb",
+            "at": [
+              0,
+              0.76875,
+              0
+            ],
+            "axis": "u",
+            "flick": [
+              6,
+              4
+            ]
+          }
+        ]
+      }
+    }
   }
 }

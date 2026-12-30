@@ -602,8 +602,65 @@ function pumpjack() {
   return m;
 }
 
+// ------------------------------------------------------------------ turbine a vapeur, 3 x 3 x 5 (UraniumReactor.check) : pupitre devant, alternateur, corps a aubes sous vitre, coffre a vapeur au fond
+// Condenseurs et sorties prennent n'importe quelle place de la coque et restent de vrais blocs : aucune piece fixe ne depasse de sa case (cut), sinon elle disparaitrait avec la case voisine.
+function turbine() {
+  const m = new Model('turbine_controller', 40); m.max = [1, 1, 2];
+  const lag = M.paint('#a8a294', .3), hood = M.paint('#46505e', .4), STAGES = [[1, 17.4], [6.4, 16.2], [11.8, 14.8], [17.2, 13.2], [22.4, 11.4]];
+  // tambour a facettes, le long de z ; aubes polies : seule matiere claire de la machine, pour que l'oeil aille au rotor
+  const ring = (z, R, len, th, mat, a0 = 0, a1 = 345, o = {}) => { for (let a = a0; a <= a1; a += 15) m.turned(['z', a], () => m.b(-R * .134, R - th, z, R * .268, th, len, mat, o)); };
+  const blade = Object.assign((x, y, w, h, s) => [...mul(hex(x === 0 ? '#d5dde0' : '#8f9ba3'), .72 + .36 * (1 - y / h) + .08 * h2(x, y, s)), 0], { raw: true }), mark = Object.assign((x, y, w, h, s) => [...mul(hex('#b8743e'), .8 + .3 * h2(x, y, s)), 0], { raw: true });
+  slab(m, 1, 2, -24, 4, base, M.concrete || base, M.hazard);
+  for (const s of [-1, 1]) m.b(s * 14 - 2.5, -20, -23, 5, 3, 61, iron2, { faces: { up: iron } });
+  // alternateur : carcasse ronde a ailettes, grilles, boite a bornes
+  ring(-22.6, 17, 7.4, 2, teal); ring(-15.2, 17, 8, 2, teal); for (const z of [-23.4, -15.6, -7.4]) ring(z, 19, 1.8, 3, iron2); cylZ(m, 0, 0, -23, 15.4, 1.2, iron2); cylZ(m, 0, 0, -6.8, 15.4, 1.2, iron2);
+  for (let a = 0; a < 360; a += 15) if (a % 90) m.turned(['z', a], () => m.b(-.5, 16.6, -21.4, 1, 1.6, 14, a % 30 ? iron2 : slate, { soft: 1, same: 1 }));
+  for (const s of [-1, 1]) { m.b(s * 17.6 - .8, -4, -13.6, 1.6, 8, 6, M.vent, { soft: 1 }); m.b(s * 14 - 4, -17, -21, 8, 7, 14, iron2); }
+  m.b(-8, 17, -21, 16, 5, 11, M.gun, { faces: { up: iron2 } }).b(-6.4, 18.4, -21.5, 12.8, 1.8, .6, leds, { soft: 1, light: 9 }); for (const x of [-5, 0, 5]) cyl(m, x, 22, -14, 1.5, 1.8, copper);
+  // palier entre l'alternateur et le corps
+  m.b(-7, -20, -4.8, 14, 14, 3.6, iron2).b(-9, -7, -5, 18, 3, 4, iron, { soft: 1 });
+  // demi-corps du bas, plein ; plan de joint boulonne ; berceaux
+  for (const [k, [z, r]] of STAGES.entries()) { const d = k === 4 ? 5 : 5.4, R = r + 2; for (let a = 95; a <= 265; a += 17) m.turned(['z', a], () => m.b(-R * .152, R - 1.4, z - 2.7, R * .304, 1.8, d, k === 4 ? lag : hood, { same: 1 })); }
+  for (const s of [-1, 1]) { m.b(s * 19.6 - 2.4, -2, -2, 4.8, 3.2, 29, iron2, { faces: { up: iron } }); for (let z = 0; z < 27; z += 4.4) bolts(m, s * 20.6, 1.6, z, 1.8); for (const z of [2, 18]) m.b(s * 15 - 4, -17, z, 8, 9, 3.6, iron); }
+  // cerceaux du haut et vitres : on voit tourner les aubes
+  for (const [k, [z, r]] of STAGES.entries()) { const R = r + 2.2; for (let a = -80; a <= 80; a += 20) m.turned(['z', a], () => m.b(-R * .18, R - 1.2, z - 3.3, R * .36, 1.8, 1.3, k % 2 ? iron : M.brass, { same: 1 })); if (k < 4) for (let a = -80; a <= 80; a += 20) m.turned(['z', a], () => m.b(-R * .176, R - .9, z - 2, R * .352, .4, 4.1, pane, { skip: 'north south east west' })); }
+  for (let a = -80; a <= 80; a += 20) m.turned(['z', a], () => m.b(-2.5, 12.2, 21.6, 5, 1.8, 3, lag, { same: 1 }));
+  // couronne des tuyeres, incandescente, contre l'arrivee
+  for (let a = 0; a < 360; a += 30) m.turned(['z', a], () => m.b(-1.6, 8.4, 23.2, 3.2, 3, .7, hotm, { soft: 1, same: 1, light: 13 }));
+  // coffre a vapeur autour de l'arrivee : cadre, vannes a volant, conduites calorifugees vers l'avant
+  for (const s of [-1, 1]) {
+    m.b(-12, s > 0 ? 9 : -15, 26, 24, 6, 12, iron2, { faces: { up: iron } }).b(s * 13.6 - 3, -18, 27, 6, 34, 10, iron2, { faces: { up: iron } });
+    cylZ(m, s * 16, 16, 18, 4.2, 6, lag); cylZ(m, s * 16, 16, 24, 4.2, 13, lag); for (const z of [17, 25, 36]) cylZ(m, s * 16, 16, z, 5.4, 1.6, M.brass, { soft: 1 });
+    m.b(s * 14 - 3, 5, 18.4, 6, 9, 5.4, lag); cyl(m, s * 16, 20, 29, 2.2, 2.2, M.steel);
+    m.c(s * 16, 22, 29, 9, 1, 1.2, red, { soft: 1 }).c(s * 16, 22, 29, 1.2, 1, 9, red, { soft: 1 }); for (const d of [-4, 4]) m.c(s * 16 + d, 22, 29, 1, 1, 6, red, { soft: 1 }).c(s * 16, 22, 29 + d, 6, 1, 1, red, { soft: 1 });
+  }
+  m.turned(['y', 180], () => m.b(-7, 10, -39, 14, 4, .8, M.gun, plate('STEAM')));
+  // devant : portique autour du pupitre, armoire de commande a droite, bache a huile a gauche
+  for (const s of [-1, 1]) m.b(s * 10.4 - 2, -20, -39, 4, 28.4, 6, iron).b(s * 10.4 - .6, -14, -39.6, 1.2, 18, .6, M.glow('#ffb347'), { soft: 1, light: 15 });
+  m.b(-13, 8.4, -39, 26, 6, 13, iron, { faces: { up: iron2 } }).b(-7.9, 9.4, -39.8, 15.8, 4, .8, M.gun, plate('TURB'));
+  m.b(13, -20, -37, 9.6, 26, 12, navy, { faces: { up: iron2 } }).b(14, -4, -37.5, 7.6, 7, .6, screen, { soft: 1 }).b(14, -9, -37.5, 7.6, 2.4, .6, leds, { soft: 1, light: 9 }).b(14, -18, -37.5, 7.6, 7, .6, M.vent, { soft: 1 }); lampPost(m, 18, 6, -31, '#ffb347');
+  cyl(m, -17.6, -20, -31, 5.2, 21, olive); for (const y of [-19, -10, -1]) cyl(m, -17.6, y, -31, 5.6, 1.4, iron2, { soft: 1 }); m.b(-18.6, -16, -37, 2, 12, .8, oil, { soft: 1, light: 9 }); m.b(-18.6, 1, -32, 2, 4, 2, M.brass).b(-18.6, 3.4, -31, 2, 2, 10, M.brass);
+  // pieces mobiles : la ligne d'arbre (axe z, au centre) et le regulateur a boules
+  m.part('shaft', () => {
+    cylZ(m, 0, 0, -8, 2.6, 33, M.steel); cylZ(m, 0, 0, -4.4, 5, 2, M.brass); for (const [z, r] of STAGES) cylZ(m, 0, 0, z - 1.6, r * .42, 3.2, iron2);
+    for (const [k, [z, r]] of STAGES.entries()) { const n = 14 - (k % 2) * 2; for (let i = 0; i < n; i++) m.turned(['z', i * 360 / n + k * 9], () => m.b(-r * .085, r * .36, z - 1.5, r * .17, r * .6, .7, i % 4 ? blade : mark, { rot: ['y', 32], same: 1 })); }
+  });
+  m.part('governor', () => { m.c(0, 0, 0, 1, 6, 1, M.steel).c(0, 5.4, 0, 2, 1, 2, M.brass); for (const s of [-1, 1]) m.b(-.4, 1.2, -.4, .8, 4.6, .8, M.gun, { rot: ['z', s * 48, [0, 5.4, 0]] }).c(s * 3.4, 1.6, 0, 2, 2, 2, M.brass); });
+  return cut(m);
+}
+/** Coupe aux limites des cases les boites droites qui en debordent : chaque morceau vit dans sa case. */
+function cut(m) {
+  const lim = i => [...Array(m.max[i] * 2)].map((_, k) => (k - m.max[i]) * 16 + 8);
+  for (let i = 0; i < 3; i++) m.boxes = m.boxes.flatMap(q => {
+    if (q.r.length || q.soft) return [q];
+    const e = [q.p[i], ...lim(i).filter(v => v > q.p[i] + .3 && v < q.p[i] + q.s[i] - .3), q.p[i] + q.s[i]];
+    return e.slice(1).map((b, k) => ({ ...q, p: q.p.map((v, j) => j === i ? e[k] : v), s: q.s.map((v, j) => j === i ? b - e[k] : v) }));
+  });
+  return m;
+}
+
 // ================================================================== ecriture
-const ALL = [core1(), core2(), core3(), fusion(), fission(), pylon('uplink_pylon', true), pylon('downlink_pylon', false), orePlant(), refinery(), accelerator(), arms(), gate(), wind(), solar(), waterPump(), pumpjack(), ...require('./ateliers_modeles.js')({ Model, M, slab, cyl, cylX, cylZ, bolts, rail, plate, greeble, glowing, graph, leds, tubes, pane, glassy, pool, boil, board, winding, copper, iron, iron2, dark, base, navy, blue, teal, orange, red, olive, slate, soot, cream, white, violet, steel, drum, drum2, mesh, belt, heap, oil, hotm, beamy, neon, crystal, green, barsG, screen, rusty, rotP })], DONE = ALL.map(m => ({ m, still: m.quads(m.boxes, true), parts: Object.fromEntries(Object.entries(m.parts).map(([k, l]) => [k, m.quads(l, false)])) }));
+const ALL = [core1(), core2(), core3(), fusion(), fission(), pylon('uplink_pylon', true), pylon('downlink_pylon', false), orePlant(), refinery(), accelerator(), arms(), gate(), wind(), solar(), waterPump(), pumpjack(), turbine(), ...require('./ateliers_modeles.js')({ Model, M, slab, cyl, cylX, cylZ, bolts, rail, plate, greeble, glowing, graph, leds, tubes, pane, glassy, pool, boil, board, winding, copper, iron, iron2, dark, base, navy, blue, teal, orange, red, olive, slate, soot, cream, white, violet, steel, drum, drum2, mesh, belt, heap, oil, hotm, beamy, neon, crystal, green, barsG, screen, rusty, rotP })], DONE = ALL.map(m => ({ m, still: m.quads(m.boxes, true), parts: Object.fromEntries(Object.entries(m.parts).map(([k, l]) => [k, m.quads(l, false)])) }));
 SOLID.pack([38, 40, 44, 255]); GLASS.pack([0, 0, 0, 0]);
 SOLID.im.save(mc.abs(`${A}textures/block/structures.png`)); GLASS.im.save(mc.abs(`${A}textures/block/structures_glass.png`));
 const uvs = q => { const { x, y, w, h } = q.f; return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]]; }, i10 = v => Math.round(v * 100);

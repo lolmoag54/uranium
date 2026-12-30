@@ -297,7 +297,6 @@ public class UraniumModTabs {
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.uraniumstorage")).icon(() -> new ItemStack(UraniumModBlocks.STORAGE_TERMINAL.get())).displayItems((parameters, tabData) -> {
 				tabData.accept(UraniumModBlocks.STORAGE_CONTROLLER.get().asItem());
 				tabData.accept(UraniumModBlocks.STORAGE_CABLE.get().asItem());
-				tabData.accept(UraniumModBlocks.STORAGE_DRIVE.get().asItem());
 				tabData.accept(UraniumModBlocks.STORAGE_TERMINAL.get().asItem());
 				tabData.accept(UraniumModItems.ITEM_CELL_1K.get());
 				tabData.accept(UraniumModItems.ITEM_CELL_4K.get());
@@ -342,6 +341,36 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.RANGE_CARD_3.get());
 				tabData.accept(UraniumModItems.RANGE_CARD_2.get());
 				tabData.accept(UraniumModBlocks.CLIMATE_CEILING_UNIT.get().asItem());
+				tabData.accept(UraniumModBlocks.SERVER_CABINET.get().asItem());
+				tabData.accept(UraniumModBlocks.POWER_DISTRIBUTION_UNIT.get().asItem());
+				tabData.accept(UraniumModBlocks.OPS_CONSOLE.get().asItem());
+				tabData.accept(UraniumModBlocks.TAPE_LIBRARY.get().asItem());
+				tabData.accept(UraniumModBlocks.DATACENTER_LINK.get().asItem());
+				tabData.accept(UraniumModBlocks.BACKUP_GENERATOR.get().asItem());
+				tabData.accept(UraniumModBlocks.RAISED_FLOOR.get().asItem());
+				tabData.accept(UraniumModBlocks.PERFORATED_TILE.get().asItem());
+				tabData.accept(UraniumModBlocks.CABLE_TRAY.get().asItem());
+				tabData.accept(UraniumModBlocks.CONTAINMENT_PANEL.get().asItem());
+				tabData.accept(UraniumModBlocks.CONTAINMENT_ROOF.get().asItem());
+				tabData.accept(UraniumModBlocks.BADGE_DOOR.get().asItem());
+				tabData.accept(UraniumModItems.RAID_CONTROLLER.get());
+				tabData.accept(UraniumModItems.COMPRESSION_MODULE.get());
+				tabData.accept(UraniumModItems.SWITCH_MODULE.get());
+				tabData.accept(UraniumModItems.UPS_MODULE.get());
+				tabData.accept(UraniumModItems.TAPE_CARTRIDGE.get());
+				tabData.accept(UraniumModItems.SITE_LINK_KEY.get());
+				tabData.accept(UraniumModItems.ACCESS_BADGE.get());
+				tabData.accept(UraniumModItems.DISK_REPAIR_KIT.get());
+				tabData.accept(UraniumModBlocks.FLUID_CABINET.get().asItem());
+				tabData.accept(UraniumModBlocks.ARMORED_DOOR.get().asItem());
+				tabData.accept(UraniumModBlocks.BADGE_READER.get().asItem());
+				tabData.accept(UraniumModBlocks.KEYPAD.get().asItem());
+				tabData.accept(UraniumModBlocks.LASER_EMITTER.get().asItem());
+				tabData.accept(UraniumModBlocks.SECURITY_SIREN.get().asItem());
+				tabData.accept(UraniumModBlocks.SECURITY_CAMERA.get().asItem());
+				tabData.accept(UraniumModBlocks.ARMORED_WALL.get().asItem());
+				tabData.accept(UraniumModBlocks.ARMORED_GLASS.get().asItem());
+				tabData.accept(UraniumModBlocks.FACE_READER.get().asItem());
 			}).withTabsBefore(POLONIUM.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> COMPUTERSCREATIVETAB = REGISTRY.register("computerscreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.computerscreativetab")).icon(() -> new ItemStack(UraniumModBlocks.PC_MONITOR.get())).displayItems((parameters, tabData) -> {

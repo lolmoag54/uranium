@@ -3,12 +3,12 @@
   "_type": "tool",
   "definition": {
     "toolType": "Sword",
-    "renderType": 1,
+    "renderType": 0,
     "blockingRenderType": 0,
     "texture": "axis_scythe",
-    "customModelName": "axis_scythe:default",
+    "customModelName": "Normal",
     "blockingModelName": "Normal blocking",
-    "guiTexture": "axis_scythe",
+    "guiTexture": "",
     "name": "Axis, What Remains",
     "rarity": "EPIC",
     "specialInformation": {
@@ -21,10 +21,10 @@
     "creativeTabs": [
       "CUSTOM:Bossescreativetab"
     ],
-    "efficiency": 62.0,
+    "efficiency": 62,
     "attackSpeed": 1.4,
     "enchantability": 100,
-    "damageVsEntity": 64.0,
+    "damageVsEntity": 64,
     "usageCount": 15000,
     "glowCondition": {
       "fixedValue": false

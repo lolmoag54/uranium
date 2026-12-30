@@ -126,7 +126,7 @@ public final class UraniumBiomes {
         static void fog(ViewportEvent.RenderFog e) {
             Minecraft mc = Minecraft.getInstance();
             if (e.getType() != FogType.ATMOSPHERIC || mc.level == null || !mc.level.dimension().identifier().getPath().equals(DIM)) return;
-            float want = FAR.getOrDefault(biome(mc.level.getBiome(e.getCamera().blockPosition())), 110f);
+            float want = FAR.getOrDefault(biome(mc.level.getBiome(e.getCamera().blockPosition())), 110f) * (1 - .45f * mc.level.getRainLevel(1)); // une tempete de cendre bouche la vue
             long now = System.nanoTime();
             float k = Math.min(1f, Math.min(1000, (now - last) / 1_000_000f) / 1500f);
             last = now;

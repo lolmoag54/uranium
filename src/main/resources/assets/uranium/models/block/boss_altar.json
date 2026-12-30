@@ -1,8 +1,0 @@
-{
-  "parent": "uranium:custom/boss_altar",
-  "textures": {
-    "0": "uranium:block/boss_altar",
-    "all": "uranium:block/boss_altar",
-    "particle": "uranium:block/boss_altar"
-  }
-}

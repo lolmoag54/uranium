@@ -85,7 +85,7 @@ public final class UraniumForge {
 
     static final Kind VAELKOR = new Kind("vaelkor", new String[]{"aura", "meltdown_aura", "meltdown_aura"}, "sword", null, 8, 62, new int[]{0x8DFF3C, 0xFF8A1E, 0xFF5A14}, new Spin[0], body("vaelkor", 7.5, 4.6),
             "idle", "attack_combo", "attack_thrust", "attack_leap", "attack_wave", "attack_rain", "attack_criticality", "attack_spin", "attack_claw", "quickstep", "phase_two", "stagger", "intro", "death", "cage", "flare", "comet", "phase_three");
-    static final Kind DONAR = new Kind("donar", new String[]{"aura", "storm_aura", "storm_aura"}, "hammer", null, 14, 36, new int[]{0x7DFF5A, 0x4FB4FF, 0xBFE4FF}, new Spin[0], body("donar", 9.5, 5.6),
+    static final Kind DONAR = new Kind("donar", new String[]{"aura", "storm_aura", "storm_aura"}, "hammer", null, 14, 36, new int[]{0x5AB8FF, 0x7F9CFF, 0xDCEBFF}, new Spin[0], body("donar", 9.5, 5.6),
             "idle", "attack_combo", "attack_throw", "attack_leap", "attack_bolts", "attack_rods", "attack_spin", "attack_storm", "attack_clap", "dash", "phase_storm", "stagger", "intro", "death", "orbit", "serpent", "ragnarok", "phase_three");
     static final Kind ORLOGAR = new Kind("orlogar", new String[]{"aura", "midnight_aura", "midnight_aura"}, "lance", null, 14, 54, new int[]{0x5DFFC4, 0xA87CFF, 0xFFD878},
             new Spin[]{new Spin("arm1", 0, 1, 0, 1.1, 0, 3), new Spin("arm2", 0.3, 1, 0.2, -1.6, 0, 3)}, body("orlogar", 7.5, 4.4),

@@ -65,7 +65,7 @@ public final class UraniumWorkshops {
         Kind k = Kind.of(path(l.getBlockState(p)));
         if (v && k != null) t.putString("mbSize", k.size());
         l.getBlockEntity(p).setChanged();
-        if (k == Kind.ASSEMBLER) UraniumStorage.Networks.invalidate(l); // le reseau recompte ses assembleurs
+        if (k == Kind.ASSEMBLER || k == Kind.RACK) UraniumStorage.Networks.invalidate(l); // le reseau recompte ses assembleurs et ses baies de calcul
         l.sendBlockUpdated(p, l.getBlockState(p), l.getBlockState(p), 2); // l'ecran le lit
     }
 
@@ -159,12 +159,15 @@ public final class UraniumWorkshops {
             int bonus = now % 40 == 0 || !UraniumReactor.data(l, p).contains("mbNice") ? nice(l, p, k) : UraniumReactor.data(l, p).getIntOr("mbNice", 0);
             if (now % k.period == 0) s.tick(l, p, l.getRandom());
             if (bonus > 0 && now % (2L * k.period) == 0) l.getBlockState(p).tick(l, p, l.getRandom());
+            int over = UraniumReactor.data(l, p).getIntOr("mbOver", 0); // baies de calcul en OVERCLOCK : des quarts de pas en plus
+            if (over > 0 && now % k.period == 0) for (int i = over / 4 + (over % 4 > now / k.period % 4 ? 1 : 0); i > 0; i--) l.getBlockState(p).tick(l, p, l.getRandom());
         }
     }
     private static int nice(ServerLevel l, BlockPos p, Kind k) {
         Direction f = front(l, p, k);
         int n = UraniumClimate.helps(l, p, f) || UraniumClimate.helps(l, part(p, f, k.depth() - 1, 0, 0), f.getOpposite()) ? 1 : 0;
         UraniumReactor.data(l, p).putInt("mbNice", n);
+        UraniumReactor.data(l, p).putInt("mbOver", UraniumClimate.overclock(l, p, f, part(p, f, k.depth() - 1, 0, 0), progress(l.getBlockState(p), k) > 0));
         return n;
     }
 

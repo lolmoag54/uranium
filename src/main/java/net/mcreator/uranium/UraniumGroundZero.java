@@ -82,8 +82,8 @@ public final class UraniumGroundZero {
     static final Vec3 CENTER = new Vec3(0.5, FLOOR, 0.5), ENTRY = new Vec3(0.5, FLOOR, 57.5), RIFT = new Vec3(0.5, FLOOR + 1.4, 65.5);
     static final String ASSEMBLY = "critical_assembly", CORE = UraniumShrines.HALF, HOME = "uranium_ground_zero_home", EYE = "critical_eye", SEEN = "uranium_seen_gate";
     static final TagKey<Structure> GATES = TagKey.create(Registries.STRUCTURE, Identifier.fromNamespaceAndPath(UraniumBosses.MODID, "ground_zero_gate"));
-    /** Rayon de recherche de l'oeil, en mailles de 32 troncons (512 blocs) : 8 = environ 4000 blocs. Avec 100, une recherche vaine gelait le serveur pres de trois minutes. */
-    static final int REACH = 8;
+    /** Rayon de recherche de l'oeil, en mailles de 14 troncons (boss_shrines.json) : 10 = environ 2200 blocs. Avec 100, une recherche vaine gelait le serveur pres de trois minutes. */
+    static final int REACH = 10;
     /** Centre du grand anneau, depuis l'autel (structure non tournee) : 7 blocs derriere, 10 plus haut. */
     static final double RING_BACK = 7, RING_UP = 10;
 
@@ -363,7 +363,7 @@ public final class UraniumGroundZero {
     /** Sans porte dans le monde : la demi-sphere appelle Rufus sur place. */
     static void wake(ServerPlayer sp, ServerLevel l) { call(sp, l, sp.blockPosition()); }
 
-    private static void call(ServerPlayer sp, ServerLevel l, BlockPos at) {
+    static void call(ServerPlayer sp, ServerLevel l, BlockPos at) {
         if (in(l) || BUSY.getOrDefault(sp.getUUID(), 0L) > l.getGameTime()) return;
         if (l.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) { say(sp, "Rufus does not wake in peaceful difficulty."); return; }
         if (!armed(l) && !UraniumBosses.holds(sp.getMainHandItem(), CORE)) { say(sp, "It needs the other half: a Beryllium Half Sphere."); return; }
@@ -389,9 +389,11 @@ public final class UraniumGroundZero {
         Vec3 c = Vec3.atCenterOf(at);
         BUSY.put(sp.getUUID(), l.getGameTime() + 100);
         for (ServerPlayer p : l.players()) if (p.position().distanceTo(c) <= UraniumArenas.PARTY) UraniumTechTree.TechTreeCommon.grant(p, ASSEMBLY); // il ne se ramasse plus : s'en servir suffit
-        StructureStart g = gate(l, at);
-        if (g != null) awaken(l, ring(l, g, at));
-        depart(l, c);
+        UraniumBossArt.with(UraniumBossArt.RUFUS, () -> {
+            StructureStart g = gate(l, at);
+            if (g != null) awaken(l, ring(l, g, at));
+            depart(l, c);
+        });
     }
 
     // ================================================================== la porte du Wasteland
@@ -449,9 +451,11 @@ public final class UraniumGroundZero {
             BlockPos altar = altar(l, g);
             if (altar == null) continue;
             Vec3 o = ring(l, g, altar);
-            UraniumBosses.sound(l, o, "block.beacon.ambient", 3, 0.5f);
-            UraniumBosses.fx(l, UraniumBosses.IMPLODE, o, 6, 0, 0, 40, UraniumRufus.BLUE);
-            UraniumBosses.fx(l, UraniumBosses.SPHERE, o, 1.2, 2.2, 0, 40, UraniumRufus.BLUE);
+            UraniumBossArt.with(UraniumBossArt.RUFUS, () -> {
+                UraniumBosses.sound(l, o, "block.beacon.ambient", 3, 0.5f);
+                UraniumBosses.fx(l, UraniumBosses.IMPLODE, o, 6, 0, 0, 40, UraniumRufus.BLUE);
+                UraniumBosses.fx(l, UraniumBosses.SPHERE, o, 1.2, 2.2, 0, 40, UraniumRufus.BLUE);
+            });
         }
     }
 
@@ -577,26 +581,19 @@ public final class UraniumGroundZero {
             for (double d = len - 0.6; d > 0.5; d -= 0.5) {
                 Vec3 to = eye.add(dir.scale(d)).add(0, -p.getEyeHeight() + 0.4, 0);
                 if (!l.noCollision(p, p.getBoundingBox().move(to.subtract(old)))) continue;
-                UraniumBosses.fx(l, UraniumBosses.SPHERE, old.add(0, 1, 0), 1.4, 0.2, 0, 7, UraniumRufus.BLUE);
                 p.teleportTo(to.x, to.y, to.z);
                 p.fallDistance = 0;
-                UraniumBosses.fx(l, UraniumBosses.RING, to, 0.4, 3, 0.8, 7, UraniumRufus.BLUE);
-                UraniumBosses.sound(l, to, "entity.enderman.teleport", 0.8f, 1.5f);
+                UraniumBossArt.with(UraniumBossArt.RUFUS, () -> UraniumBossArms.blink(l, p, old, to));
                 break;
             }
             return;
         }
         Vec3 side = dir.cross(new Vec3(0, 1, 0)).normalize(), from = eye.add(dir.scale(0.8)).add(side.scale(0.35)).add(0, -0.35, 0), to = eye.add(dir.scale(len));
-        Vec3 v = to.subtract(from);
-        UraniumBosses.fx(l, UraniumBosses.BEAM, from, v.x, v.y, v.z, 26 << 8 | 9, UraniumRufus.BLUE);
-        UraniumBosses.fx(l, UraniumBosses.SPHERE, to, 0.2, 2.2, 0, 8, UraniumRufus.BLUE);
-        UraniumBosses.fx(l, UraniumBosses.SHAKE, p.position(), 0.3, 0, 0, 7, 0);
-        UraniumBosses.sound(l, p.position(), "entity.warden.sonic_boom", 0.8f, 1.7f);
-        UraniumBosses.sound(l, p.position(), "entity.guardian.attack", 1.2f, 1.6f);
+        UraniumBossArt.with(UraniumBossArt.RUFUS, () -> UraniumBossArms.ray(l, p, from, to));
         for (net.minecraft.world.entity.LivingEntity t : l.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new AABB(from, to).inflate(1.2))) {
             if (t == p || t instanceof Player || !t.isAlive()) continue;
             AABB bb = t.getBoundingBox().inflate(0.5);
-            if (bb.contains(from) || bb.clip(from, to).isPresent()) UraniumBosses.hurt(l, p, t, 13, new Vec3(dir.x * 0.6, 0.15, dir.z * 0.6), 0);
+            if (bb.contains(from) || bb.clip(from, to).isPresent()) UraniumBossArt.with(UraniumBossArt.RUFUS, () -> UraniumBosses.hurt(l, p, t, 13, new Vec3(dir.x * 0.6, 0.15, dir.z * 0.6), 0));
         }
     }
 
@@ -615,8 +612,9 @@ public final class UraniumGroundZero {
     }
 
     @SubscribeEvent
-    public static void onTick(LevelTickEvent.Post e) {
-        if (!(e.getLevel() instanceof ServerLevel l) || !in(l) || l.players().isEmpty()) return;
+    public static void onTick(LevelTickEvent.Post e) { if (e.getLevel() instanceof ServerLevel l && in(l) && !l.players().isEmpty()) UraniumBossArt.with(UraniumBossArt.RUFUS, () -> life(l)); }
+
+    private static void life(ServerLevel l) {
         UraniumRufus f = fight(l);
         boolean on = f != null && f.awake();
         for (ServerPlayer p : new ArrayList<>(l.players())) {

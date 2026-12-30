@@ -25,7 +25,7 @@ function lang(k, v) { R.language_map.en_us[k] = v; LANG[k] = v; }
 /** Ajoute une ligne apres la derniere ligne qui contient « after » (une seule fois). */
 function line(file, text, after) {
   let t = read(file); const nl = t.includes('\r\n') ? '\r\n' : '\n', ls = t.split(/\r?\n/);
-  if (ls.some(l => l.trim() === text.trim())) return;
+  if (ls.some(l => l.trim() === text.trim()) || text.trim().endsWith(';') && t.replace(/\s+/g, ' ').includes(text.trim())) return; // MCreator coupe les lignes longues
   let i = -1; ls.forEach((l, n) => { if (after.test(l)) i = n; });
   if (i < 0) throw new Error(`repere introuvable dans ${file} : ${after}`);
   ls.splice(i + 1, 0, text); write(file, ls.join(nl));

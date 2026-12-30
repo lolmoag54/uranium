@@ -338,7 +338,7 @@ public final class UraniumRelics {
             Screen s = e.getScreen();
             if (!(s instanceof InventoryScreen) && !(s instanceof CreativeModeInventoryScreen)) return;
             int[] p = spot(s);
-            button = Button.builder(Component.literal("§d\u2726"), b -> ask()).bounds(p[0], p[1], 20, 20).tooltip(Tooltip.create(Component.literal("Relics (").append(KEY.shown()).append(")"))).build();
+            button = Button.builder(Component.literal("§d\u2726"), b -> ask()).bounds(p[0], p[1], 20, 20).tooltip(Tooltip.create(Component.literal("Relics (").append(KEY.shown()).append(")"))).build(UraniumReactorClient.Steel::new);
             owner = s;
             e.addListener(button);
         }

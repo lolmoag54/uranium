@@ -15,14 +15,14 @@ function build(boxes, seed = 1) {
   const list = [];
   boxes.forEach((b, n) => { for (const d of Object.keys(DIRS)) { if ((b.skip || []).includes(d) || hidden(b, d, boxes)) continue; const [u, v] = DIRS[d], mat = (b.faces && b.faces[d]) || b.m, px = mat.px || PX, w = mat.flat ? 1 : Math.max(1, Math.round(b.s[u] * px)), h = mat.flat ? 1 : Math.max(1, Math.round(b.s[v] * px)); list.push({ b, n, d, w, h }); } });
   let W = 64, H; for (;; W += PX > 4 ? 64 : W) { let x = 0, y = 0, row = 0, ok = true; for (const f of [...list].sort((a, c) => c.h - a.h || c.w - a.w)) { if (f.w > W) { ok = false; break; } if (x + f.w > W) { x = 0; y += row; row = 0; } f.x = x; f.y = y; x += f.w; row = Math.max(row, f.h); } H = y + row; if (ok && H <= W) break; }
-  const im = new Img(W, W), el = boxes.map(b => ({ from: b.p, to: b.p.map((v, i) => v + b.s[i]), ...(b.light ? { light_emission: b.light } : {}), ...(b.rot ? { rotation: { axis: b.rot[0], angle: b.rot[1], origin: b.rot[2] || b.p.map((v, i) => v + b.s[i] / 2) } } : {}), faces: {} }));
+  const im = new Img(W, W), el = boxes.map(b => ({ from: b.p, to: b.p.map((v, i) => v + b.s[i]), ...(b.light ? { light_emission: b.light } : {}), ...(b.rot ? { rotation: { ...(b.rot[0] === 'xyz' ? { x: b.rot[1][0], y: b.rot[1][1], z: b.rot[1][2] } : { axis: b.rot[0], angle: b.rot[1] }), origin: b.rot[2] || b.p.map((v, i) => v + b.s[i] / 2) } } : {}), faces: {} }));
   for (let i = 0; i < W * W; i++) im.d.set([38, 40, 44, 255], i * 4);
   for (const f of list) { face(im, null, f.x, f.y, f.w, f.h, (b => (b.faces && b.faces[f.d]) || b.m)(f.b), f.d, seed * 97 + f.n * 13 + f.d.length); const k = 16 / W, r = v => Math.round(v * k * 10000) / 10000; el[f.n].faces[f.d] = { uv: [r(f.x), r(f.y), r(f.x + f.w), r(f.y + f.h)], texture: '#0' }; }
   return { im, el: el.filter(e => Object.keys(e.faces).length), W };
 }
 const DISPLAY = { thirdperson_righthand: { rotation: [75, 45, 0], translation: [0, 2.5, 0], scale: [.375, .375, .375] }, thirdperson_lefthand: { rotation: [75, 45, 0], translation: [0, 2.5, 0], scale: [.375, .375, .375] }, firstperson_righthand: { rotation: [0, 45, 0], scale: [.4, .4, .4] }, firstperson_lefthand: { rotation: [0, 225, 0], scale: [.4, .4, .4] }, ground: { translation: [0, 3, 0], scale: [.25, .25, .25] }, gui: { rotation: [30, 225, 0], scale: [.625, .625, .625] }, fixed: { scale: [.5, .5, .5] } };
 
-const turn = (p, r) => { if (!r) return p; const [x, y, z] = p.map((v, i) => v - r.origin[i]), a = r.angle * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), o = r.origin; return r.axis === 'x' ? [x + o[0], y * c - z * s + o[1], y * s + z * c + o[2]] : r.axis === 'y' ? [x * c + z * s + o[0], y + o[1], -x * s + z * c + o[2]] : [x * c - y * s + o[0], x * s + y * c + o[1], z + o[2]]; };
+const turn = (p, r) => { if (!r) return p; if (!r.axis) return ['x', 'y', 'z'].reduce((q, a) => turn(q, { axis: a, angle: r[a], origin: r.origin }), p); const [x, y, z] = p.map((v, i) => v - r.origin[i]), a = r.angle * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), o = r.origin; return r.axis === 'x' ? [x + o[0], y * c - z * s + o[1], y * s + z * c + o[2]] : r.axis === 'y' ? [x * c + z * s + o[0], y + o[1], -x * s + z * c + o[2]] : [x * c - y * s + o[0], x * s + y * c + o[1], z + o[2]]; };
 /** Faces dessinables par view.js. */
 function faces(el, im, W) {
   const q = []; for (const e of el) { const [a, b] = [e.from, e.to], P = (i, j, k) => turn([i ? b[0] : a[0], j ? b[1] : a[1], k ? b[2] : a[2]], e.rotation), F = { north: [P(1, 1, 0), P(0, 1, 0), P(0, 0, 0), P(1, 0, 0)], south: [P(0, 1, 1), P(1, 1, 1), P(1, 0, 1), P(0, 0, 1)], west: [P(0, 1, 0), P(0, 1, 1), P(0, 0, 1), P(0, 0, 0)], east: [P(1, 1, 1), P(1, 1, 0), P(1, 0, 0), P(1, 0, 1)], up: [P(0, 1, 0), P(1, 1, 0), P(1, 1, 1), P(0, 1, 1)], down: [P(0, 0, 1), P(1, 0, 1), P(1, 0, 0), P(0, 0, 0)] }; for (const [d, f] of Object.entries(e.faces)) q.push({ v: F[d], uv: f.uv.map(v => v * W / 16), tex: im }); }
@@ -35,7 +35,8 @@ const quads = (boxes, seed) => { const { im, el, W } = build(boxes, seed); retur
 function model(id, boxes, seed, tex = id, display = DISPLAY) {
   const { im, el, W } = build(boxes, seed); im.save(mc.abs(`${A}textures/block/${tex}.png`));
   mc.json(`models/${id}.json`, { credit: "Made with the mod's workshop script (tools/atelier)", textures: { 0: tex, particle: tex }, elements: el, display });
-  mc.json(`models/${id}.json.textures`, { mappings: { default: { name: 'default', map: { 0: tex, particle: tex } } } });
+  let known = {}; try { known = JSON.parse(mc.read(`models/${id}.json.textures`)).mappings; } catch {} // variantes (on, fault) dont MCreator se sert : on les garde
+  mc.json(`models/${id}.json.textures`, { mappings: { ...known, default: { name: 'default', map: { 0: tex, particle: tex } } } });
   mc.json(`${A}models/custom/${id}.json`, { credit: "Made with the mod's workshop script (tools/atelier)", elements: el, display });
   const q = faces(el, im, W);
   BOARD.push([id, render(q, { w: 300, h: 300, yaw: 215, pitch: 24 })]); return { im, q };

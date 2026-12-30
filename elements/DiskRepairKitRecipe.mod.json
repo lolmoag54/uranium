@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 2,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:Steel"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "",
+      "CUSTOM:Steel",
+      "",
+      "CUSTOM:Plasticsheet",
+      "CUSTOM:CircuitBoard",
+      "CUSTOM:Plasticsheet",
+      "CUSTOM:Plasticsheet",
+      "Items.REDSTONE",
+      "CUSTOM:Plasticsheet"
+    ],
+    "recipeReturnStack": "CUSTOM:DiskRepairKit",
+    "name": "disk_repair_kit_recipe",
+    "namespace": "mod"
+  }
+}

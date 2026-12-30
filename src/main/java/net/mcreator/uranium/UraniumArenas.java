@@ -84,6 +84,9 @@ public final class UraniumArenas {
         final String boss, item;
         final int title, color;
         Room(String boss, String item, int title, int color) { this.boss = boss; this.item = item; this.title = title; this.color = color; }
+
+        /** Style des effets et des sons de la salle : UraniumBossArt. */
+        int art() { return switch (this) { case VAULT -> UraniumBossArt.VAELKOR; case TOKAMAK -> UraniumBossArt.DONAR; case CLOCK -> UraniumBossArt.ORLOGAR; case SALON -> UraniumBossArt.VESPER; case MOULD -> UraniumBossArt.BAKEL; }; }
     }
 
     static boolean in(Level l) { return l.dimension().equals(KEY); }
@@ -117,7 +120,8 @@ public final class UraniumArenas {
         }
         if (!UraniumShrines.near(sp, room.item)) { say(sp, "Stay near the altar.", ChatFormatting.RED); return; }
         if (!sp.isCreative()) stack.shrink(1);
-        SESSIONS.add(new Session(room, slot, sp, l, squad));
+        int at = slot;
+        UraniumBossArt.with(room.art(), () -> SESSIONS.add(new Session(room, at, sp, l, squad)));
     }
 
     // ================================================================== emplacements
@@ -406,7 +410,7 @@ public final class UraniumArenas {
         ServerLevel a = sv.getLevel(KEY);
         if (a == null) return;
         for (Session s : List.copyOf(SESSIONS)) {
-            s.tick(a);
+            UraniumBossArt.with(s.room.art(), () -> s.tick(a));
             if (s.stage == Stage.DONE) SESSIONS.remove(s);
         }
         // reconnecte apres la fin du combat (ou apres un redemarrage) : retour a la maison

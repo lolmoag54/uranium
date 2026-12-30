@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "bcb",
+    "bdb"
+  ],
+  "key": {
+    "a": "uranium:steel",
+    "b": "uranium:plasticsheet",
+    "c": "uranium:circuit_board",
+    "d": "minecraft:redstone"
+  },
+  "result": {
+    "id": "uranium:disk_repair_kit",
+    "count": 2
+  }
+}

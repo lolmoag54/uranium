@@ -13,16 +13,16 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -382,7 +382,7 @@ public final class UraniumPower {
             Kind k = Kind.of(path(level.getBlockState(pos)));
             kind = k == null ? Kind.COAL : k;
             own = kind == Kind.CORE ? 0 : 1;
-            if (own == 1) addSlot(new Slot(level instanceof ServerLevel && level.getBlockEntity(pos) instanceof Container c && c.getContainerSize() >= 1 ? c : new SimpleContainer(1), 0, 66, 37) { @Override public boolean mayPlace(ItemStack s) { return fuel(kind, s) > 0; } });
+            if (own == 1) addSlot(new Slot(level instanceof ServerLevel && level.getBlockEntity(pos) instanceof Container c && c.getContainerSize() >= 1 ? c : new SimpleContainer(1), 0, 28, 25) { @Override public boolean mayPlace(ItemStack s) { return fuel(kind, s) > 0; } });
             for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c + r * 9 + 9, 8 + c * 18, 84 + r * 18));
             for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 8 + c * 18, 142));
             info = !(level instanceof ServerLevel l) ? new SimpleContainerData(VALUES * 4) : new ContainerData() {
@@ -413,48 +413,47 @@ public final class UraniumPower {
         @SubscribeEvent
         public static void screens(RegisterMenuScreensEvent e) { e.register(MENU, Screen::new); }
 
-        /** Meme cadre que les autres machines. */
-        static final class Screen extends AbstractContainerScreen<Menu> {
-            static final int TEXT = 0xFFC9D3DA, GREY = 0xFF8A939C;
-            Screen(Menu m, Inventory inv, Component title) { super(m, inv, title, 176, 166); }
+        /** Le cadre des autres machines (UraniumMachineScreens.Panel). La barre d'avancement montre ce qui reste a bruler, ou le remplissage du coeur. */
+        static final class Screen extends UraniumMachineScreens.Panel<Menu> {
+            private static final int GOOD = 0xFF57D66B, WARN = 0xFFF0B93A, BAD = 0xFFFF4B4B, DIM = 0xFF8C98A6, INK = 0xFFD8DEE6;
+            private final List<UraniumMachineScreens.Rec> fuels = new ArrayList<>();
 
-            @Override
-            public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float partial) {
-                super.extractBackground(g, mx, my, partial);
-                long cap = Math.max(1, menu.value(1));
-                int fe = (int) Math.min(20, 20 * menu.value(0) / cap);
-                g.blit(RenderPipelines.GUI_TEXTURED, UraniumReactor.id("textures/screens/crushergui.png"), leftPos, topPos, 0, 0, 176, 166, 176, 166);
-                g.blit(RenderPipelines.GUI_TEXTURED, UraniumReactor.id("textures/screens/rc_m_" + menu.kind.name().toLowerCase(Locale.ROOT) + ".png"), leftPos - 1, topPos, 0, 0, 176, 176, 176, 176);
-                g.blit(RenderPipelines.GUI_TEXTURED, UraniumReactor.id("textures/screens/rc_bar_energy.png"), leftPos + 7, topPos + 20, 0, fe * 50, 50, 50, 50, 1050);
-                if (menu.kind == Kind.CORE) return;
-                int fire = (int) (14 * menu.value(4) / 1000); // le feu baisse, comme dans un four
-                g.fill(leftPos + 88, topPos + 38, leftPos + 104, topPos + 54, 0xFF1A1E22);
-                g.fillGradient(leftPos + 89, topPos + 53 - fire, leftPos + 103, topPos + 53, 0xFFFFD35A, 0xFFE2560E);
+            Screen(Menu m, Inventory inv, Component title) {
+                super(m, inv, title, 176, 166);
+                FUEL.getOrDefault(m.kind, Map.of()).entrySet().stream().sorted(Map.Entry.<String, Integer>comparingByValue().thenComparing(Map.Entry.comparingByKey())).forEach(e -> {
+                    ItemStack s = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(e.getKey())));
+                    fuels.add(new UraniumMachineScreens.Rec(List.of(s), List.of(), List.of(), List.of(s.getHoverName(), Component.literal(amount(e.getValue()) + " FE").withStyle(ChatFormatting.YELLOW),
+                            Component.literal("Burns " + e.getValue() / m.kind.rate / 20 + " s at " + m.kind.rate + " FE/t").withStyle(ChatFormatting.GRAY))));
+                });
             }
 
+            @Override List<UraniumMachineScreens.Rec> recipes() { return fuels; }
+            @Override UraniumMachineScreens.Art art() { return menu.kind == Kind.CORE ? UraniumMachineScreens.Art.CELL : menu.kind == Kind.OIL ? UraniumMachineScreens.Art.ENGINE : UraniumMachineScreens.Art.BURN; }
+
             @Override
-            protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
-                g.text(font, menu.kind.title.toUpperCase(Locale.ROOT), 7, 5, TEXT, false);
-                g.text(font, "FE", 8, 71, TEXT, false);
-                int hue = 0xFF000000 | menu.kind.color;
+            UraniumMachineScreens.State read() {
+                long fe = menu.value(0), cap = Math.max(1, menu.value(1)), out = menu.value(2), x = menu.value(4);
+                int color = 0xFF000000 | menu.kind.color;
+                List<UraniumMachineScreens.Gauge> g = List.of(new UraniumMachineScreens.Gauge("FE", fe / (double) cap, 0xFFFF4B4B, String.format(Locale.ROOT, "%,d / %,d FE", fe, menu.value(1)).replace(',', ' ')));
                 if (menu.kind == Kind.CORE) {
-                    int tier = (int) menu.value(4);
-                    g.text(font, amount(menu.value(0)) + " / " + amount(menu.value(1)) + " FE", 62, 24, TEXT, false);
-                    g.text(font, "In  +" + amount(menu.value(2)) + " FE/t", 62, 36, 0xFF7DFF5A, false);
-                    g.text(font, "Out -" + amount(menu.value(3)) + " FE/t", 62, 47, 0xFFFF8A5A, false);
-                    String s = tier == 0 ? "OPEN: leaking" : "Size " + tier + (menu.value(0) > menu.value(1) ? ": too full, leaking" : ": stable");
-                    g.text(font, s, 168 - font.width(s), 70, tier == 0 || menu.value(0) > menu.value(1) ? 0xFFFF5A3C : hue, false);
-                    return;
+                    boolean leak = x == 0 || fe > menu.value(1);
+                    return new UraniumMachineScreens.State(menu.kind.title, color, Math.min(1, fe / (double) cap), x > 0, x == 0 ? "Open: leaking" : leak ? "Too full: leaking" : "Size " + x + ": stable", leak ? BAD : GOOD, g,
+                            x == 0 ? "A piece of its shell is missing. It burns whoever stands near." : "Pylons fill it and draw from it, without a wire.", 0, "");
                 }
-                boolean on = menu.value(2) > 0;
-                String s = on ? "+" + menu.value(2) + " FE/t" : menu.value(4) > 0 ? "Storage full" : "No fuel";
-                g.text(font, s, 168 - font.width(s), 70, on ? hue : GREY, false);
+                return new UraniumMachineScreens.State(menu.kind.title, color, x / 1000.0, out > 0, out > 0 ? "Burning" : x > 0 ? "Storage full" : "No fuel", out > 0 ? GOOD : x > 0 ? WARN : DIM, g,
+                        x > 0 && out == 0 ? "The fire waits: no fuel is lost." : "Cables that touch it carry the power away.", 0, out > 0 ? "+" + out + " FE/t" : "");
             }
 
+            @Override void scene(GuiGraphicsExtractor g, double cx, double cy, double a, double z) { super.scene(g, menu.kind == Kind.CORE ? a + 40 : cx, cy, a, z); }
+
             @Override
-            public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float partial) {
-                super.extractRenderState(g, mx, my, partial);
-                if (mx >= leftPos + 7 && mx < leftPos + 22 && my >= topPos + 20 && my < topPos + 70) g.setTooltipForNextFrame(font, Component.literal(String.format(Locale.ROOT, "%,d / %,d FE", menu.value(0), menu.value(1))), mx, my);
+            void extra(GuiGraphicsExtractor g, int mx, int my) {
+                if (menu.kind != Kind.CORE) return;
+                int x = leftPos + 96, y = topPos + 13;
+                g.text(font, amount(menu.value(0)) + " FE", x, y, INK, false);
+                g.text(font, "of " + amount(menu.value(1)) + " FE", x, y + 11, DIM, false);
+                g.text(font, "In  +" + amount(menu.value(2)) + "/t", x, y + 25, GOOD, false);
+                g.text(font, "Out -" + amount(menu.value(3)) + "/t", x, y + 36, WARN, false);
             }
         }
     }

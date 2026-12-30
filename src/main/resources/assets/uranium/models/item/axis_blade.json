@@ -1,7 +1,76 @@
 {
-  "parent": "uranium:custom/axis_blade",
+  "parent": "item/generated",
   "textures": {
-    "0": "uranium:block/axis_blade",
-    "particle": "uranium:item/axis_blade"
+    "layer0": "uranium:item/axis_blade"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        55
+      ],
+      "translation": [
+        0,
+        6.597,
+        0.042
+      ],
+      "scale": [
+        1.318,
+        1.318,
+        1.318
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -55
+      ],
+      "translation": [
+        0,
+        6.597,
+        0.042
+      ],
+      "scale": [
+        1.318,
+        1.318,
+        1.318
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        60
+      ],
+      "translation": [
+        1.13,
+        4.12,
+        0.883
+      ],
+      "scale": [
+        0.867,
+        0.867,
+        0.867
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -60
+      ],
+      "translation": [
+        1.13,
+        4.12,
+        0.883
+      ],
+      "scale": [
+        0.867,
+        0.867,
+        0.867
+      ]
+    }
   }
 }

@@ -1,0 +1,270 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "uranium:block/violet_mushroom_cap_0",
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_0",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_0",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_0",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_0",
+        "x": 90,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_0",
+        "x": 90,
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_0",
+        "x": 90,
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_0",
+        "x": 90,
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_0",
+        "x": 180,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_0",
+        "x": 180,
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_0",
+        "x": 180,
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_0",
+        "x": 180,
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_0",
+        "x": 270,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_0",
+        "x": 270,
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_0",
+        "x": 270,
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_0",
+        "x": 270,
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_1",
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_1",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_1",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_1",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_1",
+        "x": 90,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_1",
+        "x": 90,
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_1",
+        "x": 90,
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_1",
+        "x": 90,
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_1",
+        "x": 180,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_1",
+        "x": 180,
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_1",
+        "x": 180,
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_1",
+        "x": 180,
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_1",
+        "x": 270,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_1",
+        "x": 270,
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_1",
+        "x": 270,
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_1",
+        "x": 270,
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_2",
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_2",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_2",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_2",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_2",
+        "x": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_2",
+        "x": 90,
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_2",
+        "x": 90,
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_2",
+        "x": 90,
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_2",
+        "x": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_2",
+        "x": 180,
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_2",
+        "x": 180,
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_2",
+        "x": 180,
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_2",
+        "x": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_2",
+        "x": 270,
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_2",
+        "x": 270,
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/violet_mushroom_cap_2",
+        "x": 270,
+        "y": 270,
+        "weight": 2
+      }
+    ]
+  }
+}

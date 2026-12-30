@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/altar_vesper_a",
+  "textures": {
+    "0": "uranium:block/altar_vesper_a",
+    "all": "uranium:block/altar_vesper_a",
+    "particle": "uranium:block/altar_vesper_a"
+  }
+}

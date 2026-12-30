@@ -4,20 +4,100 @@
     "property": "minecraft:display_context",
     "cases": [
       {
-        "when": [
-          "gui",
-          "fixed",
-          "ground"
-        ],
+        "when": "gui",
         "model": {
           "type": "minecraft:model",
-          "model": "uranium:item/polymer_maul_gui"
+          "model": "uranium:item/polymer_maul"
         }
       }
     ],
     "fallback": {
-      "type": "minecraft:model",
-      "model": "uranium:item/polymer_maul"
+      "type": "minecraft:special",
+      "base": "uranium:item/polymer_maul",
+      "model": {
+        "type": "uranium:boss_arm",
+        "mesh": "polymer_maul",
+        "parts": [
+          {
+            "id": "ramr",
+            "at": [
+              0,
+              0.89375,
+              0
+            ],
+            "axis": "v",
+            "bob": -0.55,
+            "rate": 2.2
+          },
+          {
+            "id": "raml",
+            "at": [
+              0,
+              0.89375,
+              0
+            ],
+            "axis": "v",
+            "bob": 0.55,
+            "rate": 2.2
+          },
+          {
+            "id": "needle",
+            "at": [
+              0,
+              0.89375,
+              0
+            ],
+            "axis": "x",
+            "swing": 62,
+            "rate": 2.2
+          },
+          {
+            "id": "valve",
+            "at": [
+              0,
+              1.11875,
+              0
+            ],
+            "axis": "u",
+            "spin": 50
+          },
+          {
+            "id": "dripa",
+            "at": [
+              -0.19375,
+              0.76875,
+              0
+            ],
+            "axis": "u",
+            "bob": 0.7,
+            "rate": 1.4
+          },
+          {
+            "id": "dripb",
+            "at": [
+              0.15625,
+              0.7625,
+              0
+            ],
+            "axis": "u",
+            "bob": 0.55,
+            "rate": 1.1,
+            "phase": 2
+          },
+          {
+            "id": "dripc",
+            "at": [
+              -0.1375,
+              0.775,
+              0
+            ],
+            "axis": "u",
+            "bob": 0.45,
+            "rate": 1.7,
+            "phase": 4
+          }
+        ]
+      }
     }
   }
 }

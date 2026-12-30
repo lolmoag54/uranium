@@ -112,7 +112,7 @@ public final class UraniumCards {
     static int held(ServerLevel l) { int n = 0; for (Set<Long> s : HELD.getOrDefault(l, Map.of()).values()) n += s.size(); return n; }
 
     /** Blocs qui ont le droit de garder leur zone chargee. */
-    static final Set<String> KEEPERS = Set.of("wireless_access_point", "chunk_anchor");
+    static final Set<String> KEEPERS = Set.of("wireless_access_point", "chunk_anchor", "datacenter_link");
 
     /** Le bloc a disparu : sa zone est relachee. */
     @SubscribeEvent

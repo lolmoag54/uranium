@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/backup_generator",
+  "textures": {
+    "0": "uranium:block/backup_generator",
+    "all": "uranium:block/backup_generator",
+    "particle": "uranium:block/backup_generator"
+  }
+}

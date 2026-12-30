@@ -1,0 +1,342 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "uranium:block/fallout_ash_0",
+        "weight": 6
+      },
+      {
+        "model": "uranium:block/fallout_ash_0",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "uranium:block/fallout_ash_0",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "uranium:block/fallout_ash_0",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "uranium:block/fallout_ash_0",
+        "x": 90,
+        "weight": 6
+      },
+      {
+        "model": "uranium:block/fallout_ash_0",
+        "x": 90,
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "uranium:block/fallout_ash_0",
+        "x": 90,
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "uranium:block/fallout_ash_0",
+        "x": 90,
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "uranium:block/fallout_ash_0",
+        "x": 180,
+        "weight": 6
+      },
+      {
+        "model": "uranium:block/fallout_ash_0",
+        "x": 180,
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "uranium:block/fallout_ash_0",
+        "x": 180,
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "uranium:block/fallout_ash_0",
+        "x": 180,
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "uranium:block/fallout_ash_0",
+        "x": 270,
+        "weight": 6
+      },
+      {
+        "model": "uranium:block/fallout_ash_0",
+        "x": 270,
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "uranium:block/fallout_ash_0",
+        "x": 270,
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "uranium:block/fallout_ash_0",
+        "x": 270,
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "uranium:block/fallout_ash_1",
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_1",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_1",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_1",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_1",
+        "x": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_1",
+        "x": 90,
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_1",
+        "x": 90,
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_1",
+        "x": 90,
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_1",
+        "x": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_1",
+        "x": 180,
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_1",
+        "x": 180,
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_1",
+        "x": 180,
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_1",
+        "x": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_1",
+        "x": 270,
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_1",
+        "x": 270,
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_1",
+        "x": 270,
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_2",
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_2",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_2",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_2",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_2",
+        "x": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_2",
+        "x": 90,
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_2",
+        "x": 90,
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_2",
+        "x": 90,
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_2",
+        "x": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_2",
+        "x": 180,
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_2",
+        "x": 180,
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_2",
+        "x": 180,
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_2",
+        "x": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_2",
+        "x": 270,
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_2",
+        "x": 270,
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_2",
+        "x": 270,
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "uranium:block/fallout_ash_3"
+      },
+      {
+        "model": "uranium:block/fallout_ash_3",
+        "y": 90
+      },
+      {
+        "model": "uranium:block/fallout_ash_3",
+        "y": 180
+      },
+      {
+        "model": "uranium:block/fallout_ash_3",
+        "y": 270
+      },
+      {
+        "model": "uranium:block/fallout_ash_3",
+        "x": 90
+      },
+      {
+        "model": "uranium:block/fallout_ash_3",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "uranium:block/fallout_ash_3",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "uranium:block/fallout_ash_3",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "uranium:block/fallout_ash_3",
+        "x": 180
+      },
+      {
+        "model": "uranium:block/fallout_ash_3",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "uranium:block/fallout_ash_3",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "uranium:block/fallout_ash_3",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "uranium:block/fallout_ash_3",
+        "x": 270
+      },
+      {
+        "model": "uranium:block/fallout_ash_3",
+        "x": 270,
+        "y": 90
+      },
+      {
+        "model": "uranium:block/fallout_ash_3",
+        "x": 270,
+        "y": 180
+      },
+      {
+        "model": "uranium:block/fallout_ash_3",
+        "x": 270,
+        "y": 270
+      }
+    ]
+  }
+}

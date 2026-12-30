@@ -719,18 +719,11 @@ final class UraniumDonar extends UraniumBosses.Fight {
         }
         Vec3 c = new Vec3(at.x, UraniumBosses.ground(l, at.x, at.y, at.z), at.z);
         HitResult up = l.clip(new ClipContext(c.add(0, 1, 0), c.add(0, 26, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
-        Vec3 top = up.getLocation();
-        UraniumBosses.bolt(l, top.add(1.5, 0, 0), c, 9, STORMY);
-        UraniumBosses.bolt(l, top, c, 9, PALE);
-        UraniumBosses.fx(l, UraniumBosses.RING, c, 0.5, 4, 1, 8, STORMY);
-        UraniumBosses.fx(l, UraniumBosses.PILLAR, c, 0.9, 10, 0, 9, STORMY);
-        UraniumBosses.fx(l, UraniumBosses.SHAKE, c, 0.5, 0, 0, 8, 0);
-        UraniumBosses.sound(l, c, "entity.lightning_bolt.thunder", 1.5f, 1.1f);
-        UraniumBosses.sound(l, c, "entity.lightning_bolt.impact", 1.5f, 0.9f);
+        UraniumBossArt.with(UraniumBossArt.DONAR, () -> UraniumBossArms.thunder(l, p, c, up.getLocation()));
         for (LivingEntity x : l.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(3.4, 3, 3.4))) {
             if (x instanceof Player || !x.isAlive() || x instanceof net.minecraft.world.entity.TamableAnimal a && a.isTame()) continue;
             Vec3 k = x.position().subtract(c).multiply(1, 0, 1).normalize().scale(0.4);
-            UraniumBosses.hurt(l, p, x, 9, new Vec3(k.x, 0.4, k.z), 0);
+            UraniumBossArt.with(UraniumBossArt.DONAR, () -> UraniumBosses.hurt(l, p, x, 9, new Vec3(k.x, 0.4, k.z), 0));
         }
     }
 }

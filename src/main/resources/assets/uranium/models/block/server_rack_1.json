@@ -1,9 +1,8 @@
 {
   "parent": "uranium:custom/server_rack",
   "textures": {
-    "all": "uranium:block/server_rack",
-    "particle": "uranium:block/server_rack",
-    "0": "uranium:block/server_rack",
-    "1": "uranium:block/server_rack_leds_fault"
+    "0": "uranium:block/server_rack_fault",
+    "all": "uranium:block/server_rack_fault",
+    "particle": "uranium:block/server_rack_fault"
   }
 }

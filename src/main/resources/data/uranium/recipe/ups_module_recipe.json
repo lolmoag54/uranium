@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bbb",
+    "cdc"
+  ],
+  "key": {
+    "a": "uranium:steel_plate",
+    "b": "uranium:capacitor",
+    "c": "uranium:circuit_board",
+    "d": "minecraft:redstone"
+  },
+  "result": {
+    "id": "uranium:ups_module",
+    "count": 1
+  }
+}

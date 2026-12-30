@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "uranium:block/glow_sprout_0"
+      },
+      {
+        "model": "uranium:block/glow_sprout_1"
+      },
+      {
+        "model": "uranium:block/glow_sprout_2"
+      }
+    ]
+  }
+}

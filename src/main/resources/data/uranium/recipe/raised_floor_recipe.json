@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "b b",
+    "bcb"
+  ],
+  "key": {
+    "a": "uranium:steel_plate",
+    "b": "uranium:steel",
+    "c": "uranium:storage_cable"
+  },
+  "result": {
+    "id": "uranium:raised_floor",
+    "count": 8
+  }
+}

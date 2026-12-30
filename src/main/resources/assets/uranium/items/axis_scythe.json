@@ -4,20 +4,67 @@
     "property": "minecraft:display_context",
     "cases": [
       {
-        "when": [
-          "gui",
-          "fixed",
-          "ground"
-        ],
+        "when": "gui",
         "model": {
           "type": "minecraft:model",
-          "model": "uranium:item/axis_scythe_gui"
+          "model": "uranium:item/axis_scythe"
         }
       }
     ],
     "fallback": {
-      "type": "minecraft:model",
-      "model": "uranium:item/axis_scythe"
+      "type": "minecraft:special",
+      "base": "uranium:item/axis_scythe",
+      "model": {
+        "type": "uranium:boss_arm",
+        "mesh": "axis_scythe",
+        "parts": [
+          {
+            "id": "ghost",
+            "at": [
+              0,
+              0.98125,
+              0
+            ],
+            "axis": "x",
+            "swing": 5,
+            "rate": 1.5,
+            "phase": 1,
+            "alpha": 0.5
+          },
+          {
+            "id": "lantern",
+            "at": [
+              0.075,
+              0.8625,
+              0
+            ],
+            "axis": "x",
+            "swing": 11,
+            "rate": 1.9
+          },
+          {
+            "id": "orb",
+            "at": [
+              0,
+              0.98125,
+              0
+            ],
+            "axis": "x",
+            "spin": 90
+          },
+          {
+            "id": "shards",
+            "at": [
+              0.125,
+              1.15625,
+              0
+            ],
+            "axis": "u",
+            "bob": 0.35,
+            "rate": 1.6
+          }
+        ]
+      }
     }
   }
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "uranium:custom/dc_compress",
+  "textures": {
+    "0": "uranium:block/dc_compress",
+    "particle": "uranium:item/compression_module"
+  }
+}

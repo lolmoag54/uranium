@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/datacenter_link",
+  "textures": {
+    "0": "uranium:block/datacenter_link",
+    "all": "uranium:block/datacenter_link",
+    "particle": "uranium:block/datacenter_link"
+  }
+}
