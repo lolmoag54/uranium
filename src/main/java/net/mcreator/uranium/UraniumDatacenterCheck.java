@@ -329,6 +329,7 @@ public final class UraniumDatacenterCheck {
         l.addNewPlayer(thief); // le faisceau cherche de vrais joueurs dans le monde
         intruder = thief;
         well(l);
+        liquids(l);
 
         l.setBlock(FACE.north(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
         use(l, p, thing("face_reader"), FACE.north(), south);
@@ -380,6 +381,50 @@ public final class UraniumDatacenterCheck {
         int mb = 0;
         while (mb < 9000 && UraniumOil.draw(l, net, d, 20)) mb += 20;
         is("one bucket per oil block, then dry", mb + " " + l.getBlockState(deep).isAir() + " " + UraniumOil.pool(l, w).size(), "2000 true 0");
+    }
+
+    /** Tous les liquides du jeu entrent dans une cellule, et le brut d'un pumpjack arrive par pipeline a la baie. */
+    private static void liquids(ServerLevel l) {
+        ItemStack cell = thing("fluid_cell_1m");
+        CellSpec spec = UraniumStorage.cellSpec(cell);
+        int all = 0, kept = 0;
+        for (var f : net.minecraft.core.registries.BuiltInRegistries.FLUID) {
+            if (f == net.minecraft.world.level.material.Fluids.EMPTY || !f.defaultFluidState().isSource()) continue;
+            all++;
+            String id = UraniumStorage.fluidId(f);
+            if (spec.insertFluid(cell, id, 1000, false) == 1000 && spec.extractFluid(cell, id, 1000, true) == 1000) kept++;
+        }
+        is("every liquid fits in a fluid cell (water, lava, crude oil, acid)", all >= 4 && kept == all, true);
+        BlockPos cab = null;
+        for (BlockPos q : BlockPos.betweenClosed(A.offset(-6, -2, -6), A.offset(8, 3, 8))) if (UraniumReactor.path(l.getBlockState(q)).equals("fluid_cabinet")) cab = q.immutable();
+        is("fluid cabinet on the site", cab != null, true);
+        if (cab == null) return;
+        BlockPos up = cab.above();
+        var was = l.getBlockState(up);
+        var was2 = l.getBlockState(up.above());
+        for (int y = 0; y < 2; y++) put(l, up.above(y), "oil_pipeline");
+        UraniumOil.Net way = new UraniumOil.Net();
+        UraniumOil.follow(l, way, java.util.Set.of(up.above()));
+        long before = Networks.get(l, A).liquids().getOrDefault("uranium:crude_oil", 0L);
+        int sent = UraniumOil.store(l, way, 3000);
+        is("pumpjack oil reaches the cells by pipeline", sent + " " + (Networks.get(l, A).liquids().getOrDefault("uranium:crude_oil", 0L) - before), "3000 3000");
+        Networks.get(l, A).extractFluid("uranium:crude_oil", 3000, false);
+        var north = net.minecraft.core.Direction.NORTH;
+        l.setBlock(cab.south(), UraniumReactor.face(UraniumReactor.block("import_bus").defaultBlockState(), north), 3);
+        put(l, cab.south(2), "oil_pipeline");
+        l.setBlock(cab.north(), UraniumReactor.face(UraniumReactor.block("export_bus").defaultBlockState(), north.getOpposite()), 3);
+        put(l, cab.north(2), "oil_generator");
+        way = new UraniumOil.Net();
+        UraniumOil.follow(l, way, java.util.Set.of(cab.south(2)));
+        is("or through an import bus", UraniumOil.store(l, way, 2000), 2000);
+        var bus = l.getBlockEntity(cab.north());
+        UraniumStorage.savePart(bus, UraniumStorage.partOf(bus).withFilter(List.of(entry(0, net.mcreator.uranium.init.UraniumModItems.CRUDE_OIL_BUCKET.get()))));
+        UraniumStorage.Pipes.tick(l, Networks.get(l, A), new UraniumStorage.Bus(bus), cab.north());
+        is("export bus: stored oil into a generator", l.getBlockEntity(cab.north(2)).getPersistentData().getIntOr("pwOil", 0), 1000);
+        for (int z : new int[] {-2, -1, 1, 2}) l.removeBlock(cab.south(z), false);
+        Networks.get(l, A).extractFluid("uranium:crude_oil", 1000, false);
+        l.setBlock(up.above(), was2, 3);
+        l.setBlock(up, was, 3);
     }
 
     private static final BlockPos FACE = S.offset(3, 1, 1);

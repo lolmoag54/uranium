@@ -138,7 +138,7 @@ final class UraniumConsoles {
             small(g, font, oil ? "MACHINES FED" : "PIPES FED", x + 194, y + 48, DIM, 0.75f);
             small(g, font, String.valueOf(v(8)), x + 194, y + 56, INK, 1);
             if (oil) {
-                bar(g, x + 130, y + 84, 115, "CRUDE OIL TANK", fe(v(0) * UraniumOil.TANK / 1000.0) + " mB", v(0) / 1000.0, OILY, "Goes out by oil pipelines, against any side.\nOr put an empty bucket in the left slot.");
+                bar(g, x + 130, y + 84, 115, "CRUDE OIL TANK", fe(v(0) * UraniumOil.TANK / 1000.0) + " mB", v(0) / 1000.0, OILY, "Goes out by oil pipelines, against any side.\nAlso to a fluid cabinet or an import bus.\nOr put an empty bucket in the left slot.");
                 bar(g, x + 130, y + 101, 115, "OIL FIELD", v(11) == 0 ? "none" : fe(v(10)) + " buckets", v(11) == 0 ? 0 : (double) v(10) / v(11), 0xFF8A6A3A, "What is left under the drill pipe.\nOutside a field: the oil blocks right below, one bucket each.\nAn empty field still gives " + UraniumOil.OIL_TRICKLE + " mB/t, for ever.");
                 small(g, font, state == UraniumOil.DRY ? "Find a field with a seismic" : "Feeds oil refineries and", x + 130, y + 124, DIM, 0.75f);
                 small(g, font, state == UraniumOil.DRY ? "prospector, drill within " + UraniumOil.WELL + " blocks." : "oil generators by pipeline.", x + 130, y + 132, DIM, 0.75f);

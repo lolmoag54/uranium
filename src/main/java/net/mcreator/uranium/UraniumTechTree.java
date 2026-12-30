@@ -606,7 +606,7 @@ public final class UraniumTechTree {
             bonus("oi_drill", "drill_pipe", "Drill pipe", "Two in a column at the back of the pumpjack.", 1, 12, METAL, SYS_PLASTICS, "oi_seismic");
             bonus("oi_beam", "walking_beam", "Walking beam", "Five in a line on top of the pumpjack.", 1, 13, METAL, SYS_PLASTICS, "oi_seismic");
             bonus("oi_pump", "oil_pump_controller", "Pumpjack", "3 wide, 5 high, 7 deep, on an oil field. Gives 20 mB of crude oil per tick for 80 FE.", 2, 12, MACHINE, SYS_PLASTICS, "oi_drill", "oi_beam");
-            bonus("oi_pipe", "oil_pipeline", "Oil pipeline", "Carries crude oil to refineries and oil generators. Up to 256 in a line.", 2, 13, METAL, SYS_PLASTICS, "oi_pump");
+            bonus("oi_pipe", "oil_pipeline", "Oil pipeline", "Carries crude oil to refineries, oil generators, fluid cabinets and import buses. Up to 256 in a line.", 2, 13, METAL, SYS_PLASTICS, "oi_pump");
             bonus("mb_tray", "refinery_tray", "Refinery tray", "Five on top of each other inside the refinery.", 8, 11, METAL, SYS_PLASTICS, "pl_reactor");
             bonus("mb_refinery", "refinery_controller", "Oil refinery", "5 wide, 7 high, 5 deep. Oil sand, bitumen or crude oil in, plastic sheets and jerrycans out, in one go.", 9, 11, MACHINE, SYS_PLASTICS, "mb_tray");
             bonus("mb_arm", "assembly_arm", "Assembly arm", "Three in a row inside the arms factory.", 8, 12, METAL, SYS_PLASTICS, "pl_sheet");

@@ -87,6 +87,8 @@ public final class UraniumOil {
         int state, flow, sources;
         /** eau : tuyaux et machines a remplir ; petrole : raffineries et generateurs au bout des pipelines */
         final List<BlockPos> out = new ArrayList<>();
+        /** petrole : baies a fluides et bus d'import au bout des pipelines ou contre la pompe */
+        final List<BlockPos> stores = new ArrayList<>();
         long checked = Long.MIN_VALUE / 2;
         @Nullable Deposit field;
         /** hors gisement : les sources sous la gaine, la plus proche d'abord ; le plus grand nombre vu, pour la jauge */
@@ -189,6 +191,7 @@ public final class UraniumOil {
             tank -= 1000;
         }
         if (tank > 0) tank -= send(l, n, Math.min(tank, LINE));
+        if (tank > 0 && now % 10 == 0) tank -= store(l, n, tank); // apres les machines
         if (tank == was) return;
         d.putInt("oil", tank);
         BlockEntity be = l.getBlockEntity(c);
@@ -239,12 +242,38 @@ public final class UraniumOil {
         return have - left;
     }
 
+    /** Le brut va dans les cellules de fluide des reseaux relies ; rend ce qui est entre. */
+    static int store(ServerLevel l, Net n, int have) {
+        String f = UraniumStorage.fluidId(net.mcreator.uranium.init.UraniumModFluids.CRUDE_OIL.get());
+        int left = have;
+        for (BlockPos p : n.stores) if (left > 0 && l.isLoaded(p) && takes(l, p, f)) left -= (int) UraniumStorage.Networks.get(l, p).insertFluid(f, left, false);
+        return have - left;
+    }
+    private static boolean takes(ServerLevel l, BlockPos p, String f) {
+        if (path(l.getBlockState(p)).equals(UraniumDatacenter.FLUIDS)) return true;
+        if (UraniumStorage.role(l.getBlockState(p)) != UraniumStorage.Role.BUS || !(l.getBlockEntity(p) instanceof BlockEntity be)) return false;
+        UraniumStorage.Bus b = new UraniumStorage.Bus(be);
+        BlockState front = l.getBlockState(p.relative(b.target())); // un bus tourne vers autre chose ne prend rien ici
+        return b.mode == UraniumStorage.IMPORT && (path(front).equals("oil_pipeline") || path(front).equals("oil_pump_controller") || front.is(UraniumStructures.PART)) && UraniumStorage.Pipes.allowed(b, f);
+    }
+
+    /** Verse du brut dans la raffinerie ou le generateur de cette case ; -1 : ni l'un ni l'autre. */
+    static int fill(ServerLevel l, BlockPos p, int have) {
+        if (l.getBlockEntity(p) instanceof UraniumStructures.PartEntity e && e.home != null && l.isLoaded(e.home)) p = e.home;
+        String id = path(l.getBlockState(p));
+        if (!id.equals("oil_generator") && !id.equals("refinery_controller")) return -1;
+        Net n = new Net();
+        n.out.add(p);
+        return send(l, n, have);
+    }
+
     /** Tout ce qui touche la structure fermee. */
     private static void look(ServerLevel l, BlockPos c, UraniumMultiblocks.Kind k, Net n) {
         boolean water = k == UraniumMultiblocks.Kind.WATER;
         Direction f = facing(l.getBlockState(c));
         Set<BlockPos> wet = new HashSet<>(), skin = new HashSet<>();
         n.out.clear();
+        n.stores.clear();
         for (int u = -1; u < k.height - 1; u++) for (int i = 0; i < k.depth(); i++) for (int r = -k.width / 2; r <= k.width / 2; r++) {
             BlockPos p = part(c, f, i, r, u);
             if (!ours(l, p, c)) continue;
@@ -265,6 +294,11 @@ public final class UraniumOil {
         n.field = under(l, well);
         n.pool = n.field == null ? pool(l, well) : new ArrayList<>();
         n.most = Math.max(n.most, n.pool.size());
+        follow(l, n, skin);
+    }
+
+    /** Ce que le brut atteint depuis ces cases, le long des pipelines. */
+    static void follow(ServerLevel l, Net n, Set<BlockPos> skin) {
         ArrayDeque<BlockPos> todo = new ArrayDeque<>(skin);
         Set<BlockPos> seen = new HashSet<>(skin);
         for (int pipes = 0; !todo.isEmpty(); ) {
@@ -275,6 +309,7 @@ public final class UraniumOil {
                 for (Direction s : Direction.values()) { BlockPos a = q.relative(s); if (l.isLoaded(a) && seen.add(a)) todo.add(a); }
                 continue;
             }
+            if (id.equals(UraniumDatacenter.FLUIDS) || UraniumStorage.role(l.getBlockState(q)) == UraniumStorage.Role.BUS) { n.stores.add(q); continue; }
             BlockPos to = id.equals("oil_generator") || id.equals("refinery_controller") ? q : l.getBlockEntity(q) instanceof UraniumStructures.PartEntity e && e.home != null && e.id.equals("refinery_controller") && l.isLoaded(e.home) ? e.home : null;
             if (to != null && !n.out.contains(to)) n.out.add(to);
         }
@@ -299,7 +334,7 @@ public final class UraniumOil {
             case 5 -> n.flow;
             case 6 -> n.sources;
             case 7 -> n.state;
-            case 8 -> n.out.size();
+            case 8 -> n.out.size() + n.stores.size();
             case 10 -> n.field == null ? n.pool.size() : left(l, n.field);
             case 11 -> n.field == null ? n.most : n.field.buckets;
             default -> 0;

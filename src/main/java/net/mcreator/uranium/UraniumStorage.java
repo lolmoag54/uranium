@@ -1419,6 +1419,7 @@ public final class UraniumStorage {
     /**
      * Liquides (2026-12-29, demande de Frivolus) : un bus d'import aspire ce qu'il a devant lui, un bus d'export y verse.
      * Devant : une source dans le monde (l'eau ne s'epuise pas, le reste est pris), une cuve d'un autre mod ou un chaudron (capacite Fluid), l'eau de nos pompes, tuyaux et condenseurs (rcWater).
+     * Le petrole d'un pumpjack arrive tout seul : voir UraniumOil.store. L'export en verse dans une raffinerie ou un generateur.
      * Un seau, c'est 1 000 mB, deux fois par seconde. Filtre : le seau du liquide.
      */
     static final class Pipes {
@@ -1471,7 +1472,13 @@ public final class UraniumStorage {
             CompoundTag d = be == null ? null : be.getPersistentData();
             boolean ours = d != null && d.getBooleanOr("rcFluid", false);
             var h = ours ? null : l.getCapability(Capabilities.Fluid.BLOCK, t, bus.target().getOpposite());
-            if (!ours && h == null) return false;
+            if (!ours && h == null) {
+                String crude = fluidId(net.mcreator.uranium.init.UraniumModFluids.CRUDE_OIL.get());
+                if (bus.d().filter().isEmpty() || !allowed(bus, crude)) return false;
+                int put = UraniumOil.fill(l, t, (int) n.extractFluid(crude, RATE, true));
+                if (put > 0) n.extractFluid(crude, put, false);
+                return put > 0;
+            }
             for (FilterEntry e : bus.d().filter()) {
                 if (!(e.item().create().getItem() instanceof BucketItem b) || b.content == Fluids.EMPTY) continue;
                 String f = fluidId(b.content);
@@ -2881,7 +2888,7 @@ public final class UraniumStorage {
             TerminalSync s = ClientData.last;
             if (!onlyFluids || !view.isEmpty() || s == null || s.containerId() != menu.containerId) return;
             String[] how = s.room() < 0 ? new String[] { "1. Craft a fluid cell.", "2. Right-click a fluid cabinet,", "    put the cell in a slot.", "3. Come back here with a", "    full bucket." }
-                    : new String[] { "Empty. To fill it:", "- click here with a full bucket,", "- or an import bus on a cable,", "  facing water, lava, a tank", "  or a water pump." };
+                    : new String[] { "Empty. To fill it:", "- click here with a full bucket,", "- or an import bus on a cable,", "  facing any liquid, a tank,", "  a pumpjack or its pipeline." };
             g.fill(GX, GY, GX + COLS * 18, GY + 60, 0xE0202A33);
             for (int i = 0; i < how.length; i++) g.text(font, how[i], GX + 4, GY + 5 + i * 11, 0xFFE8EDF1, false);
         }
