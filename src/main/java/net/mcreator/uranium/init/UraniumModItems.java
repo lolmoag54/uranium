@@ -697,6 +697,7 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> VEHICLE_WHEEL;
 	public static final DeferredItem<Item> BOILED_CLAW;
 	public static final DeferredItem<Item> LEAD_BADGER;
+	public static final DeferredItem<Item> FACE_READER;
 	static {
 		ARMORED_GLASS = register("armored_glass", ArmoredGlassBlock.Item::new);
 		ARMORED_WALL = register("armored_wall", ArmoredWallBlock.Item::new);
@@ -1369,6 +1370,7 @@ public class UraniumModItems {
 		VEHICLE_WHEEL = register("vehicle_wheel", VehicleWheelItem::new);
 		BOILED_CLAW = register("boiled_claw", BoiledClawItem::new);
 		LEAD_BADGER = register("lead_badger", LeadBadgerItem::new);
+		FACE_READER = register("face_reader", FaceReaderBlock.Item::new);
 	}
 
 	// Start of user code block custom items

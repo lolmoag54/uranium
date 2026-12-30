@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "a a",
-    "bbb",
-    "ccc"
+    "S S",
+    "kkk",
+    "PPP"
   ],
   "key": {
-    "a": "uranium:steel",
-    "b": "uranium:storage_cable",
-    "c": "uranium:steel_plate"
+    "S": "uranium:steel",
+    "k": "uranium:storage_cable",
+    "P": "uranium:steel_plate"
   },
   "result": {
     "id": "uranium:cable_tray",

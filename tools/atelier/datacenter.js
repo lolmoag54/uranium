@@ -100,14 +100,29 @@ function loose(name, reg) {
 }
 
 // ------------------------------------------------------------------ salle : faux plancher, chemins de cables, confinement
-const FIBER = [CYAN, AMBER, '#ff7ab8', GREEN].map(x => M.paint(x, 0)), legs = [[.6, .6], [13.8, .6], [.6, 13.8], [13.8, 13.8]].map(([x, z]) => c(x, 0, z, 1.6, 13.6, 1.6, STEEL));
-const under = [...legs, c(0, 0, 0, 16, .4, 16, M.concrete), ...n(4).map(i => c(4 + i * 1.4, .4, 0, .8, .8, 16, FIBER[i])), c(0, 2, 9.4, 16, .7, .7, M.copper)];
+/** Gaine de cable, 8 px par unite : reflet en haut, ombre en bas, marquage blanc par endroits. */
+const jacket = (col, mark = true) => px((x, y, w, h, s) => { const along = w >= h, u = along ? x : y, v = (along ? y : x) / Math.max(1, (along ? h : w) - 1), k = v < .2 ? 1.05 : v < .45 ? 1.38 : v < .75 ? 1 : .62; if (mark && Math.abs(v - .55) < .1 && (u + s * 7) % 46 < 13 && u % 3) return '#d8dde0'; return [...mul(hex(col), k * (.95 + .1 * h2(u >> 1, 3, s))), 0]; });
+const J_BLACK = jacket('#2c3036'), J_GREY = jacket('#6d757d'), J_BLUE = jacket('#2f74b8'), J_AQUA = jacket('#35a7a0'), J_ORANGE = jacket('#d0752a'), J_YELLOW = jacket('#c9a02c'), J_RED = jacket('#a83a30'), VELCRO = M.paint('#15171a', 0);
+/** Un cable rond (deux pieces croisees) qui passe par des points [travers, longueur, hauteur], le long de z ; les deux bouts a la meme place, pour se raccorder au bloc suivant. */
+const cable = (pts, d, mat) => pts.slice(1).flatMap(([x1, z1, y1], k) => { const [x0, z0, y0] = pts[k], n = Math.hypot(x1 - x0, z1 - z0), a = Math.atan2(x1 - x0, z1 - z0) * 180 / Math.PI, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, y = Math.max(y0, y1), o = a ? { rot: ['y', a, [cx, y, cz]] } : {}, e = a ? .12 : 0, L = n + e, q = d * .68; return [c(cx - d / 2, y - q / 2, cz - L / 2, d, q, L, mat, o), c(cx - q / 2, y - d / 2, cz - L / 2, q, d, L, mat, o)]; });
+/** Le meme, en travers (le long de x). */
+const across = (z, y, d, mat) => [c(0, y - d * .34, z - d / 2, 16, d * .68, d, mat), c(0, y - d / 2, z - d * .34, 16, d, d * .68, mat)];
+const wave = (x, y, k) => [[x, 0, y], [x + k, 5.4, y], [x - k * .7, 10.8, y], [x, 16, y]];
+// faux plancher : verins a platine et ecrou, deux gros cables de puissance, un faisceau de fibres serre par du velcro, un cable qui traverse
+const legs = [[1.4, 1.4], [14.6, 1.4], [1.4, 14.6], [14.6, 14.6]].flatMap(([x, z]) => [c(x - 1.2, .4, z - 1.2, 2.4, .5, 2.4, M.gun), c(x - .5, .9, z - .5, 1, 11.4, 1, STEEL), c(x - .9, 9.6, z - .9, 1.8, .8, 1.8, M.brass), c(x - 1.2, 12.3, z - 1.2, 2.4, 1.3, 2.4, STEEL)]);
+const under = [...legs, c(0, 0, 0, 16, .4, 16, M.concrete), ...cable(wave(4, 1.5, .35), 2.1, J_BLACK), ...cable(wave(6.4, 1.4, -.3), 1.9, J_RED), ...[[9.3, 1, J_ORANGE], [10.5, 1, J_AQUA], [11.7, 1, J_YELLOW], [9.9, 2, J_BLUE], [11.1, 2, J_AQUA]].flatMap(([x, y, m]) => cable([[x, 0, y], [x, 16, y]], 1.1, m)), c(8.6, .4, 7.4, 3.8, 2.35, 1.1, VELCRO), ...across(4.2, 4.1, 1.5, J_GREY)];
 const TOP = (x, y, w, h) => x < 1 || y < 1 || x >= w - 1 || y >= h - 1 ? [...hex('#6a737c'), 0] : [...mul(hex('#aab2b8'), .94 + .1 * h2(x >> 1, y >> 1, 5)), 0];
 const HOLES = (x, y, w, h) => x < 2 || y < 2 || x >= w - 2 || y >= h - 2 ? [...hex('#7c858e'), 0] : x % 4 < 2 && y % 4 < 2 ? [...hex('#0c1014'), 0] : [...hex('#a3acb3'), 0];
+const CAMO = 'Right-click with a full block to give it its look. Sneak to place the block.';
 const S = { p: P, tab: TAB, hard: 1.5, resist: 6, tier: 'STONE' };
-block('RaisedFloor', 'Raised Floor', [...under, c(0, 13.6, 0, 16, 2.4, 16, STEEL, { faces: { up: TOP } })], { ...S, rot: false, seed: 450, tip: ['Hides the network: it links storage blocks like a storage cable.'] });
+block('RaisedFloor', 'Raised Floor', [...under, c(0, 13.6, 0, 16, 2.4, 16, STEEL, { faces: { up: TOP } })], { ...S, rot: false, seed: 450, tip: ['Hides the network: it links storage blocks like a storage cable.', CAMO] });
 block('PerforatedTile', 'Perforated Tile', [...under, c(0, 13.6, 0, 16, 2.4, 16, STEEL, { faces: { up: HOLES } }), c(4, 13.2, 4, 8, .4, 8, M.glow('#9fe4ff'), { light: 4, thin: true })], { ...S, rot: false, seed: 451, tip: ['Raised floor that blows cold air. In front of a cabinet: 4 C cooler, 8 C under a containment roof.'] });
-block('CableTray', 'Cable Tray', [c(1, 11, 0, 1, 3, 16, STEEL), c(14, 11, 0, 1, 3, 16, STEEL), ...n(4).map(i => c(2, 11, 1.2 + i * 4, 12, .6, 1.2, STEEL)), ...n(4).map(i => c(3 + i * 2.6, 11.6, 0, 1.8, 1.2, 16, FIBER[i])), c(1.2, 14, 7.4, .6, 2, 1.2, M.dark), c(14.2, 14, 7.4, .6, 2, 1.2, M.dark)], { ...S, seed: 452, tip: ['Hangs from the ceiling with its colored fibers.', 'Links storage blocks like a storage cable. A bus against it moves 16 more items.'] });
+// echelle a cables : longerons en U, barreaux, tiges filetees ; deux cables de puissance d'un cote, un lit de fibres de l'autre
+block('CableTray', 'Cable Tray', [
+  ...[1, 14.3].flatMap(x => [c(x, 10.6, 0, .7, 3, 16, STEEL), c(x === 1 ? 1.7 : 13.6, 10.6, 0, .7, .4, 16, STEEL), c(x === 1 ? 1.7 : 13.6, 13.2, 0, .7, .4, 16, STEEL)]), ...n(4).map(i => c(1.7, 10.8, 1.4 + i * 4, 12.6, .5, 1.2, STEEL)),
+  ...cable(wave(3.6, 12.3, .25), 2, J_BLACK), ...cable(wave(5.9, 12.3, -.25), 2, J_BLACK), ...[[8, 11.85, J_BLUE, .25], [9.2, 11.85, J_ORANGE, -.2], [10.4, 11.85, J_AQUA, .2], [11.6, 11.85, J_YELLOW, -.25], [12.7, 11.85, J_BLUE, 0], [8.7, 12.85, J_AQUA, -.2], [10, 12.85, J_GREY, .2], [11.2, 12.85, J_ORANGE, -.2]].flatMap(([x, y, m, k]) => cable(wave(x, y, k), 1.1, m)),
+  c(2.4, 11.2, 9.6, 4.7, 2.3, .8, VELCRO), c(7.3, 11.2, 9.6, 6, 2.3, .8, VELCRO), ...[1.1, 14.3].flatMap(x => [c(x, 13.6, 7.7, .6, 2.4, .6, M.gun), c(x - .2, 13.6, 7.5, 1, .5, 1, M.brass), c(x - .5, 15.6, 7.2, 1.6, .4, 1.6, STEEL)]),
+], { ...S, seed: 452, tip: ['Hangs from the ceiling with its colored fibers.', 'Links storage blocks like a storage cable. A bus against it moves 16 more items.', CAMO] });
 const pane = [c(0, 0, 7, 16, .8, 2, M.dark), c(0, 15.2, 7, 16, .8, 2, M.dark), c(0, .8, 7, .8, 14.4, 2, M.dark), c(15.2, .8, 7, .8, 14.4, 2, M.dark), c(.8, .8, 7.8, 14.4, 14.4, .4, glass, { skip: ['up', 'down', 'east', 'west'] })];
 const roof = [c(0, 13, 0, 16, 1, 1, M.dark), c(0, 13, 15, 16, 1, 1, M.dark), c(0, 13, 1, 1, 1, 14, M.dark), c(15, 13, 1, 1, 1, 14, M.dark), c(1, 13.3, 1, 14, .4, 14, glass, { skip: ['north', 'south', 'east', 'west'] })];
 block('ContainmentPanel', 'Containment Panel', pane, { ...S, seed: 453, sound: 'GLASS', tip: ['Glass wall that closes a server aisle.'] });
@@ -116,8 +131,13 @@ for (const t of ['containment_panel', 'containment_roof']) glassy(t);
 /** Forme de collision : les blocs de blocks.js sont pleins par defaut. */
 const shape = (name, body) => { const f = `${J}block/${name}Block.java`; mc.write(f, mc.read(f).replace('\t@Override\n\tpublic VoxelShape getVisualShape', `\t@Override\n\tprotected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {\n${body}\n\t}\n\n\t@Override\n\tpublic VoxelShape getVisualShape`)); if (!mc.read(f).includes('getShape(')) throw new Error(name + ' : forme'); };
 const thin = '\t\treturn state.getValue(FACING).getAxis() == Direction.Axis.Z ? box(0, 0, 7, 16, 16, 9) : box(7, 0, 0, 9, 16, 16);';
-shape('ContainmentPanel', thin); shape('ContainmentRoof', '\t\treturn box(0, 13, 0, 16, 14, 16);'); shape('CableTray', '\t\treturn state.getValue(FACING).getAxis() == Direction.Axis.Z ? box(1, 11, 0, 15, 16, 16) : box(0, 11, 1, 16, 16, 15);');
-for (const [e, r] of [['ContainmentPanel', 'containment_panel'], ['ContainmentRoof', 'containment_roof'], ['CableTray', 'cable_tray']]) loose(e, r);
+shape('ContainmentPanel', thin); shape('ContainmentRoof', '\t\treturn box(0, 13, 0, 16, 14, 16);');
+/** Blocs a camouflage : la classe generee ne garde que son objet, le reste est dans UraniumCamo. */
+for (const [name, parent] of [['RaisedFloor', 'Shell'], ['CableTray', 'Tray']]) {
+  const f = `${J}block/${name}Block.java`, s = mc.read(f), k = s.indexOf('\tpublic static class Item extends');
+  mc.write(f, `package net.mcreator.uranium.block;\n\n${['world.level.block.state.BlockBehaviour', 'world.level.block.SoundType', 'world.item.component.TooltipDisplay', 'world.item.TooltipFlag', 'world.item.ItemStack', 'world.item.Item', 'world.item.BlockItem', 'network.chat.Component'].map(i => `import net.minecraft.${i};`).join('\n')}\n\nimport net.mcreator.uranium.init.UraniumModBlocks;\nimport net.mcreator.uranium.UraniumCamo;\n\nimport java.util.function.Consumer;\n\n/** Genere par tools/atelier/datacenter.js ; comportement dans UraniumCamo. */\npublic class ${name}Block extends UraniumCamo.${parent} {\n\tpublic ${name}Block(BlockBehaviour.Properties properties) {\n\t\tsuper(properties.sound(SoundType.METAL));\n\t}\n\n` + s.slice(k));
+}
+for (const [e, r] of [['ContainmentPanel', 'containment_panel'], ['ContainmentRoof', 'containment_roof'], ['CableTray', 'cable_tray'], ['RaisedFloor', 'raised_floor']]) loose(e, r);
 
 // ------------------------------------------------------------------ objets
 const ITEMS = [
@@ -183,7 +203,7 @@ node('dc_key', 'site_link_key', 'Site link key', 'Right-click one datacenter lin
 lines(`${J}UraniumTechTree.java`, ls => { drop(ls, /^ +bonus\("dc_/); drop(ls, /\/\/ Datacenter \(tools/); const i = ls.findIndex(l => l.includes('bonus("fd_glowfin"')); if (i < 0) throw new Error('arbre'); ls.splice(i, 0, '            // Datacenter (tools/atelier/datacenter.js, moteur : UraniumDatacenter) : tout en bonus', ...NODES);
   const k = ls.findIndex(l => l.includes('RECIPE_FILES = {')), all = ls.join('\n'), add = RECIPES.map(r => `"${r}"`).filter(x => !all.includes(x)); if (add.length) ls.splice(k + 1, 0, '                ' + add.join(', ') + ','); });
 
-for (const [e, r] of [['UraniumDatacenter', 'uranium_datacenter'], ['UraniumDatacenterClient', 'uranium_datacenter_client']]) mc.element(e, 'code', { reg: r, locked: true, path: P, files: [`${J}${e}.java`] });
+for (const [e, r] of [['UraniumCamo', 'uranium_camo'], ['UraniumDatacenter', 'uranium_datacenter'], ['UraniumDatacenterClient', 'uranium_datacenter_client']]) mc.element(e, 'code', { reg: r, locked: true, path: P, files: [`${J}${e}.java`] });
 { const o = mc.R.tab_element_order && mc.R.tab_element_order['CUSTOM:' + TAB]; if (o) for (const e of [...BLOCKS.map(b => b[0]), 'RaisedFloor', 'PerforatedTile', 'CableTray', 'ContainmentPanel', 'ContainmentRoof', ...ITEMS.map(i => i[0]), ...FLATS.map(i => i[0])]) if (!o.includes(e)) o.push(e); }
 mc.save(); console.log(BLOCKS.length + 5, 'blocs,', ITEMS.length + FLATS.length, 'objets,', RECIPES.length + SHAPER.length, 'recettes,', NODES.length, 'noeuds');
 if (process.argv[2]) sheet(BOARD, process.argv[2], { cols: 7, cell: 230 });

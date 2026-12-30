@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "aaa",
-    "b b",
-    "bcb"
+    "PPP",
+    "S S",
+    "SkS"
   ],
   "key": {
-    "a": "uranium:steel_plate",
-    "b": "uranium:steel",
-    "c": "uranium:storage_cable"
+    "P": "uranium:steel_plate",
+    "S": "uranium:steel",
+    "k": "uranium:storage_cable"
   },
   "result": {
     "id": "uranium:raised_floor",

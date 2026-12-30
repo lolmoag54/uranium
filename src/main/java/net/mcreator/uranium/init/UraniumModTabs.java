@@ -370,6 +370,7 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModBlocks.SECURITY_CAMERA.get().asItem());
 				tabData.accept(UraniumModBlocks.ARMORED_WALL.get().asItem());
 				tabData.accept(UraniumModBlocks.ARMORED_GLASS.get().asItem());
+				tabData.accept(UraniumModBlocks.FACE_READER.get().asItem());
 			}).withTabsBefore(POLONIUM.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> COMPUTERSCREATIVETAB = REGISTRY.register("computerscreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.computerscreativetab")).icon(() -> new ItemStack(UraniumModBlocks.PC_MONITOR.get())).displayItems((parameters, tabData) -> {

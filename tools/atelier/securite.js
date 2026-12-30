@@ -28,12 +28,20 @@ const camera = () => [
   c(6.8, 5.4, 2.5, 2.4, 2.4, .7, px((x, y, w, h) => { const a = Math.hypot(x - w / 2 + .5, y - h / 2 + .5); return a > 9.5 ? '#0b0d10' : a > 7 ? '#59626c' : x < w / 2 && y < h / 2 && a < 5 && a > 3 ? glow('#9fe4ff') : a < 3 ? [...hex('#12465c'), .8] : '#0e1a22'; }), { light: 6 }),
   c(9.3, 5.2, 2.8, .5, .5, .3, M.glow(RED), { light: 14, thin: true }), c(5.3, 5, 6, .15, 1, 4, M.hazard, { thin: true }), c(10.55, 5, 6, .15, 1, 4, M.hazard, { thin: true }),
 ];
+/** Meme taille que le digicode : objectif et projecteur infrarouge en haut, visage en points sur l'ecran, voyant en bas. */
+const FACE = ['..#####..', '.#.....#.', '#.......#', '#.#...#.#', '#...#...#', '#...#...#', '#..###..#', '.#.....#.', '..#####..'];
+const face = on => [
+  c(4.5, 3, 14, 7, 10, 2, SHELL), c(5, 3.5, 13.6, 6, 9, .5, BLACK), c(5.4, 4.9, 13.4, 5.2, 5.4, .3, px((x, y, w, h) => { const s = on ? GREEN : CYAN, i = Math.floor((x - 7) / 3), j = Math.floor((y - 8) / 3), e = Math.min(x, w - 1 - x), f = Math.min(y, h - 1 - y); if (e < 2 || f < 2) return '#0b0d10'; if ((e === 3 && f < 10 && f > 2) || (f === 3 && e < 10 && e > 2)) return glow(s); if (FACE[j] && FACE[j][i] === '#') return (x - 7) % 3 < 2 && (y - 8) % 3 < 2 ? glow(s) : [...hex('#12333c'), .7]; return !on && y === 22 ? [...hex('#2f8fa8'), .8] : [...hex(on ? '#0c2a1a' : '#0d1c22'), .7]; }), { light: 11 }),
+  c(6.7, 10.8, 13.2, 1.6, 1.4, .5, px((x, y, w, h) => { const a = Math.hypot(x - w / 2 + .5, y - h / 2 + .5); return a > 5.5 ? '#59626c' : a > 4 ? '#0b0d10' : a < 1.6 ? glow('#9fe4ff') : '#0e1a22'; })), ...n(2).map(i => c(5.5 + i * 2.9, 11, 13.35, .9, 1, .3, px((x, y) => x % 3 && y % 3 ? '#5a1d2a' : '#15181c'))), c(9.9, 11.1, 13.35, .7, .7, .3, M.glow(RED), { light: 13, thin: true }),
+  c(5.6, 3.9, 13.4, 4.8, .5, .3, lamp(on, GREEN), L(on)),
+];
 const PANELS = [ // [element, titre, cubes, source de signal, boite, infobulles]
   ['BadgeReader', 'Badge Reader', reader, true, [5, 3, 13, 11, 13, 16], ['Redstone signal for 3 seconds when an accepted badge is shown.', 'The owner sneaks and right-clicks with a badge to accept or remove it.']],
   ['Keypad', 'Keypad', keypad, true, [4.5, 3, 13, 11.5, 13, 16], ['Redstone signal for 3 seconds with the right code, 4 to 8 digits.', 'The owner chooses the code. Three mistakes lock it for 30 seconds.']],
   ['LaserEmitter', 'Laser Emitter', laser, true, [3.5, 3.5, 8, 12.5, 12.5, 16], ['Two of them face to face, up to 8 blocks apart, watch the way.', 'A player who is not accepted cuts the beam: redstone, sirens and console alert.']],
   ['SecuritySiren', 'Security Siren', siren, false, [4, 3, 11, 12, 13, 16], ['Sounds with redstone, or when a laser within 24 blocks is crossed.', 'Its owner silences it with a right-click.']],
   ['SecurityCamera', 'Security Camera', camera, false, [5, 4.5, 2, 11, 12, 16], ['Watched from the CAMERAS tab of an operations console within 64 blocks.']],
+  ['FaceReader', 'Face Reader', face, true, [4.5, 3, 13, 11.5, 13, 16], ['Redstone signal while a known person looks at it, up to 2 blocks away. No click, no badge to lose.', 'The owner sneaks and right-clicks with a badge to add or remove its owner.']],
 ];
 
 // ------------------------------------------------------------------ portes : battant de 3 d'epaisseur contre z = 16, charniere a gauche (x = 0), pareil des deux cotes
@@ -51,7 +59,7 @@ const flip = l => l.map(b => ({ ...b, p: [16 - b.p[0] - b.s[0], b.p[1], b.p[2]] 
 const S = .42, HELD = { gui: { rotation: [15, 205, 0], translation: [0, -3.2, 0], scale: [S, S, S] }, ground: { translation: [0, 1, 0], scale: [.25, .25, .25] }, fixed: { rotation: [0, 180, 0], translation: [0, -3.4, 0], scale: [S, S, S] }, thirdperson_righthand: { rotation: [70, 45, 0], translation: [0, 1, 0], scale: [.25, .25, .25] }, thirdperson_lefthand: { rotation: [70, 45, 0], translation: [0, 1, 0], scale: [.25, .25, .25] }, firstperson_righthand: { rotation: [0, 200, 0], translation: [0, -1, 0], scale: [.3, .3, .3] }, firstperson_lefthand: { rotation: [0, 200, 0], translation: [0, -1, 0], scale: [.3, .3, .3] } };
 const DOORS = [
   ['BadgeDoor', 'Badge Door', badgeDoor, 5, ['Right-click with an accepted access badge in your hand. Closes by itself.', 'The owner sneaks and right-clicks with a badge to accept or remove it.']],
-  ['ArmoredDoor', 'Armored Door', armoredDoor, 10, ['Only its owner can break it, and explosions do not.', 'Opens with a badge reader or a keypad of its owner within 4 blocks. Deaf to redstone.']],
+  ['ArmoredDoor', 'Armored Door', armoredDoor, 10, ['Only its owner can break it, and explosions do not.', 'Opens with a badge, face or code reader of its owner within 4 blocks. Deaf to redstone.']],
 ];
 
 // ------------------------------------------------------------------ ecriture
@@ -128,7 +136,7 @@ DOORS.forEach(([name, title, shape, strength, tip], i) => {
 const K = { P: el('SteelPlate', 'steel_plate'), S: el('Steel', 'steel'), c: el('CircuitBoard', 'circuit_board'), q: el('Capacitor', 'capacitor'), X: el('Prossesor', 'prossesor'), p: el('Plasticsheet', 'plasticsheet'), M: el('ElectricMotor', 'electric_motor'), B: el('Reinforcedconcrete', 'reinforcedconcrete'), G: ['Blocks.GLASS', 'minecraft:glass'], g: ['Blocks.GLASS_PANE', 'minecraft:glass_pane'], R: ['Items.REDSTONE', 'minecraft:redstone'], N: el('CopperCoil', 'copper_coil'), /* MCreator ne connait pas Blocks.NOTE_BLOCK : il ecrivait minecraft:air */ b: ['Blocks.STONE_BUTTON', 'minecraft:stone_button'] };
 for (const [k, [e]] of Object.entries(K)) if (e.startsWith('CUSTOM:') && !mc.R.mod_elements.some(x => 'CUSTOM:' + x.name === e && x.registry_name === K[k][1].slice(8))) throw new Error('element inconnu : ' + e);
 const RECIPES = [], X = (name, rows, count = 1) => { const reg = mc.snake(name), keys = [...new Set(rows.join(''))].filter(x => x !== ' '); craft(name + 'Recipe', reg + '_recipe', rows, Object.fromEntries(keys.map(x => [x, K[x]])), el(name, reg), count, P); RECIPES.push(reg + '_recipe'); };
-X('BadgeDoor', ['PG ', 'cM ', 'PP ']); X('ArmoredDoor', ['PP ', 'BM ', 'PP ']); X('BadgeReader', ['PgP', 'pcp', 'PRP']); X('Keypad', ['PbP', 'bcb', 'PRP']); X('LaserEmitter', ['PGP', 'RXR', 'PqP'], 2);
+X('BadgeDoor', ['PG ', 'cM ', 'PP ']); X('ArmoredDoor', ['PP ', 'BM ', 'PP ']); X('BadgeReader', ['PgP', 'pcp', 'PRP']); X('Keypad', ['PbP', 'bcb', 'PRP']); X('FaceReader', ['PGP', 'gXg', 'PcP']); X('LaserEmitter', ['PGP', 'RXR', 'PqP'], 2);
 X('SecuritySiren', ['PRP', 'PNP', 'PcP']); X('SecurityCamera', ['PPP', 'GXc', ' MP']); X('ArmoredWall', ['PBP', 'BPB', 'PBP'], 8); X('ArmoredGlass', ['PGP', 'GPG', 'PGP'], 8);
 
 const lines = (f, fn) => { const t = mc.read(f), nl = t.includes('\r\n') ? '\r\n' : '\n', ls = t.split(nl); fn(ls); mc.write(f, ls.join(nl)); }, W = 64;
@@ -141,7 +149,8 @@ const NODES = [ // rangees libres sous le datacenter
   ['sec_camera', 'security_camera', 'Security camera', 'Put it on a wall and watch its picture on an operations console.', 0, W + 1, 'MACHINE', 'dc_console'],
   ['sec_wall', 'armored_wall', 'Armored wall', 'Only the player who placed it can break it. Explosions do nothing to it.', 1, W + 1, 'MATIERE', 'dc_panel'],
   ['sec_glass', 'armored_glass', 'Armored glass', 'The same, to see through.', 2, W + 1, 'MATIERE', 'sec_wall'],
-  ['sec_vault', 'armored_door', 'Armored door', 'Deaf to redstone: only the badge readers and keypads of its owner, within 4 blocks, open it.', 3, W + 1, 'MACHINE', 'sec_wall', 'sec_reader'],
+  ['sec_face', 'face_reader', 'Face reader', 'Opens to the people it knows, just by looking at it. A face cannot be stolen like a badge or a code.', 4, W + 1, 'MACHINE', 'sec_reader'],
+  ['sec_vault', 'armored_door', 'Armored door', 'Deaf to redstone: only the badge, face and code readers of its owner, within 4 blocks, open it.', 3, W + 1, 'MACHINE', 'sec_wall', 'sec_reader'],
 ].map(([id, item, title, text, col, row, cat, ...from]) => `            bonus("${id}", "${item}", "${title}", "${text}", ${col}, ${row}, ${cat}, SYS_RADIUM, ${from.map(x => `"${x}"`).join(', ')});`);
 lines(`${J}UraniumTechTree.java`, ls => { for (let i = ls.length - 1; i >= 0; i--) if (/^ +bonus\("sec_|\/\/ Securite \(tools/.test(ls[i])) ls.splice(i, 1); const i = ls.findIndex(l => l.includes('bonus("fd_glowfin"')); if (i < 0) throw new Error('arbre'); ls.splice(i, 0, '            // Securite (tools/atelier/securite.js, moteur : UraniumSecurity) : tout en bonus', ...NODES);
   const k = ls.findIndex(l => l.includes('RECIPE_FILES = {')), all = ls.join('\n'), add = RECIPES.map(r => `"${r}"`).filter(x => !all.includes(x)); if (add.length) ls.splice(k + 1, 0, '                ' + add.join(', ') + ','); });

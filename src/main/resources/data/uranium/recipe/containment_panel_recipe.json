@@ -2,13 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "aaa",
-    "bbb",
-    "aaa"
+    "PPP",
+    "GGG",
+    "PPP"
   ],
   "key": {
-    "a": "uranium:steel_plate",
-    "b": "minecraft:glass"
+    "P": "uranium:steel_plate",
+    "G": "minecraft:glass"
   },
   "result": {
     "id": "uranium:containment_panel",

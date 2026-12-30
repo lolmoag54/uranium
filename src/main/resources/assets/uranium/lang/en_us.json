@@ -2786,11 +2786,17 @@
   "block.uranium.armored_door": "Armored Door",
   "item.uranium.armored_door": "Armored Door",
   "block.uranium.armored_door.description_0": "Only its owner can break it, and explosions do not.",
-  "block.uranium.armored_door.description_1": "Opens with a badge reader or a keypad of its owner within 4 blocks. Deaf to redstone.",
+  "block.uranium.armored_door.description_1": "Opens with a badge, face or code reader of its owner within 4 blocks. Deaf to redstone.",
   "block.uranium.armored_wall": "Armored Wall",
   "item.uranium.armored_wall": "Armored Wall",
   "block.uranium.armored_wall.description_0": "Only its owner can break it, and explosions do not.",
   "block.uranium.armored_glass": "Armored Glass",
   "item.uranium.armored_glass": "Armored Glass",
-  "block.uranium.armored_glass.description_0": "Only its owner can break it, and explosions do not."
+  "block.uranium.armored_glass.description_0": "Only its owner can break it, and explosions do not.",
+  "block.uranium.raised_floor.description_1": "Right-click with a full block to give it its look. Sneak to place the block.",
+  "block.uranium.cable_tray.description_2": "Right-click with a full block to give it its look. Sneak to place the block.",
+  "block.uranium.face_reader": "Face Reader",
+  "item.uranium.face_reader": "Face Reader",
+  "block.uranium.face_reader.description_0": "Redstone signal while a known person looks at it, up to 2 blocks away. No click, no badge to lose.",
+  "block.uranium.face_reader.description_1": "The owner sneaks and right-clicks with a badge to add or remove its owner."
 }

@@ -328,7 +328,62 @@ public final class UraniumDatacenterCheck {
         thief.setInvulnerable(true);
         l.addNewPlayer(thief); // le faisceau cherche de vrais joueurs dans le monde
         intruder = thief;
+        well(l);
+
+        l.setBlock(FACE.north(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
+        use(l, p, thing("face_reader"), FACE.north(), south);
+        guest = new FakePlayer(l, new GameProfile(UUID.fromString("00000000-0000-0000-0000-00000000dc03"), "Guest"));
+        guest.setData(UraniumTechTree.TechTreeCommon.UNLOCKED, new java.util.HashSet<>(UraniumTechTree.TechTree.BY_ID.keySet()));
+        guest.snapTo(FACE.getX() + 0.5, FACE.getY() - 1, FACE.getZ() + 1.8, 0, 0);
+        is("face reader: back turned", UraniumSecurity.facing(l, FACE, l.getBlockState(FACE), guest), false);
+        guest.snapTo(FACE.getX() + 0.5, FACE.getY() - 1, FACE.getZ() + 1.8, 180, 0);
+        is("face reader: looking at it", UraniumSecurity.facing(l, FACE, l.getBlockState(FACE), guest), true);
+        ItemStack face = signed(l, guest);
+        is("face reader: unknown face", UraniumSecurity.knows(l, FACE, guest.getUUID().toString()), false);
+        p.setShiftKeyDown(true);
+        use(l, p, face, FACE, south);
+        p.setShiftKeyDown(false);
+        is("face reader: added by its owner", UraniumSecurity.knows(l, FACE, guest.getUUID().toString()), true);
+        guest.setInvulnerable(true);
+        guest.setNoGravity(true);
+        l.addNewPlayer(guest);
+
+        BlockPos tray = S.offset(-3, 0, 3);
+        for (BlockPos q : List.of(tray, tray.east())) put(l, q, q.equals(tray) ? "cable_tray" : "raised_floor");
+        ItemStack bricks = new ItemStack(net.minecraft.world.item.Items.BRICKS, 5);
+        use(l, p, bricks, tray, south);
+        use(l, p, bricks, tray.east(), south);
+        var brick = net.minecraft.world.level.block.Blocks.BRICKS.defaultBlockState();
+        is("camouflage: looks like bricks, none spent", brick.equals(UraniumCamo.worn(l, tray)) && brick.equals(UraniumCamo.worn(l, tray.east())) && bricks.getCount() == 5, true);
+        is("camouflaged tray is a full cube", l.getBlockState(tray).getShape(l, tray).bounds().minY, 0.0);
+        use(l, p, bricks, tray, south);
+        is("same block again: placed", l.getBlockState(tray.south()).is(net.minecraft.world.level.block.Blocks.BRICKS), true);
+        use(l, p, thing("server_cabinet"), tray.east(), up);
+        is("a machine is placed, never worn", UraniumReactor.path(l.getBlockState(tray.east().above())) + " " + brick.equals(UraniumCamo.worn(l, tray.east())), "server_cabinet true");
+        var saved = l.getBlockEntity(tray).saveWithFullMetadata(l.registryAccess());
+        is("camouflage saved", net.minecraft.world.level.block.entity.BlockEntity.loadStatic(tray, l.getBlockState(tray), saved, l.registryAccess()) instanceof UraniumCamo.Skin k && brick.equals(k.look), true);
+        p.setShiftKeyDown(true);
+        use(l, p, ItemStack.EMPTY, tray, south);
+        p.setShiftKeyDown(false);
+        is("sneak, empty hand: own look back", UraniumCamo.worn(l, tray) == null, true);
     }
+
+    /** Pompe hors gisement : le petrole verse a 14 blocs sous la gaine se vide, un seau par source. */
+    private static void well(ServerLevel l) {
+        BlockPos w = S.offset(0, 60, 0), deep = w.below(14);
+        for (BlockPos q : BlockPos.betweenClosed(deep.offset(-2, -1, -2), deep.offset(2, 0, 2))) l.setBlock(q, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
+        for (int x = 0; x < 2; x++) put(l, deep.east(x), "crude_oil");
+        UraniumOil.Net net = new UraniumOil.Net();
+        net.pool = UraniumOil.pool(l, w);
+        is("pumpjack finds oil 14 blocks below", net.pool.size(), 2);
+        CompoundTag d = new CompoundTag();
+        int mb = 0;
+        while (mb < 9000 && UraniumOil.draw(l, net, d, 20)) mb += 20;
+        is("one bucket per oil block, then dry", mb + " " + l.getBlockState(deep).isAir() + " " + UraniumOil.pool(l, w).size(), "2000 true 0");
+    }
+
+    private static final BlockPos FACE = S.offset(3, 1, 1);
+    private static FakePlayer guest;
 
     private static FakePlayer intruder;
     private static long oil;
@@ -344,6 +399,8 @@ public final class UraniumDatacenterCheck {
         is("content still on the disks", sum, kept);
         is("door closed by itself", open(l, DOOR), false);
         is("laser cut: redstone, siren and console alert", lit(l, LASER.west(2)) + " " + lit(l, LASER.offset(3, 0, 1)) + " " + al.stream().anyMatch(s -> s.startsWith("2Intruder: Thief")), "true true true");
+        is("face reader: signal for a known face", lit(l, FACE), true);
+        guest.discard();
         intruder.discard();
         l.explode(null, S.getX() + 0.5, S.getY() + 1, S.getZ() + 3.5, 8, net.minecraft.world.level.Level.ExplosionInteraction.TNT);
         is("armor survives a blast", UraniumReactor.path(l.getBlockState(S)) + " " + UraniumReactor.path(l.getBlockState(VAULT)) + " " + UraniumReactor.path(l.getBlockState(DOOR)), "armored_wall armored_door badge_door");

@@ -42,7 +42,7 @@
     "specialInformation": {
       "fixedValue": [
         "Only its owner can break it, and explosions do not.",
-        "Opens with a badge reader or a keypad of its owner within 4 blocks. Deaf to redstone."
+        "Opens with a badge, face or code reader of its owner within 4 blocks. Deaf to redstone."
       ]
     },
     "hardness": 3.5,

@@ -865,7 +865,8 @@ public final class UraniumTechTree {
             bonus("sec_camera", "security_camera", "Security camera", "Put it on a wall and watch its picture on an operations console.", 0, 65, MACHINE, SYS_RADIUM, "dc_console");
             bonus("sec_wall", "armored_wall", "Armored wall", "Only the player who placed it can break it. Explosions do nothing to it.", 1, 65, MATIERE, SYS_RADIUM, "dc_panel");
             bonus("sec_glass", "armored_glass", "Armored glass", "The same, to see through.", 2, 65, MATIERE, SYS_RADIUM, "sec_wall");
-            bonus("sec_vault", "armored_door", "Armored door", "Deaf to redstone: only the badge readers and keypads of its owner, within 4 blocks, open it.", 3, 65, MACHINE, SYS_RADIUM, "sec_wall", "sec_reader");
+            bonus("sec_face", "face_reader", "Face reader", "Opens to the people it knows, just by looking at it. A face cannot be stolen like a badge or a code.", 4, 65, MACHINE, SYS_RADIUM, "sec_reader");
+            bonus("sec_vault", "armored_door", "Armored door", "Deaf to redstone: only the badge, face and code readers of its owner, within 4 blocks, open it.", 3, 65, MACHINE, SYS_RADIUM, "sec_wall", "sec_reader");
             bonus("fd_glowfin", "raw_glowfin", "Raw glowfin", "Schools of them swim in the oceans. Night vision, 15 seconds.", 0, 11, MATIERE, SYS_METALS, "start");
             bonus("fd_grilled", "grilled_glowfin", "Grilled glowfin", "Night vision, 2 minutes.", 1, 11, MATIERE, SYS_METALS, "fd_glowfin");
             bonus("fd_claw", "crawler_claw", "Brine crawler claw", "From the crabs of the ocean floor. Raw, it slows you.", 0, 12, MATIERE, SYS_METALS, "start");
@@ -1220,6 +1221,7 @@ public final class UraniumTechTree {
 
     static final class RecipeIndex {
         static final String[] RECIPE_FILES = {
+                "face_reader_recipe",
                 "armored_door_recipe", "badge_reader_recipe", "keypad_recipe", "laser_emitter_recipe", "security_siren_recipe", "security_camera_recipe", "armored_wall_recipe", "armored_glass_recipe",
                 "raised_floor_recipe", "perforated_tile_recipe", "cable_tray_recipe", "containment_panel_recipe", "containment_roof_recipe", "badge_door_recipe", "raid_controller_recipe", "compression_module_recipe", "switch_module_recipe", "ups_module_recipe", "tape_cartridge_recipe", "site_link_key_recipe", "access_badge_recipe", "disk_repair_kit_recipe",
                 "thorium_mainboard_recipe", "uranium_mainboard_recipe", "radium_mainboard_recipe", "polonium_mainboard_recipe", "plutonium_mainboard_recipe", "thorium_cpu_recipe", "uranium_cpu_recipe", "radium_cpu_recipe", "polonium_cpu_recipe", "plutonium_cpu_recipe", "thorium_cooler_recipe", "uranium_cooler_recipe", "radium_cooler_recipe", "polonium_cooler_recipe", "plutonium_cooler_recipe", "thorium_ram_recipe", "uranium_ram_recipe", "radium_ram_recipe", "polonium_ram_recipe", "plutonium_ram_recipe", "thorium_gpu_recipe", "uranium_gpu_recipe", "radium_gpu_recipe", "polonium_gpu_recipe", "plutonium_gpu_recipe", "thorium_ssd_recipe", "uranium_ssd_recipe", "radium_ssd_recipe", "polonium_ssd_recipe", "plutonium_ssd_recipe", "thorium_psu_recipe", "uranium_psu_recipe", "radium_psu_recipe", "polonium_psu_recipe", "plutonium_psu_recipe", "pc_bench_recipe", "pc_case_recipe", "pc_monitor_recipe", "video_cable_recipe",

@@ -215,6 +215,7 @@
     "uranium:corium_crust",
     "uranium:security_camera",
     "uranium:waterpump",
-    "uranium:reprocessingplant"
+    "uranium:reprocessingplant",
+    "uranium:face_reader"
   ]
 }

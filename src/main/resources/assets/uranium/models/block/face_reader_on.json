@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/face_reader",
+  "textures": {
+    "0": "uranium:block/face_reader_on",
+    "all": "uranium:block/face_reader_on",
+    "particle": "uranium:block/face_reader_on"
+  }
+}

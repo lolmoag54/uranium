@@ -253,6 +253,7 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> FUSION_CASING;
 	public static final DeferredBlock<Block> LOW_VOLTAGE_CABLE;
 	public static final DeferredBlock<Block> CORE_STABILIZER;
+	public static final DeferredBlock<Block> FACE_READER;
 	static {
 		ARMORED_GLASS = register("armored_glass", ArmoredGlassBlock::new);
 		ARMORED_WALL = register("armored_wall", ArmoredWallBlock::new);
@@ -491,6 +492,7 @@ public class UraniumModBlocks {
 		FUSION_CASING = register("fusion_casing", FusionCasingBlock::new);
 		LOW_VOLTAGE_CABLE = register("low_voltage_cable", LowVoltageCableBlock::new);
 		CORE_STABILIZER = register("core_stabilizer", CoreStabilizerBlock::new);
+		FACE_READER = register("face_reader", FaceReaderBlock::new);
 	}
 
 	// Start of user code block custom blocks

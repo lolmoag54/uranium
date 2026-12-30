@@ -75,8 +75,8 @@ import static net.mcreator.uranium.UraniumReactor.sound;
 public final class UraniumSecurity {
     private UraniumSecurity() {}
 
-    static final String DOOR = "badge_door", READER = "badge_reader", KEYPAD = "keypad", LASER = "laser_emitter", SIREN = "security_siren", CAMERA = "security_camera", VAULT = "armored_door";
-    static final Set<String> OWNED = Set.of(DOOR, READER, KEYPAD, LASER, SIREN, CAMERA, VAULT, "armored_wall", "armored_glass");
+    static final String DOOR = "badge_door", READER = "badge_reader", KEYPAD = "keypad", LASER = "laser_emitter", SIREN = "security_siren", FACE = "face_reader", CAMERA = "security_camera", VAULT = "armored_door";
+    static final Set<String> OWNED = Set.of(DOOR, READER, KEYPAD, FACE, LASER, SIREN, CAMERA, VAULT, "armored_wall", "armored_glass");
     static final int OPEN_TIME = 60, SPAN = 8, SIGHT = 64, SIREN_REACH = 24, REACH = 4, SIREN_TIME = 200, TRIES = 3, LOCKOUT = 600;
 
     // ================================================================== registre : proprietaire « o », son nom « n », badges « b », code « c », bloc « t »
@@ -157,7 +157,7 @@ public final class UraniumSecurity {
 
         @Override
         protected void onPlace(BlockState s, Level l, BlockPos p, BlockState old, boolean moved) {
-            if (!old.is(this) && path(s).equals(LASER)) l.scheduleTick(p, this, 4);
+            if (!old.is(this) && (path(s).equals(LASER) || path(s).equals(FACE))) l.scheduleTick(p, this, 4);
             if (!old.is(this) && path(s).equals(SIREN)) l.scheduleTick(p, this, 2);
         }
 
@@ -170,6 +170,7 @@ public final class UraniumSecurity {
         protected void tick(BlockState s, ServerLevel l, BlockPos p, RandomSource r) {
             switch (path(s)) {
                 case LASER -> { scan(l, p, s); l.scheduleTick(p, this, 4); }
+                case FACE -> { look(l, p, s); l.scheduleTick(p, this, 4); }
                 case SIREN -> {
                     boolean on = l.hasNeighborSignal(p) || UNTIL.getOrDefault(spot(l, p), 0L) > l.getGameTime();
                     if (on != s.getValue(LIT)) lit(l, p, on);
@@ -214,7 +215,7 @@ public final class UraniumSecurity {
         for (BlockPos d : near(l, p, VAULT, REACH)) {
             String o = card(l, d).getStringOr("o", "");
             boolean open = false;
-            for (String k : List.of(READER, KEYPAD)) for (BlockPos q : near(l, d, k, REACH)) open |= l.getBlockState(q).getValue(Panel.LIT) && card(l, q).getStringOr("o", "").equals(o);
+            for (String k : List.of(READER, KEYPAD, FACE)) for (BlockPos q : near(l, d, k, REACH)) open |= l.getBlockState(q).getValue(Panel.LIT) && card(l, q).getStringOr("o", "").equals(o);
             BlockState s = l.getBlockState(d);
             if (s.getBlock() instanceof Door b) b.setOpen(null, l, s, d, open);
         }
@@ -266,6 +267,39 @@ public final class UraniumSecurity {
         UraniumBosses.fx(l, UraniumBosses.BEAM, a, v.x, v.y, v.z, 6 << 8 | 6, alarm ? 0xFF2010 : 0xFF6A4D);
         for (Player t : l.getEntitiesOfClass(Player.class, new AABB(a, a.add(v)).inflate(0.05), t -> !t.isSpectator()))
             if (!knows(l, p, t.getUUID().toString()) || !knows(l, q, t.getUUID().toString())) { breach(l, p, q, t); return; }
+    }
+
+    // ------------------------------------------------------------------ lecteur de visage
+    /** Dernier refus : un appareil ne sonne pas quatre fois par seconde devant un inconnu. */
+    private static final Map<Spot, Long> REFUSED = new HashMap<>();
+
+    /** Vrai si ce joueur presente son visage : devant l'appareil, a moins de 2,5 blocs, les yeux dessus, et rien entre les deux. */
+    static boolean facing(ServerLevel l, BlockPos p, BlockState s, Player who) {
+        Direction d = s.getValue(Panel.FACING);
+        Vec3 lens = Vec3.atCenterOf(p).add(d.getStepX() * -0.3, 0, d.getStepZ() * -0.3), v = lens.subtract(who.getEyePosition());
+        return v.length() < 2.8 && v.x * d.getStepX() + v.z * d.getStepZ() < -0.2 && who.getLookAngle().dot(v.normalize()) > 0.94
+                && l.clip(new net.minecraft.world.level.ClipContext(who.getEyePosition(), lens, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, who)).getBlockPos().equals(p);
+    }
+
+    private static void look(ServerLevel l, BlockPos p, BlockState s) {
+        long now = l.getGameTime();
+        boolean lit = s.getValue(Panel.LIT);
+        if (lit && UNTIL.getOrDefault(spot(l, p), 0L) <= now) { UNTIL.remove(spot(l, p)); lit(l, p, false); lit = false; }
+        Player stranger = null;
+        for (Player t : l.getEntitiesOfClass(Player.class, new AABB(p).inflate(3), t -> !t.isSpectator() && t.isAlive())) {
+            if (!facing(l, p, s, t)) continue;
+            if (!knows(l, p, t.getUUID().toString())) { stranger = t; continue; }
+            UNTIL.put(spot(l, p), now + OPEN_TIME);
+            if (lit) return;
+            beep(l, p, true);
+            lit(l, p, true);
+            if (t instanceof ServerPlayer sp) say(sp, "Welcome, " + t.getGameProfile().name() + ".", ChatFormatting.GREEN);
+            return;
+        }
+        if (stranger == null || lit || now - REFUSED.getOrDefault(spot(l, p), -100L) < 40) return;
+        REFUSED.put(spot(l, p), now);
+        beep(l, p, false);
+        if (stranger instanceof ServerPlayer sp) say(sp, "Face not recognized.", ChatFormatting.RED);
     }
 
     static void breach(ServerLevel l, BlockPos p, BlockPos q, Player who) {
@@ -340,7 +374,7 @@ public final class UraniumSecurity {
         ServerLevel l = p.level();
         BlockState s = l.getBlockState(pos);
         if (!(s.getBlock() instanceof Panel) && !(s.getBlock() instanceof DoorBlock)) return;
-        if (badge != null && sneak && (id.equals(DOOR) || id.equals(READER) || id.equals(LASER))) { enroll(p, pos, id, badge); return; }
+        if (badge != null && sneak && (id.equals(DOOR) || id.equals(READER) || id.equals(LASER) || id.equals(FACE))) { enroll(p, pos, id, badge); return; }
         switch (id) {
             case DOOR, READER -> {
                 if (badge == null) { say(p, "Right-click with an access badge in your hand.", ChatFormatting.GOLD); beep(l, pos, false); return; }
@@ -363,13 +397,14 @@ public final class UraniumSecurity {
                 PacketDistributor.sendToPlayer(p, new Pad(pos.asLong(), set));
             }
             case LASER -> { BlockPos q = mate(l, pos, s.getValue(Panel.FACING)); say(p, q == null ? "No beam: put another emitter in front, facing this one, " + SPAN + " blocks apart at most." : "Beam to " + q.toShortString() + ". Sneak and right-click with a badge to let its owner through.", q == null ? ChatFormatting.GOLD : ChatFormatting.GREEN); }
+            case FACE -> say(p, "Stand in front and look at it. Its owner sneaks and right-clicks with a badge to add or remove that person.", ChatFormatting.GREEN);
             case SIREN -> {
                 if (!owns(l, pos, p)) { say(p, "Only the owner silences it.", ChatFormatting.RED); return; }
                 UNTIL.remove(spot(l, pos));
                 say(p, l.hasNeighborSignal(pos) ? "Still powered by redstone." : "Siren silent. It sounds with redstone, or when a laser within " + SIREN_REACH + " blocks is crossed.", ChatFormatting.GREEN);
                 if (!l.hasNeighborSignal(pos)) lit(l, pos, false);
             }
-            case VAULT -> say(p, "Opens with a badge reader or a keypad of its owner, " + REACH + " blocks away at most. Deaf to redstone.", ChatFormatting.GOLD);
+            case VAULT -> say(p, "Opens with a badge, face or code reader of its owner, " + REACH + " blocks away at most. Deaf to redstone.", ChatFormatting.GOLD);
             default -> say(p, "Watch it from an operations console within " + SIGHT + " blocks, in its CAMERAS tab.", ChatFormatting.GREEN);
         }
     }
@@ -469,5 +504,5 @@ public final class UraniumSecurity {
     }
 
     @SubscribeEvent
-    public static void stopped(ServerStoppedEvent e) { UNTIL.clear(); BREACHES.clear(); SETTING.clear(); WRONG.clear(); }
+    public static void stopped(ServerStoppedEvent e) { UNTIL.clear(); BREACHES.clear(); SETTING.clear(); WRONG.clear(); REFUSED.clear(); }
 }
