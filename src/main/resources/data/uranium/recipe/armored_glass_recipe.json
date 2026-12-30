@@ -2,13 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "PGP",
-    "GPG",
-    "PGP"
+    "aba",
+    "bab",
+    "aba"
   ],
   "key": {
-    "P": "uranium:steel_plate",
-    "G": "minecraft:glass"
+    "a": "uranium:steel_plate",
+    "b": "minecraft:glass"
   },
   "result": {
     "id": "uranium:armored_glass",

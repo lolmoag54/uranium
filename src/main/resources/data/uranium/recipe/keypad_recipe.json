@@ -2,15 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "PbP",
+    "aba",
     "bcb",
-    "PRP"
+    "ada"
   ],
   "key": {
-    "P": "uranium:steel_plate",
+    "a": "uranium:steel_plate",
     "b": "minecraft:stone_button",
     "c": "uranium:circuit_board",
-    "R": "minecraft:redstone"
+    "d": "minecraft:redstone"
   },
   "result": {
     "id": "uranium:keypad",

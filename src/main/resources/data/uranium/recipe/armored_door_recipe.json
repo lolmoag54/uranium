@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "PP ",
-    "BM ",
-    "PP "
+    "aa",
+    "bc",
+    "aa"
   ],
   "key": {
-    "P": "uranium:steel_plate",
-    "B": "uranium:reinforcedconcrete",
-    "M": "uranium:electric_motor"
+    "a": "uranium:steel_plate",
+    "b": "uranium:reinforcedconcrete",
+    "c": "uranium:electric_motor"
   },
   "result": {
     "id": "uranium:armored_door",

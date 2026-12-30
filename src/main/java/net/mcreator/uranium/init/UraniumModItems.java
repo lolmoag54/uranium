@@ -26,6 +26,7 @@ import java.util.function.Function;
 @EventBusSubscriber
 public class UraniumModItems {
 	public static final DeferredRegister.Items REGISTRY = DeferredRegister.createItems(UraniumMod.MODID);
+	public static final DeferredItem<Item> FACE_READER;
 	public static final DeferredItem<Item> ARMORED_GLASS;
 	public static final DeferredItem<Item> ARMORED_WALL;
 	public static final DeferredItem<Item> ARMORED_DOOR;
@@ -697,8 +698,8 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> VEHICLE_WHEEL;
 	public static final DeferredItem<Item> BOILED_CLAW;
 	public static final DeferredItem<Item> LEAD_BADGER;
-	public static final DeferredItem<Item> FACE_READER;
 	static {
+		FACE_READER = register("face_reader", FaceReaderBlock.Item::new);
 		ARMORED_GLASS = register("armored_glass", ArmoredGlassBlock.Item::new);
 		ARMORED_WALL = register("armored_wall", ArmoredWallBlock.Item::new);
 		ARMORED_DOOR = register("armored_door", ArmoredDoorBlock.Item::new);
@@ -1370,7 +1371,6 @@ public class UraniumModItems {
 		VEHICLE_WHEEL = register("vehicle_wheel", VehicleWheelItem::new);
 		BOILED_CLAW = register("boiled_claw", BoiledClawItem::new);
 		LEAD_BADGER = register("lead_badger", LeadBadgerItem::new);
-		FACE_READER = register("face_reader", FaceReaderBlock.Item::new);
 	}
 
 	// Start of user code block custom items

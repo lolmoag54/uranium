@@ -2,16 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "PGP",
-    "RXR",
-    "PqP"
+    "aba",
+    "cdc",
+    "aea"
   ],
   "key": {
-    "P": "uranium:steel_plate",
-    "G": "minecraft:glass",
-    "R": "minecraft:redstone",
-    "X": "uranium:prossesor",
-    "q": "uranium:capacitor"
+    "a": "uranium:steel_plate",
+    "b": "minecraft:glass",
+    "c": "minecraft:redstone",
+    "d": "uranium:prossesor",
+    "e": "uranium:capacitor"
   },
   "result": {
     "id": "uranium:laser_emitter",

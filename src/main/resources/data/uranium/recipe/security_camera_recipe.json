@@ -2,16 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "PPP",
-    "GXc",
-    " MP"
+    "aaa",
+    "bcd",
+    " ea"
   ],
   "key": {
-    "P": "uranium:steel_plate",
-    "G": "minecraft:glass",
-    "X": "uranium:prossesor",
-    "c": "uranium:circuit_board",
-    "M": "uranium:electric_motor"
+    "a": "uranium:steel_plate",
+    "b": "minecraft:glass",
+    "c": "uranium:prossesor",
+    "d": "uranium:circuit_board",
+    "e": "uranium:electric_motor"
   },
   "result": {
     "id": "uranium:security_camera",

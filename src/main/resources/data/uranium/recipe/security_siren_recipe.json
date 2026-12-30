@@ -2,15 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "PRP",
-    "PNP",
-    "PcP"
+    "aba",
+    "aca",
+    "ada"
   ],
   "key": {
-    "P": "uranium:steel_plate",
-    "R": "minecraft:redstone",
-    "N": "uranium:copper_coil",
-    "c": "uranium:circuit_board"
+    "a": "uranium:steel_plate",
+    "b": "minecraft:redstone",
+    "c": "uranium:copper_coil",
+    "d": "uranium:circuit_board"
   },
   "result": {
     "id": "uranium:security_siren",

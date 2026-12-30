@@ -137,6 +137,7 @@
     "uranium:coolantpipel",
     "uranium:coolantpipei",
     "uranium:relay_mast",
+    "uranium:face_reader",
     "uranium:coolantpipee",
     "uranium:coolantpipef",
     "uranium:centrifuge",
@@ -215,7 +216,6 @@
     "uranium:corium_crust",
     "uranium:security_camera",
     "uranium:waterpump",
-    "uranium:reprocessingplant",
-    "uranium:face_reader"
+    "uranium:reprocessingplant"
   ]
 }

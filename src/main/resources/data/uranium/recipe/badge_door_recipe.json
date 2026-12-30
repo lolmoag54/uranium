@@ -2,15 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "PG ",
-    "cM ",
-    "PP "
+    "ab",
+    "cd",
+    "aa"
   ],
   "key": {
-    "P": "uranium:steel_plate",
-    "G": "minecraft:glass",
+    "a": "uranium:steel_plate",
+    "b": "minecraft:glass",
     "c": "uranium:circuit_board",
-    "M": "uranium:electric_motor"
+    "d": "uranium:electric_motor"
   },
   "result": {
     "id": "uranium:badge_door",

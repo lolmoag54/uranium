@@ -2,16 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "PgP",
-    "pcp",
-    "PRP"
+    "aba",
+    "cdc",
+    "aea"
   ],
   "key": {
-    "P": "uranium:steel_plate",
-    "g": "minecraft:glass_pane",
-    "p": "uranium:plasticsheet",
-    "c": "uranium:circuit_board",
-    "R": "minecraft:redstone"
+    "a": "uranium:steel_plate",
+    "b": "minecraft:glass_pane",
+    "c": "uranium:plasticsheet",
+    "d": "uranium:circuit_board",
+    "e": "minecraft:redstone"
   },
   "result": {
     "id": "uranium:badge_reader",

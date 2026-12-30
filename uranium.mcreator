@@ -8,6 +8,7 @@
       "registry_name": "face_reader_recipe",
       "metadata": {
         "files": [
+          "src/main/resources/data/uranium/advancement/recipes/face_reader_recipe.json",
           "src/main/resources/data/uranium/recipe/face_reader_recipe.json"
         ]
       },
@@ -78,6 +79,7 @@
       "registry_name": "armored_glass_recipe",
       "metadata": {
         "files": [
+          "src/main/resources/data/uranium/advancement/recipes/armored_glass_recipe.json",
           "src/main/resources/data/uranium/recipe/armored_glass_recipe.json"
         ]
       },
@@ -91,7 +93,8 @@
       "registry_name": "armored_wall_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/recipe/armored_wall_recipe.json"
+          "src/main/resources/data/uranium/recipe/armored_wall_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/armored_wall_recipe.json"
         ]
       },
       "path": "~/computing/security"
@@ -104,6 +107,7 @@
       "registry_name": "security_camera_recipe",
       "metadata": {
         "files": [
+          "src/main/resources/data/uranium/advancement/recipes/security_camera_recipe.json",
           "src/main/resources/data/uranium/recipe/security_camera_recipe.json"
         ]
       },
@@ -117,7 +121,8 @@
       "registry_name": "security_siren_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/recipe/security_siren_recipe.json"
+          "src/main/resources/data/uranium/recipe/security_siren_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/security_siren_recipe.json"
         ]
       },
       "path": "~/computing/security"
@@ -130,7 +135,8 @@
       "registry_name": "laser_emitter_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/recipe/laser_emitter_recipe.json"
+          "src/main/resources/data/uranium/recipe/laser_emitter_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/laser_emitter_recipe.json"
         ]
       },
       "path": "~/computing/security"
@@ -143,7 +149,8 @@
       "registry_name": "keypad_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/recipe/keypad_recipe.json"
+          "src/main/resources/data/uranium/recipe/keypad_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/keypad_recipe.json"
         ]
       },
       "path": "~/computing/security"
@@ -156,6 +163,7 @@
       "registry_name": "badge_reader_recipe",
       "metadata": {
         "files": [
+          "src/main/resources/data/uranium/advancement/recipes/badge_reader_recipe.json",
           "src/main/resources/data/uranium/recipe/badge_reader_recipe.json"
         ]
       },
@@ -169,6 +177,7 @@
       "registry_name": "armored_door_recipe",
       "metadata": {
         "files": [
+          "src/main/resources/data/uranium/advancement/recipes/armored_door_recipe.json",
           "src/main/resources/data/uranium/recipe/armored_door_recipe.json"
         ]
       },
@@ -371,7 +380,8 @@
       "registry_name": "disk_repair_kit_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/recipe/disk_repair_kit_recipe.json"
+          "src/main/resources/data/uranium/recipe/disk_repair_kit_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/disk_repair_kit_recipe.json"
         ]
       },
       "path": "~/computing/datacenter"
@@ -384,7 +394,8 @@
       "registry_name": "access_badge_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/recipe/access_badge_recipe.json"
+          "src/main/resources/data/uranium/recipe/access_badge_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/access_badge_recipe.json"
         ]
       },
       "path": "~/computing/datacenter"
@@ -397,7 +408,8 @@
       "registry_name": "site_link_key_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/recipe/site_link_key_recipe.json"
+          "src/main/resources/data/uranium/recipe/site_link_key_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/site_link_key_recipe.json"
         ]
       },
       "path": "~/computing/datacenter"
@@ -410,6 +422,7 @@
       "registry_name": "tape_cartridge_recipe",
       "metadata": {
         "files": [
+          "src/main/resources/data/uranium/advancement/recipes/tape_cartridge_recipe.json",
           "src/main/resources/data/uranium/recipe/tape_cartridge_recipe.json"
         ]
       },
@@ -423,7 +436,8 @@
       "registry_name": "ups_module_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/recipe/ups_module_recipe.json"
+          "src/main/resources/data/uranium/recipe/ups_module_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/ups_module_recipe.json"
         ]
       },
       "path": "~/computing/datacenter"
@@ -436,6 +450,7 @@
       "registry_name": "switch_module_recipe",
       "metadata": {
         "files": [
+          "src/main/resources/data/uranium/advancement/recipes/switch_module_recipe.json",
           "src/main/resources/data/uranium/recipe/switch_module_recipe.json"
         ]
       },
@@ -449,6 +464,7 @@
       "registry_name": "compression_module_recipe",
       "metadata": {
         "files": [
+          "src/main/resources/data/uranium/advancement/recipes/compression_module_recipe.json",
           "src/main/resources/data/uranium/recipe/compression_module_recipe.json"
         ]
       },
@@ -462,6 +478,7 @@
       "registry_name": "raid_controller_recipe",
       "metadata": {
         "files": [
+          "src/main/resources/data/uranium/advancement/recipes/raid_controller_recipe.json",
           "src/main/resources/data/uranium/recipe/raid_controller_recipe.json"
         ]
       },
@@ -475,6 +492,7 @@
       "registry_name": "badge_door_recipe",
       "metadata": {
         "files": [
+          "src/main/resources/data/uranium/advancement/recipes/badge_door_recipe.json",
           "src/main/resources/data/uranium/recipe/badge_door_recipe.json"
         ]
       },
@@ -488,7 +506,8 @@
       "registry_name": "containment_roof_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/recipe/containment_roof_recipe.json"
+          "src/main/resources/data/uranium/recipe/containment_roof_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/containment_roof_recipe.json"
         ]
       },
       "path": "~/computing/datacenter"
@@ -501,6 +520,7 @@
       "registry_name": "containment_panel_recipe",
       "metadata": {
         "files": [
+          "src/main/resources/data/uranium/advancement/recipes/containment_panel_recipe.json",
           "src/main/resources/data/uranium/recipe/containment_panel_recipe.json"
         ]
       },
@@ -514,7 +534,8 @@
       "registry_name": "cable_tray_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/uranium/recipe/cable_tray_recipe.json"
+          "src/main/resources/data/uranium/recipe/cable_tray_recipe.json",
+          "src/main/resources/data/uranium/advancement/recipes/cable_tray_recipe.json"
         ]
       },
       "path": "~/computing/datacenter"
@@ -527,6 +548,7 @@
       "registry_name": "perforated_tile_recipe",
       "metadata": {
         "files": [
+          "src/main/resources/data/uranium/advancement/recipes/perforated_tile_recipe.json",
           "src/main/resources/data/uranium/recipe/perforated_tile_recipe.json"
         ]
       },
@@ -540,6 +562,7 @@
       "registry_name": "raised_floor_recipe",
       "metadata": {
         "files": [
+          "src/main/resources/data/uranium/advancement/recipes/raised_floor_recipe.json",
           "src/main/resources/data/uranium/recipe/raised_floor_recipe.json"
         ]
       },
@@ -568,9 +591,9 @@
       "registry_name": "access_badge",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/access_badge.json",
           "src/main/java/net/mcreator/uranium/item/AccessBadgeItem.java",
-          "src/main/resources/assets/uranium/models/item/access_badge.json"
+          "src/main/resources/assets/uranium/models/item/access_badge.json",
+          "src/main/resources/assets/uranium/items/access_badge.json"
         ]
       },
       "path": "~/computing/datacenter"
@@ -584,8 +607,8 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/items/site_link_key.json",
-          "src/main/java/net/mcreator/uranium/item/SiteLinkKeyItem.java",
-          "src/main/resources/assets/uranium/models/item/site_link_key.json"
+          "src/main/resources/assets/uranium/models/item/site_link_key.json",
+          "src/main/java/net/mcreator/uranium/item/SiteLinkKeyItem.java"
         ]
       },
       "path": "~/computing/datacenter"
@@ -598,8 +621,8 @@
       "registry_name": "tape_cartridge",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/tape_cartridge.json",
           "src/main/java/net/mcreator/uranium/item/TapeCartridgeItem.java",
+          "src/main/resources/assets/uranium/items/tape_cartridge.json",
           "src/main/resources/assets/uranium/models/item/tape_cartridge.json"
         ]
       },
@@ -613,8 +636,8 @@
       "registry_name": "ups_module",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/ups_module.json",
           "src/main/java/net/mcreator/uranium/item/UpsModuleItem.java",
+          "src/main/resources/assets/uranium/items/ups_module.json",
           "src/main/resources/assets/uranium/models/item/ups_module.json"
         ]
       },
@@ -628,8 +651,8 @@
       "registry_name": "switch_module",
       "metadata": {
         "files": [
-          "src/main/resources/assets/uranium/items/switch_module.json",
           "src/main/java/net/mcreator/uranium/item/SwitchModuleItem.java",
+          "src/main/resources/assets/uranium/items/switch_module.json",
           "src/main/resources/assets/uranium/models/item/switch_module.json"
         ]
       },
@@ -659,8 +682,8 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/uranium/items/raid_controller.json",
-          "src/main/java/net/mcreator/uranium/item/RaidControllerItem.java",
-          "src/main/resources/assets/uranium/models/item/raid_controller.json"
+          "src/main/resources/assets/uranium/models/item/raid_controller.json",
+          "src/main/java/net/mcreator/uranium/item/RaidControllerItem.java"
         ]
       },
       "path": "~/computing/datacenter"
@@ -745,12 +768,12 @@
       "registry_name": "perforated_tile",
       "metadata": {
         "files": [
-          "src/main/java/net/mcreator/uranium/block/PerforatedTileBlock.java",
-          "src/main/resources/assets/uranium/blockstates/perforated_tile.json",
-          "src/main/resources/data/uranium/loot_table/blocks/perforated_tile.json",
           "src/main/resources/assets/uranium/items/perforated_tile.json",
+          "src/main/resources/assets/uranium/blockstates/perforated_tile.json",
           "src/main/resources/assets/uranium/models/item/perforated_tile.json",
-          "src/main/resources/assets/uranium/models/block/perforated_tile.json"
+          "src/main/resources/assets/uranium/models/block/perforated_tile.json",
+          "src/main/java/net/mcreator/uranium/block/PerforatedTileBlock.java",
+          "src/main/resources/data/uranium/loot_table/blocks/perforated_tile.json"
         ]
       },
       "path": "~/computing/datacenter"
@@ -28551,8 +28574,8 @@
       "~ThoriumoreDeepslate@CUSTOM:ThoriumoreDeepslate",
       "~RelayMast@CUSTOM:RelayMast",
       "~RelayBase@CUSTOM:RelayBase",
-      "~RaisedFloor@CUSTOM:RaisedFloor",
-      "~PerforatedTile@CUSTOM:PerforatedTile"
+      "~PerforatedTile@CUSTOM:PerforatedTile",
+      "~RaisedFloor@CUSTOM:RaisedFloor"
     ],
     "BLOCKS:minecraft:needs_iron_tool": [
       "~CoreStabilizer@CUSTOM:CoreStabilizer",
