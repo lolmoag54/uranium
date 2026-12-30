@@ -545,6 +545,7 @@ public final class UraniumStructures {
                     if (up) piece(ps, out, m, "core", s, 1, () -> { ps.translate(0, 0.42 + Math.sin(t * 0.1) * 0.05, 0); ps.mulPose(Axis.YP.rotationDegrees(spin * 4)); });
                     halo(ps, out, cam, up ? 0.42f : 0.3f, up ? 0x7DFF5A : 0x5AE8FF, 0.5f + 0.1f * Mth.sin(t * 0.15f));
                 } else if (s.id.equals(TURBINE)) { // 1,3 tour par seconde a plein regime : au-dela, les aubes semblent reculer
+                    ps.mulPose(Axis.YP.rotationDegrees(-90 * s.turn));
                     piece(ps, out, m, "shaft", s, 1, () -> ps.mulPose(Axis.ZP.rotationDegrees(spin * 14)));
                     piece(ps, out, m, "governor", s, 1, () -> { at(ps, 0, 14.4, -32); ps.mulPose(Axis.YP.rotationDegrees(spin * 9)); });
                 } else if (s.id.equals(FISSION)) {
