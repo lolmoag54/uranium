@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XWX",
+    "AcA",
+    "XWX"
+  ],
+  "key": {
+    "X": "uranium:thoriumingot",
+    "W": "uranium:copper_coil",
+    "A": "uranium:capacitor",
+    "c": "uranium:control_unit"
+  },
+  "result": {
+    "id": "uranium:thorium_colossus_core",
+    "count": 1
+  }
+}

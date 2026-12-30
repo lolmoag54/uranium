@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "Items.DRIED_KELP"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "",
+      "Items.DRIED_KELP",
+      "",
+      "",
+      "Items.DRIED_KELP",
+      "",
+      "Items.DRIED_KELP",
+      "Items.COPPER_INGOT",
+      "Items.DRIED_KELP"
+    ],
+    "recipeReturnStack": "CUSTOM:CopilotTopHat",
+    "name": "copilot_top_hat_recipe",
+    "namespace": "mod"
+  }
+}

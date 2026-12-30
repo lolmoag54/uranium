@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "VYV",
+    "X X",
+    "   "
+  ],
+  "key": {
+    "V": "minecraft:glass",
+    "Y": "minecraft:copper_ingot",
+    "X": "minecraft:leather"
+  },
+  "result": {
+    "id": "uranium:copilot_goggles",
+    "count": 1
+  }
+}

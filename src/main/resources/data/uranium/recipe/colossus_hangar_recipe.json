@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SHS",
+    "CMC",
+    "SHS"
+  ],
+  "key": {
+    "S": "uranium:steel_plate",
+    "H": "uranium:hydraulic_piston",
+    "C": "uranium:circuit_board",
+    "M": "uranium:electric_motor"
+  },
+  "result": {
+    "id": "uranium:colossus_hangar",
+    "count": 1
+  }
+}

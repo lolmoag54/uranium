@@ -2,7 +2,7 @@
 // Repere : x a droite, y en haut, z vers l'arriere (l'avant est vers -z), sol a y = 0, 16 unites = 1 bloc.
 const F = require('./facettes.js'), { Atlas, Mesh, coat, brushed, timber, grippy, shine, stripes } = F, { hex, mix, mul, clamp, h2, fbm, cells } = require('./art.js');
 
-// ------------------------------------------------------------------ matieres. 2 pixels par unite : 32 par bloc. « paint » et « paintd » (creux, bas de caisse) changent avec la peinture.
+// ------------------------------------------------------------------ matieres. 2 pixels par unite : 32 par bloc. Â« paint Â» et Â« paintd Â» (creux, bas de caisse) changent avec la peinture.
 /** Bruit qui se raccorde a lui-meme tous les n pas : le camouflage continue d'une case a l'autre. */
 const pn = (x, y, n, s) => { const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v), h = (p, q) => h2(((p % n) + n) % n, ((q % n) + n) % n, s); return (h(i, j) * (1 - a) + h(i + 1, j) * a) * (1 - b) + (h(i, j + 1) * (1 - a) + h(i + 1, j + 1) * a) * b; };
 const worn = (c, x, y, k, s, { bare = '#8f979c', dirt = '#5a4a34', wear = .08, mud = .3 } = {}) => { c = mul(c, .95 + .1 * Math.floor(h2(x, y, s) * 4) / 3); const w = pn(x / 4, y / 4, 32, s + 5) * .6 + h2(x >> 1, y >> 1, s + 6) * .4; if (w > (k === 3 ? .7 : .93) - wear) c = mix(c, hex(bare), k === 3 ? .55 : .35); if (pn(x / 8, y / 8, 16, s + 9) > 1 - mud) c = mix(c, hex(dirt), .22); return c; };
@@ -15,9 +15,11 @@ const SOLID = {
 const GLOW = { lamp: shine('#ffe9b0', '#fffdf0', 1), stop: shine('#d8261a', '#ff7a5a', 2), amber: shine('#ff9a1a', '#ffd070', 3), lime: shine('#6fd42a', '#f2ffc0', 4), cyan: shine('#3ab6ff', '#e6fbff', 5), melt: shine('#e0500c', '#ffe58a', 6), violet: shine('#7d3cff', '#f0dcff', 7), red: shine('#a81410', '#ff5a3a', 8) };
 const ATLAS = new Atlas(SOLID, GLOW);
 /** Peintures : [caisse, bas de caisse]. Les noms de kit (hazard, desert...) sont ceux des kits de peinture : un clic droit repeint le vehicule. */
-const PAINT = {
+const PAINT = { signal: [solid('#d2ac1c', 70, { bare: '#9b9a86', dirt: '#6a5a2c', mud: .24 }), solid('#69717f', 71)], deck: [solid('#3b46c4', 72, { mud: .1 }), solid('#8b8d90', 73, { mud: .35 })], // station de montage : jaune et gris acier, puis bleu des rambardes et beton
+  oxblood: [solid('#7c2b22', 68, { bare: '#b08a78', dirt: '#3a2420', wear: .06, mud: .22 }), solid('#3a3f45', 69, { bare: '#7c858c' }), solid('#cdc3a6', 70, { bare: '#8e8874', dirt: '#7a6a48', wear: .06, mud: .26 })], // Aurochs : sang de boeuf, graphite, ivoire
+  cherenkov: [solid('#2b4d72', 74, { bare: '#93a5b4', dirt: '#1f2a34', wear: .06, mud: .2 }), solid('#2c3238', 75, { bare: '#78838c' }), solid('#c6cdd0', 76, { bare: '#83898c', dirt: '#6b7072', wear: .05, mud: .22 })], // Strix : bleu nuit, graphite, plume pale
   olive: [solid('#5a6340', 1), solid('#434a31', 2)], sand: [solid('#a8926a', 21), solid('#806e4e', 22)], gray: [solid('#6b7177', 23), solid('#4c5157', 24)], naval: [solid('#7c8a94', 25), solid('#4a5761', 26)], night: [solid('#2e333a', 27, { bare: '#6d757d' }), solid('#1f2327', 28)], patina: [solid('#8a5a3a', 29, { bare: '#b98a5a', wear: .2, dirt: '#5a2e18', mud: .5 }), solid('#5a4636', 30, { wear: .16, mud: .5 })], ochre: [solid('#b5802e', 31), solid('#6e5a34', 32)], nato: [camo('#4c5a36', '#5c4630', '#23261f', 33), solid('#3d4630', 34)], taiga: [digital('#55603c', '#2c3324', '#8a8258', 35), solid('#3a4229', 36)],
-  desert: [camo('#b39c70', '#7d5f3e', '#6b7048', 40), solid('#8c7850', 41)], arctic: [camo('#d6dbde', '#a7b1b8', '#8c979f', 44, { dirt: '#8a8a80' }), solid('#99a3aa', 45)], cobalt: [camo('#4d6f95', '#2f4a6e', '#8fa5b8', 48), solid('#33495f', 49)], overgrown: [camo('#4a5a2e', '#6a3a5e', '#8a9a58', 52), solid('#363f26', 53)], corium: [digital('#26221f', '#4a2c1a', '#b0561c', 56, { bare: '#ff8a2a' }), solid('#191614', 57)], trinitite: [digital('#35604a', '#1f3a2e', '#7fbf98', 60), solid('#24382e', 61)], hazard: [(x, y, k) => worn(hex((x + y) % 64 < 32 ? '#d9a21c' : '#222427'), x, y, k, 64), solid('#3a3a36', 65)],
+  desert: [camo('#b39c70', '#7d5f3e', '#6b7048', 40), solid('#8c7850', 41)], copilot: [solid('#d6dbde', 44, { mud: .1 }), solid('#99a3aa', 45, { mud: .15 })], arctic: [camo('#d6dbde', '#a7b1b8', '#8c979f', 44, { dirt: '#8a8a80' }), solid('#99a3aa', 45)], cobalt: [camo('#4d6f95', '#2f4a6e', '#8fa5b8', 48), solid('#33495f', 49)], overgrown: [camo('#4a5a2e', '#6a3a5e', '#8a9a58', 52), solid('#363f26', 53)], corium: [digital('#26221f', '#4a2c1a', '#b0561c', 56, { bare: '#ff8a2a' }), solid('#191614', 57)], trinitite: [digital('#35604a', '#1f3a2e', '#7fbf98', 60), solid('#24382e', 61)], hazard: [(x, y, k) => worn(hex((x + y) % 64 < 32 ? '#d9a21c' : '#222427'), x, y, k, 64), solid('#3a3a36', 65)],
 };
 
 const LAMPS = ['lamp', 'stop', 'amber'];
@@ -26,7 +28,7 @@ class Rig extends Mesh {
   /** Nouvel os (et objet courant) : parent, pivot absolu. */
   bone(name, parent, at) { if (!this.bones[name]) this.bones[name] = { parent, at }; return this.on(name, this.bones[name].at); }
   hull() { return this.on('hull', [0, 0, 0]); }
-  /** Une lueur va d'elle-meme dans l'objet « glow_ » (ecrans, viseurs) ou « lamp_ » (phares, feux) du meme os. Chaque face garde le numero de sa forme (g). */
+  /** Une lueur va d'elle-meme dans l'objet Â« glow_ Â» (ecrans, viseurs) ou Â« lamp_ Â» (phares, feux) du meme os. Chaque face garde le numero de sa forme (g). */
   face(p, mat, edge) { const c = this.cur.replace(/^(glow|lamp)_/, ''), on = ATLAS.glow.includes(mat) ? (LAMPS.includes(mat) ? 'lamp_' : 'glow_') + c : c; this.cur = on; const l = this.m[on] ??= [], n = l.length; super.face(p, mat, edge); for (let i = n; i < l.length; i++) l[i].g = this.shape; this.cur = c; return this; }
   two(f) { for (const s of [1, -1]) f(s); return this; }
 }
@@ -64,7 +66,7 @@ const tracks = (g, { z0, z1, x, w, h, n, r, drive = 1, up = .62, rollers = 3 }) 
 const skirt = (g, { z0, z1, x, y0, y1, n, m = 'paint', t = 1, wavy }) => { const L = (z1 - z0) / n; for (let i = 0; i < n; i++) g.two(s => { const a = z0 + i * L + .3, b = z0 + (i + 1) * L - .3; g.prism([[a, y1], [b, y1], [b, y0 + (wavy ? 1.6 : 0)], [(a + b) / 2, y0], [a, y0 + (wavy ? 1.6 : 0)]], 'x', s > 0 ? x : -x - t, s > 0 ? x + t : -x, m, { b: .3 }); for (const z of [a + 1.2, b - 1.2]) g.cyl(s > 0 ? x + t - .05 : -x - t - .3, s > 0 ? x + t + .3 : -x - t + .05, .45, .45, 'steel', { axis: 'x', cx: z, cy: y1 - 1.2, n: 6 }); }); return g; };
 
 // ------------------------------------------------------------------ tourelles et armes
-/** Canon : le bout de l'os « gun ». brake : slot, double, ball, none. sleeve : manchon ; evac : evacuateur [z, longueur, rayon]. Note la bouche pour l'eclair du tir. */
+/** Canon : le bout de l'os Â« gun Â». brake : slot, double, ball, none. sleeve : manchon ; evac : evacuateur [z, longueur, rayon]. Note la bouche pour l'eclair du tir. */
 const cannon = (g, parent, at, { len, r = 1.7, brake = 'slot', evac, sleeve = 1, mantle, mat = 'paint', coax = 1, n = 12 }) => {
   g.bone('gun', parent, at); const [X, Y, Z] = at; if (mantle) { const [w, h, d] = mantle; g.prism([[-w, Y - h * .7], [w, Y - h * .7], [w, Y + h * .5], [w * .8, Y + h], [-w * .8, Y + h], [-w, Y + h * .5]], 'z', Z - d, Z + 1, mat, { b: .4 }).cyl(Z - d - 2.4, Z - d + .2, r * 1.5, r * 2, mat, { cx: X, cy: Y, n }); }
   const d = mantle ? mantle[2] : 0; g.cyl(Z - len, Z - d, r * .86, r, mat, { cx: X, cy: Y, n, ri: r * .55 }); if (sleeve) for (let k = 1; k < 4; k++) { const z = Z - d - (len - d) * k / 4.4; g.cyl(z, z + .9, r * 1.12, r * 1.12, 'paintd', { cx: X, cy: Y, n }); } if (evac) g.cyl(Z - evac[0] - evac[1], Z - evac[0], evac[2], evac[2], mat, { cx: X, cy: Y, n });

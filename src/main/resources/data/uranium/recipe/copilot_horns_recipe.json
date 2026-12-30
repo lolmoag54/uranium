@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "X X",
+    "XYX",
+    "   "
+  ],
+  "key": {
+    "X": "minecraft:bone",
+    "Y": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "uranium:copilot_horns",
+    "count": 1
+  }
+}

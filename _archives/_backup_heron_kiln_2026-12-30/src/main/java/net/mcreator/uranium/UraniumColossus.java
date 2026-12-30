@@ -1,0 +1,1257 @@
+package net.mcreator.uranium;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+
+import net.mcreator.uranium.client.MeshFile;
+import net.mcreator.uranium.init.UraniumModBlockEntities;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.CameraType;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.InterpolationHandler;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.player.Input;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.VehicleEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RenderHandEvent;
+import net.neoforged.neoforge.client.event.RenderLivingEvent;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
+
+import org.jspecify.annotations.Nullable;
+
+/**
+ * Colosses : robots geants a deux pilotes (demande de dolbe, 2026-12-30).
+ * Baie de montage (buste d'abord), liaison neuronale, hemispheres gauche et droit, trois vues, ameliorations par metal.
+ * Objets, maillages, recettes : tools/atelier/colosses.js, qui lit ici POWER, HEALTH et DRIVE pour les infobulles. Deuxieme cerveau en solo : UraniumCopilot.
+ * Les mesures des modeles sont en unites de maillage : 1 unite = 1/4 de bloc (SCALE).
+ */
+@EventBusSubscriber(modid = UraniumBosses.MODID)
+public final class UraniumColossus {
+    private UraniumColossus() {}
+
+    // aucun, thorium, uranium, radium, polonium, plutonium
+    static final float[] POWER = {1, 1.4f, 1.8f, 2.3f, 2.9f, 3.6f};
+    static final float[] HEALTH = {1, 1.25f, 1.55f, 1.9f, 2.3f, 2.8f};
+    static final float[] DRIVE = {1, 1.08f, 1.16f, 1.25f, 1.35f, 1.45f};
+    static final String[] METALS = {"", "thorium", "uranium", "radium", "polonium", "plutonium"}, GEAR = {"weapons", "armor", "core"};
+    static final int[] COLORS = {0x9AA4B0, UraniumVfx.THORIUM, UraniumVfx.URANIUM, UraniumVfx.RADIUM, UraniumVfx.POLONIUM, UraniumVfx.PLUTONIUM};
+
+    static final int TORSO = 1, HEAD = 2, LEFT_ARM = 4, RIGHT_ARM = 8, LEGS = 16, ALL = 31;
+    static final String[] PARTS = {"torso", "head", "left_arm", "right_arm", "legs"};
+    static final int SCALE = 4, DOCK = 9, FITTING = 90, WELD = 70, LINKED = 60;
+    static final String BAY = "colossus_bay";
+
+    /** health, speed, damage : facteurs ; w, h : boite en blocs ; floor, seat : plancher et avancee du cockpit ; leg : hanche ; torso, head, arm : hauteurs des pivots ; reach : ecart des epaules. */
+    enum Frame {
+        AUROCHS("Aurochs", 1.4f, 1, 1, 6.5f, 23.5f, 80.6f, 0, 48, 52, 79, 74, 18, 87),
+        HERON("Heron", 1, 1.3f, 1, 5.5f, 24.5f, 80.6f, 0, 50, 54, 79, 75, 14, 84),
+        KILN("Kiln", 1.15f, 1, 1.25f, 7.5f, 18, 50.4f, -6, 27, 31, 50, 49, 23, 63);
+
+        final String title, id;
+        final float health, speed, damage, w, h, floor, seat, leg, torso, head, arm, reach, gun;
+        Frame(String title, float health, float speed, float damage, float w, float h, float floor, float seat, float leg, float torso, float head, float arm, float reach, float gun) {
+            this.title = title; id = title.toLowerCase(Locale.ROOT);
+            this.health = health; this.speed = speed; this.damage = damage; this.w = w; this.h = h; this.floor = floor; this.seat = seat; this.leg = leg; this.torso = torso; this.head = head; this.arm = arm; this.reach = reach; this.gun = gun;
+        }
+        String mesh() { return "colossus_" + id; }
+        /** Longueur d'un cycle de marche (deux pas), en blocs : les pieds ne glissent pas. */
+        float cycle() { return 4 * leg / SCALE * 0.41f; }
+        ItemStack part(int bit) { return new ItemStack(UraniumBosses.item(id + "_" + PARTS[Integer.numberOfTrailingZeros(bit)])); }
+    }
+
+    static final Map<Frame, EntityType<Colossus>> TYPES = new HashMap<>();
+
+    static Identifier id(String p) { return Identifier.fromNamespaceAndPath(UraniumBosses.MODID, p); }
+
+    @SubscribeEvent
+    public static void register(RegisterEvent e) {
+        e.register(Registries.ENTITY_TYPE, h -> {
+            for (Frame f : Frame.values()) {
+                EntityType<Colossus> t = EntityType.Builder.<Colossus>of((type, level) -> new Colossus(type, level, f), MobCategory.MISC).noLootTable().fireImmune().sized(f.w, f.h).clientTrackingRange(16).updateInterval(1)
+                        .build(ResourceKey.create(Registries.ENTITY_TYPE, id(f.mesh())));
+                TYPES.put(f, t);
+                h.register(id(f.mesh()), t);
+            }
+        });
+    }
+
+    // ================================================================== commandes des pilotes
+    public record Act(int kind) implements CustomPacketPayload {
+        static final int LEFT = 0, RIGHT = 1, GUN = 2, SEAT = 3;
+        public static final Type<Act> TYPE = new Type<>(id("colossus_act"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Act> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Act::kind, Act::new);
+        @Override public Type<Act> type() { return TYPE; }
+    }
+
+    @SubscribeEvent
+    public static void payloads(RegisterPayloadHandlersEvent e) {
+        e.registrar("colossus1").playToServer(Act.TYPE, Act.CODEC, (m, c) -> c.enqueueWork(() -> { if (c.player() instanceof ServerPlayer p && p.getVehicle() instanceof Colossus v) v.act(p, m.kind); }));
+    }
+
+    static void say(Player p, String s, ChatFormatting c) { p.sendOverlayMessage(Component.literal(s).withStyle(c)); }
+
+    /** L'equipage est a l'abri : c'est le colosse qui prend le coup. */
+    @SubscribeEvent
+    public static void shelter(LivingIncomingDamageEvent e) {
+        DamageSource s = e.getSource();
+        if (!(e.getEntity().getVehicle() instanceof Colossus v) || s.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
+        e.setCanceled(true);
+        if (s.getEntity() != null && v.level() instanceof ServerLevel l) v.hurtServer(l, s, e.getAmount());
+    }
+
+    // ================================================================== baie de montage
+    static Vec3 dock(BlockPos bay, Direction facing) { return Vec3.atBottomCenterOf(bay.relative(facing.getOpposite(), DOCK)); }
+
+    static @Nullable Colossus docked(Level l, BlockPos bay, Direction facing) {
+        Vec3 d = dock(bay, facing);
+        List<Colossus> all = l.getEntitiesOfClass(Colossus.class, new AABB(d, d).inflate(1.5, 2, 1.5), v -> v.fit() != 0 || !v.complete());
+        return all.isEmpty() ? null : all.getFirst();
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void bay(PlayerInteractEvent.RightClickBlock e) {
+        BlockState s = e.getLevel().getBlockState(e.getPos());
+        if (e.isCanceled() || !UraniumReactor.path(s).equals(BAY)) return;
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.SUCCESS);
+        if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p) || !(e.getLevel() instanceof ServerLevel l)) return;
+        ItemStack held = p.getMainHandItem();
+        Direction facing = UraniumReactor.facing(s);
+        Colossus v = docked(l, e.getPos(), facing);
+        if (v != null) {
+            if (!v.fitPart(p, held)) say(p, v.missing(), ChatFormatting.YELLOW);
+            return;
+        }
+        for (Frame f : Frame.values()) {
+            if (!UraniumBosses.holds(held, f.id + "_torso")) continue;
+            Vec3 d = dock(e.getPos(), facing);
+            BlockPos blocked = obstacle(l, d);
+            if (blocked != null) { say(p, "The dock needs a clear area behind the console: block in the way at " + blocked.toShortString(), ChatFormatting.RED); return; }
+            Colossus c = new Colossus(TYPES.get(f), l, f);
+            c.snapTo(d.x, d.y, d.z, facing.toYRot(), 0);
+            c.bay = e.getPos();
+            l.addFreshEntity(c);
+            c.fitPart(p, held);
+            return;
+        }
+        boolean part = false;
+        for (Frame f : Frame.values()) for (String k : PARTS) part |= UraniumBosses.holds(held, f.id + "_" + k);
+        say(p, part ? "Fit the torso first: everything else hangs on it" : "Bring a colossus torso, then the head, both arms and the legs", ChatFormatting.YELLOW);
+    }
+
+    /** Premier bloc plein dans le volume de montage (15 x 26 x 9), ou null. */
+    private static @Nullable BlockPos obstacle(ServerLevel l, Vec3 d) {
+        BlockPos c = BlockPos.containing(d);
+        for (BlockPos q : BlockPos.betweenClosed(c.offset(-7, 0, -4), c.offset(7, 25, 4))) if (!l.getBlockState(q).getCollisionShape(l, q).isEmpty()) return q.immutable();
+        return null;
+    }
+
+    /** Ou se trouve une piece pendant sa pose, par rapport a sa place (unites : droite, haut, arriere). k : 0 au depart, 1 en place. Les gestes de la station (Client.Gantry) suivent ces memes etapes. */
+    static Vec3 offset(Frame f, int part, double k) {
+        return switch (part) {
+            case TORSO, HEAD -> { // la grue la prend devant la baie, la leve, recule, la descend
+                double low = part == TORSO ? 24 - f.leg : 27 - f.head, high = part == TORSO ? 8 : 10;
+                yield new Vec3(0, k < 0.5 ? low + (high - low) * ease((k - 0.14) / 0.26) : high * (1 - ease((k - 0.66) / 0.18)), -50 * (1 - ease((k - 0.38) / 0.28)));
+            }
+            case LEFT_ARM, RIGHT_ARM -> new Vec3((part == RIGHT_ARM ? 1 : -1) * (3 + 8 * ease((k - 0.34) / 0.1)) * (1 - ease((k - 0.7) / 0.15)), // chariot, palan qui leve, puis glisse vers l'epaule
+                (50 - f.arm) * (1 - ease((k - 0.36) / 0.3)), -48 * (1 - ease(k / 0.26)));
+            default -> new Vec3(0, 2.4 * (1 - ease((k - 0.78) / 0.1)), -48 + 34 * ease(k / 0.3) + 14 * ease((k - 0.46) / 0.3)); // chariots, puis les passerelles les poussent en place
+        };
+    }
+
+    static double ease(double k) { k = Mth.clamp(k, 0, 1); return k * k * (3 - 2 * k); }
+
+    // ================================================================== le colosse
+    public static final class Colossus extends VehicleEntity {
+        private static final EntityDataAccessor<Float> HP = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.FLOAT), STRIDE = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.FLOAT);
+        /** PARTS : pieces posees. FIT : piece en cours de pose. UP : armes + blindage * 8 + coeur * 64. LINK : 0 a LINKED. ACT : numero * 8 + geste. L, R : occupants. GUNS : canons prets (1 gauche, 2 droite). */
+        private static final EntityDataAccessor<Integer> PARTS_ = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT), FIT = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT),
+                UP = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT), LINK = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT), ACT = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT),
+                L = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT), R = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT), GUNS = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT);
+        static final int PUNCH_LEFT = 1, PUNCH_RIGHT = 2, SLAM = 3, PUNCH_TIME = 16, PUNCH_HIT = 7, SLAM_TIME = 30, SLAM_HIT = 14, TOGETHER = 6;
+
+        final Frame frame;
+        private final InterpolationHandler interpolation = new InterpolationHandler(this, 3);
+        @Nullable BlockPos bay;
+        /** Compteurs locaux : age du geste et de la pose, cotes serveur et client. */
+        int actTicks, fitTicks, seenAct, seenFit;
+        private int jumpKeys, jumpMask, jumpWait, lastHit = -1;
+        private double top = Double.NaN;
+        private final long[] gunAt = new long[2];
+        private @Nullable Entity lastBy;
+        // images : marche, flexion des jambes, tete
+        float stride, strideO, amp, ampO, bend, bendO;
+        private boolean aloft;
+
+        Colossus(EntityType<?> type, Level level, Frame f) {
+            super(type, level);
+            frame = f;
+            blocksBuilding = true;
+            entityData.set(HP, maxHealth());
+        }
+
+        @Override
+        protected void defineSynchedData(SynchedEntityData.Builder b) {
+            super.defineSynchedData(b);
+            b.define(HP, 1f).define(STRIDE, 0f).define(PARTS_, 0).define(FIT, 0).define(UP, 0).define(LINK, 0).define(ACT, 0).define(L, 0).define(R, 0).define(GUNS, 3);
+        }
+
+        @Override
+        protected void addAdditionalSaveData(ValueOutput o) {
+            o.putFloat("hp", health());
+            o.putInt("parts", parts() | fit());
+            o.putInt("up", entityData.get(UP));
+        }
+
+        @Override
+        protected void readAdditionalSaveData(ValueInput i) {
+            entityData.set(PARTS_, i.getIntOr("parts", ALL)); // sans donnees (/summon) : un colosse complet
+            entityData.set(UP, i.getIntOr("up", 0));
+            entityData.set(HP, Math.min(maxHealth(), i.getFloatOr("hp", maxHealth())));
+        }
+
+        int parts() { return entityData.get(PARTS_); }
+        int fit() { return entityData.get(FIT); }
+        boolean complete() { return parts() == ALL; }
+        int tier(int gear) { return Math.min(5, entityData.get(UP) >> gear * 3 & 7); }
+        int link() { return entityData.get(LINK); }
+        boolean linked() { return link() >= LINKED; }
+        boolean gunReady(boolean right) { return tier(0) > 0 && (entityData.get(GUNS) & (right ? 2 : 1)) != 0; }
+        float health() { return entityData.get(HP); }
+        float maxHealth() { return 800 * frame.health * HEALTH[tier(1)]; }
+        float power() { return POWER[tier(0)] * frame.damage; }
+        int act() { return entityData.get(ACT) & 7; }
+
+        @Override public Component getName() { return hasCustomName() ? super.getName() : Component.literal(frame.title + " Colossus"); }
+        @Override protected Item getDropItem() { return UraniumBosses.item(frame.id + "_torso"); }
+        @Override public ItemStack getPickResult() { return new ItemStack(getDropItem()); }
+        @Override public InterpolationHandler getInterpolation() { return interpolation; }
+        @Override public boolean isPickable() { return !isRemoved(); }
+        @Override public boolean isPushable() { return false; }
+        @Override public boolean canBeCollidedWith(@Nullable Entity e) { return e instanceof Colossus; } // on marche entre ses jambes
+        @Override public boolean dismountsUnderwater() { return false; }
+        @Override public boolean canUsePortal(boolean ignorePassenger) { return false; }
+        @Override public boolean shouldRiderSit() { return false; }
+        @Override public boolean causeFallDamage(double d, float m, DamageSource s) { return false; }
+        @Override public float maxUpStep() { return 3.1f; }
+        @Override public boolean shouldRenderAtSqrDistance(double d) { return d < 256 * 256; }
+
+        // -------------------------------------------------------------- sieges
+        /** Passager de l'hemisphere gauche ou droit. */
+        @Nullable Entity seat(boolean right) {
+            int id = entityData.get(right ? R : L);
+            Entity e = id == 0 ? null : level().getEntity(id);
+            return e != null && e.getVehicle() == this ? e : null;
+        }
+
+        /** Le joueur qui commande cet hemisphere : son occupant, ou l'autre pilote si c'est son copilote robot. */
+        private @Nullable ServerPlayer pilot(boolean right) {
+            Entity e = seat(right);
+            if (e instanceof ServerPlayer p) return p;
+            return e instanceof UraniumCopilot.Copilot c && c.awake() && seat(!right) instanceof ServerPlayer p ? p : null;
+        }
+
+        @Override protected boolean canAddPassenger(Entity e) { return complete() && fit() == 0 && getPassengers().size() < 2 && (e instanceof Player || e instanceof UraniumCopilot.Copilot); }
+
+        @Override
+        protected void addPassenger(Entity e) {
+            super.addPassenger(e);
+            if (level().isClientSide()) return;
+            if (e instanceof Player && seat(false) instanceof UraniumCopilot.Copilot c && seat(true) == null) { entityData.set(R, c.getId()); entityData.set(L, e.getId()); }
+            else entityData.set(seat(false) == null ? L : R, e.getId());
+        }
+
+        @Override
+        protected void removePassenger(Entity e) {
+            super.removePassenger(e);
+            if (level().isClientSide()) return;
+            if (entityData.get(L) == e.getId()) entityData.set(L, 0);
+            if (entityData.get(R) == e.getId()) entityData.set(R, 0);
+        }
+
+        /** Les pilotes sont debout sur le plancher de la tete ; a yaw 0 la droite du colosse est vers -x. */
+        @Override
+        protected Vec3 getPassengerAttachmentPoint(Entity e, EntityDimensions d, float scale) {
+            double side = entityData.get(R) == e.getId() ? 3 : -3;
+            return new Vec3(-side / SCALE, frame.floor / SCALE + e.getVehicleAttachmentPoint(this).y, -frame.seat / SCALE).yRot(-getYRot() * Mth.DEG_TO_RAD);
+        }
+
+        @Override
+        protected void positionRider(Entity e, Entity.MoveFunction f) {
+            super.positionRider(e, f);
+            if (e instanceof UraniumCopilot.Copilot c) { c.setYRot(getYRot()); c.setYBodyRot(getYRot()); c.setYHeadRot(getYRot()); }
+        }
+
+        @Override
+        public Vec3 getDismountLocationForPassenger(LivingEntity e) {
+            Vec3 d = UraniumBosses.dir(getYRot());
+            for (int k : new int[]{1, -1}) {
+                Vec3 at = position().add(d.scale(k * (frame.w / 2 + 1)));
+                for (int up = 0; up < 4; up++) if (level().noCollision(e, e.getDimensions(Pose.STANDING).makeBoundingBox(at.add(0, up, 0)))) return at.add(0, up, 0);
+            }
+            return position();
+        }
+
+        // -------------------------------------------------------------- mains nues, pieces, reparation
+        @Override
+        public InteractionResult interact(Player who, InteractionHand hand, Vec3 at) {
+            if (!(who instanceof ServerPlayer p) || !(level() instanceof ServerLevel l)) return InteractionResult.SUCCESS;
+            ItemStack s = p.getItemInHand(hand);
+            if (fitPart(p, s) || upgrade(p, s)) return InteractionResult.SUCCESS;
+            if (UraniumBosses.holds(s, "steel_plate")) {
+                if (health() >= maxHealth()) { say(p, "The hull is intact", ChatFormatting.YELLOW); return InteractionResult.SUCCESS; }
+                entityData.set(HP, Math.min(maxHealth(), health() + 60));
+                s.consume(1, p);
+                UraniumBosses.sound(l, p.position(), "block.anvil.use", 0.6f, 1.2f);
+                say(p, "Hull " + Math.round(health()) + " / " + Math.round(maxHealth()), ChatFormatting.GREEN);
+                return InteractionResult.SUCCESS;
+            }
+            if (UraniumBosses.holds(s, "steel_hammer") && p.isSecondaryUseActive()) {
+                if (!getPassengers().isEmpty() || fit() != 0) { say(p, "Not while it is in use", ChatFormatting.RED); return InteractionResult.SUCCESS; }
+                if (health() < maxHealth()) { say(p, "Repair it with steel plates before taking it apart", ChatFormatting.RED); return InteractionResult.SUCCESS; } // sinon demonter reparerait gratuitement
+                for (int b = 1; b <= LEGS; b <<= 1) if ((parts() & b) != 0) give(p, frame.part(b));
+                gear().forEach(g -> give(p, g));
+                UraniumBosses.sound(l, position(), "block.anvil.destroy", 1.5f, 0.6f);
+                discard();
+                return InteractionResult.SUCCESS;
+            }
+            if (p.isSecondaryUseActive()) return InteractionResult.PASS;
+            if (!complete()) { say(p, missing(), ChatFormatting.YELLOW); return InteractionResult.SUCCESS; }
+            if (getPassengers().size() == 2) for (Entity e : getPassengers()) if (e instanceof UraniumCopilot.Copilot c) { c.stopRiding(); break; } // un joueur passe avant un copilote robot
+            if (p.startRiding(this)) say(p, brains() == 2 ? "Neural link starting..." : "One brain cannot carry the load: a second pilot or a copilot robot is required", brains() == 2 ? ChatFormatting.AQUA : ChatFormatting.RED);
+            else say(p, "Both pilot seats are taken", ChatFormatting.RED);
+            return InteractionResult.SUCCESS;
+        }
+
+        private static void give(ServerPlayer p, ItemStack s) { p.getInventory().placeItemBackInInventory(s); }
+
+        private List<ItemStack> gear() {
+            List<ItemStack> o = new ArrayList<>();
+            for (int g = 0; g < 3; g++) if (tier(g) > 0) o.add(new ItemStack(UraniumBosses.item(METALS[tier(g)] + "_colossus_" + GEAR[g])));
+            return o;
+        }
+
+        private int brains() { return (pilot(false) != null ? 1 : 0) + (pilot(true) != null ? 1 : 0); }
+
+        String missing() {
+            if (fit() != 0) return "The crane is busy";
+            StringBuilder o = new StringBuilder();
+            for (int i = 0; i < 5; i++) if ((parts() & 1 << i) == 0) o.append(o.isEmpty() ? "" : ", ").append(PARTS[i].replace('_', ' '));
+            return o.isEmpty() ? "This colossus is complete" : frame.title + " still needs: " + o;
+        }
+
+        /** Pose une piece tenue en main. Vrai si l'objet est une piece de colosse (posee ou refusee). */
+        boolean fitPart(ServerPlayer p, ItemStack s) {
+            for (Frame f : Frame.values()) for (int i = 0; i < 5; i++) {
+                if (!UraniumBosses.holds(s, f.id + "_" + PARTS[i])) continue;
+                int bit = 1 << i;
+                if (f != frame) say(p, "This part belongs to a " + f.title + ", this one is a " + frame.title, ChatFormatting.RED);
+                else if (fit() != 0) say(p, "The crane is busy", ChatFormatting.YELLOW);
+                else if ((parts() & bit) != 0) say(p, "Already fitted. " + missing(), ChatFormatting.YELLOW);
+                else {
+                    entityData.set(FIT, bit);
+                    fitTicks = 0;
+                    s.consume(1, p);
+                    if (level() instanceof ServerLevel l) { UraniumBosses.sound(l, position(), "block.piston.extend", 2, 0.5f); lamp(l, true); }
+                    say(p, "Fitting the " + PARTS[i].replace('_', ' ') + "...", ChatFormatting.AQUA);
+                }
+                return true;
+            }
+            return false;
+        }
+
+        private void lamp(ServerLevel l, boolean on) { if (bay != null && UraniumReactor.path(l.getBlockState(bay)).equals(BAY)) UraniumReactor.set(l, bay, "formed", on); }
+
+        private boolean upgrade(ServerPlayer p, ItemStack s) {
+            for (int g = 0; g < 3; g++) for (int t = 1; t < METALS.length; t++) {
+                if (!UraniumBosses.holds(s, METALS[t] + "_colossus_" + GEAR[g])) continue;
+                int old = tier(g);
+                if (old == t) { say(p, "Already installed", ChatFormatting.YELLOW); return true; }
+                float share = health() / maxHealth();
+                Component name = s.getHoverName();
+                s.consume(1, p);
+                if (old > 0) give(p, new ItemStack(UraniumBosses.item(METALS[old] + "_colossus_" + GEAR[g])));
+                entityData.set(UP, entityData.get(UP) & ~(7 << g * 3) | t << g * 3);
+                entityData.set(HP, share * maxHealth());
+                if (level() instanceof ServerLevel l) {
+                    UraniumBosses.sound(l, position(), "block.smithing_table.use", 2, 0.6f);
+                    UraniumVfx.play(l, UraniumVfx.METAL, position().add(0, frame.arm / SCALE, 0), new Vec3(0, 1, 0), 3, COLORS[t]);
+                }
+                p.sendOverlayMessage(Component.literal("Installed: ").append(name).withStyle(ChatFormatting.GREEN));
+                return true;
+            }
+            return false;
+        }
+
+        // -------------------------------------------------------------- degats
+        @Override
+        public boolean hurtServer(ServerLevel l, DamageSource src, float amount) {
+            Entity by = src.getEntity();
+            if (isRemoved() || isInvulnerableToBase(src) || by != null && (by == this || isPassengerOfSameVehicle(by) || by.getVehicle() == this)) return false;
+            if (src.is(DamageTypeTags.IS_FIRE) || src.is(DamageTypeTags.IS_FALL) || src.is(DamageTypeTags.IS_DROWNING)) return false;
+            if (by instanceof Player c && c.getAbilities().instabuild && c.isSecondaryUseActive() && !(c.getVehicle() instanceof Colossus)) { ejectPassengers(); discard(); return true; }
+            if (lastHit == tickCount && lastBy == by) return false; // une explosion touche la coque et les deux pilotes : un seul coup
+            lastHit = tickCount;
+            lastBy = by;
+            float dmg = src.is(DamageTypeTags.BYPASSES_INVULNERABILITY) ? amount : Math.max(amount * 0.1f, amount - 4 - 2 * tier(1));
+            entityData.set(HP, health() - dmg);
+            setHurtDir(-getHurtDir());
+            setHurtTime(10);
+            setDamage(Math.min(20, 6 + dmg));
+            UraniumBosses.sound(l, position(), "entity.iron_golem.damage", 1.5f, 0.45f);
+            if (health() > 0) return true;
+            ejectPassengers();
+            Vec3 c = position().add(0, frame.torso / SCALE, 0);
+            l.explode(null, c.x, c.y, c.z, 6, Level.ExplosionInteraction.NONE);
+            UraniumVfx.play(l, UraniumVfx.WRECK, c, Vec3.ZERO, frame.w, UraniumVfx.FIRE);
+            UraniumBosses.fx(l, UraniumBosses.SHAKE, position(), 2.2, 0, 0, 30, 0);
+            spawnAtLocation(l, frame.part(TORSO));
+            gear().forEach(g -> spawnAtLocation(l, g));
+            discard();
+            return true;
+        }
+
+        // -------------------------------------------------------------- chaque tick
+        @Override
+        public void tick() {
+            if (getHurtTime() > 0) setHurtTime(getHurtTime() - 1);
+            if (getDamage() > 0) setDamage(getDamage() - 1);
+            super.tick();
+            interpolation.interpolate();
+            if (level() instanceof ServerLevel l) server(l);
+            else images();
+        }
+
+        private void server(ServerLevel l) {
+            if (fit() != 0) { fitting(l); return; }
+            if (!complete()) { setDeltaMovement(Vec3.ZERO); return; }
+            if (entityData.get(L) != 0 && seat(false) == null) entityData.set(L, 0);
+            if (entityData.get(R) != 0 && seat(true) == null) entityData.set(R, 0);
+            for (Entity e : getPassengers()) e.setAirSupply(e.getMaxAirSupply());
+            ServerPlayer a = pilot(false), b = pilot(true);
+            link(l, a != null && b != null);
+            if (act() != 0) swing(l, a, b);
+            long now = l.getGameTime();
+            entityData.set(GUNS, (now >= gunAt[0] ? 1 : 0) | (now >= gunAt[1] ? 2 : 0));
+            drive(l, linked() ? a : null, linked() ? b : null);
+        }
+
+        private void fitting(ServerLevel l) {
+            setDeltaMovement(Vec3.ZERO);
+            int bit = fit();
+            fitTicks++;
+            Vec3 at = position().add(0, (bit == LEGS ? frame.leg : bit == HEAD ? frame.head : bit == TORSO ? frame.torso : frame.arm) / SCALE, 0);
+            if (bit == LEFT_ARM || bit == RIGHT_ARM) at = at.add(right().scale((bit == RIGHT_ARM ? 1 : -1) * frame.reach / SCALE));
+            if (fitTicks % 12 == 0 && fitTicks < WELD) UraniumBosses.sound(l, at, "block.piston.contract", 1.2f, 0.5f);
+            if (fitTicks == 27) UraniumBosses.sound(l, at, "block.iron_door.close", 2, 0.5f); // pinces fermees
+            if (fitTicks >= WELD && fitTicks % 3 == 0) UraniumVfx.play(l, UraniumVfx.METAL, at, new Vec3(random.nextGaussian() * 0.3, 0.6, random.nextGaussian() * 0.3), 2.5, UraniumVfx.FIRE);
+            if (fitTicks < FITTING) return;
+            entityData.set(PARTS_, parts() | bit);
+            entityData.set(FIT, 0);
+            entityData.set(HP, maxHealth());
+            lamp(l, false);
+            UraniumBosses.sound(l, at, "block.anvil.land", 2, 0.5f);
+            UraniumBosses.fx(l, UraniumBosses.SHAKE, position(), 0.6, 0, 0, 8, 0);
+            if (!complete()) return;
+            UraniumBosses.sound(l, position(), "block.beacon.activate", 3, 0.5f);
+            for (ServerPlayer p : l.players()) if (p.distanceToSqr(this) < 64 * 64) say(p, frame.title + " is complete. Two pilots, one mind.", ChatFormatting.AQUA);
+        }
+
+        private void link(ServerLevel l, boolean two) {
+            int k = link();
+            if (!two) {
+                if (k == 0) return;
+                entityData.set(LINK, 0);
+                UraniumBosses.sound(l, eye(), "block.beacon.deactivate", 2, 0.7f);
+                for (Entity e : getPassengers()) if (e instanceof ServerPlayer p) say(p, "NEURAL LINK LOST: second pilot required", ChatFormatting.RED);
+                return;
+            }
+            if (k >= LINKED) return;
+            entityData.set(LINK, k + 1);
+            if (k % 15 == 0) UraniumBosses.sound(l, eye(), "block.beacon.ambient", 1, 0.8f + k / 60f);
+            if (k + 1 < LINKED) return;
+            UraniumBosses.sound(l, eye(), "block.beacon.power_select", 2, 0.8f);
+            for (Entity e : getPassengers()) if (e instanceof ServerPlayer p) say(p, "NEURAL LINK ESTABLISHED", ChatFormatting.AQUA);
+        }
+
+        Vec3 eye() { return position().add(0, (frame.floor + 6.5) / SCALE, 0); }
+        /** La droite du colosse, a plat. */
+        private Vec3 right() { Vec3 d = UraniumBosses.dir(getYRot()); return new Vec3(-d.z, 0, d.x); }
+
+        /** Deux volontes, un corps : d'accord, pleine puissance ; un seul qui pousse, le colosse traine. */
+        static double both(double a, double b) { return a == b ? a : (a + b) * 0.35; }
+        private static int axis(boolean plus, boolean minus) { return (plus ? 1 : 0) - (minus ? 1 : 0); }
+
+        private void drive(ServerLevel l, @Nullable ServerPlayer a, @Nullable ServerPlayer b) {
+            Vec3 v = getDeltaMovement();
+            double f = 0, s = 0, up = v.y;
+            float drive = DRIVE[tier(2)];
+            if (a != null && b != null) {
+                Input i = a.getLastClientInput(), j = b.getLastClientInput();
+                f = both(axis(i.forward(), i.backward()), axis(j.forward(), j.backward()));
+                s = both(axis(i.right(), i.left()), axis(j.right(), j.left())) * 0.5;
+                if (f < 0) f *= 0.5;
+                Vec3 aim = UraniumBosses.dir(a.getYRot()).add(UraniumBosses.dir(b.getYRot()));
+                if (act() != SLAM && aim.lengthSqr() > 0.25) { // regards opposes : le colosse ne sait plus ou tourner
+                    float to = (float) (Mth.atan2(-aim.x, aim.z) * Mth.RAD_TO_DEG), d = Mth.wrapDegrees(to - getYRot()), max = 3 * frame.speed * drive;
+                    if (Math.abs(d) > (f != 0 || s != 0 ? 1 : 6)) setYRot(getYRot() + Mth.clamp(d, -max, max));
+                }
+                if (act() == SLAM) { f = 0; s = 0; }
+                int keys = (i.jump() ? 1 : 0) | (j.jump() ? 2 : 0);
+                if (onGround()) jumpMask |= keys & ~jumpKeys;
+                jumpKeys = keys;
+                if (jumpMask == 3 || jumpMask != 0 && ++jumpWait > TOGETHER) {
+                    boolean big = jumpMask == 3;
+                    jumpMask = jumpWait = 0;
+                    if (onGround()) {
+                        up = big ? 1.3 * drive : 0.42;
+                        UraniumBosses.sound(l, position(), big ? "entity.breeze.jump" : "entity.iron_golem.step", 3, 0.5f);
+                        if (big) { UraniumVfx.play(l, UraniumVfx.DUST, position(), new Vec3(0, 0.3, 0), 4, UraniumVfx.STEEL); UraniumBosses.fx(l, UraniumBosses.SHAKE, position(), 0.9, 0, 0, 10, 0); }
+                    }
+                }
+            } else jumpMask = jumpWait = 0;
+
+            Vec3 fwd = UraniumBosses.dir(getYRot()), side = right(), was = position();
+            Vec3 want = fwd.scale(f).add(side.scale(s)).scale(0.3 * frame.speed * drive);
+            double grip = onGround() ? 0.15 : 0.05;
+            boolean ground = onGround();
+            setDeltaMovement(Mth.lerp(grip, v.x, want.x), up - 0.08, Mth.lerp(grip, v.z, want.z));
+            move(MoverType.SELF, getDeltaMovement());
+            if (horizontalCollision && (f != 0 || s != 0)) trample(l);
+            landing(l, ground, a);
+
+            Vec3 moved = position().subtract(was);
+            double run = moved.dot(fwd), across = Math.abs(moved.dot(side));
+            if (!onGround() || Math.abs(run) + across < 0.004) return;
+            float old = entityData.get(STRIDE), now = (float) (old + run + (run < 0 ? -across : across)), half = frame.cycle() / 2;
+            entityData.set(STRIDE, now);
+            if (Mth.floor(old / half) == Mth.floor(now / half)) return;
+            boolean r = (Mth.floor(now / half) & 1) != 0;
+            Vec3 foot = position().add(side.scale((r ? 1 : -1) * frame.w * 0.3)).add(fwd.scale(frame.leg / SCALE * 0.4));
+            UraniumBosses.sound(l, foot, "entity.warden.step", 3, 0.5f);
+            UraniumVfx.play(l, UraniumVfx.DUST, foot, new Vec3(0, 0.15, 0), 2, UraniumVfx.STEEL);
+            UraniumBosses.fx(l, UraniumBosses.SHAKE, position(), 0.22, 0, 0, 5, 0);
+            blast(l, a, foot, 2.5, 12 * frame.damage, 0.3);
+        }
+
+        private void landing(ServerLevel l, boolean ground, @Nullable ServerPlayer a) {
+            if (!onGround()) { top = Double.isNaN(top) ? getY() : Math.max(top, getY()); return; }
+            double drop = Double.isNaN(top) ? 0 : top - getY();
+            top = Double.NaN;
+            if (ground || drop < 1) return;
+            UraniumBosses.sound(l, position(), "entity.generic.explode", (float) Math.min(4, 1 + drop / 4), 0.5f);
+            UraniumBosses.fx(l, UraniumBosses.SHAKE, position(), Math.min(2, 0.3 + drop * 0.12), 0, 0, 14, 0);
+            UraniumVfx.play(l, UraniumVfx.DUST, position(), new Vec3(0, 0.2, 0), Math.min(7, 2 + drop / 2), UraniumVfx.STEEL);
+            if (drop > 4) blast(l, a, position(), 7, Math.min(60, 8 + 2 * (float) drop) * frame.damage, 0.8);
+        }
+
+        /** Le colosse couche les arbres naturels sur son passage, et rien d'autre. Regle du jeu mobGriefing. */
+        private void trample(ServerLevel l) {
+            if (!l.getGameRules().get(GameRules.MOB_GRIEFING)) return;
+            int left = 80;
+            for (BlockPos q : BlockPos.betweenClosed(BlockPos.containing(getX() - frame.w / 2 - 0.8, getY(), getZ() - frame.w / 2 - 0.8), BlockPos.containing(getX() + frame.w / 2 + 0.8, getY() + frame.h, getZ() + frame.w / 2 + 0.8))) {
+                BlockState s = l.getBlockState(q);
+                boolean leaf = wild(s);
+                if (!leaf && !(s.is(BlockTags.LOGS) && tree(l, q))) continue;
+                l.destroyBlock(q, !leaf);
+                if (--left == 0) return;
+            }
+        }
+        private static boolean wild(BlockState s) { return s.is(BlockTags.LEAVES) && s.hasProperty(LeavesBlock.PERSISTENT) && !s.getValue(LeavesBlock.PERSISTENT); }
+        /** Un tronc : la colonne de buches finit dans des feuilles naturelles, ou en touche. Une maison en rondins n'en a pas. */
+        private static boolean tree(ServerLevel l, BlockPos q) {
+            BlockPos.MutableBlockPos m = q.mutable();
+            for (int i = 0; i < 32; i++, m.move(0, 1, 0)) {
+                BlockState s = l.getBlockState(m);
+                if (wild(s)) return true;
+                if (!s.is(BlockTags.LOGS)) return false;
+                for (Direction d : Direction.Plane.HORIZONTAL) if (wild(l.getBlockState(m.relative(d)))) return true;
+            }
+            return false;
+        }
+
+        // -------------------------------------------------------------- coups
+        void act(ServerPlayer p, int kind) {
+            if (kind == Act.SEAT) { swap(p); return; }
+            if (kind < 0 || kind > Act.GUN) return;
+            if (!linked()) { say(p, brains() == 2 ? "Neural link starting..." : "One brain cannot carry the load: second pilot required", ChatFormatting.RED); return; }
+            if (kind == Act.GUN) { guns(p); return; }
+            if (pilot(kind == Act.RIGHT) != p) return; // chacun son hemisphere
+            int mine = kind == Act.RIGHT ? PUNCH_RIGHT : PUNCH_LEFT, now = act();
+            if (now == PUNCH_LEFT + PUNCH_RIGHT - mine && actTicks <= TOGETHER) start(SLAM);
+            else if (now == 0 || now != SLAM && actTicks >= 10) start(mine);
+        }
+
+        private void start(int kind) {
+            entityData.set(ACT, ((entityData.get(ACT) >> 3) + 1 & 0xFFFF) << 3 | kind);
+            actTicks = 0;
+            if (level() instanceof ServerLevel l) UraniumBosses.sound(l, eye(), kind == SLAM ? "entity.warden.sonic_charge" : "block.piston.extend", 2.5f, kind == SLAM ? 1.3f : 0.5f);
+        }
+
+        private void swap(ServerPlayer p) {
+            boolean right = seat(true) == p;
+            Entity other = seat(!right);
+            if (other instanceof Player) { say(p, "The other seat is taken", ChatFormatting.RED); return; }
+            entityData.set(right ? R : L, other == null ? 0 : other.getId());
+            entityData.set(right ? L : R, p.getId());
+            say(p, right ? "Left hemisphere" : "Right hemisphere", ChatFormatting.AQUA);
+        }
+
+        private void swing(ServerLevel l, @Nullable ServerPlayer a, @Nullable ServerPlayer b) {
+            int kind = act(), t = ++actTicks;
+            Vec3 d = UraniumBosses.dir(getYRot());
+            if (kind == SLAM && t == SLAM_HIT) {
+                Vec3 at = position().add(d.scale(frame.w / 2 + 3));
+                blast(l, a != null ? a : b, at, 14, 45 * power(), 1.6);
+                UraniumBosses.sound(l, at, "entity.generic.explode", 6, 0.4f);
+                UraniumBosses.sound(l, at, "entity.lightning_bolt.impact", 4, 0.5f);
+                UraniumVfx.play(l, UraniumVfx.BLAST, at, new Vec3(0, 1, 0), 6, COLORS[tier(0)]);
+                UraniumBosses.fx(l, UraniumBosses.RING, at.add(0, 0.2, 0), 2, 14, 1.6, 12, COLORS[tier(0)]);
+                UraniumBosses.fx(l, UraniumBosses.SHAKE, at, 2.2, 0, 0, 26, 0);
+            }
+            if (kind != SLAM && t == PUNCH_HIT) punch(l, kind == PUNCH_RIGHT ? b : a, d, right().scale(kind == PUNCH_RIGHT ? 1 : -1));
+            if (t >= (kind == SLAM ? SLAM_TIME : PUNCH_TIME)) entityData.set(ACT, entityData.get(ACT) & ~7);
+        }
+
+        /** Le poing balaie de haut en bas devant le colosse : une cible au sol est touchee aussi. */
+        private void punch(ServerLevel l, @Nullable ServerPlayer p, Vec3 d, Vec3 side) {
+            Vec3 c = position().add(d.scale(frame.w / 2 + 5));
+            AABB box = new AABB(c, c).inflate(6, 0, 6).expandTowards(0, frame.h, 0).inflate(0, 2, 0);
+            boolean hit = false;
+            for (Entity e : targets(l, box, p)) {
+                Vec3 to = e.position().subtract(position());
+                double f = to.dot(d), s = to.dot(side);
+                if (f < 0 || f > frame.w / 2 + 11 + e.getBbWidth() / 2 || s < -4 - e.getBbWidth() / 2 || s > 6 + e.getBbWidth() / 2) continue;
+                strike(l, p, e, 24 * power(), d.scale(1.8).add(0, 0.5, 0));
+                UraniumVfx.play(l, UraniumVfx.HULL, e.getBoundingBox().getCenter(), d.scale(-1), 2, UraniumVfx.FIRE);
+                hit = true;
+            }
+            Vec3 fist = position().add(0, frame.arm / SCALE * 0.8, 0).add(d.scale(frame.w / 2 + 6)).add(side.scale(2));
+            UraniumBosses.sound(l, fist, hit ? "block.anvil.land" : "entity.breeze.shoot", 3, hit ? 0.4f : 0.5f);
+            if (hit) UraniumBosses.fx(l, UraniumBosses.SHAKE, fist, 1, 0, 0, 9, 0);
+        }
+
+        private List<Entity> targets(ServerLevel l, AABB box, @Nullable ServerPlayer p) {
+            return l.getEntities(this, box, e -> e.isAlive() && (e instanceof LivingEntity || e instanceof VehicleEntity) && e.getVehicle() != this && !(e.getVehicle() instanceof Colossus) && !e.isSpectator() && (p == null || !UraniumGuns.friend(p, e)));
+        }
+
+        private void strike(ServerLevel l, @Nullable ServerPlayer p, Entity e, float dmg, Vec3 push) {
+            e.invulnerableTime = 0;
+            e.hurtServer(l, p == null ? l.damageSources().generic() : l.damageSources().playerAttack(p), dmg);
+            if (e instanceof Colossus) return;
+            double keep = e instanceof LivingEntity t ? 1 - t.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE) : 0.4;
+            e.push(push.scale(Math.max(0, keep)));
+            e.hurtMarked = true;
+        }
+
+        private void blast(ServerLevel l, @Nullable ServerPlayer p, Vec3 at, double radius, float dmg, double push) {
+            for (Entity e : targets(l, new AABB(at, at).inflate(radius), p)) {
+                double d = Math.sqrt(e.getBoundingBox().distanceToSqr(at));
+                if (d > radius) continue;
+                Vec3 away = e.position().subtract(at).multiply(1, 0, 1).normalize().add(0, 0.6, 0);
+                strike(l, p, e, (float) (dmg * (1 - 0.6 * d / radius)), away.scale(push));
+            }
+        }
+
+        /** Canon d'epaule : chacun le sien ; avec un copilote robot, le joueur tire des deux, l'un apres l'autre. */
+        private void guns(ServerPlayer p) {
+            if (!(level() instanceof ServerLevel l)) return;
+            if (tier(0) == 0) { say(p, "No shoulder guns: install colossus weapons first", ChatFormatting.YELLOW); return; }
+            long now = l.getGameTime();
+            for (int k = 0; k < 2; k++) {
+                if (pilot(k == 1) != p || now < gunAt[k]) continue;
+                gunAt[k] = now + 30;
+                if (pilot(k == 0) == p) gunAt[1 - k] = Math.max(gunAt[1 - k], now + 8);
+                Vec3 look = p.getLookAngle(), from = p.getEyePosition(), to = from.add(look.scale(96));
+                HitResult h = l.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+                Vec3 at = h.getType() == HitResult.Type.MISS ? to : h.getLocation();
+                double best = at.distanceToSqr(from);
+                for (Entity e : targets(l, new AABB(from, at).inflate(24, 24, 24), p)) { // large : une grande creature est rangee a ses pieds, loin de la ligne
+                    Vec3 q = e.getBoundingBox().inflate(0.4).clip(from, at).orElse(null);
+                    if (q != null && q.distanceToSqr(from) < best) { best = q.distanceToSqr(from); at = q; }
+                }
+                Vec3 muzzle = position().add(0, frame.gun / SCALE, 0).add(right().scale((k == 1 ? 1 : -1) * frame.reach * 0.7 / SCALE)).add(look.scale(3.5));
+                UraniumVfx.play(l, UraniumVfx.MUZZLE, muzzle, look, 3, COLORS[tier(0)]);
+                UraniumBosses.bolt(l, muzzle, at, 6, COLORS[tier(0)]);
+                UraniumVfx.play(l, UraniumVfx.BLAST, at, look.scale(-1), 2.2, COLORS[tier(0)]);
+                UraniumBosses.sound(l, muzzle, "entity.warden.sonic_boom", 2, 1.4f);
+                UraniumBosses.sound(l, at, "entity.generic.explode", 2, 1.1f);
+                blast(l, p, at, 3, 10 * power(), 0.4);
+                return;
+            }
+        }
+
+        // -------------------------------------------------------------- images (client)
+        private void images() {
+            if (seenAct != entityData.get(ACT) >> 3) { seenAct = entityData.get(ACT) >> 3; actTicks = 0; } else actTicks++;
+            if (seenFit != fit()) { seenFit = fit(); fitTicks = 0; } else fitTicks++;
+            strideO = stride; ampO = amp; bendO = bend;
+            float to = entityData.get(STRIDE);
+            boolean walk = Math.abs(to - stride) > 0.02f;
+            stride = Math.abs(to - stride) > 8 ? to : Mth.lerp(0.4f, stride, to);
+            amp = Mth.lerp(0.15f, amp, walk && onGround() ? 1 : 0);
+            if (aloft && onGround()) bend = 1;
+            aloft = !onGround();
+            bend = Mth.lerp(0.18f, bend, aloft ? getY() > yo ? 0.1f : 0.45f : 0);
+        }
+    }
+
+    // ================================================================== client : dessin, ecran, vues
+    @EventBusSubscriber(modid = UraniumBosses.MODID, value = Dist.CLIENT)
+    public static final class Client {
+        private Client() {}
+
+        record Bone(String name, ModelPart part, List<Bone> kids) {}
+
+        /** Meme fichier que les vehicules (voir UraniumVehicles.Client.Rig), mais des os commandes par leur nom. */
+        static final class Rig {
+            final Identifier texture;
+            final Map<String, float[]> meshes;
+            final Map<String, Bone> all = new HashMap<>();
+            final Bone hull;
+
+            Rig(String mesh) {
+                com.google.gson.JsonObject o;
+                try (var in = Minecraft.getInstance().getResourceManager().openAsReader(id("vehicle_meshes/" + mesh + ".json"))) { o = com.google.gson.JsonParser.parseReader(in).getAsJsonObject(); } catch (java.io.IOException e) { throw new java.io.UncheckedIOException(e); }
+                texture = id("textures/entities/engins_" + o.get("paint").getAsString() + ".png");
+                meshes = MeshFile.read("vehicle_meshes/" + mesh);
+                var bones = o.getAsJsonObject("bones");
+                for (String n : bones.keySet()) {
+                    var b = bones.getAsJsonArray(n);
+                    String up = b.get(0).getAsString();
+                    var p = up.isEmpty() ? null : bones.getAsJsonArray(up);
+                    float[] at = new float[3];
+                    for (int i = 0; i < 3; i++) at[i] = b.get(i + 1).getAsFloat() - (p == null ? 0 : p.get(i + 1).getAsFloat());
+                    ModelPart part = new ModelPart(List.of(), Map.of());
+                    part.setInitialPose(PartPose.offset(-at[0], (p == null ? 24 : 0) - at[1], at[2]));
+                    part.resetPose();
+                    all.put(n, new Bone(n, part, new ArrayList<>()));
+                }
+                for (String n : bones.keySet()) { String up = bones.getAsJsonArray(n).get(0).getAsString(); if (!up.isEmpty()) all.get(up).kids.add(all.get(n)); } // le fichier peut citer un os avant son parent
+                hull = all.get("hull");
+            }
+
+            void reset() { all.values().forEach(b -> { b.part.resetPose(); b.part.visible = true; }); }
+            ModelPart get(String n) { return all.get(n).part; }
+            void shift(String n, Vec3 d) { ModelPart p = get(n); p.x -= (float) d.x; p.y -= (float) d.y; p.z += (float) d.z; }
+        }
+
+        private static final Map<String, Rig> RIGS = new HashMap<>();
+        static Rig rig(String mesh) { return RIGS.computeIfAbsent(mesh, Rig::new); }
+
+        /** Comment dessiner : couleurs des plaques et des armes, tete ouverte (vue de l'interieur). */
+        record Look(int light, boolean lit, int plate, int arms, boolean noHead, boolean cabin, float share) {}
+
+        static void draw(Rig r, Bone b, Look k, PoseStack pose, SubmitNodeCollector out) {
+            if (!b.part.visible) return;
+            pose.pushPose();
+            b.part.translateAndRotate(pose);
+            RenderType solid = RenderTypes.entityCutout(r.texture), shine = RenderTypes.eyes(r.texture);
+            boolean head = b.name.equals("head");
+            if (!head || !k.noHead) {
+                part(r, b.name, k, pose, out, solid, shine, -1);
+                if (k.plate != 0) part(r, "plate_" + b.name, k, pose, out, solid, shine, k.plate);
+            }
+            if (k.cabin) part(r, "cabin_" + b.name, k, pose, out, solid, shine, -1);
+            for (Bone c : b.kids) draw(r, c, k, pose, out);
+            pose.popPose();
+        }
+
+        private static void part(Rig r, String name, Look k, PoseStack pose, SubmitNodeCollector out, RenderType solid, RenderType shine, int color) {
+            int metal = name.startsWith("gun_") || name.startsWith("hand_") ? k.arms : -1;
+            MeshFile.draw(r.meshes.get(name), k.share, solid, pose, out, k.light, OverlayTexture.NO_OVERLAY, color);
+            for (String g : new String[]{"glow_", "lamp_"}) {
+                float[] mesh = r.meshes.get(g + name);
+                int c = g.equals("lamp_") ? metal : -1;
+                MeshFile.draw(mesh, k.share, solid, pose, out, k.light, OverlayTexture.NO_OVERLAY, c);
+                if (k.lit) MeshFile.draw(mesh, k.share, shine, pose, out, k.light, OverlayTexture.NO_OVERLAY, c);
+            }
+        }
+
+        static float share(double d) { return d < 3600 ? 1 : d < 16000 ? 0.6f : 0.35f; }
+        private static int opaque(int c) { return 0xFF000000 | c; }
+
+        @SubscribeEvent
+        public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
+            TYPES.forEach((f, t) -> e.registerEntityRenderer(t, c -> new Draw(c, f)));
+            e.registerBlockEntityRenderer(UraniumModBlockEntities.COLOSSUS_BAY.get(), c -> { RIGS.remove("colossus_gantry"); return new Gantry(); });
+        }
+
+        // -------------------------------------------------------------- le colosse
+        static final class State extends EntityRenderState { Frame frame; int parts, fit, act, plate, arms; float yaw, hurt, damage, ph, amp, bend, t, k, head, gunL, gunR; int dir; boolean inside, cabin, guns, lit; }
+
+        /** Images cles : temps, valeur, temps, valeur... */
+        static float keys(float t, float... k) {
+            if (t <= k[0]) return k[1];
+            for (int i = 2; i < k.length; i += 2) if (t < k[i]) return Mth.lerp((float) ease((t - k[i - 2]) / (k[i] - k[i - 2])), k[i - 1], k[i + 1]);
+            return k[k.length - 1];
+        }
+
+        static final class Draw extends EntityRenderer<Colossus, State> {
+            private final Frame frame;
+            Draw(EntityRendererProvider.Context c, Frame f) { super(c); frame = f; RIGS.remove(f.mesh()); shadowRadius = f.w * 0.5f; }
+
+            @Override public State createRenderState() { return new State(); }
+            @Override protected AABB getBoundingBoxForCulling(Colossus v) { return v.getBoundingBox().inflate(v.fit() != 0 ? 20 : 9, 6, v.fit() != 0 ? 20 : 9); }
+
+            @Override
+            public void extractRenderState(Colossus v, State s, float t) {
+                super.extractRenderState(v, s, t);
+                Minecraft m = Minecraft.getInstance();
+                s.frame = frame;
+                s.parts = v.parts();
+                s.fit = v.fit();
+                s.k = Math.min(1, (v.fitTicks + t) / FITTING);
+                s.yaw = v.getYRot(t);
+                s.hurt = v.getHurtTime() - t;
+                s.damage = Math.max(0, v.getDamage() - t);
+                s.dir = v.getHurtDir();
+                s.ph = Mth.lerp(t, v.strideO, v.stride) / frame.cycle() * Mth.TWO_PI;
+                s.amp = Mth.lerp(t, v.ampO, v.amp);
+                s.bend = Mth.lerp(t, v.bendO, v.bend);
+                s.act = v.act();
+                s.t = v.actTicks + t;
+                s.plate = v.tier(1) == 0 ? 0 : opaque(COLORS[v.tier(1)]);
+                s.arms = v.tier(0) == 0 ? -1 : opaque(COLORS[v.tier(0)]);
+                s.guns = v.tier(0) > 0;
+                s.lit = v.complete();
+                Entity a = v.seat(false), b = v.seat(true);
+                s.gunL = a instanceof UraniumCopilot.Copilot && b != null ? b.getXRot(t) : a == null ? 0 : a.getXRot(t);
+                s.gunR = b instanceof UraniumCopilot.Copilot && a != null ? a.getXRot(t) : b == null ? 0 : b.getXRot(t);
+                Entity e = a instanceof Player ? a : b;
+                s.head = e == null || !v.linked() ? 0 : Mth.clamp(Mth.wrapDegrees(e.getYRot(t) - s.yaw), -25, 25);
+                s.inside = inside(v);
+                s.cabin = s.inside && view == COCKPIT;
+            }
+
+            private static void pose(Rig r, State s) {
+                r.reset();
+                Frame f = s.frame;
+                boolean still = s.fit != 0 || s.parts != ALL;
+                r.get("gun_l").visible = r.get("gun_r").visible = s.guns;
+                int shown = s.parts | s.fit;
+                r.get("pelvis").visible = (shown & TORSO) != 0;
+                r.get("head").visible = (shown & HEAD) != 0;
+                r.get("arm_l").visible = (shown & LEFT_ARM) != 0;
+                r.get("arm_r").visible = (shown & RIGHT_ARM) != 0;
+                r.get("leg_l").visible = r.get("leg_r").visible = (shown & LEGS) != 0;
+                if (s.fit != 0) {
+                    Vec3 d = offset(f, s.fit, s.k);
+                    if (s.fit == LEGS) { r.shift("leg_l", d); r.shift("leg_r", d); }
+                    else r.shift(s.fit == TORSO ? "pelvis" : s.fit == HEAD ? "head" : s.fit == LEFT_ARM ? "arm_l" : "arm_r", d);
+                }
+                if (still) return;
+
+                ModelPart torso = r.get("torso"), pelvis = r.get("pelvis"), al = r.get("arm_l"), ar = r.get("arm_r"), fl = r.get("fore_l"), fr = r.get("fore_r");
+                float cos = Mth.cos(s.ph), sin = Mth.sin(s.ph), a = 0.42f * s.amp, crouch = Math.max(0.5f * s.bend, 0);
+                leg(r, "r", a * cos, Math.max(0, 0.75f * s.amp * sin), crouch);
+                leg(r, "l", -a * cos, Math.max(0, -0.75f * s.amp * sin), crouch);
+                float idle = 0.03f * Mth.sin(s.ageInTicks * 0.05f);
+                ar.xRot = -0.45f * a / 0.42f * cos + idle;
+                al.xRot = 0.45f * a / 0.42f * cos - idle;
+                ar.zRot = 0.06f;
+                al.zRot = -0.06f;
+                fr.xRot = fl.xRot = -0.3f - 0.15f * s.amp;
+                float twist = 0, lean = 0.05f * s.amp;
+                if (s.act == Colossus.PUNCH_RIGHT || s.act == Colossus.PUNCH_LEFT) {
+                    boolean right = s.act == Colossus.PUNCH_RIGHT;
+                    ModelPart arm = right ? ar : al, fore = right ? fr : fl; float up = s.inside ? 0.5f : 0; // vu de la tete, le poing doit monter dans l'image
+                    arm.xRot = keys(s.t, 0, arm.xRot, 4, 0.55f, 7, -1.5f - up, 10, -1.45f - up, 16, arm.xRot);
+                    arm.yRot = (right ? 1 : -1) * keys(s.t, 0, 0, 4, 0.1f, 7, -0.18f - up / 2, 10, -0.18f - up / 2, 16, 0);
+                    fore.xRot = keys(s.t, 0, fore.xRot, 4, -1.7f, 7, -0.05f, 10, -0.05f, 16, fore.xRot);
+                    twist = (right ? 1 : -1) * keys(s.t, 0, 0, 4, 0.3f, 7, -0.45f, 10, -0.4f, 16, 0);
+                }
+                if (s.act == Colossus.SLAM) {
+                    float up = keys(s.t, 0, 0, 9, -2.75f, 11, -2.75f, 14, -1.05f, 21, -1.05f, 30, 0), in = keys(s.t, 0, 0, 9, 0.3f, 21, 0.3f, 30, 0), el = keys(s.t, 0, -0.3f, 9, -0.7f, 14, -0.1f, 21, -0.1f, 30, -0.3f);
+                    ar.xRot = al.xRot = up;
+                    ar.yRot = -in;
+                    al.yRot = in;
+                    fr.xRot = fl.xRot = el;
+                    lean = keys(s.t, 0, 0, 9, -0.15f, 14, 0.85f, 21, 0.85f, 30, 0);
+                    float down = keys(s.t, 0, 0, 10, 0, 14, 0.75f, 21, 0.75f, 30, 0);
+                    leg(r, "r", 0, 0, down);
+                    leg(r, "l", 0, 0, down);
+                    crouch = down;
+                }
+                r.get("gun_l").xRot = Mth.clamp(s.gunL, -50, 40) * Mth.DEG_TO_RAD;
+                r.get("gun_r").xRot = Mth.clamp(s.gunR, -50, 40) * Mth.DEG_TO_RAD;
+                if (s.inside) return; // la tete reste fixe autour du pilote : ni balancement ni mal de mer
+                pelvis.y += f.leg * (1 - Mth.cos(Math.max(a, crouch) * (crouch > a ? 1 : Math.abs(cos))));
+                pelvis.zRot = 0.03f * s.amp * cos;
+                torso.xRot = lean;
+                torso.yRot = twist - 0.08f * s.amp * cos;
+                r.get("head").yRot = s.head * Mth.DEG_TO_RAD - torso.yRot;
+                r.get("head").xRot = -0.6f * lean;
+            }
+
+            /** swing : hanche ; lift : genou plie pour passer le pas ; crouch : flexion des deux jambes. Le pied reste a plat. */
+            private static void leg(Rig r, String side, float swing, float lift, float crouch) {
+                float hip = swing - lift * 0.5f - crouch, knee = lift + 2 * crouch;
+                r.get("leg_" + side).xRot = hip;
+                r.get("shin_" + side).xRot = knee;
+                r.get("foot_" + side).xRot = -hip - knee;
+            }
+
+            @Override
+            public void submit(State s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
+                Rig r = rig(frame.mesh());
+                pose(r, s);
+                pose.pushPose();
+                pose.mulPose(Axis.YP.rotationDegrees(180 - s.yaw));
+                if (s.hurt > 0 && !s.inside) pose.mulPose(Axis.XP.rotationDegrees(Mth.sin(s.hurt) * s.hurt * s.damage / 300 * s.dir));
+                pose.scale(-SCALE, -SCALE, SCALE);
+                pose.translate(0, -1.5, 0);
+                draw(r, r.hull, new Look(s.lightCoords, s.lit, s.plate, s.arms, s.inside, s.cabin, share(s.distanceToCameraSq)), pose, out);
+                pose.popPose();
+                super.submit(s, pose, out, camera);
+            }
+        }
+
+        // -------------------------------------------------------------- le portique de la baie
+        static final class Bay extends BlockEntityRenderState { Direction facing = Direction.NORTH; @Nullable Frame frame; int fit, parts; float k; float[] arm = REST; double distance; }
+
+        /** Passerelles : hauteur en unites selon le modele, charniere (x, z), piece servie ; voir gantry dans colosses_modeles.js. */
+        static final String[] WALKS = {"low", "mid", "arm", "top", "back", "rear"};
+        static final float WALK = 17.5f; // longueur repliee
+        // par baie : 0 a 11 passerelles (gauche, droite), 12 a 17 leurs hauteurs, 18 soudure, 19 hauteur des soudeurs, 20 et 21 sabots et berceau, 22 heure
+        static final float[] REST = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 36, 56, 81, 24, 71, 0, 101, 0, 0, 0};
+        static final Map<BlockEntity, float[]> MOVES = new java.util.WeakHashMap<>();
+
+        static final class Gantry implements BlockEntityRenderer<BlockEntity, Bay> {
+            /** Baisse une pince de y unites et etire ses cables. */
+            private static void hoist(Rig r, String n, double y) {
+                y = Math.min(0, y);
+                r.shift("claw" + n, new Vec3(0, y, 0));
+                r.get("cable" + n).yScale = (float) (1 - y);
+            }
+
+            @Override public Bay createRenderState() { return new Bay(); }
+            @Override public boolean shouldRenderOffScreen() { return true; }
+            @Override public int getViewDistance() { return 160; }
+            @Override public AABB getRenderBoundingBox(BlockEntity be) { return new AABB(be.getBlockPos()).inflate(30, 38, 30); }
+
+            @Override
+            public void extractRenderState(BlockEntity be, Bay s, float t, Vec3 cam, ModelFeatureRenderer.@Nullable CrumblingOverlay crack) {
+                BlockEntityRenderState.extractBase(be, s, crack);
+                Level l = be.getLevel();
+                if (l == null) return;
+                s.facing = UraniumReactor.facing(be.getBlockState());
+                s.lightCoords = LevelRenderer.getLightCoords(l, BlockPos.containing(dock(be.getBlockPos(), s.facing).add(0, 8, 0)));
+                s.distance = cam.distanceToSqr(Vec3.atCenterOf(be.getBlockPos()));
+                Colossus v = docked(l, be.getBlockPos(), s.facing);
+                s.frame = v == null ? null : v.frame;
+                s.fit = v == null ? 0 : v.fit();
+                s.parts = v == null ? 0 : v.parts();
+                s.k = v == null ? 0 : Math.min(1, (v.fitTicks + t) / FITTING);
+                move(s.arm = MOVES.computeIfAbsent(be, b -> REST.clone()), s, l.getGameTime() % 1000000 + t);
+            }
+
+            /** Tout glisse vers son but : la station se replie en douceur, meme quand le colosse s'en va. */
+            private static void move(float[] m, Bay s, float now) {
+                float dt = now - m[22], q = dt < 0 || dt > 20 ? 1 : 1 - (float) Math.exp(-dt / 4);
+                m[22] = now;
+                Frame f = s.frame;
+                boolean legs = (s.parts & LEGS) != 0, work = s.fit != 0 && s.k > (float) WELD / FITTING - 0.06f;
+                for (int i = 0; i < 12; i++) {
+                    int side = i % 2 == 0 ? LEFT_ARM : RIGHT_ARM, part = switch (i / 2) { case 0, 1, 4 -> LEGS; case 2, 5 -> side; default -> TORSO; };
+                    boolean on = (s.parts & part) != 0;
+                    if (s.fit == part) on = s.k > (i / 2 == 4 || part == TORSO ? 0.86f : part == LEGS ? 0.2f : 0.66f);
+                    else if (s.fit == side) on &= s.k > 0.4f && i / 2 != 3; // le bras passe devant
+                    else if (i / 2 == 3 && (s.fit == HEAD && s.k < 0.86f || s.fit == LEGS)) on = false;
+                    m[i] += ((on ? 1 : 0) - m[i]) * q;
+                }
+                if (f != null) for (int i = 0; i < 6; i++) m[12 + i] += (switch (i) { case 0 -> f.leg * 0.3f; case 1 -> f.leg * 0.72f; case 2 -> f.arm - 18; case 3 -> f.head + 2; case 4 -> f.leg * 0.5f; default -> f.arm - 4; } - m[12 + i]) * q;
+                m[18] += ((work ? 1 : 0) - m[18]) * q;
+                m[19] += ((work && f != null ? Math.min(101, s.fit == HEAD ? f.head + 18 : s.fit == LEGS ? f.leg + 14 : f.arm + 14) : 101) - m[19]) * q;
+                m[20] += ((legs || s.fit == LEGS && s.k > 0.88f ? 1 : 0) - m[20]) * q;
+                m[21] += (((s.parts & TORSO) != 0 || s.fit == TORSO && s.k > 0.84f ? 1 : 0) - m[21]) * q;
+            }
+
+            @Override
+            public void submit(Bay s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
+                Rig r = rig("colossus_gantry");
+                r.reset();
+                Frame f = s.frame == null ? Frame.AUROCHS : s.frame;
+                float[] m = s.arm;
+                Vec3 d = s.fit == 0 ? Vec3.ZERO : offset(f, s.fit, s.k);
+                double hold = s.fit == 0 ? 0 : ease((s.k - (s.fit == TORSO || s.fit == HEAD ? 0 : 0.16)) / 0.13) * (1 - ease((s.k - 0.87) / 0.12)); // la pince descend, tient, remonte
+                if (s.fit == TORSO || s.fit == HEAD) {
+                    double z = d.z * ease(s.k / 0.13) / 2;
+                    r.shift("boom", new Vec3(0, 0, z));
+                    r.shift("jib", new Vec3(0, 0, z));
+                    hoist(r, "", hold * ((s.fit == TORSO ? f.head : f.head + 12) + d.y - 106.6));
+                }
+                for (int i = 0; i < 2; i++) {
+                    int side = i == 0 ? -1 : 1;
+                    String k = i == 0 ? "_l" : "_r";
+                    boolean arm = s.fit == (i == 0 ? LEFT_ARM : RIGHT_ARM);
+                    if (arm) {
+                        r.shift("hoist" + k, new Vec3((side * (f.reach - 28) + d.x) * hold, 0, 0));
+                        hoist(r, k, hold * (f.arm + 5 + d.y - 92));
+                    }
+                    for (int j = 0; j < 6; j++) {
+                        String n = WALKS[j] + k;
+                        boolean back = j > 3;
+                        float u = m[j * 2 + i], hx = j == 3 ? 33 : 40, rest = back ? -Mth.HALF_PI : Mth.HALF_PI;
+                        boolean carry = s.fit == LEGS && j < 2 || arm && (j == 2 || j == 5);
+                        double x = j == 3 ? 10 : j == 2 || j == 5 ? f.reach + (carry ? Math.abs(d.x) : 0) : f.reach * 0.62, z = switch (j) { case 0, 1 -> -12; case 2 -> -10; case 3 -> -17.5; case 4 -> 12.5; default -> 11; } + (carry ? d.z : 0) + (back ? -21 : 21);
+                        float yaw = Mth.lerp(u, rest, (float) Math.atan2(-z, hx - x)), reach = Mth.lerp(u, WALK, (float) Math.max(WALK, Math.hypot(hx - x, z)));
+                        r.shift(n, new Vec3(0, m[12 + j], 0));
+                        r.get(n + "1").yRot = side * yaw;
+                        r.get(n + "2").x += side * (reach - WALK);
+                        r.get(n + "3").yRot = -side * yaw;
+                    }
+                    boolean cart = s.fit == LEGS && s.k < 0.95f || arm && s.k < 0.6f;
+                    r.get("cart" + k).visible = cart;
+                    if (cart) r.shift("cart" + k, new Vec3(arm ? side * (f.reach - 9) : 0, -2.6 * ease((s.k - (arm ? 0.45 : 0.78)) / 0.1), d.z));
+                    r.shift("jaw" + k, new Vec3(side * (f.reach - 0.5 + 7 * (1 - m[20])), 0, 0));
+                    r.get("cradle" + k).visible = m[21] > 0.02f;
+                    r.shift("cradle" + k, new Vec3(side * 26 * (1 - m[21]), (f.torso + f.arm) / 2, 0));
+                    r.shift("bots" + k, new Vec3(0, m[19] - 101, 0));
+                    r.get("rods" + k).yScale = 102 - m[19];
+                    for (int j = 1; j < 3; j++) {
+                        float a = m[22] * 0.21f + i * 2 + j * 1.7f;
+                        r.get("bot" + k + j).xRot = Mth.lerp(m[18], -1.05f, 0.35f + 0.14f * Mth.sin(a));
+                        r.get("bot" + k + j).zRot = m[18] * 0.16f * Mth.sin(a * 0.7f);
+                        r.get("elbow" + k + j).xRot = Mth.lerp(m[18], 0.95f, 0.5f + 0.25f * Mth.cos(a * 1.3f));
+                    }
+                }
+                pose.pushPose();
+                pose.translate(0.5, 0, 0.5);
+                pose.mulPose(Axis.YP.rotationDegrees(180 - s.facing.toYRot()));
+                pose.translate(0, 0, DOCK);
+                pose.scale(-SCALE, -SCALE, SCALE);
+                pose.translate(0, -1.5, 0);
+                draw(r, r.hull, new Look(s.lightCoords, true, 0, -1, false, false, share(s.distance)), pose, out);
+                pose.popPose();
+            }
+        }
+
+        // -------------------------------------------------------------- trois vues : cockpit, ecran de tete, exterieur
+        static final int COCKPIT = 0, SCREEN = 1, OUTSIDE = 2;
+        private static final String[] VIEWS = {"Cockpit", "Head display", "Outside"};
+        static int view;
+        private static boolean aboard;
+        private static @Nullable CameraType before;
+
+        private static @Nullable Colossus mine() { var p = Minecraft.getInstance().player; return p != null && p.getVehicle() instanceof Colossus v ? v : null; }
+        private static void send(int kind) { ClientPacketDistributor.sendToServer(new Act(kind)); }
+
+        @SubscribeEvent
+        public static void tick(ClientTickEvent.Post e) {
+            Minecraft m = Minecraft.getInstance();
+            Colossus v = mine();
+            if (v != null != aboard) {
+                aboard = v != null;
+                if (aboard) { before = m.options.getCameraType(); m.options.setCameraType(view == OUTSIDE ? CameraType.THIRD_PERSON_BACK : CameraType.FIRST_PERSON); }
+                else if (before != null) m.options.setCameraType(before);
+            }
+            if (v == null) return;
+            while (UraniumKeys.VIEW.consumeClick()) {
+                view = (view + 1) % 3;
+                m.options.setCameraType(view == OUTSIDE ? CameraType.THIRD_PERSON_BACK : CameraType.FIRST_PERSON);
+                say(m.player, "View: " + VIEWS[view], ChatFormatting.AQUA);
+            }
+            while (UraniumKeys.SEAT.consumeClick()) send(Act.SEAT);
+            while (UraniumKeys.SHELL.consumeClick()) send(Act.GUN);
+        }
+
+        /** Dans un colosse, les clics sont les poings : gauche pour l'hemisphere gauche, droit pour le droit. Le serveur refuse la main de l'autre. */
+        @SubscribeEvent
+        public static void click(InputEvent.InteractionKeyMappingTriggered e) {
+            if (mine() == null) return;
+            if (e.isAttack()) send(Act.LEFT);
+            else if (e.isUseItem() && e.getHand() == InteractionHand.MAIN_HAND) send(Act.RIGHT);
+            e.setSwingHand(false);
+            e.setCanceled(true);
+        }
+
+        @SubscribeEvent
+        public static void hand(RenderHandEvent e) { if (mine() != null) e.setCanceled(true); }
+
+        @SubscribeEvent
+        public static void camera(CalculateDetachedCameraDistanceEvent e) { if (mine() != null) e.setDistance(40); }
+
+        /** Les pilotes sont dans une tete fermee : dessines seulement pour celui qui est avec eux, dans le cockpit. */
+        static boolean hidden(@Nullable Entity e) { return e != null && e.getVehicle() instanceof Colossus v && !(inside(v) && view == COCKPIT); }
+
+        /** La camera est vraiment dans la tete : une camera posee dehors doit voir la tete, pas la cabine nue. */
+        static boolean inside(Colossus v) { Minecraft m = Minecraft.getInstance(); return mine() == v && m.getCameraEntity() == m.player && m.options.getCameraType().isFirstPerson(); }
+
+        @SubscribeEvent
+        public static void pilots(RenderLivingEvent.Pre<?, ?, ?> e) {
+            Level l = Minecraft.getInstance().level;
+            if (e.getRenderState() instanceof AvatarRenderState s && l != null && hidden(l.getEntity(s.id))) e.setCanceled(true);
+        }
+
+        // -------------------------------------------------------------- affichage du pilote
+        @SubscribeEvent
+        public static void hud(RegisterGuiLayersEvent e) { e.registerAboveAll(id("colossus_hud"), Client::panel); }
+
+        private static final int CYAN = 0xFF6FE8FF, RED = 0xFFFF5A4A, GREY = 0xFF8A97A3, AMBER = 0xFFFFC25A;
+
+        private static void panel(GuiGraphicsExtractor g, DeltaTracker dt) {
+            Minecraft m = Minecraft.getInstance();
+            Colossus v = mine();
+            if (v == null || m.options.hideGui) return;
+            int w = g.guiWidth(), h = g.guiHeight(), c = w / 2;
+            boolean linked = v.linked(), first = m.options.getCameraType().isFirstPerson();
+            if (first && view == SCREEN) screen(g, m, v, w, h, linked ? CYAN : RED);
+
+            // coque
+            float hp = Mth.clamp(v.health() / v.maxHealth(), 0, 1);
+            int top = first && view == SCREEN ? 24 : 6;
+            g.centeredText(m.font, v.getName().getString().toUpperCase(Locale.ROOT) + "  " + Math.round(v.health()) + " / " + Math.round(v.maxHealth()), c, top, 0xFFFFFFFF);
+            g.fill(c - 81, top + 10, c + 81, top + 16, 0xA0101820);
+            g.fill(c - 80, top + 11, c - 80 + Math.round(160 * hp), top + 15, hp > 0.5f ? 0xFF5BE07A : hp > 0.25f ? AMBER : RED);
+
+            // liaison
+            Entity a = v.seat(false), b = v.seat(true);
+            int y = top + 20;
+            if (linked) g.centeredText(m.font, "NEURAL LINK STABLE", c, y, CYAN);
+            else if (v.link() > 0) {
+                g.centeredText(m.font, "NEURAL LINK " + v.link() * 100 / LINKED + "%", c, y, CYAN);
+                int k = v.link() * 60 / LINKED;
+                g.fill(c - 60, y + 10, c - 60 + k, y + 12, CYAN); // les deux moities se rejoignent
+                g.fill(c + 60 - k, y + 10, c + 60, y + 12, CYAN);
+            } else g.centeredText(m.font, m.player.tickCount / 10 % 2 == 0 ? "SECOND PILOT REQUIRED" : "", c, y, RED);
+
+            hemisphere(g, m, v, 8, h - 72, false, a);
+            hemisphere(g, m, v, w - 128, h - 72, true, b);
+            g.text(m.font, "[" + UraniumKeys.VIEW.shown() + "] " + VIEWS[view] + "   [" + UraniumKeys.SEAT.shown() + "] Swap seat", 8, h - 83, GREY, true);
+        }
+
+        private static void hemisphere(GuiGraphicsExtractor g, Minecraft m, Colossus v, int x, int y, boolean right, @Nullable Entity e) {
+            Entity other = v.seat(!right);
+            boolean me = e == m.player || e instanceof UraniumCopilot.Copilot && other == m.player;
+            int color = e == null ? RED : v.linked() ? me ? CYAN : GREY : AMBER;
+            g.fill(x, y, x + 120, y + 46, 0x90101820);
+            g.fill(right ? x + 118 : x, y, right ? x + 120 : x + 2, y + 46, color);
+            g.text(m.font, right ? "RIGHT HEMISPHERE" : "LEFT HEMISPHERE", x + 6, y + 4, color, true);
+            g.text(m.font, m.font.plainSubstrByWidth(e == null ? "No pilot" : e.getName().getString(), 108), x + 6, y + 15, 0xFFFFFFFF, true);
+            if (!me) return;
+            var key = right ? m.options.keyUse : m.options.keyAttack;
+            g.text(m.font, m.font.plainSubstrByWidth("[" + key.getTranslatedKeyMessage().getString() + "] Punch", 108), x + 6, y + 25, GREY, true);
+            if (v.tier(0) > 0) g.text(m.font, "[" + UraniumKeys.SHELL.shown() + "] Gun " + (v.gunReady(right) ? "ready" : "charging"), x + 6, y + 35, v.gunReady(right) ? opaque(COLORS[v.tier(0)]) : GREY, true);
+        }
+
+        /** Vue « ecran » : ce que montre la visiere, sans l'interieur de la tete. */
+        private static void screen(GuiGraphicsExtractor g, Minecraft m, Colossus v, int w, int h, int color) {
+            int dim = color & 0xFFFFFF | 0x60000000, faint = color & 0xFFFFFF | 0x0C000000, c = w / 2, d = h / 2;
+            g.fill(0, 0, w, h, 0x50061018);
+            for (int y = (int) (m.player.tickCount / 2 % 4); y < h; y += 4) g.fill(0, y, w, y + 1, faint);
+            g.fillGradient(0, 0, w, h / 5, 0xB0061018, 0x00061018);
+            g.fillGradient(0, h - h / 4, w, h, 0x00061018, 0xB0061018);
+            for (int i = 0; i < 10; i++) { int a = (90 - i * 9) << 24 | 0x061018; g.fill(i * w / 100, 0, (i + 1) * w / 100, h, a); g.fill(w - (i + 1) * w / 100, 0, w - i * w / 100, h, a); }
+            for (int s = -1; s <= 1; s += 2) { // cadre et viseur
+                int x = c + s * (w / 2 - 14);
+                g.fill(Math.min(x, x - s * 26), 16, Math.max(x, x - s * 26), 17, dim);
+                g.fill(x, 16, x + 1, 46, dim);
+                g.fill(c + s * 26 - (s < 0 ? 10 : 0), d, c + s * 26 + (s > 0 ? 10 : 0), d + 1, color);
+                g.fill(c + s * 26, d - 8, c + s * 26 + 1, d + 9, color);
+            }
+            // boussole : la direction du regard, celle du corps en trait plein
+            float look = Mth.wrapDegrees(m.player.getYRot());
+            String[] names = {"S", "SW", "W", "NW", "N", "NE", "E", "SE"};
+            for (int i = 0; i < 24; i++) {
+                float a = Mth.wrapDegrees(i * 15 - look);
+                if (Math.abs(a) > 60) continue;
+                int x = c + Math.round(a * 1.6f);
+                g.fill(x, 14, x + 1, i % 3 == 0 ? 18 : 16, dim);
+                if (i % 3 == 0) g.centeredText(m.font, names[i / 3], x, 4, color);
+            }
+            float body = Mth.wrapDegrees(v.getYRot() - look);
+            if (Math.abs(body) <= 60) g.fill(c + Math.round(body * 1.6f) - 1, 12, c + Math.round(body * 1.6f) + 2, 20, AMBER);
+            // assiette
+            for (int p = -60; p <= 60; p += 15) {
+                int y = d + Math.round((p + -m.player.getXRot()) * h / 110f);
+                if (Math.abs(y - d) > h / 5) continue;
+                for (int s = -1; s <= 1; s += 2) g.fill(Math.min(c + s * 60, c + s * 78), y, Math.max(c + s * 60, c + s * 78), y + 1, dim);
+                g.text(m.font, Integer.toString(-p), c + 82, y - 4, dim, false);
+            }
+            double speed = Math.hypot(v.getX() - v.xo, v.getZ() - v.zo) * 72;
+            g.text(m.font, "ALT " + Mth.floor(v.getY()), 20, d - 14, color, false);
+            g.text(m.font, "SPD " + Math.round(speed) + " km/h", 20, d - 4, color, false);
+            g.fill(w - 108, d - 17, w - 14, d + 17, 0x90061018);
+            for (int i = 0; i < 3; i++) g.text(m.font, GEAR[i].toUpperCase(Locale.ROOT) + " " + (v.tier(i) == 0 ? "-" : METALS[v.tier(i)]), w - 104, d - 14 + i * 10, opaque(COLORS[v.tier(i)]), false);
+        }
+    }
+}

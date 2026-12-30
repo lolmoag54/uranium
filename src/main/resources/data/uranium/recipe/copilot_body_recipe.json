@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "HUH",
+    "M M"
+  ],
+  "key": {
+    "S": "uranium:steel_plate",
+    "H": "uranium:hydraulic_piston",
+    "U": "uranium:control_unit",
+    "M": "uranium:electric_motor"
+  },
+  "result": {
+    "id": "uranium:copilot_body",
+    "count": 1
+  }
+}

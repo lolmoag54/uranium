@@ -14,6 +14,8 @@ function element(name, type, { reg = snake(name), files = [], path: p = '~/', me
   const e = { name, type, compiles: true, locked_code: locked, registry_name: reg, metadata: { files, ...meta }, path: p }, i = R.mod_elements.findIndex(x => x.name === name);
   if (i >= 0) R.mod_elements[i] = e; else R.mod_elements.unshift(e);
   if (def) json(`elements/${name}.mod.json`, { _fv: fv, _type: type, definition: def });
+  // hors de tab_element_order, MCreator retire l'objet de l'onglet a sa prochaine regeneration
+  if (def && def.creativeTabs) for (const [k, l] of Object.entries(R.tab_element_order)) { const i = l.indexOf(name), want = def.creativeTabs.includes(k); if (want && i < 0) l.push(name); else if (!want && i >= 0) l.splice(i, 1); }
   folder(p);
 }
 function folder(p) { let f = R.foldersRoot; for (const n of p.replace(/^~\/?/, '').split('/').filter(Boolean)) { let c = f.children.find(x => x.name === n); if (!c) f.children.push(c = { name: n, children: [] }); f = c; } }

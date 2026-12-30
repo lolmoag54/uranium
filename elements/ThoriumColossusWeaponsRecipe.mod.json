@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:Thoriumingot"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:Thoriumingot",
+      "CUSTOM:OrdnanceSteel",
+      "CUSTOM:Thoriumingot",
+      "CUSTOM:OrdnanceSteel",
+      "CUSTOM:RifledBarrel",
+      "CUSTOM:OrdnanceSteel",
+      "CUSTOM:Thoriumingot",
+      "CUSTOM:OrdnanceSteel",
+      "CUSTOM:Thoriumingot"
+    ],
+    "recipeReturnStack": "CUSTOM:ThoriumColossusWeapons",
+    "name": "thorium_colossus_weapons_recipe",
+    "namespace": "mod"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "Items.FEATHER"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "Items.FEATHER",
+      "CUSTOM:SteelPlate",
+      "Items.FEATHER",
+      "Items.FEATHER",
+      "CUSTOM:CopperCoil",
+      "Items.FEATHER",
+      "Items.FEATHER",
+      "",
+      "Items.FEATHER"
+    ],
+    "recipeReturnStack": "CUSTOM:CopilotWings",
+    "name": "copilot_wings_recipe",
+    "namespace": "mod"
+  }
+}

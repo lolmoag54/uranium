@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:PrecisionOptics"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:PrecisionOptics",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:ElectricMotor",
+      "CUSTOM:HydraulicPiston",
+      "",
+      "CUSTOM:OrdnanceSteel",
+      "",
+      ""
+    ],
+    "recipeReturnStack": "CUSTOM:HeronLeftArm",
+    "name": "heron_left_arm_recipe",
+    "namespace": "mod"
+  }
+}

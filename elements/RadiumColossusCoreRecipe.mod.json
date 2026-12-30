@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:Radiumingot"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:Radiumingot",
+      "CUSTOM:CopperCoil",
+      "CUSTOM:Radiumingot",
+      "CUSTOM:Capacitor",
+      "CUSTOM:UraniumColossusCore",
+      "CUSTOM:Capacitor",
+      "CUSTOM:Radiumingot",
+      "CUSTOM:CopperCoil",
+      "CUSTOM:Radiumingot"
+    ],
+    "recipeReturnStack": "CUSTOM:RadiumColossusCore",
+    "name": "radium_colossus_core_recipe",
+    "namespace": "mod"
+  }
+}

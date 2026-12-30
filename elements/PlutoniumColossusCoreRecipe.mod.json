@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:Plutoniumingot"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:Plutoniumingot",
+      "CUSTOM:CopperCoil",
+      "CUSTOM:Plutoniumingot",
+      "CUSTOM:Capacitor",
+      "CUSTOM:PoloniumColossusCore",
+      "CUSTOM:Capacitor",
+      "CUSTOM:Plutoniumingot",
+      "CUSTOM:CopperCoil",
+      "CUSTOM:Plutoniumingot"
+    ],
+    "recipeReturnStack": "CUSTOM:PlutoniumColossusCore",
+    "name": "plutonium_colossus_core_recipe",
+    "namespace": "mod"
+  }
+}

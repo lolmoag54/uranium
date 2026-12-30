@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/colossus_hangar",
+  "textures": {
+    "0": "uranium:block/colossus_hangar",
+    "all": "uranium:block/colossus_hangar",
+    "particle": "uranium:block/colossus_hangar"
+  }
+}

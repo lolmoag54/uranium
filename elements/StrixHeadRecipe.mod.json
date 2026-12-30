@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:SteelPlate"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:SteelPlate",
+      "Blocks.GLASS",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:CircuitBoard",
+      "CUSTOM:ControlUnit",
+      "CUSTOM:CircuitBoard",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:PrecisionOptics",
+      "CUSTOM:SteelPlate"
+    ],
+    "recipeReturnStack": "CUSTOM:StrixHead",
+    "name": "strix_head_recipe",
+    "namespace": "mod"
+  }
+}

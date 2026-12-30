@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XOX",
+    "OcO",
+    "XOX"
+  ],
+  "key": {
+    "X": "uranium:poloniumingot",
+    "O": "uranium:ordnance_steel",
+    "c": "uranium:radium_colossus_weapons"
+  },
+  "result": {
+    "id": "uranium:polonium_colossus_weapons",
+    "count": 1
+  }
+}

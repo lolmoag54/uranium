@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XWX",
+    "AcA",
+    "XWX"
+  ],
+  "key": {
+    "X": "uranium:plutoniumingot",
+    "W": "uranium:copper_coil",
+    "A": "uranium:capacitor",
+    "c": "uranium:polonium_colossus_core"
+  },
+  "result": {
+    "id": "uranium:plutonium_colossus_core",
+    "count": 1
+  }
+}

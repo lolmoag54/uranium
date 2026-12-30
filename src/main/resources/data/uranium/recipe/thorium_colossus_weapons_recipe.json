@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XOX",
+    "OcO",
+    "XOX"
+  ],
+  "key": {
+    "X": "uranium:thoriumingot",
+    "O": "uranium:ordnance_steel",
+    "c": "uranium:rifled_barrel"
+  },
+  "result": {
+    "id": "uranium:thorium_colossus_weapons",
+    "count": 1
+  }
+}

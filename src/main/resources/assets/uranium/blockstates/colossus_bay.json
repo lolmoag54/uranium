@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,formed=true": {
+      "model": "uranium:block/colossus_bay_0"
+    },
+    "facing=north,formed=false": {
+      "model": "uranium:block/colossus_bay"
+    },
+    "facing=east,formed=true": {
+      "model": "uranium:block/colossus_bay_0",
+      "y": 90
+    },
+    "facing=east,formed=false": {
+      "model": "uranium:block/colossus_bay",
+      "y": 90
+    },
+    "facing=south,formed=true": {
+      "model": "uranium:block/colossus_bay_0",
+      "y": 180
+    },
+    "facing=south,formed=false": {
+      "model": "uranium:block/colossus_bay",
+      "y": 180
+    },
+    "facing=west,formed=true": {
+      "model": "uranium:block/colossus_bay_0",
+      "y": 270
+    },
+    "facing=west,formed=false": {
+      "model": "uranium:block/colossus_bay",
+      "y": 270
+    }
+  }
+}

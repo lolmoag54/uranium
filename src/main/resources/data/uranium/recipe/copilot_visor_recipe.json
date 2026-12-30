@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SVS",
+    "   "
+  ],
+  "key": {
+    "S": "uranium:steel_plate",
+    "V": "minecraft:glass"
+  },
+  "result": {
+    "id": "uranium:copilot_visor",
+    "count": 1
+  }
+}

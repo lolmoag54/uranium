@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XOX",
+    "OcO",
+    "XOX"
+  ],
+  "key": {
+    "X": "uranium:enricheduranium",
+    "O": "uranium:ordnance_steel",
+    "c": "uranium:thorium_colossus_weapons"
+  },
+  "result": {
+    "id": "uranium:uranium_colossus_weapons",
+    "count": 1
+  }
+}

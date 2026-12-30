@@ -1,0 +1,18 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "colossus_hangar",
+        "particle": "colossus_hangar"
+      }
+    },
+    "on": {
+      "name": "on",
+      "map": {
+        "0": "colossus_hangar_on",
+        "particle": "colossus_hangar_on"
+      }
+    }
+  }
+}

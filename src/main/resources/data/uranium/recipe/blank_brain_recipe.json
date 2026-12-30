@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WPW",
+    "NCN",
+    "WPW"
+  ],
+  "key": {
+    "W": "uranium:copper_coil",
+    "P": "uranium:prossesor",
+    "N": "uranium:engravedsilicon",
+    "C": "uranium:circuit_board"
+  },
+  "result": {
+    "id": "uranium:blank_brain",
+    "count": 1
+  }
+}

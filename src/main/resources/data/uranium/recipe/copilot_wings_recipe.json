@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XSX",
+    "XWX",
+    "X X"
+  ],
+  "key": {
+    "X": "minecraft:feather",
+    "S": "uranium:steel_plate",
+    "W": "uranium:copper_coil"
+  },
+  "result": {
+    "id": "uranium:copilot_wings",
+    "count": 1
+  }
+}

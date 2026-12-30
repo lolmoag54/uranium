@@ -947,8 +947,8 @@ public final class UraniumVehicles {
         public static void tick(ClientTickEvent.Post e) {
             Minecraft m = Minecraft.getInstance();
             Vehicle v = m.player != null && m.player.getVehicle() instanceof Vehicle x ? x : null;
-            while (SEAT.consumeClick()) if (v != null) ClientPacketDistributor.sendToServer(new Act(Act.SEAT));
-            while (AMMO.consumeClick()) if (v != null) ClientPacketDistributor.sendToServer(new Act(Act.AMMO));
+            while (v != null && SEAT.consumeClick()) ClientPacketDistributor.sendToServer(new Act(Act.SEAT));
+            while (v != null && AMMO.consumeClick()) ClientPacketDistributor.sendToServer(new Act(Act.AMMO));
             while (HORN.consumeClick()) if (v != null) ClientPacketDistributor.sendToServer(new Act(Act.HORN));
             while (LIGHTS.consumeClick()) if (v != null) ClientPacketDistributor.sendToServer(new Act(Act.LIGHTS));
             if (m.level != null && m.level.getGameTime() % 4 == 0) beams(m);

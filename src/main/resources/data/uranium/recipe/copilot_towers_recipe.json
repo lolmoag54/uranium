@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "X X",
+    "X X",
+    "SYS"
+  ],
+  "key": {
+    "X": "minecraft:brick",
+    "S": "uranium:steel_plate",
+    "Y": "minecraft:glowstone_dust"
+  },
+  "result": {
+    "id": "uranium:copilot_towers",
+    "count": 1
+  }
+}

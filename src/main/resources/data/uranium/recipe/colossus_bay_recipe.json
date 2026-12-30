@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "CUC",
+    "SHS"
+  ],
+  "key": {
+    "S": "uranium:steel_plate",
+    "G": "uranium:steel_gear",
+    "C": "uranium:circuit_board",
+    "U": "uranium:control_unit",
+    "H": "uranium:hydraulic_piston"
+  },
+  "result": {
+    "id": "uranium:colossus_bay",
+    "count": 1
+  }
+}

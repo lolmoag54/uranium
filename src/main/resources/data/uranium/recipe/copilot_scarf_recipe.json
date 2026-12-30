@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XYX",
+    "  X",
+    "   "
+  ],
+  "key": {
+    "X": "minecraft:string",
+    "Y": "minecraft:red_dye"
+  },
+  "result": {
+    "id": "uranium:copilot_scarf",
+    "count": 1
+  }
+}

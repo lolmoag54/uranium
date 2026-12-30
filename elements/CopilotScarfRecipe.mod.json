@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "Items.STRING"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "Items.STRING",
+      "Items.RED_DYE",
+      "Items.STRING",
+      "",
+      "",
+      "Items.STRING",
+      "",
+      "",
+      ""
+    ],
+    "recipeReturnStack": "CUSTOM:CopilotScarf",
+    "name": "copilot_scarf_recipe",
+    "namespace": "mod"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FSS",
+    "MH ",
+    "O  "
+  ],
+  "key": {
+    "F": "uranium:precision_optics",
+    "S": "uranium:steel_plate",
+    "M": "uranium:electric_motor",
+    "H": "uranium:hydraulic_piston",
+    "O": "uranium:ordnance_steel"
+  },
+  "result": {
+    "id": "uranium:heron_left_arm",
+    "count": 1
+  }
+}

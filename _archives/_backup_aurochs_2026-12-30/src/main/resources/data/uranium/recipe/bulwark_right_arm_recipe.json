@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FSS",
+    "HM ",
+    "O  "
+  ],
+  "key": {
+    "F": "uranium:lead_plate",
+    "S": "uranium:steel_plate",
+    "H": "uranium:hydraulic_piston",
+    "M": "uranium:electric_motor",
+    "O": "uranium:ordnance_steel"
+  },
+  "result": {
+    "id": "uranium:bulwark_right_arm",
+    "count": 1
+  }
+}

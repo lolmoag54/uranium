@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XSX",
+    "ScS",
+    "XSX"
+  ],
+  "key": {
+    "X": "uranium:plutoniumingot",
+    "S": "uranium:steel_plate",
+    "c": "uranium:polonium_colossus_armor"
+  },
+  "result": {
+    "id": "uranium:plutonium_colossus_armor",
+    "count": 1
+  }
+}

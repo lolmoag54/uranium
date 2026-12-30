@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "Items.BONE"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "Items.BONE",
+      "",
+      "Items.BONE",
+      "Items.BONE",
+      "Items.COPPER_INGOT",
+      "Items.BONE",
+      "",
+      "",
+      ""
+    ],
+    "recipeReturnStack": "CUSTOM:CopilotHorns",
+    "name": "copilot_horns_recipe",
+    "namespace": "mod"
+  }
+}

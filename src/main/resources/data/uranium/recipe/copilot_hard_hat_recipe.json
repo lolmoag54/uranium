@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "YSY",
+    "S S",
+    "   "
+  ],
+  "key": {
+    "Y": "minecraft:yellow_dye",
+    "S": "uranium:steel_plate"
+  },
+  "result": {
+    "id": "uranium:copilot_hard_hat",
+    "count": 1
+  }
+}

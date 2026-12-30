@@ -39,7 +39,7 @@ public final class UraniumKeys {
         @Override public boolean isActive() {
             Minecraft m = Minecraft.getInstance();
             Screen s = m.screen;
-            boolean ride = m.player != null && m.player.getVehicle() instanceof UraniumVehicles.Vehicle;
+            boolean ride = m.player != null && (m.player.getVehicle() instanceof UraniumVehicles.Vehicle || m.player.getVehicle() instanceof UraniumColossus.Colossus);
             return switch (this) {
                 case ANY -> true;
                 case GAME, WEAPON -> s == null;
@@ -93,7 +93,7 @@ public final class UraniumKeys {
     public static final Key RELOAD = key("Reload weapon", Where.WEAPON, GLFW.GLFW_KEY_R, WEAPONS), NEXT_ROUND = new Key("key.uranium.next_round", Where.WEAPON, KeyModifier.SHIFT, GLFW.GLFW_KEY_R, WEAPONS), SELECT = key("Weapon fire mode", Where.WEAPON, GLFW.GLFW_KEY_B, WEAPONS),
             ATTACH = key("Weapon attachments", Where.WEAPON, GLFW.GLFW_KEY_V, WEAPONS), INSPECT = key("Inspect weapon", Where.WEAPON, GLFW.GLFW_KEY_X, WEAPONS);
     // ------------------------------------------------------------------ vehicules
-    public static final Key SEAT = key("Vehicle: change seat", Where.VEHICLE, GLFW.GLFW_KEY_N, VEHICLES), SHELL = key("Vehicle: change ammo", Where.VEHICLE, GLFW.GLFW_KEY_B, VEHICLES), HORN = key("Vehicle: horn", Where.VEHICLE, GLFW.GLFW_KEY_J, VEHICLES), LIGHTS = key("Vehicle: headlights", Where.VEHICLE, GLFW.GLFW_KEY_O, VEHICLES);
+    public static final Key SEAT = key("Vehicle: change seat", Where.VEHICLE, GLFW.GLFW_KEY_N, VEHICLES), SHELL = key("Vehicle: change ammo", Where.VEHICLE, GLFW.GLFW_KEY_B, VEHICLES), HORN = key("Vehicle: horn", Where.VEHICLE, GLFW.GLFW_KEY_J, VEHICLES), LIGHTS = key("Vehicle: headlights", Where.VEHICLE, GLFW.GLFW_KEY_O, VEHICLES), VIEW = key("Colossus: change view", Where.VEHICLE, GLFW.GLFW_KEY_V, VEHICLES);
     // ------------------------------------------------------------------ arbre technologique
     public static final Key T_SEARCH = tree("search", GLFW.GLFW_KEY_F), T_NEXT = tree("next", GLFW.GLFW_KEY_N), T_CENTER = tree("center", GLFW.GLFW_KEY_R), T_LINKS = tree("links", GLFW.GLFW_KEY_B), T_ALMANAC = tree("almanac", GLFW.GLFW_KEY_J), T_OVER = tree("overview", GLFW.GLFW_KEY_O),
             T_BACK = tree("back", GLFW.GLFW_KEY_BACKSPACE), T_RECIPE = tree("recipe", GLFW.GLFW_KEY_C), T_GUIDE = tree("guide", GLFW.GLFW_KEY_P), T_LEFT = tree("previous_page", GLFW.GLFW_KEY_LEFT), T_RIGHT = tree("next_page", GLFW.GLFW_KEY_RIGHT), T_FILTER = tree("filter", GLFW.GLFW_KEY_TAB), T_ALL = tree("all", GLFW.GLFW_KEY_0);
@@ -124,7 +124,7 @@ public final class UraniumKeys {
     private static Key word(String w) {
         return switch (w) {
             case "tree" -> TREE; case "relics" -> RELICS; case "build" -> BUILD; case "attach" -> ATTACH; case "inspect" -> INSPECT; case "reload" -> RELOAD; case "select" -> SELECT;
-            case "seat" -> SEAT; case "shell" -> SHELL; case "horn" -> HORN; case "lights" -> LIGHTS; case "recipe" -> T_RECIPE; case "almanac" -> T_ALMANAC; case "next" -> T_NEXT;
+            case "seat" -> SEAT; case "shell" -> SHELL; case "horn" -> HORN; case "lights" -> LIGHTS; case "view" -> VIEW; case "recipe" -> T_RECIPE; case "almanac" -> T_ALMANAC; case "next" -> T_NEXT;
             default -> null;
         };
     }

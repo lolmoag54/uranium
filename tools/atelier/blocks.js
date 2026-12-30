@@ -130,7 +130,7 @@ function cloneBlock(from, name, title, tip, { slots = 0, ins = [], energy, forme
   if (energy) e = e.replace(/new SimpleEnergyHandler\([^)]*\)/, `new SimpleEnergyHandler(${energy}, ${energy}, ${energy}, 0)`);
   mc.write(`${J}block/${name}Block.java`, b); mc.write(`${J}block/entity/${name}BlockEntity.java`, e);
   const t = JSON.parse(mc.read(`elements/${from}.mod.json`)).definition;
-  Object.assign(t, { texture: reg, name: title, specialInformation: { fixedValue: tip }, inventorySize: slots, inventoryDropWhenDestroyed: !!slots, inventoryInSlotIDs: ins, inventoryOutSlotIDs: [], inventoryStackSize: 99, ...(energy ? { energyCapacity: energy, energyMaxReceive: energy, energyMaxExtract: energy } : {}) });
+  Object.assign(t, { texture: reg, name: title, creativeTabs: [`CUSTOM:${tab}`], specialInformation: { fixedValue: tip }, inventorySize: slots, inventoryDropWhenDestroyed: !!slots, inventoryInSlotIDs: ins, inventoryOutSlotIDs: [], inventoryStackSize: 99, ...(energy ? { energyCapacity: energy, energyMaxReceive: energy, energyMaxExtract: energy } : {}) });
   if (formed) {
     t.customModelName = `${reg}:default`; t.states[0].texture = `${reg}_on`; t.states[0].customModelName = `${reg}:on`; Object.assign(t, { hasTransparency: true, transparencyType: 'CUTOUT' });
     model(reg, on, seed); const lit = require('fs').readFileSync(mc.abs(`${A}textures/block/${reg}.png`)); model(reg, boxes, seed); require('fs').writeFileSync(mc.abs(`${A}textures/block/${reg}_on.png`), lit); // memes cubes, seules les matieres changent

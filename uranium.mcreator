@@ -1,6 +1,1207 @@
 {
   "mod_elements": [
     {
+      "name": "CopilotScarfRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_scarf_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_scarf_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotScarf",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_scarf",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_scarf.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotScarfItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_scarf.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotPadsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_pads_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_pads_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotPads",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_pads",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_pads.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotPadsItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_pads.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotWingsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_wings_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_wings_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotWings",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_wings",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_wings.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotWingsItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_wings.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotTowersRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_towers_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_towers_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotTowers",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_towers",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_towers.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotTowersItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_towers.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotCapeRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_cape_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_cape_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotCape",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_cape",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_cape.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotCapeItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_cape.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotVisorRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_visor_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_visor_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotVisor",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_visor",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_visor.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotVisorItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_visor.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotGogglesRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_goggles_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_goggles_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotGoggles",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_goggles",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_goggles.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotGogglesItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_goggles.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotTopHatRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_top_hat_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_top_hat_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotTopHat",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_top_hat",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_top_hat.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotTopHatItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_top_hat.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotHardHatRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_hard_hat_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_hard_hat_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotHardHat",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_hard_hat",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_hard_hat.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotHardHatItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_hard_hat.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotTuftsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_tufts_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_tufts_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotTufts",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_tufts",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_tufts.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotTuftsItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_tufts.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotHornsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_horns_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_horns_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotHorns",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_horns",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_horns.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotHornsItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_horns.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "StrixLegsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "strix_legs_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/strix_legs_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "StrixLegs",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "strix_legs",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/strix_legs.json",
+          "src/main/java/net/mcreator/uranium/item/StrixLegsItem.java",
+          "src/main/resources/assets/uranium/models/item/strix_legs.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "StrixRightArmRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "strix_right_arm_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/strix_right_arm_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "StrixRightArm",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "strix_right_arm",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/strix_right_arm.json",
+          "src/main/java/net/mcreator/uranium/item/StrixRightArmItem.java",
+          "src/main/resources/assets/uranium/models/item/strix_right_arm.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "StrixLeftArmRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "strix_left_arm_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/strix_left_arm_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "StrixLeftArm",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "strix_left_arm",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/strix_left_arm.json",
+          "src/main/java/net/mcreator/uranium/item/StrixLeftArmItem.java",
+          "src/main/resources/assets/uranium/models/item/strix_left_arm.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "StrixHeadRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "strix_head_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/strix_head_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "StrixHead",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "strix_head",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/strix_head.json",
+          "src/main/java/net/mcreator/uranium/item/StrixHeadItem.java",
+          "src/main/resources/assets/uranium/models/item/strix_head.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "StrixTorsoRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "strix_torso_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/strix_torso_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "StrixTorso",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "strix_torso",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/strix_torso.json",
+          "src/main/java/net/mcreator/uranium/item/StrixTorsoItem.java",
+          "src/main/resources/assets/uranium/models/item/strix_torso.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "ColossusHangarRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "colossus_hangar_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/colossus_hangar_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "ColossusHangar",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "colossus_hangar",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/ColossusHangarBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/ColossusHangarBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/colossus_hangar.json",
+          "src/main/resources/data/uranium/loot_table/blocks/colossus_hangar.json",
+          "src/main/resources/assets/uranium/items/colossus_hangar.json",
+          "src/main/resources/assets/uranium/models/item/colossus_hangar.json",
+          "src/main/resources/assets/uranium/models/block/colossus_hangar.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "AurochsLegsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "aurochs_legs_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/aurochs_legs_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "AurochsLegs",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "aurochs_legs",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/aurochs_legs.json",
+          "src/main/java/net/mcreator/uranium/item/AurochsLegsItem.java",
+          "src/main/resources/assets/uranium/models/item/aurochs_legs.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "AurochsRightArmRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "aurochs_right_arm_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/aurochs_right_arm_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "AurochsRightArm",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "aurochs_right_arm",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/aurochs_right_arm.json",
+          "src/main/java/net/mcreator/uranium/item/AurochsRightArmItem.java",
+          "src/main/resources/assets/uranium/models/item/aurochs_right_arm.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "AurochsLeftArmRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "aurochs_left_arm_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/aurochs_left_arm_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "AurochsLeftArm",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "aurochs_left_arm",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/aurochs_left_arm.json",
+          "src/main/java/net/mcreator/uranium/item/AurochsLeftArmItem.java",
+          "src/main/resources/assets/uranium/models/item/aurochs_left_arm.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "AurochsHeadRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "aurochs_head_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/aurochs_head_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "AurochsHead",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "aurochs_head",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/aurochs_head.json",
+          "src/main/java/net/mcreator/uranium/item/AurochsHeadItem.java",
+          "src/main/resources/assets/uranium/models/item/aurochs_head.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "AurochsTorsoRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "aurochs_torso_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/aurochs_torso_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "AurochsTorso",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "aurochs_torso",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/aurochs_torso.json",
+          "src/main/java/net/mcreator/uranium/item/AurochsTorsoItem.java",
+          "src/main/resources/assets/uranium/models/item/aurochs_torso.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "UraniumCopilot",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_copilot",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumCopilot.java"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "UraniumColossus",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_colossus",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumColossus.java"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "BrainScannerRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "brain_scanner_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/brain_scanner_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "BrainScanner",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "brain_scanner",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/BrainScannerBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/BrainScannerBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/brain_scanner.json",
+          "src/main/resources/data/uranium/loot_table/blocks/brain_scanner.json",
+          "src/main/resources/assets/uranium/items/brain_scanner.json",
+          "src/main/resources/assets/uranium/models/item/brain_scanner.json",
+          "src/main/resources/assets/uranium/models/block/brain_scanner.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "ColossusBayRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "colossus_bay_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/colossus_bay_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "ColossusBay",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "colossus_bay",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/ColossusBayBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/ColossusBayBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/colossus_bay.json",
+          "src/main/resources/data/uranium/loot_table/blocks/colossus_bay.json",
+          "src/main/resources/assets/uranium/items/colossus_bay.json",
+          "src/main/resources/assets/uranium/models/item/colossus_bay.json",
+          "src/main/resources/assets/uranium/models/block/colossus_bay.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotBodyRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_body_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/copilot_body_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "CopilotBody",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "copilot_body",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/copilot_body.json",
+          "src/main/java/net/mcreator/uranium/item/CopilotBodyItem.java",
+          "src/main/resources/assets/uranium/models/item/copilot_body.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "IndustrialBrain",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "industrial_brain",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/industrial_brain.json",
+          "src/main/java/net/mcreator/uranium/item/IndustrialBrainItem.java",
+          "src/main/resources/assets/uranium/models/item/industrial_brain.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "BlankBrainRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "blank_brain_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/blank_brain_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "BlankBrain",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "blank_brain",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/blank_brain.json",
+          "src/main/java/net/mcreator/uranium/item/BlankBrainItem.java",
+          "src/main/resources/assets/uranium/models/item/blank_brain.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PlutoniumColossusCoreRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_colossus_core_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutonium_colossus_core_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PlutoniumColossusCore",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_colossus_core",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/plutonium_colossus_core.json",
+          "src/main/java/net/mcreator/uranium/item/PlutoniumColossusCoreItem.java",
+          "src/main/resources/assets/uranium/models/item/plutonium_colossus_core.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PlutoniumColossusArmorRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_colossus_armor_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutonium_colossus_armor_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PlutoniumColossusArmor",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_colossus_armor",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/plutonium_colossus_armor.json",
+          "src/main/java/net/mcreator/uranium/item/PlutoniumColossusArmorItem.java",
+          "src/main/resources/assets/uranium/models/item/plutonium_colossus_armor.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PlutoniumColossusWeaponsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_colossus_weapons_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/plutonium_colossus_weapons_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PlutoniumColossusWeapons",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "plutonium_colossus_weapons",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/plutonium_colossus_weapons.json",
+          "src/main/java/net/mcreator/uranium/item/PlutoniumColossusWeaponsItem.java",
+          "src/main/resources/assets/uranium/models/item/plutonium_colossus_weapons.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PoloniumColossusCoreRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_colossus_core_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polonium_colossus_core_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PoloniumColossusCore",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_colossus_core",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/polonium_colossus_core.json",
+          "src/main/java/net/mcreator/uranium/item/PoloniumColossusCoreItem.java",
+          "src/main/resources/assets/uranium/models/item/polonium_colossus_core.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PoloniumColossusArmorRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_colossus_armor_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polonium_colossus_armor_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PoloniumColossusArmor",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_colossus_armor",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/polonium_colossus_armor.json",
+          "src/main/java/net/mcreator/uranium/item/PoloniumColossusArmorItem.java",
+          "src/main/resources/assets/uranium/models/item/polonium_colossus_armor.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PoloniumColossusWeaponsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_colossus_weapons_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/polonium_colossus_weapons_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "PoloniumColossusWeapons",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "polonium_colossus_weapons",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/polonium_colossus_weapons.json",
+          "src/main/java/net/mcreator/uranium/item/PoloniumColossusWeaponsItem.java",
+          "src/main/resources/assets/uranium/models/item/polonium_colossus_weapons.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "RadiumColossusCoreRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_colossus_core_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/radium_colossus_core_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "RadiumColossusCore",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_colossus_core",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/radium_colossus_core.json",
+          "src/main/java/net/mcreator/uranium/item/RadiumColossusCoreItem.java",
+          "src/main/resources/assets/uranium/models/item/radium_colossus_core.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "RadiumColossusArmorRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_colossus_armor_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/radium_colossus_armor_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "RadiumColossusArmor",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_colossus_armor",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/radium_colossus_armor.json",
+          "src/main/java/net/mcreator/uranium/item/RadiumColossusArmorItem.java",
+          "src/main/resources/assets/uranium/models/item/radium_colossus_armor.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "RadiumColossusWeaponsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_colossus_weapons_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/radium_colossus_weapons_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "RadiumColossusWeapons",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "radium_colossus_weapons",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/radium_colossus_weapons.json",
+          "src/main/java/net/mcreator/uranium/item/RadiumColossusWeaponsItem.java",
+          "src/main/resources/assets/uranium/models/item/radium_colossus_weapons.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "UraniumColossusCoreRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_colossus_core_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/uranium_colossus_core_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "UraniumColossusCore",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_colossus_core",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/uranium_colossus_core.json",
+          "src/main/java/net/mcreator/uranium/item/UraniumColossusCoreItem.java",
+          "src/main/resources/assets/uranium/models/item/uranium_colossus_core.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "UraniumColossusArmorRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_colossus_armor_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/uranium_colossus_armor_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "UraniumColossusArmor",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_colossus_armor",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/uranium_colossus_armor.json",
+          "src/main/java/net/mcreator/uranium/item/UraniumColossusArmorItem.java",
+          "src/main/resources/assets/uranium/models/item/uranium_colossus_armor.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "UraniumColossusWeaponsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_colossus_weapons_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/uranium_colossus_weapons_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "UraniumColossusWeapons",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "uranium_colossus_weapons",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/uranium_colossus_weapons.json",
+          "src/main/java/net/mcreator/uranium/item/UraniumColossusWeaponsItem.java",
+          "src/main/resources/assets/uranium/models/item/uranium_colossus_weapons.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "ThoriumColossusCoreRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_colossus_core_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/thorium_colossus_core_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "ThoriumColossusCore",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_colossus_core",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/thorium_colossus_core.json",
+          "src/main/java/net/mcreator/uranium/item/ThoriumColossusCoreItem.java",
+          "src/main/resources/assets/uranium/models/item/thorium_colossus_core.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "ThoriumColossusArmorRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_colossus_armor_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/thorium_colossus_armor_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "ThoriumColossusArmor",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_colossus_armor",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/thorium_colossus_armor.json",
+          "src/main/java/net/mcreator/uranium/item/ThoriumColossusArmorItem.java",
+          "src/main/resources/assets/uranium/models/item/thorium_colossus_armor.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "ThoriumColossusWeaponsRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_colossus_weapons_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/thorium_colossus_weapons_recipe.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
+      "name": "ThoriumColossusWeapons",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "thorium_colossus_weapons",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/thorium_colossus_weapons.json",
+          "src/main/java/net/mcreator/uranium/item/ThoriumColossusWeaponsItem.java",
+          "src/main/resources/assets/uranium/models/item/thorium_colossus_weapons.json"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
       "name": "UraniumMachineScreens",
       "type": "code",
       "compiles": true,
@@ -1178,6 +2379,17 @@
       "compiles": true,
       "locked_code": false,
       "registry_name": "vehiclescreativetab",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/creative tab"
+    },
+    {
+      "name": "Colossuscreativetab",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "colossuscreativetab",
       "metadata": {
         "files": []
       },
@@ -27650,7 +28862,10 @@
       "~ClimateCeilingUnit@CUSTOM:ClimateCeilingUnit",
       "CUSTOM:PcCase",
       "CUSTOM:PcBench",
-      "CUSTOM:PcMonitor"
+      "CUSTOM:PcMonitor",
+      "CUSTOM:ColossusBay",
+      "CUSTOM:BrainScanner",
+      "CUSTOM:ColossusHangar"
     ],
     "BLOCKS:minecraft:needs_iron_tool": [
       "~CoreStabilizer@CUSTOM:CoreStabilizer",
@@ -28463,6 +29678,50 @@
       "VehicleWheel",
       "Jerrycan",
       "TankShell"
+    ],
+    "CUSTOM:Colossuscreativetab": [
+      "ColossusBay",
+      "AurochsTorso",
+      "AurochsHead",
+      "AurochsLeftArm",
+      "AurochsRightArm",
+      "AurochsLegs",
+      "ThoriumColossusWeapons",
+      "ThoriumColossusArmor",
+      "ThoriumColossusCore",
+      "UraniumColossusWeapons",
+      "UraniumColossusArmor",
+      "UraniumColossusCore",
+      "RadiumColossusWeapons",
+      "RadiumColossusArmor",
+      "RadiumColossusCore",
+      "PoloniumColossusWeapons",
+      "PoloniumColossusArmor",
+      "PoloniumColossusCore",
+      "PlutoniumColossusWeapons",
+      "PlutoniumColossusArmor",
+      "PlutoniumColossusCore",
+      "BrainScanner",
+      "BlankBrain",
+      "IndustrialBrain",
+      "CopilotBody",
+      "ColossusHangar",
+      "StrixTorso",
+      "StrixHead",
+      "StrixLeftArm",
+      "StrixRightArm",
+      "StrixLegs",
+      "CopilotHorns",
+      "CopilotTufts",
+      "CopilotHardHat",
+      "CopilotTopHat",
+      "CopilotGoggles",
+      "CopilotVisor",
+      "CopilotCape",
+      "CopilotTowers",
+      "CopilotWings",
+      "CopilotPads",
+      "CopilotScarf"
     ],
     "CUSTOM:Foodcreativetab": [
       "RawGlowfin",
@@ -31250,30 +32509,139 @@
       "item.uranium.climate_ceiling_unit": "Ceiling Climate Unit",
       "block.uranium.climate_ceiling_unit.description_0": "45 kW of cooling or heating: as much as three indoor units.",
       "block.uranium.climate_ceiling_unit.description_1": "Hang it under the ceiling of a closed room, with a refrigerant line.",
-      "block.uranium.climate_ceiling_unit.description_2": "Right-click: its remote."
+      "block.uranium.climate_ceiling_unit.description_2": "Right-click: its remote.",
+      "item.uranium.thorium_colossus_weapons": "Thorium Colossus Weapons",
+      "item.uranium.thorium_colossus_weapons.description_0": "Colossus damage +40%, and two shoulder guns.",
+      "item.uranium.thorium_colossus_weapons.description_1": "Right-click a colossus with it. The old set comes back to you.",
+      "item.uranium.thorium_colossus_armor": "Thorium Colossus Armor",
+      "item.uranium.thorium_colossus_armor.description_0": "Colossus health +25%.",
+      "item.uranium.thorium_colossus_armor.description_1": "Right-click a colossus with it. The old set comes back to you.",
+      "item.uranium.thorium_colossus_core": "Thorium Colossus Core",
+      "item.uranium.thorium_colossus_core.description_0": "Colossus speed and jump +8%.",
+      "item.uranium.thorium_colossus_core.description_1": "Right-click a colossus with it. The old core comes back to you.",
+      "item.uranium.uranium_colossus_weapons": "Uranium Colossus Weapons",
+      "item.uranium.uranium_colossus_weapons.description_0": "Colossus damage +80%, and two shoulder guns.",
+      "item.uranium.uranium_colossus_weapons.description_1": "Right-click a colossus with it. The old set comes back to you.",
+      "item.uranium.uranium_colossus_armor": "Uranium Colossus Armor",
+      "item.uranium.uranium_colossus_armor.description_0": "Colossus health +55%.",
+      "item.uranium.uranium_colossus_armor.description_1": "Right-click a colossus with it. The old set comes back to you.",
+      "item.uranium.uranium_colossus_core": "Uranium Colossus Core",
+      "item.uranium.uranium_colossus_core.description_0": "Colossus speed and jump +16%.",
+      "item.uranium.uranium_colossus_core.description_1": "Right-click a colossus with it. The old core comes back to you.",
+      "item.uranium.radium_colossus_weapons": "Radium Colossus Weapons",
+      "item.uranium.radium_colossus_weapons.description_0": "Colossus damage +130%, and two shoulder guns.",
+      "item.uranium.radium_colossus_weapons.description_1": "Right-click a colossus with it. The old set comes back to you.",
+      "item.uranium.radium_colossus_armor": "Radium Colossus Armor",
+      "item.uranium.radium_colossus_armor.description_0": "Colossus health +90%.",
+      "item.uranium.radium_colossus_armor.description_1": "Right-click a colossus with it. The old set comes back to you.",
+      "item.uranium.radium_colossus_core": "Radium Colossus Core",
+      "item.uranium.radium_colossus_core.description_0": "Colossus speed and jump +25%.",
+      "item.uranium.radium_colossus_core.description_1": "Right-click a colossus with it. The old core comes back to you.",
+      "item.uranium.polonium_colossus_weapons": "Polonium Colossus Weapons",
+      "item.uranium.polonium_colossus_weapons.description_0": "Colossus damage +190%, and two shoulder guns.",
+      "item.uranium.polonium_colossus_weapons.description_1": "Right-click a colossus with it. The old set comes back to you.",
+      "item.uranium.polonium_colossus_armor": "Polonium Colossus Armor",
+      "item.uranium.polonium_colossus_armor.description_0": "Colossus health +130%.",
+      "item.uranium.polonium_colossus_armor.description_1": "Right-click a colossus with it. The old set comes back to you.",
+      "item.uranium.polonium_colossus_core": "Polonium Colossus Core",
+      "item.uranium.polonium_colossus_core.description_0": "Colossus speed and jump +35%.",
+      "item.uranium.polonium_colossus_core.description_1": "Right-click a colossus with it. The old core comes back to you.",
+      "item.uranium.plutonium_colossus_weapons": "Plutonium Colossus Weapons",
+      "item.uranium.plutonium_colossus_weapons.description_0": "Colossus damage +260%, and two shoulder guns.",
+      "item.uranium.plutonium_colossus_weapons.description_1": "Right-click a colossus with it. The old set comes back to you.",
+      "item.uranium.plutonium_colossus_armor": "Plutonium Colossus Armor",
+      "item.uranium.plutonium_colossus_armor.description_0": "Colossus health +180%.",
+      "item.uranium.plutonium_colossus_armor.description_1": "Right-click a colossus with it. The old set comes back to you.",
+      "item.uranium.plutonium_colossus_core": "Plutonium Colossus Core",
+      "item.uranium.plutonium_colossus_core.description_0": "Colossus speed and jump +45%.",
+      "item.uranium.plutonium_colossus_core.description_1": "Right-click a colossus with it. The old core comes back to you.",
+      "item.uranium.blank_brain": "Blank Neural Core",
+      "item.uranium.blank_brain.description_0": "Put it in a brain scanner, then stay next to it.",
+      "item.uranium.industrial_brain": "Industrial Brain",
+      "item.uranium.industrial_brain.description_0": "A copy of your brain. Right-click a copilot body with it.",
+      "item.uranium.copilot_body": "Copilot Body",
+      "item.uranium.copilot_body.description_0": "A robot your size. Place it, then give it an industrial brain.",
+      "item.uranium.copilot_body.description_1": "It can hold the other half of the neural link.",
+      "block.uranium.colossus_bay": "Colossus Assembly Bay",
+      "item.uranium.colossus_bay": "Colossus Assembly Bay",
+      "block.uranium.colossus_bay.description_0": "Right-click it with a colossus torso, then with the other parts.",
+      "block.uranium.colossus_bay.description_1": "Empty hand: opens the menu to swap parts. A colossus that walks in is docked again.",
+      "block.uranium.brain_scanner": "Brain Scanner",
+      "item.uranium.brain_scanner": "Brain Scanner",
+      "block.uranium.brain_scanner.description_0": "Put in a blank neural core and stay within 3 blocks for 10 seconds.",
+      "block.uranium.brain_scanner.description_1": "Your brain stays yours: this is only a copy.",
+      "item.uranium.aurochs_torso": "Aurochs Torso",
+      "item.uranium.aurochs_torso.description_0": "Right-click an assembly bay with it: every colossus starts with its torso.",
+      "item.uranium.aurochs_head": "Aurochs Head",
+      "item.uranium.aurochs_head.description_0": "Right-click the assembly bay with it, once the Aurochs torso is in place.",
+      "item.uranium.aurochs_left_arm": "Aurochs Left Arm",
+      "item.uranium.aurochs_left_arm.description_0": "Right-click the assembly bay with it, once the Aurochs torso is in place.",
+      "item.uranium.aurochs_right_arm": "Aurochs Right Arm",
+      "item.uranium.aurochs_right_arm.description_0": "Right-click the assembly bay with it, once the Aurochs torso is in place.",
+      "item.uranium.aurochs_legs": "Aurochs Legs",
+      "item.uranium.aurochs_legs.description_0": "Right-click the assembly bay with it, once the Aurochs torso is in place.",
+      "item_group.uranium.colossuscreativetab": "Colossi",
+      "block.uranium.colossus_bay.description_2": "It needs a clear area 15 blocks wide and 26 high behind it.",
+      "block.uranium.colossus_hangar": "Colossus Storage Bay",
+      "item.uranium.colossus_hangar": "Colossus Storage Bay",
+      "block.uranium.colossus_hangar.description_0": "Walk a colossus onto the platform behind it, get out, then right-click this console.",
+      "block.uranium.colossus_hangar.description_1": "The lift takes it underground. Right-click again to bring it back.",
+      "item.uranium.strix_torso": "Strix Torso",
+      "item.uranium.strix_torso.description_0": "Right-click an assembly bay with it: every colossus starts with its torso.",
+      "item.uranium.strix_head": "Strix Head",
+      "item.uranium.strix_head.description_0": "Right-click the assembly bay with it, once the Strix torso is in place.",
+      "item.uranium.strix_left_arm": "Strix Left Arm",
+      "item.uranium.strix_left_arm.description_0": "Right-click the assembly bay with it, once the Strix torso is in place.",
+      "item.uranium.strix_right_arm": "Strix Right Arm",
+      "item.uranium.strix_right_arm.description_0": "Right-click the assembly bay with it, once the Strix torso is in place.",
+      "item.uranium.strix_legs": "Strix Legs",
+      "item.uranium.strix_legs.description_0": "Right-click the assembly bay with it, once the Strix torso is in place.",
+      "item.uranium.copilot_body.description_2": "Dyes repaint it, accessories dress it up.",
+      "item.uranium.copilot_horns": "Copilot Bull Horns",
+      "item.uranium.copilot_horns.description_0": "Right-click your copilot robot with it. Shears take everything off.",
+      "item.uranium.copilot_tufts": "Copilot Owl Crest",
+      "item.uranium.copilot_tufts.description_0": "Right-click your copilot robot with it. Shears take everything off.",
+      "item.uranium.copilot_hard_hat": "Copilot Hard Hat",
+      "item.uranium.copilot_hard_hat.description_0": "Right-click your copilot robot with it. Shears take everything off.",
+      "item.uranium.copilot_top_hat": "Copilot Top Hat",
+      "item.uranium.copilot_top_hat.description_0": "Right-click your copilot robot with it. Shears take everything off.",
+      "item.uranium.copilot_goggles": "Copilot Goggles",
+      "item.uranium.copilot_goggles.description_0": "Right-click your copilot robot with it. Shears take everything off.",
+      "item.uranium.copilot_visor": "Copilot Welding Visor",
+      "item.uranium.copilot_visor.description_0": "Right-click your copilot robot with it. Shears take everything off.",
+      "item.uranium.copilot_cape": "Copilot Cape",
+      "item.uranium.copilot_cape.description_0": "Right-click your copilot robot with it. Shears take everything off.",
+      "item.uranium.copilot_towers": "Copilot Cooling Towers",
+      "item.uranium.copilot_towers.description_0": "Right-click your copilot robot with it. Shears take everything off.",
+      "item.uranium.copilot_wings": "Copilot Owl Wings",
+      "item.uranium.copilot_wings.description_0": "Right-click your copilot robot with it. Shears take everything off.",
+      "item.uranium.copilot_pads": "Copilot Shoulder Pads",
+      "item.uranium.copilot_pads.description_0": "Right-click your copilot robot with it. Shears take everything off.",
+      "item.uranium.copilot_scarf": "Copilot Scarf",
+      "item.uranium.copilot_scarf.description_0": "Right-click your copilot robot with it. Shears take everything off."
     }
   },
   "metadata": {
     "files": [
       "src/main/java/net/mcreator/uranium/init/UraniumModFluids.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModFluidTypes.java",
+      "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModMenus.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModScreens.java",
-      "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlocks.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlockEntities.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModItems.java",
-      "src/main/java/net/mcreator/uranium/init/UraniumModEntityRenderers.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntities.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModEntityRenderers.java",
       "src/main/resources/META-INF/neoforge.mods.toml",
-      "src/main/resources/pack.mcmeta",
+      "src/main/resources/META-INF/accesstransformer.cfg",
+      "src/main/resources/assets/uranium/sounds.json",
+      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java",
       "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
       "src/main/java/net/mcreator/uranium/UraniumMod.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModSounds.java",
-      "src/main/resources/META-INF/accesstransformer.cfg",
-      "src/main/resources/assets/uranium/sounds.json",
-      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java"
+      "src/main/resources/pack.mcmeta"
     ]
   },
   "foldersRoot": {
@@ -31920,6 +33288,10 @@
       },
       {
         "name": "creative tab",
+        "children": []
+      },
+      {
+        "name": "colosses",
         "children": []
       }
     ]
