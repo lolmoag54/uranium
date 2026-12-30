@@ -1,6 +1,6 @@
 // Fabrique un bloc a modele detaille : atlas (4 px par unite), modele Blockbench/MCreator, etat, butin, element MCreator et code genere.
 const { Img, M, face, sheet } = require('./art.js'), mc = require('./mc.js'), { render } = require('./view.js'), { A, D, J, UP } = mc;
-const PX = 4, DIRS = { north: [0, 1], south: [0, 1], west: [2, 1], east: [2, 1], up: [0, 2], down: [0, 2] }, BOARD = [];
+let PX = 4; const DIRS = { north: [0, 1], south: [0, 1], west: [2, 1], east: [2, 1], up: [0, 2], down: [0, 2] }, BOARD = [];
 /** cube : x, y, z, largeur, hauteur, profondeur (unites, avant = nord = z 0), matiere ; faces : matiere par face ; skip : faces a ne pas dessiner ; light : lueur propre */
 const cube = (x, y, z, w, h, d, m, o = {}) => ({ p: [x, y, z], s: [w, h, d], m, ...o });
 
@@ -13,8 +13,8 @@ function hidden(b, dir, all) {
 
 function build(boxes, seed = 1) {
   const list = [];
-  boxes.forEach((b, n) => { for (const d of Object.keys(DIRS)) { if ((b.skip || []).includes(d) || hidden(b, d, boxes)) continue; const [u, v] = DIRS[d], w = Math.max(1, Math.round(b.s[u] * PX)), h = Math.max(1, Math.round(b.s[v] * PX)); list.push({ b, n, d, w, h }); } });
-  let W = 64, H; for (;; W *= 2) { let x = 0, y = 0, row = 0, ok = true; for (const f of [...list].sort((a, c) => c.h - a.h || c.w - a.w)) { if (f.w > W) { ok = false; break; } if (x + f.w > W) { x = 0; y += row; row = 0; } f.x = x; f.y = y; x += f.w; row = Math.max(row, f.h); } H = y + row; if (ok && H <= W) break; }
+  boxes.forEach((b, n) => { for (const d of Object.keys(DIRS)) { if ((b.skip || []).includes(d) || hidden(b, d, boxes)) continue; const [u, v] = DIRS[d], mat = (b.faces && b.faces[d]) || b.m, px = mat.px || PX, w = mat.flat ? 1 : Math.max(1, Math.round(b.s[u] * px)), h = mat.flat ? 1 : Math.max(1, Math.round(b.s[v] * px)); list.push({ b, n, d, w, h }); } });
+  let W = 64, H; for (;; W += PX > 4 ? 64 : W) { let x = 0, y = 0, row = 0, ok = true; for (const f of [...list].sort((a, c) => c.h - a.h || c.w - a.w)) { if (f.w > W) { ok = false; break; } if (x + f.w > W) { x = 0; y += row; row = 0; } f.x = x; f.y = y; x += f.w; row = Math.max(row, f.h); } H = y + row; if (ok && H <= W) break; }
   const im = new Img(W, W), el = boxes.map(b => ({ from: b.p, to: b.p.map((v, i) => v + b.s[i]), ...(b.light ? { light_emission: b.light } : {}), ...(b.rot ? { rotation: { axis: b.rot[0], angle: b.rot[1], origin: b.rot[2] || b.p.map((v, i) => v + b.s[i] / 2) } } : {}), faces: {} }));
   for (let i = 0; i < W * W; i++) im.d.set([38, 40, 44, 255], i * 4);
   for (const f of list) { face(im, null, f.x, f.y, f.w, f.h, (b => (b.faces && b.faces[f.d]) || b.m)(f.b), f.d, seed * 97 + f.n * 13 + f.d.length); const k = 16 / W, r = v => Math.round(v * k * 10000) / 10000; el[f.n].faces[f.d] = { uv: [r(f.x), r(f.y), r(f.x + f.w), r(f.y + f.h)], texture: '#0' }; }
@@ -151,4 +151,4 @@ function craft(name, reg, rows, key, [outEl, out], n = 1, p = '~/machines') {
   mc.element(name, 'recipe', { reg, path: p, files: [`${D}recipe/${reg}.json`], def: { recipeType: 'Crafting', recipeRetstackSize: n, group: '', unlockingItems: [key[cells.find(c => c !== ' ')][0]], cookingBookCategory: 'MISC', xpReward: 0, cookingTime: 200, craftingBookCategory: 'MISC', recipeShapeless: false, recipeSlots: cells.map(c => c === ' ' ? '' : key[c][0]), recipeReturnStack: outEl, name: reg, namespace: 'mod' } });
   mc.recipe(reg, { type: 'minecraft:crafting_shaped', category: 'misc', pattern: rows, key: Object.fromEntries(Object.entries(key).map(([k, v]) => [k, v[1]])), result: { id: out, count: n } });
 }
-module.exports = { DISPLAY, cube, block, cloneBlock, model, blockModel, common, craft, build, BOARD, M, FACES, sheet, quads };
+module.exports = { density: n => { PX = n; }, DISPLAY, cube, block, cloneBlock, model, blockModel, common, craft, build, BOARD, M, FACES, sheet, quads };

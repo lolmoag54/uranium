@@ -5,7 +5,7 @@
 // Chaque boite appartient a une case (celle de son centre, ou « at »). Le jeu ne la dessine que si la case est un bloc de structure : un port, le controleur ou un cable
 // pose la restent donc visibles a leur place. Les pieces mobiles (coeur, anneaux) sont dans « parts » et dessinees par UraniumStructures.Client.
 // Sorties : assets/uranium/structures/<id>.json (quads par case, formes de collision, pieces), textures/block/structures.png, structures_glass.png.
-const fs = require('fs'), mc = require('./mc.js'), { Img, M, face, sheet, hex, mix, mul, clamp, h2, vn, fbm } = require('./art.js'), { render } = require('./view.js'), { A, J } = mc;
+const fs = require('fs'), mc = require('./mc.js'), { dull, Img, M, face, sheet, hex, mix, mul, clamp, h2, vn, fbm } = require('./art.js'), { render } = require('./view.js'), { A, J } = mc;
 const PX = 2;
 
 // ------------------------------------------------------------------ matieres
@@ -59,7 +59,7 @@ class Model {
         const ax = [0, 1, 2].find(i => Math.abs(nn[i]) > .9), pos = nn[ax] > 0, me = S.get(q), at = me[ax][pos ? 1 : 0], o = [0, 1, 2].filter(i => i !== ax);
         if (plain.some(k => k !== q && k.glass === q.glass && !k.soft && this.cell(k).join() === this.cell(q).join() && (z => z[ax][0] < at + (pos ? .01 : -.01) + (pos ? 0 : 0) && z[ax][1] > at - .01 && (pos ? z[ax][1] > at + .2 : z[ax][0] < at - .2) && o.every(i => z[i][0] <= me[i][0] + .01 && z[i][1] >= me[i][1] - .01))(S.get(k)))) continue;
       }
-      const mat = q.faces?.[d] || q.m, [a, b] = SIZE[d], w = Math.max(1, Math.round(q.s[a] * PX)), h = Math.max(1, Math.round(q.s[b] * PX));
+      const mat = dull(q.faces?.[d] || q.m), [a, b] = SIZE[d], w = Math.max(1, Math.round(q.s[a] * PX)), h = Math.max(1, Math.round(q.s[b] * PX));
       out.push({ v, n: nn, f: (q.glass ? GLASS : SOLID).get(mat, w, h, d, q.same ? 0 : q.n % 3), light: q.light, glass: q.glass, q });
     }
     return out;
@@ -242,7 +242,7 @@ function fusion() {
 const FONT = { ...{"0":"111101101101111","1":"010110010010111","2":"110001010100111","3":"110001010001110","4":"101101111001001","5":"111100110001110","6":"011100111101111","7":"111001010010010","8":"111101111101111","9":"111101111001110","A":"010101111101101","B":"110101110101110","C":"011100100100011","D":"110101101101110","E":"111100110100111","F":"111100110100100","G":"011100101101011","H":"101101111101101","I":"111010010010111","J":"001001001101010","K":"101101110101101","L":"100100100100111","M":"101111111101101","N":"110101101101101","O":"010101101101010","P":"110101110100100","Q":"010101101110011","R":"110101110101101","S":"011100010001110","T":"111010010010010","U":"101101101101111","V":"101101101101010","W":"101101111111101","X":"101101010101101","Y":"101101010010010","Z":"111001010100111"," ":"000000000000000","-":"000000111000000","a":"000011101101011","u":"000101101101011","o":"000010101101010"}, R: '110101110101101', E: '111100110100111', A: '010101111101101', C: '011100100100011', T: '111010010010010', O: '010101101101010', S: '011100010001110', G: '011100101101011', B: '110101110101110', M: '101111111101101', P: '110101110100100', Z: '111001010100111', '-': '000000111000000', 1: '010110010010111', 2: '110001010100111', H: '101101111101101', I: '111010010010111', L: '100100100100111' };
 /** Plaque gravee : texte clair sur fond sombre, centre. */
 const label = (txt, fg = '#d8d4c0', bg = '#15181c') => (x, y, w, h) => { const L = txt.length * 4 - 1, k = Math.max(1, Math.floor(Math.min((w - 2) / L, (h - 2) / 5))), i = Math.floor((x - Math.floor((w - L * k) / 2)) / k), j = Math.floor((y - Math.floor((h - 5 * k) / 2)) / k), c = txt[Math.floor(i / 4)]; return i >= 0 && j >= 0 && j < 5 && i < L && i % 4 < 3 && FONT[c][j * 3 + i % 4] === '1' ? [...hex(fg), 0] : [...hex(x === 0 || y === 0 || x === w - 1 || y === h - 1 ? '#4b525a' : bg), 0]; };
-const plate = txt => ({ soft: 1, faces: { north: label(txt) } });
+const plate = txt => ({ soft: 1, faces: { north: Object.assign((...a) => { const c = label(txt)(...a), L = c[0] + c[1] + c[2]; return L > 330 ? [214, 206, 182, 0] : [20, 21, 24, 0]; }, { raw: true }) } });
 const drum = M.paint('#b4b8b6', .34), drum2 = M.paint('#8f9799', .34), navy = M.paint('#3a4250', .46), slate = M.paint('#566070', .4), blue = M.paint('#2f62ae', .24), red = M.paint('#b5281e', .16), rod = M.paint('#c4c8c6', .12), rusty = M.paint('#a85a22', .5), base = M.paint('#6d6e6a', .3);
 const tubes = (x, y, w, h, s) => { const k = x % 4, n = .75 + .4 * fbm(x / 4, y / 9, s); return k === 0 ? [...hex('#cfd6cf'), 0] : k === 3 ? [...hex('#10201a'), 0] : [...mul(hex('#2f8a60'), n), .35]; };
 /** Eau du coeur : colonnes claires et bulles ; bleu Tcherenkov, ou rouge quand il surchauffe. */
@@ -667,7 +667,7 @@ function mast(up) {
   return B;
 }
 for (const [id, el, up] of [['uplink_pylon', 'UplinkPylon', true], ['downlink_pylon', 'DownlinkPylon', false]]) {
-  model(id, mast(up), up ? 45 : 46, id, { ...require('./blocks.js').DISPLAY, gui: { rotation: [30, 225, 0], translation: [0, -3, 0], scale: [.44, .44, .44] }, ground: { translation: [0, 2, 0], scale: [.25, .25, .25] }, fixed: { translation: [0, -4, 0], scale: [.42, .42, .42] } });
+  model(id, mast(up).map(q => ({ ...q, m: dull(q.m), ...(q.faces ? { faces: Object.fromEntries(Object.entries(q.faces).map(([d, m]) => [d, dull(m)])) } : {}) })), up ? 45 : 46, id, { ...require('./blocks.js').DISPLAY, gui: { rotation: [30, 225, 0], translation: [0, -3, 0], scale: [.44, .44, .44] }, ground: { translation: [0, 2, 0], scale: [.25, .25, .25] }, fixed: { translation: [0, -4, 0], scale: [.42, .42, .42] } });
   // le bloc ne cache plus le sol autour du pied : transparent, avec sa vraie forme
   const f = `elements/${el}.mod.json`, o = JSON.parse(mc.read(f)), S = [[0.5, 0, 0.5, 15.5, 8.6, 15.5], [4, 8.6, 4, 12, 16, 12]];
   Object.assign(o.definition, { boundingBoxes: S.map(([mx, my, mz, Mx, My, Mz]) => ({ mx, my, mz, Mx, My, Mz, subtract: false })), hasTransparency: true, transparencyType: 'CUTOUT', hasCustomOpacity: true, lightOpacity: 0, luminance: { fixedValue: 10 } }); mc.json(f, o);

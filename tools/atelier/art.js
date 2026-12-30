@@ -111,7 +111,18 @@ function sheet(list, file, { cols = 6, cell = 168 } = {}) {
   list.forEach(([, s], n) => { const k = Math.min((cell - 8) / s.w, (cell - 8) / s.h), ks = k >= 1 ? Math.floor(k) : k, X = (n % cols) * cell + 4, Y = Math.floor(n / cols) * cell + 4; for (let y = 0; y < Math.floor(s.h * ks); y++) for (let x = 0; x < Math.floor(s.w * ks); x++) { const c = s.get(Math.floor(x / ks), Math.floor(y / ks)); if (c[3] > 8) im.set(X + x, Y + y, [...mix(im.get(X + x, Y + y), c, c[3] / 255), 255]); } });
   return im.save(file);
 }
-module.exports = { Img, M, face, icon, sheet, hex, mix, mul, clamp, h2, vn, fbm, cells };
+/** Direction artistique du mod (2026-12-30) : ternit une matiere. Les gris deviennent l'acier bleu-noir de storage_drive, les peintures vives s'usent, les lueurs baissent un peu. */
+const DULL = new Map(), dull = m => { // m.raw : deja dans la DA (plaques)
+  if (m.raw) return m;
+  if (!DULL.has(m)) DULL.set(m, (...a) => {
+    const [r, g, b, e] = m(...a), L = .3 * r + .59 * g + .11 * b, hi = Math.max(r, g, b), sat = hi ? (hi - Math.min(r, g, b)) / hi : 0;
+    if (e >= .3) return [...mul(mix([L, L, L], [r, g, b], .85), .86), e];
+    const l = L < 90 ? L * .6 : 54 + (L - 90) * .38, k = l / Math.max(1, L);
+    return [...mix([l * .92, l, l * 1.18], mul(mix([L, L, L], [r, g, b], .52), Math.min(.66, k * 1.08)), clamp((sat - .2) / .2)), e];
+  });
+  return DULL.get(m);
+};
+module.exports = { dull, Img, M, face, icon, sheet, hex, mix, mul, clamp, h2, vn, fbm, cells };
 
 if (require.main === module) { // auto-controle : un PNG relu est identique
   const assert = require('assert'), t = new Img(24, 9), f = require('os').tmpdir() + '/atelier_test.png';

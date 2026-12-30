@@ -2,7 +2,7 @@
 // node tools/atelier/pupitres.js [planche.png [- machine,machine]]
 // Un chassis d'acier plein bloc ; dans l'ouverture de devant, le mecanisme de la machine en relief ; une bride boulonnee sur chaque face ou le plan met un autre bloc, une tole a ouies sur les autres.
 // N'ecrit que des modeles et des textures, sous les noms deja connus de MCreator, sauf trois blocs de turbine (TURBINE, tout en bas) : leur element change la premiere fois. Les plans et les couleurs sont lus dans UraniumMultiblocks.Kind.
-const mc = require('./mc.js'), { cube, model, BOARD, M, sheet } = require('./blocks.js'), { hex, mul, mix, h2, vn, clamp, fbm } = require('./art.js'), { A, J } = mc;
+const mc = require('./mc.js'), { cube, model, BOARD, M, sheet, density } = require('./blocks.js'), { hex, mul, mix, h2, vn, clamp, fbm } = require('./art.js'), { A, J } = mc;
 const FONT = { A: '010101111101101', B: '110101110101110', C: '011100100100011', D: '110101101101110', E: '111100110100111', F: '111100110100100', G: '011100101101011', H: '101101111101101', I: '111010010010111', K: '101101110101101', L: '100100100100111', M: '101111111101101', N: '110101101101101', O: '010101101101010', P: '110101110100100', Q: '010101101110011', R: '110101110101101', S: '011100010001110', T: '111010010010010', U: '101101101101111', V: '101101101101010', W: '101101111111101', X: '101101010101101', Y: '101101010010010', Z: '111001010100111', 0: '111101101101111', 1: '010110010010111', 2: '110001010100111', 3: '110001010001110', 8: '111101111101111', 9: '111101111001110', '-': '000000111000000' };
 
 // ------------------------------------------------------------------ plans, lus dans le code du mod
@@ -20,18 +20,31 @@ const crystal = (x, y, w, h, s) => { const c = ['#38e0d0', '#5ad8ff', '#9affff',
 const rods = (x, y, w, h) => (w > h ? x : y) % 6 < 3 ? [...hex('#a8ff7a'), 1] : [...hex('#1c3a24'), 0], heap = (...cs) => (x, y, w, h, s) => [...mul(hex(cs[Math.floor(h2(x >> 1, y >> 1, s) * cs.length)]), .75 + .5 * h2(x, y, s + 4)), 0], belt = (x, y, w, h, s) => [...mul(hex('#26272a'), (x % 8 < 1 ? 1.7 : 1) * (.85 + .3 * h2(x, y, s))), 0];
 const bed = (x, y) => x % 6 === 0 || y % 6 === 0 ? [...hex('#4fe08a'), .8] : [...hex('#0f3a26'), .4], leds = (x, y, w, h, s) => x % 4 < 2 && y > 0 && y < h - 1 ? [...hex(['#ff4a3a', '#ffb03a', '#4fe06a', '#4f9cff'][Math.floor(h2(x >> 2, 1, s) * 4)]), 1] : [...hex('#15181c'), 0];
 const brick = (x, y, w, h, s) => { const r = y >> 3, q = x + (r % 2 ? 8 : 0); return y % 8 === 7 || q % 16 === 15 ? [86, 72, 66, 0] : [146 + h2(q >> 4, r, s) * 34 + h2(x, y, s) * 10, 74 + h2(q >> 4, r, s + 1) * 18, 56, 0]; }, wood = (x, y, w, h, s) => y % 16 === 15 ? [...hex('#3f2816'), 0] : [...mul(hex('#7a5230'), .86 + h2(y >> 4, 1, s) * .2 + h2(x >> 3, y, s) * .12), 0], wood2 = (x, y, w, h, s) => { const c = wood(x, y, w, h, s); return [...mul(c.slice(0, 3), .72), 0]; };
-const plaque = txt => (x, y, w, h) => { const n = txt.length * 4 - 1, i = x - ((w - n) >> 1), j = y - ((h - 5) >> 1); if (i >= 0 && i < n && i % 4 < 3 && j >= 0 && j < 5 && FONT[txt[i >> 2]][j * 3 + i % 4] === '1') return [...hex('#f0dfa8'), .3]; return [...hex(x === 0 || y === 0 || x === w - 1 || y === h - 1 ? '#8a7236' : '#1b1814'), 0]; };
+// Direction artistique du mod (2026-12-30, « il faudrait que les block soit dans la DA du mod ») : celle de storage_drive, io_port et du concasseur. Acier bleu-noir, rouille brune, rayures fines, grilles noires, plaque noire a lettres creme, plinthe de danger ternie, petits voyants ; aucun accent vif.
+density(8);
+const DA = new Set(), da = f => (DA.add(f), f);
+const rust = (c, x, y, s, lim) => { const n = fbm(x / 11, y / 11, s + 31); return n > lim ? mix(c, mul([96, 53, 34], .7 + .5 * h2(x, y, s + 2)), clamp((n - lim) * 14, 0, .9)) : c; };
+const scratch = (x, y, w, h, s) => { for (let i = 0; i < Math.min(5, w * h / 900); i++) { const a = h2(i, 1, s) * 1.2 - .6, dx = x - h2(i, 2, s) * w, dy = y - h2(i, 3, s) * h; if (Math.abs(dy - dx * a) < .55 && dx >= 0 && dx < 7 + h2(i, 4, s) * 16) return true; } return false; };
+const metal = (lo, hi, lim = .67) => da((x, y, w, h, s) => { let c = mul(mix(hex(lo), hex(hi), fbm(x / 19, y / 19, s)), .95 + .1 * h2(x, y, s)); c = rust(c, x, y, s, lim); if (scratch(x, y, w, h, s)) c = mix(c, [150, 158, 168], .38); return [...c, 0]; });
+const hull = metal('#252b35', '#3a4250'), post = metal('#2d3440', '#444d5b', .64), collar = metal('#454d58', '#626b76', .66), pit = Object.assign(da(() => [11, 12, 15, 0]), { flat: true }), rim = da((x, y, w, h, s) => [...mul([98, 104, 112], .8 + .3 * h2(x, y, s)), 0]);
+const danger = da((x, y, w, h, s) => { let c = (x + y) % 12 < 6 ? [158, 124, 32] : [27, 28, 31]; c = mul(c, .72 + .45 * fbm(x / 6, y / 6, s)); if (fbm(x / 5, y / 5, s + 9) > .66) c = [54, 58, 64]; return [...rust(c, x, y, s, .62), 0]; });
+const grille = da((x, y, w, h) => x < 1 || y < 1 || x >= w - 1 || y >= h - 1 ? [98, 104, 112, 0] : y % 4 === 1 ? [52, 58, 66, 0] : y % 4 === 2 ? [27, 31, 36, 0] : [11, 12, 15, 0]);
+const fan = da((x, y, w, h) => { const u = x + .5 - w / 2, v = y + .5 - h / 2, r = Math.hypot(u, v) / (w / 2), a = Math.atan2(v, u); if (r > 1) return [38, 44, 54, 0]; if (r > .92 || Math.abs(r - .62) < .025) return [98, 104, 112, 0]; if (r < .2) return [70, 76, 84, 0]; return Math.sin(a * 7 + r * 5) > .15 ? [44, 49, 57, 0] : [11, 12, 15, 0]; });
+const worn = tint => { const c0 = hex(tint), L = .3 * c0[0] + .59 * c0[1] + .11 * c0[2], c1 = mul(mix([L, L, L], c0, .62), .6); return da((x, y, w, h, s) => { let c = mul(c1, .8 + .35 * fbm(x / 9, y / 9, s)); if (fbm(x / 5, y / 5, s + 5) > .64) c = [58, 64, 73]; return [...rust(c, x, y, s, .66), 0]; }); };
+/** Ternit une matiere vive des mecanismes. */
+const graded = new Map(), grade = m => { if (DA.has(m)) return m; if (!graded.has(m)) graded.set(m, (x, y, w, h, s) => { const [r, g, b, e] = m(x, y, w, h, s), L = .3 * r + .59 * g + .11 * b, own = e >= .3, c = mix([L, L, L], [r, g, b], own ? .78 : .55), k = own ? .8 : .58; return own ? [...mul(c, k), e] : [...rust([c[0] * k * .95, c[1] * k, c[2] * k * 1.08], x, y, s, .7), e]; }); graded.get(m).px = 5; return graded.get(m); };
+const plaque = txt => da((x, y, w, h) => { const n = txt.length * 8 - 2, i = x - ((w - n) >> 1), j = y - ((h - 10) >> 1); if (x < 1 || y < 1 || x >= w - 1 || y >= h - 1) return [128, 130, 130, 0]; if (i >= 0 && i < n && i % 8 < 6 && j >= 0 && j < 10 && FONT[txt[i >> 3]][(j >> 1) * 3 + (i % 8 >> 1)] === '1') return [214, 206, 182, 0]; return [20, 21, 24, 0]; });
 
 // ------------------------------------------------------------------ pinceau : tout se dessine face au nord (z 0 devant, z vers le fond), puis se porte sur une autre face
 const DIR = { north: [0, 0, -1], south: [0, 0, 1], west: [-1, 0, 0], east: [1, 0, 0], up: [0, 1, 0], down: [0, -1, 0] }, dirOf = v => Object.keys(DIR).find(d => DIR[d].every((q, i) => q === v[i]));
 /** Tour qui porte le nord sur chaque face (autour du centre du bloc). */
 const TURN = { north: v => v, east: ([x, y, z]) => [-z, y, x], south: ([x, y, z]) => [-x, y, -z], west: ([x, y, z]) => [z, y, -x], up: ([x, y, z]) => [x, -z, y], down: ([x, y, z]) => [x, z, -y] };
 const lit = (n = 13) => ({ light: n });
-function brush(list, to) {
+function brush(list, to, whole = false) { // whole : piece du chassis, visible aussi de dos
   const T = TURN[to], P = v => T(v.map(q => q - 8)).map(q => Math.round((q + 8) * 1e4) / 1e4);
-  const b = (x, y, z, w, h, d, m, o = {}) => { const a = P([x, y, z]), e = P([x + w, y + h, z + d]), lo = a.map((v, i) => Math.min(v, e[i])), q = cube(...lo, ...a.map((v, i) => Math.abs(e[i] - v)), m);
-    if (o.light) q.light = o.light; if (o.thin) q.thin = true;
-    if (o.faces) q.faces = Object.fromEntries(Object.entries(o.faces).map(([d, f]) => [dirOf(T(DIR[d]).map(v => v + 0)), f]));
+  const b = (x, y, z, w, h, d, m, o = {}) => { const a = P([x, y, z]), e = P([x + w, y + h, z + d]), lo = a.map((v, i) => Math.min(v, e[i])), q = cube(...lo, ...a.map((v, i) => Math.abs(e[i] - v)), grade(m));
+    if (o.light) q.light = Math.min(o.light, 9); if (!whole) q.skip = [dirOf(T(DIR.south).map(v => v + 0))]; if (o.thin) q.thin = true;
+    if (o.faces) q.faces = Object.fromEntries(Object.entries(o.faces).map(([d, f]) => [dirOf(T(DIR[d]).map(v => v + 0)), grade(f)]));
     if (o.rot) { const [ax, ang, at] = o.rot, v = T({ x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] }[ax]), i = v.findIndex(Boolean); q.rot = ['xyz'[i], ang * v[i], P(at || [x + w / 2, y + h / 2, z + d / 2])]; }
     list.push(q); return g; };
   /** Octogone de rayon r : quatre lames, a peine decalees en profondeur pour ne pas scintiller. */
@@ -98,22 +111,24 @@ L.wasteland_gate[1] = ['wasteland_gate'];
 L.turbine_controller[1] = ['turbine_controller_on', 'turbine_controller'];
 
 // ------------------------------------------------------------------ le bloc
-/** Bride : collerette, anneau a la couleur de la machine, prise de cuivre, huit boulons. */
-const flange = (g, tint) => g.disc(8, 8, .3, 5.4, 1.4, iron).disc(8, 8, .16, 4, 1, p(tint, .12)).disc(8, 8, .08, 2.9, 1, gun).disc(8, 8, 0, 1.6, 1, copper).bolts(8, 8, 0, 4.7, 8);
-/** Tole pleine : deux nervures et des ouies. */
-const plate = g => g.b(3.4, 3.2, .5, 9.2, 4, .8, gun, { faces: { north: vent } }).b(3, 8.6, .4, 10, 1, .8, iron).b(3, 11, .4, 10, 1, .8, iron);
+/** Bride : plaque d'acier boulonnee, collerette, mince anneau de peinture usee a la couleur de la machine, bouche noire. */
+const flange = (g, tint) => { g.disc(8, 8, .5, 5.2, 1.4, collar).disc(8, 8, .34, 3.9, 1, worn(tint)).disc(8, 8, .22, 3.3, 1, collar).disc(8, 8, .1, 2.5, 1, pit); for (const y of [6.6, 7.8, 9]) g.b(6, y - .15, 0, 4, .3, .4, collar); return g.bolts(8, 8, .25, 4.55, 8, rim); };
+/** Tole pleine : deux grilles cadrees sur les cotes, un ventilateur sur le toit. */
+const plate = (g, d) => { if (d === 'up') return g.b(3, 3, .4, 10, 10, .6, hull, { faces: { north: fan } }); for (const x of [2.8, 8.5]) g.b(x, 3, .5, 4.7, 8, .6, pit, { faces: { north: grille } }); return g.b(3, 12, .5, 10, .9, .6, collar); };
+/** Chassis commun : plinthe de danger ternie, montants et couvercle d'acier sombre. */
+function chassis(n) { for (const x of [0, 14]) for (const z of [0, 14]) n.b(x, 2, z, 2, 12, 2, post);
+  for (const y of [0, 14]) { const m = y ? post : danger; for (const z of [0, 14]) n.b(0, y, z, 16, 2, 2, m); for (const x of [0, 14]) n.b(x, y, 2, 2, 2, 12, m); } }
+/** Facade : cadre gris mince, plaque gravee sur le couvercle, trois petits voyants, vis. */
+function front(g, txt, on = true) { for (const [x, y, w, h] of [[2, 2, .3, 12], [13.7, 2, .3, 12], [2.3, 13.7, 11.4, .3], [2.3, 2, 11.4, .3]]) g.b(x, y, .3, w, h, .8, rim);
+  if (!txt) return; const w = txt.length + .75; g.b(8 - w / 2, 14.15, -.15, w, 1.7, .4, pit, { faces: { north: plaque(txt) } }); for (const x of [.5, 14.9]) for (const y of [.7, 14.7]) g.b(x, y, -.12, .6, .6, .3, rim);
+  const x0 = 8 + w / 2 + .4; if (x0 < 13.2) for (const [i, c] of ['#4fc06a', '#e0962a', '#4a86d8'].entries()) if (x0 + i * .8 < 14.2) g.b(x0 + i * .8, 14.8, -.1, .5, .5, .3, on ? da(() => [...mul(hex(c), .95), 1]) : pit, on ? lit(9) : {}); }
 function boxes(id, on) {
-  const [, , txt, skin, draw] = L[id], k = KIND[id], frame = skin === wood ? wood2 : skin === brick ? iron2 : p('#4d555d', .32), list = [], link = joins(k), S = ['north', 'east', 'south', 'west'];
+  const [, , txt, skin, draw] = L[id], k = KIND[id], body = skin === wood || skin === brick ? skin : hull, list = [], link = joins(k), S = ['north', 'east', 'south', 'west'];
   const free = !mc.read(`${A}blockstates/${id}.json`).includes('facing'), fronts = free ? S : ['north']; // sans orientation : le mecanisme est sur les quatre cotes
-  const n = brush(list, 'north');
-  // chassis : quatre montants, huit traverses, corps en retrait
-  for (const x of [0, 14]) for (const z of [0, 14]) n.b(x, 0, z, 2, 16, 2, frame);
-  for (const y of [0, 14]) { for (const z of [0, 14]) n.b(2, y, z, 12, 2, 2, frame); for (const x of [0, 14]) n.b(x, y, 2, 2, 2, 12, frame); }
-  if (free) n.b(5, .8, 5, 6, 14.4, 6, skin).b(2, .8, 2, 12, 1.2, 12, skin).b(2, 14, 2, 12, 1.2, 12, skin); else n.b(.8, .8, 5, 14.4, 14.4, 10.2, skin).b(.8, .8, 2, 1.2, 14.4, 3, skin).b(14, .8, 2, 1.2, 14.4, 3, skin).b(2, .8, 2, 12, 1.2, 3, skin).b(2, 14, 2, 12, 1.2, 3, skin);
-  for (const d of fronts) { const g = brush(list, d); g.b(2, 2, 4.9, 12, 12, .3, soot);
-    for (const [x, y, w, h] of [[2, 2, .5, 12], [13.5, 2, .5, 12], [2.5, 13.5, 11, .5]]) g.b(x, y, .5, w, h, .8, p(k.tint, .12)); // lisere a la couleur de la machine
-    draw(g, on); const w = txt.length + 1.6; g.b(8 - w / 2, .15, -.25, w, 1.8, .4, brass, { faces: { north: plaque(txt) } }); for (const x of [.5, 14.7]) for (const y of [.5, 14.7]) g.b(x, y, -.2, .8, .8, .4, drum); }
-  for (const d of ['up', 'down', 'east', 'west', 'south']) if (!fronts.includes(d)) { const g = brush(list, d); if (link.includes(d)) flange(g, k.tint); else if (skin === wood && d === 'up') g.b(1, 1, -.1, 14, 14, 1, wood).b(4, 2.6, -.4, 8, 5, .5, gun).b(9.6, 9.4, -2.6, 3, 3, 2.6, iron).b(8.8, 8.8, -4.4, 1.2, 4.2, 2, steel).b(12.2, 8.8, -4.4, 1.2, 4.2, 2, steel); else if (skin !== wood && skin !== brick) plate(g); }
+  const n = brush(list, 'north', true); chassis(n);
+  if (free) n.b(5, .8, 5, 6, 14.4, 6, body).b(2, .8, 2, 12, 1.2, 12, body).b(2, 14, 2, 12, 1.2, 12, body); else n.b(.8, .8, 5, 14.4, 14.4, 10.2, body).b(.8, .8, 2, 1.2, 14.4, 3, body).b(14, .8, 2, 1.2, 14.4, 3, body).b(2, .8, 2, 12, 1.2, 3, body).b(2, 14, 2, 12, 1.2, 3, body);
+  for (const d of fronts) { const g = brush(list, d); g.b(2, 2, 4.9, 12, 12, .3, pit); draw(g, on); front(g, txt, on); }
+  for (const d of ['up', 'down', 'east', 'west', 'south']) if (!fronts.includes(d)) { const g = brush(list, d); if (link.includes(d)) flange(g, k.tint); else if (skin === wood && d === 'up') g.b(1, 1, -.1, 14, 14, 1, wood).b(4, 2.6, -.4, 8, 5, .5, gun).b(9.6, 9.4, -2.6, 3, 3, 2.6, iron).b(8.8, 8.8, -4.4, 1.2, 4.2, 2, steel).b(12.2, 8.8, -4.4, 1.2, 4.2, 2, steel); else plate(g, d); }
   return list;
 }
 
@@ -128,10 +143,8 @@ for (const [i, id] of Object.keys(L).entries()) {
     for (let q = 0; q < 4; q++) { const y = 2.3 + q * 2.95; o.elements.push({ from: [3.4, y + .7, .8], to: [8, y + 1.9, 1.3], light_emission: 10, faces: { north: { uv: [0, 0, 16, 16], texture: '#1' } } }); } mc.json(f, o); }
 }
 // port d'energie : le meme chassis, une bride de cuivre sur les six faces
-if (!process.argv[4]) { const list = [], n = brush(list, 'north'), fr = p('#4d555d', .32), keep = 'models/machine_port.json.textures', was = mc.read(keep);
-  for (const x of [0, 14]) for (const z of [0, 14]) n.b(x, 0, z, 2, 16, 2, fr);
-  for (const y of [0, 14]) { for (const z of [0, 14]) n.b(2, y, z, 12, 2, 2, fr); for (const x of [0, 14]) n.b(x, y, 2, 2, 2, 12, fr); }
-  n.b(.8, .8, .8, 14.4, 14.4, 14.4, p('#5b646d', .3)); for (const d of Object.keys(DIR)) { const g = brush(list, d); g.disc(8, 8, .3, 5.4, 1.4, iron).disc(8, 8, .16, 4, 1, copper).disc(8, 8, .08, 2.9, 1, gun).disc(8, 8, 0, 1.5, 1, M.glow('#ffd35a'), lit(12)).bolts(8, 8, 0, 4.7, 8); }
+if (!process.argv[4]) { const list = [], keep = 'models/machine_port.json.textures', was = mc.read(keep); chassis(brush(list, 'north', true));
+  brush(list, 'north', true).b(1, 1, 1, 14, 14, 14, hull); for (const d of Object.keys(DIR)) { const g = brush(list, d); flange(g, '#e0a040').disc(8, 8, .05, 1.2, 1, copper); front(g, DIR[d][1] ? '' : 'PORT'); }
   model('machine_port', list, 390); mc.write(keep, was); }
 // blocs de turbine poses sans orientation : le meme decor sur les six faces, le nom sur les quatre cotes. Ces trois elements passent du cube simple au modele : a lancer MCreator FERME.
 const TURBINE = {
@@ -139,11 +152,8 @@ const TURBINE = {
   TurbineCondenser: ['turbine_condenser', 'COOL', '#6ac0e0', navy, g => { for (let x = 3; x < 13.4; x += 1.5) g.b(x, 2, 2.6, .5, 12, 2.2, drum); for (const [i, y] of [3.5, 6.5, 9.5, 12.5].entries()) { g.tubeH(2.8, y, 2.2, 1, 10.4, blue).b(3.4, y - .25, .9, 9.2, .5, .5, liq.aqua, lit(10)); if (i < 3) g.b(i % 2 ? 2.1 : 12.3, y - .8, 1.3, 1.6, 4.6, 1.8, copper); } }],
   TurbinePowerPort: ['turbine_power_port', 'POWER', '#ffd35a', p('#5b646d', .3), g => { g.b(2, 2.2, 1, 12, 1.6, 3.8, hazard).b(2, 12.2, 1, 12, 1.6, 3.8, hazard); for (const x of [4.2, 8, 11.8]) { g.tubeV(x, 3.8, 2.8, .7, 5, copper); for (const y of [4.2, 5.7, 7.2]) g.tubeV(x, y, 2.8, 1.45, .8, M.paint('#7a3a24', .05)); g.tubeV(x, 8.6, 2.8, 1.5, 2, copper).tubeV(x, 10.6, 2.8, .8, .6, brass); } const y = M.glow('#ffd35a'); g.b(7.4, 7.4, .4, 1.2, 3.8, .5, y, { ...lit(14), rot: ['z', -28] }).b(6.6, 7, .4, 2.8, .7, .5, y, lit(14)).b(7.4, 3.5, .4, 1.2, 3.8, .5, y, { ...lit(14), rot: ['z', -28] }); }],
 };
-if (!process.argv[4]) for (const [name, [id, txt, tint, skin, draw]] of Object.entries(TURBINE)) { const list = [], n = brush(list, 'north'), fr = p('#4d555d', .32);
-  for (const x of [0, 14]) for (const z of [0, 14]) n.b(x, 0, z, 2, 16, 2, fr);
-  for (const y of [0, 14]) { for (const z of [0, 14]) n.b(2, y, z, 12, 2, 2, fr); for (const x of [0, 14]) n.b(x, y, 2, 2, 2, 12, fr); }
-  n.b(4.8, 4.8, 4.8, 6.4, 6.4, 6.4, soot);
-  for (const d of Object.keys(DIR)) { const g = brush(list, d), w = txt.length + 1.6; g.b(2, 2, 4.7, 12, 12, .2, skin); for (const [x, y, w, h] of [[2, 2, .5, 12], [13.5, 2, .5, 12], [2.5, 13.5, 11, .5], [2.5, 2, 11, .5]]) g.b(x, y, .5, w, h, .8, p(tint, .12)); draw(g); if (DIR[d][1] === 0) g.b(8 - w / 2, .15, -.25, w, 1.8, .4, brass, { faces: { north: plaque(txt) } }); for (const x of [.5, 14.7]) for (const y of [.5, 14.7]) g.b(x, y, -.2, .8, .8, .4, drum); }
+if (!process.argv[4]) for (const [name, [id, txt, , , draw]] of Object.entries(TURBINE)) { const list = []; chassis(brush(list, 'north', true)); brush(list, 'north', true).b(4.8, 4.8, 4.8, 6.4, 6.4, 6.4, pit);
+  for (const d of Object.keys(DIR)) { const g = brush(list, d); g.b(2, 2, 4.7, 12, 12, .2, hull); draw(g); front(g, DIR[d][1] ? '' : txt); }
   model(id, list, 391); mc.json(`${A}models/block/${id}.json`, { parent: `uranium:custom/${id}`, textures: { all: `uranium:block/${id}`, particle: `uranium:block/${id}`, 0: `uranium:block/${id}` } });
   const f = `elements/${name}.mod.json`, o = JSON.parse(mc.read(f)); if (o.definition.renderType !== 2) { o.definition.renderType = 2; o.definition.customModelName = `${id}:default`; mc.json(f, o); } }
 if (process.argv[2]) sheet(BOARD, process.argv[2], { cols: 6, cell: 300 });
