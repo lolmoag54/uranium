@@ -47,6 +47,7 @@
     "uranium:refinery_controller",
     "uranium:accelerator_coil",
     "uranium:import_bus",
+    "uranium:raised_floor",
     "uranium:vitrifier",
     "uranium:refrigerant_line_sewud",
     "uranium:refrigerant_line",
@@ -167,6 +168,7 @@
     "uranium:cable_s",
     "uranium:fusion_magnet",
     "uranium:xr_fanalyser",
+    "uranium:perforated_tile",
     "uranium:steam_duct",
     "uranium:storage_cable_ewud",
     "uranium:ore_plant_controller",
@@ -204,8 +206,6 @@
     "uranium:crusher_drum",
     "uranium:corium_crust",
     "uranium:waterpump",
-    "uranium:reprocessingplant",
-    "uranium:raised_floor",
-    "uranium:perforated_tile"
+    "uranium:reprocessingplant"
   ]
 }

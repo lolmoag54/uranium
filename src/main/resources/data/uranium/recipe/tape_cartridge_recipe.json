@@ -2,15 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "ppp",
-    "dUd",
-    "pRp"
+    "aaa",
+    "bcb",
+    "ada"
   ],
   "key": {
-    "p": "uranium:plasticsheet",
-    "d": "uranium:dram",
-    "U": "uranium:plutoniumingot",
-    "R": "minecraft:redstone"
+    "a": "uranium:plasticsheet",
+    "b": "uranium:dram",
+    "c": "uranium:plutoniumingot",
+    "d": "minecraft:redstone"
   },
   "result": {
     "id": "uranium:tape_cartridge",

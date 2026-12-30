@@ -2,15 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "PgP",
-    "S S",
-    "SkS"
+    "aba",
+    "c c",
+    "cdc"
   ],
   "key": {
-    "P": "uranium:steel_plate",
-    "g": "minecraft:glass_pane",
-    "S": "uranium:steel",
-    "k": "uranium:storage_cable"
+    "a": "uranium:steel_plate",
+    "b": "minecraft:glass_pane",
+    "c": "uranium:steel",
+    "d": "uranium:storage_cable"
   },
   "result": {
     "id": "uranium:perforated_tile",

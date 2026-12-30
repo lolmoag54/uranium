@@ -2702,7 +2702,7 @@
   "block.uranium.power_distribution_unit": "Power Distribution Unit",
   "item.uranium.power_distribution_unit": "Power Distribution Unit",
   "block.uranium.power_distribution_unit.description_0": "Needs 2,400 V: link its terminal with high voltage wire.",
-  "block.uranium.power_distribution_unit.description_1": "Feeds the controller, cabinets, compute racks, tapes and site links of its network within 32 blocks.",
+  "block.uranium.power_distribution_unit.description_1": "Feeds every cabinet, tape library and site link of its network within 32 blocks.",
   "block.uranium.ops_console": "Operations Console",
   "item.uranium.ops_console": "Operations Console",
   "block.uranium.ops_console.description_0": "Fill, heat, power, disks, access, alerts and history of the network.",

@@ -1,8 +1,10 @@
 {
   "replace": false,
   "values": [
+    "uranium:perforated_tile",
     "uranium:leachingvat",
     "uranium:relay_base",
+    "uranium:raised_floor",
     "uranium:metallurgicalfurnace",
     "uranium:relay_mast",
     "uranium:thoriumore",
