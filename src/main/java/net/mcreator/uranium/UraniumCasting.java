@@ -510,6 +510,7 @@ public final class UraniumCasting {
                 boolean hot = s.phase == POUR && s.t > 22 || s.phase == COOL;
                 r.get("bath").visible = s.tank > 0;
                 r.shift("bath", new Vec3(0, s.tank * (booth ? 13.5 : 9) / TANK, 0));
+                r.get("bath").xScale = r.get("bath").zScale = 1 + 0.32f * Math.min(1, s.tank / (float) TANK); // la cuve s'evase
                 r.get("beacon").visible = s.crit > 55 && s.now % 10 < 5;
                 for (String k : new String[]{"_l", "_r"}) {
                     r.get("stream" + k).visible = flow > 0;
