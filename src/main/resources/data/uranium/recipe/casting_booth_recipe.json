@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SBS",
+    "HUH",
+    "LCL"
+  ],
+  "key": {
+    "S": "uranium:steel_plate",
+    "B": "minecraft:blast_furnace",
+    "H": "uranium:hydraulic_piston",
+    "U": "uranium:control_unit",
+    "L": "uranium:lead_plate",
+    "C": "uranium:machine_casing"
+  },
+  "result": {
+    "id": "uranium:casting_booth",
+    "count": 1
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:SteelPlate"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:SteelPlate",
+      "Blocks.BLAST_FURNACE",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:HydraulicPiston",
+      "CUSTOM:ControlUnit",
+      "CUSTOM:HydraulicPiston",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:MachineCasing",
+      "CUSTOM:SteelPlate"
+    ],
+    "recipeReturnStack": "CUSTOM:WeaponFoundry",
+    "name": "weapon_foundry_recipe",
+    "namespace": "mod"
+  }
+}

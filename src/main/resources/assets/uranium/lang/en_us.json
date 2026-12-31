@@ -2940,5 +2940,18 @@
   "item.uranium.seismic_lure.description_1": "Bring a colossus. On foot you barely scratch its hide.",
   "Colossus: change view": "Colossus: change view",
   "key.uranium.colossus_ability": "Colossus: ability",
-  "key.uranium.colossus_ultimate": "Colossus: ultimate"
+  "key.uranium.colossus_ultimate": "Colossus: ultimate",
+  "item.uranium.casting_liner": "Casting Liner",
+  "item.uranium.casting_liner.description_0": "Quilted cloth and lead. One is used up each time you step into a casting booth.",
+  "block.uranium.casting_booth": "Casting Booth",
+  "item.uranium.casting_booth": "Casting Booth",
+  "block.uranium.casting_booth.description_0": "Right-click it with thorium, uranium, radium, polonium or plutonium ingots.",
+  "block.uranium.casting_booth.description_1": "Then step into the booth behind it, without armor and with a casting liner: the armor is cast on you.",
+  "block.uranium.casting_booth.description_2": "It needs a clear area 5 blocks wide and 5 high behind it.",
+  "block.uranium.weapon_foundry": "Weapon Foundry",
+  "item.uranium.weapon_foundry": "Weapon Foundry",
+  "block.uranium.weapon_foundry.description_0": "Right-click it with ingots, then with an empty hand to choose the mould: left side, right side.",
+  "block.uranium.weapon_foundry.description_1": "Pour, then quench at the right heat. A perfect quench makes a masterwork.",
+  "block.uranium.weapon_foundry.description_2": "It needs a clear area 5 blocks wide and 4 high behind it.",
+  "key.uranium.quench": "Casting: pour, quench"
 }

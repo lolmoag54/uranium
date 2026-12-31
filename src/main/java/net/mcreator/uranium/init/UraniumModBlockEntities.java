@@ -147,6 +147,8 @@ public class UraniumModBlockEntities {
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ColossusHangarBlockEntity>> COLOSSUS_HANGAR = register("colossus_hangar", UraniumModBlocks.COLOSSUS_HANGAR, ColossusHangarBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BrainScannerBlockEntity>> BRAIN_SCANNER = register("brain_scanner", UraniumModBlocks.BRAIN_SCANNER, BrainScannerBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ColossusBayBlockEntity>> COLOSSUS_BAY = register("colossus_bay", UraniumModBlocks.COLOSSUS_BAY, ColossusBayBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CastingBoothBlockEntity>> CASTING_BOOTH = register("casting_booth", UraniumModBlocks.CASTING_BOOTH, CastingBoothBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WeaponFoundryBlockEntity>> WEAPON_FOUNDRY = register("weapon_foundry", UraniumModBlocks.WEAPON_FOUNDRY, WeaponFoundryBlockEntity::new);
 
 	// Start of user code block custom block entities
 	// End of user code block custom block entities
@@ -330,5 +332,7 @@ public class UraniumModBlockEntities {
 		event.registerBlockEntity(Capabilities.Item.BLOCK, COLOSSUS_HANGAR.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, BRAIN_SCANNER.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, COLOSSUS_BAY.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, CASTING_BOOTH.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, WEAPON_FOUNDRY.get(), WorldlyContainerWrapper::new);
 	}
 }

@@ -139,7 +139,7 @@ public final class UraniumReactor {
     static final Set<String> TRACKED = Set.of("reactor", "turbine_controller", "turbine_condenser", "turbine_power_port", "reactor_alarm", "waste_cask",
             "decontamination_shower", "vault_controller", "cascade_controller", "foundry_controller", "machine_port", "fusion_controller", "ore_plant_controller", "refinery_controller", "accelerator_controller", "arms_factory_controller", "water_pump_controller", "oil_pump_controller", "wasteland_gate", // les six derniers : UraniumMultiblocks
             "coal_generator", "oil_generator", "energy_core", "uplink_pylon", "downlink_pylon", // UraniumPower
-            UraniumComputer.CASE, UraniumComputer.MONITOR, UraniumCopilot.SCANNER,
+            UraniumComputer.CASE, UraniumComputer.MONITOR, UraniumCopilot.SCANNER, UraniumCasting.BOOTH, UraniumCasting.FOUNDRY,
             // la centrale de clim et les ateliers (UraniumMultiblocks.Kind)
             "climate_plant_controller", "irradiationchannel", "shaper", "metallurgicalfurnace", "teleporteur", "server_rack", "crafting_assembler", "gunsmith_bench", "crusher", "centrifuge", "splitter", "closedindustrialprocessingunit", "crystallizer", "encapsulatingunit", "xr_fanalyser", "radiumelectrolyzer", "coolingpool", "reprocessingplant", "calcinationfurnace", "vitrifier", "plutoniumpurifier", "moxfabricator", "plutoniumfoundry", "poloniumdissolver", "depositioncell", "sublimationfurnace", "hotwaterextractor", "distillationcolumn", "steamcracker", "polymerizationreactor");
 

@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/casting_booth",
+  "textures": {
+    "0": "uranium:block/casting_booth_on",
+    "all": "uranium:block/casting_booth_on",
+    "particle": "uranium:block/casting_booth_on"
+  }
+}

@@ -421,8 +421,12 @@ public final class UraniumCinema {
         @SubscribeEvent(priority = EventPriority.LOWEST)
         public static void onInput(MovementInputUpdateEvent e) {
             if (!filming() && !stopped()) return;
-            var i = e.getInput();
             skipHeld = UraniumKeys.SKIP.isDown();
+            freeze(e.getInput());
+        }
+
+        /** Le joueur ne bouge plus (cinematiques, cabine de coulee). */
+        static void freeze(net.minecraft.client.player.ClientInput i) {
             i.keyPresses = net.minecraft.world.entity.player.Input.EMPTY;
             try {
                 if (MOVE == null) { MOVE = net.minecraft.client.player.ClientInput.class.getDeclaredField("moveVector"); MOVE.setAccessible(true); }

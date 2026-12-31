@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SBS",
+    "HUH",
+    "SCS"
+  ],
+  "key": {
+    "S": "uranium:steel_plate",
+    "B": "minecraft:blast_furnace",
+    "H": "uranium:hydraulic_piston",
+    "U": "uranium:control_unit",
+    "C": "uranium:machine_casing"
+  },
+  "result": {
+    "id": "uranium:weapon_foundry",
+    "count": 1
+  }
+}

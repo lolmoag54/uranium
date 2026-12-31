@@ -913,6 +913,10 @@ public final class UraniumTechTree {
             bonus("sec_vault", "armored_door", "Armored door", "Deaf to redstone: only the badge, face and code readers of its owner, within 4 blocks, open it.", 3, 65, MACHINE, SYS_RADIUM, "sec_wall", "sec_reader");
             // Kaijus (tools/atelier/kaijus.js, moteur : UraniumKaiju)
             bonus("kj_lure", "seismic_lure", "Seismic lure", "Calls a kaiju out of the ground, 40 blocks away. One may also come by itself while you pilot a colossus. The better your colossus, the stronger the kaiju.", 2, 55, EQUIPEMENT, SYS_PLASTICS, "co_bay");
+            // Coulee (tools/atelier/coulee.js, moteur : UraniumCasting)
+            bonus("cast_foundry", "weapon_foundry", "Weapon foundry", "Casts every blade, shield, barrel and receiver. Quench the metal at the right heat: a perfect one hits harder and lasts longer.", 3, 57, MACHINE, SYS_THORIUM, "th_ingot");
+            bonus("cast_booth", "casting_booth", "Casting booth", "Pours your armor straight on your body, piece by piece. A perfect quench makes a masterwork that lasts half as long again.", 4, 57, MACHINE, SYS_THORIUM, "cast_foundry");
+            bonus("cast_liner", "casting_liner", "Casting liner", "Wear it under the molten metal, or burn. One per visit to the booth.", 5, 57, EQUIPEMENT, SYS_THORIUM, "cast_booth");
             bonus("fd_glowfin", "raw_glowfin", "Raw glowfin", "Schools of them swim in the oceans. Night vision, 15 seconds.", 0, 11, MATIERE, SYS_METALS, "start");
             bonus("fd_grilled", "grilled_glowfin", "Grilled glowfin", "Night vision, 2 minutes.", 1, 11, MATIERE, SYS_METALS, "fd_glowfin");
             bonus("fd_claw", "crawler_claw", "Brine crawler claw", "From the crabs of the ocean floor. Raw, it slows you.", 0, 12, MATIERE, SYS_METALS, "start");
@@ -1274,6 +1278,7 @@ public final class UraniumTechTree {
 
     static final class RecipeIndex {
         static final String[] RECIPE_FILES = {
+                "casting_booth_recipe", "weapon_foundry_recipe", "casting_liner_recipe",
                 "seismic_lure_recipe",
                 "strix_torso_recipe", "strix_head_recipe", "strix_left_arm_recipe", "strix_right_arm_recipe", "strix_legs_recipe", "copilot_horns_recipe", "copilot_tufts_recipe", "copilot_hard_hat_recipe", "copilot_top_hat_recipe", "copilot_goggles_recipe", "copilot_visor_recipe", "copilot_cape_recipe", "copilot_towers_recipe", "copilot_wings_recipe", "copilot_pads_recipe", "copilot_scarf_recipe",
                 "colossus_hangar_recipe",

@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/weapon_foundry",
+  "textures": {
+    "0": "uranium:block/weapon_foundry_on",
+    "all": "uranium:block/weapon_foundry_on",
+    "particle": "uranium:block/weapon_foundry_on"
+  }
+}

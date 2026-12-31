@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LWL",
+    "WWW",
+    "LWL"
+  ],
+  "key": {
+    "L": "uranium:lead_plate",
+    "W": "minecraft:white_wool"
+  },
+  "result": {
+    "id": "uranium:casting_liner",
+    "count": 2
+  }
+}

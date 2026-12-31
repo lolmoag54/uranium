@@ -468,6 +468,9 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.PAINT_KIT_TRINITITE.get());
 				tabData.accept(UraniumModItems.PAINT_KIT_CORIUM.get());
 				tabData.accept(UraniumModItems.PAINT_KIT_OVERGROWN.get());
+				tabData.accept(UraniumModItems.CASTING_LINER.get());
+				tabData.accept(UraniumModBlocks.CASTING_BOOTH.get().asItem());
+				tabData.accept(UraniumModBlocks.WEAPON_FOUNDRY.get().asItem());
 			}).withTabsBefore(COMPUTERSCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> WASTELANDCREATIVETAB = REGISTRY.register("wastelandcreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.wastelandcreativetab")).icon(() -> new ItemStack(UraniumModBlocks.GLOW_SPROUT.get())).displayItems((parameters, tabData) -> {

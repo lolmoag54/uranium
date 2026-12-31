@@ -34,7 +34,7 @@ import net.neoforged.neoforge.client.settings.KeyModifier;
 public final class UraniumKeys {
     /** Ou la touche sert. Deux touches ne se genent que si elles servent au meme endroit ; ANY sert partout. */
     enum Where implements IKeyConflictContext {
-        ANY, GAME, WEAPON, VEHICLE, TREE, RECIPE, GUIDE, MENU;
+        ANY, GAME, WEAPON, VEHICLE, TREE, RECIPE, GUIDE, MENU, CASTING;
 
         @Override public boolean isActive() {
             Minecraft m = Minecraft.getInstance();
@@ -44,6 +44,7 @@ public final class UraniumKeys {
                 case ANY -> true;
                 case GAME, WEAPON -> s == null;
                 case VEHICLE -> s == null && ride;
+                case CASTING -> s == null && UraniumCasting.Client.active();
                 default -> s != null;
             };
         }
@@ -88,7 +89,7 @@ public final class UraniumKeys {
 
     // ------------------------------------------------------------------ general
     public static final Key TREE = key("key.uranium.techtreekey", Where.ANY, GLFW.GLFW_KEY_K, GENERAL), RELICS = key("Relics", Where.ANY, GLFW.GLFW_KEY_H, GENERAL), BUILD = key("Structure guide", Where.ANY, GLFW.GLFW_KEY_G, GENERAL),
-            SKIP = key("key.uranium.skip", Where.GAME, GLFW.GLFW_KEY_SPACE, GENERAL), EFFECTS = key("key.uranium.effects", Where.GAME, -1, GENERAL);
+            QUENCH = key("key.uranium.quench", Where.CASTING, GLFW.GLFW_KEY_R, GENERAL), SKIP = key("key.uranium.skip", Where.GAME, GLFW.GLFW_KEY_SPACE, GENERAL), EFFECTS = key("key.uranium.effects", Where.GAME, -1, GENERAL);
     // ------------------------------------------------------------------ armes a feu
     public static final Key RELOAD = key("Reload weapon", Where.WEAPON, GLFW.GLFW_KEY_R, WEAPONS), NEXT_ROUND = new Key("key.uranium.next_round", Where.WEAPON, KeyModifier.SHIFT, GLFW.GLFW_KEY_R, WEAPONS), SELECT = key("Weapon fire mode", Where.WEAPON, GLFW.GLFW_KEY_B, WEAPONS),
             ATTACH = key("Weapon attachments", Where.WEAPON, GLFW.GLFW_KEY_V, WEAPONS), INSPECT = key("Inspect weapon", Where.WEAPON, GLFW.GLFW_KEY_X, WEAPONS);

@@ -1203,6 +1203,8 @@ public final class UraniumColossus {
         }
 
         private static final Map<String, Rig> RIGS = new HashMap<>();
+        /** Les ressources ont ete rechargees : relire ce maillage. */
+        static void forget(String mesh) { RIGS.remove(mesh); }
         static Rig rig(String mesh) { return RIGS.computeIfAbsent(mesh, Rig::new); }
 
         /** Comment dessiner : couleurs des plaques et des armes, tete ouverte (vue de l'interieur). */

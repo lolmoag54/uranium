@@ -1,6 +1,111 @@
 {
   "mod_elements": [
     {
+      "name": "UraniumCasting",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_casting",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumCasting.java"
+        ]
+      },
+      "path": "~/coulee"
+    },
+    {
+      "name": "CastingLinerRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "casting_liner_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/casting_liner_recipe.json"
+        ]
+      },
+      "path": "~/coulee"
+    },
+    {
+      "name": "WeaponFoundryRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "weapon_foundry_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/weapon_foundry_recipe.json"
+        ]
+      },
+      "path": "~/coulee"
+    },
+    {
+      "name": "WeaponFoundry",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "weapon_foundry",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/WeaponFoundryBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/WeaponFoundryBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/weapon_foundry.json",
+          "src/main/resources/data/uranium/loot_table/blocks/weapon_foundry.json",
+          "src/main/resources/assets/uranium/items/weapon_foundry.json",
+          "src/main/resources/assets/uranium/models/item/weapon_foundry.json",
+          "src/main/resources/assets/uranium/models/block/weapon_foundry.json"
+        ]
+      },
+      "path": "~/coulee"
+    },
+    {
+      "name": "CastingBoothRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "casting_booth_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/casting_booth_recipe.json"
+        ]
+      },
+      "path": "~/coulee"
+    },
+    {
+      "name": "CastingBooth",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "casting_booth",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/block/CastingBoothBlock.java",
+          "src/main/java/net/mcreator/uranium/block/entity/CastingBoothBlockEntity.java",
+          "src/main/resources/assets/uranium/blockstates/casting_booth.json",
+          "src/main/resources/data/uranium/loot_table/blocks/casting_booth.json",
+          "src/main/resources/assets/uranium/items/casting_booth.json",
+          "src/main/resources/assets/uranium/models/item/casting_booth.json",
+          "src/main/resources/assets/uranium/models/block/casting_booth.json"
+        ]
+      },
+      "path": "~/coulee"
+    },
+    {
+      "name": "CastingLiner",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "casting_liner",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/casting_liner.json",
+          "src/main/java/net/mcreator/uranium/item/CastingLinerItem.java",
+          "src/main/resources/assets/uranium/models/item/casting_liner.json"
+        ]
+      },
+      "path": "~/coulee"
+    },
+    {
       "name": "UraniumKaiju",
       "type": "code",
       "compiles": true,
@@ -29834,7 +29939,9 @@
       "CUSTOM:FaceReader",
       "CUSTOM:ColossusBay",
       "CUSTOM:BrainScanner",
-      "CUSTOM:ColossusHangar"
+      "CUSTOM:ColossusHangar",
+      "CUSTOM:CastingBooth",
+      "CUSTOM:WeaponFoundry"
     ],
     "BLOCKS:minecraft:needs_iron_tool": [
       "~CoreStabilizer@CUSTOM:CoreStabilizer",
@@ -30532,7 +30639,10 @@
       "PaintKitHazard",
       "PaintKitTrinitite",
       "PaintKitCorium",
-      "PaintKitOvergrown"
+      "PaintKitOvergrown",
+      "CastingLiner",
+      "CastingBooth",
+      "WeaponFoundry"
     ],
     "CUSTOM:Wastelandcreativetab": [
       "Radioactivewasteland",
@@ -33754,7 +33864,20 @@
       "item.uranium.seismic_lure.description_1": "Bring a colossus. On foot you barely scratch its hide.",
       "Colossus: change view": "Colossus: change view",
       "key.uranium.colossus_ability": "Colossus: ability",
-      "key.uranium.colossus_ultimate": "Colossus: ultimate"
+      "key.uranium.colossus_ultimate": "Colossus: ultimate",
+      "item.uranium.casting_liner": "Casting Liner",
+      "item.uranium.casting_liner.description_0": "Quilted cloth and lead. One is used up each time you step into a casting booth.",
+      "block.uranium.casting_booth": "Casting Booth",
+      "item.uranium.casting_booth": "Casting Booth",
+      "block.uranium.casting_booth.description_0": "Right-click it with thorium, uranium, radium, polonium or plutonium ingots.",
+      "block.uranium.casting_booth.description_1": "Then step into the booth behind it, without armor and with a casting liner: the armor is cast on you.",
+      "block.uranium.casting_booth.description_2": "It needs a clear area 5 blocks wide and 5 high behind it.",
+      "block.uranium.weapon_foundry": "Weapon Foundry",
+      "item.uranium.weapon_foundry": "Weapon Foundry",
+      "block.uranium.weapon_foundry.description_0": "Right-click it with ingots, then with an empty hand to choose the mould: left side, right side.",
+      "block.uranium.weapon_foundry.description_1": "Pour, then quench at the right heat. A perfect quench makes a masterwork.",
+      "block.uranium.weapon_foundry.description_2": "It needs a clear area 5 blocks wide and 4 high behind it.",
+      "key.uranium.quench": "Casting: pour, quench"
     }
   },
   "metadata": {
@@ -34440,6 +34563,10 @@
       },
       {
         "name": "kaijus",
+        "children": []
+      },
+      {
+        "name": "coulee",
         "children": []
       }
     ]
