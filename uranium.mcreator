@@ -33751,7 +33751,10 @@
       "entity.uranium.pagurok": "Pagurok",
       "item.uranium.seismic_lure": "Seismic Lure",
       "item.uranium.seismic_lure.description_0": "Plant it in open ground: a kaiju hears it and digs its way up.",
-      "item.uranium.seismic_lure.description_1": "Bring a colossus. On foot you barely scratch its hide."
+      "item.uranium.seismic_lure.description_1": "Bring a colossus. On foot you barely scratch its hide.",
+      "Colossus: change view": "Colossus: change view",
+      "key.uranium.colossus_ability": "Colossus: ability",
+      "key.uranium.colossus_ultimate": "Colossus: ultimate"
     }
   },
   "metadata": {

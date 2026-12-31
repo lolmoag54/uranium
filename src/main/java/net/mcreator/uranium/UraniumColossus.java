@@ -105,6 +105,9 @@ import org.jspecify.annotations.Nullable;
  * Colosses : robots geants a deux pilotes (demande de dolbe, 2026-12-30).
  * Baie de montage (buste d'abord), liaison neuronale, hemispheres gauche et droit, trois vues, ameliorations par metal.
  * Objets, maillages, recettes : tools/atelier/colosses.js, qui lit ici POWER, HEALTH et DRIVE pour les infobulles. Deuxieme cerveau en solo : UraniumCopilot.
+ * Capacites : une a recharge, une ultime payee en resonance (coups donnes et recus), que les deux pilotes confirment ensemble.
+ *  - Aurochs : Stampede (charge qui fait chanceler) ; Core Beam (rayon du coeur, suit le regard).
+ *  - Strix : Ghost Step (esquive intouchable, coup suivant double) ; Falling Star (bond, puis chute sur le point vise).
  * Les mesures des modeles sont en unites de maillage : 1 unite = 1/4 de bloc (SCALE).
  */
 @EventBusSubscriber(modid = UraniumBosses.MODID)
@@ -139,6 +142,8 @@ public final class UraniumColossus {
             this.health = health; this.speed = speed; this.damage = damage; this.w = w; this.h = h; this.floor = floor; this.seat = seat; this.leg = leg; this.torso = torso; this.head = head; this.arm = arm; this.reach = reach; this.gun = gun;
         }
         String mesh() { return "colossus_" + id; }
+        String ability() { return this == AUROCHS ? "Stampede" : "Ghost Step"; }
+        String ultimate() { return this == AUROCHS ? "Core Beam" : "Falling Star"; }
         /** Longueur d'un cycle de marche (deux pas), en blocs : les pieds ne glissent pas. */
         float cycle() { return 4 * leg / SCALE * 0.41f; }
         ItemStack part(int bit) { return new ItemStack(UraniumBosses.item(id + "_" + PARTS[Integer.numberOfTrailingZeros(bit)])); }
@@ -162,7 +167,7 @@ public final class UraniumColossus {
 
     // ================================================================== commandes des pilotes
     public record Act(int kind) implements CustomPacketPayload {
-        static final int LEFT = 0, RIGHT = 1, GUN = 2, SEAT = 3;
+        static final int LEFT = 0, RIGHT = 1, GUN = 2, SEAT = 3, ABILITY = 4, ULTIMATE = 5;
         public static final Type<Act> TYPE = new Type<>(id("colossus_act"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Act> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Act::kind, Act::new);
         @Override public Type<Act> type() { return TYPE; }
@@ -307,11 +312,12 @@ public final class UraniumColossus {
     // ================================================================== le colosse
     public static final class Colossus extends VehicleEntity {
         private static final EntityDataAccessor<Float> HP = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.FLOAT), STRIDE = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.FLOAT);
-        /** PARTS : pieces posees. FIT : piece en cours de pose. UP : armes + blindage * 8 + coeur * 64. LINK : 0 a LINKED. ACT : numero * 8 + geste. L, R : occupants. GUNS : canons prets (1 gauche, 2 droite). */
+        /** PARTS : pieces posees. FIT : piece en cours de pose. UP : armes + blindage * 8 + coeur * 64. LINK : 0 a LINKED. ACT : numero * 8 + geste. L, R : occupants. GUNS : canons prets (1 gauche, 2 droite). SPEC : resonance 0 a 100, + 128 capacite prete, + 256 et 512 accord des pilotes gauche et droit. */
         private static final EntityDataAccessor<Integer> PARTS_ = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT), FIT = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT),
                 UP = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT), LINK = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT), ACT = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT),
-                L = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT), R = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT), GUNS = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT), DOCK_ = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT);
+                L = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT), R = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT), GUNS = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT), DOCK_ = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT), SPEC = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT);
         static final int PUNCH_LEFT = 1, PUNCH_RIGHT = 2, SLAM = 3, PUNCH_TIME = 16, PUNCH_HIT = 7, SLAM_TIME = 30, SLAM_HIT = 14, TOGETHER = 6;
+        static final int ABILITY = 4, ULTIMATE = 5, RECHARGE = 240, AGREE = 30, RAM_FROM = 10, RAM_TO = 44, STEP_TO = 8, BEAM_FROM = 20, BEAM_TO = 72, LEAP = 8, FALL = 34, IMPACT = 42;
 
         final Frame frame;
         private final InterpolationHandler interpolation = new InterpolationHandler(this, 3);
@@ -326,6 +332,12 @@ public final class UraniumColossus {
         private double top = Double.NaN;
         private final long[] gunAt = new long[2];
         private @Nullable Entity lastBy;
+        /** Capacites. edgeUntil : fin du bonus de Ghost Step. mark : direction de l'esquive, ou point de chute. */
+        private float resonance;
+        private long abilityAt, edgeUntil;
+        private final long[] agreed = {-AGREE, -AGREE};
+        private Vec3 mark = Vec3.ZERO;
+        private final java.util.Set<Entity> rammed = new java.util.HashSet<>();
         // images : marche, flexion des jambes, tete
         float stride, strideO, amp, ampO, bend, bendO;
         /** rest : 1 fige droit dans les pinces. lift : descente dans la baie de stockage (0 a 0.8 le colosse, 0.8 a 1 les portes). restO < 0 : pas encore vu. */
@@ -342,12 +354,13 @@ public final class UraniumColossus {
         @Override
         protected void defineSynchedData(SynchedEntityData.Builder b) {
             super.defineSynchedData(b);
-            b.define(HP, 1f).define(STRIDE, 0f).define(PARTS_, 0).define(FIT, 0).define(UP, 0).define(LINK, 0).define(ACT, 0).define(L, 0).define(R, 0).define(GUNS, 3).define(DOCK_, FREE);
+            b.define(HP, 1f).define(STRIDE, 0f).define(PARTS_, 0).define(FIT, 0).define(UP, 0).define(LINK, 0).define(ACT, 0).define(L, 0).define(R, 0).define(GUNS, 3).define(DOCK_, FREE).define(SPEC, 0);
         }
 
         @Override
         protected void addAdditionalSaveData(ValueOutput o) {
             o.putFloat("hp", health());
+            o.putFloat("resonance", resonance);
             o.putInt("parts", owned());
             o.putInt("up", up());
             o.putInt("dock", dock());
@@ -358,6 +371,7 @@ public final class UraniumColossus {
         protected void readAdditionalSaveData(ValueInput i) {
             entityData.set(PARTS_, i.getIntOr("parts", ALL)); // sans donnees (/summon) : un colosse complet
             entityData.set(UP, i.getIntOr("up", 0));
+            resonance = i.getFloatOr("resonance", 0);
             dock(i.getIntOr("dock", complete() ? FREE : HELD));
             dockTicks = LIFT;
             bay = i.read("bay", BlockPos.CODEC).orElse(null);
@@ -388,6 +402,11 @@ public final class UraniumColossus {
         float maxHealth() { return 800 * frame.health * HEALTH[tier(1)]; }
         float power() { return POWER[tier(0)] * frame.damage; }
         int act() { return entityData.get(ACT) & 7; }
+        int resonance() { return entityData.get(SPEC) & 127; }
+        boolean abilityReady() { return (entityData.get(SPEC) & 128) != 0; }
+        /** Un pilote attend l'accord de l'autre. */
+        boolean asking() { return (entityData.get(SPEC) & 768) != 0; }
+        static int time(int act, Frame f) { return act == SLAM ? SLAM_TIME : act == ABILITY ? f == Frame.AUROCHS ? 54 : 14 : act == ULTIMATE ? f == Frame.AUROCHS ? 84 : 60 : PUNCH_TIME; }
 
         @Override public Component getName() { return hasCustomName() ? super.getName() : Component.literal(frame.title + " Colossus"); }
         @Override protected Item getDropItem() { return UraniumBosses.item(frame.id + "_torso"); }
@@ -600,10 +619,13 @@ public final class UraniumColossus {
             if (isRemoved() || isInvulnerableToBase(src) || by != null && (by == this || isPassengerOfSameVehicle(by) || by.getVehicle() == this)) return false;
             if (src.is(DamageTypeTags.IS_FIRE) || src.is(DamageTypeTags.IS_FALL) || src.is(DamageTypeTags.IS_DROWNING)) return false;
             if (by instanceof Player c && c.getAbilities().instabuild && c.isSecondaryUseActive() && !(c.getVehicle() instanceof Colossus)) { ejectPassengers(); discard(); return true; }
+            if (act() == ABILITY && frame == Frame.STRIX) return false; // Ghost Step : rien ne touche
             if (lastHit == tickCount && lastBy == by) return false; // une explosion touche la coque et les deux pilotes : un seul coup
             lastHit = tickCount;
             lastBy = by;
             float dmg = src.is(DamageTypeTags.BYPASSES_INVULNERABILITY) ? amount : Math.max(amount * 0.1f, amount - 4 - 2 * tier(1));
+            if (act() == ABILITY) dmg *= 0.5f; // tete baissee
+            if (by != null) gain(dmg / maxHealth() * 120);
             entityData.set(HP, health() - dmg);
             setHurtDir(-getHurtDir());
             setHurtTime(10);
@@ -645,6 +667,7 @@ public final class UraniumColossus {
             if (act() != 0) swing(l, a, b);
             long now = l.getGameTime();
             entityData.set(GUNS, (now >= gunAt[0] ? 1 : 0) | (now >= gunAt[1] ? 2 : 0));
+            entityData.set(SPEC, (int) resonance | (now >= abilityAt ? 128 : 0) | (now - agreed[0] < AGREE ? 256 : 0) | (now - agreed[1] < AGREE ? 512 : 0));
             switch (dock()) {
                 case GLIDE -> glide(l);
                 case HELD -> held(l, linked() ? a : null, linked() ? b : null);
@@ -790,13 +813,13 @@ public final class UraniumColossus {
                 s = both(axis(i.right(), i.left()), axis(j.right(), j.left())) * 0.5;
                 if (f < 0) f *= 0.5;
                 Vec3 aim = UraniumBosses.dir(a.getYRot()).add(UraniumBosses.dir(b.getYRot()));
-                if (act() != SLAM && aim.lengthSqr() > 0.25) { // regards opposes : le colosse ne sait plus ou tourner
-                    float to = (float) (Mth.atan2(-aim.x, aim.z) * Mth.RAD_TO_DEG), d = Mth.wrapDegrees(to - getYRot()), max = 3 * frame.speed * drive;
+                if (act() != SLAM && !(act() == ULTIMATE && frame == Frame.STRIX) && aim.lengthSqr() > 0.25) { // regards opposes : le colosse ne sait plus ou tourner
+                    float to = (float) (Mth.atan2(-aim.x, aim.z) * Mth.RAD_TO_DEG), d = Mth.wrapDegrees(to - getYRot()), max = 3 * frame.speed * drive * (act() >= ABILITY ? 0.6f : 1);
                     if (Math.abs(d) > (f != 0 || s != 0 ? 1 : 6)) setYRot(getYRot() + Mth.clamp(d, -max, max));
                 }
-                if (act() == SLAM) { f = 0; s = 0; }
+                if (act() >= SLAM) { f = 0; s = 0; }
                 int keys = (i.jump() ? 1 : 0) | (j.jump() ? 2 : 0);
-                if (onGround()) jumpMask |= keys & ~jumpKeys;
+                if (onGround() && act() < ABILITY) jumpMask |= keys & ~jumpKeys;
                 jumpKeys = keys;
                 if (jumpMask == 3 || jumpMask != 0 && ++jumpWait > TOGETHER) {
                     boolean big = jumpMask == 3;
@@ -813,9 +836,11 @@ public final class UraniumColossus {
             Vec3 want = fwd.scale(f).add(side.scale(s)).scale(0.3 * frame.speed * drive);
             double grip = onGround() ? 0.15 : 0.05;
             boolean ground = onGround();
-            setDeltaMovement(Mth.lerp(grip, v.x, want.x), up - 0.08, Mth.lerp(grip, v.z, want.z));
+            Vec3 rush = rush(fwd, up);
+            setDeltaMovement(rush != null ? rush : new Vec3(Mth.lerp(grip, v.x, want.x), up - 0.08, Mth.lerp(grip, v.z, want.z)));
             move(MoverType.SELF, getDeltaMovement());
-            if (horizontalCollision && (f != 0 || s != 0)) trample(l, this, frame.w, frame.h);
+            if (horizontalCollision && (f != 0 || s != 0 || rush != null)) trample(l, this, frame.w, frame.h);
+            if (act() == ULTIMATE) top = Double.NaN; // Falling Star a son propre choc
             landing(l, ground, a);
 
             Vec3 moved = position().subtract(was);
@@ -871,14 +896,15 @@ public final class UraniumColossus {
         // -------------------------------------------------------------- coups
         void act(ServerPlayer p, int kind) {
             if (kind == Act.SEAT) { swap(p); return; }
-            if (kind < 0 || kind > Act.GUN) return;
+            if (kind < 0 || kind > Act.ULTIMATE) return;
             if (!linked()) { say(p, brains() == 2 ? "Neural link starting..." : "One brain cannot carry the load: second pilot required", ChatFormatting.RED); return; }
             if (dock() != FREE) { say(p, "Held by the bay: push a movement key to walk out", ChatFormatting.YELLOW); return; }
             if (kind == Act.GUN) { guns(p); return; }
+            if (kind >= Act.ABILITY) { special(p, kind == Act.ULTIMATE); return; }
             if (pilot(kind == Act.RIGHT) != p) return; // chacun son hemisphere
             int mine = kind == Act.RIGHT ? PUNCH_RIGHT : PUNCH_LEFT, now = act();
             if (now == PUNCH_LEFT + PUNCH_RIGHT - mine && actTicks <= TOGETHER) start(SLAM);
-            else if (now == 0 || now != SLAM && actTicks >= 10) start(mine);
+            else if (now == 0 || now < SLAM && actTicks >= 10) start(mine);
         }
 
         private void start(int kind) {
@@ -899,17 +925,23 @@ public final class UraniumColossus {
         private void swing(ServerLevel l, @Nullable ServerPlayer a, @Nullable ServerPlayer b) {
             int kind = act(), t = ++actTicks;
             Vec3 d = UraniumBosses.dir(getYRot());
+            if (kind >= ABILITY) {
+                ServerPlayer p = a != null ? a : b;
+                if (!linked() || p == null) t = time(kind, frame); // lien perdu : tout s'arrete
+                else if (kind == ABILITY) { if (frame == Frame.AUROCHS) ram(l, t, p, d); else step(l, t); }
+                else if (frame == Frame.AUROCHS) coreBeam(l, t, p, d); else fallingStar(l, t, p);
+            }
             if (kind == SLAM && t == SLAM_HIT) {
                 Vec3 at = position().add(d.scale(frame.w / 2 + 3));
-                blast(l, a != null ? a : b, at, 14, 45 * power(), 1.6);
+                blast(l, a != null ? a : b, at, 14, 45 * power() * edge(l), 1.6);
                 UraniumBosses.sound(l, at, "entity.generic.explode", 6, 0.4f);
                 UraniumBosses.sound(l, at, "entity.lightning_bolt.impact", 4, 0.5f);
                 UraniumVfx.play(l, UraniumVfx.BLAST, at, new Vec3(0, 1, 0), 6, COLORS[tier(0)]);
                 UraniumBosses.fx(l, UraniumBosses.RING, at.add(0, 0.2, 0), 2, 14, 1.6, 12, COLORS[tier(0)]);
                 UraniumBosses.fx(l, UraniumBosses.SHAKE, at, 2.2, 0, 0, 26, 0);
             }
-            if (kind != SLAM && t == PUNCH_HIT) punch(l, kind == PUNCH_RIGHT ? b : a, d, right().scale(kind == PUNCH_RIGHT ? 1 : -1));
-            if (t >= (kind == SLAM ? SLAM_TIME : PUNCH_TIME)) entityData.set(ACT, entityData.get(ACT) & ~7);
+            if (kind < SLAM && t == PUNCH_HIT) punch(l, kind == PUNCH_RIGHT ? b : a, d, right().scale(kind == PUNCH_RIGHT ? 1 : -1));
+            if (t >= time(kind, frame)) entityData.set(ACT, entityData.get(ACT) & ~7);
         }
 
         /** Le poing balaie de haut en bas devant le colosse : une cible au sol est touchee aussi. */
@@ -917,11 +949,12 @@ public final class UraniumColossus {
             Vec3 c = position().add(d.scale(frame.w / 2 + 5));
             AABB box = new AABB(c, c).inflate(6, 0, 6).expandTowards(0, frame.h, 0).inflate(0, 2, 0);
             boolean hit = false;
+            float edge = edge(l);
             for (Entity e : targets(l, box, p)) {
                 Vec3 to = e.position().subtract(position());
                 double f = to.dot(d), s = to.dot(side);
                 if (f < 0 || f > frame.w / 2 + 11 + e.getBbWidth() / 2 || s < -4 - e.getBbWidth() / 2 || s > 6 + e.getBbWidth() / 2) continue;
-                strike(l, p, e, 24 * power(), d.scale(1.8).add(0, 0.5, 0));
+                strike(l, p, e, 24 * power() * edge, d.scale(1.8).add(0, 0.5, 0));
                 UraniumVfx.play(l, UraniumVfx.HULL, e.getBoundingBox().getCenter(), d.scale(-1), 2, UraniumVfx.FIRE);
                 hit = true;
             }
@@ -936,7 +969,8 @@ public final class UraniumColossus {
 
         private void strike(ServerLevel l, @Nullable ServerPlayer p, Entity e, float dmg, Vec3 push) {
             e.invulnerableTime = 0;
-            e.hurtServer(l, p == null ? l.damageSources().generic() : l.damageSources().playerAttack(p), dmg);
+            boolean hit = e.hurtServer(l, p == null ? l.damageSources().generic() : l.damageSources().playerAttack(p), dmg);
+            if (hit && act() != ULTIMATE && (e instanceof Colossus || e instanceof LivingEntity t && t.getMaxHealth() >= 100)) gain(dmg / power() * 0.25f);
             if (e instanceof Colossus) return;
             double keep = e instanceof LivingEntity t ? 1 - t.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE) : 0.4;
             e.push(push.scale(Math.max(0, keep)));
@@ -952,6 +986,141 @@ public final class UraniumColossus {
             }
         }
 
+        /** Le point que vise un pilote : bloc ou creature. */
+        private Vec3 sight(ServerLevel l, ServerPlayer p, double far) {
+            Vec3 from = p.getEyePosition(), to = from.add(p.getLookAngle().scale(far));
+            HitResult h = l.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+            Vec3 at = h.getType() == HitResult.Type.MISS ? to : h.getLocation();
+            double best = at.distanceToSqr(from);
+            for (Entity e : targets(l, new AABB(from, at).inflate(24, 24, 24), p)) { // large : une grande creature est rangee a ses pieds, loin de la ligne
+                Vec3 q = e.getBoundingBox().inflate(0.4).clip(from, at).orElse(null);
+                if (q != null && q.distanceToSqr(from) < best) { best = q.distanceToSqr(from); at = q; }
+            }
+            return at;
+        }
+
+        // -------------------------------------------------------------- capacites
+        private void gain(float n) { resonance = Math.min(100, resonance + n); }
+
+        /** Bonus de Ghost Step : double le premier coup qui part, touche ou non. */
+        private float edge(ServerLevel l) {
+            if (l.getGameTime() >= edgeUntil) return 1;
+            edgeUntil = 0;
+            UraniumBosses.sound(l, eye(), "entity.player.attack.crit", 3, 0.5f);
+            return 2;
+        }
+
+        private void special(ServerPlayer p, boolean ultimate) {
+            if (act() != 0) return;
+            long now = level().getGameTime();
+            if (!ultimate) {
+                if (now < abilityAt) { say(p, frame.ability() + ": " + (abilityAt - now + 19) / 20 + " s", ChatFormatting.YELLOW); return; }
+                abilityAt = now + (long) (RECHARGE / DRIVE[tier(2)]);
+                rammed.clear();
+                Input i = p.getLastClientInput();
+                Vec3 d = UraniumBosses.dir(getYRot()).scale(axis(i.forward(), i.backward())).add(right().scale(axis(i.right(), i.left())));
+                mark = d.lengthSqr() < 0.1 ? UraniumBosses.dir(getYRot()) : d.normalize();
+                start(ABILITY);
+                return;
+            }
+            if (resonance < 100) { say(p, frame.ultimate() + ": resonance " + (int) resonance + "%. Trade blows with giants to raise it", ChatFormatting.YELLOW); return; }
+            for (int k = 0; k < 2; k++) if (pilot(k == 1) == p) agreed[k] = now;
+            for (int k = 0; k < 2; k++) if (now - agreed[k] >= AGREE) {
+                say(p, frame.ultimate() + ": waiting for the other pilot", ChatFormatting.AQUA);
+                if (pilot(k == 1) instanceof ServerPlayer o) say(o, frame.ultimate() + ": press it now to confirm!", ChatFormatting.GOLD);
+                return;
+            }
+            agreed[0] = agreed[1] = -AGREE;
+            resonance = 0;
+            start(ULTIMATE);
+        }
+
+        /** Vitesse imposee par une capacite, ou null. */
+        private @Nullable Vec3 rush(Vec3 fwd, double up) {
+            int t = actTicks;
+            if (act() == ABILITY) {
+                if (frame == Frame.STRIX) { double v = t < STEP_TO ? 2.2 : 0.3; return t <= STEP_TO ? new Vec3(mark.x * v, up - 0.08, mark.z * v) : null; } // freine net a la fin
+                return t >= RAM_FROM && t < RAM_TO ? new Vec3(fwd.x * 0.95, up - 0.08, fwd.z * 0.95) : null;
+            }
+            if (act() != ULTIMATE || frame != Frame.STRIX || t < LEAP || t >= IMPACT) return null;
+            Vec3 to = mark.subtract(position());
+            if (t < 24) return new Vec3(0, 1.9, 0);
+            return t < FALL ? to.multiply(1, 0, 1).scale(1.0 / (FALL - t)) : to.scale(1.0 / (IMPACT - t));
+        }
+
+        /** Stampede : tete baissee, tout ce qui est devant vole. Un geant arrete la charge, mais il chancelle. */
+        private void ram(ServerLevel l, int t, ServerPlayer p, Vec3 d) {
+            int color = COLORS[tier(0)];
+            if (t == 1) { UraniumBosses.sound(l, eye(), "entity.ravager.roar", 5, 0.5f); UraniumBosses.fx(l, UraniumBosses.LINE, position().add(0, 0.1, 0), getYRot(), 34, frame.w / 2, RAM_FROM, color); }
+            if (t < RAM_FROM || t >= RAM_TO) return;
+            if (t % 3 == 0) {
+                UraniumVfx.play(l, UraniumVfx.DUST, position(), d.scale(-0.3).add(0, 0.2, 0), 5, UraniumVfx.STEEL);
+                UraniumBosses.sound(l, position(), "entity.warden.step", 4, 0.6f);
+                UraniumBosses.fx(l, UraniumBosses.SHAKE, position(), 0.5, 0, 0, 6, 0);
+            }
+            for (Entity e : targets(l, getBoundingBox().inflate(1.5, 0, 1.5).expandTowards(d.scale(3)), p)) {
+                if (e.position().subtract(position()).dot(d) < 0 || !rammed.add(e)) continue;
+                boolean giant = e.getBbWidth() >= 4;
+                strike(l, p, e, 32 * power(), d.scale(2.6).add(0, 0.7, 0));
+                UraniumVfx.play(l, UraniumVfx.HULL, e.getBoundingBox().getCenter(), d.scale(-1), giant ? 4 : 2, UraniumVfx.FIRE);
+                UraniumBosses.sound(l, e.position(), "block.anvil.land", 5, 0.35f);
+                if (!giant) continue;
+                if (e instanceof UraniumKaiju.Kaiju k) k.reel(l);
+                UraniumBosses.fx(l, UraniumBosses.RING, position().add(d.scale(frame.w / 2)).add(0, 0.2, 0), 1, 14, 1.6, 12, color);
+                UraniumBosses.fx(l, UraniumBosses.SHAKE, position(), 2, 0, 0, 18, 0);
+                actTicks = RAM_TO;
+                return;
+            }
+        }
+
+        /** Ghost Step : huit ticks d'esquive, puis trois secondes pour placer un coup double. */
+        private void step(ServerLevel l, int t) {
+            if (t == 1) { UraniumBosses.sound(l, eye(), "entity.enderman.teleport", 4, 0.5f); UraniumBosses.sound(l, eye(), "entity.breeze.wind_burst", 4, 0.5f); }
+            if (t <= STEP_TO && t % 2 == 1) for (int y = 1; y < 6; y++) UraniumVfx.play(l, UraniumVfx.STREAM, position().add(0, frame.h * y / 6, 0), mark.scale(-1), 4, 0x6FE8FF);
+            if (t == STEP_TO) edgeUntil = l.getGameTime() + 60;
+        }
+
+        /** Core Beam : le coeur s'ouvre. Le rayon suit le regard, dans la limite de ce que le buste peut viser. */
+        private void coreBeam(ServerLevel l, int t, ServerPlayer p, Vec3 d) {
+            int color = COLORS[tier(2)];
+            Vec3 from = position().add(0, (frame.torso + frame.arm) / 2 / SCALE, 0).add(d.scale(frame.w * 0.4));
+            if (t == 1) { UraniumBosses.sound(l, from, "entity.warden.sonic_charge", 6, 0.6f); UraniumBosses.fx(l, UraniumBosses.IMPLODE, from, 9, 0, 0, BEAM_FROM, color); }
+            if (t < BEAM_FROM || t >= BEAM_TO || t % 4 != 0) return;
+            Vec3 aim = sight(l, p, 64).subtract(from).normalize();
+            if (aim.dot(d) < 0.4) aim = d;
+            Vec3 to = l.clip(new ClipContext(from, from.add(aim.scale(64)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)).getLocation(), line = to.subtract(from);
+            UraniumBosses.fx(l, UraniumBosses.BEAM, from, line.x, line.y, line.z, 130 << 8 | 5, color);
+            UraniumVfx.play(l, UraniumVfx.BLAST, to, aim.scale(-1), 3, color);
+            UraniumBosses.fx(l, UraniumBosses.SHAKE, position(), 0.6, 0, 0, 6, 0);
+            if (t == BEAM_FROM) UraniumBosses.sound(l, from, "entity.warden.sonic_boom", 6, 0.5f);
+            UraniumBosses.sound(l, from, "block.beacon.ambient", 4, 1.6f);
+            for (Entity e : targets(l, new AABB(from, to).inflate(12), p)) if (e.getBoundingBox().inflate(1.5).clip(from, to).isPresent()) strike(l, p, e, 16 * power(), aim.scale(0.3));
+        }
+
+        /** Falling Star : un bond de trente blocs, puis la chute sur le point vise. */
+        private void fallingStar(ServerLevel l, int t, ServerPlayer p) {
+            int color = COLORS[tier(2)];
+            if (t == 1) UraniumBosses.sound(l, position(), "entity.warden.sonic_charge", 6, 1);
+            if (t == LEAP) {
+                Vec3 q = sight(l, p, 48);
+                mark = new Vec3(q.x, UraniumBosses.ground(l, q.x, Math.min(q.y, getY()) + 2, q.z), q.z);
+                UraniumBosses.fx(l, UraniumBosses.CIRCLE, mark.add(0, 0.1, 0), 15, 0, 0, IMPACT - LEAP, color);
+                UraniumBosses.fx(l, UraniumBosses.RING, position().add(0, 0.2, 0), 1, 10, 1.4, 12, color);
+                UraniumVfx.play(l, UraniumVfx.DUST, position(), new Vec3(0, 0.3, 0), 6, UraniumVfx.STEEL);
+                UraniumBosses.sound(l, position(), "entity.breeze.jump", 5, 0.4f);
+            }
+            if (t > LEAP && t < IMPACT) UraniumVfx.play(l, UraniumVfx.STREAM, position(), t < FALL ? new Vec3(0, -1, 0) : new Vec3(0, 1, 0), 5, color);
+            if (t != IMPACT) return;
+            setDeltaMovement(Vec3.ZERO);
+            blast(l, p, position(), 15, 190 * power(), 1.8);
+            UraniumBosses.fx(l, UraniumBosses.PILLAR, position(), 4, 36, 0, 20, color);
+            UraniumBosses.fx(l, UraniumBosses.SPHERE, position(), 2, 15, 0, 14, color);
+            UraniumBosses.fx(l, UraniumBosses.RING, position().add(0, 0.2, 0), 2, 20, 2, 16, color);
+            UraniumBosses.fx(l, UraniumBosses.SHAKE, position(), 2.6, 0, 0, 30, 0);
+            UraniumVfx.play(l, UraniumVfx.BLAST, position(), new Vec3(0, 1, 0), 7, color);
+            UraniumBosses.sound(l, position(), "entity.generic.explode", 6, 0.35f);
+        }
+
         /** Canon d'epaule : chacun le sien ; avec un copilote robot, le joueur tire des deux, l'un apres l'autre. */
         private void guns(ServerPlayer p) {
             if (!(level() instanceof ServerLevel l)) return;
@@ -961,14 +1130,7 @@ public final class UraniumColossus {
                 if (pilot(k == 1) != p || now < gunAt[k]) continue;
                 gunAt[k] = now + 30;
                 if (pilot(k == 0) == p) gunAt[1 - k] = Math.max(gunAt[1 - k], now + 8);
-                Vec3 look = p.getLookAngle(), from = p.getEyePosition(), to = from.add(look.scale(96));
-                HitResult h = l.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
-                Vec3 at = h.getType() == HitResult.Type.MISS ? to : h.getLocation();
-                double best = at.distanceToSqr(from);
-                for (Entity e : targets(l, new AABB(from, at).inflate(24, 24, 24), p)) { // large : une grande creature est rangee a ses pieds, loin de la ligne
-                    Vec3 q = e.getBoundingBox().inflate(0.4).clip(from, at).orElse(null);
-                    if (q != null && q.distanceToSqr(from) < best) { best = q.distanceToSqr(from); at = q; }
-                }
+                Vec3 look = p.getLookAngle(), at = sight(l, p, 96);
                 Vec3 muzzle = position().add(0, frame.gun / SCALE, 0).add(right().scale((k == 1 ? 1 : -1) * frame.reach * 0.7 / SCALE)).add(look.scale(3.5));
                 UraniumVfx.play(l, UraniumVfx.MUZZLE, muzzle, look, 3, COLORS[tier(0)]);
                 UraniumBosses.bolt(l, muzzle, at, 6, COLORS[tier(0)]);
@@ -1180,6 +1342,38 @@ public final class UraniumColossus {
                     leg(r, "r", 0, 0, down);
                     leg(r, "l", 0, 0, down);
                     crouch = down;
+                }
+                if (s.act >= Colossus.ABILITY) {
+                    boolean ultimate = s.act == Colossus.ULTIMATE;
+                    float end = Colossus.time(s.act, f), hold = keys(s.t, 0, 0, Math.min(8, end * 0.3f), 1, end - 8, 1, end, 0);
+                    if (f == Frame.AUROCHS && !ultimate) { // cornes en avant, coudes au corps
+                        lean = 0.6f * hold;
+                        ar.xRot = Mth.lerp(hold, ar.xRot, 0.5f);
+                        al.xRot = Mth.lerp(hold, al.xRot, 0.5f);
+                        fr.xRot = fl.xRot = Mth.lerp(hold, fr.xRot, -1.5f);
+                    } else if (f == Frame.AUROCHS) { // buste offert, bras ouverts
+                        lean = -0.12f * hold;
+                        ar.zRot += 0.7f * hold;
+                        al.zRot -= 0.7f * hold;
+                        ar.xRot = al.xRot = 0.35f * hold;
+                        crouch = 0.22f * hold;
+                        leg(r, "r", 0, 0, crouch);
+                        leg(r, "l", 0, 0, crouch);
+                    } else if (!ultimate) { // penche, bras en arriere
+                        lean = 0.45f * hold;
+                        ar.xRot = al.xRot = 1.1f * hold;
+                        ar.zRot += 0.35f * hold;
+                        al.zRot -= 0.35f * hold;
+                    } else { // ramasse, ailes ouvertes en montant, poings joints en tombant
+                        float wing = keys(s.t, 8, 0, 14, 1, 30, 1, 35, 0), fall = keys(s.t, 30, 0, 36, 1, 50, 1, 60, 0);
+                        crouch = keys(s.t, 0, 0, 7, 0.7f, 11, 0.05f, 40, 0.2f, 43, 0.8f, 50, 0.8f, 60, 0);
+                        leg(r, "r", 0, 0, crouch);
+                        leg(r, "l", 0, 0, crouch);
+                        ar.zRot += 1.3f * wing;
+                        al.zRot -= 1.3f * wing;
+                        ar.xRot = al.xRot = -1.2f * fall;
+                        lean = 0.35f * fall;
+                    }
                 }
                 r.get("gun_l").xRot = Mth.clamp(s.gunL, -50, 40) * Mth.DEG_TO_RAD * s.awake;
                 r.get("gun_r").xRot = Mth.clamp(s.gunR, -50, 40) * Mth.DEG_TO_RAD * s.awake;
@@ -1540,6 +1734,8 @@ public final class UraniumColossus {
             }
             while (UraniumKeys.SEAT.consumeClick()) send(Act.SEAT);
             while (UraniumKeys.SHELL.consumeClick()) send(Act.GUN);
+            while (UraniumKeys.ABILITY.consumeClick()) send(Act.ABILITY);
+            while (UraniumKeys.ULTIMATE.consumeClick()) send(Act.ULTIMATE);
         }
 
         /** Dans un colosse, les clics sont les poings : gauche pour l'hemisphere gauche, droit pour le droit. Le serveur refuse la main de l'autre. */
@@ -1604,6 +1800,13 @@ public final class UraniumColossus {
 
             hemisphere(g, m, v, 8, h - 72, false, a);
             hemisphere(g, m, v, w - 128, h - 72, true, b);
+            // capacites, au-dessus de l'hemisphere droit
+            int x = w - 128, res = v.resonance(), gold = opaque(0xFFD44A);
+            boolean ready = v.abilityReady() && linked, full = res >= 100;
+            g.text(m.font, "[" + UraniumKeys.ABILITY.shown() + "] " + v.frame.ability() + (ready || !linked ? "" : "..."), x, h - 104, ready ? CYAN : GREY, true);
+            g.text(m.font, "[" + UraniumKeys.ULTIMATE.shown() + "] " + v.frame.ultimate() + " " + (v.asking() ? "CONFIRM" : res + "%"), x, h - 93, full ? gold : GREY, true);
+            g.fill(x, h - 82, x + 120, h - 77, 0xA0101820);
+            g.fill(x + 1, h - 81, x + 1 + 118 * res / 100, h - 78, full && m.player.tickCount / 5 % 2 == 0 ? 0xFFFFFFFF : gold);
             g.text(m.font, "[" + UraniumKeys.VIEW.shown() + "] " + VIEWS[view] + "   [" + UraniumKeys.SEAT.shown() + "] Swap seat", 8, h - 83, GREY, true);
         }
 
