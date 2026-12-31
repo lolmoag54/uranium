@@ -815,7 +815,7 @@ public final class UraniumColossus {
             boolean ground = onGround();
             setDeltaMovement(Mth.lerp(grip, v.x, want.x), up - 0.08, Mth.lerp(grip, v.z, want.z));
             move(MoverType.SELF, getDeltaMovement());
-            if (horizontalCollision && (f != 0 || s != 0)) trample(l);
+            if (horizontalCollision && (f != 0 || s != 0)) trample(l, this, frame.w, frame.h);
             landing(l, ground, a);
 
             Vec3 moved = position().subtract(was);
@@ -843,11 +843,11 @@ public final class UraniumColossus {
             if (drop > 4) blast(l, a, position(), 7, Math.min(60, 8 + 2 * (float) drop) * frame.damage, 0.8);
         }
 
-        /** Le colosse couche les arbres naturels sur son passage, et rien d'autre. Regle du jeu mobGriefing. */
-        private void trample(ServerLevel l) {
+        /** Un geant (colosse ou kaiju) couche les arbres naturels sur son passage, et rien d'autre. Regle du jeu mobGriefing. */
+        static void trample(ServerLevel l, Entity g, float w, float h) {
             if (!l.getGameRules().get(GameRules.MOB_GRIEFING)) return;
             int left = 80;
-            for (BlockPos q : BlockPos.betweenClosed(BlockPos.containing(getX() - frame.w / 2 - 0.8, getY(), getZ() - frame.w / 2 - 0.8), BlockPos.containing(getX() + frame.w / 2 + 0.8, getY() + frame.h, getZ() + frame.w / 2 + 0.8))) {
+            for (BlockPos q : BlockPos.betweenClosed(BlockPos.containing(g.getX() - w / 2 - 0.8, g.getY(), g.getZ() - w / 2 - 0.8), BlockPos.containing(g.getX() + w / 2 + 0.8, g.getY() + h, g.getZ() + w / 2 + 0.8))) {
                 BlockState s = l.getBlockState(q);
                 boolean leaf = wild(s);
                 if (!leaf && !(s.is(BlockTags.LOGS) && tree(l, q))) continue;

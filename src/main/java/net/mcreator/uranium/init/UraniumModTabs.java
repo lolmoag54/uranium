@@ -661,6 +661,7 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.COPILOT_WINGS.get());
 				tabData.accept(UraniumModItems.COPILOT_PADS.get());
 				tabData.accept(UraniumModItems.COPILOT_SCARF.get());
+				tabData.accept(UraniumModItems.SEISMIC_LURE.get());
 			}).withTabsBefore(VEHICLESCREATIVETAB.getId()).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FOODCREATIVETAB = REGISTRY.register("foodcreativetab",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.uranium.foodcreativetab")).icon(() -> new ItemStack(UraniumModItems.WASTELAND_STEW.get())).displayItems((parameters, tabData) -> {

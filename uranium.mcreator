@@ -1,6 +1,47 @@
 {
   "mod_elements": [
     {
+      "name": "UraniumKaiju",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_kaiju",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumKaiju.java"
+        ]
+      },
+      "path": "~/kaijus"
+    },
+    {
+      "name": "SeismicLureRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "seismic_lure_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/seismic_lure_recipe.json"
+        ]
+      },
+      "path": "~/kaijus"
+    },
+    {
+      "name": "SeismicLure",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "seismic_lure",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/uranium/items/seismic_lure.json",
+          "src/main/java/net/mcreator/uranium/item/SeismicLureItem.java",
+          "src/main/resources/assets/uranium/models/item/seismic_lure.json"
+        ]
+      },
+      "path": "~/kaijus"
+    },
+    {
       "name": "UraniumMachineScreens",
       "type": "code",
       "compiles": true,
@@ -30680,7 +30721,8 @@
       "CopilotTowers",
       "CopilotWings",
       "CopilotPads",
-      "CopilotScarf"
+      "CopilotScarf",
+      "SeismicLure"
     ],
     "CUSTOM:Foodcreativetab": [
       "RawGlowfin",
@@ -33703,30 +33745,36 @@
       "item.uranium.copilot_pads": "Copilot Shoulder Pads",
       "item.uranium.copilot_pads.description_0": "Right-click your copilot robot with it. Shears take everything off.",
       "item.uranium.copilot_scarf": "Copilot Scarf",
-      "item.uranium.copilot_scarf.description_0": "Right-click your copilot robot with it. Shears take everything off."
+      "item.uranium.copilot_scarf.description_0": "Right-click your copilot robot with it. Shears take everything off.",
+      "entity.uranium.testudon": "Testudon",
+      "entity.uranium.ardevor": "Ardevor",
+      "entity.uranium.pagurok": "Pagurok",
+      "item.uranium.seismic_lure": "Seismic Lure",
+      "item.uranium.seismic_lure.description_0": "Plant it in open ground: a kaiju hears it and digs its way up.",
+      "item.uranium.seismic_lure.description_1": "Bring a colossus. On foot you barely scratch its hide."
     }
   },
   "metadata": {
     "files": [
       "src/main/java/net/mcreator/uranium/init/UraniumModFluids.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModFluidTypes.java",
-      "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModMenus.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModScreens.java",
+      "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlocks.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlockEntities.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModItems.java",
-      "src/main/java/net/mcreator/uranium/init/UraniumModEntities.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntityRenderers.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModEntities.java",
       "src/main/resources/META-INF/neoforge.mods.toml",
-      "src/main/resources/META-INF/accesstransformer.cfg",
-      "src/main/resources/assets/uranium/sounds.json",
-      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java",
+      "src/main/resources/pack.mcmeta",
       "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
       "src/main/java/net/mcreator/uranium/UraniumMod.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModSounds.java",
-      "src/main/resources/pack.mcmeta"
+      "src/main/resources/META-INF/accesstransformer.cfg",
+      "src/main/resources/assets/uranium/sounds.json",
+      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java"
     ]
   },
   "foldersRoot": {
@@ -34385,6 +34433,10 @@
       },
       {
         "name": "colosses",
+        "children": []
+      },
+      {
+        "name": "kaijus",
         "children": []
       }
     ]

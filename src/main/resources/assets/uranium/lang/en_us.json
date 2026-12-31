@@ -2931,5 +2931,11 @@
   "item.uranium.copilot_pads": "Copilot Shoulder Pads",
   "item.uranium.copilot_pads.description_0": "Right-click your copilot robot with it. Shears take everything off.",
   "item.uranium.copilot_scarf": "Copilot Scarf",
-  "item.uranium.copilot_scarf.description_0": "Right-click your copilot robot with it. Shears take everything off."
+  "item.uranium.copilot_scarf.description_0": "Right-click your copilot robot with it. Shears take everything off.",
+  "entity.uranium.testudon": "Testudon",
+  "entity.uranium.ardevor": "Ardevor",
+  "entity.uranium.pagurok": "Pagurok",
+  "item.uranium.seismic_lure": "Seismic Lure",
+  "item.uranium.seismic_lure.description_0": "Plant it in open ground: a kaiju hears it and digs its way up.",
+  "item.uranium.seismic_lure.description_1": "Bring a colossus. On foot you barely scratch its hide."
 }

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MPM",
+    "SCS",
+    " S "
+  ],
+  "key": {
+    "M": "uranium:electric_motor",
+    "P": "uranium:hydraulic_piston",
+    "S": "uranium:steel_plate",
+    "C": "uranium:enricheduranium"
+  },
+  "result": {
+    "id": "uranium:seismic_lure",
+    "count": 1
+  }
+}

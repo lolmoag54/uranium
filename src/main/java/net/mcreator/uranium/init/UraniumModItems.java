@@ -740,6 +740,7 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> THORIUM_COLOSSUS_CORE;
 	public static final DeferredItem<Item> THORIUM_COLOSSUS_ARMOR;
 	public static final DeferredItem<Item> THORIUM_COLOSSUS_WEAPONS;
+	public static final DeferredItem<Item> SEISMIC_LURE;
 	static {
 		CLIMATE_CEILING_UNIT = register("climate_ceiling_unit", ClimateCeilingUnitBlock.Item::new);
 		CLIMATE_PLANT_CONTROLLER = register("climate_plant_controller", ClimatePlantControllerBlock.Item::new);
@@ -1455,6 +1456,7 @@ public class UraniumModItems {
 		THORIUM_COLOSSUS_CORE = register("thorium_colossus_core", ThoriumColossusCoreItem::new);
 		THORIUM_COLOSSUS_ARMOR = register("thorium_colossus_armor", ThoriumColossusArmorItem::new);
 		THORIUM_COLOSSUS_WEAPONS = register("thorium_colossus_weapons", ThoriumColossusWeaponsItem::new);
+		SEISMIC_LURE = register("seismic_lure", SeismicLureItem::new);
 	}
 
 	// Start of user code block custom items

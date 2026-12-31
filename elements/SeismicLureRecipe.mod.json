@@ -1,0 +1,31 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:ElectricMotor"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:ElectricMotor",
+      "CUSTOM:HydraulicPiston",
+      "CUSTOM:ElectricMotor",
+      "CUSTOM:SteelPlate",
+      "CUSTOM:Enricheduranium",
+      "CUSTOM:SteelPlate",
+      "",
+      "CUSTOM:SteelPlate",
+      ""
+    ],
+    "recipeReturnStack": "CUSTOM:SeismicLure",
+    "name": "seismic_lure_recipe",
+    "namespace": "mod"
+  }
+}

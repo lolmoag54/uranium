@@ -911,6 +911,8 @@ public final class UraniumTechTree {
             bonus("sec_glass", "armored_glass", "Armored glass", "The same, to see through.", 2, 65, MATIERE, SYS_RADIUM, "sec_wall");
             bonus("sec_face", "face_reader", "Face reader", "Opens to the people it knows, just by looking at it. A face cannot be stolen like a badge or a code.", 4, 65, MACHINE, SYS_RADIUM, "sec_reader");
             bonus("sec_vault", "armored_door", "Armored door", "Deaf to redstone: only the badge, face and code readers of its owner, within 4 blocks, open it.", 3, 65, MACHINE, SYS_RADIUM, "sec_wall", "sec_reader");
+            // Kaijus (tools/atelier/kaijus.js, moteur : UraniumKaiju)
+            bonus("kj_lure", "seismic_lure", "Seismic lure", "Calls a kaiju out of the ground, 40 blocks away. One may also come by itself while you pilot a colossus. The better your colossus, the stronger the kaiju.", 2, 55, EQUIPEMENT, SYS_PLASTICS, "co_bay");
             bonus("fd_glowfin", "raw_glowfin", "Raw glowfin", "Schools of them swim in the oceans. Night vision, 15 seconds.", 0, 11, MATIERE, SYS_METALS, "start");
             bonus("fd_grilled", "grilled_glowfin", "Grilled glowfin", "Night vision, 2 minutes.", 1, 11, MATIERE, SYS_METALS, "fd_glowfin");
             bonus("fd_claw", "crawler_claw", "Brine crawler claw", "From the crabs of the ocean floor. Raw, it slows you.", 0, 12, MATIERE, SYS_METALS, "start");
@@ -1029,6 +1031,13 @@ public final class UraniumTechTree {
                     drop("crucible_heart", 1, 2, 100), drop("depleteduranium", 3, 6, 100), drop("minecraft:netherite_scrap", 1, 1, 35));
             mob("spore_mother", "Spore Mother", "spore_mother_spawn_egg", "Mini-boss, Mutant Grove. Nothing hurts her while her nurses live. Follow the beams.",
                     drop("matriarch_spore", 1, 2, 100), drop("minecraft:shroomlight", 2, 4, 100), drop("yellowcake", 1, 3, 50));
+            // Kaijus (UraniumKaiju) : a combattre en colosse
+            mob("testudon", "Testudon", "seismic_lure", "Kaiju. A slow basalt tortoise with a corium crater on its back. Leave the circles before the bombs land.",
+                    drop("steel_plate", 12, 20, 100), drop("enricheduranium", 6, 10, 100), drop("minecraft:diamond", 2, 5, 100)); // kaiju
+            mob("ardevor", "Ardevor", "seismic_lure", "Kaiju. A giant ash heron, fast and fragile. Its sonic beam follows a straight line: walk sideways.",
+                    drop("steel_plate", 12, 20, 100), drop("enricheduranium", 6, 10, 100), drop("minecraft:diamond", 2, 5, 100)); // kaiju
+            mob("pagurok", "Pagurok", "seismic_lure", "Kaiju. A hermit crab living in a cooling tower. Its big claw hits hardest, and its steam pushes you back.",
+                    drop("steel_plate", 12, 20, 100), drop("enricheduranium", 6, 10, 100), drop("minecraft:diamond", 2, 5, 100)); // kaiju
             // vie marine (UraniumAquatics)
             mob("glowfin", "Glowfin", "glowfin_spawn_egg", "Oceans. Swims in schools and flees. Lights the water at night.",
                     drop("raw_glowfin", 1, 1, 100), drop("minecraft:glow_ink_sac", 1, 1, 10));
@@ -1265,6 +1274,7 @@ public final class UraniumTechTree {
 
     static final class RecipeIndex {
         static final String[] RECIPE_FILES = {
+                "seismic_lure_recipe",
                 "strix_torso_recipe", "strix_head_recipe", "strix_left_arm_recipe", "strix_right_arm_recipe", "strix_legs_recipe", "copilot_horns_recipe", "copilot_tufts_recipe", "copilot_hard_hat_recipe", "copilot_top_hat_recipe", "copilot_goggles_recipe", "copilot_visor_recipe", "copilot_cape_recipe", "copilot_towers_recipe", "copilot_wings_recipe", "copilot_pads_recipe", "copilot_scarf_recipe",
                 "colossus_hangar_recipe",
                 "aurochs_torso_recipe", "aurochs_head_recipe", "aurochs_left_arm_recipe", "aurochs_right_arm_recipe", "aurochs_legs_recipe",
