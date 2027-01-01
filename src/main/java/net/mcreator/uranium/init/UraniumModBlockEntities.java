@@ -22,6 +22,8 @@ import net.mcreator.uranium.UraniumMod;
 @EventBusSubscriber
 public class UraniumModBlockEntities {
 	public static final DeferredRegister<BlockEntityType<?>> REGISTRY = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, UraniumMod.MODID);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WeaponFoundryBlockEntity>> WEAPON_FOUNDRY = register("weapon_foundry", UraniumModBlocks.WEAPON_FOUNDRY, WeaponFoundryBlockEntity::new);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CastingBoothBlockEntity>> CASTING_BOOTH = register("casting_booth", UraniumModBlocks.CASTING_BOOTH, CastingBoothBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ClimateCeilingUnitBlockEntity>> CLIMATE_CEILING_UNIT = register("climate_ceiling_unit", UraniumModBlocks.CLIMATE_CEILING_UNIT, ClimateCeilingUnitBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ClimatePlantControllerBlockEntity>> CLIMATE_PLANT_CONTROLLER = register("climate_plant_controller", UraniumModBlocks.CLIMATE_PLANT_CONTROLLER,
 			ClimatePlantControllerBlockEntity::new);
@@ -147,8 +149,6 @@ public class UraniumModBlockEntities {
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ColossusHangarBlockEntity>> COLOSSUS_HANGAR = register("colossus_hangar", UraniumModBlocks.COLOSSUS_HANGAR, ColossusHangarBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BrainScannerBlockEntity>> BRAIN_SCANNER = register("brain_scanner", UraniumModBlocks.BRAIN_SCANNER, BrainScannerBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ColossusBayBlockEntity>> COLOSSUS_BAY = register("colossus_bay", UraniumModBlocks.COLOSSUS_BAY, ColossusBayBlockEntity::new);
-	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CastingBoothBlockEntity>> CASTING_BOOTH = register("casting_booth", UraniumModBlocks.CASTING_BOOTH, CastingBoothBlockEntity::new);
-	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WeaponFoundryBlockEntity>> WEAPON_FOUNDRY = register("weapon_foundry", UraniumModBlocks.WEAPON_FOUNDRY, WeaponFoundryBlockEntity::new);
 
 	// Start of user code block custom block entities
 	// End of user code block custom block entities
@@ -158,6 +158,8 @@ public class UraniumModBlockEntities {
 
 	@SubscribeEvent
 	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+		event.registerBlockEntity(Capabilities.Item.BLOCK, WEAPON_FOUNDRY.get(), WorldlyContainerWrapper::new);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, CASTING_BOOTH.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CLIMATE_CEILING_UNIT.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CLIMATE_PLANT_CONTROLLER.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, OIL_PUMP_CONTROLLER.get(), WorldlyContainerWrapper::new);
@@ -332,7 +334,5 @@ public class UraniumModBlockEntities {
 		event.registerBlockEntity(Capabilities.Item.BLOCK, COLOSSUS_HANGAR.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, BRAIN_SCANNER.get(), WorldlyContainerWrapper::new);
 		event.registerBlockEntity(Capabilities.Item.BLOCK, COLOSSUS_BAY.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Item.BLOCK, CASTING_BOOTH.get(), WorldlyContainerWrapper::new);
-		event.registerBlockEntity(Capabilities.Item.BLOCK, WEAPON_FOUNDRY.get(), WorldlyContainerWrapper::new);
 	}
 }

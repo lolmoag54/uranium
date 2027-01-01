@@ -26,6 +26,10 @@ import java.util.function.Function;
 @EventBusSubscriber
 public class UraniumModItems {
 	public static final DeferredRegister.Items REGISTRY = DeferredRegister.createItems(UraniumMod.MODID);
+	public static final DeferredItem<Item> WEAPON_FOUNDRY;
+	public static final DeferredItem<Item> CASTING_BOOTH;
+	public static final DeferredItem<Item> CASTING_LINER;
+	public static final DeferredItem<Item> SEISMIC_LURE;
 	public static final DeferredItem<Item> CLIMATE_CEILING_UNIT;
 	public static final DeferredItem<Item> CLIMATE_PLANT_CONTROLLER;
 	public static final DeferredItem<Item> SCROLL_COMPRESSOR;
@@ -300,10 +304,6 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> URANIUM_SWORD;
 	public static final DeferredItem<Item> URANIUM_SHOVEL;
 	public static final DeferredItem<Item> URANIUM_HOE;
-	public static final DeferredItem<Item> URANIUM_ARMOR_HELMET;
-	public static final DeferredItem<Item> URANIUM_ARMOR_CHESTPLATE;
-	public static final DeferredItem<Item> URANIUM_ARMOR_LEGGINGS;
-	public static final DeferredItem<Item> URANIUM_ARMOR_BOOTS;
 	public static final DeferredItem<Item> INSULATEDURANIUM;
 	public static final DeferredItem<Item> ENRICHED_URANIUM_ARMOR_ARMOR_HELMET;
 	public static final DeferredItem<Item> ENRICHED_URANIUM_ARMOR_ARMOR_CHESTPLATE;
@@ -740,11 +740,11 @@ public class UraniumModItems {
 	public static final DeferredItem<Item> THORIUM_COLOSSUS_CORE;
 	public static final DeferredItem<Item> THORIUM_COLOSSUS_ARMOR;
 	public static final DeferredItem<Item> THORIUM_COLOSSUS_WEAPONS;
-	public static final DeferredItem<Item> SEISMIC_LURE;
-	public static final DeferredItem<Item> CASTING_LINER;
-	public static final DeferredItem<Item> CASTING_BOOTH;
-	public static final DeferredItem<Item> WEAPON_FOUNDRY;
 	static {
+		WEAPON_FOUNDRY = register("weapon_foundry", WeaponFoundryBlock.Item::new);
+		CASTING_BOOTH = register("casting_booth", CastingBoothBlock.Item::new);
+		CASTING_LINER = register("casting_liner", CastingLinerItem::new);
+		SEISMIC_LURE = register("seismic_lure", SeismicLureItem::new);
 		CLIMATE_CEILING_UNIT = register("climate_ceiling_unit", ClimateCeilingUnitBlock.Item::new);
 		CLIMATE_PLANT_CONTROLLER = register("climate_plant_controller", ClimatePlantControllerBlock.Item::new);
 		SCROLL_COMPRESSOR = register("scroll_compressor", ScrollCompressorBlock.Item::new);
@@ -1019,10 +1019,6 @@ public class UraniumModItems {
 		URANIUM_SWORD = register("uranium_sword", UraniumSwordItem::new);
 		URANIUM_SHOVEL = register("uranium_shovel", UraniumShovelItem::new);
 		URANIUM_HOE = register("uranium_hoe", UraniumHoeItem::new);
-		URANIUM_ARMOR_HELMET = register("uranium_armor_helmet", UraniumArmorItem.Helmet::new);
-		URANIUM_ARMOR_CHESTPLATE = register("uranium_armor_chestplate", UraniumArmorItem.Chestplate::new);
-		URANIUM_ARMOR_LEGGINGS = register("uranium_armor_leggings", UraniumArmorItem.Leggings::new);
-		URANIUM_ARMOR_BOOTS = register("uranium_armor_boots", UraniumArmorItem.Boots::new);
 		INSULATEDURANIUM = register("insulateduranium", InsulateduraniumItem::new);
 		ENRICHED_URANIUM_ARMOR_ARMOR_HELMET = register("enriched_uranium_armor_armor_helmet", Enriched_uranium_armorArmorItem.Helmet::new);
 		ENRICHED_URANIUM_ARMOR_ARMOR_CHESTPLATE = register("enriched_uranium_armor_armor_chestplate", Enriched_uranium_armorArmorItem.Chestplate::new);
@@ -1459,10 +1455,6 @@ public class UraniumModItems {
 		THORIUM_COLOSSUS_CORE = register("thorium_colossus_core", ThoriumColossusCoreItem::new);
 		THORIUM_COLOSSUS_ARMOR = register("thorium_colossus_armor", ThoriumColossusArmorItem::new);
 		THORIUM_COLOSSUS_WEAPONS = register("thorium_colossus_weapons", ThoriumColossusWeaponsItem::new);
-		SEISMIC_LURE = register("seismic_lure", SeismicLureItem::new);
-		CASTING_LINER = register("casting_liner", CastingLinerItem::new);
-		CASTING_BOOTH = register("casting_booth", CastingBoothBlock.Item::new);
-		WEAPON_FOUNDRY = register("weapon_foundry", WeaponFoundryBlock.Item::new);
 	}
 
 	// Start of user code block custom items

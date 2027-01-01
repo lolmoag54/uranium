@@ -33,6 +33,9 @@ for (const f of listed) { const r = J2(`${D}recipe/${f}.json`), res = r.result &
   R.push([res, inp, /smelt|smok|blast/.test(r.type) ? 'minecraft:furnace' : 'craft']); if (!indexed.has(f)) MANUAL.add(res + ' ' + f); }
 for (const f of indexed) if (!listed.includes(f)) bad.push('recette indexee mais absente : ' + f);
 for (const m of (mc.read(`${J}UraniumArmory.java`) + FIRE).matchAll(/add\(Group\.\w+, "(\w+)", \d+, "([^"]+)"\)/g)) R.push([full(m[1]), m[2].split(', ').map(s => full(s.slice(s.indexOf(' ') + 1))), 'uranium:gunsmith_bench']);
+{ const C = mc.read(`${J}UraniumCasting.java`), ingot = Object.fromEntries([...ARS.matchAll(/^ +m\("(\w+)", "[^"]+", "(\w+)"/gm)].map(m => [m[1], full(m[2])])); // coulee : outils et armures
+  for (const m of C.match(/TOOL_METALS = List\.of\(([^)]*)\)/)[1].match(/\w+/g)) for (const t of C.matchAll(/TOOLS\.put\("(\w+)"/g)) R.push([`uranium:${m}_${t[1]}`, [ingot[m]], 'uranium:weapon_foundry']);
+  for (const m of ['thorium', 'uranium', 'radium', 'polonium', 'plutonium']) for (const p of ['helmet', 'chestplate', 'leggings', 'boots']) R.push([`uranium:${m === 'uranium' ? 'enriched_uranium_armor_armor' : m + '_armor'}_${p}`, [ingot[m], 'uranium:casting_liner'], 'uranium:casting_booth']); }
 const flat = S.replace(/\n\s*/g, ' '), ings = s => [...s.matchAll(/ing\("([^"]+)"/g)].map(x => full(x[1]));
 for (const m of flat.matchAll(new RegExp(`process\\("(\\w+)", "(\\w+)", \\d+, ${str}((?:, ing\\("[^"]+", \\d+\\))+)\\);`, 'g'))) R.push([N[m[1]].item, ings(m[4]), N[m[2]] ? N[m[2]].item : '?' + m[2]]);
 const manual = []; for (const m of flat.matchAll(/addManual\("(\w+)", new Recipe\("([^"]+)", "([^"]+)", List\.of\(((?:ing\("[^"]+", \d+\)(?:, )?)+)\)/g)) { manual.push(m[1]); if (/Mining|Digging|Exploration/.test(m[2])) continue; R.push([N[m[1]].item, ings(m[4]), full(m[3])]); }

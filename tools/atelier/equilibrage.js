@@ -21,7 +21,7 @@ for (const [n, dmg, spd, eff, dur, ench] of TOOLS) {
 }
 
 // ------------------------------------------------------------------ armures : usure, casque, plastron, jambieres, bottes, enchantement, robustesse, recul
-const ARMOR = { ThoriumArmor: [111, 9, 24, 18, 9, 45, 9, .3], UraniumArmor: [122, 10, 26, 20, 10, 50, 10, .33], Enriched_uranium_armorArmor: [122, 10, 26, 20, 10, 50, 10, .33], RadiumArmor: [133, 11, 29, 22, 11, 55, 11, .36], PoloniumArmor: [148, 12, 32, 24, 12, 60, 12, .4], PlutoniumArmor: [163, 13, 35, 26, 13, 65, 13, .43] }; // la combinaison anti-radiation n'est pas une armure de combat : inchangee
+const ARMOR = { ThoriumArmor: [111, 9, 24, 18, 9, 45, 9, .3], Enriched_uranium_armorArmor: [122, 10, 26, 20, 10, 50, 10, .33], RadiumArmor: [133, 11, 29, 22, 11, 55, 11, .36], PoloniumArmor: [148, 12, 32, 24, 12, 60, 12, .4], PlutoniumArmor: [163, 13, 35, 26, 13, 65, 13, .43] }; // la combinaison anti-radiation n'est pas une armure de combat : inchangee
 const KEYS = ['maxDamage', 'damageValueHelmet', 'damageValueBody', 'damageValueLeggings', 'damageValueBoots', 'enchantability', 'toughness', 'knockbackResistance'], ARM = [];
 for (const [n, v] of Object.entries(ARMOR)) {
   const el = `elements/${n}.mod.json`, s = mc.read(el), was = KEYS.map(k => num(s, k)), [dur, h, b, l, f, ench, tough, kb] = v;
@@ -30,14 +30,8 @@ for (const [n, v] of Object.entries(ARMOR)) {
   ARM.push([n, was, v]);
 }
 
-// ------------------------------------------------------------------ armure en uranium : elle explosait des qu'elle prenait un coup. Le declencheur disparait de l'element et de la classe.
-{ const f = 'elements/UraniumArmor.mod.json', o = JSON.parse(mc.read(f)), d = o.definition; for (const k of ['onHelmetTick', 'onBodyTick', 'onLeggingsTick', 'onBootsTick']) delete d[k]; d.repairItems = ['CUSTOM:Insulateduranium']; mc.json(f, o);
-  let s = mc.read(`${J}item/UraniumArmorItem.java`).replace(/\r\n/g, '\n').replace(/\n\t\t@Override\n\t\tpublic void inventoryTick\([\s\S]*?\n\t\t\}\n/g, '');
-  for (const c of ['net.mcreator.uranium.procedures.UraniumArmorEvenementDeTickProcedure', 'net.minecraft.server.level.ServerLevel', 'net.minecraft.world.entity.Entity', 'net.minecraft.world.entity.EquipmentSlot', 'net.minecraft.world.item.ItemStack', 'javax.annotation.Nullable', 'org.jetbrains.annotations.Nullable', 'org.jspecify.annotations.Nullable']) { const w = c.split('.').pop(), l = `import ${c};\n`; if (s.includes(l) && !new RegExp(`\\b${w}\\b`).test(s.replace(l, ''))) s = s.replace(l, ''); }
-  mc.write(`${J}item/UraniumArmorItem.java`, s);
-  const P = 'UraniumArmorEvenementDeTick', A = '_archives/explosion_armure_uranium/'; for (const g of [`elements/${P}.mod.json`, `${J}procedures/${P}Procedure.java`]) if (fs.existsSync(mc.abs(g))) { mc.write(A + g.split('/').pop(), mc.read(g)); fs.unlinkSync(mc.abs(g)); } R.mod_elements = R.mod_elements.filter(e => e.name !== P); }
 // l'uranium n'avait plus d'objet de reparation (lingot supprime) : l'uranium isole, comme dans les recettes
-for (const n of ['UraniumArmor', 'UraniumPickaxe', 'UraniumAxe', 'UraniumSword', 'UraniumShovel', 'UraniumHoe']) { const reg = mc.snake(n), f = `${D}tags/item/${reg}_repair_items.json`; mc.json(f, { replace: false, values: ['uranium:insulateduranium'] }); R.tag_elements[`ITEMS:uranium:${reg}_repair_items`] = [`~${n}@CUSTOM:Insulateduranium`]; if (n !== 'UraniumArmor') { const g = `elements/${n}.mod.json`, o = JSON.parse(mc.read(g)); if ('repairItems' in o.definition) { o.definition.repairItems = ['CUSTOM:Insulateduranium']; mc.json(g, o); } } }
+for (const n of ['UraniumPickaxe', 'UraniumAxe', 'UraniumSword', 'UraniumShovel', 'UraniumHoe']) { const reg = mc.snake(n), f = `${D}tags/item/${reg}_repair_items.json`; mc.json(f, { replace: false, values: ['uranium:insulateduranium'] }); R.tag_elements[`ITEMS:uranium:${reg}_repair_items`] = [`~${n}@CUSTOM:Insulateduranium`]; { const g = `elements/${n}.mod.json`, o = JSON.parse(mc.read(g)); if ('repairItems' in o.definition) { o.definition.repairItems = ['CUSTOM:Insulateduranium']; mc.json(g, o); } } }
 mc.element('UraniumArmorSets', 'code', { path: '~/equipement', locked: true, files: [`${J}UraniumArmorSets.java`] });
 mc.save();
 

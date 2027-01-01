@@ -21,7 +21,7 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Effets des armures completes (2026-12-26, demande de Paul : 3 a 4 fois la netherite). Code personnalise verrouille.
  * Le jeu plafonne l'armure a 30 et la robustesse a 20 : au-dela, ce sont ces effets qui separent les paliers. Les nombres sont dans tools/atelier/equilibrage.js.
- *   thorium : 4 coeurs d'absorption          uranium : + vitesse, radiation -40 par seconde
+ *   thorium : 4 coeurs d'absorption
  *   radium  : 6 coeurs, vitesse, vision de nuit, radiation -80          polonium : 8 coeurs, vitesse, resistance, radiation -160
  *   plutonium : 10 coeurs, vitesse, vision de nuit, resistance, radiation -320, et le « coeur critique » (onHurt) ; plastron seul : 2 coeurs
  * La combinaison isolee garde ses propres effets (procedures MCreator, piece par piece).
@@ -51,7 +51,7 @@ public final class UraniumArmorSets {
     @SubscribeEvent
     public static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 20 != 0) return;
-        int tier = full(p, "plutonium_armor") ? 5 : full(p, "polonium_armor") ? 4 : full(p, "radium_armor") ? 3 : full(p, "uranium_armor") ? 2 : full(p, "thorium_armor") ? 1 : 0;
+        int tier = full(p, "plutonium_armor") ? 5 : full(p, "polonium_armor") ? 4 : full(p, "radium_armor") ? 3 : full(p, "thorium_armor") ? 1 : 0;
         int shield = tier == 0 ? wears(p, "plutonium_armor", 1) ? 0 : -1 : tier <= 2 ? 1 : tier - 1;
         // L'effet disparait des que l'absorption est consommee : sans cette heure notee, elle reviendrait entiere a la seconde suivante.
         if (shield >= 0 && p.level().getGameTime() >= p.getPersistentData().getLongOr(SHIELD_AT, 0)) {

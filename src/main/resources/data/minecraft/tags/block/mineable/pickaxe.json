@@ -13,6 +13,7 @@
     "uranium:ops_console",
     "uranium:thoriumore_deepslate",
     "uranium:refinery_tray",
+    "uranium:weapon_foundry",
     "uranium:blockdeplomb",
     "uranium:fusion_casing",
     "uranium:polymerizationreactor",
@@ -180,6 +181,7 @@
     "uranium:xr_fanalyser",
     "uranium:perforated_tile",
     "uranium:fluid_cabinet",
+    "uranium:casting_booth",
     "uranium:steam_duct",
     "uranium:storage_cable_ewud",
     "uranium:ore_plant_controller",
@@ -219,8 +221,6 @@
     "uranium:corium_crust",
     "uranium:security_camera",
     "uranium:waterpump",
-    "uranium:reprocessingplant",
-    "uranium:casting_booth",
-    "uranium:weapon_foundry"
+    "uranium:reprocessingplant"
   ]
 }

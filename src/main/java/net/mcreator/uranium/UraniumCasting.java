@@ -30,6 +30,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -78,13 +79,14 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 import net.mcreator.uranium.init.UraniumModBlockEntities;
 
 /**
  * La coulee (2026-12-31) : fabriquer en direct, par le geste. Code personnalise verrouille. Modeles et recettes : tools/atelier/coulee.js.
  *  - casting_booth : le joueur entre, les moules se ferment sur lui et l'armure est coulee piece par piece sur son corps ;
- *  - weapon_foundry : une presse coule n'importe quelle arme ou bouclier d'UraniumArsenal, et les pieces d'acier des armes a feu.
+ *  - weapon_foundry : une presse coule n'importe quelle arme ou bouclier d'UraniumArsenal, les outils (TOOLS) et les pieces d'acier des armes a feu.
  * Meme deroule aux deux : attente, coulee, refroidissement (le joueur trempe au bon moment), ouverture. La trempe fait la qualite : maitresse, normale ou fissuree.
  * Tout l'etat est dans les donnees de l'entite de bloc : elles sont sauvees et envoyees aux clients telles quelles. Le metal n'est retire qu'a la trempe : une coulee interrompue ne perd rien.
  * Plutonium : chaque coulee ajoute CRIT de criticite, qui redescend avec le temps. Au-dela de 100, le creuset saute.
@@ -110,6 +112,10 @@ public final class UraniumCasting {
     }
     static final String[] PARTS = {"boots", "leggings", "chestplate", "helmet"}, TITLES = {"Boots", "Leggings", "Chest", "Helmet"};
     static final int[] COST = {4, 7, 8, 5};
+    /** Outils coules a la fonderie (lingots), pour les metaux qui en ont. Ils n'ont plus de recette d'etabli. */
+    static final Map<String, Integer> TOOLS = new java.util.LinkedHashMap<>();
+    static { TOOLS.put("sword", 2); TOOLS.put("pickaxe", 3); TOOLS.put("axe", 3); TOOLS.put("shovel", 1); TOOLS.put("hoe", 2); }
+    static final List<String> TOOL_METALS = List.of("uranium", "radium", "polonium", "plutonium");
     private static final EquipmentSlot[] SLOTS = {EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD};
 
     /** Moules de la fonderie pour ce metal, dans l'ordre ou la console les fait defiler. */
@@ -117,13 +123,14 @@ public final class UraniumCasting {
         if (metal.equals("ordnance")) return List.of("rifled_barrel", "receiver");
         List<String> l = new ArrayList<>(UraniumArsenal.TYPES.keySet());
         l.addAll(UraniumArsenal.GUARDS.keySet());
+        if (TOOL_METALS.contains(metal)) l.addAll(TOOLS.keySet());
         return l;
     }
+    private static String shape(CompoundTag d, String metal) { List<String> l = shapes(metal); return l.get(Math.floorMod(d.getIntOr("shape", 0), l.size())); }
     static String product(CompoundTag d) {
         String m = d.getStringOr("metal", "");
         if (!METALS.containsKey(m)) return "";
-        List<String> l = shapes(m);
-        String s = l.get(Math.floorMod(d.getIntOr("shape", 0), l.size()));
+        String s = shape(d, m);
         return m.equals("ordnance") ? s : m + "_" + s;
     }
 
@@ -132,6 +139,12 @@ public final class UraniumCasting {
     /** Le centre de la machine, derriere sa console. */
     static Vec3 center(BlockPos q, BlockState s) { return Vec3.atBottomCenterOf(q.relative(UraniumReactor.facing(s).getOpposite(), UraniumReactor.path(s).equals(BOOTH) ? 4 : 2)); }
     private static void say(Player p, String s, ChatFormatting c) { UraniumColossus.say(p, s, c); }
+
+    /** L'armure en uranium a disparu le 2027-01-01 : celles des mondes existants deviennent la combinaison isolee. */
+    @SubscribeEvent
+    public static void alias(RegisterEvent e) {
+        e.register(Registries.ITEM, h -> { for (int i = 0; i < 4; i++) BuiltInRegistries.ITEM.addAlias(UraniumReactor.id("uranium_armor_" + PARTS[i]), UraniumReactor.id(armor("uranium", i))); });
+    }
 
     // ================================================================== paquet : la touche de trempe. elapsed : ticks de refroidissement vus par le client
     public record Press(BlockPos pos, int elapsed) implements CustomPacketPayload {
@@ -217,11 +230,15 @@ public final class UraniumCasting {
         UraniumBosses.sound(l, Vec3.atCenterOf(e.getPos()), "block.iron_trapdoor.close", 0.5f, 1.5f);
     }
 
-    /** Le prix est celui de la recette d'etabli de la meme arme, sans le manche. */
+    /** Armure coulee par la cabine. L'uranium isole donne la combinaison isolee. */
+    static String armor(String metal, int i) { return (metal.equals("uranium") ? "enriched_uranium_armor" : metal) + "_armor_" + PARTS[i]; }
+
+    /** Le prix est celui de la recette d'etabli de la meme arme, sans le manche ; les outils ont le leur (TOOLS). */
     private static void price(ServerLevel l, CompoundTag d) {
         Metal m = METALS.get(d.getStringOr("metal", ""));
         int n = 0;
         if (m.id.equals("ordnance")) n = 2;
+        else if (TOOLS.containsKey(shape(d, m.id))) n = TOOLS.get(shape(d, m.id));
         else {
             ItemStack ingot = new ItemStack(UraniumBosses.item(m.ingot));
             var r = l.recipeAccess().byKey(ResourceKey.create(Registries.RECIPE, UraniumReactor.id("arsenal_" + product(d))));
@@ -266,7 +283,7 @@ public final class UraniumCasting {
         phase(l, q, d, POUR);
     }
 
-    private static ItemStack piece(CompoundTag d, int i) { return new ItemStack(UraniumBosses.item(d.getStringOr("metal", "") + "_armor_" + PARTS[i])); }
+    private static ItemStack piece(CompoundTag d, int i) { return new ItemStack(UraniumBosses.item(armor(d.getStringOr("metal", ""), i))); }
 
     /** Premiere piece a couler a partir de from : case vide, technologie connue. -1 : il n'y en a plus. */
     private static int next(ServerPlayer p, CompoundTag d, int from) {

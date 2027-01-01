@@ -16,6 +16,8 @@ import java.util.function.Function;
 
 public class UraniumModBlocks {
 	public static final DeferredRegister.Blocks REGISTRY = DeferredRegister.createBlocks(UraniumMod.MODID);
+	public static final DeferredBlock<Block> WEAPON_FOUNDRY;
+	public static final DeferredBlock<Block> CASTING_BOOTH;
 	public static final DeferredBlock<Block> CLIMATE_CEILING_UNIT;
 	public static final DeferredBlock<Block> CLIMATE_PLANT_CONTROLLER;
 	public static final DeferredBlock<Block> SCROLL_COMPRESSOR;
@@ -257,9 +259,9 @@ public class UraniumModBlocks {
 	public static final DeferredBlock<Block> COLOSSUS_HANGAR;
 	public static final DeferredBlock<Block> BRAIN_SCANNER;
 	public static final DeferredBlock<Block> COLOSSUS_BAY;
-	public static final DeferredBlock<Block> CASTING_BOOTH;
-	public static final DeferredBlock<Block> WEAPON_FOUNDRY;
 	static {
+		WEAPON_FOUNDRY = register("weapon_foundry", WeaponFoundryBlock::new);
+		CASTING_BOOTH = register("casting_booth", CastingBoothBlock::new);
 		CLIMATE_CEILING_UNIT = register("climate_ceiling_unit", ClimateCeilingUnitBlock::new);
 		CLIMATE_PLANT_CONTROLLER = register("climate_plant_controller", ClimatePlantControllerBlock::new);
 		SCROLL_COMPRESSOR = register("scroll_compressor", ScrollCompressorBlock::new);
@@ -501,8 +503,6 @@ public class UraniumModBlocks {
 		COLOSSUS_HANGAR = register("colossus_hangar", ColossusHangarBlock::new);
 		BRAIN_SCANNER = register("brain_scanner", BrainScannerBlock::new);
 		COLOSSUS_BAY = register("colossus_bay", ColossusBayBlock::new);
-		CASTING_BOOTH = register("casting_booth", CastingBoothBlock::new);
-		WEAPON_FOUNDRY = register("weapon_foundry", WeaponFoundryBlock::new);
 	}
 
 	// Start of user code block custom blocks

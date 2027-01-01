@@ -37,7 +37,6 @@ public class UraniumModModels {
 		event.registerLayerDefinition(ModelPoloniumArmor.LAYER_LOCATION, ModelPoloniumArmor::createBodyLayer);
 		event.registerLayerDefinition(Modelglock17.LAYER_LOCATION, Modelglock17::createBodyLayer);
 		event.registerLayerDefinition(ModelYellowcakeSlime.LAYER_LOCATION, ModelYellowcakeSlime::createBodyLayer);
-		event.registerLayerDefinition(ModelUraniumArmor.LAYER_LOCATION, ModelUraniumArmor::createBodyLayer);
 		event.registerLayerDefinition(ModelOrlogar.LAYER_LOCATION, ModelOrlogar::createBodyLayer);
 		event.registerLayerDefinition(ModelIodineGoat.LAYER_LOCATION, ModelIodineGoat::createBodyLayer);
 		event.registerLayerDefinition(ModelTowerStrider.LAYER_LOCATION, ModelTowerStrider::createBodyLayer);

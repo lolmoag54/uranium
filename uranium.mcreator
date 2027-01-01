@@ -4317,19 +4317,6 @@
       "path": "~/minerais/Radium/armor"
     },
     {
-      "name": "RadiumHoeRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "radium_hoe_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/radium_hoe_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Radium/armor"
-    },
-    {
       "name": "RadiumHoe",
       "type": "tool",
       "compiles": true,
@@ -4341,19 +4328,6 @@
           "src/main/resources/assets/uranium/items/radium_hoe.json",
           "src/main/resources/assets/uranium/models/item/radium_hoe_gui.json",
           "src/main/resources/assets/uranium/models/item/radium_hoe.json"
-        ]
-      },
-      "path": "~/minerais/Radium/armor"
-    },
-    {
-      "name": "RadiumShovelRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "radium_shovel_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/radium_shovel_recipe.json"
         ]
       },
       "path": "~/minerais/Radium/armor"
@@ -4375,19 +4349,6 @@
       "path": "~/minerais/Radium/armor"
     },
     {
-      "name": "RadiumSwordRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "radium_sword_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/radium_sword_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Radium/armor"
-    },
-    {
       "name": "RadiumSword",
       "type": "tool",
       "compiles": true,
@@ -4404,19 +4365,6 @@
       "path": "~/minerais/Radium/armor"
     },
     {
-      "name": "RadiumAxeRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "radium_axe_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/radium_axe_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Radium/armor"
-    },
-    {
       "name": "RadiumAxe",
       "type": "tool",
       "compiles": true,
@@ -4428,19 +4376,6 @@
           "src/main/resources/assets/uranium/items/radium_axe.json",
           "src/main/resources/assets/uranium/models/item/radium_axe_gui.json",
           "src/main/resources/assets/uranium/models/item/radium_axe.json"
-        ]
-      },
-      "path": "~/minerais/Radium/armor"
-    },
-    {
-      "name": "RadiumPickaxeRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "radium_pickaxe_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/radium_pickaxe_recipe.json"
         ]
       },
       "path": "~/minerais/Radium/armor"
@@ -9336,151 +9271,6 @@
       "path": "~/minerais/Uranium/armor"
     },
     {
-      "name": "UraniumPickaxeRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "uranium_pickaxe_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/uranium_pickaxe_recipe.json",
-          "src/main/resources/data/uranium/advancement/recipes/uranium_pickaxe_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Uranium/armor"
-    },
-    {
-      "name": "UraniumAxeRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "uranium_axe_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/uranium_axe_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Uranium/armor"
-    },
-    {
-      "name": "UraniumSwordRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "uranium_sword_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/uranium_sword_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Uranium/armor"
-    },
-    {
-      "name": "UraniumShovelRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "uranium_shovel_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/uranium_shovel_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Uranium/armor"
-    },
-    {
-      "name": "UraniumHoeRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "uranium_hoe_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/uranium_hoe_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Uranium/armor"
-    },
-    {
-      "name": "UraniumArmor",
-      "type": "armor",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "uranium_armor",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/uranium/models/item/uranium_armor_boots.json",
-          "src/main/resources/assets/uranium/models/item/uranium_armor_leggings.json",
-          "src/main/resources/assets/uranium/items/uranium_armor_helmet.json",
-          "src/main/resources/assets/uranium/models/item/uranium_armor_chestplate.json",
-          "src/main/java/net/mcreator/uranium/item/UraniumArmorItem.java",
-          "src/main/java/net/mcreator/uranium/client/renderer/item/UraniumArmorArmor.java",
-          "src/main/resources/assets/uranium/equipment/uranium_armor.json",
-          "src/main/resources/assets/uranium/items/uranium_armor_boots.json",
-          "src/main/resources/assets/uranium/items/uranium_armor_leggings.json",
-          "src/main/resources/assets/uranium/models/item/uranium_armor_helmet.json",
-          "src/main/resources/assets/uranium/items/uranium_armor_chestplate.json"
-        ]
-      },
-      "path": "~/minerais/Uranium/armor"
-    },
-    {
-      "name": "UraniumArmorHelmetRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "uranium_armor_helmet_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/uranium_armor_helmet_recipe.json",
-          "src/main/resources/data/uranium/advancement/recipes/uranium_armor_helmet_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Uranium/armor"
-    },
-    {
-      "name": "UraniumArmorChestplateRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "uranium_armor_chestplate_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/advancement/recipes/uranium_armor_chestplate_recipe.json",
-          "src/main/resources/data/uranium/recipe/uranium_armor_chestplate_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Uranium/armor"
-    },
-    {
-      "name": "UraniumArmorLeggingsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "uranium_armor_leggings_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/uranium_armor_leggings_recipe.json",
-          "src/main/resources/data/uranium/advancement/recipes/uranium_armor_leggings_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Uranium/armor"
-    },
-    {
-      "name": "UraniumArmorBootsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "uranium_armor_boots_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/advancement/recipes/uranium_armor_boots_recipe.json",
-          "src/main/resources/data/uranium/recipe/uranium_armor_boots_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Uranium/armor"
-    },
-    {
       "name": "Insulateduranium",
       "type": "item",
       "compiles": true,
@@ -9514,62 +9304,6 @@
           "src/main/resources/assets/uranium/equipment/enriched_uranium_armor_armor.json",
           "src/main/resources/assets/uranium/items/enriched_uranium_armor_armor_boots.json",
           "src/main/resources/assets/uranium/models/item/enriched_uranium_armor_armor_boots.json"
-        ]
-      },
-      "path": "~/minerais/Uranium/armor"
-    },
-    {
-      "name": "Enriched_uranium_armorArmorHelmetRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "enriched_uranium_armor_armor_helmet_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/advancement/recipes/enriched_uranium_armor_armor_helmet_recipe.json",
-          "src/main/resources/data/uranium/recipe/enriched_uranium_armor_armor_helmet_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Uranium/armor"
-    },
-    {
-      "name": "Enriched_uranium_armorArmorChestplateRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "enriched_uranium_armor_armor_chestplate_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/enriched_uranium_armor_armor_chestplate_recipe.json",
-          "src/main/resources/data/uranium/advancement/recipes/enriched_uranium_armor_armor_chestplate_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Uranium/armor"
-    },
-    {
-      "name": "Enriched_uranium_armorArmorLeggingsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "enriched_uranium_armor_armor_leggings_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/enriched_uranium_armor_armor_leggings_recipe.json",
-          "src/main/resources/data/uranium/advancement/recipes/enriched_uranium_armor_armor_leggings_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Uranium/armor"
-    },
-    {
-      "name": "Enriched_uranium_armorArmorBootsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "enriched_uranium_armor_armor_boots_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/enriched_uranium_armor_armor_boots_recipe.json",
-          "src/main/resources/data/uranium/advancement/recipes/enriched_uranium_armor_armor_boots_recipe.json"
         ]
       },
       "path": "~/minerais/Uranium/armor"
@@ -14900,19 +14634,6 @@
       "path": "~/equipement"
     },
     {
-      "name": "PoloniumHoeRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "polonium_hoe_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/polonium_hoe_recipe.json"
-        ]
-      },
-      "path": "~/minerais/polonium/armor"
-    },
-    {
       "name": "AdvPolonium",
       "type": "achievement",
       "compiles": true,
@@ -15090,19 +14811,6 @@
       "path": "~/machines/poloniumdisolver"
     },
     {
-      "name": "PoloniumShovelRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "polonium_shovel_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/polonium_shovel_recipe.json"
-        ]
-      },
-      "path": "~/minerais/polonium/armor"
-    },
-    {
       "name": "HazmatSuitBodyRecipe",
       "type": "recipe",
       "compiles": true,
@@ -15204,32 +14912,6 @@
         "return_type": "number"
       },
       "path": "~/machines/deposition_cell"
-    },
-    {
-      "name": "PoloniumAxeRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "polonium_axe_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/polonium_axe_recipe.json"
-        ]
-      },
-      "path": "~/minerais/polonium/armor"
-    },
-    {
-      "name": "PoloniumSwordRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "polonium_sword_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/polonium_sword_recipe.json"
-        ]
-      },
-      "path": "~/minerais/polonium/armor"
     },
     {
       "name": "PoloniumPickaxe",
@@ -15373,19 +15055,6 @@
         ]
       },
       "path": "~/minerais/plastic"
-    },
-    {
-      "name": "PoloniumPickaxeRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "polonium_pickaxe_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/polonium_pickaxe_recipe.json"
-        ]
-      },
-      "path": "~/minerais/polonium/armor"
     },
     {
       "name": "HazmatSuitBootsRecipe",
@@ -25071,19 +24740,6 @@
       "path": "~/mob/butin"
     },
     {
-      "name": "PlutoniumSwordRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "plutonium_sword_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/plutonium_sword_recipe.json"
-        ]
-      },
-      "path": "~/minerais/plutonium/armor"
-    },
-    {
       "name": "PlutoniumArmorLeggingsTick",
       "type": "procedure",
       "compiles": true,
@@ -25426,19 +25082,6 @@
       "path": "~/energy"
     },
     {
-      "name": "PlutoniumShovelRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "plutonium_shovel_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/plutonium_shovel_recipe.json"
-        ]
-      },
-      "path": "~/minerais/plutonium/armor"
-    },
-    {
       "name": "BitterTonicRecipe",
       "type": "recipe",
       "compiles": true,
@@ -25519,19 +25162,6 @@
         ]
       },
       "path": "~/energy"
-    },
-    {
-      "name": "PlutoniumHoeRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "plutonium_hoe_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/plutonium_hoe_recipe.json"
-        ]
-      },
-      "path": "~/minerais/plutonium/armor"
     },
     {
       "name": "PocketWormhole",
@@ -26414,19 +26044,6 @@
       "path": "~/nourriture"
     },
     {
-      "name": "PlutoniumAxeRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "plutonium_axe_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/plutonium_axe_recipe.json"
-        ]
-      },
-      "path": "~/minerais/plutonium/armor"
-    },
-    {
       "name": "ItemCell1m",
       "type": "item",
       "compiles": true,
@@ -26714,19 +26331,6 @@
         ]
       },
       "path": "~/mob/marine/brine_crawler"
-    },
-    {
-      "name": "PlutoniumPickaxeRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "plutonium_pickaxe_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/plutonium_pickaxe_recipe.json"
-        ]
-      },
-      "path": "~/minerais/plutonium/armor"
     },
     {
       "name": "LeadIngotSmelting",
@@ -29611,9 +29215,6 @@
     "ITEMS:uranium:uranium_hoe_repair_items": [
       "~UraniumHoe@CUSTOM:Insulateduranium"
     ],
-    "ITEMS:uranium:uranium_armor_repair_items": [
-      "~UraniumArmor@CUSTOM:Insulateduranium"
-    ],
     "ITEMS:uranium:enriched_uranium_armor_armor_repair_items": [
       "~Enriched_uranium_armorArmor@CUSTOM:Enricheduranium"
     ],
@@ -30114,7 +29715,6 @@
       "~HazmatSuit@CUSTOM:HazmatSuit.helmet",
       "~ThoriumArmor@CUSTOM:ThoriumArmor.helmet",
       "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.helmet",
-      "~UraniumArmor@CUSTOM:UraniumArmor.helmet",
       "~RadiumArmor@CUSTOM:RadiumArmor.helmet"
     ],
     "ITEMS:minecraft:chest_armor": [
@@ -30123,7 +29723,6 @@
       "~HazmatSuit@CUSTOM:HazmatSuit.body",
       "~ThoriumArmor@CUSTOM:ThoriumArmor.body",
       "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.body",
-      "~UraniumArmor@CUSTOM:UraniumArmor.body",
       "~RadiumArmor@CUSTOM:RadiumArmor.body"
     ],
     "ITEMS:minecraft:leg_armor": [
@@ -30132,7 +29731,6 @@
       "~HazmatSuit@CUSTOM:HazmatSuit.legs",
       "~ThoriumArmor@CUSTOM:ThoriumArmor.legs",
       "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.legs",
-      "~UraniumArmor@CUSTOM:UraniumArmor.legs",
       "~RadiumArmor@CUSTOM:RadiumArmor.legs"
     ],
     "ITEMS:minecraft:foot_armor": [
@@ -30141,7 +29739,6 @@
       "~HazmatSuit@CUSTOM:HazmatSuit.boots",
       "~ThoriumArmor@CUSTOM:ThoriumArmor.boots",
       "~Enriched_uranium_armorArmor@CUSTOM:Enriched_uranium_armorArmor.boots",
-      "~UraniumArmor@CUSTOM:UraniumArmor.boots",
       "~RadiumArmor@CUSTOM:RadiumArmor.boots"
     ],
     "ITEMS:minecraft:hoes": [
@@ -30243,7 +29840,6 @@
       "UraniumAxe",
       "UraniumShovel",
       "UraniumHoe",
-      "UraniumArmor",
       "Enriched_uranium_armorArmor",
       "AssemblyArm",
       "CollisionChamber",
@@ -30995,10 +30591,6 @@
       "item.uranium.uranium_sword": "Uranium Sword",
       "item.uranium.uranium_shovel": "Uranium Shovel",
       "item.uranium.uranium_hoe": "Uranium Hoe",
-      "item.uranium.uranium_armor_helmet": "Uranium Helmet",
-      "item.uranium.uranium_armor_boots": "Uranium Boots",
-      "item.uranium.uranium_armor_leggings": "Uranium Leggings",
-      "item.uranium.uranium_armor_chestplate": "Uranium Chestplate",
       "item.uranium.insulateduranium": "Insulateduranium",
       "item.uranium.enriched_uranium_armor_armor_boots": "insulated Uranium Armor Boots",
       "item.uranium.enriched_uranium_armor_armor_leggings": "insulated Uranium Armor Leggings",
@@ -33869,7 +33461,7 @@
       "item.uranium.casting_liner.description_0": "Quilted cloth and lead. One is used up each time you step into a casting booth.",
       "block.uranium.casting_booth": "Casting Booth",
       "item.uranium.casting_booth": "Casting Booth",
-      "block.uranium.casting_booth.description_0": "Right-click it with thorium, uranium, radium, polonium or plutonium ingots.",
+      "block.uranium.casting_booth.description_0": "Right-click it with thorium, insulated uranium, radium, polonium or plutonium.",
       "block.uranium.casting_booth.description_1": "Then step into the booth behind it, without armor and with a casting liner: the armor is cast on you.",
       "block.uranium.casting_booth.description_2": "It needs a clear area 5 blocks wide and 5 high behind it.",
       "block.uranium.weapon_foundry": "Weapon Foundry",

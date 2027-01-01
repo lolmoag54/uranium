@@ -41,16 +41,6 @@ const SETS = {};
     ...arms(b => [b(-3, -2, -2, 4, 12, 4, deep, { g: .82 }), b(-5.4, -4, -3.4, 6, 3, 7, plate), b(-6.2, -1.6, -3, 5, 3, 6, plate), b(-4.4, -7.6, -1.6, 3, 4, 3, iso), b(-3.9, -9, -1.1, 2, 2, 2, glow), b(-4.4, 4.2, -3, 5, 5, 6, plate), b(-5, 5.6, -1, 1, 2, 2, glow), b(-4.7, 3.4, -3.2, 5, 1, 6, cu)]),
     ...legs(b => [b(-2, 0, -2, 4, 12, 4, deep, { g: .46 }), b(-3.4, .4, -2.6, 2, 6, 5, plate), b(-2.4, .6, -3.4, 4, 4, 1, plate), b(-2.6, 5.2, -3.8, 5, 3, 2, plate), b(-.9, 6, -4.4, 2, 1, 1, glow)]),
     ...boots(b => [b(-2, 8, -2, 4, 4, 4, plate, { g: .92 }), b(-3, 7, -3, 6, 1, 6, cu), b(-2.4, 10.4, -5, 5, 2, 3, plate), b(-.9, 8.6, -3.8, 2, 1, 1, glow), b(-3.9, 7.6, -.6, 1, 3, 3, deep)])] }; }
-// ================================================================== URANIUM : le char. Futs en guise d'epaulettes, bandes de danger, barres vertes sur le casque et dans le dos.
-{ const G = '#7be83a', glow = M.glow(G), olive = metal('#5e6b45'), moss = metal('#3a442e'), haz = hazard(), rod = cell(G);
-  SETS.uranium = { el: 'UraniumArmor', reg: 'uranium_armor', title: 'Uranium', parts: [
-    helmet([box(-4, -8, -4, 8, 8, 8, olive, { g: 1 }), box(-5.6, -9, -5.4, 11, 3, 6, moss), box(-4.4, -5.8, -5.9, 9, 3, 1, dark, { faces: { north: visor('#e6ffcf', G) } }), box(-3.4, -2.4, -6.4, 7, 3, 3, moss, { faces: { north: grille } }), // calotte, arcade, fente, muselière
-      ...[-3, -.5, 2].map(x => box(x - .2, -11, -3.6 + Math.abs(x + .3) * .5, 1, 2, 8, rod)), box(-4, -9.8, 3, 8, 3, 2, dark), ...both(4.6, -6, -2.4, 2, 5, 5, dark, { faces: { west: grille, east: grille } }), ...both(5, -2.4, -5, 1, 2, 3, haz)]),
-    body([box(-4, 0, -2, 8, 12, 4, moss, { g: 1 }), box(-4.4, .6, -4.6, 9, 6, 2, olive), box(-2.5, 1, -5.4, 5, 5, 1, dark, { faces: { north: emblem(ATOM, '#e9ffd2', '#16210f') } }), box(-4.8, 6.8, -4, 10, 2, 2, haz), box(-3.4, 9.2, -3.7, 7, 2, 1, olive),
-      box(-4.4, -.4, 2.8, 9, 9, 3, dark), ...[-3.4, -.5, 2.4].map(x => box(x, .4, 5, 1, 7, 2, rod)), box(-4.8, 1.8, 5.4, 10, 1, 1, olive), box(-4.8, 5.6, 5.4, 10, 1, 1, olive), ...both(3.4, -4.6, 3.2, 1, 5, 1, steel), box(-5.4, -1, -3.6, 11, 2, 7, olive)]),
-    ...arms(b => [b(-3, -2, -2, 4, 12, 4, moss, { g: .92 }), b(-6.4, -4.4, -4, 6, 6, 8, olive), b(-6.8, -3.4, -4.4, 7, 1, 9, haz), b(-6.8, -.6, -4.4, 7, 1, 9, dark), b(-7.2, -2.4, -1, 1, 2, 2, glow), b(-4.8, 3.6, -3.2, 5, 6, 6, olive), b(-5.4, 4.6, -1.6, 1, 4, 3, rod), b(-5, 8.4, -3.4, 5, 1, 7, haz)]), // fut couche sur l'epaule
-    ...legs(b => [b(-2, 0, -2, 4, 12, 4, moss, { g: .5 }), b(-3.8, .6, -2.8, 2, 7, 6, olive), b(-4.2, 2, -1, 1, 3, 2, rod), b(-2.6, 4.4, -4, 5, 4, 2, olive), b(-2.2, 5.6, -4.6, 4, 1, 1, haz)]),
-    ...boots(b => [b(-2, 8, -2, 4, 4, 4, dark, { g: 1 }), b(-3.2, 6.8, -3.2, 6, 2, 6, olive), b(-3, 10, -5.2, 6, 2, 8, dark), b(-3.1, 9.4, -5.3, 6, 1, 3, haz), b(-1, 8.8, -3.6, 2, 1, 1, glow)])] }; }
 // ================================================================== COMBINAISON ISOLEE : un scaphandre de plomb. Grand col, trois oeilletons, coeur d'uranium enrichi derriere un hublot.
 { const G = '#c8ff4a', glow = M.glow(G), lead = metal('#6a727d'), deep = metal('#343a43'), gold = metal('#b98d33'), tube = cell(G);
   SETS.enriched = { el: 'Enriched_uranium_armorArmor', reg: 'enriched_uranium_armor_armor', title: 'Insulated', parts: [

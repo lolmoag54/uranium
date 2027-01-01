@@ -39,10 +39,6 @@ public class UraniumModTabs {
 				tabData.accept(UraniumModItems.URANIUM_AXE.get());
 				tabData.accept(UraniumModItems.URANIUM_SHOVEL.get());
 				tabData.accept(UraniumModItems.URANIUM_HOE.get());
-				tabData.accept(UraniumModItems.URANIUM_ARMOR_HELMET.get());
-				tabData.accept(UraniumModItems.URANIUM_ARMOR_CHESTPLATE.get());
-				tabData.accept(UraniumModItems.URANIUM_ARMOR_LEGGINGS.get());
-				tabData.accept(UraniumModItems.URANIUM_ARMOR_BOOTS.get());
 				tabData.accept(UraniumModItems.ENRICHED_URANIUM_ARMOR_ARMOR_HELMET.get());
 				tabData.accept(UraniumModItems.ENRICHED_URANIUM_ARMOR_ARMOR_CHESTPLATE.get());
 				tabData.accept(UraniumModItems.ENRICHED_URANIUM_ARMOR_ARMOR_LEGGINGS.get());

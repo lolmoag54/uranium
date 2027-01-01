@@ -354,13 +354,9 @@ public final class UraniumTechTree {
             add("u_hoe", "uranium_hoe", "Uranium hoe", "Uranium hoe.", 8, 8, EQUIPEMENT, SYS_URANIUM, "depleted");
 
             // Armures Uranium (colonne 8, rangées 14..17)
-            add("ua_helmet", "uranium_armor_helmet", "Uranium helmet", "3.3 times netherite. Full set: 4 extra hearts, speed, and it washes radiation away.", 8, 14, EQUIPEMENT, SYS_URANIUM, "depleted");
-            add("ua_chestplate", "uranium_armor_chestplate", "Uranium chestplate", "3.3 times netherite. Full set: 4 extra hearts, speed, and it washes radiation away.", 8, 15, EQUIPEMENT, SYS_URANIUM, "depleted");
-            add("ua_leggings", "uranium_armor_leggings", "Uranium leggings", "3.3 times netherite. Full set: 4 extra hearts, speed, and it washes radiation away.", 8, 16, EQUIPEMENT, SYS_URANIUM, "depleted");
-            add("ua_boots", "uranium_armor_boots", "Uranium boots", "3.3 times netherite. Full set: 4 extra hearts, speed, and it washes radiation away.", 8, 17, EQUIPEMENT, SYS_URANIUM, "depleted");
 
             // Uranium isolé & Armures isolées (colonnes 8..9, rangées 9..13)
-            add("insulated", "insulateduranium", "Insulated uranium", "Shielded uranium for insulated armor.", 8, 9, MATIERE, SYS_URANIUM, "enriched");
+            add("insulated", "insulateduranium", "Insulated uranium", "Shielded uranium. Cast it into insulated armor at the casting booth, into arms and tools at the weapon foundry.", 8, 9, MATIERE, SYS_URANIUM, "enriched");
             add("ia_helmet", "enriched_uranium_armor_armor_helmet", "Insulated helmet", "3.3 times netherite. Every piece has its own powers.", 10, 8, EQUIPEMENT, SYS_URANIUM, "insulated");
             add("ia_chestplate", "enriched_uranium_armor_armor_chestplate", "Insulated chestplate", "3.3 times netherite. Every piece has its own powers.", 10, 9, EQUIPEMENT, SYS_URANIUM, "insulated");
             add("ia_leggings", "enriched_uranium_armor_armor_leggings", "Insulated leggings", "3.3 times netherite. Every piece has its own powers.", 10, 10, EQUIPEMENT, SYS_URANIUM, "insulated");
@@ -914,7 +910,7 @@ public final class UraniumTechTree {
             // Kaijus (tools/atelier/kaijus.js, moteur : UraniumKaiju)
             bonus("kj_lure", "seismic_lure", "Seismic lure", "Calls a kaiju out of the ground, 40 blocks away. One may also come by itself while you pilot a colossus. The better your colossus, the stronger the kaiju.", 2, 55, EQUIPEMENT, SYS_PLASTICS, "co_bay");
             // Coulee (tools/atelier/coulee.js, moteur : UraniumCasting)
-            bonus("cast_foundry", "weapon_foundry", "Weapon foundry", "Casts every blade, shield, barrel and receiver. Quench the metal at the right heat: a perfect one hits harder and lasts longer.", 3, 57, MACHINE, SYS_THORIUM, "th_ingot");
+            bonus("cast_foundry", "weapon_foundry", "Weapon foundry", "Casts every blade, shield, tool, barrel and receiver. Quench the metal at the right heat: a perfect one hits harder and lasts longer.", 3, 57, MACHINE, SYS_THORIUM, "th_ingot");
             bonus("cast_booth", "casting_booth", "Casting booth", "Pours your armor straight on your body, piece by piece. A perfect quench makes a masterwork that lasts half as long again.", 4, 57, MACHINE, SYS_THORIUM, "cast_foundry");
             bonus("cast_liner", "casting_liner", "Casting liner", "Wear it under the molten metal, or burn. One per visit to the booth.", 5, 57, EQUIPEMENT, SYS_THORIUM, "cast_booth");
             bonus("fd_glowfin", "raw_glowfin", "Raw glowfin", "Schools of them swim in the oceans. Night vision, 15 seconds.", 0, 11, MATIERE, SYS_METALS, "start");
@@ -1298,14 +1294,6 @@ public final class UraniumTechTree {
             "enricheduraniumrecipe", "fuelrodrecipe", "nuggettoingot_lead",
             "ingottoblock_lead", "yellowcakerecipe",
             "zicroniumrecipe", "uranium_pellet_recipe", "reinforcedconcreterecipe",
-            "uranium_pickaxe_recipe", "uranium_axe_recipe",
-            "uranium_sword_recipe", "uranium_shovel_recipe", "uranium_hoe_recipe",
-            "uranium_armor_helmet_recipe", "uranium_armor_chestplate_recipe",
-            "uranium_armor_leggings_recipe", "uranium_armor_boots_recipe",
-            "enriched_uranium_armor_armor_helmet_recipe",
-            "enriched_uranium_armor_armor_chestplate_recipe",
-            "enriched_uranium_armor_armor_leggings_recipe",
-            "enriched_uranium_armor_armor_boots_recipe",
             "isolatedradiumrecipe", "insulateduraniumrecipe", "coolantpiperecipe", "waterpumprecipe",
             "nitricacidrecipe", "tbpsolventrecipe", "oxalicacidrecipe",
             "moxfuelrodrecipe", "plutoniumcorerecipe", "coolingpoolrecipe",
@@ -1326,9 +1314,7 @@ public final class UraniumTechTree {
             // 2026-12-13 : polonium (UM-7)
             "bismuth_target_recipe", "poloniumingottoblock_recipe", "poloniumblocktoingot_recipe",
             "polonium_armor_helmet_recipe", "polonium_armor_body_recipe", "polonium_armor_leggings_recipe", "polonium_armor_boots_recipe",
-            "polonium_pickaxe_recipe", "polonium_axe_recipe", "polonium_sword_recipe", "polonium_shovel_recipe", "polonium_hoe_recipe",
             "radium_armor_helmet_recipe", "radium_armor_body_recipe", "radium_armor_leggings_recipe", "radium_armor_boots_recipe",
-            "radium_pickaxe_recipe", "radium_axe_recipe", "radium_sword_recipe", "radium_shovel_recipe", "radium_hoe_recipe",
             "meltdown_sigil_recipe", "fusion_beacon_recipe", "critical_eye_recipe", "master_mold_recipe", "winding_key_recipe", "masked_invitation_recipe", "halo_of_trinity_recipe", "primordial_quintessence_recipe", "singularity_seed_recipe", "horizon_key_recipe", "horizon_frame_recipe", // 2026-12-22 : objets d'invocation des boss
             // 2026-12-14 : plastique (UM-8)
             "asphalt_recipe", "plasticblock_recipe", "plasticblocktosheet_recipe", "polymerizationcatalyst_recipe", "geigercounter_recipe",
@@ -1342,7 +1328,6 @@ public final class UraniumTechTree {
             // 2026-12-23 : fin de la chaine plutonium
             "plutoniumcomponent_recipe", "plutoniumingottoblock_recipe", "plutoniumblocktoingot_recipe",
             "plutonium_armor_helmet_recipe", "plutonium_armor_body_recipe", "plutonium_armor_leggings_recipe", "plutonium_armor_boots_recipe",
-            "plutonium_pickaxe_recipe", "plutonium_axe_recipe", "plutonium_sword_recipe", "plutonium_shovel_recipe", "plutonium_hoe_recipe",
             // 2026-12-27 : energie, vehicules, aliments, cellules, et les oubliees
             "ash_bread_recipe", "ash_hauler_recipe", "ash_kestrel_recipe", "bitter_tonic_recipe", "black_coffee_recipe",
             "boiled_claw_smelting", "boiled_claw_smoking", "breaker_tank_recipe", "coal_generator_recipe", "combustion_engine_recipe",
@@ -1389,6 +1374,10 @@ public final class UraniumTechTree {
                 for (ShaperLogic.Shape s : ShaperLogic.shapes()) addShaper(s, itemToNode);
             } catch (RuntimeException | LinkageError ignored) {}
             for (UraniumArmory.Craft c : UraniumArmory.RECIPES) addArmory(c, itemToNode);
+            for (String m : UraniumCasting.TOOL_METALS) for (Map.Entry<String, Integer> t : UraniumCasting.TOOLS.entrySet())
+                addMade(m + "_" + t.getKey(), new Recipe("Weapon Foundry", "uranium:" + UraniumCasting.FOUNDRY, List.of(new Ing("uranium:" + UraniumCasting.METALS.get(m).ingot(), t.getValue())), 1, "Cast at the Weapon Foundry. Quench at the right heat."), itemToNode);
+            for (UraniumCasting.Metal m : UraniumCasting.METALS.values()) if (m.armor()) for (int i = 0; i < 4; i++)
+                addMade(UraniumCasting.armor(m.id(), i), new Recipe("Casting Booth", "uranium:" + UraniumCasting.BOOTH, List.of(new Ing("uranium:" + m.ingot(), UraniumCasting.COST[i]), new Ing("uranium:" + UraniumCasting.LINER, 1)), 1, "Cast on your body at the Casting Booth. One liner per visit."), itemToNode);
             for (TechNode ore : TechTree.BY_ID.values()) {
                 if (ore.cat() != TechTree.MINERAI) continue;
                 try {
@@ -1412,12 +1401,16 @@ public final class UraniumTechTree {
         private static void addArmory(UraniumArmory.Craft c, Map<String, String> itemToNode) {
             List<Ing> in = new ArrayList<>();
             for (Ing i : c.in()) in.add(i.itemId().contains("#") ? new Ing(TAG_REP.get(i.itemId().substring(i.itemId().indexOf('#') + 1)), i.count()) : i);
-            Recipe made = new Recipe("Gunsmith Bench", "uranium:" + UraniumArmory.BENCH, in, c.count(), "Made at the Gunsmith Bench, from your inventory.");
-            String out = TechTree.full(c.item()), node = itemToNode.get(out);
+            addMade(c.item(), new Recipe("Gunsmith Bench", "uranium:" + UraniumArmory.BENCH, in, c.count(), "Made at the Gunsmith Bench, from your inventory."), itemToNode);
+        }
+
+        // Recette sans grille, faite a une machine du mod.
+        private static void addMade(String item, Recipe made, Map<String, String> itemToNode) {
+            String out = TechTree.full(item), node = itemToNode.get(out);
             BY_ITEM.computeIfAbsent(out, k -> new ArrayList<>()).add(made);
             if (node == null) return;
             BY_NODE.computeIfAbsent(node, k -> new ArrayList<>()).add(made);
-            for (Ing i : in) { String src = itemToNode.get(i.itemId()); if (src != null && !src.equals(node)) USED_IN.computeIfAbsent(src, k -> new LinkedHashSet<>()).add(node); }
+            for (Ing i : made.inputs()) { String src = itemToNode.get(i.itemId()); if (src != null && !src.equals(node)) USED_IN.computeIfAbsent(src, k -> new LinkedHashSet<>()).add(node); }
         }
 
         // Recettes de la Faconneuse (grille 5x5) : une carte par machine ou utilitaire fabrique dedans.
