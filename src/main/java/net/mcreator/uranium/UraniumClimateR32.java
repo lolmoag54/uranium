@@ -66,6 +66,9 @@ final class UraniumClimateR32 {
         return Math.exp(Math.log(P_SAT[k]) + (Math.log(P_SAT[k + 1]) - Math.log(P_SAT[k])) * (i - k));
     }
 
+    /** Air humide : grammes d'eau par kg d'air sature a t C (formule de Magnus, au niveau de la mer). */
+    static double saturation(double t) { double p = 6.112 * Math.exp(17.62 * t / (243.12 + t)); return 622 * p / (1013.25 - p); }
+
     static double density(double t) { return lookup(D_VAP, t); }
 
     /** Les quatre points du cycle, pour 1 kg de fluide. */
