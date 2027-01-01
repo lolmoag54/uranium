@@ -1,8 +1,18 @@
 {
   "type": "neoforge:add_features",
-  "biomes": {
-    "type": "neoforge:any"
-  },
+  "biomes": [
+    "uranium:sulfuricwasteland",
+    "uranium:coolant_marsh",
+    "uranium:yellowcake_flats",
+    "uranium:mutant_grove",
+    "uranium:corium_badlands",
+    "uranium:red_forest",
+    "uranium:trinitite_desert",
+    "uranium:waste_caverns",
+    "uranium:nuclear_winter",
+    "uranium:dead_city",
+    "uranium:coolant_sea"
+  ],
   "features": "uranium:rawuranium",
   "step": "underground_ores"
 }

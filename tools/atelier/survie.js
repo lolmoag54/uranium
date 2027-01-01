@@ -33,3 +33,4 @@ craft('EngravedsiliconRecipe', 'engravedsilicon_recipe', [' E ', 'iri', ' i '], 
 // Allumeur du portail du Wasteland : aucune recette, donc ni base de cristalliseur ni palier du polonium.
 craft('WastelandIgniterRecipe', 'wasteland_igniter_recipe', [' P ', 'UFU', ' P '], { P: el('Penchblende', 'penchblende'), U: el('Enricheduranium', 'enricheduranium'), F: ['Items.FLINT_AND_STEEL', 'minecraft:flint_and_steel'] }, el('Radioactivewasteland', 'radioactivewasteland'), 1, '~/');
 mc.save();
+require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, 'minerais.js')], { stdio: 'inherit' }); // puis remet les minerais dans le Wasteland

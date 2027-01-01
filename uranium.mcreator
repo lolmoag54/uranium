@@ -1,6 +1,32 @@
 {
   "mod_elements": [
     {
+      "name": "LeadFromThoriumBlasting",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "lead_from_thorium_blasting",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/lead_from_thorium_blasting.json"
+        ]
+      },
+      "path": "~/minerais/plomb"
+    },
+    {
+      "name": "LeadFromThoriumSmelting",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "lead_from_thorium_smelting",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/uranium/recipe/lead_from_thorium_smelting.json"
+        ]
+      },
+      "path": "~/minerais/plomb"
+    },
+    {
       "name": "UraniumCasting",
       "type": "code",
       "compiles": true,

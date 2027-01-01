@@ -14,6 +14,17 @@
         "state": {
           "Name": "uranium:monazitesand"
         }
+      },
+      {
+        "target": {
+          "predicate_type": "blockstate_match",
+          "block_state": {
+            "Name": "uranium:scorched_sand"
+          }
+        },
+        "state": {
+          "Name": "uranium:monazitesand"
+        }
       }
     ]
   }

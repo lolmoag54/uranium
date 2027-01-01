@@ -55,12 +55,14 @@ const loot = (d, n) => { const f = `${D}loot_table/${d}/${n}.json`; return fs.ex
 const have = new Set(Object.values(N).filter(n => n.auto).map(n => n.id)), got = new Set(), src = {}, sysOf = n => ORDER.indexOf(n.sys), done = s => Object.values(N).every(n => n.sys !== s || n.bonus || have.has(n.id)), can = n => !n || n.auto || have.has(n.id) || (ORDER.slice(0, sysOf(n)).every(done) && n.parents.every(p => have.has(p)));
 const has = i => !i.startsWith('uranium:') || got.has(i), take = (i, from) => { if (!i.startsWith('uranium:') || got.has(i)) return false; got.add(i); src[i] = from; return true; };
 const waste = () => have.has('portal'), MARINE = ['glowfin', 'moon_drifter', 'brine_crawler', 'trench_maw'], bosses = Object.values(N).filter(n => n.kill).map(n => n.kill), mobs = files(`${D}loot_table/entities`);
+// Un minerai reserve au Wasteland ne compte qu'une fois la porte ouverte ; ceux d'ardoise, seulement si son sous-sol en a.
+const near = b => { const f = `${D}neoforge/biome_modifier/${b}_biome_modifier.json`; return fs.existsSync(mc.abs(f)) && !Array.isArray(JSON.parse(mc.read(f)).biomes) || waste() && (!/deepslate/.test(b) || mc.read(`${D}dimension/radioactivewasteland.json`).includes('minecraft:deepslate')); };
 const placed = files(`${D}worldgen/placed_feature`).flatMap(f => fs.existsSync(mc.abs(`${D}worldgen/configured_feature/${f}.json`)) ? [...mc.read(`${D}worldgen/configured_feature/${f}.json`).matchAll(/"uranium:(\w+)"/g)].map(m => m[1]) : []);
 const land = mc.read('tools/atelier/tabs.js').match(/\['Wastelandcreativetab'[^`]*`([^`]*)`/)[1].trim().split(/\s+/).map(x => x.toLowerCase()).filter(x => x !== 'radioactivewasteland');
 const mobDrops = Object.fromEntries([...S.replace(/\n\s*/g, ' ').matchAll(/mob\("(\w+)", (.*?)\)\);/g)].map(m => [m[1], [...m[2].matchAll(/drop\("([^"]+)"/g)].map(x => full(x[1]))]));
 let turn = 0; for (let more = true; more; turn++) {
   more = false; const add = (i, f) => { if (take(i, f)) more = true; };
-  for (const b of placed) for (const i of loot('blocks', b)) add(i, 'minerai ' + b);
+  for (const b of placed) if (near(b)) for (const i of loot('blocks', b)) add(i, 'minerai ' + b);
   for (const m of mobs) if (!bosses.includes(m) && (MARINE.includes(m) || waste())) for (const i of loot('entities', m)) add(i, 'creature ' + m);
   if (waste()) { for (const b of [...land, 'rawuranium']) add('uranium:' + b, 'Wasteland'); for (const f of files(`${D}loot_table/chests`)) for (const i of loot('chests', f)) add(i, 'coffre ' + f); }
   if (got.has('uranium:rawuranium') || got.has('uranium:rawuranium_deepslate')) add('uranium:penchblende', 'dans le minerai d\'uranium');
