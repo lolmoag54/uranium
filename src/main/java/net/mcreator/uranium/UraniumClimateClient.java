@@ -386,6 +386,8 @@ public final class UraniumClimateClient {
             else if (!on) { st = "Off"; sc = DIM; }
             else if (mode == FAN) { st = "Moving the air only"; sc = INK; }
             else if (data.getBooleanOr("wait", false)) { st = "Waiting: the circuit is " + (heat ? "cooling" : "heating") + " another room"; sc = WARN; }
+            else if (data.getBooleanOr("save", false) && Math.abs(kw) < 0.2) { st = "Eco: nobody here, saving power"; sc = GOOD; }
+            else if (f(data, "rec") > 0.2) { st = (kw < 0 ? "Heated" : "Cooled") + " for free by another room, " + n1(Math.abs(kw)) + " kW"; sc = GOOD; }
             else if (kw > 0.2) { st = "Cooling " + n1(kw) + " kW, air at " + n1(f(data, "sup")) + "°"; sc = COLD; }
             else if (kw < -0.2) { st = "Heating " + n1(-kw) + " kW, air at " + n1(f(data, "sup")) + "°"; sc = HOT; }
             else st = nice ? "Set point reached, comfortable" : "Set point reached";
@@ -394,6 +396,10 @@ public final class UraniumClimateClient {
             button(g, mx, my, x + 5, top + 106, 22, 18, "-", false, COLD, "Lower the set point (min " + SET_MIN + ")", () -> order(SETPOINT, p, set - 1));
             button(g, mx, my, x + pw - 27, top + 106, 22, 18, "+", false, HOT, "Raise the set point (max " + SET_MAX + ")", () -> order(SETPOINT, p, set + 1));
             button(g, mx, my, x + 5, top + 36, 26, 16, on ? "ON" : "OFF", on, GOOD, "Turn this unit on or off", () -> order(POWER, p, 0));
+            boolean eco = data.getBooleanOr("eco", false);
+            int boost = data.getIntOr("boost", 0);
+            button(g, mx, my, x + pw - 31, top + 36, 26, 16, "ECO", eco, GOOD, "Nobody in the room for 30 seconds: lets it drift 3 °C from the set point, to save power.\nNever in a room with servers.", () -> order(ECO, p, 0));
+            button(g, mx, my, x + pw - 39, top + 54, 34, 14, "TURBO", boost > 0, mode == HEAT ? HOT : COLD, boost > 0 ? boost + " s left. Stops at the set point." : "Half as much power again, until the set point, 5 minutes at most. Uses far more FE.", () -> order(TURBO, p, 0));
             int y = top + 143;
             small(g, "MODE", x, y, DIM);
             String[] tips = { "Cools to the set point.", "Heats and cools by itself, to stay at the set point.", "Moves the air, without heating or cooling.", "Heats to the set point: the circuit runs backwards, as a heat pump." };
@@ -436,6 +442,34 @@ public final class UraniumClimateClient {
         static final String[] TABS = { "ROOMS", "R32", "POWER", "HISTORY", "ALARMS" };
         int tab, room, circuit, scroll;
         double drift; // avancee du fluide dans le schema
+        net.minecraft.client.gui.components.EditBox name; // ouverte le temps de nommer une salle
+
+        private void name(int id, String now, int x, int y) {
+            if (name != null) removeWidget(name);
+            name = new net.minecraft.client.gui.components.EditBox(font, x, y, 120, 14, Component.literal("Name of the room"));
+            name.setMaxLength(24);
+            name.setValue(now);
+            naming = id;
+            addRenderableWidget(name);
+            setFocused(name);
+        }
+        private int naming;
+        private void named(boolean keep) {
+            if (name == null) return;
+            if (keep) ClientPacketDistributor.sendToServer(new Rename(naming, name.getValue()));
+            removeWidget(name);
+            name = null;
+        }
+        @Override protected void init() { super.init(); name = null; }
+        @Override public boolean keyPressed(KeyEvent e) {
+            if (name == null) return super.keyPressed(e);
+            if (e.isEscape() || e.isConfirmation()) named(e.isConfirmation()); else name.keyPressed(e);
+            return true;
+        }
+        @Override public boolean mouseClicked(MouseButtonEvent e, boolean dbl) {
+            if (name != null && !name.isMouseOver(e.x(), e.y())) { named(true); return true; }
+            return super.mouseClicked(e, dbl);
+        }
 
         DashboardScreen(CompoundTag d) {
             super(V_DASHBOARD, "Climate control", 331, 236, d);
@@ -507,10 +541,12 @@ public final class UraniumClimateClient {
             int on = 0, all = 0, comp = 0;
             double cool = 0, kw = 0;
             for (CompoundTag r : rooms) for (CompoundTag u : list(r, "units")) { all++; if (u.getBooleanOr("run", false)) on++; }
-            double warm = 0;
-            for (CompoundTag c : circuits) { if (c.getBooleanOr("rev", false)) warm += f(c, "heat"); else cool += f(c, "cool"); kw += f(c, "comp") + f(c, "ofan") + f(c, "ifan"); if (f(c, "speed") > 0) comp++; }
+            double warm = 0, back = 0;
+            for (CompoundTag c : circuits) {
+                back += f(c, "rec");
+                if (c.getBooleanOr("rev", false)) warm += f(c, "heat"); else cool += f(c, "cool"); kw += f(c, "comp") + f(c, "ofan") + f(c, "ifan"); if (f(c, "speed") > 0) comp++; }
             panel(g, x, y + 166, 132, 26);
-            small(g, "Units " + on + "/" + all + "   Compressors " + comp + "/" + circuits.size(), x + 6, y + 171, INK);
+            small(g, back > 0.2 ? n1(back) + " kW moved between rooms" : "Units " + on + "/" + all + "   Compressors " + comp + "/" + circuits.size(), x + 6, y + 171, back > 0.2 ? GOOD : INK);
             small(g, (warm > cool ? "Heating " + n1(warm) : "Cooling " + n1(cool)) + " kW   " + fe(kw) + " FE/t", x + 6, y + 181, warm > cool ? HOT : COLD);
             plan(g, mx, my, x + 136, y, rooms.get(room));
         }
@@ -521,7 +557,7 @@ public final class UraniumClimateClient {
             int w = r.getIntOr("w", 0), h = r.getIntOr("h", 0), x0 = r.getIntOr("x0", 0), z0 = r.getIntOr("z0", 0);
             byte[] plan = r.getByteArray("plan").orElse(new byte[0]);
             List<CompoundTag> units = list(r, "units"), bays = list(r, "bays");
-            int areaW = 173, areaH = 102, px = x + 5, py = y + 5;
+            int areaW = 173, areaH = 86, px = x + 5, py = y + 5;
             if (w > 0 && h > 0 && plan.length >= w * h) {
                 int s = Math.max(3, Math.min(18, Math.min(areaW / (w + 2), areaH / (h + 2))));
                 int ox = px + (areaW - s * w) / 2, oy = py + (areaH - s * h) / 2;
@@ -579,6 +615,19 @@ public final class UraniumClimateClient {
                 }
                 g.disableScissor();
             }
+            int id = r.getIntOr("id", 0), on = 0, eco = 0, boost = 0;
+            for (CompoundTag u : units) { if (u.getBooleanOr("on", false)) on++; if (u.getBooleanOr("eco", false)) eco++; if (u.getIntOr("boost", 0) > 0) boost++; }
+            if (!units.isEmpty()) { // toute la salle d'un coup
+                int mode = units.getFirst().getIntOr("mode", 0), at = 0, all = units.size(), ry = y + 93;
+                boolean same = units.stream().allMatch(u -> u.getIntOr("mode", 0) == mode), lit = on == all, green = eco == all, fast = boost > 0;
+                for (int i = 0; i < 4; i++) if (RemoteScreen.ORDER[i] == mode) at = i;
+                int next = RemoteScreen.ORDER[(at + 1) % 4];
+                button(g, mx, my, x + 5, ry, 26, 13, on > 0 ? "ON" : "OFF", on > 0, GOOD, "Every unit of this room on or off", () -> order(ROOM + POWER, lit ? 0 : 1, id));
+                button(g, mx, my, x + 33, ry, 36, 13, same ? RemoteScreen.MODES[mode] : "MIXED", same, mode == COOL ? COLD : mode == HEAT ? HOT : mode == AUTO ? GOOD : INK, "Mode of every unit of this room. Click: " + RemoteScreen.MODES[next], () -> order(ROOM + MODE, next, id));
+                button(g, mx, my, x + 71, ry, 28, 13, "ECO", green, GOOD, "Saves power when nobody is in the room", () -> order(ROOM + ECO, green ? 0 : 1, id));
+                button(g, mx, my, x + 101, ry, 40, 13, "TURBO", fast, COLD, "Half as much power again until the set point, 5 minutes at most", () -> order(ROOM + TURBO, fast ? 0 : 1, id));
+            }
+            button(g, mx, my, x + 143, y + 93, 35, 13, "NAME", false, INK, "Name this room. Empty: its number again.", () -> name(id, r.getStringOr("label", ""), x + 30, y + 40));
             int ty = y + 111;
             g.fill(x + 5, ty - 2, x + 178, ty - 1, LINEC);
             double heat = f(r, "heat"), cool = f(r, "cool"), warm = f(r, "warm"), max = Math.max(6, Math.max(heat, Math.max(cool, warm)));
@@ -587,6 +636,7 @@ public final class UraniumClimateClient {
             small(g, "Heat", x + 6, ty + 2, INK);
             bar(g, x + 40, ty + 1, 92, 7, heat / max, HOT);
             small(g, n1(heat) + " kW", x + 137, ty + 2, HOT);
+            zones.add(new Zone(x + 5, ty, 173, 9, null, "Storage " + n1(f(r, "skw")) + " kW, compute racks " + n1(f(r, "rkw")) + " kW,\nfurnaces, fires, lava and large machines " + n1(f(r, "bkw")) + " kW"));
             small(g, heating ? "Heating" : "Cooling", x + 6, ty + 12, INK);
             bar(g, x + 40, ty + 11, 92, 7, cool / max, heating ? HOT : COLD);
             small(g, n1(cool) + " kW", x + 137, ty + 12, heating ? HOT : COLD);

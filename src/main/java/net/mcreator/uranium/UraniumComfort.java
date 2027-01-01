@@ -84,9 +84,9 @@ public final class UraniumComfort {
         @Override public Type<Look> type() { return TYPE; }
     }
     /** cap 0 : pas d'energie. bare : sa coque n'est pas finie. */
-    public record Seen(BlockPos at, long fe, long cap, boolean bare, List<ItemStack> items) implements CustomPacketPayload {
+    public record Seen(BlockPos at, long fe, long cap, boolean bare, List<ItemStack> items, String info) implements CustomPacketPayload {
         public static final Type<Seen> TYPE = new Type<>(UraniumReactor.id("comfort_seen"));
-        public static final StreamCodec<RegistryFriendlyByteBuf, Seen> CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, Seen::at, ByteBufCodecs.VAR_LONG, Seen::fe, ByteBufCodecs.VAR_LONG, Seen::cap, ByteBufCodecs.BOOL, Seen::bare, ItemStack.OPTIONAL_LIST_STREAM_CODEC, Seen::items, Seen::new);
+        public static final StreamCodec<RegistryFriendlyByteBuf, Seen> CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, Seen::at, ByteBufCodecs.VAR_LONG, Seen::fe, ByteBufCodecs.VAR_LONG, Seen::cap, ByteBufCodecs.BOOL, Seen::bare, ItemStack.OPTIONAL_LIST_STREAM_CODEC, Seen::items, ByteBufCodecs.STRING_UTF8, Seen::info, Seen::new);
         @Override public Type<Seen> type() { return TYPE; }
     }
 
@@ -178,7 +178,7 @@ public final class UraniumComfort {
         List<ItemStack> items = new ArrayList<>();
         if (be instanceof Container box && !(be instanceof BaseContainerBlockEntity x && !x.canOpen(p))) for (int i = 0; i < Math.min(9, box.getContainerSize()); i++) items.add(box.getItem(i).copy());
         CompoundTag t = be.getPersistentData();
-        PacketDistributor.sendToPlayer(p, new Seen(at, h == null ? 0 : h.getAmountAsLong(), h == null ? 0 : h.getCapacityAsLong(), !t.getBooleanOr("mbFormed", false) && t.getBooleanOr("mbNew", false), items));
+        PacketDistributor.sendToPlayer(p, new Seen(at, h == null ? 0 : h.getAmountAsLong(), h == null ? 0 : h.getCapacityAsLong(), !t.getBooleanOr("mbFormed", false) && t.getBooleanOr("mbNew", false), items, UraniumClimate.brief(l, at)));
     }
 
     // ================================================================== client
@@ -280,7 +280,8 @@ public final class UraniumComfort {
                 done = now * 100 / max;
             }
             List<ItemStack> full = items.stream().filter(s -> !s.isEmpty()).toList();
-            if (p == null && seen.cap == 0 && full.isEmpty()) return;
+            if (p == null && !seen.info.isEmpty()) { line = seen.info; lamp = 0xFFB6C0CA; }
+            if (p == null && seen.cap == 0 && full.isEmpty() && line == null) return;
             String fe = seen.cap == 0 ? null : UraniumPower.amount(seen.fe) + " / " + UraniumPower.amount(seen.cap) + " FE";
             String state = line == null ? null : line + (done > 0 ? "  " + done + "%" : "");
             int w = Math.max(90, Math.max(m.font.width(name), Math.max(state == null ? 0 : m.font.width(state) + 8, Math.max(fe == null ? 0 : m.font.width(fe), full.size() * 18 - 2))) + 12);

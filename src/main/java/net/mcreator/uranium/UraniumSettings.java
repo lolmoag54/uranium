@@ -12,7 +12,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -85,8 +84,7 @@ enum UraniumSettings {
             addRenderableWidget(Button.builder(effects(), b -> { var q = UraniumVfx.Client.Quality.values(); UraniumVfx.Client.quality(q[(UraniumVfx.Client.quality().ordinal() + 1) % q.length]); b.setMessage(effects()); })
                     .bounds(x, y, 80, 18).tooltip(Tooltip.create(Component.literal("How many particles the weapons, the bosses and the machines make."))).build(UraniumReactorClient.Steel::new));
             y += ROW + 6;
-            addRenderableWidget(Button.builder(Component.literal("Keys"), b -> minecraft.setScreen(new KeyBindsScreen(this, minecraft.options))).bounds(width / 2 - 104, y, 100, 20).build(UraniumReactorClient.Steel::new));
-            addRenderableWidget(Button.builder(Component.literal("Done"), b -> onClose()).bounds(width / 2 + 4, y, 100, 20).build(UraniumReactorClient.Steel::new));
+            addRenderableWidget(Button.builder(Component.literal("Done"), b -> onClose()).bounds(width / 2 - 50, y, 100, 20).build(UraniumReactorClient.Steel::new));
         }
 
         private static Component effects() { return Component.literal(UraniumVfx.Client.quality().label); }
