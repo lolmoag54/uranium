@@ -911,7 +911,7 @@ public final class UraniumKaiju {
                         r.get("tail2").yRot = -2 * sway + 0.22f * Mth.sin(s.ageInTicks * 0.05f - 0.9f);
                         r.get("tail1").xRot = 0.3f * cast + 0.2f * rear;
                     }
-                    case MYCODON -> { // debout, lourd ; les bras pendent et balaient
+                    case MYCODON -> { // voute, lourd ; les bras pendent et balaient
                         for (int i = 0; i < 2; i++) {
                             String n = i == 0 ? "r" : "l";
                             float q = s.ph + i * Mth.PI, side = i == 0 ? 1 : -1, swing = 0.4f * a * Mth.cos(q), lift = 0.55f * a * Math.max(0, Mth.sin(q));
@@ -929,6 +929,11 @@ public final class UraniumKaiju {
                         r.get("neck").xRot = 0.05f * idle + 0.25f * daze - 0.15f * cast;
                         head.xRot = 0.1f * bite - 0.15f * cast;
                         r.get("tail1").yRot = 0.12f * Mth.sin(s.ageInTicks * 0.04f) + 0.1f * a * Mth.sin(s.ph);
+                        ModelPart heart = r.get("heart"), crown = r.get("crown");
+                        float beat = 1 + 0.07f * Mth.sin(s.ageInTicks * (power ? 0.5f : 0.16f)) * (1 - fall), puff = 1 + 0.02f * idle + 0.1f * cast;
+                        heart.xScale = heart.yScale = heart.zScale = beat;
+                        crown.xRot = 0.03f * idle + 0.05f * a * Mth.sin(s.ph * 2);
+                        crown.xScale = crown.zScale = puff; // les chapeaux gonflent quand il crache ses spores
                         if (power) { // accroupi, bras plantes dans le sol, puis il se deploie
                             float root = keys(s.t, 0, 0, 14, 1, Kaiju.BLOOM - 6, 1, Kaiju.BLOOM, -0.3f, 112, 0);
                             body.y += 9 * Math.max(0, root);
@@ -939,6 +944,7 @@ public final class UraniumKaiju {
                                 r.get("shin_" + n).xRot += 0.6f * Math.max(0, root);
                             }
                             head.xRot += 0.3f * root;
+                            crown.xScale = crown.yScale = crown.zScale = puff + 0.12f * root;
                         }
                     }
                 }

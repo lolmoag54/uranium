@@ -8,12 +8,17 @@ const PREVIEW = process.argv[2] === 'apercu' ? process.argv[3] : null;
 const hide = (a, b, s, q = 9) => (x, y, k) => { const [e, id] = cells(x / q, y / q, s); let c = mix(hex(a), hex(b), Math.floor(id * 4) / 3); c = mul(c, (e < .1 ? .55 : e > .5 ? 1.12 : 1) * (.94 + .12 * h2(x, y, s + 1))); return k === 3 ? mul(c, 1.12) : c; };
 const rock = (a, b, s) => (x, y, k) => { const n = fbm(x / 11, y / 17, s); return mul(mix(hex(a), hex(b), Math.floor(n * 5) / 4), (h2(x >> 1, y >> 1, s + 2) > .93 ? .7 : 1) * (k === 3 ? 1.25 : 1) * (.93 + .14 * h2(x, y, s + 3))); };
 const horn = (a, b, s) => (x, y, k) => mul(mix(hex(a), hex(b), Math.floor(fbm(x / 26, y / 4, s) * 5) / 4), (k === 3 ? 1.12 : 1) * (.95 + .1 * h2(x, y, s + 1)));
+// vegetal : ecorce fendue dans la longueur, mousse en brins, peau lisse tachetee
+const bark = (a, b, s) => (x, y, k) => { const n = fbm(x / 5, y / 30, s), r = Math.abs(n * 6 % 1 - .5); return mul(mix(hex(a), hex(b), Math.floor(n * 5) / 4), (r < .09 ? .5 : 1) * (k === 3 ? 1.2 : 1) * (.92 + .14 * h2(x, y, s + 1))); };
+const moss = (a, b, s) => (x, y, k) => mul(mix(hex(a), hex(b), Math.floor((fbm(x / 9, y / 12, s) * .6 + h2(x >> 1, y >> 2, s + 1) * .4) * 5) / 4), (k === 3 ? 1.1 : 1) * (.93 + .12 * h2(x, y, s + 2)));
+const skin = (a, b, s) => (x, y, k) => mul(mix(hex(a), hex(b), Math.floor(fbm(x / 20, y / 20, s) * 6) / 5), (h2(x >> 2, y >> 2, s + 1) > .95 ? 1.18 : 1) * (k === 3 ? 1.12 : 1) * (.96 + .07 * h2(x, y, s + 2)));
 const SKIN = {
   testudon: { paint: rock('#3b3f47', '#5a5d63', 301), paintd: hide('#4b3a34', '#6b5146', 302), dark: rock('#1d1e22', '#33343a', 303), canvas: horn('#8d7a5f', '#bba98a', 304) },
   ardevor: { paint: hide('#8b93a0', '#b7bec7', 311, 6), paintd: hide('#4a5262', '#69728a', 312, 6), dark: horn('#22252d', '#3c414d', 313), canvas: horn('#c9c2b0', '#e8e3d6', 314) },
   pagurok: { paint: hide('#a2492c', '#c96f3c', 321, 11), paintd: hide('#6d2c22', '#8f4230', 322, 11), dark: horn('#241c1e', '#43302e', 323), canvas: rock('#8f8f86', '#b9b8ac', 324) },
   voltigar: { paint: hide('#26343f', '#3f5666', 331, 7), paintd: hide('#b5562a', '#dd8440', 332, 8), dark: rock('#16191f', '#2d323b', 333), canvas: horn('#c6c1b4', '#efe9dc', 334) },
-  mycodon: { paint: horn('#4a4a33', '#76734d', 341), paintd: horn('#33351f', '#55562f', 342), dark: hide('#5d2f22', '#84432c', 343, 9), canvas: horn('#b7a888', '#ded2b4', 344) } };
+  // ecorce, mousse (deux tons), chapeau (flanc, sommet, bourrelet), griffes, pieds et dents, plaie
+  mycodon: { paint: bark('#2a211d', '#54402f', 341), paintd: moss('#2b331b', '#4f5c2a', 342), grate: moss('#47502a', '#7d7f40', 345), dark: skin('#701a18', '#a8341c', 343), brass: skin('#3f1014', '#6e1a18', 346), rust: skin('#b8743a', '#dca860', 347), canvas: horn('#a8987a', '#dccfae', 344), bone: skin('#cdbf9c', '#eee4c8', 348), cloth: skin('#1a0d0c', '#3a1712', 349) } };
 
 const bySize = l => { const S = new Map(); for (const { v, g } of l) { const b = S.get(g) || S.set(g, [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]).get(g); for (const q of v) for (let i = 0; i < 3; i++) { b[i] = Math.min(b[i], q[i]); b[i + 3] = Math.max(b[i + 3], q[i]); } }
   const D = new Map([...S].map(([g, b]) => [g, Math.hypot(b[3] - b[0], b[4] - b[1], b[5] - b[2])])); return l.map((f, i) => [f, i]).sort(([a, i], [b, j]) => D.get(b.g) - D.get(a.g) || a.g - b.g || i - j).map(x => x[0]); };

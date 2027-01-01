@@ -8,7 +8,7 @@ const ap = (m, [x, y, z]) => [0, 1, 2].map(i => m[i * 4] * x + m[i * 4 + 1] * y 
 /** quads : { v: 4 points (y vers le haut), uv: [u0, v0, u1, v1] en pixels, tex } ; uvs : une paire par coin, a la place de uv ; coins dans l'ordre haut-gauche, haut-droite, bas-droite, bas-gauche. */
 function render(quads, { w = 300, h = 300, yaw = 35, pitch = 22, roll = 0, bg = [62, 62, 68], pad = 12 } = {}) {
   const cam = mulM(rot('z', roll), mulM(rot('x', pitch), rot('y', yaw))), pts = quads.map(q => q.v.map(p => ap(cam, p))), all = pts.flat();
-  const lo = [0, 1].map(i => Math.min(...all.map(p => p[i]))), hi = [0, 1].map(i => Math.max(...all.map(p => p[i]))), k = Math.min((w - pad * 2) / (hi[0] - lo[0]), (h - pad * 2) / (hi[1] - lo[1]));
+  const lo = [0, 1].map(i => all.reduce((m, p) => Math.min(m, p[i]), 1e9)), hi = [0, 1].map(i => all.reduce((m, p) => Math.max(m, p[i]), -1e9)), k = Math.min((w - pad * 2) / (hi[0] - lo[0]), (h - pad * 2) / (hi[1] - lo[1]));
   const X = p => (p[0] - (lo[0] + hi[0]) / 2) * k + w / 2, Y = p => h / 2 - (p[1] - (lo[1] + hi[1]) / 2) * k, im = new Img(w, h), zb = new Float32Array(w * h).fill(-1e9);
   for (let i = 0; i < w * h; i++) im.d.set(bg ? [...bg, 255] : [0, 0, 0, 0], i * 4);
   quads.forEach((q, n) => {
