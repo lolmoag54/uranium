@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "TIT",
+    "ICI",
+    "TST"
+  ],
+  "key": {
+    "T": "minecraft:leather",
+    "I": "uranium:insulateduranium",
+    "C": "minecraft:chest",
+    "S": "uranium:capacitor"
+  },
+  "result": {
+    "id": "uranium:uranium_backpack",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/tool_mining_hammer",
+  "textures": {
+    "layer0": "uranium:item/uranium_mining_hammer"
+  }
+}

@@ -308,7 +308,7 @@ public final class UraniumNuclear {
 
         static void hud(GuiGraphicsExtractor g, DeltaTracker dt) {
             Minecraft mc = Minecraft.getInstance();
-            if (mc.level == null || mc.player == null || mc.options.hideGui || mc.screen != null || (flags & 1) == 0 || mc.getDebugOverlay().showDebugScreen()) return;
+            if (mc.level == null || mc.player == null || mc.options.hideGui || mc.screen != null || (flags & 1) == 0 || !UraniumSettings.DOSIMETER.on() || mc.getDebugOverlay().showDebugScreen()) return;
             Font f = mc.font;
             int x = 6, y = 6, w = 92;
             int col = rate <= 0.001 ? 0xFF7CE08A : rate < 1 ? 0xFFE8D860 : rate < 3 ? 0xFFFFA030 : 0xFFFF4A3A;

@@ -78,6 +78,25 @@ public final class UraniumMachineScreens {
         Kind kind() { Kind k = Kind.of(block); return k != null && k.work() ? k : null; }
         List<Rec> list() { return RECS.computeIfAbsent(block, b -> { List<Rec> l = new ArrayList<>(); for (String r : recipes) l.add(Rec.of(r)); return l; }); }
     }
+    /** Ce que fait une machine, ou ce qui l'arrete. Sert a son ecran et au panneau de ce qu'on regarde (UraniumComfort). */
+    record Status(String text, int lamp) {}
+    static Status why(Spec p, List<ItemStack> in, List<ItemStack> out, boolean run, boolean bare, long fe, int water, int heat) {
+        if (bare) return new Status("Shell not complete", BAD);
+        if (run) return new Status(p.verb, GOOD);
+        if (in.stream().allMatch(ItemStack::isEmpty)) return new Status("Empty", DIM);
+        Rec r = null;
+        for (Rec q : p.list()) { boolean fit = q.in.size() <= in.size(); for (int i = 0; fit && i < q.in.size(); i++) fit = in.get(i).is(q.in.get(i).getItem()); if (fit) { r = q; break; } }
+        if (r == null) return new Status(p.list().stream().anyMatch(q -> q.in.size() > 1) ? "Something is missing" : "Wrong item", WARN);
+        if (p.fe > 0 && fe < p.fe) return new Status("No power", BAD);
+        if (water == 0) return new Status("No water", BAD);
+        if (heat >= 0 && heat < 10) return new Status("Too cold", WARN);
+        if (p.art == Art.BEAM) return new Status("No running reactor", WARN);
+        for (int i = 0; i < r.out.size() && i < out.size(); i++) { ItemStack o = out.get(i); if (!o.isEmpty() && (!o.is(r.out.get(i).getItem()) || o.getCount() + r.out.get(i).getCount() > o.getMaxStackSize())) return new Status("Output full", WARN); }
+        return new Status("Starting", WARN);
+    }
+    /** La machine que ce bloc est, ou null. */
+    static Spec spec(String block) { for (Spec s : SPECS.values()) if (s.block.equals(block)) return s; return null; }
+
     private static final Map<String, List<Rec>> RECS = new HashMap<>();
     private static final Map<String, Spec> SPECS = new HashMap<>();
     private static void add(String screen, Spec s) { SPECS.put(screen + "guiscreen", s); }
@@ -605,23 +624,13 @@ public final class UraniumMachineScreens {
             if (p.fe > 0) g.add(new Gauge("FE", fe / (double) cap, 0xFFFF4B4B, fe(fe) + " / " + fe(cap) + " FE\nUses " + fe(p.fe / (double) p.period * speed) + " FE per tick" + (formed ? "\nAny port of the shell feeds it." : "")));
             if (heat >= 0) g.add(new Gauge("°C", heat / 20.0, HOT, "Heat: " + heat * 5 + "%\nToo cold, it stops."));
             if (water >= 0) g.add(new Gauge("H2O", water / 20.0, COLD, "Water: " + fe(water * 200) + " / 4 000 mB\nPipes, a water pump or buckets."));
-            Rec r = current();
-            boolean any = !input().isEmpty();
-            String w; int lamp;
-            if (shell && !formed && t.getBooleanOr("mbNew", false)) { w = "Shell not complete"; lamp = BAD; }
-            else if (run) { w = p.verb; lamp = GOOD; }
-            else if (!any) { w = "Empty"; lamp = DIM; }
-            else if (r == null) { w = p.list().stream().anyMatch(q -> q.in.size() > 1) ? "Something is missing" : "Wrong item"; lamp = WARN; }
-            else if (p.fe > 0 && fe < p.fe) { w = "No power"; lamp = BAD; }
-            else if (water == 0) { w = "No water"; lamp = BAD; }
-            else if (heat >= 0 && heat < 10) { w = "Too cold"; lamp = WARN; }
-            else if (p.art == Art.BEAM) { w = "No running reactor"; lamp = WARN; }
-            else { w = full(r) ? "Output full" : "Starting"; lamp = WARN; }
+            Status why = why(p, ins.stream().map(Slot::getItem).toList(), outs.stream().map(Slot::getItem).toList(), run, shell && !formed && t.getBooleanOr("mbNew", false), fe, water, heat);
+            String w = why.text;
+            int lamp = why.lamp;
             String foot = !shell ? p.hint : formed ? nice ? "Shell complete. Comfortable room: it works even faster." : "Shell complete. In a room between 18 and 26 °C it works even faster." : t.getBooleanOr("mbNew", false) ? "Build its shell first: use the machine to see the plan." : "Works alone. Inside its shell it is twice as fast.";
             double seconds = now > 0 ? (max - now) * p.period / speed / 20.0 / p.gain() : 0;
             return new State(p.title, p.color, now / (double) max, run, w, lamp, g, foot, seconds, speed > 1 ? "speed x" + (speed == 2 ? "2" : "2.5") : "");
         }
-        private boolean full(Rec r) { for (int i = 0; i < r.out.size() && i < outs.size(); i++) { ItemStack o = outs.get(i).getItem(); if (!o.isEmpty() && (!o.is(r.out.get(i).getItem()) || o.getCount() + r.out.get(i).getCount() > o.getMaxStackSize())) return true; } return false; }
 
         @Override
         void tail(GuiGraphicsExtractor g, int x, int y, int w) {

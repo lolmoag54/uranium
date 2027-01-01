@@ -952,7 +952,7 @@ public final class UraniumVehicles {
             while (HORN.consumeClick()) if (v != null) ClientPacketDistributor.sendToServer(new Act(Act.HORN));
             while (LIGHTS.consumeClick()) if (v != null) ClientPacketDistributor.sendToServer(new Act(Act.LIGHTS));
             if (m.level != null && m.level.getGameTime() % 4 == 0) beams(m);
-            boolean gunner = v != null && v.gunner() == m.player, down = gunner && m.screen == null && m.options.keyAttack.isDown();
+            boolean gunner = v != null && v.gunner() == m.player, down = gunner && m.screen == null && (UraniumKeys.FIRE.isUnbound() ? m.options.keyAttack : UraniumKeys.FIRE).isDown();
             if (down != firing) { firing = down; if (v != null) ClientPacketDistributor.sendToServer(new Act(down ? Act.FIRE : Act.CEASE)); }
             target = v != null && m.player.tickCount % 4 == 0 ? aimed(m, v) : v == null ? null : target;
         }

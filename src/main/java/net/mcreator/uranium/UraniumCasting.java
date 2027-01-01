@@ -128,6 +128,9 @@ public final class UraniumCasting {
     static final Map<String, Integer> ARMS = Map.ofEntries(Map.entry("dagger", 1), Map.entry("parrying_dagger", 2), Map.entry("longsword", 2), Map.entry("greatsword", 4), Map.entry("katana", 2), Map.entry("rapier", 4),
             Map.entry("saber", 2), Map.entry("battleaxe", 5), Map.entry("war_axe", 3), Map.entry("warhammer", 6), Map.entry("mace", 4), Map.entry("halberd", 4), Map.entry("glaive", 2), Map.entry("pike", 1), Map.entry("lance", 2),
             Map.entry("quarterstaff", 1), Map.entry("scythe", 3), Map.entry("javelin", 1), Map.entry("throwing_knife", 1), Map.entry("tomahawk", 1), Map.entry("cestus", 3), Map.entry("shield", 1), Map.entry("tower_shield", 8));
+    /** Marteau de mine (UraniumGear) : tous les metaux en ont un, le prix monte avec la taille du trou. */
+    static final String HAMMER = "mining_hammer";
+    static final Map<String, Integer> HAMMERS = Map.of("steel", 6, "lead", 6, "bismuth", 6, "thorium", 8, "uranium", 10, "radium", 14, "polonium", 16, "plutonium", 24);
     static final List<String> TOOL_METALS = List.of("uranium", "radium", "polonium", "plutonium");
     private static final EquipmentSlot[] SLOTS = {EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD};
 
@@ -137,6 +140,7 @@ public final class UraniumCasting {
         List<String> l = new ArrayList<>(UraniumArsenal.TYPES.keySet());
         l.addAll(UraniumArsenal.GUARDS.keySet());
         if (TOOL_METALS.contains(metal)) l.addAll(TOOLS.keySet());
+        l.add(HAMMER);
         return l;
     }
     private static String shape(CompoundTag d, String metal) { List<String> l = shapes(metal); return l.get(Math.floorMod(d.getIntOr("shape", 0), l.size())); }
@@ -147,7 +151,7 @@ public final class UraniumCasting {
     }
     static String product(String metal, String shape) { return metal.equals("ordnance") ? shape : metal + "_" + shape; }
     /** Lingots pour un moule. */
-    static int cost(String shape) { return TOOLS.getOrDefault(shape, ARMS.getOrDefault(shape, 2)); }
+    static int cost(String metal, String shape) { return shape.equals(HAMMER) ? HAMMERS.getOrDefault(metal, 6) : TOOLS.getOrDefault(shape, ARMS.getOrDefault(shape, 2)); }
     /** Objets sortis d'une seule coulee : les armes de jet viennent par lots. */
     static int count(String shape) { return shape.equals("throwing_knife") ? 4 : shape.equals("javelin") ? 2 : 1; }
 
@@ -254,7 +258,7 @@ public final class UraniumCasting {
     /** Armure coulee par la cabine. L'uranium isole donne la combinaison isolee. */
     static String armor(String metal, int i) { return (metal.equals("uranium") ? "enriched_uranium_armor" : metal) + "_armor_" + PARTS[i]; }
 
-    private static void price(CompoundTag d) { d.putInt("cost", cost(shape(d, d.getStringOr("metal", "")))); }
+    private static void price(CompoundTag d) { d.putInt("cost", cost(d.getStringOr("metal", ""), shape(d, d.getStringOr("metal", "")))); }
 
     // ================================================================== deroule
     private static void sync(ServerLevel l, BlockPos q) {

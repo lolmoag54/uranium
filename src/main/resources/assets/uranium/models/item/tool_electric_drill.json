@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/tool_drill",
+  "textures": {
+    "layer0": "uranium:item/electric_drill"
+  }
+}

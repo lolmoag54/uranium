@@ -2916,7 +2916,7 @@ public final class UraniumStorage {
                 for (int i = 0; i < Math.min(8, ls.size()); i++) g.text(font, ls.get(i), x, 166 + i * 9, s.msgCol(), false);
             } else {
                 List<net.minecraft.util.FormattedCharSequence> ls = font.split(Component.literal(onlyFluids ? "Full bucket: click the list to pour it. Empty bucket: click a liquid. By itself: an import bus facing a liquid." :
-                        "Click an item to take it, or to craft with it. Alt+click: its recipe. Ctrl+click an orange item: autocraft. Water, lava...: press Fluids."), W - RP - 12);
+                        "Click an item to take it, or to craft with it. " + UraniumKeys.S_GRID.shown() + " + click: its recipe. " + UraniumKeys.S_CRAFT.shown() + " + click an orange item: autocraft. Water, lava...: press Fluids."), W - RP - 12);
                 for (int i = 0; i < Math.min(8, ls.size()); i++) g.text(font, ls.get(i), x, 166 + i * 9, Ui.DIM, false);
             }
         }
@@ -2936,8 +2936,8 @@ public final class UraniumStorage {
                     tip.addAll(getTooltipFromContainerItem(e.stack()));
                     tip.add(Component.literal(String.format(Locale.ROOT, "Stored: %,d", e.count())).withStyle(ChatFormatting.GRAY));
                     if (e.count() > 0) tip.add(Component.literal("Left: a stack  Right: half  Shift: to inventory").withStyle(ChatFormatting.DARK_GRAY));
-                    if (e.craft()) tip.add(Component.literal((e.count() == 0 ? "Click" : "Ctrl+click") + ": autocraft " + craftAmount()).withStyle(ChatFormatting.GOLD));
-                    if (e.recipe() || e.craft()) tip.add(Component.literal((e.count() == 0 && !e.craft() ? "Click" : "Alt+click") + ": put its recipe in the crafting grid").withStyle(ChatFormatting.AQUA));
+                    if (e.craft()) tip.add(Component.literal((e.count() == 0 ? "Click" : UraniumKeys.S_CRAFT.shown() + " + click") + ": autocraft " + craftAmount()).withStyle(ChatFormatting.GOLD));
+                    if (e.recipe() || e.craft()) tip.add(Component.literal((e.count() == 0 && !e.craft() ? "Click" : UraniumKeys.S_GRID.shown() + " + click") + ": put its recipe in the crafting grid").withStyle(ChatFormatting.AQUA));
                 }
                 g.setTooltipForNextFrame(font, tip, Optional.empty(), e.stack(), mx, my);
             }
@@ -2963,9 +2963,9 @@ public final class UraniumStorage {
                     Entry e = view.get(idx);
                     boolean empty = menu.getCarried().isEmpty();
                     if (e.fluid() != null) send(TerminalAction.CLICK_FLUID, ItemStack.EMPTY, e.fluid(), ev.button(), false);
-                    else if (empty && (e.recipe() || e.craft()) && (ev.hasAltDown() || (e.count() == 0 && !e.craft())))
+                    else if (empty && (e.recipe() || e.craft()) && (UraniumKeys.held(UraniumKeys.S_GRID) || (e.count() == 0 && !e.craft())))
                         send(TerminalAction.FILL_GRID, e.stack(), "", 0, false);
-                    else if (empty && e.craft() && (e.count() == 0 || ev.button() == 2 || ev.hasControlDown()))
+                    else if (empty && e.craft() && (e.count() == 0 || ev.button() == 2 || UraniumKeys.held(UraniumKeys.S_CRAFT)))
                         send(TerminalAction.CRAFT, e.stack(), "", craftAmount(), false);
                     else if (e.count() > 0 || !empty) send(TerminalAction.CLICK_ITEM, e.stack(), "", ev.button(), ev.hasShiftDown());
                 } else send(TerminalAction.INSERT, ItemStack.EMPTY, "", ev.button(), false);

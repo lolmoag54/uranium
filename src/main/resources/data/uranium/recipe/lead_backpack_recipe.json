@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "TIT",
+    "ICI",
+    "TST"
+  ],
+  "key": {
+    "T": "minecraft:leather",
+    "I": "uranium:lingotdeplomb",
+    "C": "minecraft:chest",
+    "S": "uranium:lead_plate"
+  },
+  "result": {
+    "id": "uranium:lead_backpack",
+    "count": 1
+  }
+}

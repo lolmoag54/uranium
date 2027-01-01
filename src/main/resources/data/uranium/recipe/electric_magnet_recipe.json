@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "O O",
+    "PBP",
+    "PRP"
+  ],
+  "key": {
+    "O": "uranium:copper_coil",
+    "P": "uranium:steel_plate",
+    "B": "uranium:capacitor",
+    "R": "uranium:circuit_board"
+  },
+  "result": {
+    "id": "uranium:electric_magnet",
+    "count": 1
+  }
+}

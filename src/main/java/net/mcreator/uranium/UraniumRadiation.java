@@ -109,6 +109,7 @@ public final class UraniumRadiation {
             ItemStack st = inv.getItem(i);
             String p = modPath(st);
             if (p == null) continue;
+            r += UraniumGear.leak(st);
             Double w = SOURCES.get(p);
             if (w != null) r += w * Math.sqrt(st.getCount());
         }

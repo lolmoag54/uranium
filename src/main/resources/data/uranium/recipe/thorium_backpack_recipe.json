@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "TIT",
+    "ICI",
+    "TST"
+  ],
+  "key": {
+    "T": "minecraft:leather",
+    "I": "uranium:thoriumingot",
+    "C": "minecraft:chest",
+    "S": "minecraft:blast_furnace"
+  },
+  "result": {
+    "id": "uranium:thorium_backpack",
+    "count": 1
+  }
+}

@@ -128,7 +128,7 @@ public final class UraniumSecurityClient {
 
         @Override
         public boolean keyPressed(KeyEvent e) {
-            if (e.key() == GLFW.GLFW_KEY_LEFT || e.key() == GLFW.GLFW_KEY_RIGHT) { turn(e.key() == GLFW.GLFW_KEY_LEFT ? -1 : 1); return true; }
+            if (UraniumKeys.M_LEFT.hit(e) || UraniumKeys.M_RIGHT.hit(e)) { turn(UraniumKeys.M_LEFT.hit(e) ? -1 : 1); return true; }
             return super.keyPressed(e);
         }
 

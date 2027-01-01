@@ -2014,6 +2014,8 @@ public final class UraniumColossus {
             while (UraniumKeys.ULTIMATE.consumeClick()) send(Act.ULTIMATE);
             while (UraniumKeys.GUARD.consumeClick()) send(Act.GUARD);
             while (UraniumKeys.BLADES.consumeClick()) send(Act.BLADES);
+            while (UraniumKeys.PUNCH_LEFT.consumeClick()) send(Act.LEFT);
+            while (UraniumKeys.PUNCH_RIGHT.consumeClick()) send(Act.RIGHT);
             while (UraniumKeys.LIGHTS.consumeClick()) send(Act.LIGHT);
             while (UraniumKeys.HORN.consumeClick()) send(Act.HORN);
         }
@@ -2022,8 +2024,8 @@ public final class UraniumColossus {
         @SubscribeEvent
         public static void click(InputEvent.InteractionKeyMappingTriggered e) {
             if (mine() == null) return;
-            if (e.isAttack()) send(Act.LEFT);
-            else if (e.isUseItem() && e.getHand() == InteractionHand.MAIN_HAND) send(Act.RIGHT);
+            if (e.isAttack()) { if (UraniumKeys.PUNCH_LEFT.isUnbound()) send(Act.LEFT); }
+            else if (e.isUseItem() && e.getHand() == InteractionHand.MAIN_HAND && UraniumKeys.PUNCH_RIGHT.isUnbound()) send(Act.RIGHT);
             e.setSwingHand(false);
             e.setCanceled(true);
         }
@@ -2124,7 +2126,8 @@ public final class UraniumColossus {
             g.text(m.font, right ? "RIGHT HEMISPHERE" : "LEFT HEMISPHERE", x + 6, y + 4, color, true);
             g.text(m.font, m.font.plainSubstrByWidth(e == null ? "No pilot" : e.getName().getString(), 108), x + 6, y + 15, 0xFFFFFFFF, true);
             if (!me) return;
-            var key = right ? m.options.keyUse : m.options.keyAttack;
+            var own = right ? UraniumKeys.PUNCH_RIGHT : UraniumKeys.PUNCH_LEFT;
+            var key = !own.isUnbound() ? own : right ? m.options.keyUse : m.options.keyAttack;
             g.text(m.font, m.font.plainSubstrByWidth("[" + key.getTranslatedKeyMessage().getString() + "] Punch", 108), x + 6, y + 25, GREY, true);
             if (v.tier(0) > 0) g.text(m.font, "[" + UraniumKeys.SHELL.shown() + "] Gun " + (v.gunReady(right) ? "ready" : "charging"), x + 6, y + 35, v.gunReady(right) ? opaque(COLORS[v.tier(0)]) : GREY, true);
         }

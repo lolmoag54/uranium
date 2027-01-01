@@ -245,7 +245,7 @@ public final class UraniumTechTree {
             // Autocraft (2026-12-17)
             bonus("st_pattern", "blank_pattern", "Crafting patterns", "Blank patterns hold one crafting recipe once encoded.", 13, 6, MATIERE, SYS_RADIUM, "st_terminal");
             bonus("st_encoder", "pattern_encoder", "Pattern encoder", "Ghost 3x3 grid: press Encode to write the recipe on a blank pattern.", 14, 6, MACHINE, SYS_RADIUM, "st_pattern");
-            bonus("st_assembler", "crafting_assembler", "Crafting assembler", "Holds 9 patterns. Ctrl+click a craftable item in the terminal to autocraft it (sub-crafts included). Structure: 2 wide, 2 high, 1 deep.", 14, 7, MACHINE, SYS_RADIUM, "st_pattern");
+            bonus("st_assembler", "crafting_assembler", "Crafting assembler", "Holds 9 patterns. Hold {craft} and click a craftable item in the terminal to autocraft it (sub-crafts included). Structure: 2 wide, 2 high, 1 deep.", 14, 7, MACHINE, SYS_RADIUM, "st_pattern");
 
             // Climatisation des salles informatiques (2026-12-23, moteur : UraniumClimate) : branche bonus sous le reseau de stockage.
             bonus("cl_outdoor", "climate_outdoor_unit", "Outdoor condensing unit", "Compressor, condenser and fans of an R32 circuit. Place it outside and feed it FE: it powers the whole circuit.", 10, 8, MACHINE, SYS_RADIUM, "st_controller");
@@ -909,6 +909,25 @@ public final class UraniumTechTree {
             bonus("sec_vault", "armored_door", "Armored door", "Deaf to redstone: only the badge, face and code readers of its owner, within 4 blocks, open it.", 3, 65, MACHINE, SYS_RADIUM, "sec_wall", "sec_reader");
             // Kaijus (tools/atelier/kaijus.js, moteur : UraniumKaiju)
             bonus("kj_lure", "seismic_lure", "Seismic lure", "Calls a kaiju out of the ground, 40 blocks away. One may also come by itself while you pilot a colossus. The better your colossus, the stronger the kaiju.", 2, 55, EQUIPEMENT, SYS_PLASTICS, "co_bay");
+            // sacs a dos, marteaux, aimant, foreuse (tools/atelier/equipement.js)
+            bonus("pk_lead", "lead_backpack", "Lead backpack", "18 slots. Open it from any slot with {pack}. Shielding: nothing inside irradiates you. The other packs let half of it through.", 0, 19, EQUIPEMENT, SYS_METALS, "lead");
+            bonus("mh_lead", "lead_mining_hammer", "Lead mining hammer", "Digs 3 x 3. Slow, but it lasts. Cast at the weapon foundry. Press {dig} to dig one block at a time.", 0, 20, EQUIPEMENT, SYS_METALS, "lead");
+            bonus("pk_bismuth", "bismuth_backpack", "Bismuth backpack", "18 slots. Open it from any slot with {pack}. Collector: what you pick up goes inside, if there is already some of it there.", 1, 62, EQUIPEMENT, SYS_POLONIUM, "po_bismuth");
+            bonus("mh_bismuth", "bismuth_mining_hammer", "Bismuth mining hammer", "Digs 3 x 3. Brittle, but enchantments love it. Cast at the weapon foundry. Press {dig} to dig one block at a time.", 1, 63, EQUIPEMENT, SYS_POLONIUM, "po_bismuth");
+            bonus("pk_steel", "steel_backpack", "Steel backpack", "27 slots. Open it from any slot with {pack}. Restock: keeps the stacks of your hotbar full with what is inside.", 1, 19, EQUIPEMENT, SYS_METALS, "steel");
+            bonus("mh_steel", "steel_mining_hammer", "Steel mining hammer", "Digs 3 x 3. Cast at the weapon foundry. Press {dig} to dig one block at a time.", 1, 20, EQUIPEMENT, SYS_METALS, "steel");
+            bonus("pk_thorium", "thorium_backpack", "Thorium backpack", "27 slots. Open it from any slot with {pack}. Smelter: smelts the ores inside, one every two seconds, with its decay heat.", 0, 59, EQUIPEMENT, SYS_THORIUM, "th_ingot");
+            bonus("mh_thorium", "thorium_mining_hammer", "Thorium mining hammer", "Digs 3 x 3, fast. Cast at the weapon foundry. Press {dig} to dig one block at a time.", 0, 60, EQUIPEMENT, SYS_THORIUM, "th_ingot");
+            bonus("pk_uranium", "uranium_backpack", "Uranium backpack", "36 slots. Open it from any slot with {pack}. Charger: charges what is electric in your inventory: 40 FE per tick.", 0, 59, EQUIPEMENT, SYS_URANIUM, "depleted");
+            bonus("mh_uranium", "uranium_mining_hammer", "Uranium mining hammer", "Digs 3 x 3, two blocks deep. Cast at the weapon foundry. Press {dig} to dig one block at a time.", 0, 60, EQUIPEMENT, SYS_URANIUM, "depleted");
+            bonus("pk_radium", "radium_backpack", "Radium backpack", "36 slots. Open it from any slot with {pack}. Glow: you see in the dark while you carry it.", 0, 67, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
+            bonus("mh_radium", "radium_mining_hammer", "Radium mining hammer", "Digs 5 x 5. Cast at the weapon foundry. Press {dig} to dig one block at a time.", 0, 68, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
+            bonus("pk_polonium", "polonium_backpack", "Polonium backpack", "45 slots. Open it from any slot with {pack}. Compactor: presses nuggets into ingots and ingots into blocks.", 0, 62, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            bonus("mh_polonium", "polonium_mining_hammer", "Polonium mining hammer", "Digs 5 x 5, fast. Cast at the weapon foundry. Press {dig} to dig one block at a time.", 0, 63, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            bonus("pk_plutonium", "plutonium_backpack", "Plutonium backpack", "54 slots. Open it from any slot with {pack}. Vault: stays with you when you die. Fire and lava cannot burn it.", 12, 63, EQUIPEMENT, SYS_PLUTONIUM, "pu_ingot");
+            bonus("mh_plutonium", "plutonium_mining_hammer", "Plutonium mining hammer", "Digs 7 x 7. Costs 24 ingots, and takes its time. Cast at the weapon foundry. Press {dig} to dig one block at a time.", 12, 64, EQUIPEMENT, SYS_PLUTONIUM, "pu_ingot");
+            bonus("gr_magnet", "electric_magnet", "Electric magnet", "Pulls the items on the ground, 7 blocks around you. {magnet} turns it on and off. Sneak + right-click a battery to charge it.", 2, 59, EQUIPEMENT, SYS_URANIUM, "battery");
+            bonus("gr_drill", "electric_drill", "Electric drill", "Digs 3 x 3, stone and earth alike, and never wears out. 80 FE per block. Press {dig} to dig one block at a time.", 3, 59, EQUIPEMENT, SYS_URANIUM, "battery");
             // Arctos, Empusa, sismographe (tools/atelier/geants_plus.js)
             bonus("co_arctos_torso", "arctos_torso", "Arctos torso", "The assault bear: the thickest hull, two missile racks, and a dome that shelters the whole team.", 0, 58, EQUIPEMENT, SYS_PLASTICS, "co_bay");
             bonus("co_arctos_head", "arctos_head", "Arctos head", "Fitted by the gantry of the assembly bay.", 1, 58, EQUIPEMENT, SYS_PLASTICS, "co_arctos_torso");
@@ -1290,6 +1309,7 @@ public final class UraniumTechTree {
 
     static final class RecipeIndex {
         static final String[] RECIPE_FILES = {
+                "lead_backpack_recipe", "bismuth_backpack_recipe", "steel_backpack_recipe", "thorium_backpack_recipe", "uranium_backpack_recipe", "radium_backpack_recipe", "polonium_backpack_recipe", "plutonium_backpack_recipe", "electric_magnet_recipe", "electric_drill_recipe",
                 "arctos_torso_recipe", "arctos_head_recipe", "arctos_left_arm_recipe", "arctos_right_arm_recipe", "arctos_legs_recipe", "empusa_torso_recipe", "empusa_head_recipe", "empusa_left_arm_recipe", "empusa_right_arm_recipe", "empusa_legs_recipe", "seismograph_recipe",
                 "casting_booth_recipe", "weapon_foundry_recipe", "casting_liner_recipe",
                 "seismic_lure_recipe",
@@ -1388,7 +1408,7 @@ public final class UraniumTechTree {
             } catch (RuntimeException | LinkageError ignored) {}
             for (UraniumArmory.Craft c : UraniumArmory.RECIPES) addArmory(c, itemToNode);
             for (UraniumCasting.Metal m : UraniumCasting.METALS.values()) for (String s : UraniumCasting.shapes(m.id()))
-                addMade(UraniumCasting.product(m.id(), s), new Recipe("Weapon Foundry", "uranium:" + UraniumCasting.FOUNDRY, List.of(new Ing("uranium:" + m.ingot(), UraniumCasting.cost(s))), UraniumCasting.count(s), "Cast at the Weapon Foundry. Quench at the right heat."), itemToNode);
+                addMade(UraniumCasting.product(m.id(), s), new Recipe("Weapon Foundry", "uranium:" + UraniumCasting.FOUNDRY, List.of(new Ing("uranium:" + m.ingot(), UraniumCasting.cost(m.id(), s))), UraniumCasting.count(s), "Cast at the Weapon Foundry. Quench at the right heat."), itemToNode);
             for (UraniumCasting.Metal m : UraniumCasting.METALS.values()) if (m.armor()) for (int i = 0; i < 4; i++)
                 addMade(UraniumCasting.armor(m.id(), i), new Recipe("Casting Booth", "uranium:" + UraniumCasting.BOOTH, List.of(new Ing("uranium:" + m.ingot(), UraniumCasting.COST[i]), new Ing("uranium:" + UraniumCasting.LINER, 1)), 1, "Cast on your body at the Casting Booth. One liner per visit."), itemToNode);
             for (TechNode ore : TechTree.BY_ID.values()) {
@@ -5832,9 +5852,9 @@ public final class UraniumTechTree {
                     .at(1, 1, 1);
             s.step("Right side: a crafting table that works with the network. Put items from the list in the 3x3 grid and take the result. Each used ingredient is refilled from the network.")
                     .at(1, 1, 1).flow("minecraft:oak_planks", 1, 1.5f, 1.6f, 1.5f, 1.4f, 2.4f, 2.2f).flow("minecraft:stick", 1, 1.4f, 2.4f, 2.2f, 0.6f, 1.6f, 3.4f);
-            s.step("Shift-click the result to craft a whole stack in one go. Alt+click an item (or search a name and click a blue-corner item) to place its recipe with ingredients from the network. Clear puts the grid back.")
+            s.step(UraniumKeys.text("Shift-click the result to craft a whole stack in one go. Hold {grid} and click an item (or search a name and click a blue-corner item) to place its recipe with ingredients from the network. Clear puts the grid back."))
                     .at(1, 1, 1);
-            s.step("With crafting assemblers and encoded patterns, orange-corner items can be autocrafted: set the amount on the right and Ctrl+click them. Messages show in the terminal, not in the chat.")
+            s.step(UraniumKeys.text("With crafting assemblers and encoded patterns, orange-corner items can be autocrafted: set the amount on the right, hold {craft} and click them. Messages show in the terminal, not in the chat."))
                     .at(2, 2, 1).put("st_assembler", 2, 2, 1, 0.2f);
             return s;
         }
@@ -5898,7 +5918,7 @@ public final class UraniumTechTree {
                     .at(3, 1, 1).put("st_controller", 2, 1, 1).put("dc_cabinet", 1, 1, 1).put("st_assembler", 3, 1, 1, 0.2f).put("st_terminal", 2, 2, 1, 0.3f);
             s.step("Put encoded patterns in it. In the storage terminal, the items of the patterns get an orange corner, even when you have none.")
                     .at(3, 1, 1).flow("encoded_pattern", 3, 4.5f, 1.8f, 2.5f, 3.5f, 1.6f, 1.5f);
-            s.step("Set the amount on the right of the terminal and Ctrl+click (or middle-click) an orange item. Sub-crafts are planned too: a stick pattern uses the plank pattern if you only have logs.")
+            s.step(UraniumKeys.text("Set the amount on the right of the terminal, hold {craft} and click (or middle-click) an orange item. Sub-crafts are planned too: a stick pattern uses the plank pattern if you only have logs."))
                     .at(2, 2, 1).flow("minecraft:oak_log", 2, 1.5f, 1.6f, 1.5f, 3.5f, 1.6f, 1.5f).flow("minecraft:stick", 2, 3.5f, 1.6f, 1.5f, 1.5f, 1.6f, 1.5f);
             s.step("Speed: one step per assembler every half second (8 at most). Compute racks with a CPU count as assemblers and hold patterns too. Energy: 40 FE per step from the controller. If something is missing, the terminal says what and how much; nothing is lost.")
                     .at(3, 1, 1);

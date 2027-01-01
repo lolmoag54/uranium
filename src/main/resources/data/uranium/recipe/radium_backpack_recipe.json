@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "TIT",
+    "ICI",
+    "TST"
+  ],
+  "key": {
+    "T": "minecraft:leather",
+    "I": "uranium:radiumingot",
+    "C": "minecraft:chest",
+    "S": "minecraft:glowstone"
+  },
+  "result": {
+    "id": "uranium:radium_backpack",
+    "count": 1
+  }
+}
