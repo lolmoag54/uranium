@@ -154,8 +154,8 @@ public final class UraniumTechTree {
             // minerai (Overworld) / sable de monazite -> broyeur -> concentre -> cuve de lixiviation (+ reactif)
             // -> solution purifiee -> sechoir de precipitation -> oxyde ThO2 -> four metallurgique (+ charbon) -> lingot.
             // Pas d'U-233 (demande de lolmoag : inutile).
-            add("th_raw", "rawthorium", "Thorium ore", "The only ore of the mod found in the Overworld: stone from Y -16 to 80, deepslate below Y 0. Drops raw thorium.", 0, 2, MINERAI, SYS_THORIUM);
-            bonus("th_monazite", "monazitesand", "Monazite sand", "Optional source, in the Wasteland: patches inside scorched sand. Grind it like raw thorium.", 0, 4, MINERAI, SYS_THORIUM);
+            add("th_raw", "rawthorium", "Thorium ore", "Overworld ore: stone from Y -16 to 80, deepslate below Y 0. Drops raw thorium.", 0, 2, MINERAI, SYS_THORIUM);
+            bonus("th_monazite", "monazitesand", "Monazite sand", "Optional source: patches inside sand (beaches, deserts). Grind it like raw thorium.", 0, 4, MINERAI, SYS_THORIUM);
             add("th_grinder", "thoriumgrinder", "Thorium grinder", "Grinds raw thorium or monazite sand into concentrate. No energy needed.", 1, 3, MACHINE, SYS_THORIUM, "th_raw", "cp_piston", "cp_motor");
             add("th_conc", "thoriumconcentrate", "Thorium concentrate", "Ground thorium mineral, ready to be leached.", 2, 3, MATIERE, SYS_THORIUM, "th_grinder");
             add("th_reagent", "leachingreagent", "Leaching reagent", "Glass bottle + gunpowder + bone meal + coal. Dissolves the concentrate.", 2, 5, FLUIDE, SYS_THORIUM, "th_conc");
@@ -269,7 +269,7 @@ public final class UraniumTechTree {
             add("raw_deep", "rawuranium_deepslate", "Deepslate uranium ore", "Wasteland ore: deepslate, below Y 0.", 1, 8, MINERAI, SYS_URANIUM, "thorium_boss");
             add("fluorite", "fluorite_ore", "Fluorite ore", "Wasteland ore: stone, from Y 0 to 60. Drops fluoride.", 1, 10, MINERAI, SYS_URANIUM, "thorium_boss");
             add("fluorite_deep", "deepslate_fluorite_ore", "Deepslate fluorite ore", "Wasteland ore: deepslate, below Y 0.", 1, 11, MINERAI, SYS_URANIUM, "thorium_boss");
-            add("leadore", "leadore", "Lead ore", "Wasteland ore: stone, from Y -16 to 72. The easy way to get lead.", 1, 13, MINERAI, SYS_URANIUM, "thorium_boss");
+            add("leadore", "leadore", "Lead ore", "Overworld ore: stone, from Y -16 to 72. Needed for the Wasteland gate, pellets and the reactor.", 1, 0, MINERAI, SYS_METALS, "start");
             add("steel", "steel", "Steel", "Strong alloy.", 1, 3, METAL, SYS_METALS, "start");
             add("zicron_ore", "zicron_ore", "Zicron ore", "Wasteland ore: stone, from Y 0 to 56. Source of raw zirconium.", 1, 17, MINERAI, SYS_URANIUM, "thorium_boss");
             add("solar", "solarpanel", "Solar panel", "Begin renewable energy.", 1, 18, ENERGIE, SYS_URANIUM, "thorium_boss", "cp_circuit", "cp_capacitor");
@@ -300,7 +300,7 @@ public final class UraniumTechTree {
             add("processor", "prossesor", "Processor", "Electronic control component.", 3, 17, MACHINE, SYS_URANIUM, "cable", "steel", "cp_engraved");
 
             // Plomb, Zicronium & Refroidissement (rangées 13..16)
-            add("lead", "lingotdeplomb", "Lead ingot", "Thorium slowly decays into lead: smelt raw thorium from the Overworld. In the Wasteland, lead ore gives it too.", 2, 0, METAL, SYS_METALS, "start");
+            add("lead", "lingotdeplomb", "Lead ingot", "Smelted lead.", 2, 0, METAL, SYS_METALS, "leadore");
             add("nugget", "pepitedeplomb", "Lead nugget", "Small piece of lead.", 3, 0, METAL, SYS_METALS, "lead");
             add("lead_block", "blockdeplomb", "Lead block", "Compact block of lead ingots.", 3, 1, METAL, SYS_METALS, "lead");
             add("concrete", "reinforcedconcrete", "Reinforced concrete", "Reactor shielding.", 4, 13, METAL, SYS_URANIUM, "lead");
@@ -1372,7 +1372,7 @@ public final class UraniumTechTree {
             "jerrycan_recipe", "lead_badger_recipe", "mutant_skewer_recipe", "oil_generator_recipe",
             "pocket_wormhole_recipe", "rust_barge_recipe", "seared_fillet_smelting", "seared_fillet_smoking", "silent_syrup_recipe",
             "tank_shell_recipe", "uplink_pylon_recipe", "vehicle_wheel_recipe",
-            "wasteland_stew_recipe", "yellowcake_slice_recipe", "relay_mast_recipe", "relay_base_recipe", "wind_mast_recipe", "wind_rotor_recipe", "gate_frame_recipe", "wasteland_gate_recipe", "beryllium_half_recipe", "lead_ingot_smelting", "lead_ingot_blasting", "lead_from_thorium_smelting", "lead_from_thorium_blasting", "silicon_blasting", "engravingtool_recipe", "engravedsilicon_recipe", "wasteland_igniter_recipe"
+            "wasteland_stew_recipe", "yellowcake_slice_recipe", "relay_mast_recipe", "relay_base_recipe", "wind_mast_recipe", "wind_rotor_recipe", "gate_frame_recipe", "wasteland_gate_recipe", "beryllium_half_recipe", "lead_ingot_smelting", "lead_ingot_blasting", "silicon_blasting", "engravingtool_recipe", "engravedsilicon_recipe", "wasteland_igniter_recipe"
         };
 
         private static final Map<String, String> TAG_REP = Map.ofEntries(
@@ -5504,7 +5504,7 @@ public final class UraniumTechTree {
             Scene s = new Scene()
                     .step("Thorium is the first nuclear tier. Its four machines need no energy: just place them and fill them.")
                     .at(2, 1, 1).put("th_grinder", 2, 1, 1);
-            s.step("Mine thorium ore in the Overworld (stone from Y -16 to 80, deepslate below Y 0). Monazite sand, hidden in the scorched sand of the Wasteland, works too.")
+            s.step("Mine thorium ore in the Overworld (stone from Y -16 to 80, deepslate below Y 0). Monazite sand, hidden in sand on beaches and deserts, works too.")
                     .at(2, 1, 1).flow("th_raw", 2, 0.2f, 1.4f, 1f, 1.2f, 1.9f, 1f, 2f, 1.4f, 1f);
             s.step("Open the grinder and put raw thorium in the input slot. The arrow fills in 5 seconds and the concentrate appears on the right.")
                     .gui(thStd("thoriumgrindergui", "rc_m_thgrind", false)
