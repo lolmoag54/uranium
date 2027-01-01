@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/plutonium_sword",
+  "textures": {
+    "0": "uranium:block/plutonium_sword_cracked"
+  }
+}

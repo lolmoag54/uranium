@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/uranium_pickaxe",
+  "textures": {
+    "0": "uranium:block/uranium_pickaxe_masterwork"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/plutonium_shovel",
+  "textures": {
+    "0": "uranium:block/plutonium_shovel_cracked"
+  }
+}

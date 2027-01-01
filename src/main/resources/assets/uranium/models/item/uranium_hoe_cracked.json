@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/uranium_hoe",
+  "textures": {
+    "0": "uranium:block/uranium_hoe_cracked"
+  }
+}

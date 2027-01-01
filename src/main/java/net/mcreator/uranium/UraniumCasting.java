@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -38,6 +39,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -55,6 +57,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.item.component.DyedItemColor;
+import net.minecraft.world.item.component.Tool;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -71,6 +78,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
@@ -418,18 +426,48 @@ public final class UraniumCasting {
         if (p != null) say(p, quality == MASTER ? "MASTERWORK" : quality == SOUND ? "Good quench" : t >= pace ? "Too late: the metal cracked" : "Bad quench: the metal cracked", quality == MASTER ? ChatFormatting.GOLD : quality == SOUND ? ChatFormatting.GREEN : ChatFormatting.RED);
     }
 
-    /** Marque la piece. Maitresse : usure x 1,5 et degats x 1,15. Fissuree : usure x 0,5 et degats x 0,8, et la console la refond contre la moitie du metal. */
+    /** Qualite notee sur une piece coulee ; 0 : piece ordinaire. */
+    public static int quality(ItemStack s) { CustomData d = s.get(DataComponents.CUSTOM_DATA); return d == null ? 0 : d.copyTag().getIntOr("castQuality", 0); }
+
+    /**
+     * Marque la piece. Maitresse / fissuree : usure x 2 / x 0,4 ; degats x 1,25 / x 0,7 ; vitesse de minage x 1,3 / x 0,6 ; armures et boucliers : un coeur de plus / de moins.
+     * L'armure du jeu plafonne a 30, bien en dessous des notres : changer la protection ne se sentirait pas. Une piece fissuree ne compte pas dans une armure complete (UraniumArmorSets),
+     * et la console la refond contre la moitie du metal. Aspect : tools/atelier/trempe.js, MeleeRenderer, teinte des armures portees.
+     */
     static ItemStack forged(ItemStack s, Metal m, int cost, int quality) {
         if (quality == SOUND) return s;
         boolean master = quality == MASTER;
-        if (s.isDamageableItem()) s.set(DataComponents.MAX_DAMAGE, Math.max(1, Math.round(s.getMaxDamage() * (master ? 1.5f : 0.5f))));
-        ItemAttributeModifiers a = s.get(DataComponents.ATTRIBUTE_MODIFIERS);
-        if (a != null) s.set(DataComponents.ATTRIBUTE_MODIFIERS, new ItemAttributeModifiers(a.modifiers().stream().map(x -> !x.attribute().equals(Attributes.ATTACK_DAMAGE) ? x
-                : new ItemAttributeModifiers.Entry(x.attribute(), new AttributeModifier(x.modifier().id(), Math.round((x.modifier().amount() + 1) * (master ? 1.15 : 0.8) * 2) / 2.0 - 1, x.modifier().operation()), x.slot(), x.display())).toList()));
+        int color = master ? 0xFFD44A : 0xC8553D;
+        String id = BuiltInRegistries.ITEM.getKey(s.getItem()).getPath();
+        List<String> lore = new ArrayList<>();
+        lore.add(master ? "Quenched at the perfect heat" : "Quenched at the wrong heat");
+        if (s.isDamageableItem()) s.set(DataComponents.MAX_DAMAGE, Math.max(1, Math.round(s.getMaxDamage() * (master ? 2 : 0.4f))));
+        ItemAttributeModifiers a = s.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
+        if (a.modifiers().stream().anyMatch(x -> x.attribute().equals(Attributes.ATTACK_DAMAGE))) {
+            s.set(DataComponents.ATTRIBUTE_MODIFIERS, new ItemAttributeModifiers(a.modifiers().stream().map(x -> !x.attribute().equals(Attributes.ATTACK_DAMAGE) ? x
+                    : new ItemAttributeModifiers.Entry(x.attribute(), new AttributeModifier(x.modifier().id(), Math.round((x.modifier().amount() + 1) * (master ? 1.25 : 0.7) * 2) / 2.0 - 1, x.modifier().operation()), x.slot(), x.display())).toList()));
+            if (!UraniumArsenal.ITEMS.containsKey(id)) { // outils
+                Tool t = s.get(DataComponents.TOOL);
+                if (t != null) s.set(DataComponents.TOOL, new Tool(t.rules().stream().map(r -> new Tool.Rule(r.blocks(), r.speed().map(v -> v * (master ? 1.3f : 0.6f)), r.correctForDrops())).toList(), t.defaultMiningSpeed(), t.damagePerBlock(), t.canDestroyBlocksInCreative()));
+                s.set(DataComponents.ITEM_MODEL, UraniumReactor.id(id + (master ? "_masterwork" : "_cracked")));
+                if (!id.endsWith("_sword")) lore.add(master ? "Mines 30% faster" : "Mines 40% slower");
+            }
+        } else {
+            Equippable e = s.get(DataComponents.EQUIPPABLE);
+            boolean armor = e != null && e.slot().isArmor();
+            s.set(DataComponents.ATTRIBUTE_MODIFIERS, a.withModifierAdded(Attributes.MAX_HEALTH, new AttributeModifier(UraniumReactor.id("cast_" + (armor ? e.slot().getName() : "shield")), master ? 2 : -2, AttributeModifier.Operation.ADD_VALUE), armor ? EquipmentSlotGroup.bySlot(e.slot()) : EquipmentSlotGroup.HAND));
+            if (armor) {
+                s.set(DataComponents.EQUIPPABLE, new Equippable(e.slot(), e.equipSound(), Optional.of(ResourceKey.create(EquipmentAssets.ROOT_ID, UraniumReactor.id("cast_armor"))), e.cameraOverlay(), e.allowedEntities(), e.dispensable(), e.swappable(), e.damageOnHurt(), e.equipOnInteract(), e.canBeSheared(), e.shearingSound()));
+                s.set(DataComponents.DYED_COLOR, new DyedItemColor(master ? 0xFFE9B0 : 0x77645A));
+                s.set(DataComponents.TOOLTIP_DISPLAY, s.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT).withHidden(DataComponents.DYED_COLOR, true));
+                if (!master) lore.add("Does not count toward the full set");
+            }
+        }
         boolean scrap = !master && s.getCount() == 1 && cost > 1;
-        s.set(DataComponents.ITEM_NAME, Component.literal(master ? "Masterwork " : "Cracked ").append(s.getItem().getName(s)));
-        s.set(DataComponents.LORE, new ItemLore(List.of(Component.literal(master ? "Quenched at the perfect heat" : scrap ? "Melt it down at a casting console: half the metal back" : "Quenched at the wrong heat").withStyle(x -> x.withItalic(false).withColor(master ? 0xFFD44A : 0xB0705A)))));
-        if (scrap) CustomData.update(DataComponents.CUSTOM_DATA, s, t -> { t.putInt("castQuality", CRACKED); t.putString("castMetal", m.id); t.putInt("castCost", cost); });
+        if (scrap) lore.add("Melt it down at a casting console: half the metal back");
+        s.set(DataComponents.ITEM_NAME, Component.literal(master ? "Masterwork " : "Cracked ").append(s.getItem().getName(s)).withColor(color));
+        s.set(DataComponents.LORE, new ItemLore(lore.stream().<Component>map(x -> Component.literal(x).withStyle(y -> y.withItalic(false).withColor(color))).toList()));
+        CustomData.update(DataComponents.CUSTOM_DATA, s, t -> { t.putInt("castQuality", quality); if (scrap) { t.putString("castMetal", m.id); t.putInt("castCost", cost); } });
         return s;
     }
 
@@ -465,6 +503,26 @@ public final class UraniumCasting {
     // ================================================================== client : machines, camera, jauge
     @EventBusSubscriber(modid = UraniumBosses.MODID, value = Dist.CLIENT)
     public static final class Client {
+        private static final String[] STAR = {"...#...", "...#...", "..###..", "#######", "..###..", "...#...", "...#..."}, CRACK = {"...#...", "..##...", ".##....", "..###..", "....##.", "...##..", "...#..."};
+
+        /** Dans l'inventaire : une etoile doree sur les pieces maitresses, une fissure rouge sur les pieces ratees. */
+        @SubscribeEvent
+        public static void badges(RegisterItemDecorationsEvent e) {
+            List<String> ids = new ArrayList<>();
+            for (Metal m : METALS.values()) {
+                if (!m.id.equals("ordnance")) for (String s : shapes(m.id)) ids.add(product(m.id, s));
+                if (m.armor) for (int i = 0; i < 4; i++) ids.add(armor(m.id, i));
+            }
+            for (String id : ids) e.register(UraniumBosses.item(id), (g, font, s, x, y) -> {
+                int q = quality(s);
+                if (q != MASTER && q != CRACKED) return false;
+                String[] p = q == MASTER ? STAR : CRACK;
+                for (int shadow = 1; shadow >= 0; shadow--) for (int j = 0; j < 7; j++) for (int i = 0; i < 7; i++)
+                    if (p[j].charAt(i) == '#') g.fill(x + i + shadow, y + j + shadow, x + i + 1 + shadow, y + j + 1 + shadow, shadow == 1 ? 0xE0100C08 : q == MASTER ? 0xFFFFD44A : 0xFFFF5A3C);
+                return false;
+            });
+        }
+
         private Client() {}
         private static final int BACK = 0xC0101820, EDGE = 0xFF3A444E, WHITE = 0xFFE8ECEF, GREY = 0xFF8A97A3, GOLD = 0xFFFFD44A, OK = 0xFF7BE83A, RED = 0xFFFF5A4A, AMBER = 0xFFFFC25A;
         /** Sommet de chaque moule de la cabine, en unites (tools/atelier/coulee.js, MOLDS). */

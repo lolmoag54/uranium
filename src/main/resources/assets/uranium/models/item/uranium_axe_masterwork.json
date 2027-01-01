@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/uranium_axe",
+  "textures": {
+    "0": "uranium:block/uranium_axe_masterwork"
+  }
+}

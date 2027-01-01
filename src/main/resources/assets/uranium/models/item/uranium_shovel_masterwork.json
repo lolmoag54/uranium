@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/uranium_shovel",
+  "textures": {
+    "0": "uranium:block/uranium_shovel_masterwork"
+  }
+}

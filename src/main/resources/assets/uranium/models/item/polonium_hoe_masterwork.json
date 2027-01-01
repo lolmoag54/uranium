@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/polonium_hoe",
+  "textures": {
+    "0": "uranium:block/polonium_hoe_masterwork"
+  }
+}

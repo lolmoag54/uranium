@@ -44,7 +44,8 @@ public final class UraniumArmorSets {
         return true;
     }
 
-    private static boolean wears(ServerPlayer p, String set, int i) { return BuiltInRegistries.ITEM.getKey(p.getItemBySlot(SLOTS[i]).getItem()).equals(Identifier.fromNamespaceAndPath(UraniumBosses.MODID, set + PART[i])); }
+    /** Une piece fissuree ne compte pas. */
+    private static boolean wears(ServerPlayer p, String set, int i) { return UraniumCasting.quality(p.getItemBySlot(SLOTS[i])) != UraniumCasting.CRACKED && BuiltInRegistries.ITEM.getKey(p.getItemBySlot(SLOTS[i]).getItem()).equals(Identifier.fromNamespaceAndPath(UraniumBosses.MODID, set + PART[i])); }
 
     private static void give(ServerPlayer p, Holder<MobEffect> e, int ticks, int level) { p.addEffect(new MobEffectInstance(e, ticks, level, true, false, true)); }
 

@@ -16,9 +16,10 @@ import net.mcreator.uranium.client.MeshFile;
 
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.special.NoDataSpecialModelRenderer;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
+import net.mcreator.uranium.UraniumCasting;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -33,8 +34,10 @@ import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
  * Pour les armes, dans l'inventaire, c'est l'icone qui s'affiche (items/<arme>.json).
  */
 @EventBusSubscriber(Dist.CLIENT)
-public final class MeleeRenderer implements NoDataSpecialModelRenderer {
+public final class MeleeRenderer implements SpecialModelRenderer<Integer> {
 	private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath("uranium", "textures/entities/melee_fines.png");
+	/** Par qualite de coulee (UraniumCasting) : rien, fissuree, normale, maitresse. Images : tools/atelier/trempe.js. */
+	private static final Identifier[] CAST = {TEXTURE, Identifier.fromNamespaceAndPath("uranium", "textures/entities/melee_fines_cracked.png"), TEXTURE, Identifier.fromNamespaceAndPath("uranium", "textures/entities/melee_fines_masterwork.png")};
 	private static final int FULL_BRIGHT = 0xF000F0;
 
 	private final String mesh;
@@ -54,7 +57,12 @@ public final class MeleeRenderer implements NoDataSpecialModelRenderer {
 	}
 
 	@Override
-	public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, int overlay, boolean glint, int outline) {
+	public Integer extractArgument(ItemStack stack) {
+		return UraniumCasting.quality(stack);
+	}
+
+	@Override
+	public void submit(Integer quality, PoseStack poseStack, SubmitNodeCollector collector, int light, int overlay, boolean glint, int outline) {
 		if (parts == null)
 			parts = MeshFile.read("gun_meshes/melee");
 		poseStack.pushPose();
@@ -62,8 +70,8 @@ public final class MeleeRenderer implements NoDataSpecialModelRenderer {
 			poseStack.translate(0.125f, 0.125f, 0.5f);
 			poseStack.mulPose(Axis.ZP.rotationDegrees(-45));
 		}
-		MeshFile.draw(parts.get(mesh), RenderTypes.entityCutout(TEXTURE), poseStack, collector, light, overlay, -1);
-		MeshFile.draw(parts.get(mesh + "_glow"), RenderTypes.entityTranslucentEmissive(TEXTURE), poseStack, collector, FULL_BRIGHT, overlay, -1);
+		MeshFile.draw(parts.get(mesh), RenderTypes.entityCutout(CAST[quality & 3]), poseStack, collector, light, overlay, -1);
+		MeshFile.draw(parts.get(mesh + "_glow"), RenderTypes.entityTranslucentEmissive(TEXTURE), poseStack, collector, FULL_BRIGHT, overlay, quality == 1 ? 0xFF6A5A50 : -1); // fissuree : la lueur s'eteint
 		if (glint)
 			MeshFile.draw(parts.get(mesh), RenderTypes.entityGlint(), poseStack, collector, light, overlay, -1);
 		poseStack.popPose();
@@ -78,7 +86,7 @@ public final class MeleeRenderer implements NoDataSpecialModelRenderer {
 				output.accept(new Vector3f(i & 1, i >> 1 & 1, (i >> 2 & 1) == 0 ? 0.4f : 0.6f));
 	}
 
-	public record Unbaked(String mesh, boolean upright) implements NoDataSpecialModelRenderer.Unbaked {
+	public record Unbaked(String mesh, boolean upright) implements SpecialModelRenderer.Unbaked<Integer> {
 		public static final MapCodec<Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(Codec.STRING.fieldOf("mesh").forGetter(Unbaked::mesh), Codec.BOOL.optionalFieldOf("upright", false).forGetter(Unbaked::upright)).apply(i, Unbaked::new));
 
 		@Override

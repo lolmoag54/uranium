@@ -1,0 +1,16 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "uranium:thorium_armor",
+        "dyeable": {}
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "uranium:thorium_armor",
+        "dyeable": {}
+      }
+    ]
+  }
+}
