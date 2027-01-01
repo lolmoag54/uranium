@@ -4,20 +4,20 @@
     "property": "minecraft:display_context",
     "cases": [
       {
-        "when": [
-          "gui",
-          "fixed",
-          "ground"
-        ],
+        "when": "gui",
         "model": {
           "type": "minecraft:model",
-          "model": "uranium:item/uranium_axe_gui"
+          "model": "uranium:item/tool_uranium_axe"
         }
       }
     ],
     "fallback": {
-      "type": "minecraft:model",
-      "model": "uranium:item/uranium_axe_masterwork"
+      "type": "minecraft:special",
+      "base": "uranium:item/tool_uranium_axe",
+      "model": {
+        "type": "uranium:melee",
+        "mesh": "uranium_axe"
+      }
     }
   }
 }

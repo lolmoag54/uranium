@@ -4,20 +4,20 @@
     "property": "minecraft:display_context",
     "cases": [
       {
-        "when": [
-          "gui",
-          "fixed",
-          "ground"
-        ],
+        "when": "gui",
         "model": {
           "type": "minecraft:model",
-          "model": "uranium:item/polonium_pickaxe_gui"
+          "model": "uranium:item/tool_polonium_pickaxe"
         }
       }
     ],
     "fallback": {
-      "type": "minecraft:model",
-      "model": "uranium:item/polonium_pickaxe_cracked"
+      "type": "minecraft:special",
+      "base": "uranium:item/tool_polonium_pickaxe",
+      "model": {
+        "type": "uranium:melee",
+        "mesh": "polonium_pickaxe"
+      }
     }
   }
 }

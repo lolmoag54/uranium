@@ -4,20 +4,20 @@
     "property": "minecraft:display_context",
     "cases": [
       {
-        "when": [
-          "gui",
-          "fixed",
-          "ground"
-        ],
+        "when": "gui",
         "model": {
           "type": "minecraft:model",
-          "model": "uranium:item/polonium_shovel_gui"
+          "model": "uranium:item/tool_polonium_shovel"
         }
       }
     ],
     "fallback": {
-      "type": "minecraft:model",
-      "model": "uranium:item/polonium_shovel_cracked"
+      "type": "minecraft:special",
+      "base": "uranium:item/tool_polonium_shovel",
+      "model": {
+        "type": "uranium:melee",
+        "mesh": "polonium_shovel"
+      }
     }
   }
 }

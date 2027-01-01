@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/tool_hoe",
+  "textures": {
+    "layer0": "uranium:item/plutonium_hoe"
+  }
+}

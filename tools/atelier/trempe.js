@@ -1,5 +1,5 @@
 // Aspect des pieces coulees (2027-01-01) : maitresse = metal clair aux reflets dores ; fissuree = metal terni, parcouru de fissures. Moteur : UraniumCasting.forged.
-// node tools/atelier/trempe.js     a relancer apres arsenal.js ou apres un changement des outils. N'ecrit rien dans uranium.mcreator.
+// node tools/atelier/trempe.js     a relancer apres arsenal.js. Armes, boucliers et outils partagent la meme image. N'ecrit rien dans uranium.mcreator.
 const mc = require('./mc.js'), { A } = mc, { Img } = require('./art.js');
 const h = (x, y, k) => { const s = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return s - Math.floor(s); };
 /** Distance a la frontiere entre deux cellules : les fissures suivent ces frontieres. */
@@ -12,12 +12,6 @@ const look = (from, to, q, cell) => { const s = Img.load(mc.abs(from)), o = new 
 
 for (const q of Object.keys(LOOK)) {
   look(`${A}textures/entities/melee_fines.png`, `${A}textures/entities/melee_fines_${q}.png`, q, 30);
-  for (const m of ['uranium', 'radium', 'polonium', 'plutonium']) for (const t of ['sword', 'pickaxe', 'axe', 'shovel', 'hoe']) {
-    const id = `${m}_${t}`, def = JSON.parse(mc.read(`${A}items/${id}.json`)), file = JSON.parse(mc.read(`${A}models/item/${id}.json`)).textures['0'].replace('uranium:', '');
-    look(`${A}textures/${file}.png`, `${A}textures/block/${id}_${q}.png`, q, Math.max(6, Img.load(mc.abs(`${A}textures/${file}.png`)).w / 5));
-    mc.json(`${A}models/item/${id}_${q}.json`, { parent: `uranium:item/${id}`, textures: { 0: `uranium:block/${id}_${q}` } });
-    def.model.fallback.model = `uranium:item/${id}_${q}`; mc.json(`${A}items/${id}_${q}.json`, def);
-  }
   // armure portee : une teinte (DYED_COLOR), la texture reste celle de l'armure
 }
 mc.json(`${A}equipment/cast_armor.json`, { layers: { humanoid: [{ texture: 'uranium:thorium_armor', dyeable: {} }], humanoid_leggings: [{ texture: 'uranium:thorium_armor', dyeable: {} }] } });

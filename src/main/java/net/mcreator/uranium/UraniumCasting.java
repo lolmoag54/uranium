@@ -42,6 +42,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -80,6 +81,8 @@ import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
@@ -159,6 +162,10 @@ public final class UraniumCasting {
     public static void alias(RegisterEvent e) {
         e.register(Registries.ITEM, h -> { for (int i = 0; i < 4; i++) BuiltInRegistries.ITEM.addAlias(UraniumReactor.id("uranium_armor_" + PARTS[i]), UraniumReactor.id(armor("uranium", i))); });
     }
+
+    /** Outils en volume (tools/atelier/outils_fins.js) : leur modele est pris dans items/tool, MCreator reecrit le sien. */
+    @SubscribeEvent
+    public static void toolModels(ModifyDefaultComponentsEvent e) { for (String m : TOOL_METALS) for (String t : TOOLS.keySet()) e.modify(UraniumBosses.item(m + "_" + t), (b, c, i) -> b.set(DataComponents.ITEM_MODEL, UraniumReactor.id("tool/" + m + "_" + t))); }
 
     // ================================================================== paquet : la touche de trempe. elapsed : ticks de refroidissement vus par le client
     public record Press(BlockPos pos, int elapsed) implements CustomPacketPayload {
@@ -430,8 +437,8 @@ public final class UraniumCasting {
     public static int quality(ItemStack s) { CustomData d = s.get(DataComponents.CUSTOM_DATA); return d == null ? 0 : d.copyTag().getIntOr("castQuality", 0); }
 
     /**
-     * Marque la piece. Maitresse / fissuree : usure x 2 / x 0,4 ; degats x 1,25 / x 0,7 ; vitesse de minage x 1,3 / x 0,6 ; armures et boucliers : un coeur de plus / de moins.
-     * L'armure du jeu plafonne a 30, bien en dessous des notres : changer la protection ne se sentirait pas. Une piece fissuree ne compte pas dans une armure complete (UraniumArmorSets),
+     * Marque la piece. Maitresse / fissuree : usure x 2 / x 0,4 ; degats x 1,25 / x 0,7 ; vitesse de minage x 1,3 / x 0,6 ; armures : protection x 1,25 / x 0,6 ; armures et boucliers : un coeur de plus / de moins.
+     * L'armure du jeu plafonne a 30, bien en dessous des notres : la protection seule ne se sentirait pas, d'ou les degats recus (onIncoming). Une piece fissuree ne compte pas dans une armure complete (UraniumArmorSets),
      * et la console la refond contre la moitie du metal. Aspect : tools/atelier/trempe.js, MeleeRenderer, teinte des armures portees.
      */
     static ItemStack forged(ItemStack s, Metal m, int cost, int quality) {
@@ -449,12 +456,12 @@ public final class UraniumCasting {
             if (!UraniumArsenal.ITEMS.containsKey(id)) { // outils
                 Tool t = s.get(DataComponents.TOOL);
                 if (t != null) s.set(DataComponents.TOOL, new Tool(t.rules().stream().map(r -> new Tool.Rule(r.blocks(), r.speed().map(v -> v * (master ? 1.3f : 0.6f)), r.correctForDrops())).toList(), t.defaultMiningSpeed(), t.damagePerBlock(), t.canDestroyBlocksInCreative()));
-                s.set(DataComponents.ITEM_MODEL, UraniumReactor.id(id + (master ? "_masterwork" : "_cracked")));
-                if (!id.endsWith("_sword")) lore.add(master ? "Mines 30% faster" : "Mines 40% slower");
             }
         } else {
             Equippable e = s.get(DataComponents.EQUIPPABLE);
             boolean armor = e != null && e.slot().isArmor();
+            a = new ItemAttributeModifiers(a.modifiers().stream().map(x -> !x.attribute().equals(Attributes.ARMOR) && !x.attribute().equals(Attributes.ARMOR_TOUGHNESS) ? x
+                    : new ItemAttributeModifiers.Entry(x.attribute(), new AttributeModifier(x.modifier().id(), Math.round(x.modifier().amount() * (master ? 1.25 : 0.6)), x.modifier().operation()), x.slot(), x.display())).toList());
             s.set(DataComponents.ATTRIBUTE_MODIFIERS, a.withModifierAdded(Attributes.MAX_HEALTH, new AttributeModifier(UraniumReactor.id("cast_" + (armor ? e.slot().getName() : "shield")), master ? 2 : -2, AttributeModifier.Operation.ADD_VALUE), armor ? EquipmentSlotGroup.bySlot(e.slot()) : EquipmentSlotGroup.HAND));
             if (armor) {
                 s.set(DataComponents.EQUIPPABLE, new Equippable(e.slot(), e.equipSound(), Optional.of(ResourceKey.create(EquipmentAssets.ROOT_ID, UraniumReactor.id("cast_armor"))), e.cameraOverlay(), e.allowedEntities(), e.dispensable(), e.swappable(), e.damageOnHurt(), e.equipOnInteract(), e.canBeSheared(), e.shearingSound()));
@@ -469,6 +476,16 @@ public final class UraniumCasting {
         s.set(DataComponents.LORE, new ItemLore(lore.stream().<Component>map(x -> Component.literal(x).withStyle(y -> y.withItalic(false).withColor(color))).toList()));
         CustomData.update(DataComponents.CUSTOM_DATA, s, t -> { t.putInt("castQuality", quality); if (scrap) { t.putString("castMetal", m.id); t.putInt("castCost", cost); } });
         return s;
+    }
+
+    /** Degats recus en plus ou en moins pour chaque piece d'armure coulee, en part. */
+    static final float GUARD = -0.05f, LEAK = 0.08f;
+    @SubscribeEvent
+    public static void onIncoming(LivingIncomingDamageEvent e) {
+        if (e.getSource().is(DamageTypeTags.BYPASSES_ARMOR)) return;
+        float k = 1;
+        for (EquipmentSlot slot : SLOTS) { int q = quality(e.getEntity().getItemBySlot(slot)); k += q == MASTER ? GUARD : q == CRACKED ? LEAK : 0; }
+        if (k != 1) e.setAmount(e.getAmount() * k);
     }
 
     /** Masse critique : un eclair bleu, et le creuset se vide sur tout le monde. Aucun bloc casse. */
@@ -503,17 +520,56 @@ public final class UraniumCasting {
     // ================================================================== client : machines, camera, jauge
     @EventBusSubscriber(modid = UraniumBosses.MODID, value = Dist.CLIENT)
     public static final class Client {
-        private static final String[] STAR = {"...#...", "...#...", "..###..", "#######", "..###..", "...#...", "...#..."}, CRACK = {"...#...", "..##...", ".##....", "..###..", "....##.", "...##..", "...#..."};
-
-        /** Dans l'inventaire : une etoile doree sur les pieces maitresses, une fissure rouge sur les pieces ratees. */
-        @SubscribeEvent
-        public static void badges(RegisterItemDecorationsEvent e) {
+        /** Tous les objets qui sortent d'une coulee. */
+        private static List<String> castable() {
             List<String> ids = new ArrayList<>();
             for (Metal m : METALS.values()) {
                 if (!m.id.equals("ordnance")) for (String s : shapes(m.id)) ids.add(product(m.id, s));
                 if (m.armor) for (int i = 0; i < 4; i++) ids.add(armor(m.id, i));
             }
-            for (String id : ids) e.register(UraniumBosses.item(id), (g, font, s, x, y) -> {
+            return ids;
+        }
+
+        private static double attribute(ItemStack s, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> a) { double v = 0; for (ItemAttributeModifiers.Entry x : s.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY).modifiers()) if (x.attribute().equals(a)) v += x.modifier().amount(); return v; }
+        private static double mining(ItemStack s) { Tool t = s.get(DataComponents.TOOL); return t == null ? 0 : t.rules().stream().mapToDouble(r -> r.speed().orElse(0f)).max().orElse(0); }
+
+        private static void stat(List<Component> out, String name, double now, double base) {
+            if (now == 0) return;
+            long gap = Math.round((now / base - 1) * 100);
+            var line = Component.literal(" " + name + ": ").withStyle(ChatFormatting.GRAY).append(Component.literal(now == Math.rint(now) ? "" + (long) now : String.format(Locale.ROOT, "%.1f", now)).withStyle(ChatFormatting.WHITE));
+            if (gap != 0) line.append(Component.literal((gap > 0 ? "  +" : "  ") + gap + "%").withColor(gap > 0 ? 0xFFD44A : 0xFF5A3C));
+            out.add(line);
+        }
+
+        /** Chiffres de la piece, et leur ecart avec une piece ordinaire. */
+        @SubscribeEvent
+        public static void stats(net.neoforged.neoforge.event.entity.player.ItemTooltipEvent e) {
+            ItemStack s = e.getItemStack();
+            var key = BuiltInRegistries.ITEM.getKey(s.getItem());
+            if (!key.getNamespace().equals(UraniumBosses.MODID) || !castable().contains(key.getPath())) return;
+            ItemStack base = new ItemStack(s.getItem());
+            int q = quality(s);
+            List<Component> out = new ArrayList<>();
+            out.add(Component.literal(q == MASTER ? "Stats (masterwork)" : q == CRACKED ? "Stats (cracked)" : "Stats").withColor(q == MASTER ? 0xFFD44A : q == CRACKED ? 0xFF5A3C : 0xA0A8B0));
+            double hit = attribute(s, Attributes.ATTACK_DAMAGE);
+            if (hit != 0) stat(out, "Damage", hit + 1, attribute(base, Attributes.ATTACK_DAMAGE) + 1);
+            if (!UraniumArsenal.ITEMS.containsKey(key.getPath()) && !key.getPath().endsWith("_sword")) stat(out, "Mining speed", mining(s), mining(base));
+            double armor = attribute(s, Attributes.ARMOR);
+            stat(out, "Armor", armor, attribute(base, Attributes.ARMOR));
+            stat(out, "Toughness", attribute(s, Attributes.ARMOR_TOUGHNESS), attribute(base, Attributes.ARMOR_TOUGHNESS));
+            if (s.isDamageableItem()) stat(out, "Durability", s.getMaxDamage(), base.getMaxDamage());
+            double hearts = attribute(s, Attributes.MAX_HEALTH) / 2;
+            if (hearts != 0) out.add(Component.literal(" Hearts: ").withStyle(ChatFormatting.GRAY).append(Component.literal((hearts > 0 ? "+" : "") + (long) hearts).withColor(hearts > 0 ? 0xFFD44A : 0xFF5A3C)));
+            if (armor != 0 && (q == MASTER || q == CRACKED)) out.add(Component.literal(" Damage taken: ").withStyle(ChatFormatting.GRAY).append(Component.literal(q == MASTER ? "-5%" : "+8%").withColor(q == MASTER ? 0xFFD44A : 0xFF5A3C)));
+            e.getToolTip().addAll(1, out);
+        }
+
+        private static final String[] STAR = {"...#...", "...#...", "..###..", "#######", "..###..", "...#...", "...#..."}, CRACK = {"...#...", "..##...", ".##....", "..###..", "....##.", "...##..", "...#..."};
+
+        /** Dans l'inventaire : une etoile doree sur les pieces maitresses, une fissure rouge sur les pieces ratees. */
+        @SubscribeEvent
+        public static void badges(RegisterItemDecorationsEvent e) {
+            for (String id : castable()) e.register(UraniumBosses.item(id), (g, font, s, x, y) -> {
                 int q = quality(s);
                 if (q != MASTER && q != CRACKED) return false;
                 String[] p = q == MASTER ? STAR : CRACK;

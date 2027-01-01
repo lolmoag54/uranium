@@ -1,6 +1,0 @@
-{
-  "parent": "uranium:item/radium_hoe",
-  "textures": {
-    "0": "uranium:block/radium_hoe_masterwork"
-  }
-}

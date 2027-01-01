@@ -4,20 +4,20 @@
     "property": "minecraft:display_context",
     "cases": [
       {
-        "when": [
-          "gui",
-          "fixed",
-          "ground"
-        ],
+        "when": "gui",
         "model": {
           "type": "minecraft:model",
-          "model": "uranium:item/polonium_sword_gui"
+          "model": "uranium:item/tool_polonium_sword"
         }
       }
     ],
     "fallback": {
-      "type": "minecraft:model",
-      "model": "uranium:item/polonium_sword_cracked"
+      "type": "minecraft:special",
+      "base": "uranium:item/tool_polonium_sword",
+      "model": {
+        "type": "uranium:melee",
+        "mesh": "polonium_sword"
+      }
     }
   }
 }

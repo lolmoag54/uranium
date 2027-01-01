@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/tool_shovel",
+  "textures": {
+    "layer0": "uranium:item/radium_shovel"
+  }
+}

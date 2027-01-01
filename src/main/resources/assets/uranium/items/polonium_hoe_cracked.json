@@ -4,20 +4,20 @@
     "property": "minecraft:display_context",
     "cases": [
       {
-        "when": [
-          "gui",
-          "fixed",
-          "ground"
-        ],
+        "when": "gui",
         "model": {
           "type": "minecraft:model",
-          "model": "uranium:item/polonium_hoe_gui"
+          "model": "uranium:item/tool_polonium_hoe"
         }
       }
     ],
     "fallback": {
-      "type": "minecraft:model",
-      "model": "uranium:item/polonium_hoe_cracked"
+      "type": "minecraft:special",
+      "base": "uranium:item/tool_polonium_hoe",
+      "model": {
+        "type": "uranium:melee",
+        "mesh": "polonium_hoe"
+      }
     }
   }
 }

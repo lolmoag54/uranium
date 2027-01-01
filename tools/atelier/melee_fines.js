@@ -164,4 +164,4 @@ function display([k, u]) {
   const f = (rot, T, s0, s) => { const a = (45 + rot) * Math.PI / 180, q = Math.SQRT2 * (s0 * off(4) - s * off(u)); return { translation: r3([T[0], T[1] + Math.sin(a) * q, T[2] + Math.cos(a) * q]), scale: r3([s, s, s]) }; }, lean = k > 1.1 ? 60 : 25, third = f(55, [0, 4, .5], .85, .85 * k), first = f(lean, [1.13, k < 1 ? 5 : 3.2, 1.13], .68, .68 * (1 + (k - 1) * (k < 1 ? .3 : .5))); // les longues penchent vers l'avant, sinon la pointe vient dans l'oeil
   return { thirdperson_righthand: { rotation: [0, -90, 55], ...third }, thirdperson_lefthand: { rotation: [0, 90, -55], ...third }, firstperson_righthand: { rotation: [0, -90, lean], ...first }, firstperson_lefthand: { rotation: [0, 90, -lean], ...first } };
 }
-module.exports = { ATLAS, KITS, TYPES, GUARDS, build, buildGuard, turned, icon, display, tools: { alloy, band, glow, blk, st, V, S2, loft, box, plate, rod, disc, mir, wheel, bar, bow, blade } };
+module.exports = { ATLAS, KITS, TYPES, GUARDS, build, buildGuard, turned, icon, display, tools: { alloy, band, glow, blk, st, V, S2, loft, box, plate, rod, disc, mir, wheel, bar, bow, blade, head, haft, hilt, socket, lamp } };

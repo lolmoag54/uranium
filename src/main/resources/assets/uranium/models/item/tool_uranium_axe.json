@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/tool_axe",
+  "textures": {
+    "layer0": "uranium:item/uranium_axe"
+  }
+}

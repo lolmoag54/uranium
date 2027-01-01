@@ -1,0 +1,6 @@
+{
+  "parent": "uranium:item/tool_sword",
+  "textures": {
+    "layer0": "uranium:item/radium_sword"
+  }
+}

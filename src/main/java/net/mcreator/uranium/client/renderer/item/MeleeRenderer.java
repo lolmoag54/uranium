@@ -63,8 +63,11 @@ public final class MeleeRenderer implements SpecialModelRenderer<Integer> {
 
 	@Override
 	public void submit(Integer quality, PoseStack poseStack, SubmitNodeCollector collector, int light, int overlay, boolean glint, int outline) {
-		if (parts == null)
-			parts = MeshFile.read("gun_meshes/melee");
+		if (parts == null) {
+			Map<String, float[]> all = new java.util.HashMap<>(MeshFile.read("gun_meshes/melee"));
+			all.putAll(MeshFile.read("gun_meshes/tools")); // tools/atelier/outils_fins.js
+			parts = all;
+		}
 		poseStack.pushPose();
 		if (!upright) {
 			poseStack.translate(0.125f, 0.125f, 0.5f);
