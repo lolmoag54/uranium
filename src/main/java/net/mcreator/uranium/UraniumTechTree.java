@@ -225,7 +225,7 @@ public final class UraniumTechTree {
             bonus("ra_boots", "radium_armor_boots", "Radium boots", "3.6 times netherite. Full set: 6 extra hearts, speed, night vision, no radiation.", 16, 6, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
             bonus("rt_pickaxe", "radium_pickaxe", "Radium pickaxe", "Netherite-tier pickaxe.", 16, 7, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
             bonus("rt_axe", "radium_axe", "Radium axe", "Radium axe.", 16, 8, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
-            bonus("rt_sword", "radium_sword", "Radium arms", "Every blade, polearm and shield made of radium. Craft any one of them to discover them all.", 16, 9, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
+            bonus("rt_sword", "radium_sword", "Radium arms", "Every blade, polearm and shield made of radium. Cast any one of them at the weapon foundry to discover them all.", 16, 9, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
             bonus("rt_shovel", "radium_shovel", "Radium shovel", "Radium shovel.", 16, 10, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
             bonus("rt_hoe", "radium_hoe", "Radium hoe", "Radium hoe.", 16, 11, EQUIPEMENT, SYS_RADIUM, "ra_ingot");
 
@@ -349,7 +349,7 @@ public final class UraniumTechTree {
             // Outils & Armures Uranium appauvri (colonne 8, rangées 4..8)
             add("u_pickaxe", "uranium_pickaxe", "Uranium pickaxe", "Uranium pickaxe.", 8, 4, EQUIPEMENT, SYS_URANIUM, "depleted");
             add("u_axe", "uranium_axe", "Uranium axe", "Uranium axe.", 8, 5, EQUIPEMENT, SYS_URANIUM, "depleted");
-            add("u_sword", "uranium_sword", "Uranium arms", "Every blade, polearm and shield made of uranium. Craft any one of them to discover them all.", 8, 6, EQUIPEMENT, SYS_URANIUM, "depleted");
+            add("u_sword", "uranium_sword", "Uranium arms", "Every blade, polearm and shield made of uranium. Cast any one of them at the weapon foundry to discover them all.", 8, 6, EQUIPEMENT, SYS_URANIUM, "depleted");
             add("u_shovel", "uranium_shovel", "Uranium shovel", "Uranium shovel.", 8, 7, EQUIPEMENT, SYS_URANIUM, "depleted");
             add("u_hoe", "uranium_hoe", "Uranium hoe", "Uranium hoe.", 8, 8, EQUIPEMENT, SYS_URANIUM, "depleted");
 
@@ -419,7 +419,7 @@ public final class UraniumTechTree {
             add("pa_boots", "polonium_armor_boots", "Polonium boots", "Four times netherite. Full set: 8 extra hearts, speed, resistance, no radiation.", 11, 6, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
             bonus("pt_pickaxe", "polonium_pickaxe", "Polonium pickaxe", "Netherite-tier pickaxe.", 11, 8, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
             bonus("pt_axe", "polonium_axe", "Polonium axe", "Polonium axe.", 11, 9, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
-            bonus("pt_sword", "polonium_sword", "Polonium arms", "Every blade, polearm and shield made of polonium. Craft any one of them to discover them all.", 11, 10, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
+            bonus("pt_sword", "polonium_sword", "Polonium arms", "Every blade, polearm and shield made of polonium. Cast any one of them at the weapon foundry to discover them all.", 11, 10, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
             bonus("pt_shovel", "polonium_shovel", "Polonium shovel", "Polonium shovel.", 11, 11, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
             bonus("pt_hoe", "polonium_hoe", "Polonium hoe", "Polonium hoe.", 11, 12, EQUIPEMENT, SYS_POLONIUM, "po_ingot");
             // Boss du Polonium (2026-12-23) : Vesper, porte vers le plutonium depuis le 2026-12-27.
@@ -461,7 +461,7 @@ public final class UraniumTechTree {
             add("pua_chestplate", "plutonium_armor_chestplate", "Plutonium chestplate", "4.4 times netherite, the strongest armor you can craft. Full set: 10 extra hearts, speed, night vision, resistance, no radiation, and a critical core that detonates when you are hit. Alone: strength, haste, more health, 2 extra hearts.", 23, 4, EQUIPEMENT, SYS_PLUTONIUM, "pu_ingot");
             add("pua_leggings", "plutonium_armor_leggings", "Plutonium leggings", "4.4 times netherite, the strongest armor you can craft. Full set: 10 extra hearts, speed, night vision, resistance, no radiation, and a critical core that detonates when you are hit. Alone: regeneration, saturation, luck.", 23, 5, EQUIPEMENT, SYS_PLUTONIUM, "pu_ingot");
             add("pua_boots", "plutonium_armor_boots", "Plutonium boots", "4.4 times netherite, the strongest armor you can craft. Full set: 10 extra hearts, speed, night vision, resistance, no radiation, and a critical core that detonates when you are hit. Alone: speed, jump boost, slow falling.", 23, 6, EQUIPEMENT, SYS_PLUTONIUM, "pu_ingot");
-            bonus("put_sword", "plutonium_sword", "Plutonium arms", "Every blade, polearm and shield made of plutonium. Only the boss blades hit harder. Craft any one of them to discover them all.", 24, 2, EQUIPEMENT, SYS_PLUTONIUM, "pu_ingot");
+            bonus("put_sword", "plutonium_sword", "Plutonium arms", "Every blade, polearm and shield made of plutonium. Only the boss blades hit harder. Cast any one of them at the weapon foundry to discover them all.", 24, 2, EQUIPEMENT, SYS_PLUTONIUM, "pu_ingot");
             bonus("put_pickaxe", "plutonium_pickaxe", "Plutonium pickaxe", "The fastest pickaxe you can craft.", 24, 3, EQUIPEMENT, SYS_PLUTONIUM, "pu_ingot");
             bonus("put_axe", "plutonium_axe", "Plutonium axe", "44 damage, slow. 4.4 times netherite.", 24, 4, EQUIPEMENT, SYS_PLUTONIUM, "pu_ingot");
             bonus("put_shovel", "plutonium_shovel", "Plutonium shovel", "4.4 times netherite.", 24, 5, EQUIPEMENT, SYS_PLUTONIUM, "pu_ingot");
@@ -1303,7 +1303,6 @@ public final class UraniumTechTree {
             "steelrecipe", "steel_hammer_recipe",
             "thoriumgrinder_recipe", "leachingvat_recipe", "precipitationdryer_recipe", "metallurgicalfurnace_recipe",
             "leachingreagent_recipe", "thoriumingottoblock_recipe", "thoriumblocktoingot_recipe",
-            "thorium_armor_helmet_recipe", "thorium_armor_body_recipe", "thorium_armor_leggings_recipe", "thorium_armor_boots_recipe",
             // 2026-12-09 : recettes des machines qui n'en avaient pas
             "craft_solarpanel", "craft_battery", "craft_windturbine", "craft_emptycapsule", "craft_emptyvial", "craft_sulfuricacid",
             // 2026-12-09 : reseau de stockage (UM-5)
@@ -1313,8 +1312,6 @@ public final class UraniumTechTree {
             "storage_network_tool",
             // 2026-12-13 : polonium (UM-7)
             "bismuth_target_recipe", "poloniumingottoblock_recipe", "poloniumblocktoingot_recipe",
-            "polonium_armor_helmet_recipe", "polonium_armor_body_recipe", "polonium_armor_leggings_recipe", "polonium_armor_boots_recipe",
-            "radium_armor_helmet_recipe", "radium_armor_body_recipe", "radium_armor_leggings_recipe", "radium_armor_boots_recipe",
             "meltdown_sigil_recipe", "fusion_beacon_recipe", "critical_eye_recipe", "master_mold_recipe", "winding_key_recipe", "masked_invitation_recipe", "halo_of_trinity_recipe", "primordial_quintessence_recipe", "singularity_seed_recipe", "horizon_key_recipe", "horizon_frame_recipe", // 2026-12-22 : objets d'invocation des boss
             // 2026-12-14 : plastique (UM-8)
             "asphalt_recipe", "plasticblock_recipe", "plasticblocktosheet_recipe", "polymerizationcatalyst_recipe", "geigercounter_recipe",
@@ -1327,7 +1324,6 @@ public final class UraniumTechTree {
             "bismuth_ingot_smelting", "plastic_sheet_smelting", "shaper_recipe",
             // 2026-12-23 : fin de la chaine plutonium
             "plutoniumcomponent_recipe", "plutoniumingottoblock_recipe", "plutoniumblocktoingot_recipe",
-            "plutonium_armor_helmet_recipe", "plutonium_armor_body_recipe", "plutonium_armor_leggings_recipe", "plutonium_armor_boots_recipe",
             // 2026-12-27 : energie, vehicules, aliments, cellules, et les oubliees
             "ash_bread_recipe", "ash_hauler_recipe", "ash_kestrel_recipe", "bitter_tonic_recipe", "black_coffee_recipe",
             "boiled_claw_smelting", "boiled_claw_smoking", "breaker_tank_recipe", "coal_generator_recipe", "combustion_engine_recipe",
@@ -1365,7 +1361,7 @@ public final class UraniumTechTree {
             loaded = true;
             Map<String, String> itemToNode = new HashMap<>();
             for (TechNode n : TechTree.BY_ID.values()) if (!n.auto()) for (String i : TechTree.itemsOf(n)) itemToNode.put(TechTree.full(i), n.id());
-            for (String[] l : new String[][] { RECIPE_FILES, UraniumArsenalTree.RECIPES }) for (String f : l) {
+            for (String f : RECIPE_FILES) {
                 try {
                     parseRecipe(Json.parse(read("data/" + TechTree.MODID + "/recipe/" + f + ".json")), itemToNode);
                 } catch (RuntimeException ignored) {}
@@ -1374,8 +1370,8 @@ public final class UraniumTechTree {
                 for (ShaperLogic.Shape s : ShaperLogic.shapes()) addShaper(s, itemToNode);
             } catch (RuntimeException | LinkageError ignored) {}
             for (UraniumArmory.Craft c : UraniumArmory.RECIPES) addArmory(c, itemToNode);
-            for (String m : UraniumCasting.TOOL_METALS) for (Map.Entry<String, Integer> t : UraniumCasting.TOOLS.entrySet())
-                addMade(m + "_" + t.getKey(), new Recipe("Weapon Foundry", "uranium:" + UraniumCasting.FOUNDRY, List.of(new Ing("uranium:" + UraniumCasting.METALS.get(m).ingot(), t.getValue())), 1, "Cast at the Weapon Foundry. Quench at the right heat."), itemToNode);
+            for (UraniumCasting.Metal m : UraniumCasting.METALS.values()) for (String s : UraniumCasting.shapes(m.id()))
+                addMade(UraniumCasting.product(m.id(), s), new Recipe("Weapon Foundry", "uranium:" + UraniumCasting.FOUNDRY, List.of(new Ing("uranium:" + m.ingot(), UraniumCasting.cost(s))), UraniumCasting.count(s), "Cast at the Weapon Foundry. Quench at the right heat."), itemToNode);
             for (UraniumCasting.Metal m : UraniumCasting.METALS.values()) if (m.armor()) for (int i = 0; i < 4; i++)
                 addMade(UraniumCasting.armor(m.id(), i), new Recipe("Casting Booth", "uranium:" + UraniumCasting.BOOTH, List.of(new Ing("uranium:" + m.ingot(), UraniumCasting.COST[i]), new Ing("uranium:" + UraniumCasting.LINER, 1)), 1, "Cast on your body at the Casting Booth. One liner per visit."), itemToNode);
             for (TechNode ore : TechTree.BY_ID.values()) {

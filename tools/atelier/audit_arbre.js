@@ -22,7 +22,7 @@ const PROOF = Object.fromEntries([...S.match(/PROOF = Map\.of\(([^)]*)\)/)[1].ma
 for (const m of S.matchAll(/^ +group\("(\w+)"((?:, "\w+")+)\);/gm)) { const n = N[m[1]]; if (!n) { bad.push('case groupee sans noeud : ' + m[1]); continue; } n.group = [...m[2].matchAll(/"(\w+)"/g)].map(x => full(x[1])); for (const i of n.group) { if (!known(i)) bad.push(`${n.id} : objet inconnu ${i}`); byItem[i] = byItem[i] || n; } }
 
 // ------------------------------------------------------------------ recettes : fichiers, faconneuse, etabli d'armurier, procedes ecrits dans l'arbre. [sortie, [entrees], poste]
-const R = [], block = S.slice(S.indexOf('RECIPE_FILES = {'), S.indexOf('\n        };', S.indexOf('RECIPE_FILES = {'))), indexed = new Set([...block.matchAll(/"(\w+)"/g), ...S.matchAll(/"(arsenal_\w+)"/g)].map(m => m[1])), listed = files(`${D}recipe`);
+const R = [], block = S.slice(S.indexOf('RECIPE_FILES = {'), S.indexOf('\n        };', S.indexOf('RECIPE_FILES = {'))), indexed = new Set([...block.matchAll(/"(\w+)"/g)].map(m => m[1])), listed = files(`${D}recipe`);
 const ing = v => typeof v === 'string' ? [v.includes(':') ? v : 'minecraft:' + v] : Array.isArray(v) ? v.flatMap(ing).slice(0, 1) : v ? ing(v.item || (v.tag ? '#' + v.tag : '')) : [];
 const shaperSrc = mc.read(`${J}ShaperLogic.java`), LEG = Object.fromEntries([...shaperSrc.matchAll(/Map\.entry\('(.)', "([^"]+)"\)/g)].map(m => [m[1], m[2]])), shaperOut = new Set();
 for (const m of shaperSrc.matchAll(/add\(\w+,\s*"([^"]+)",\s*(\d+),([\s\S]*?)\);/g)) { const rows = [...m[3].matchAll(/"([^"]{5})"/g)].map(x => x[1]); if (rows.length !== 5) continue; const o = full(m[1]); shaperOut.add(o); R.push([o, [...new Set(rows.join('').replace(/\./g, ''))].map(c => LEG[c] || '?' + c), 'uranium:shaper']); }
@@ -33,7 +33,8 @@ for (const f of listed) { const r = J2(`${D}recipe/${f}.json`), res = r.result &
   R.push([res, inp, /smelt|smok|blast/.test(r.type) ? 'minecraft:furnace' : 'craft']); if (!indexed.has(f)) MANUAL.add(res + ' ' + f); }
 for (const f of indexed) if (!listed.includes(f)) bad.push('recette indexee mais absente : ' + f);
 for (const m of (mc.read(`${J}UraniumArmory.java`) + FIRE).matchAll(/add\(Group\.\w+, "(\w+)", \d+, "([^"]+)"\)/g)) R.push([full(m[1]), m[2].split(', ').map(s => full(s.slice(s.indexOf(' ') + 1))), 'uranium:gunsmith_bench']);
-{ const C = mc.read(`${J}UraniumCasting.java`), ingot = Object.fromEntries([...ARS.matchAll(/^ +m\("(\w+)", "[^"]+", "(\w+)"/gm)].map(m => [m[1], full(m[2])])); // coulee : outils et armures
+{ const C = mc.read(`${J}UraniumCasting.java`), ingot = Object.fromEntries([...ARS.matchAll(/^ +m\("(\w+)", "[^"]+", "(\w+)"/gm)].map(m => [m[1], full(m[2])])); // coulee : armes, outils et armures
+  for (const m of Object.keys(ingot)) for (const k of kinds) R.push([`uranium:${m}_${k}`, [ingot[m]], 'uranium:weapon_foundry']);
   for (const m of C.match(/TOOL_METALS = List\.of\(([^)]*)\)/)[1].match(/\w+/g)) for (const t of C.matchAll(/TOOLS\.put\("(\w+)"/g)) R.push([`uranium:${m}_${t[1]}`, [ingot[m]], 'uranium:weapon_foundry']);
   for (const m of ['thorium', 'uranium', 'radium', 'polonium', 'plutonium']) for (const p of ['helmet', 'chestplate', 'leggings', 'boots']) R.push([`uranium:${m === 'uranium' ? 'enriched_uranium_armor_armor' : m + '_armor'}_${p}`, [ingot[m], 'uranium:casting_liner'], 'uranium:casting_booth']); }
 const flat = S.replace(/\n\s*/g, ' '), ings = s => [...s.matchAll(/ing\("([^"]+)"/g)].map(x => full(x[1]));

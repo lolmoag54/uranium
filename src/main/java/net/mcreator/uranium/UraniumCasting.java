@@ -38,7 +38,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -56,7 +55,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.ItemLore;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -115,6 +113,10 @@ public final class UraniumCasting {
     /** Outils coules a la fonderie (lingots), pour les metaux qui en ont. Ils n'ont plus de recette d'etabli. */
     static final Map<String, Integer> TOOLS = new java.util.LinkedHashMap<>();
     static { TOOLS.put("sword", 2); TOOLS.put("pickaxe", 3); TOOLS.put("axe", 3); TOOLS.put("shovel", 1); TOOLS.put("hoe", 2); }
+    /** Lingots pour chaque arme et bouclier de l'arsenal, qui ne se font plus qu'ici. */
+    static final Map<String, Integer> ARMS = Map.ofEntries(Map.entry("dagger", 1), Map.entry("parrying_dagger", 2), Map.entry("longsword", 2), Map.entry("greatsword", 4), Map.entry("katana", 2), Map.entry("rapier", 4),
+            Map.entry("saber", 2), Map.entry("battleaxe", 5), Map.entry("war_axe", 3), Map.entry("warhammer", 6), Map.entry("mace", 4), Map.entry("halberd", 4), Map.entry("glaive", 2), Map.entry("pike", 1), Map.entry("lance", 2),
+            Map.entry("quarterstaff", 1), Map.entry("scythe", 3), Map.entry("javelin", 1), Map.entry("throwing_knife", 1), Map.entry("tomahawk", 1), Map.entry("cestus", 3), Map.entry("shield", 1), Map.entry("tower_shield", 8));
     static final List<String> TOOL_METALS = List.of("uranium", "radium", "polonium", "plutonium");
     private static final EquipmentSlot[] SLOTS = {EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD};
 
@@ -130,9 +132,13 @@ public final class UraniumCasting {
     static String product(CompoundTag d) {
         String m = d.getStringOr("metal", "");
         if (!METALS.containsKey(m)) return "";
-        String s = shape(d, m);
-        return m.equals("ordnance") ? s : m + "_" + s;
+        return product(m, shape(d, m));
     }
+    static String product(String metal, String shape) { return metal.equals("ordnance") ? shape : metal + "_" + shape; }
+    /** Lingots pour un moule. */
+    static int cost(String shape) { return TOOLS.getOrDefault(shape, ARMS.getOrDefault(shape, 2)); }
+    /** Objets sortis d'une seule coulee : les armes de jet viennent par lots. */
+    static int count(String shape) { return shape.equals("throwing_knife") ? 4 : shape.equals("javelin") ? 2 : 1; }
 
     static double crit(CompoundTag d, long now) { return Math.max(0, d.getDoubleOr("crit", 0) - DECAY * Math.max(0, now - d.getLongOr("critAt", 0))); }
     static boolean station(String path) { return path.equals(BOOTH) || path.equals(FOUNDRY); }
@@ -201,7 +207,7 @@ public final class UraniumCasting {
                 if (scrap) held.shrink(1); else held.consume(n, p);
                 d.putString("metal", m.id);
                 d.putInt("tank", tank + n);
-                if (path.equals(FOUNDRY)) price(l, d);
+                if (path.equals(FOUNDRY)) price(d);
                 sync(l, e.getPos());
                 Vec3 c = center(e.getPos(), s).add(0, path.equals(BOOTH) ? 5 : 3.8, 0);
                 UraniumVfx.play(l, UraniumVfx.EMBERS, c, new Vec3(0, 1, 0), 1.2, UraniumVfx.FIRE);
@@ -225,7 +231,7 @@ public final class UraniumCasting {
         Direction left = UraniumReactor.facing(s).getClockWise();
         boolean back = hit.x * left.getStepX() + hit.z * left.getStepZ() > 0;
         d.putInt("shape", Math.floorMod(d.getIntOr("shape", 0) + (back ? -1 : 1), shapes(in).size()));
-        price(l, d);
+        price(d);
         sync(l, e.getPos());
         UraniumBosses.sound(l, Vec3.atCenterOf(e.getPos()), "block.iron_trapdoor.close", 0.5f, 1.5f);
     }
@@ -233,19 +239,7 @@ public final class UraniumCasting {
     /** Armure coulee par la cabine. L'uranium isole donne la combinaison isolee. */
     static String armor(String metal, int i) { return (metal.equals("uranium") ? "enriched_uranium_armor" : metal) + "_armor_" + PARTS[i]; }
 
-    /** Le prix est celui de la recette d'etabli de la meme arme, sans le manche ; les outils ont le leur (TOOLS). */
-    private static void price(ServerLevel l, CompoundTag d) {
-        Metal m = METALS.get(d.getStringOr("metal", ""));
-        int n = 0;
-        if (m.id.equals("ordnance")) n = 2;
-        else if (TOOLS.containsKey(shape(d, m.id))) n = TOOLS.get(shape(d, m.id));
-        else {
-            ItemStack ingot = new ItemStack(UraniumBosses.item(m.ingot));
-            var r = l.recipeAccess().byKey(ResourceKey.create(Registries.RECIPE, UraniumReactor.id("arsenal_" + product(d))));
-            if (r.isPresent()) for (Ingredient i : r.get().value().placementInfo().ingredients()) if (i.test(ingot)) n++;
-        }
-        d.putInt("cost", Math.max(1, n));
-    }
+    private static void price(CompoundTag d) { d.putInt("cost", cost(shape(d, d.getStringOr("metal", "")))); }
 
     // ================================================================== deroule
     private static void sync(ServerLevel l, BlockPos q) {
@@ -275,7 +269,7 @@ public final class UraniumCasting {
 
     private static void begin(ServerLevel l, BlockPos q, CompoundTag d, ServerPlayer p) {
         if (d.getIntOr("tank", 0) <= 0) { say(p, "Put ingots in first: right-click the console with them", ChatFormatting.YELLOW); return; }
-        price(l, d);
+        price(d);
         if (d.getIntOr("tank", 0) < d.getIntOr("cost", 1)) { say(p, "Not enough metal: " + d.getIntOr("cost", 1) + " ingots needed", ChatFormatting.RED); return; }
         if (!UraniumTechTree.TechTreeCommon.allowed(p, new ItemStack(UraniumBosses.item(product(d))))) { say(p, "Locked: discover the previous technologies first", ChatFormatting.RED); return; }
         d.putString("who", p.getUUID().toString());
@@ -412,7 +406,7 @@ public final class UraniumCasting {
             String id = product(d);
             ItemStack out;
             if (m.id.equals("ordnance")) out = quality == CRACKED ? new ItemStack(UraniumBosses.item(m.ingot), cost / 2) : new ItemStack(UraniumBosses.item(id), quality == MASTER ? 2 : 1); // une piece ne garde pas sa qualite : la belle coulee en donne deux
-            else out = forged(new ItemStack(UraniumBosses.item(id), id.endsWith("_throwing_knife") ? 4 : id.endsWith("_javelin") ? 2 : 1), m, cost, quality); // comme a l'etabli
+            else out = forged(new ItemStack(UraniumBosses.item(id), count(shape(d, m.id))), m, cost, quality);
             if (p != null && p.isAlive() && p.level() == l && p.distanceToSqr(c) < 100) p.getInventory().placeItemBackInInventory(out);
             else l.addFreshEntity(new ItemEntity(l, at.x, at.y, at.z, out, 0, 0.12, 0));
         }

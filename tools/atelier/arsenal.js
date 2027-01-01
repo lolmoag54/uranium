@@ -1,6 +1,6 @@
 // Armes de melee et boucliers par metal (2026-12-27, demande de Paul) : images, modeles, recettes, noeuds, textes et enchantements. MCreator FERME.
 // node tools/atelier/arsenal.js [planche.png]     Les listes (types, metaux, boucliers) et les nombres sont dans UraniumArsenal.java, lus ici : une seule source.
-// Un type nouveau : une ligne t(...) dans Java, son dessin dans SHAPE, sa recette dans GRID. Un metal nouveau : une ligne m(...), sa palette dans LOOK, sa place dans PLACE.
+// Un type nouveau : une ligne t(...) dans Java, son dessin dans SHAPE, son prix dans UraniumCasting.ARMS. Un metal nouveau : une ligne m(...), sa palette dans LOOK, sa place dans PLACE.
 const fs = require('fs'), mc = require('./mc.js'), { paint, poly, rect, circ, ring, sub, mir, arc, gear, P, G, rod, crack, both, C } = require('./outils.js'), { cube, build, quads } = require('./blocks.js'), { M, sheet, hex, mix, h2, fbm } = require('./art.js'), { render } = require('./view.js'), MF = require('./melee_fines.js'), FC = require('./facettes.js'), { A, D, J } = mc, { display } = MF;
 const SRC = mc.read(`${J}UraniumArsenal.java`), str = '"((?:[^"\\\\]|\\\\.)*)"', num = '(-?[\\d.]+)', BOARD = [];
 const TYPES = [...SRC.matchAll(new RegExp(`^ +t\\(${str}, ${str}, ${num}, ${num}, ${num}, ${str}((?:, [A-Z_]+)*)\\);`, 'gm'))].map(m => ({ id: m[1], name: m[2], text: m[6], traits: m[7].split(', ').filter(Boolean) }));
@@ -86,15 +86,9 @@ for (const m of METALS) for (const [i, g] of GUARDS.entries()) {
 
 fs.writeFileSync(mc.abs(`${A}gun_meshes/melee.mesh`), FC.pack(MELEE));
 
-// ------------------------------------------------------------------ recettes d'etabli. I : lingot, S : baton, L : cuir, P : planche
-const GRID = { dagger: [[' I', 'S '], 1], parrying_dagger: [['II', 'SL'], 1], longsword: [[' I ', ' I ', 'LSL'], 1], greatsword: [[' I ', 'III', 'LSL'], 1], katana: [['  I', ' I ', 'S  '], 1], rapier: [['  I', 'II ', 'SI '], 1], saber: [[' I', ' I', 'LS'], 1], battleaxe: [['III', 'ISI', ' S '], 1], war_axe: [['II ', 'ISL', ' S '], 1], warhammer: [['III', 'III', ' S '], 1], mace: [[' II', ' II', 'S  '], 1], halberd: [[' II', 'ISI', 'S  '], 1], glaive: [['  I', ' SI', 'S  '], 1], pike: [['  I', ' S ', 'S  '], 1], lance: [['  I', ' I ', 'SL '], 1], quarterstaff: [['  S', ' I ', 'S  '], 1], scythe: [['III', '  S', ' S '], 1], javelin: [['I', 'S', 'L'], 2], throwing_knife: [['I', 'L'], 4], tomahawk: [['IL', 'S '], 1], cestus: [['III', 'L L'], 1], shield: [['PIP', 'PPP', ' P '], 1], tower_shield: [['III', 'IPI', 'III'], 1] };
-const KEY = { S: 'minecraft:stick', L: 'minecraft:leather', P: '#minecraft:planks' }, RECIPES = [], shapeOf = r => r.pattern.map(l => l.replace(/./g, c => c === ' ' ? ' ' : '<' + [r.key[c]].flat().join() + '>')).join('/'), known = {};
-for (const f of fs.readdirSync(mc.abs(`${D}recipe`))) { if (/^arsenal_/.test(f)) { fs.unlinkSync(mc.abs(`${D}recipe/${f}`)); continue; } const r = JSON.parse(mc.read(`${D}recipe/${f}`)); if (r.pattern) known[shapeOf(r)] = f; }
-for (const m of METALS) {
-  mc.json(`${D}tags/item/arsenal_${m.id}.json`, { replace: false, values: [`uranium:${m.ingot}`] });
-  for (const t of [...TYPES, ...GUARDS]) { const [rows, n] = GRID[t.id], id = `${m.id}_${t.id}`, reg = `arsenal_${id}`, w = Math.max(...rows.map(r => r.length)), pattern = rows.map(r => r.padEnd(w)), key = Object.fromEntries([...new Set(pattern.join(''))].filter(c => c !== ' ').map(c => [c, c === 'I' ? `uranium:${m.ingot}` : KEY[c]])), r = { type: 'minecraft:crafting_shaped', category: 'equipment', pattern, key, result: { id: `uranium:${id}`, count: n } };
-    const mirror = { pattern: pattern.map(l => [...l].reverse().join('')), key }; for (const q of [r, mirror]) if (known[shapeOf(q)] && known[shapeOf(q)] !== reg) throw new Error(`meme grille : ${reg} et ${known[shapeOf(q)]}`); known[shapeOf(r)] = reg; mc.recipe(reg, r); RECIPES.push(reg); }
-}
+// ------------------------------------------------------------------ plus de recette d'etabli : tout se coule a la fonderie (prix : UraniumCasting.ARMS). L'etiquette du lingot sert a reparer a l'enclume
+for (const f of fs.readdirSync(mc.abs(`${D}recipe`))) if (/^arsenal_/.test(f)) fs.unlinkSync(mc.abs(`${D}recipe/${f}`));
+for (const m of METALS) mc.json(`${D}tags/item/arsenal_${m.id}.json`, { replace: false, values: [`uranium:${m.ingot}`] });
 
 // ------------------------------------------------------------------ enchantements de bouclier (elements MCreator, comme les autres)
 mc.json(`${D}tags/item/shields.json`, { replace: false, values: ['minecraft:shield', ...METALS.flatMap(m => GUARDS.map(g => `uranium:${m.id}_${g.id}`))] });
@@ -113,17 +107,13 @@ const taken = new Set([...(TREE + mc.read(`${J}UraniumFirearms.java`)).matchAll(
 const free = (sys, c, r) => { const o = []; for (let i = 0; i < 6; i++) for (let j = -8; j <= 8; j++) if (r + j >= 0 && !taken.has(`${sys} ${c + 1 + i} ${r + j}`)) o.push([i * 1.6 + Math.abs(j), c + 1 + i, r + j]); const [, x, y] = o.sort((a, b) => a[0] - b[0])[0]; taken.add(`${sys} ${x} ${y}`); return [x, y]; }; // la place libre la plus proche a droite du lingot
 for (const m of METALS) { const all = [...TYPES, ...GUARDS].map(t => `${m.id}_${t.id}`), quote = l => l.map(x => `"${x}"`).join(', '); if (HOME[m.id]) { const [node, sword] = HOME[m.id]; if (!TREE.includes(`"${node}", "${sword}"`)) throw new Error('case absente : ' + node); L.push(`        group("${node}", ${quote([sword, ...all])});`); continue; }
   const [, root, c, r] = TREE.match(new RegExp(`(?:add|bonus)\\("(\\w+)", "${m.ingot}", "[^"]*", "(?:[^"\\\\]|\\\\.)*", (\\d+), (\\d+),`)), [x, y] = free(SYS[m.id], +c, +r);
-  L.push(`        bonus("arms_${m.id}", "${m.id}_longsword", "${m.name} arms", "Every blade, polearm and shield made of ${m.name.toLowerCase()}. ${m.text ? m.text + ' ' : ''}Craft any one of them to discover them all.", ${x}, ${y}, EQUIPEMENT, SYS_${SYS[m.id]}, "${root}");`, `        group("arms_${m.id}", ${quote(all)});`); }
+  L.push(`        bonus("arms_${m.id}", "${m.id}_longsword", "${m.name} arms", "Every blade, polearm and shield made of ${m.name.toLowerCase()}. ${m.text ? m.text + ' ' : ''}Cast any one of them at the weapon foundry to discover them all.", ${x}, ${y}, EQUIPEMENT, SYS_${SYS[m.id]}, "${root}");`, `        group("arms_${m.id}", ${quote(all)});`); }
 mc.write(`${J}UraniumArsenalTree.java`, `package net.mcreator.uranium;
 
 import static net.mcreator.uranium.UraniumTechTree.TechTree.*;
 
-/** Genere par tools/atelier/arsenal.js : ne pas modifier a la main. Noeuds de l'arbre et recettes des armes et boucliers par metal (UraniumArsenal). */
+/** Genere par tools/atelier/arsenal.js : ne pas modifier a la main. Noeuds de l'arbre des armes et boucliers par metal (UraniumArsenal). */
 final class UraniumArsenalTree {
-    static final String[] RECIPES = {
-${RECIPES.map(r => `"${r}"`).reduce((o, r, i) => o + (i % 6 ? ' ' : (i ? '\n' : '') + '            ') + r + ',', '')}
-    };
-
     static void nodes() {
 ${L.join('\n')}
     }
@@ -133,5 +123,5 @@ ${L.join('\n')}
 `);
 mc.lang('item_group.uranium.arsenal', 'Blades & Shields', 'Lames et boucliers');
 for (const n of ['UraniumArsenal', 'UraniumArsenalTree']) mc.element(n, 'code', { reg: mc.snake(n), locked: true, path: '~/armes', files: [`${J}${n}.java`] });
-mc.save(); console.log(`${TYPES.length} types x ${METALS.length} metaux + ${GUARDS.length} boucliers = ${(TYPES.length + GUARDS.length) * METALS.length} objets, ${RECIPES.length} recettes`);
+mc.save(); console.log(`${TYPES.length} types x ${METALS.length} metaux + ${GUARDS.length} boucliers = ${(TYPES.length + GUARDS.length) * METALS.length} objets`);
 if (process.argv[2]) { sheet(BOARD, process.argv[2], { cols: 21, cell: 72 }); sheet(seen, process.argv[2].replace('.png', '_boucliers.png'), { cols: 8, cell: 220 }); }

@@ -4265,58 +4265,6 @@
       "path": "~/minerais/Radium/armor"
     },
     {
-      "name": "RadiumArmorBootsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "radium_armor_boots_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/radium_armor_boots_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Radium/armor"
-    },
-    {
-      "name": "RadiumArmorLeggingsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "radium_armor_leggings_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/radium_armor_leggings_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Radium/armor"
-    },
-    {
-      "name": "RadiumArmorBodyRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "radium_armor_body_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/radium_armor_body_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Radium/armor"
-    },
-    {
-      "name": "RadiumArmorHelmetRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "radium_armor_helmet_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/radium_armor_helmet_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Radium/armor"
-    },
-    {
       "name": "RadiumHoe",
       "type": "tool",
       "compiles": true,
@@ -13337,19 +13285,6 @@
       "path": "~/achievement"
     },
     {
-      "name": "ThoriumArmorHelmetRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "thorium_armor_helmet_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/thorium_armor_helmet_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Thorium/armor"
-    },
-    {
       "name": "WirelessTerminal",
       "type": "item",
       "compiles": true,
@@ -13683,19 +13618,6 @@
       "path": "~/minerais/Thorium"
     },
     {
-      "name": "ThoriumArmorBootsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "thorium_armor_boots_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/thorium_armor_boots_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Thorium/armor"
-    },
-    {
       "name": "AdvCore",
       "type": "achievement",
       "compiles": true,
@@ -13768,19 +13690,6 @@
         ]
       },
       "path": "~/machines/thorium"
-    },
-    {
-      "name": "ThoriumArmorLeggingsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "thorium_armor_leggings_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/thorium_armor_leggings_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Thorium/armor"
     },
     {
       "name": "LeachingreagentRecipe",
@@ -14520,19 +14429,6 @@
       "path": "~/machines/thorium"
     },
     {
-      "name": "ThoriumArmorBodyRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "thorium_armor_body_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/thorium_armor_body_recipe.json"
-        ]
-      },
-      "path": "~/minerais/Thorium/armor"
-    },
-    {
       "name": "AdvCrystal",
       "type": "achievement",
       "compiles": true,
@@ -14645,19 +14541,6 @@
         ]
       },
       "path": "~/achievement"
-    },
-    {
-      "name": "PoloniumArmorBodyRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "polonium_armor_body_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/polonium_armor_body_recipe.json"
-        ]
-      },
-      "path": "~/minerais/polonium/armor"
     },
     {
       "name": "TeleporteurOnTickUpdate",
@@ -15089,32 +14972,6 @@
       "path": "~/machines/poloniumdisolver"
     },
     {
-      "name": "PoloniumArmorLeggingsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "polonium_armor_leggings_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/polonium_armor_leggings_recipe.json"
-        ]
-      },
-      "path": "~/minerais/polonium/armor"
-    },
-    {
-      "name": "PoloniumArmorBootsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "polonium_armor_boots_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/polonium_armor_boots_recipe.json"
-        ]
-      },
-      "path": "~/minerais/polonium/armor"
-    },
-    {
       "name": "Poloniumdissolverprogress",
       "type": "procedure",
       "compiles": true,
@@ -15518,19 +15375,6 @@
         ]
       },
       "path": "~/minerais/Bismuth"
-    },
-    {
-      "name": "PoloniumArmorHelmetRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "polonium_armor_helmet_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/polonium_armor_helmet_recipe.json"
-        ]
-      },
-      "path": "~/minerais/polonium/armor"
     },
     {
       "name": "Steamcracker",
@@ -24712,19 +24556,6 @@
       "path": "~/computing/stockage/objets"
     },
     {
-      "name": "PlutoniumArmorBodyRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "plutonium_armor_body_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/plutonium_armor_body_recipe.json"
-        ]
-      },
-      "path": "~/minerais/plutonium/armor"
-    },
-    {
       "name": "FirstLightPrism",
       "type": "item",
       "compiles": true,
@@ -25989,19 +25820,6 @@
       "path": "~/nourriture"
     },
     {
-      "name": "PlutoniumArmorLeggingsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "plutonium_armor_leggings_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/plutonium_armor_leggings_recipe.json"
-        ]
-      },
-      "path": "~/minerais/plutonium/armor"
-    },
-    {
       "name": "GunBehaviors",
       "type": "code",
       "compiles": true,
@@ -26129,19 +25947,6 @@
         ]
       },
       "path": "~/mob/marine/trench_maw"
-    },
-    {
-      "name": "PlutoniumArmorBootsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "plutonium_armor_boots_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/plutonium_armor_boots_recipe.json"
-        ]
-      },
-      "path": "~/minerais/plutonium/armor"
     },
     {
       "name": "AshHaulerRecipe",
@@ -26404,19 +26209,6 @@
         ]
       },
       "path": "~/mob/butin"
-    },
-    {
-      "name": "PlutoniumArmorHelmetRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "plutonium_armor_helmet_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/uranium/recipe/plutonium_armor_helmet_recipe.json"
-        ]
-      },
-      "path": "~/minerais/plutonium/armor"
     },
     {
       "name": "LowVoltageCable",
