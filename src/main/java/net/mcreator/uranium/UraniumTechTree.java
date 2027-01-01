@@ -876,7 +876,7 @@ public final class UraniumTechTree {
             bonus("co_copilot_scarf", "copilot_scarf", "Copilot Scarf", "Dresses up your copilot robot. Only for looks.", 8, 53, EQUIPEMENT, SYS_PLASTICS, "co_body");
             bonus("co_hangar", "colossus_hangar", "Colossus storage bay", "A lift that puts a colossus away underground, safe from everything, and brings it back.", 1, 55, MACHINE, SYS_PLASTICS, "co_bay");
             // Datacenter (tools/atelier/datacenter.js, moteur : UraniumDatacenter) : tout en bonus
-            bonus("dc_cabinet", "server_cabinet", "Server cabinet", "Twelve bays behind a glass door: storage cells and modules, each with its lights. The network keeps its items there. Feed it with a power distribution unit.", 0, 60, MACHINE, SYS_RADIUM, "st_controller");
+            bonus("dc_cabinet", "server_cabinet", "Server cabinet", "Twelve bays behind a glass door: storage cells and modules, each with its lights. Disk lights: green empty, blue in use, orange no room for new types, red full, blinking red failed. The network keeps its items there. Feed it with a power distribution unit.", 0, 60, MACHINE, SYS_RADIUM, "st_controller");
             bonus("dc_pdu", "power_distribution_unit", "Power distribution unit", "Takes 2,400 V and feeds the controller, every cabinet and every compute rack of its network within 32 blocks.", 1, 60, MACHINE, SYS_RADIUM, "dc_cabinet");
             bonus("dc_ups", "ups_module", "UPS module", "100,000 FE of reserve in a cabinet. It also keeps the storage controller alive through a power cut.", 2, 60, MATIERE, SYS_RADIUM, "dc_pdu");
             bonus("dc_genset", "backup_generator", "Backup generator", "Starts by itself when the power distribution unit runs low.", 3, 60, MACHINE, SYS_RADIUM, "dc_pdu");
@@ -5799,7 +5799,7 @@ public final class UraniumTechTree {
             stBase(s, "Power it with a wire at 120 V: 8 FE/t, plus 4 to 8 per bus, terminal and assembler. Without power the whole network goes offline.");
             s.step("Storage blocks connect when they touch, or through storage cables. Storage cables only carry the network, not FE.")
                     .at(3, 1, 0).put("dc_cabinet", 3, 1, 1, 0.1f).put("st_cable", 3, 1, 0, 0.3f).put("st_cable", 4, 1, 0, 0.45f);
-            s.step("The server cabinet holds the storage cells, up to 12 cells and modules. Right-click it and put them in; the light of each one tells how it is doing.")
+            s.step("The server cabinet holds the storage cells, up to 12 cells and modules. Right-click it and put them in. Lights: green empty, blue in use, orange no room for new types, red full, blinking red failed.")
                     .at(3, 1, 1).flow("item_cell_1k", 2, 4.2f, 1.6f, 2.4f, 3.6f, 1.6f, 1.6f, 3.5f, 1.4f, 1.5f);
             s.step("Item cells 1k, 4k, 16k and 64k count bytes: up to 63 item types each. Fluid cells 1k to 16k hold up to 5 fluids: their own guide shows how to fill them. Several cabinets add their space together.")
                     .at(3, 1, 1).flow("fluid_cell_1k", 1, 4.2f, 1.6f, 2.4f, 3.6f, 1.6f, 1.6f, 3.5f, 1.4f, 1.5f);

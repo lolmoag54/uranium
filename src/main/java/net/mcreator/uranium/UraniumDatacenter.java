@@ -202,7 +202,15 @@ public final class UraniumDatacenter {
     static void busy(BlockEntity be, int slot) { if (be.getLevel() != null && slot < 12) BUSY.computeIfAbsent(be, k -> new long[12])[slot] = be.getLevel().getGameTime(); }
     private static boolean recent(BlockEntity be, int slot) { long[] b = BUSY.get(be); return b != null && b[slot] > 0 && be.getLevel().getGameTime() - b[slot] < 12; }
 
-    /** Un caractere par emplacement, lu par UraniumDatacenterClient. */
+    /** Etat d'un disque : x en panne, e vide, o entame, n plus de place pour un nouveau type, f plein. 'k' : capacite de la baie (RAID, compression). */
+    static char state(ItemStack s, double k) {
+        CellSpec x = UraniumStorage.is(s, TAPE) ? TAPE_SPEC : cellSpec(s);
+        if (x == null) return '.';
+        CellData d = CellSpec.data(s);
+        return failed(s) ? 'x' : blank(s) ? 'e' : x.usedBytes(d) >= (long) (x.bytes() * (x == TAPE_SPEC ? 1 : k)) ? 'f' : x.types(d) >= x.maxTypes() ? 'n' : 'o';
+    }
+
+    /** Un caractere par emplacement, lu par UraniumDatacenterClient. Un disque qui travaille est en majuscule. */
     static String leds(BlockEntity be) {
         Container c = (Container) be;
         double k = factor(c);
@@ -211,8 +219,8 @@ public final class UraniumDatacenter {
         for (int i = 0; i < c.getContainerSize(); i++) traffic |= recent(be, i);
         for (int i = 0; i < c.getContainerSize(); i++) {
             ItemStack s = c.getItem(i);
-            CellSpec x = UraniumStorage.is(s, TAPE) ? TAPE_SPEC : cellSpec(s);
-            if (x != null) b.append(failed(s) ? 'x' : recent(be, i) ? 'b' : x.usedBytes(CellSpec.data(s)) >= x.bytes() * (x == TAPE_SPEC ? 1 : k) * 0.95 ? 'f' : 'o');
+            char x = state(s, k);
+            if (x != '.') b.append(x != 'x' && recent(be, i) ? Character.toUpperCase(x) : x);
             else b.append(UraniumStorage.is(s, RAID) ? 'r' : UraniumStorage.is(s, COMPRESS) ? 'c' : UraniumStorage.is(s, SWITCH) ? traffic ? 't' : 's' : UraniumStorage.is(s, UPS) ? 'u' : '.');
         }
         return b.toString();
@@ -274,7 +282,7 @@ public final class UraniumDatacenter {
         if (risk > 0) for (int i = 0; i < c.getContainerSize(); i++) if (UraniumStorage.isCell(c.getItem(i)) && l.getRandom().nextDouble() < risk) fail(l, p, be, i, t >= HOT ? "overheating" : "wear");
         rebuild(l, p, be, n);
         if (now % 80 / 20 == 0) sound(l, p, "turbine_hum", SoundSource.BLOCKS, 0.08f + 0.22f * Math.min(1, cost(c) / 52f), 1.5f);
-        if (leds(be).indexOf('b') >= 0) sound(l, p, "minecraft:block.comparator.click", SoundSource.BLOCKS, 0.12f, 1.8f + l.getRandom().nextFloat() * 0.2f);
+        if (leds(be).chars().anyMatch(Character::isUpperCase)) sound(l, p, "minecraft:block.comparator.click", SoundSource.BLOCKS, 0.12f, 1.8f + l.getRandom().nextFloat() * 0.2f);
     }
 
     static void fail(ServerLevel l, BlockPos p, BlockEntity be, int slot, String why) {

@@ -71,6 +71,10 @@ public final class UraniumDatacenterClient {
         else if (v.open()) mc.setScreen(new Ops(v.data()));
     }
 
+    /** Couleur d'un etat de UraniumDatacenter.state, la meme sur la baie, dans son ecran et sur la console. */
+    static int diskColor(char k) { return switch (k) { case 'e' -> GOOD; case 'o' -> 0xFF3F8CFF; case 'n' -> WARN; default -> BAD; }; }
+    static String diskText(char k) { return switch (k) { case 'e' -> "empty"; case 'o' -> "in use"; case 'n' -> "no room for new types"; case 'f' -> "disk full"; default -> "failed disk"; }; }
+
     // ================================================================== modules dans la baie
     static final class Modules extends BlockEntityRenderState { float yaw; int light; final List<@Nullable ItemStackRenderState> rows = new ArrayList<>(); }
 
@@ -83,8 +87,9 @@ public final class UraniumDatacenterClient {
         private static @Nullable String model(char c, boolean on) {
             return switch (c) {
                 case 'x' -> on ? "dc_disk_fail" : "dc_disk_off";
+                case 'e' -> on ? "dc_disk_empty" : "dc_disk_off";
                 case 'o' -> on ? "dc_disk_ok" : "dc_disk_off";
-                case 'b' -> on ? "dc_disk_busy" : "dc_disk_off";
+                case 'n' -> on ? "dc_disk_types" : "dc_disk_off";
                 case 'f' -> on ? "dc_disk_full" : "dc_disk_off";
                 case 'r' -> on ? "dc_raid" : "dc_raid_off";
                 case 'c' -> on ? "dc_compress" : "dc_compress_off";
@@ -105,8 +110,9 @@ public final class UraniumDatacenterClient {
             s.yaw = 180 - UraniumReactor.facing(be.getBlockState()).toYRot();
             String led = be.getPersistentData().getStringOr("dcLed", "");
             boolean on = UraniumReactor.is(be.getBlockState(), "formed");
-            for (char c : led.toCharArray()) {
-                String m = model(c, on);
+            long now = be.getLevel().getGameTime();
+            for (char c : led.toCharArray()) { // un disque clignote vite quand il travaille, lentement quand il est en panne
+                String m = model(Character.toLowerCase(c), on && !(Character.isUpperCase(c) ? now / 2 % 2 == 0 : c == 'x' && now / 10 % 2 == 0));
                 s.rows.add(m == null ? null : cache.computeIfAbsent(m, k -> {
                     ItemStack i = new ItemStack(Items.STICK);
                     i.set(DataComponents.ITEM_MODEL, UraniumReactor.id(k));
@@ -179,8 +185,22 @@ public final class UraniumDatacenterClient {
                 UraniumStorage.Ui.slot(g, x, y);
                 if (UraniumDatacenter.failed(menu.slots.get(i).getItem())) g.fill(x, y, x + 16, y + 16, 0x90FF2020);
             }
+            for (int i = 0; i < menu.size; i++) { // apres toutes les cases, sinon la rangee du bas cache les voyants de celle du haut
+                char k = UraniumDatacenter.state(menu.slots.get(i).getItem(), UraniumDatacenter.factor(menu.slots.get(i).container));
+                if (k != '.') g.fill(leftPos + menu.slots.get(i).x, topPos + menu.slots.get(i).y + 16, leftPos + menu.slots.get(i).x + 16, topPos + menu.slots.get(i).y + 18, diskColor(k));
+            }
             frame(g, leftPos + 7, topPos + 59, 162, 24, 0xFF0D1116);
             UraniumStorage.Ui.playerSlots(g, leftPos, topPos + 94);
+        }
+
+        @Override
+        protected List<Component> getTooltipFromContainerItem(ItemStack s) {
+            List<Component> out = new ArrayList<>(super.getTooltipFromContainerItem(s));
+            if (hoveredSlot != null && hoveredSlot.index < menu.size) {
+                char k = UraniumDatacenter.state(s, UraniumDatacenter.factor(hoveredSlot.container));
+                if (k != '.') out.add(1, Component.literal("State: " + diskText(k)).withColor(diskColor(k) & 0xFFFFFF));
+            }
+            return out;
         }
 
         @Override
@@ -406,10 +426,12 @@ public final class UraniumDatacenterClient {
                 small(g, f, !on ? "No power" : c.getIntOr("build", 0) > 0 ? "Rebuilding " + c.getIntOr("build", 0) + "%" : c.getBooleanOr("raid", false) ? "RAID" : "No RAID", x + 6, y + 13, !on ? BAD : c.getIntOr("build", 0) > 0 ? WARN : DIM, 0.75f);
                 String led = c.getStringOr("led", "");
                 for (int i = 0; i < led.length(); i++) {
-                    char k = led.charAt(i);
-                    int col = !on && k != '.' ? 0xFF454C55 : switch (k) { case 'x' -> BAD; case 'f' -> WARN; case 'b' -> 0xFFFFFFFF; case 'o' -> GOOD; case 'r' -> 0xFFB58CFF; case 'c' -> 0xFFE08A40; case 's', 't' -> COLD; case 'u' -> 0xFFFFE27A; default -> 0xFF12161B; };
+                    boolean busy = Character.isUpperCase(led.charAt(i));
+                    char k = Character.toLowerCase(led.charAt(i));
+                    int col = !on && k != '.' ? 0xFF454C55 : switch (k) { case 'x', 'e', 'o', 'n', 'f' -> diskColor(k); case 'r' -> 0xFFB58CFF; case 'c' -> 0xFFE08A40; case 's', 't' -> COLD; case 'u' -> 0xFFFFE27A; default -> 0xFF12161B; };
                     g.fill(x + 92 + i * 10, y + 6, x + 100 + i * 10, y + 17, col);
-                    if (k != '.') b.zones.add(new Zone(x + 92 + i * 10, y + 6, 8, 11, null, "Bay " + (i + 1) + ": " + switch (k) { case 'x' -> "failed disk"; case 'f' -> "disk full"; case 'b' -> "disk working"; case 'o' -> "disk ready"; case 'r' -> "RAID controller"; case 'c' -> "compression"; case 'u' -> "UPS"; default -> "switch"; }));
+                    if (k == 'x') g.centeredText(f, "x", x + 96 + i * 10, y + 7, 0xFFFFFFFF);
+                    if (k != '.') b.zones.add(new Zone(x + 92 + i * 10, y + 6, 8, 11, null, "Bay " + (i + 1) + ": " + switch (k) { case 'x', 'e', 'o', 'n', 'f' -> diskText(k) + (busy ? ", working" : ""); case 'r' -> "RAID controller"; case 'c' -> "compression"; case 'u' -> "UPS"; default -> "switch"; }));
                 }
                 small(g, f, Float.isNaN(t) ? "outdoors" : Math.round(t) + " C", x + 222, y + 3, t >= UraniumDatacenter.HOT ? BAD : t >= 38 ? WARN : INK, 0.8f);
                 small(g, f, c.getIntOr("cost", 0) + " FE/t", x + 222, y + 13, DIM, 0.75f);

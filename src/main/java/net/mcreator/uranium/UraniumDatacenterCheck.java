@@ -69,6 +69,7 @@ public final class UraniumDatacenterCheck {
         time++;
         if (time == 20) { STONE = new Key(new ItemStack(Items.COBBLESTONE)); l.getChunk(A); l.getChunk(B); site(l, A); site(l, B); }
         if (time == 20) { lab(l); turbine(l); }
+        if (time == 20) states();
         if (time == 120) try { turbineOn(l); } catch (Exception x) { bad++; UraniumMod.LOGGER.error("DC CHECK FAIL", x); }
         if (time == 60) try { order(l); } catch (Exception x) { bad++; UraniumMod.LOGGER.error("DC CHECK FAIL", x); }
         if (time == 100) try { first(l); } catch (Exception x) { bad++; UraniumMod.LOGGER.error("DC CHECK FAIL", x); }
@@ -80,6 +81,32 @@ public final class UraniumDatacenterCheck {
             UraniumMod.LOGGER.info("DC CHECK finished, {} failure(s)", bad);
             e.getServer().halt(false);
         }
+    }
+
+    /** Un disque par etat : vide, entame, plus de place pour un type, plein, en panne. */
+    static ItemStack[] disks() {
+        ItemStack[] d = new ItemStack[5];
+        long[][] fill = {{0, 0}, {3, 64}, {63, 1}, {1, 1_000_000}, {1, 64}}; // types, objets par type
+        for (int i = 0; i < d.length; i++) {
+            d[i] = thing("item_cell_1k");
+            CellSpec x = UraniumStorage.cellSpec(d[i]);
+            List<UraniumStorage.StoredItem> in = new java.util.ArrayList<>();
+            for (var it : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+                if (in.size() >= fill[i][0]) break;
+                if (it != Items.AIR) in.add(new UraniumStorage.StoredItem(net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(new ItemStack(it)), Math.min(fill[i][1], (x.bytes() - x.bytesPerType()) * 8)));
+            }
+            if (!in.isEmpty()) d[i].set(UraniumStorage.CELL, new UraniumStorage.CellData(in, List.of(), List.of(), false, false));
+        }
+        UraniumDatacenter.mark(d[4], true);
+        return d;
+    }
+
+    private static void states() {
+        StringBuilder s = new StringBuilder();
+        for (ItemStack d : disks()) s.append(UraniumDatacenter.state(d, 1));
+        is("disk lights: empty, in use, types full, full, failed", s.toString(), "eonfx");
+        is("a full disk has room again with compression", UraniumDatacenter.state(disks()[3], 1.5), 'o');
+        is("a module is not a disk", UraniumDatacenter.state(thing("raid_controller"), 1), '.');
     }
 
     /** Turbine a vapeur : elle se ferme en un seul modele, garde ses ports, tourne, et rend ses blocs quand on en casse un. */
