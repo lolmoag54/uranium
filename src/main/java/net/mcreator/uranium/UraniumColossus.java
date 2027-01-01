@@ -136,18 +136,40 @@ public final class UraniumColossus {
     /** Travaux de la station, en plus des cinq pieces : WORKS soudure sur place, OFF la piece s'en va. */
     static final int WORKS = 32, OFF = 64, ARMS = LEFT_ARM | RIGHT_ARM;
 
+    /** Canons d'epaule (colosses_modeles.js, gun). length : du pivot a la bouche ; speed : blocs par tick, 0 : rayon instantane ; arc : hauteur de la cloche, en part de la distance. */
+    enum Gun {
+        MORTAR(15, 6, 0.06), NEEDLE(19, 0, 0), CRUCIBLE(9, 4, 0.03);
+
+        final double length, speed, arc;
+        Gun(double length, double speed, double arc) { this.length = length; this.speed = speed; this.arc = arc; }
+    }
+    /** Charge du canon avant le depart, en ticks. */
+    static final int CHARGE = 7;
+
+    /** Un tir en cours. prey, off : creature visee et point touche, suivis pendant le vol. */
+    private static final class Shell {
+        final ServerPlayer by;
+        final boolean right;
+        int age, time;
+        Vec3 from = Vec3.ZERO, to = Vec3.ZERO, off = Vec3.ZERO;
+        @Nullable Entity prey;
+        Shell(ServerPlayer by, boolean right) { this.by = by; this.right = right; }
+        Vec3 at(int t, double arc) { double k = (double) t / time; return from.lerp(to, k).add(0, 4 * arc * from.distanceTo(to) * k * (1 - k), 0); }
+    }
+
     /** health, speed, damage : facteurs ; w, h : boite en blocs ; floor, seat : plancher et avancee du cockpit ; leg : hanche ; torso, head, arm : hauteurs des pivots ; reach : ecart des epaules. */
     enum Frame {
-        AUROCHS("Aurochs", 1.4f, 1, 1, 6.5f, 23.5f, 80.6f, 0, 48, 52, 79, 74, 18, 87),
-        STRIX("Strix", 1, 1.3f, 0.95f, 6, 24.5f, 81.6f, 0, 50, 54, 80, 75, 17.5f, 88),
-        ARCTOS("Arctos", 1.65f, 0.85f, 1.1f, 7.5f, 24, 78.6f, 0, 46, 50, 77, 73, 19.4f, 86),
-        EMPUSA("Empusa", 0.85f, 1.4f, 1.05f, 5.5f, 24.5f, 84, 0, 52, 56, 82, 77, 15.6f, 90);
+        AUROCHS("Aurochs", 1.4f, 1, 1, 6.5f, 23.5f, 80.6f, 0, 48, 52, 79, 74, 18, Gun.MORTAR, 14.6f, 87, 5),
+        STRIX("Strix", 1, 1.3f, 0.95f, 6, 24.5f, 81.6f, 0, 50, 54, 80, 75, 17.5f, Gun.NEEDLE, 13.4f, 88, 3),
+        ARCTOS("Arctos", 1.65f, 0.85f, 1.1f, 7.5f, 24, 78.6f, 0, 46, 50, 77, 73, 19.4f, Gun.CRUCIBLE, 12.6f, 82, -3),
+        EMPUSA("Empusa", 0.85f, 1.4f, 1.05f, 5.5f, 24.5f, 84, 0, 52, 56, 82, 77, 15.6f, Gun.NEEDLE, 11.6f, 88, 2);
 
         final String title, id;
-        final float health, speed, damage, w, h, floor, seat, leg, torso, head, arm, reach, gun;
-        Frame(String title, float health, float speed, float damage, float w, float h, float floor, float seat, float leg, float torso, float head, float arm, float reach, float gun) {
+        final float health, speed, damage, w, h, floor, seat, leg, torso, head, arm, reach, gunX, gunY, gunZ;
+        final Gun gun;
+        Frame(String title, float health, float speed, float damage, float w, float h, float floor, float seat, float leg, float torso, float head, float arm, float reach, Gun gun, float gunX, float gunY, float gunZ) {
             this.title = title; id = title.toLowerCase(Locale.ROOT);
-            this.health = health; this.speed = speed; this.damage = damage; this.w = w; this.h = h; this.floor = floor; this.seat = seat; this.leg = leg; this.torso = torso; this.head = head; this.arm = arm; this.reach = reach; this.gun = gun;
+            this.health = health; this.speed = speed; this.damage = damage; this.w = w; this.h = h; this.floor = floor; this.seat = seat; this.leg = leg; this.torso = torso; this.head = head; this.arm = arm; this.reach = reach; this.gun = gun; this.gunX = gunX; this.gunY = gunY; this.gunZ = gunZ;
         }
         String mesh() { return "colossus_" + id; }
         String ability() { return switch (this) { case AUROCHS -> "Stampede"; case STRIX -> "Ghost Step"; case ARCTOS -> "Missile Salvo"; case EMPUSA -> "Pounce"; }; }
@@ -325,7 +347,7 @@ public final class UraniumColossus {
         private static final EntityDataAccessor<Integer> PARTS_ = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT), FIT = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT),
                 UP = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT), LINK = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT), ACT = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT),
                 L = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT), R = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT), GUNS = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT), FLAGS = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT), DOCK_ = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT), SPEC = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT);
-        static final int PUNCH_LEFT = 1, PUNCH_RIGHT = 2, SLAM = 3, PUNCH_TIME = 16, PUNCH_HIT = 7, SLAM_TIME = 30, SLAM_HIT = 14, TOGETHER = 6;
+        static final int PUNCH_LEFT = 1, PUNCH_RIGHT = 2, SLAM = 3, PUNCH_TIME = 20, PUNCH_HIT = 8, SLAM_TIME = 30, SLAM_HIT = 14, TOGETHER = 6;
         static final int ABILITY = 4, ULTIMATE = 5, RECHARGE = 240, AGREE = 30, RAM_FROM = 10, RAM_TO = 44, STEP_TO = 8, BEAM_FROM = 20, BEAM_TO = 72, LEAP = 8, FALL = 34, IMPACT = 42;
         /** FLAGS : garde, lames, projecteur, puis l'organe (numero + 1) a partir de ORGAN. */
         static final int GUARD = 1, BLADES = 2, LIGHT = 4, ORGAN = 8;
@@ -336,6 +358,8 @@ public final class UraniumColossus {
         @Nullable BlockPos bay;
         /** Compteurs locaux : age du geste et de la pose, cotes serveur et client. */
         int actTicks, fitTicks, seenAct, seenFit;
+        /** Images : le geste d'avant (numero, forme, duree), d'ou part le nouveau. */
+        int lastAct, fromAct, fromForm, fromTicks;
         private int jumpKeys, jumpMask, jumpWait, lastHit = -1;
         /** Travail suivant (bras remis apres un changement d'armes) et ameliorations a la fin du travail en cours, -1 : aucune. */
         private int next, nextUp = -1, dockTicks;
@@ -343,6 +367,10 @@ public final class UraniumColossus {
         private boolean armed = true, ready;
         private double top = Double.NaN;
         private final long[] gunAt = new long[2];
+        /** Tirs en cours : charge, puis vol du projectile. fired : un bit par canon, inverse a chaque tir (lu par l'animation de recul). */
+        private final List<Shell> shells = new ArrayList<>();
+        private int fired;
+        int gunTicksL = 99, gunTicksR = 99, seenFired = -1;
         private @Nullable Entity lastBy;
         /** Capacites. edgeUntil : fin du bonus de Ghost Step. mark : direction de l'esquive, ou point de chute. */
         private float resonance;
@@ -430,6 +458,9 @@ public final class UraniumColossus {
         float maxHealth() { return 800 * frame.health * HEALTH[tier(1)]; }
         float power() { return POWER[tier(0)] * frame.damage; }
         int act() { return entityData.get(ACT) & 7; }
+        static final int UPPERCUT = 0, STRAIGHT = 1, HOOK = 2;
+        /** Forme du coup de poing : elle tourne a chaque geste, pour qu'un enchainement varie. */
+        int form() { return (entityData.get(ACT) >> 3) % 3; }
         int resonance() { return entityData.get(SPEC) & 127; }
         boolean abilityReady() { return (entityData.get(SPEC) & 128) != 0; }
         /** Un pilote attend l'accord de l'autre. */
@@ -739,7 +770,8 @@ public final class UraniumColossus {
             if (act() != 0) swing(l, a, b);
             long now = l.getGameTime();
             systems(l, now, a, b);
-            entityData.set(GUNS, (now >= gunAt[0] ? 1 : 0) | (now >= gunAt[1] ? 2 : 0));
+            shells.removeIf(s -> shell(l, s));
+            entityData.set(GUNS, (now >= gunAt[0] ? 1 : 0) | (now >= gunAt[1] ? 2 : 0) | fired << 2);
             entityData.set(SPEC, (int) resonance | (now >= abilityAt ? 128 : 0) | (now - agreed[0] < AGREE ? 256 : 0) | (now - agreed[1] < AGREE ? 512 : 0));
             switch (dock()) {
                 case GLIDE -> glide(l);
@@ -1088,6 +1120,7 @@ public final class UraniumColossus {
                 UraniumBosses.fx(l, UraniumBosses.RING, at.add(0, 0.2, 0), 2, 14, 1.6, 12, COLORS[tier(0)]);
                 UraniumBosses.fx(l, UraniumBosses.SHAKE, at, 2.2, 0, 0, 26, 0);
             }
+            if (kind < SLAM && t == 5) UraniumBosses.sound(l, eye(), "entity.ender_dragon.flap", 3, 0.5f);
             if (kind < SLAM && t == PUNCH_HIT) punch(l, kind == PUNCH_RIGHT ? b : a, d, right().scale(kind == PUNCH_RIGHT ? 1 : -1));
             if (t >= time(kind, frame)) entityData.set(ACT, entityData.get(ACT) & ~7);
         }
@@ -1100,18 +1133,21 @@ public final class UraniumColossus {
             AABB box = new AABB(c, c).inflate(far - 5, 0, far - 5).expandTowards(0, frame.h, 0).inflate(0, 2, 0);
             boolean hit = false;
             float edge = edge(l);
+            Vec3 push = switch (form()) { case HOOK -> d.scale(1.2).subtract(side.scale(1.4)).add(0, 0.4, 0); case UPPERCUT -> d.scale(1).add(0, 1.1, 0); default -> d.scale(1.9).add(0, 0.45, 0); }; // le coup pousse dans son sens
             for (Entity e : targets(l, box, p)) {
                 Vec3 to = e.position().subtract(position());
                 double f = to.dot(d), s = to.dot(side);
                 if (f < 0 || f > frame.w / 2 + far + e.getBbWidth() / 2 || s < -4 - e.getBbWidth() / 2 || s > 6 + e.getBbWidth() / 2) continue;
-                strike(l, p, e, 24 * power() * edge * (blades ? 1.35f : 1), d.scale(1.8).add(0, 0.5, 0));
+                strike(l, p, e, 24 * power() * edge * (blades ? 1.35f : 1), push);
+                UraniumVfx.play(l, UraniumVfx.FLARE, e.getBoundingBox().getCenter(), d.scale(-1), 3, UraniumVfx.FIRE);
                 UraniumVfx.play(l, UraniumVfx.HULL, e.getBoundingBox().getCenter(), d.scale(-1), 2, UraniumVfx.FIRE);
                 hit = true;
             }
             Vec3 fist = position().add(0, frame.arm / SCALE * 0.8, 0).add(d.scale(frame.w / 2 + 6)).add(side.scale(2));
             if (blades) UraniumBosses.fx(l, UraniumBosses.SECTOR, position().add(0, 0.1, 0), getYRot(), 35, frame.w / 2 + far, 6, COLORS[tier(0)]);
             UraniumBosses.sound(l, fist, hit ? "block.anvil.land" : "entity.breeze.shoot", 3, hit ? 0.4f : 0.5f);
-            if (hit) UraniumBosses.fx(l, UraniumBosses.SHAKE, fist, 1, 0, 0, 9, 0);
+            if (onGround()) UraniumVfx.play(l, UraniumVfx.DUST, position().add(d.scale(frame.w / 2 + 2)).subtract(side.scale(2)), new Vec3(0, 1, 0), 3, 0x8A8378); // le pied d'appui
+            UraniumBosses.fx(l, UraniumBosses.SHAKE, fist, hit ? 1.2 : 0.35, 0, 0, hit ? 10 : 6, 0);
         }
 
         private List<Entity> targets(ServerLevel l, AABB box, @Nullable ServerPlayer p) {
@@ -1361,21 +1397,61 @@ public final class UraniumColossus {
                 if (pilot(k == 1) != p || now < gunAt[k]) continue;
                 gunAt[k] = now + 30;
                 if (pilot(k == 0) == p) gunAt[1 - k] = Math.max(gunAt[1 - k], now + 8);
-                Vec3 look = p.getLookAngle(), at = sight(l, p, 96);
-                Vec3 muzzle = position().add(0, frame.gun / SCALE, 0).add(right().scale((k == 1 ? 1 : -1) * frame.reach * 0.7 / SCALE)).add(look.scale(3.5));
-                UraniumVfx.play(l, UraniumVfx.MUZZLE, muzzle, look, 3, COLORS[tier(0)]);
-                UraniumBosses.bolt(l, muzzle, at, 6, COLORS[tier(0)]);
-                UraniumVfx.play(l, UraniumVfx.BLAST, at, look.scale(-1), 2.2, COLORS[tier(0)]);
-                UraniumBosses.sound(l, muzzle, "entity.warden.sonic_boom", 2, 1.4f);
-                UraniumBosses.sound(l, at, "entity.generic.explode", 2, 1.1f);
-                blast(l, p, at, 3, 10 * power(), 0.4);
+                fired ^= 1 << k;
+                shells.add(new Shell(p, k == 1));
                 return;
             }
         }
 
+        /** Bouche du canon : le tube pivote avec le regard du pilote, dans les memes limites que le modele. */
+        private Vec3 muzzle(ServerPlayer p, boolean right) {
+            return position().add(0, (frame.gunY + 0.4) / SCALE, 0).add(right().scale((right ? 1 : -1) * frame.gunX / SCALE)).add(Vec3.directionFromRotation(0, getYRot()).scale(-frame.gunZ / SCALE))
+                .add(Vec3.directionFromRotation(Mth.clamp(p.getXRot(), -50, 40), getYRot()).scale(frame.gun.length / SCALE));
+        }
+
+        /** Un tir, tick par tick : charge, depart, vol, impact. Rend vrai quand il est fini. */
+        private boolean shell(ServerLevel l, Shell s) {
+            Gun g = frame.gun;
+            String fx = "boss/colossus/" + g.name().toLowerCase(Locale.ROOT) + "/";
+            int color = COLORS[tier(0)], t = s.age++;
+            if (t <= CHARGE && (pilot(s.right) != s.by || tier(0) == 0)) return true;
+            if (t < CHARGE) {
+                Vec3 at = muzzle(s.by, s.right);
+                if (t == 0) UraniumBosses.sound(l, at, g == Gun.NEEDLE ? "block.respawn_anchor.charge" : g == Gun.MORTAR ? "block.piston.contract" : "item.firecharge.use", 4, g == Gun.NEEDLE ? 1.7f : 0.5f);
+                if (t % 2 == 0) UraniumVfx.fx(l, fx + "charge", at, s.by.getLookAngle(), 1.3, color);
+                return false;
+            }
+            if (t == CHARGE) {
+                s.from = muzzle(s.by, s.right);
+                s.to = sight(l, s.by, 96);
+                for (Entity e : targets(l, new AABB(s.to, s.to).inflate(0.6), s.by)) { s.prey = e; s.off = s.to.subtract(e.position()); break; }
+                Vec3 line = s.to.subtract(s.from);
+                s.time = g.speed == 0 ? 0 : Math.max(1, Mth.ceil(line.length() / g.speed));
+                UraniumVfx.fx(l, fx + "fire", s.from, line.normalize(), 1.6, color);
+                UraniumBosses.fx(l, UraniumBosses.SHAKE, position(), 0.5, 0, 0, 6, 0);
+                UraniumBosses.sound(l, s.from, "entity.generic.explode", 5, g == Gun.NEEDLE ? 1.5f : 0.7f);
+                UraniumBosses.sound(l, s.from, g == Gun.NEEDLE ? "entity.warden.sonic_boom" : g == Gun.MORTAR ? "entity.firework_rocket.large_blast" : "entity.ghast.shoot", 5, g == Gun.NEEDLE ? 1.3f : 0.5f);
+                if (g == Gun.NEEDLE) { UraniumBosses.fx(l, UraniumBosses.BEAM, s.from, line.x, line.y, line.z, 110 << 8 | 9, color); UraniumVfx.fx(l, fx + "fly", s.from, line, 1.4, color); }
+            }
+            if (s.prey != null && s.prey.isAlive()) s.to = s.prey.position().add(s.off); // le tir suit sa cible : viser juste touche, comme avant
+            int fly = t - CHARGE;
+            if (fly < s.time) {
+                Vec3 at = s.at(fly, g.arc);
+                UraniumVfx.fx(l, fx + "fly", at, s.at(fly + 1, g.arc).subtract(at), 1.5, color);
+                return false;
+            }
+            UraniumVfx.fx(l, fx + "hit", s.to, s.from.subtract(s.to).normalize(), 1.8, color);
+            UraniumBosses.fx(l, UraniumBosses.SHAKE, s.to, 0.4, 0, 0, 6, 0);
+            UraniumBosses.sound(l, s.to, "entity.generic.explode", 5, g == Gun.NEEDLE ? 1.2f : 0.6f);
+            UraniumBosses.sound(l, s.to, g == Gun.NEEDLE ? "entity.lightning_bolt.impact" : g == Gun.MORTAR ? "item.mace.smash_ground_heavy" : "block.lava.extinguish", 4, 0.7f);
+            blast(l, s.by, s.to, 3, 10 * power(), 0.4);
+            return true;
+        }
+
         // -------------------------------------------------------------- images (client)
         private void images() {
-            if (seenAct != entityData.get(ACT) >> 3) { seenAct = entityData.get(ACT) >> 3; actTicks = 0; } else actTicks++;
+            if (seenAct != entityData.get(ACT) >> 3) { fromAct = lastAct; fromForm = seenAct % 3; fromTicks = actTicks + 1; seenAct = entityData.get(ACT) >> 3; actTicks = 0; } else actTicks++;
+            lastAct = act();
             if (seenFit != entityData.get(FIT)) { seenFit = entityData.get(FIT); fitTicks = 0; } else fitTicks++;
             boolean first = restO < 0, held = dock() == HELD || dock() >= STORED;
             restO = rest; liftO = lift;
@@ -1391,6 +1467,10 @@ public final class UraniumColossus {
             amp = Mth.lerp(0.15f, amp, walk && onGround() ? 1 : 0);
             if (aloft && onGround()) bend = 1;
             aloft = !onGround();
+            int f = entityData.get(GUNS) >> 2, was = seenFired < 0 ? f : seenFired;
+            gunTicksL = ((f ^ was) & 1) != 0 ? 0 : Math.min(99, gunTicksL + 1);
+            gunTicksR = ((f ^ was) & 2) != 0 ? 0 : Math.min(99, gunTicksR + 1);
+            seenFired = f;
             bend = Mth.lerp(0.18f, bend, aloft ? getY() > yo ? 0.1f : 0.45f : 0);
         }
     }
@@ -1435,13 +1515,16 @@ public final class UraniumColossus {
             void shift(String n, Vec3 d) { ModelPart p = get(n); p.x -= (float) d.x; p.y -= (float) d.y; p.z += (float) d.z; }
         }
 
-        private static final Map<String, Rig> RIGS = new HashMap<>();
+        static final Map<String, Rig> RIGS = new HashMap<>();
         /** Les ressources ont ete rechargees : relire ce maillage. */
         static void forget(String mesh) { RIGS.remove(mesh); }
         static Rig rig(String mesh) { return RIGS.computeIfAbsent(mesh, Rig::new); }
 
         /** Comment dessiner : couleurs des plaques et des armes, tete ouverte (vue de l'interieur). */
-        record Look(int light, boolean lit, int plate, int arms, boolean noHead, boolean cabin, float share) {}
+        /** plate : teinte des objets plate_ (copilote), et couleur du metal pour les lueurs du blindage mk. mk : blindage monte, 0 a 5. */
+        record Look(int light, boolean lit, int plate, int arms, boolean noHead, boolean cabin, float share, int mk) {
+            Look(int light, boolean lit, int plate, int arms, boolean noHead, boolean cabin, float share) { this(light, lit, plate, arms, noHead, cabin, share, 0); }
+        }
 
         static void draw(Rig r, Bone b, Look k, PoseStack pose, SubmitNodeCollector out) {
             if (!b.part.visible) return;
@@ -1452,6 +1535,7 @@ public final class UraniumColossus {
             if (!head || !k.noHead) {
                 part(r, b.name, k, pose, out, solid, shine, -1);
                 if (k.plate != 0) part(r, "plate_" + b.name, k, pose, out, solid, shine, k.plate);
+                if (k.mk > 0) part(r, "mk" + k.mk + "_" + b.name, k, pose, out, solid, shine, -1);
             }
             if (k.cabin) part(r, "cabin_" + b.name, k, pose, out, solid, shine, -1);
             for (Bone c : b.kids) draw(r, c, k, pose, out);
@@ -1459,7 +1543,7 @@ public final class UraniumColossus {
         }
 
         private static void part(Rig r, String name, Look k, PoseStack pose, SubmitNodeCollector out, RenderType solid, RenderType shine, int color) {
-            int metal = name.startsWith("gun_") || name.startsWith("hand_") || name.startsWith("blade_") ? k.arms : -1;
+            int metal = name.startsWith("gun_") || name.startsWith("hand_") || name.startsWith("blade_") ? k.arms : name.startsWith("mk") ? k.plate : -1;
             MeshFile.draw(r.meshes.get(name), k.share, solid, pose, out, k.light, OverlayTexture.NO_OVERLAY, color);
             for (String g : new String[]{"glow_", "lamp_"}) {
                 float[] mesh = r.meshes.get(g + name);
@@ -1480,7 +1564,7 @@ public final class UraniumColossus {
         }
 
         // -------------------------------------------------------------- le colosse
-        static final class State extends EntityRenderState { Frame frame; int parts, fit, act, plate, arms; float yaw, hurt, damage, ph, amp, bend, t, k, head, gunL, gunR; int dir; boolean inside, cabin, guns, lit; float awake, sink, guard, blade; }
+        static final class State extends EntityRenderState { Frame frame; int parts, fit, act, plate, arms, mk; float yaw, hurt, damage, ph, amp, bend, t, k, head, gunL, gunR; int dir, form, fromAct, fromForm; float fromT; boolean inside, cabin, guns, lit; float awake, sink, guard, blade, kickL, kickR; boolean linked; }
 
         /** Images cles : temps, valeur, temps, valeur... */
         static float keys(float t, float... k) {
@@ -1488,6 +1572,9 @@ public final class UraniumColossus {
             for (int i = 2; i < k.length; i += 2) if (t < k[i]) return Mth.lerp((float) ease((t - k[i - 2]) / (k[i] - k[i - 2])), k[i - 1], k[i + 1]);
             return k[k.length - 1];
         }
+
+        /** Recul d'un canon : il se tasse pendant la charge, part d'un coup, revient lentement. */
+        static float kick(float t) { return keys(t, 0, 0, CHARGE - 1, 0.25f, CHARGE, 0.2f, CHARGE + 1.5f, 1, CHARGE + 6, 0.7f, CHARGE + 18, 0); }
 
         static final class Draw extends EntityRenderer<Colossus, State> {
             private final Frame frame;
@@ -1517,9 +1604,17 @@ public final class UraniumColossus {
                 s.blade = Mth.lerp(t, v.bladeO, v.blade);
                 s.act = v.act();
                 s.t = v.actTicks + t;
-                s.plate = v.tier(1) == 0 ? 0 : opaque(COLORS[v.tier(1)]);
+                s.form = v.form();
+                s.fromAct = v.fromAct;
+                s.fromForm = v.fromForm;
+                s.fromT = v.fromTicks;
+                s.mk = v.tier(1);
+            s.plate = s.mk == 0 ? 0 : opaque(COLORS[s.mk]);
                 s.arms = v.tier(0) == 0 ? -1 : opaque(COLORS[v.tier(0)]);
                 s.guns = v.tier(0) > 0;
+                s.kickL = kick(v.gunTicksL + t);
+                s.kickR = kick(v.gunTicksR + t);
+                s.linked = v.linked();
                 s.lit = v.complete();
                 Entity a = v.seat(false), b = v.seat(true);
                 s.gunL = a instanceof UraniumCopilot.Copilot && b != null ? b.getXRot(t) : a == null ? 0 : a.getXRot(t);
@@ -1530,7 +1625,37 @@ public final class UraniumColossus {
                 s.cabin = s.inside && view == COCKPIT;
             }
 
+            /** Un geste part de la pose du precedent : trois ticks de fondu, sinon un enchainement saute d'une pose a l'autre. */
             private static void pose(Rig r, State s) {
+                float in = s.act == 0 ? 1 : s.t / 3;
+                if (in >= 1) { body(r, s); return; }
+                int act = s.act, form = s.form;
+                float t = s.t;
+                s.act = s.fromAct;
+                s.form = s.fromForm;
+                s.t = s.fromT;
+                body(r, s);
+                Map<ModelPart, float[]> was = new HashMap<>();
+                r.all.values().forEach(b -> { ModelPart p = b.part; was.put(p, new float[]{p.x, p.y, p.z, p.xRot, p.yRot, p.zRot}); });
+                s.act = act;
+                s.form = form;
+                s.t = t;
+                body(r, s);
+                float k = (float) ease(in);
+                was.forEach((p, o) -> {
+                    p.x = Mth.lerp(k, o[0], p.x);
+                    p.y = Mth.lerp(k, o[1], p.y);
+                    p.z = Mth.lerp(k, o[2], p.z);
+                    p.xRot = Mth.lerp(k, o[3], p.xRot);
+                    p.yRot = Mth.lerp(k, o[4], p.yRot);
+                    p.zRot = Mth.lerp(k, o[5], p.zRot);
+                });
+            }
+
+            /** Repos, arme, frappe : trois poses melangees. */
+            private static float mix(float rest, float w, float wind, float s, float hit) { return rest * (1 - w - s) + wind * w + hit * s; }
+
+            private static void body(Rig r, State s) {
                 r.reset();
                 Frame f = s.frame;
                 boolean still = s.fit != 0 || s.parts != ALL;
@@ -1561,25 +1686,79 @@ public final class UraniumColossus {
                 al.zRot = -0.06f * s.awake;
                 fr.xRot = fl.xRot = (-0.3f - 0.15f * s.amp) * s.awake;
                 float twist = 0, lean = 0.05f * s.amp;
+                float step = 0, dip = 0; // pas en avant et descente du bassin, en unites du modele
                 if (s.act == Colossus.PUNCH_RIGHT || s.act == Colossus.PUNCH_LEFT) {
                     boolean right = s.act == Colossus.PUNCH_RIGHT;
-                    ModelPart arm = right ? ar : al, fore = right ? fr : fl; float up = s.inside ? 0.5f : 0; // vu de la tete, le poing doit monter dans l'image
-                    arm.xRot = keys(s.t, 0, arm.xRot, 4, 0.55f, 7, -1.5f - up, 10, -1.45f - up, 16, arm.xRot);
-                    arm.yRot = (right ? 1 : -1) * keys(s.t, 0, 0, 4, 0.1f, 7, -0.18f - up / 2, 10, -0.18f - up / 2, 16, 0);
-                    fore.xRot = keys(s.t, 0, fore.xRot, 4, -1.7f, 7, -0.05f, 10, -0.05f, 16, fore.xRot);
-                    twist = (right ? 1 : -1) * keys(s.t, 0, 0, 4, 0.3f, 7, -0.45f, 10, -0.4f, 16, 0);
+                    int k = right ? 1 : -1;
+                    ModelPart arm = right ? ar : al, fore = right ? fr : fl, off = right ? al : ar, offFore = right ? fl : fr;
+                    // arme en 4 ticks, part en accelerant, touche a PUNCH_HIT, rebondit, revient
+                    float go = Mth.clamp((s.t - 4) / (Colossus.PUNCH_HIT - 4), 0, 1), back = 1 - (float) ease(Mth.clamp((s.t - 12) / (Colossus.PUNCH_TIME - 12), 0, 1));
+                    float jolt = s.t > Colossus.PUNCH_HIT && s.t < 12 ? 0.07f * Mth.sin((s.t - Colossus.PUNCH_HIT) * Mth.PI / 4) : 0;
+                    float hips = (go * go - jolt) * back, hit = (go * go * go - jolt) * back, ready = (float) ease(Mth.clamp(s.t / 4, 0, 1));
+                    float w = ready * (1 - go * go), wf = ready * (1 - go * go * go); // l'epaule part avant le coude
+                    if (s.inside) { // vu de la tete, le buste ne tourne pas et le poing doit entrer dans l'image
+                        switch (s.form) {
+                            case Colossus.HOOK -> { arm.xRot = mix(arm.xRot, w, -1.7f, hips, -2); arm.yRot = k * mix(0, w, 0.9f, hips, -0.95f); fore.xRot = mix(fore.xRot, wf, -0.9f, hit, -0.4f); }
+                            case Colossus.UPPERCUT -> { arm.xRot = mix(arm.xRot, w, -0.7f, hips, -2.55f); arm.yRot = k * mix(0, w, -0.1f, hips, -0.4f); fore.xRot = mix(fore.xRot, wf, -1.7f, hit, -0.35f); }
+                            default -> { arm.xRot = mix(arm.xRot, w, 0.2f, hips, -2); arm.yRot = k * mix(0, w, 0.1f, hips, -0.43f); fore.xRot = mix(fore.xRot, wf, -2, hit, -0.05f); }
+                        }
+                    } else {
+                        float stride = 0;
+                        switch (s.form) {
+                            case Colossus.HOOK -> { // le bras s'ouvre a l'horizontale, le buste fait tout le chemin
+                                arm.xRot = mix(arm.xRot, w, 0.25f, hips, -0.25f);
+                                arm.zRot = mix(arm.zRot, w, k * 0.95f, hips, k * 1.3f);
+                                fore.xRot = mix(fore.xRot, wf, -1.2f, hit, -1.45f);
+                                twist = k * mix(0, w, 0.85f, hips, -1);
+                                lean = mix(lean, w, 0.05f, hips, 0.2f);
+                                stride = 0.8f;
+                            }
+                            case Colossus.UPPERCUT -> { // ramasse sous la cible, puis tout le corps se deplie
+                                arm.xRot = mix(arm.xRot, w, 0.5f, hips, -2.35f);
+                                arm.yRot = k * mix(0, w, 0, hips, 0.35f);
+                                fore.xRot = mix(fore.xRot, wf, -1.5f, hit, -0.7f);
+                                twist = k * mix(0, w, 0.6f, hips, -0.5f);
+                                lean = mix(lean, w, 0.42f, hips, -0.1f);
+                                crouch = Math.max(crouch, 0.62f * w);
+                                stride = 0.55f;
+                            }
+                            default -> { // direct : le coude recule, l'epaule passe devant ; le bras compense la rotation du buste pour rester droit devant
+                                arm.xRot = mix(arm.xRot, w, 0.85f, hips, -1.68f);
+                                arm.yRot = k * mix(0, w, 0.1f, hips, 0.62f);
+                                fore.xRot = mix(fore.xRot, wf, -2.05f, hit, -0.03f);
+                                twist = k * mix(0, w, 0.6f, hips, -0.78f);
+                                lean = mix(lean, w, -0.06f, hips, 0.26f);
+                                stride = 1;
+                            }
+                        }
+                        // l'autre bras garde le buste, puis recule d'autant
+                        off.xRot = mix(off.xRot, w, -0.95f, hips, 0.3f);
+                        off.yRot = k * mix(0, w, 0.35f, hips, 0.1f);
+                        offFore.xRot = mix(offFore.xRot, w, -1.8f, hips, -1.9f);
+                        // un pas : le pied oppose avance, l'autre pousse. En marche, les jambes gardent leur cadence
+                        float still2 = 1 - s.amp, foot = 0.27f * stride * hips * still2, up = (s.t < 10 ? 0.55f * Mth.sin(go * Mth.PI) : 0.4f * Mth.sin((1 - back) * Mth.PI)) * stride * still2;
+                        if (still2 > 0.05f) {
+                            float cr = Math.max(crouch, 0.12f * hips);
+                            leg(r, right ? "l" : "r", -foot, up, cr);
+                            leg(r, right ? "r" : "l", foot, 0, cr);
+                            crouch = cr;
+                            step = f.leg * Mth.sin(foot);
+                            dip = f.leg * (1 - Mth.cos(foot));
+                        }
+                    }
                 }
-                if (s.act == Colossus.SLAM) {
-                    float up = keys(s.t, 0, 0, 9, -2.75f, 11, -2.75f, 14, -1.05f, 21, -1.05f, 30, 0), in = keys(s.t, 0, 0, 9, 0.3f, 21, 0.3f, 30, 0), el = keys(s.t, 0, -0.3f, 9, -0.7f, 14, -0.1f, 21, -0.1f, 30, -0.3f);
-                    ar.xRot = al.xRot = up;
-                    ar.yRot = -in;
-                    al.yRot = in;
-                    fr.xRot = fl.xRot = el;
-                    lean = keys(s.t, 0, 0, 9, -0.15f, 14, 0.85f, 21, 0.85f, 30, 0);
-                    float down = keys(s.t, 0, 0, 10, 0, 14, 0.75f, 21, 0.75f, 30, 0);
-                    leg(r, "r", 0, 0, down);
-                    leg(r, "l", 0, 0, down);
-                    crouch = down;
+                if (s.act == Colossus.SLAM) { // se dresse, poings joints au-dessus de la tete, puis s'abat d'un bloc
+                    float end = Colossus.SLAM_TIME, hit = Colossus.SLAM_HIT, go = Mth.clamp((s.t - 10) / (hit - 10), 0, 1), back = 1 - (float) ease(Mth.clamp((s.t - 21) / (end - 21), 0, 1));
+                    float jolt = s.t > hit && s.t < hit + 5 ? 0.08f * Mth.sin((s.t - hit) * Mth.PI / 5) : 0;
+                    float down = (go * go * go - jolt) * back, w = (float) ease(Mth.clamp(s.t / 9, 0, 1)) * (1 - go * go * go), sink = s.inside ? 0.85f : 1;
+                    ar.xRot = al.xRot = mix(0, w, -2.9f, down, -0.2f - 1.15f * sink);
+                    ar.yRot = -0.34f * (w + down);
+                    al.yRot = 0.34f * (w + down);
+                    fr.xRot = fl.xRot = mix(-0.3f, w, -0.85f, down, -0.06f);
+                    lean = mix(0, w, -0.24f, down, 1);
+                    crouch = mix(0, Mth.sin(Math.min(s.t / 9, 1) * Mth.PI) * 0.5f, 0.6f, down, 0.85f); // il prend son elan avant de se dresser
+                    leg(r, "r", 0, 0, crouch);
+                    leg(r, "l", 0, 0, crouch);
                 }
                 if (s.act >= Colossus.ABILITY) {
                     boolean ultimate = s.act == Colossus.ULTIMATE;
@@ -1654,13 +1833,36 @@ public final class UraniumColossus {
                 }
                 r.get("gun_l").xRot = Mth.clamp(s.gunL, -50, 40) * Mth.DEG_TO_RAD * s.awake;
                 r.get("gun_r").xRot = Mth.clamp(s.gunR, -50, 40) * Mth.DEG_TO_RAD * s.awake;
+                recoil(r.get("gun_l"), s.kickL);
+                recoil(r.get("gun_r"), s.kickR);
+                if (s.cabin) cabin(r, s);
                 if (s.inside) return; // la tete reste fixe autour du pilote : ni balancement ni mal de mer
-                pelvis.y += f.leg * (1 - Mth.cos(Math.max(a, crouch) * (crouch > a ? 1 : Math.abs(cos))));
+                pelvis.y += f.leg * (1 - Mth.cos(Math.max(a, crouch) * (crouch > a ? 1 : Math.abs(cos)))) + dip;
+                pelvis.z -= step;
                 pelvis.zRot = 0.03f * s.amp * cos;
-                torso.xRot = lean;
-                torso.yRot = twist - 0.08f * s.amp * cos;
+                torso.xRot = lean - 0.05f * Math.max(s.kickL, s.kickR);
+                torso.yRot = twist - 0.08f * s.amp * cos + 0.07f * (s.kickL - s.kickR);
                 r.get("head").yRot = s.head * Mth.DEG_TO_RAD * s.awake - torso.yRot;
                 r.get("head").xRot = -0.6f * lean;
+            }
+
+            /** Le tube glisse en arriere dans son axe et se cabre un peu. */
+            private static void recoil(ModelPart g, float k) {
+                g.y -= 6 * k * Mth.sin(g.xRot);
+                g.z += 6 * k * Mth.cos(g.xRot);
+                g.xRot -= 0.16f * k;
+            }
+
+            /** Cabine : les bras du harnais accompagnent les coups, les hologrammes tournent et ne s'allument qu'une fois les deux pilotes relies. */
+            private static void cabin(Rig r, State s) {
+                boolean slam = s.act == Colossus.SLAM;
+                float punch = slam ? keys(s.t, 0, 0, 9, -1.1f, Colossus.SLAM_HIT, 0.3f, Colossus.SLAM_TIME, 0) : keys(s.t, 0, 0, 4, 0.3f, Colossus.PUNCH_HIT, -0.75f, Colossus.PUNCH_TIME, 0), idle = 0.03f * Mth.sin(s.ageInTicks * 0.07f) - 0.5f * s.guard;
+                r.get("rig_l").xRot = idle + (slam || s.act == Colossus.PUNCH_LEFT ? punch : 0) + 0.15f * s.kickL;
+                r.get("rig_r").xRot = idle + (slam || s.act == Colossus.PUNCH_RIGHT ? punch : 0) + 0.15f * s.kickR;
+                r.get("holo_l").yRot = s.ageInTicks * 0.025f;
+                r.get("holo_r").yRot = -s.ageInTicks * 0.025f;
+                r.get("holo_c").yRot = s.ageInTicks * 0.04f;
+                r.get("holo_l").visible = r.get("holo_r").visible = r.get("holo_c").visible = s.linked;
             }
 
             /** swing : hanche ; lift : genou plie pour passer le pas ; crouch : flexion des deux jambes. Le pied reste a plat. */
@@ -1684,7 +1886,7 @@ public final class UraniumColossus {
                 if (s.hurt > 0 && !s.inside) pose.mulPose(Axis.XP.rotationDegrees(Mth.sin(s.hurt) * s.hurt * s.damage / 300 * s.dir));
                 pose.scale(-SCALE, -SCALE, SCALE);
                 pose.translate(0, -1.5, 0);
-                draw(r, r.hull, new Look(s.lightCoords, s.lit, s.plate, s.arms, s.inside, s.cabin, share(s.distanceToCameraSq)), pose, out);
+                draw(r, r.hull, new Look(s.lightCoords, s.lit, s.plate, s.arms, s.inside, s.cabin, share(s.distanceToCameraSq), s.mk), pose, out);
                 pose.popPose();
                 super.submit(s, pose, out, camera);
             }

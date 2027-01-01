@@ -80,8 +80,9 @@
     "name": "Brain Scanner",
     "specialInformation": {
       "fixedValue": [
-        "Put in a blank neural core and stay within 3 blocks for 10 seconds.",
-        "Your brain stays yours: this is only a copy."
+        "Put in a blank neural core, then right-click again to sit down.",
+        "You will see your memories while it copies them. Your brain stays yours.",
+        "Sneak and right-click to take the core out."
       ]
     },
     "hardness": 3.5,

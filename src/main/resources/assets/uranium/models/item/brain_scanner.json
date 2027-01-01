@@ -1,5 +1,5 @@
 {
-  "parent": "uranium:block/brain_scanner",
+  "parent": "uranium:block/brain_scanner_item",
   "display": {
     "thirdperson": {
       "rotation": [

@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "default": {
+      "name": "default",
+      "map": {
+        "0": "brain_scanner_item",
+        "particle": "brain_scanner_item"
+      }
+    }
+  }
+}

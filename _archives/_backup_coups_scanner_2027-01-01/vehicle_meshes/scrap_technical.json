@@ -1,0 +1,1 @@
+{"paint":"patina","exhaust":[0.5,0.5375,-2.4125],"mount":[2.38,-1.2,1.5],"bones":{"hull":["",0,0,0],"steer0":["hull",13.6,7,-23],"steer1":["hull",-13.6,7,-23],"wheel0":["hull",13.6,7,22],"wheel1":["hull",-13.6,7,22],"door0":["hull",-12.7,11,-13],"door1":["hull",12.7,11,-13],"turret":["hull",0,13.6,20],"gun":["turret",0,38,19]}}
