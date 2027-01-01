@@ -77,6 +77,9 @@ import org.jspecify.annotations.Nullable;
  *  - Testudon : tortue de basalte. Lente, solide. Bombes de corium annoncees par des cercles ; se referme (coups presque nuls), puis entre en eruption.
  *  - Ardevor : heron de cendre. Rapide, fragile. Rayon sonique en ligne droite ; s'envole et pique sur un cercle.
  *  - Pagurok : bernard-l'ermite dans une tour de refroidissement. Jet de vapeur qui repousse ; sa tour aspire, puis les pinces ecrasent.
+ *  - Voltigar : salamandre de haute tension. La foudre tombe la ou se tenait sa cible ; ses isolateurs se dechargent en anneaux, pres puis loin.
+ *  - Mycodon : paresseux mange par les champignons. Nuages de spores au sol ; il s'enracine et se soigne, sauf si on le frappe assez fort.
+ * Chacun laisse un organe (UraniumGiants) a monter sur un colosse. En creatif : un oeuf d'apparition par espece.
  * Sous 40 % de vie, il enrage : plus rapide, plus fort, attaques speciales plus frequentes et plus larges.
  * Ils sortent de terre avec l'appat sismique, ou parfois tout seuls pendant qu'on pilote. Leur niveau de menace suit les ameliorations du colosse.
  * A pied, on les blesse quatre fois moins. Modeles et objet : tools/atelier/kaijus.js. Maillages lus et dessines par UraniumColossus.Client.
@@ -93,9 +96,11 @@ public final class UraniumKaiju {
     enum Species {
         TESTUDON(10, 14, 900, 0.17, 1.6f, 45, 6, 9, 13.5, 0, 0xFF7A1E, BossEvent.BossBarColor.RED),
         ARDEVOR(5.5f, 25, 600, 0.36, 4, 36, 8, 15, 20.8, 11, 0x5CC8FF, BossEvent.BossBarColor.BLUE),
-        PAGUROK(11, 17, 760, 0.24, 2.4f, 52, 7, 7, 4.6, 6.5, 0x8FE04A, BossEvent.BossBarColor.GREEN);
+        PAGUROK(11, 17, 760, 0.24, 2.4f, 52, 7, 7, 4.6, 6.5, 0x8FE04A, BossEvent.BossBarColor.GREEN),
+        VOLTIGAR(8.5f, 9, 700, 0.3, 3.4f, 40, 9, 9, 4.2, 12, 0xB58CFF, BossEvent.BossBarColor.PURPLE),
+        MYCODON(8, 22, 980, 0.2, 2.4f, 48, 9, 8, 20, 7.5, 0xFFB53D, BossEvent.BossBarColor.YELLOW);
 
-        final String id = name().toLowerCase(Locale.ROOT);
+        final String id = name().toLowerCase(Locale.ROOT), title = name().charAt(0) + id.substring(1);
         final float w, h, turn, damage;
         final int health, color;
         final double speed, reach, cycle, up, out;
@@ -139,14 +144,13 @@ public final class UraniumKaiju {
 
     static boolean near(ServerLevel l, Vec3 at) { return !l.getEntitiesOfClass(Kaiju.class, new AABB(at, at).inflate(APART), LivingEntity::isAlive).isEmpty(); }
 
-    static boolean summon(ServerLevel l, Vec3 from) {
+    /** s : espece voulue, ou null au hasard. */
+    static boolean summon(ServerLevel l, Vec3 from, @Nullable Species s) {
         Vec3 at = spot(l, from, AWAY);
         if (at == null) return false;
-        Species s = Species.values()[l.getRandom().nextInt(Species.values().length)];
+        if (s == null) s = Species.values()[l.getRandom().nextInt(Species.values().length)];
         Kaiju k = new Kaiju(TYPES.get(s), l, s);
-        int level = 0;
-        for (Colossus c : l.getEntitiesOfClass(Colossus.class, new AABB(from, from).inflate(96))) level = Math.max(level, Math.max(c.tier(0), c.tier(1)));
-        k.threat(level);
+        k.threat(level(l, from));
         Vec3 d = from.subtract(at);
         k.snapTo(at.x, at.y, at.z, (float) (Mth.atan2(-d.x, d.z) * Mth.RAD_TO_DEG), 0);
         k.start(Kaiju.RISE);
@@ -158,6 +162,13 @@ public final class UraniumKaiju {
         return true;
     }
 
+    /** La menace suit le meilleur colosse des environs. */
+    private static int level(ServerLevel l, Vec3 at) {
+        int n = 0;
+        for (Colossus c : l.getEntitiesOfClass(Colossus.class, new AABB(at, at).inflate(96))) n = Math.max(n, Math.max(c.tier(0), c.tier(1)));
+        return n;
+    }
+
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void lure(PlayerInteractEvent.RightClickBlock e) {
         if (e.isCanceled() || !UraniumBosses.holds(e.getItemStack(), LURE)) return;
@@ -165,7 +176,7 @@ public final class UraniumKaiju {
         e.setCancellationResult(InteractionResult.SUCCESS);
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p) || !(e.getLevel() instanceof ServerLevel l)) return;
         Vec3 at = Vec3.atBottomCenterOf(e.getPos().above());
-        String no = l.getDifficulty() == Difficulty.PEACEFUL ? "Nothing answers in peaceful difficulty" : near(l, at) ? "A kaiju is already here" : summon(l, at) ? null : "It needs open ground, under the sky";
+        String no = l.getDifficulty() == Difficulty.PEACEFUL ? "Nothing answers in peaceful difficulty" : near(l, at) ? "A kaiju is already here" : summon(l, at, UraniumGiants.organ(p.getOffhandItem())) ? null : "It needs open ground, under the sky";
         if (no != null) { UraniumColossus.say(p, no, ChatFormatting.YELLOW); return; }
         e.getItemStack().consume(1, p);
         UraniumBosses.fx(l, UraniumBosses.RING, at.add(0, 0.2, 0), 1, 24, 1, 30, UraniumVfx.FIRE);
@@ -177,7 +188,7 @@ public final class UraniumKaiju {
     public static void noise(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 1200 != 0 || !(p.getVehicle() instanceof Colossus v) || !v.linked() || v.dock() != UraniumColossus.FREE) return;
         ServerLevel l = p.level();
-        if (l.getDifficulty() != Difficulty.PEACEFUL && l.getGameRules().get(GameRules.SPAWN_MONSTERS) && l.getRandom().nextInt(RARE) == 0 && !near(l, v.position())) summon(l, v.position());
+        if (l.getDifficulty() != Difficulty.PEACEFUL && l.getGameRules().get(GameRules.SPAWN_MONSTERS) && l.getRandom().nextInt(RARE) == 0 && !near(l, v.position())) summon(l, v.position(), null);
     }
 
     // ================================================================== la creature
@@ -185,9 +196,9 @@ public final class UraniumKaiju {
         /** ACT : numero * 8 + geste. LEVEL : menace, de 0 a 5, + RAGE. */
         private static final EntityDataAccessor<Integer> ACT = SynchedEntityData.defineId(Kaiju.class, EntityDataSerializers.INT), LEVEL = SynchedEntityData.defineId(Kaiju.class, EntityDataSerializers.INT);
         static final int BITE = 1, STOMP = 2, SPECIAL = 3, RISE = 4, STAGGER = 5, POWER = 6, ROAR = 7;
-        static final int[] TIME = {0, 26, 42, 70, 60, 40, 0, 50}, POWERS = {100, 66, 84};
-        /** Eruption de Testudon, envol et impact d'Ardevor, ecrasement de Pagurok. */
-        static final int ERUPT = 84, FLY = 16, DIVE = 46, CRUSH = 66;
+        static final int[] TIME = {0, 26, 42, 70, 60, 40, 0, 50}, POWERS = {100, 66, 84, 104, 112};
+        /** Eruption de Testudon, envol et impact d'Ardevor, ecrasement de Pagurok, premiere decharge de Voltigar, floraison de Mycodon. */
+        static final int ERUPT = 84, FLY = 16, DIVE = 46, CRUSH = 66, SURGE = 50, BLOOM = 94;
         private static final int RAGE = 8;
         static final int BITE_HIT = 12, STOMP_HIT = 22, DYING = 70;
 
@@ -196,6 +207,9 @@ public final class UraniumKaiju {
         private @Nullable ServerBossEvent bar;
         int actTicks, seenAct;
         private int rest = 20, charge = 100, stuck;
+        /** provoked : jusqu'a quand il ne voit que le colosse qui l'a nargue. hurt : degats recus pendant la floraison. */
+        private long provoked;
+        private float hurt;
         /** Alterne les deux capacites. */
         private boolean flip;
         private double pace;
@@ -220,6 +234,23 @@ public final class UraniumKaiju {
 
         @Override protected void addAdditionalSaveData(ValueOutput o) { super.addAdditionalSaveData(o); o.putInt("threat", threat()); }
         @Override protected void readAdditionalSaveData(ValueInput i) { super.readAdditionalSaveData(i); threat(i.getIntOr("threat", 0)); }
+
+        @Override protected net.minecraft.network.chat.Component getTypeName() { return net.minecraft.network.chat.Component.literal(kind.title); }
+
+        /** Oeuf, commande ou generateur : il sort de terre, comme avec l'appat. */
+        @Override
+        public net.minecraft.world.entity.@Nullable SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor l, net.minecraft.world.DifficultyInstance d, net.minecraft.world.entity.EntitySpawnReason why, net.minecraft.world.entity.@Nullable SpawnGroupData g) {
+            threat(UraniumKaiju.level(l.getLevel(), position()));
+            if (act() == 0) start(RISE);
+            return super.finalizeSpawn(l, d, why, g);
+        }
+
+        /** Corne d'un colosse : pendant dix secondes, c'est lui qu'il veut. */
+        void provoke(ServerPlayer p) {
+            if (!valid(p)) return;
+            setTarget(p);
+            provoked = level().getGameTime() + 200;
+        }
 
         int act() { return entityData.get(ACT) & 7; }
         int threat() { return entityData.get(LEVEL) & 7; }
@@ -275,6 +306,7 @@ public final class UraniumKaiju {
                 } else amount *= 0.25f;
             }
             boolean hit = super.hurtServer(l, src, amount);
+            if (hit && act() == POWER && kind == Species.MYCODON && actTicks < BLOOM && (hurt += amount) > getMaxHealth() * 0.07f) { reel(l); return true; } // floraison interrompue
             if (hit && poise > kind.health * 0.22f) reel(l);
             return hit;
         }
@@ -285,6 +317,7 @@ public final class UraniumKaiju {
             spawnAtLocation(l, new ItemStack(UraniumBosses.item("steel_plate"), 12 + random.nextInt(9)));
             spawnAtLocation(l, new ItemStack(UraniumBosses.item("enricheduranium"), 6 + random.nextInt(5)));
             spawnAtLocation(l, new ItemStack(Items.DIAMOND, 2 + random.nextInt(4)));
+            spawnAtLocation(l, new ItemStack(UraniumBosses.item(UraniumGiants.ORGANS[kind.ordinal()])));
             String[] metal = {"thoriumingot", "thoriumingot", "enricheduranium", "radiumingot", "poloniumingot", "plutoniumingot"};
             spawnAtLocation(l, new ItemStack(UraniumBosses.item(metal[threat()]), 3 + random.nextInt(4)));
         }
@@ -321,7 +354,7 @@ public final class UraniumKaiju {
             if (charge > 0) charge = Math.max(0, charge - (raging() ? 2 : 1));
             if (!raging() && getHealth() < getMaxHealth() * 0.4f && !firm() && act() != POWER) rage(l);
             if (raging() && tickCount % 5 == 0) UraniumVfx.play(l, UraniumVfx.VAPOR, position().add((random.nextDouble() - 0.5) * kind.w, kind.h * (0.4 + 0.4 * random.nextDouble()), (random.nextDouble() - 0.5) * kind.w), new Vec3(0, 0.3, 0), 3, kind.color);
-            if (tickCount % 20 == 0 || !valid(getTarget())) setTarget(l.players().stream().filter(this::valid).min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null));
+            if (tickCount % 20 == 0 && l.getGameTime() >= provoked || getTarget() == null) setTarget(l.players().stream().filter(this::valid).min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null));
             LivingEntity seen = getTarget();
             double want = 0;
             if (act() != 0) perform(l, seen);
@@ -343,7 +376,10 @@ public final class UraniumKaiju {
             }
         }
 
-        private boolean valid(@Nullable LivingEntity e) { return e instanceof ServerPlayer p && p.isAlive() && !p.isCreative() && !p.isSpectator() && p.level() == level() && distanceToSqr(p) < 96 * 96; }
+        /** En creatif, il laisse le joueur tranquille a pied, mais se bat contre son colosse. */
+        private boolean valid(@Nullable LivingEntity e) { return e instanceof ServerPlayer p && p.isAlive() && (!p.isCreative() || p.getVehicle() instanceof Colossus) && !p.isSpectator() && p.level() == level() && distanceToSqr(p) < 96 * 96; }
+
+        @Override protected @Nullable LivingEntity asValidTarget(@Nullable LivingEntity e) { return valid(e) ? e : null; }
 
         private void face(Vec3 at, float max) {
             Vec3 d = at.subtract(position());
@@ -364,7 +400,7 @@ public final class UraniumKaiju {
                 if (q != null) { snapTo(q.x, q.y, q.z, getYRot(), 0); face(e.position(), 180); start(RISE); return 0; }
             }
             boolean ahead = d.horizontalDistance() < 1 || d.multiply(1, 0, 1).normalize().dot(fwd()) > 0.85;
-            boolean power = switch (kind) { case TESTUDON -> gap < 16; case ARDEVOR -> gap < 44; case PAGUROK -> ahead && gap < 26; };
+            boolean power = switch (kind) { case TESTUDON -> gap < 16; case ARDEVOR -> gap < 44; case PAGUROK -> ahead && gap < 26; case VOLTIGAR -> gap < 22; case MYCODON -> getHealth() < getMaxHealth() * 0.85f; };
             if (rest == 0 && charge == 0 && power && (flip || gap <= 6)) { flip = false; charge = 150; start(POWER); }
             else if (rest == 0 && gap < kind.reach) {
                 if (random.nextInt(3) == 0) start(STOMP); else if (ahead) start(BITE);
@@ -403,10 +439,14 @@ public final class UraniumKaiju {
                 case TESTUDON -> shell(l, t, e);
                 case ARDEVOR -> dive(l, t, e);
                 case PAGUROK -> draft(l, t);
+                case VOLTIGAR -> surge(l, t);
+                case MYCODON -> bloom(l, t);
             } else if (k == SPECIAL) switch (kind) {
                 case TESTUDON -> bombs(l, t, e);
                 case ARDEVOR -> beam(l, t, e);
                 case PAGUROK -> steam(l, t, e);
+                case VOLTIGAR -> storm(l, t, e);
+                case MYCODON -> spores(l, t, e);
             }
             if (t < time(k) || act() != k) return;
             entityData.set(ACT, entityData.get(ACT) & ~7);
@@ -514,6 +554,100 @@ public final class UraniumKaiju {
             UraniumBosses.fx(l, UraniumBosses.RING, near.add(0, 0.2, 0), 2, r + 3, 1.6, 12, kind.color);
             UraniumBosses.fx(l, UraniumBosses.SHAKE, near, 2, 0, 0, 20, 0);
             UraniumBosses.sound(l, near, "block.anvil.land", 6, 0.3f);
+        }
+
+        /** Le haut de son isolateur central. */
+        private Vec3 pylon() { return position().add(0, 11.4, 0).add(fwd().scale(0.6)); }
+
+        /** Voltigar : un cercle sous sa cible tous les huit ticks, la foudre y tombe dix-huit ticks plus tard. Il suffit de ne pas s'arreter. */
+        private void storm(ServerLevel l, int t, @Nullable Entity e) {
+            if (e != null) face(e.position(), kind.turn * 0.5f);
+            if (t == 1) marks.clear();
+            if (t == 2) UraniumBosses.sound(l, mouth(), "block.beacon.activate", 5, 1.7f);
+            int every = raging() ? 5 : 8;
+            if (t >= 10 && t <= 46 && (t - 10) % every == 0 && e != null) {
+                Vec3 q = floor(l, e.position());
+                marks.add(q);
+                UraniumBosses.fx(l, UraniumBosses.CIRCLE, q.add(0, 0.1, 0), 4.5, 0, 0, 18, kind.color);
+                UraniumVfx.play(l, UraniumVfx.CRACKLE, pylon(), new Vec3(0, 1, 0), 4, kind.color);
+            }
+            int i = (t - 28) / every;
+            if (t < 28 || (t - 28) % every != 0 || i >= marks.size()) return;
+            Vec3 q = marks.get(i);
+            UraniumBosses.bolt(l, pylon(), q.add(0, 24, 0), 6, kind.color);
+            UraniumBosses.bolt(l, q.add(0, 24, 0), q, 8, kind.color);
+            UraniumVfx.play(l, UraniumVfx.CRACKLE, q, new Vec3(0, 1, 0), 5, kind.color);
+            UraniumBosses.sound(l, q, "entity.lightning_bolt.impact", 4, 0.9f);
+            blast(l, q, 4.5, 0.5f, 0.3);
+        }
+
+        /** Trois decharges : le disque autour de lui, la couronne dehors, puis le disque encore (et la couronne s'il enrage). Chaque zone est montree avant. */
+        private void surge(ServerLevel l, int t) {
+            double in = 13, out = 27;
+            if (t == 2) { UraniumBosses.sound(l, position(), "entity.warden.sonic_charge", 5, 1.3f); UraniumBosses.fx(l, UraniumBosses.IMPLODE, pylon(), 12, 0, 0, SURGE, kind.color); }
+            if (t < SURGE && t % 6 == 0) UraniumVfx.play(l, UraniumVfx.CRACKLE, pylon(), new Vec3(0, 1, 0), 5, kind.color);
+            for (int i = 0; i < (raging() ? 4 : 3); i++) {
+                int at = SURGE + i * 14;
+                boolean far = i % 2 == 1;
+                if (t == at - 14) UraniumBosses.fx(l, far ? UraniumBosses.RING : UraniumBosses.CIRCLE, position().add(0, 0.1, 0), far ? in : in, far ? out : 0, far ? 0.8 : 0, 14, kind.color);
+                if (t != at) continue;
+                for (Entity x : victims(l, getBoundingBox().inflate(out))) {
+                    double d = x.position().subtract(position()).horizontalDistance() + (far ? x.getBbWidth() / 2 : -x.getBbWidth() / 2);
+                    if (far ? d <= in || d > out + x.getBbWidth() : d > in || Math.abs(x.getY() - getY()) > 12) continue;
+                    strike(l, x, 0.7f, x.position().subtract(position()).multiply(1, 0, 1).normalize().scale(0.5));
+                    UraniumBosses.bolt(l, pylon(), x.getBoundingBox().getCenter(), 8, kind.color);
+                }
+                for (int k = 0; k < 10; k++) UraniumBosses.bolt(l, pylon(), floor(l, position().add(UraniumBosses.dir(k * 36 + random.nextInt(20)).scale(far ? in + 2 + random.nextInt(12) : 4 + random.nextInt(8)))), 7, kind.color);
+                UraniumBosses.fx(l, UraniumBosses.RING, position().add(0, 0.2, 0), far ? in : 2, far ? out : in, 1.6, 9, kind.color);
+                UraniumBosses.fx(l, UraniumBosses.SHAKE, position(), 1.4, 0, 0, 12, 0);
+                UraniumBosses.sound(l, position(), "entity.lightning_bolt.thunder", 5, 1.2f);
+            }
+        }
+
+        /** Mycodon secoue son dos : des nuages de spores restent au sol. Ils rongent ceux qui y restent. */
+        private void spores(ServerLevel l, int t, @Nullable Entity e) {
+            if (e != null) face(e.position(), kind.turn * 0.5f);
+            if (t == 8) {
+                marks.clear();
+                UraniumBosses.sound(l, position(), "entity.ravager.roar", 4, 0.3f);
+                for (int i = 0; i < (raging() ? 8 : 5); i++) {
+                    Vec3 q = floor(l, e != null && i == 0 ? e.position() : (e == null ? position() : e.position()).add(UraniumBosses.dir(random.nextInt(360)).scale(6 + random.nextInt(9))));
+                    marks.add(q);
+                    UraniumBosses.fx(l, UraniumBosses.CIRCLE, q.add(0, 0.1, 0), 6, 0, 0, 20, kind.color);
+                }
+            }
+            if (t == 28) for (Vec3 q : marks) {
+                UraniumBosses.fx(l, UraniumBosses.CLOUD, q.add(0, 0.05, 0), 6, 0, 0, 54, kind.color);
+                UraniumVfx.play(l, UraniumVfx.VAPOR, q.add(0, 2, 0), new Vec3(0, 0.3, 0), 6, kind.color);
+                UraniumBosses.sound(l, q, "entity.puffer_fish.blow_out", 4, 0.4f);
+            }
+            if (t < 28 || t % 7 != 0) return;
+            java.util.Set<Entity> done = new java.util.HashSet<>(); // deux nuages qui se touchent ne comptent qu'une fois
+            for (Vec3 q : marks) for (Entity x : victims(l, new AABB(q, q).inflate(6, 5, 6))) {
+                if (x.position().subtract(q).horizontalDistance() > 6 + x.getBbWidth() / 2 || !done.add(x)) continue;
+                strike(l, x, 0.22f, Vec3.ZERO);
+                if (x instanceof LivingEntity v) v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 60));
+            }
+        }
+
+        /** Il s'enracine et se soigne. Assez de degats le deterrent (hurtServer) ; sinon la floraison eclate. */
+        private void bloom(ServerLevel l, int t) {
+            if (t == 1) hurt = 0;
+            if (t == 2) { UraniumBosses.sound(l, position(), "entity.warden.dig", 5, 0.4f); UraniumBosses.fx(l, UraniumBosses.CIRCLE, position().add(0, 0.1, 0), 16, 0, 0, BLOOM, kind.color); }
+            if (t > 14 && t < BLOOM) {
+                setHealth(Math.min(getMaxHealth(), getHealth() + getMaxHealth() * 0.0014f));
+                if (t % 8 == 0) {
+                    UraniumVfx.play(l, UraniumVfx.EMBERS, position().add(0, kind.h * 0.5, 0), new Vec3(0, 0.3, 0), 6, kind.color);
+                    UraniumBosses.fx(l, UraniumBosses.RING, position().add(0, 0.2, 0), 14, 3, 0.8, 12, kind.color);
+                    UraniumBosses.sound(l, position(), "block.beacon.ambient", 4, 0.6f);
+                }
+            }
+            if (t != BLOOM) return;
+            blast(l, position(), 16, 0.9f, 1.2);
+            UraniumBosses.fx(l, UraniumBosses.SPHERE, position().add(0, 2, 0), 2, 16, 0, 16, kind.color);
+            UraniumBosses.fx(l, UraniumBosses.CLOUD, position().add(0, 0.05, 0), 16, 0, 0, 40, kind.color);
+            UraniumBosses.fx(l, UraniumBosses.SHAKE, position(), 2, 0, 0, 20, 0);
+            UraniumBosses.sound(l, position(), "entity.generic.explode", 5, 0.5f);
         }
 
         private void rise(ServerLevel l, int t) {
@@ -757,6 +891,56 @@ public final class UraniumKaiju {
                             }
                         }
                     }
+                    case VOLTIGAR -> { // le corps ondule, les pattes opposees avancent ensemble
+                        for (String n : new String[]{"fr", "bl", "fl", "br"}) {
+                            float q = s.ph + (n.equals("fr") || n.equals("bl") ? 0 : Mth.PI), side = n.endsWith("r") ? 1 : -1, lift = a * Math.max(0, Mth.sin(q));
+                            r.get("leg_" + n).yRot = -side * 0.5f * a * Mth.cos(q);
+                            r.get("leg_" + n).zRot = side * (0.3f * lift - 0.35f * fall) + (n.startsWith("f") ? side * 0.3f * Math.max(0, rear) : 0);
+                            r.get("shin_" + n).zRot = side * (-0.3f * lift + 0.6f * fall);
+                        }
+                        float sway = 0.16f * a * Mth.sin(s.ph), shake = power && s.t < Kaiju.SURGE + 30 ? 0.025f * Math.min(1, s.t / 30) * Mth.sin(s.t * 2.4f) : 0;
+                        body.yRot = sway;
+                        body.xRot = -0.32f * rear + 0.05f * cast;
+                        body.zRot = shake;
+                        body.y += 2 * daze + 3 * fall + (power ? 2.5f * keys(s.t, 0, 0, 12, 1, 88, 1, 104, 0) : 0);
+                        r.get("neck").yRot = -1.4f * sway + 0.06f * idle;
+                        r.get("neck").xRot = -0.3f * Math.max(0, -bite) + 0.25f * Math.max(0, bite) + 0.25f * daze - 0.25f * cast;
+                        r.get("neck").z -= 6 * Math.max(0, bite);
+                        head.xRot = 0.15f * bite - 0.2f * cast;
+                        r.get("tail1").yRot = -1.5f * sway + 0.12f * Mth.sin(s.ageInTicks * 0.05f);
+                        r.get("tail2").yRot = -2 * sway + 0.22f * Mth.sin(s.ageInTicks * 0.05f - 0.9f);
+                        r.get("tail1").xRot = 0.3f * cast + 0.2f * rear;
+                    }
+                    case MYCODON -> { // debout, lourd ; les bras pendent et balaient
+                        for (int i = 0; i < 2; i++) {
+                            String n = i == 0 ? "r" : "l";
+                            float q = s.ph + i * Mth.PI, side = i == 0 ? 1 : -1, swing = 0.4f * a * Mth.cos(q), lift = 0.55f * a * Math.max(0, Mth.sin(q));
+                            r.get("leg_" + n).xRot = swing - lift * 0.6f;
+                            r.get("shin_" + n).xRot = lift - swing * 0.3f;
+                            ModelPart arm = r.get("arm_" + n), fore = r.get("fore_" + n);
+                            arm.xRot = -0.3f * a * Mth.cos(q) + 0.04f * idle - 2.3f * Math.max(0, rear) + 0.9f * Math.min(0, rear) - 0.5f * cast;
+                            arm.zRot = side * (0.05f + 0.35f * cast + 0.3f * daze);
+                            fore.xRot = -0.12f * idle * 0.3f - 0.4f * Math.max(0, rear);
+                            if (i == 0) { arm.xRot += -0.9f * Math.max(0, -bite) - 1.1f * Math.max(0, bite); arm.yRot = -0.5f * bite; } // revers de faucille
+                        }
+                        body.xRot = 0.06f * a - 0.12f * rear + 0.18f * Math.max(0, bite) + 0.25f * daze + 0.1f * cast;
+                        body.zRot = 0.05f * a * Mth.sin(s.ph) + (s.act == Kaiju.SPECIAL ? 0.06f * cast * Mth.sin(s.t * 1.5f) : 0);
+                        body.yRot = -0.25f * bite;
+                        r.get("neck").xRot = 0.05f * idle + 0.25f * daze - 0.15f * cast;
+                        head.xRot = 0.1f * bite - 0.15f * cast;
+                        r.get("tail1").yRot = 0.12f * Mth.sin(s.ageInTicks * 0.04f) + 0.1f * a * Mth.sin(s.ph);
+                        if (power) { // accroupi, bras plantes dans le sol, puis il se deploie
+                            float root = keys(s.t, 0, 0, 14, 1, Kaiju.BLOOM - 6, 1, Kaiju.BLOOM, -0.3f, 112, 0);
+                            body.y += 9 * Math.max(0, root);
+                            body.xRot += 0.35f * root;
+                            for (String n : new String[]{"r", "l"}) {
+                                r.get("arm_" + n).xRot -= 0.35f * root;
+                                r.get("leg_" + n).xRot -= 0.9f * Math.max(0, root);
+                                r.get("shin_" + n).xRot += 0.6f * Math.max(0, root);
+                            }
+                            head.xRot += 0.3f * root;
+                        }
+                    }
                 }
             }
 
@@ -772,7 +956,7 @@ public final class UraniumKaiju {
                 pose.pushPose();
                 pose.translate(0, -under(s) * (kind.h + 2), 0);
                 pose.mulPose(Axis.YP.rotationDegrees(180 - s.yaw));
-                if (s.dead > 0) pose.mulPose(Axis.ZP.rotationDegrees((kind == Species.ARDEVOR ? 78 : 9) * (float) UraniumColossus.ease(s.dead / 24)));
+                if (s.dead > 0) pose.mulPose(Axis.ZP.rotationDegrees((kind == Species.ARDEVOR || kind == Species.MYCODON ? 78 : 9) * (float) UraniumColossus.ease(s.dead / 24)));
                 pose.scale(-UraniumColossus.SCALE, -UraniumColossus.SCALE, UraniumColossus.SCALE);
                 pose.translate(0, -1.5, 0);
                 UraniumColossus.Client.draw(r, r.hull, new UraniumColossus.Client.Look(s.lightCoords, s.dead < 30, 0, -1, false, false, UraniumColossus.Client.share(s.distanceToCameraSq)), pose, out);

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SVS",
+    "CUC",
+    "SFS"
+  ],
+  "key": {
+    "S": "uranium:steel_plate",
+    "V": "minecraft:glass",
+    "C": "uranium:circuit_board",
+    "U": "uranium:control_unit",
+    "F": "uranium:capacitor"
+  },
+  "result": {
+    "id": "uranium:empusa_head",
+    "count": 1
+  }
+}

@@ -95,7 +95,8 @@ public final class UraniumKeys {
             ATTACH = key("Weapon attachments", Where.WEAPON, GLFW.GLFW_KEY_V, WEAPONS), INSPECT = key("Inspect weapon", Where.WEAPON, GLFW.GLFW_KEY_X, WEAPONS);
     // ------------------------------------------------------------------ vehicules
     public static final Key SEAT = key("Vehicle: change seat", Where.VEHICLE, GLFW.GLFW_KEY_N, VEHICLES), SHELL = key("Vehicle: change ammo", Where.VEHICLE, GLFW.GLFW_KEY_B, VEHICLES), HORN = key("Vehicle: horn", Where.VEHICLE, GLFW.GLFW_KEY_J, VEHICLES), LIGHTS = key("Vehicle: headlights", Where.VEHICLE, GLFW.GLFW_KEY_O, VEHICLES), VIEW = key("Colossus: change view", Where.VEHICLE, GLFW.GLFW_KEY_V, VEHICLES),
-            ABILITY = key("key.uranium.colossus_ability", Where.VEHICLE, GLFW.GLFW_KEY_R, VEHICLES), ULTIMATE = key("key.uranium.colossus_ultimate", Where.VEHICLE, GLFW.GLFW_KEY_X, VEHICLES);
+            ABILITY = key("key.uranium.colossus_ability", Where.VEHICLE, GLFW.GLFW_KEY_R, VEHICLES), ULTIMATE = key("key.uranium.colossus_ultimate", Where.VEHICLE, GLFW.GLFW_KEY_X, VEHICLES),
+            GUARD = key("Colossus: guard", Where.VEHICLE, GLFW.GLFW_KEY_C, VEHICLES), BLADES = key("Colossus: arm blades", Where.VEHICLE, GLFW.GLFW_KEY_Y, VEHICLES);
     // ------------------------------------------------------------------ arbre technologique
     public static final Key T_SEARCH = tree("search", GLFW.GLFW_KEY_F), T_NEXT = tree("next", GLFW.GLFW_KEY_N), T_CENTER = tree("center", GLFW.GLFW_KEY_R), T_LINKS = tree("links", GLFW.GLFW_KEY_B), T_ALMANAC = tree("almanac", GLFW.GLFW_KEY_J), T_OVER = tree("overview", GLFW.GLFW_KEY_O),
             T_BACK = tree("back", GLFW.GLFW_KEY_BACKSPACE), T_RECIPE = tree("recipe", GLFW.GLFW_KEY_C), T_GUIDE = tree("guide", GLFW.GLFW_KEY_P), T_LEFT = tree("previous_page", GLFW.GLFW_KEY_LEFT), T_RIGHT = tree("next_page", GLFW.GLFW_KEY_RIGHT), T_FILTER = tree("filter", GLFW.GLFW_KEY_TAB), T_ALL = tree("all", GLFW.GLFW_KEY_0);

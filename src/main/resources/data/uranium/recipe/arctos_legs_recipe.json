@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SFS",
+    "HMH",
+    "OGO"
+  ],
+  "key": {
+    "S": "uranium:steel_plate",
+    "F": "uranium:rifled_barrel",
+    "H": "uranium:hydraulic_piston",
+    "M": "uranium:electric_motor",
+    "O": "uranium:ordnance_steel",
+    "G": "uranium:steel_gear"
+  },
+  "result": {
+    "id": "uranium:arctos_legs",
+    "count": 1
+  }
+}

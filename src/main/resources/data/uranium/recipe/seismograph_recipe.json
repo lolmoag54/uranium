@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SNS",
+    "VCV",
+    "SMS"
+  ],
+  "key": {
+    "S": "uranium:steel_plate",
+    "N": "uranium:engravedsilicon",
+    "V": "minecraft:glass",
+    "C": "uranium:circuit_board",
+    "M": "uranium:electric_motor"
+  },
+  "result": {
+    "id": "uranium:seismograph",
+    "count": 1
+  }
+}

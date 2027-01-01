@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SFS",
+    "EUE",
+    "SFS"
+  ],
+  "key": {
+    "S": "uranium:steel_plate",
+    "F": "uranium:capacitor",
+    "E": "uranium:combustion_engine",
+    "U": "uranium:control_unit"
+  },
+  "result": {
+    "id": "uranium:empusa_torso",
+    "count": 1
+  }
+}

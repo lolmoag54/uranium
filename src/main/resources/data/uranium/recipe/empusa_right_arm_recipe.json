@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FSS",
+    "HM ",
+    "O  "
+  ],
+  "key": {
+    "F": "uranium:capacitor",
+    "S": "uranium:steel_plate",
+    "H": "uranium:hydraulic_piston",
+    "M": "uranium:electric_motor",
+    "O": "uranium:ordnance_steel"
+  },
+  "result": {
+    "id": "uranium:empusa_right_arm",
+    "count": 1
+  }
+}

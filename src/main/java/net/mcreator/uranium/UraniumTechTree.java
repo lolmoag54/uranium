@@ -909,6 +909,18 @@ public final class UraniumTechTree {
             bonus("sec_vault", "armored_door", "Armored door", "Deaf to redstone: only the badge, face and code readers of its owner, within 4 blocks, open it.", 3, 65, MACHINE, SYS_RADIUM, "sec_wall", "sec_reader");
             // Kaijus (tools/atelier/kaijus.js, moteur : UraniumKaiju)
             bonus("kj_lure", "seismic_lure", "Seismic lure", "Calls a kaiju out of the ground, 40 blocks away. One may also come by itself while you pilot a colossus. The better your colossus, the stronger the kaiju.", 2, 55, EQUIPEMENT, SYS_PLASTICS, "co_bay");
+            // Arctos, Empusa, sismographe (tools/atelier/geants_plus.js)
+            bonus("co_arctos_torso", "arctos_torso", "Arctos torso", "The assault bear: the thickest hull, two missile racks, and a dome that shelters the whole team.", 0, 58, EQUIPEMENT, SYS_PLASTICS, "co_bay");
+            bonus("co_arctos_head", "arctos_head", "Arctos head", "Fitted by the gantry of the assembly bay.", 1, 58, EQUIPEMENT, SYS_PLASTICS, "co_arctos_torso");
+            bonus("co_arctos_left_arm", "arctos_left_arm", "Arctos left arm", "Fitted by the gantry of the assembly bay.", 2, 58, EQUIPEMENT, SYS_PLASTICS, "co_arctos_torso");
+            bonus("co_arctos_right_arm", "arctos_right_arm", "Arctos right arm", "Fitted by the gantry of the assembly bay.", 3, 58, EQUIPEMENT, SYS_PLASTICS, "co_arctos_torso");
+            bonus("co_arctos_legs", "arctos_legs", "Arctos legs", "Fitted by the gantry of the assembly bay.", 4, 58, EQUIPEMENT, SYS_PLASTICS, "co_arctos_torso");
+            bonus("co_empusa_torso", "empusa_torso", "Empusa torso", "The mantis: the fastest of all and the most fragile. Its scythes give it back part of its hull.", 5, 58, EQUIPEMENT, SYS_PLASTICS, "co_bay");
+            bonus("co_empusa_head", "empusa_head", "Empusa head", "Fitted by the gantry of the assembly bay.", 6, 58, EQUIPEMENT, SYS_PLASTICS, "co_empusa_torso");
+            bonus("co_empusa_left_arm", "empusa_left_arm", "Empusa left arm", "Fitted by the gantry of the assembly bay.", 7, 58, EQUIPEMENT, SYS_PLASTICS, "co_empusa_torso");
+            bonus("co_empusa_right_arm", "empusa_right_arm", "Empusa right arm", "Fitted by the gantry of the assembly bay.", 8, 58, EQUIPEMENT, SYS_PLASTICS, "co_empusa_torso");
+            bonus("co_empusa_legs", "empusa_legs", "Empusa legs", "Fitted by the gantry of the assembly bay.", 9, 58, EQUIPEMENT, SYS_PLASTICS, "co_empusa_torso");
+            bonus("kj_seismograph", "seismograph", "Seismograph", "Gives the distance and direction of the nearest kaiju and the nearest colossus.", 3, 55, EQUIPEMENT, SYS_PLASTICS, "kj_lure");
             // Coulee (tools/atelier/coulee.js, moteur : UraniumCasting)
             bonus("cast_foundry", "weapon_foundry", "Weapon foundry", "Casts every blade, shield, tool, barrel and receiver. Quench the metal at the right heat: a perfect one hits a quarter harder and lasts twice as long, a bad one cracks.", 3, 57, MACHINE, SYS_THORIUM, "th_ingot");
             bonus("cast_booth", "casting_booth", "Casting booth", "Pours your armor straight on your body, piece by piece. A masterwork piece gives an extra heart and lasts twice as long. A cracked one costs a heart and breaks the set.", 4, 57, MACHINE, SYS_THORIUM, "cast_foundry");
@@ -1033,11 +1045,15 @@ public final class UraniumTechTree {
                     drop("matriarch_spore", 1, 2, 100), drop("minecraft:shroomlight", 2, 4, 100), drop("yellowcake", 1, 3, 50));
             // Kaijus (UraniumKaiju) : a combattre en colosse
             mob("testudon", "Testudon", "seismic_lure", "Kaiju. A slow basalt tortoise with a corium crater on its back. Leave the circles before the bombs land.",
-                    drop("steel_plate", 12, 20, 100), drop("enricheduranium", 6, 10, 100), drop("minecraft:diamond", 2, 5, 100)); // kaiju
+                    drop("testudon_plate", 1, 1, 100), drop("steel_plate", 12, 20, 100), drop("enricheduranium", 6, 10, 100), drop("minecraft:diamond", 2, 5, 100)); // kaiju
             mob("ardevor", "Ardevor", "seismic_lure", "Kaiju. A giant ash heron, fast and fragile. Its sonic beam follows a straight line: walk sideways.",
-                    drop("steel_plate", 12, 20, 100), drop("enricheduranium", 6, 10, 100), drop("minecraft:diamond", 2, 5, 100)); // kaiju
+                    drop("ardevor_crest", 1, 1, 100), drop("steel_plate", 12, 20, 100), drop("enricheduranium", 6, 10, 100), drop("minecraft:diamond", 2, 5, 100)); // kaiju
             mob("pagurok", "Pagurok", "seismic_lure", "Kaiju. A hermit crab living in a cooling tower. Its big claw hits hardest, and its steam pushes you back.",
-                    drop("steel_plate", 12, 20, 100), drop("enricheduranium", 6, 10, 100), drop("minecraft:diamond", 2, 5, 100)); // kaiju
+                    drop("pagurok_gland", 1, 1, 100), drop("steel_plate", 12, 20, 100), drop("enricheduranium", 6, 10, 100), drop("minecraft:diamond", 2, 5, 100)); // kaiju
+            mob("voltigar", "Voltigar", "seismic_lure", "Kaiju. A high-voltage salamander. Lightning falls where you stood: never stop moving. Its discharges strike close, then far, then close again.",
+                    drop("voltigar_coil", 1, 1, 100), drop("steel_plate", 12, 20, 100), drop("enricheduranium", 6, 10, 100), drop("minecraft:diamond", 2, 5, 100)); // kaiju +
+            mob("mycodon", "Mycodon", "seismic_lure", "Kaiju. A giant sloth eaten by mushrooms. Leave its spore clouds. When it takes root it heals: hit it hard to break the bloom.",
+                    drop("mycodon_heart", 1, 1, 100), drop("steel_plate", 12, 20, 100), drop("enricheduranium", 6, 10, 100), drop("minecraft:diamond", 2, 5, 100)); // kaiju +
             // vie marine (UraniumAquatics)
             mob("glowfin", "Glowfin", "glowfin_spawn_egg", "Oceans. Swims in schools and flees. Lights the water at night.",
                     drop("raw_glowfin", 1, 1, 100), drop("minecraft:glow_ink_sac", 1, 1, 10));
@@ -1274,6 +1290,7 @@ public final class UraniumTechTree {
 
     static final class RecipeIndex {
         static final String[] RECIPE_FILES = {
+                "arctos_torso_recipe", "arctos_head_recipe", "arctos_left_arm_recipe", "arctos_right_arm_recipe", "arctos_legs_recipe", "empusa_torso_recipe", "empusa_head_recipe", "empusa_left_arm_recipe", "empusa_right_arm_recipe", "empusa_legs_recipe", "seismograph_recipe",
                 "casting_booth_recipe", "weapon_foundry_recipe", "casting_liner_recipe",
                 "seismic_lure_recipe",
                 "strix_torso_recipe", "strix_head_recipe", "strix_left_arm_recipe", "strix_right_arm_recipe", "strix_legs_recipe", "copilot_horns_recipe", "copilot_tufts_recipe", "copilot_hard_hat_recipe", "copilot_top_hat_recipe", "copilot_goggles_recipe", "copilot_visor_recipe", "copilot_cape_recipe", "copilot_towers_recipe", "copilot_wings_recipe", "copilot_pads_recipe", "copilot_scarf_recipe",
