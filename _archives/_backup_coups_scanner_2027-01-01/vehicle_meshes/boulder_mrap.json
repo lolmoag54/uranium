@@ -1,0 +1,1 @@
+{"paint":"desert","exhaust":[-1.225,3,1.2875],"mount":[3.2125,0,1.5],"bones":{"hull":["",0,0,0],"steer0":["hull",16.5,9.6,-31],"steer1":["hull",-16.5,9.6,-31],"wheel0":["hull",16.5,9.6,25],"wheel1":["hull",-16.5,9.6,25],"turret":["hull",0,45,0],"gun":["turret",0,51.4,0]}}

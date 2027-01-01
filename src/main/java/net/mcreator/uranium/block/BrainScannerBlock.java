@@ -92,6 +92,7 @@ public class BrainScannerBlock extends Block implements EntityBlock {
 			super.appendHoverText(itemstack, context, tooltipDisplay, componentConsumer, flag);
 			componentConsumer.accept(Component.translatable("block.uranium.brain_scanner.description_0"));
 			componentConsumer.accept(Component.translatable("block.uranium.brain_scanner.description_1"));
+			componentConsumer.accept(Component.translatable("block.uranium.brain_scanner.description_2"));
 		}
 	}
 }

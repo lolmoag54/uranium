@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "VWV",
+    "PCP",
+    "SAS"
+  ],
+  "key": {
+    "V": "minecraft:glass",
+    "W": "uranium:copper_coil",
+    "P": "uranium:prossesor",
+    "C": "uranium:circuit_board",
+    "S": "uranium:steel_plate",
+    "A": "uranium:capacitor"
+  },
+  "result": {
+    "id": "uranium:brain_scanner",
+    "count": 1
+  }
+}

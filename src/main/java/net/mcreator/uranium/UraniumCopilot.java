@@ -10,12 +10,18 @@ import com.mojang.math.Axis;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -34,11 +40,13 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -54,6 +62,8 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import net.neoforged.api.distmarker.Dist;
@@ -64,8 +74,9 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
+
+import net.mcreator.uranium.init.UraniumModBlockEntities;
 
 import org.jspecify.annotations.Nullable;
 
@@ -78,17 +89,19 @@ public final class UraniumCopilot {
     private UraniumCopilot() {}
 
     static final String SCANNER = "brain_scanner";
-    private static final String LEFT = "scan_left", WHO = "scan_uuid", NAME = "scan_name";
-    private static final int TIME = 200, STEP = 5;
-    private static final double RANGE = 3.5;
+    /** Duree du scan, et fin de la descente de la couronne (ticks). */
+    static final int TIME = 280, FALL = 40;
 
     static EntityType<Copilot> TYPE;
+    static EntityType<Seat> SEAT;
 
     @SubscribeEvent
     public static void register(RegisterEvent e) {
         e.register(Registries.ENTITY_TYPE, h -> {
             TYPE = EntityType.Builder.<Copilot>of(Copilot::new, MobCategory.MISC).noLootTable().sized(0.6f, 1.85f).eyeHeight(1.6f).clientTrackingRange(10).build(ResourceKey.create(Registries.ENTITY_TYPE, UraniumColossus.id("copilot")));
             h.register(UraniumColossus.id("copilot"), TYPE);
+            SEAT = EntityType.Builder.<Seat>of(Seat::new, MobCategory.MISC).noLootTable().sized(0.1f, 0.1f).passengerAttachments(0f).clientTrackingRange(10).build(ResourceKey.create(Registries.ENTITY_TYPE, UraniumColossus.id("brain_scanner_seat")));
+            h.register(UraniumColossus.id("brain_scanner_seat"), SEAT);
         });
     }
 
@@ -99,73 +112,115 @@ public final class UraniumCopilot {
 
     private static void say(Player p, String s, ChatFormatting c) { UraniumColossus.say(p, s, c); }
 
-    // ================================================================== scanner
+    // ================================================================== scanner : un fauteuil. Le noyau dedans, on s'assoit, la couronne descend (souvenirs a l'ecran : UraniumMemories)
+    private static boolean loaded(Level l, BlockPos q) { return UraniumReactor.path(l.getBlockState(q)).equals(SCANNER) && UraniumReactor.is(l.getBlockState(q), "formed"); }
+    static @Nullable Seat seat(Level l, BlockPos q) { List<Seat> f = l.getEntitiesOfClass(Seat.class, new AABB(q)); return f.isEmpty() ? null : f.getFirst(); }
+
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void scan(PlayerInteractEvent.RightClickBlock e) {
-        if (e.isCanceled() || !UraniumReactor.path(e.getLevel().getBlockState(e.getPos())).equals(SCANNER)) return;
+        BlockPos q = e.getPos();
+        if (e.isCanceled() || !UraniumReactor.path(e.getLevel().getBlockState(q)).equals(SCANNER)) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p) || !(e.getLevel() instanceof ServerLevel l)) return;
-        CompoundTag d = UraniumReactor.data(l, e.getPos());
-        if (d == null) return;
-        ItemStack held = p.getMainHandItem();
-        if (d.getIntOr(LEFT, 0) > 0) { say(p, "Scan in progress: " + d.getStringOr(NAME, ""), ChatFormatting.YELLOW); return; }
-        if (!UraniumBosses.holds(held, "blank_brain")) { say(p, "Put in a blank neural core to copy your brain", ChatFormatting.YELLOW); return; }
-        held.consume(1, p);
-        d.putInt(LEFT, TIME);
-        d.putString(WHO, p.getUUID().toString());
-        d.putString(NAME, p.getGameProfile().name());
-        l.getBlockEntity(e.getPos()).setChanged();
-        UraniumReactor.set(l, e.getPos(), "formed", true);
-        UraniumBosses.sound(l, Vec3.atCenterOf(e.getPos()), "block.beacon.activate", 1, 1.4f);
-        say(p, "Scanning: stay close", ChatFormatting.AQUA);
+        if (!loaded(l, q)) {
+            if (!UraniumBosses.holds(p.getMainHandItem(), "blank_brain")) { say(p, "Put in a blank neural core first", ChatFormatting.YELLOW); return; }
+            p.getMainHandItem().consume(1, p);
+            UraniumReactor.set(l, q, "formed", true);
+            UraniumBosses.sound(l, Vec3.atCenterOf(q), "block.beacon.activate", 1, 1.4f);
+            say(p, "Core loaded: right-click the chair to sit down", ChatFormatting.AQUA);
+            return;
+        }
+        Seat busy = seat(l, q);
+        if (busy != null) { say(p, "Scan in progress" + (busy.getFirstPassenger() == null ? "" : ": " + busy.getFirstPassenger().getPlainTextName()), ChatFormatting.YELLOW); return; }
+        if (p.isShiftKeyDown()) {
+            UraniumReactor.set(l, q, "formed", false);
+            p.getInventory().placeItemBackInInventory(new ItemStack(UraniumBosses.item("blank_brain")));
+            say(p, "Core taken out", ChatFormatting.YELLOW);
+            return;
+        }
+        if (!l.getBlockState(q.above()).getCollisionShape(l, q.above()).isEmpty()) { say(p, "No room to sit: clear the block above the chair", ChatFormatting.RED); return; }
+        Direction front = UraniumReactor.facing(l.getBlockState(q));
+        Seat s = new Seat(SEAT, l);
+        s.snapTo(q.getX() + 0.5 - front.getStepX() * 0.05, q.getY() + 0.5, q.getZ() + 0.5 - front.getStepZ() * 0.05, front.toYRot(), 0);
+        l.addFreshEntity(s);
+        if (!p.startRiding(s, true, true)) s.discard();
     }
 
+    /** Bloc casse avec un noyau dedans : il est rendu. */
     @SubscribeEvent
-    public static void tick(LevelTickEvent.Post e) {
-        if (!(e.getLevel() instanceof ServerLevel l) || l.getGameTime() % STEP != 0) return;
-        for (BlockPos q : UraniumReactor.live(l, SCANNER)) {
-            CompoundTag d = UraniumReactor.data(l, q);
-            int left = d == null ? 0 : d.getIntOr(LEFT, 0);
-            if (left <= 0) continue;
+    public static void broken(BlockDropsEvent e) {
+        if (!UraniumReactor.path(e.getState()).equals(SCANNER) || !UraniumReactor.is(e.getState(), "formed")) return;
+        e.getDrops().add(new ItemEntity(e.getLevel(), e.getPos().getX() + 0.5, e.getPos().getY() + 0.5, e.getPos().getZ() + 0.5, new ItemStack(UraniumBosses.item("blank_brain"))));
+    }
+
+    /** La place assise, invisible. Son age (tickCount) est l'avancement du scan, des deux cotes du reseau. Elle disparait des qu'elle est vide. */
+    static final class Seat extends Entity {
+        private boolean done;
+
+        Seat(EntityType<? extends Seat> t, Level l) { super(t, l); noPhysics = true; }
+
+        @Override protected void defineSynchedData(SynchedEntityData.Builder b) {}
+        @Override protected void readAdditionalSaveData(ValueInput i) {}
+        @Override protected void addAdditionalSaveData(ValueOutput o) {}
+        @Override public boolean hurtServer(ServerLevel l, DamageSource src, float amount) { return false; }
+
+        @Override
+        public void tick() {
+            super.tick();
+            if (!(level() instanceof ServerLevel l)) return;
+            BlockPos q = blockPosition();
+            if (!loaded(l, q) || !(getFirstPassenger() instanceof ServerPlayer p)) { ejectPassengers(); discard(); return; }
             Vec3 at = Vec3.atCenterOf(q).add(0, 1, 0);
-            ServerPlayer p = l.getServer().getPlayerList().getPlayer(UUID.fromString(d.getStringOr(WHO, "")));
-            if (p == null || p.level() != l || !p.isAlive() || p.distanceToSqr(at.x, at.y - 1, at.z) > RANGE * RANGE) {
-                stop(l, q, d, new ItemStack(UraniumBosses.item("blank_brain")));
-                UraniumBosses.sound(l, at, "block.beacon.deactivate", 1, 1.4f);
-                if (p != null) say(p, "Scan lost: you moved too far away", ChatFormatting.RED);
-                continue;
+            if (tickCount == 1) UraniumBosses.sound(l, at, "block.piston.extend", 0.7f, 0.6f);
+            if (tickCount > FALL && tickCount % 20 == 0) {
+                UraniumVfx.play(l, UraniumVfx.LINK, p.getEyePosition(), new Vec3(0, 1.1, 0), 1, 0x5FE0E0);
+                UraniumBosses.sound(l, at, "block.beacon.ambient", 0.7f, 1 + tickCount / 350f);
             }
-            left -= STEP;
-            d.putInt(LEFT, left);
-            l.getBlockEntity(q).setChanged();
-            if (left > 0) {
-                say(p, "Copying neural pattern " + (TIME - left) * 100 / TIME + "%", ChatFormatting.AQUA);
-                if (left % 20 == 0) { UraniumVfx.play(l, UraniumVfx.LINK, p.getEyePosition(), at.subtract(p.getEyePosition()), 1, 0x5FE0E0); UraniumBosses.sound(l, at, "block.beacon.ambient", 0.7f, 1 + (TIME - left) / 250f); }
-                continue;
-            }
-            stop(l, q, d, brain(p.getUUID(), p.getGameProfile().name()));
+            if (tickCount < TIME) return;
+            done = true;
+            UraniumReactor.set(l, q, "formed", false);
+            Vec3 out = Vec3.atCenterOf(q.relative(UraniumReactor.facing(l.getBlockState(q))));
+            ItemEntity i = new ItemEntity(l, out.x, out.y, out.z, brain(p.getUUID(), p.getGameProfile().name()), 0, 0.1, 0);
+            i.setDefaultPickUpDelay();
+            l.addFreshEntity(i);
+            ejectPassengers();
+            discard();
             UraniumBosses.sound(l, at, "block.beacon.power_select", 1, 1.4f);
             say(p, "Industrial brain ready", ChatFormatting.GREEN);
         }
-    }
 
-    private static void stop(ServerLevel l, BlockPos q, CompoundTag d, ItemStack out) {
-        d.remove(LEFT);
-        d.remove(WHO);
-        d.remove(NAME);
-        l.getBlockEntity(q).setChanged();
-        UraniumReactor.set(l, q, "formed", false);
-        ItemEntity i = new ItemEntity(l, q.getX() + 0.5, q.getY() + 1.1, q.getZ() + 0.5, out);
-        i.setDefaultPickUpDelay();
-        l.addFreshEntity(i);
-    }
+        @Override
+        protected void addPassenger(Entity p) {
+            super.addPassenger(p);
+            p.setYRot(getYRot());
+            p.setXRot(0);
+            p.setYHeadRot(getYRot());
+        }
 
-    /** Bloc casse pendant un scan : le noyau vierge est rendu. */
-    @SubscribeEvent
-    public static void broken(BlockDropsEvent e) {
-        if (!UraniumReactor.path(e.getState()).equals(SCANNER) || e.getBlockEntity() == null || e.getBlockEntity().getPersistentData().getIntOr(LEFT, 0) <= 0) return;
-        e.getDrops().add(new ItemEntity(e.getLevel(), e.getPos().getX() + 0.5, e.getPos().getY() + 0.5, e.getPos().getZ() + 0.5, new ItemStack(UraniumBosses.item("blank_brain"))));
+        @Override
+        protected void removePassenger(Entity p) {
+            super.removePassenger(p);
+            if (done || !(level() instanceof ServerLevel l) || !(p instanceof ServerPlayer s) || !loaded(l, blockPosition())) return;
+            UraniumBosses.sound(l, position(), "block.beacon.deactivate", 1, 1.4f);
+            say(s, "Scan stopped: the core is still in the chair", ChatFormatting.RED);
+        }
+
+        /** Meme limite que le bateau : on regarde autour de soi sans se devisser le cou. */
+        @Override
+        public void onPassengerTurned(Entity p) {
+            p.setYBodyRot(getYRot());
+            float d = Mth.wrapDegrees(p.getYRot() - getYRot()), c = Mth.clamp(d, -105, 105) - d;
+            p.yRotO += c;
+            p.setYRot(p.getYRot() + c);
+            p.setYHeadRot(p.getYRot());
+        }
+
+        @Override
+        public Vec3 getDismountLocationForPassenger(LivingEntity p) {
+            Vec3 front = Vec3.atBottomCenterOf(blockPosition().relative(getDirection()));
+            return level().noCollision(p, p.getDimensions(Pose.STANDING).makeBoundingBox(front)) ? front : Vec3.atBottomCenterOf(blockPosition().above());
+        }
     }
 
     static ItemStack brain(UUID who, String name) {
@@ -376,7 +431,56 @@ public final class UraniumCopilot {
         private Client() {}
 
         @SubscribeEvent
-        public static void renderers(EntityRenderersEvent.RegisterRenderers e) { e.registerEntityRenderer(TYPE, Draw::new); }
+        public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
+            e.registerEntityRenderer(TYPE, Draw::new);
+            e.registerEntityRenderer(SEAT, NoopRenderer::new);
+            e.registerBlockEntityRenderer(UraniumModBlockEntities.BRAIN_SCANNER.get(), c -> { UraniumColossus.Client.RIGS.remove("colossus_scanner"); return new Chair(); });
+        }
+
+        // ---------------------------------------------------------- le scanner : la couronne descend sur la tete, l'anneau balaie
+        static final class ChairState extends BlockEntityRenderState { Direction facing = Direction.NORTH; boolean core; float age = -1, down, now; }
+
+        static final class Chair implements BlockEntityRenderer<BlockEntity, ChairState> {
+            @Override public ChairState createRenderState() { return new ChairState(); }
+            @Override public AABB getRenderBoundingBox(BlockEntity be) { return new AABB(be.getBlockPos()).expandTowards(0, 2, 0); }
+
+            @Override
+            public void extractRenderState(BlockEntity be, ChairState s, float t, Vec3 cam, ModelFeatureRenderer.@Nullable CrumblingOverlay crack) {
+                BlockEntityRenderState.extractBase(be, s, crack);
+                Level l = be.getLevel();
+                if (l == null) return;
+                s.facing = UraniumReactor.facing(be.getBlockState());
+                s.core = loaded(l, be.getBlockPos());
+                s.lightCoords = LevelRenderer.getLightCoords(l, be.getBlockPos().above());
+                Seat seat = seat(l, be.getBlockPos());
+                s.age = seat == null ? -1 : seat.tickCount + t;
+                s.now = l.getGameTime() % 1000000 + t;
+                float[] m = UraniumColossus.Client.MOVES.computeIfAbsent(be, b -> new float[2]);
+                float dt = s.now - m[1], goal = s.age >= 0 && s.age < TIME - 14 ? 1 : 0;
+                m[1] = s.now;
+                m[0] = dt < 0 || dt > 20 ? goal : Mth.clamp(m[0] + Math.signum(goal - m[0]) * dt / (goal > 0 ? FALL * 0.8f : 14), 0, 1);
+                s.down = m[0] * m[0] * (3 - 2 * m[0]);
+            }
+
+            @Override
+            public void submit(ChairState s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
+                var r = UraniumColossus.Client.rig("colossus_scanner");
+                r.reset();
+                boolean on = s.age >= 0;
+                r.get("brain").visible = s.core;
+                r.shift("crown", new Vec3(0, -4.5 * s.down, 0));
+                r.shift("halo", new Vec3(0, on ? -s.down * (4.5 - 4.5 * Math.cos(Math.max(0, s.age - FALL) * 0.13)) : 0, 0));
+                r.get("halo").yRot = on ? s.age * s.age * 0.0016f : 0;
+                if (s.core) r.shift("brain", new Vec3(0, 0.35 * Math.sin(s.now * (on ? 0.35 : 0.08)), 0));
+                pose.pushPose();
+                pose.translate(0.5, 0, 0.5);
+                pose.mulPose(Axis.YP.rotationDegrees(180 - s.facing.toYRot()));
+                pose.scale(-1, -1, 1);
+                pose.translate(0, -1.5, 0);
+                UraniumColossus.Client.draw(r, r.hull, new UraniumColossus.Client.Look(s.lightCoords, s.core, 0, -1, false, false, 1), pose, out);
+                pose.popPose();
+            }
+        }
 
         static final class State extends EntityRenderState { List<String> worn = List.of(); int tint; float body, head, pitch, walk, speed, death; boolean awake, sit, hurt, hidden; }
 

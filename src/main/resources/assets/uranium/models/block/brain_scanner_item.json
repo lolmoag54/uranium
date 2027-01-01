@@ -1,0 +1,8 @@
+{
+  "parent": "uranium:custom/brain_scanner_item",
+  "textures": {
+    "0": "uranium:block/brain_scanner_item",
+    "all": "uranium:block/brain_scanner_item",
+    "particle": "uranium:block/brain_scanner_item"
+  }
+}

@@ -1,0 +1,1 @@
+{"paint":"nato","exhaust":[0.6,2.5,-1.3],"mount":[0.625,3.75,1.25],"bones":{"hull":["",0,0,0],"wheel0":["hull",13,5,-14],"wheel1":["hull",-13,5,-14],"wheel2":["hull",0,4,-46],"turret":["hull",0,14,-58],"gun":["turret",0,10,-60],"rotor0":["hull",0,51,0],"tail0":["hull",-3,52,89]}}

@@ -11,7 +11,7 @@ class Img {
   set(x, y, c, a = 255) { if (x < 0 || y < 0 || x >= this.w || y >= this.h) return; const i = (y * this.w + x) * 4; this.d[i] = c[0]; this.d[i + 1] = c[1]; this.d[i + 2] = c[2]; this.d[i + 3] = c[3] ?? a; }
   blit(o, x, y) { for (let j = 0; j < o.h; j++) for (let i = 0; i < o.w; i++) { const c = o.get(i, j); if (c[3]) this.set(x + i, y + j, c); } return this; }
   save(file) {
-    if (fs.existsSync(file)) { const o = Img.load(file); if (o.w === this.w && o.h === this.h && !Buffer.compare(Buffer.from(o.d.buffer), Buffer.from(this.d.buffer))) return this; } // memes pixels : le fichier ne bouge pas
+    if (fs.existsSync(file) && fs.statSync(file).size) { const o = Img.load(file); if (o.w === this.w && o.h === this.h && !Buffer.compare(Buffer.from(o.d.buffer), Buffer.from(this.d.buffer))) return this; } // memes pixels : le fichier ne bouge pas
     const raw = Buffer.alloc((this.w * 4 + 1) * this.h);
     for (let y = 0; y < this.h; y++) Buffer.from(this.d.buffer, y * this.w * 4, this.w * 4).copy(raw, y * (this.w * 4 + 1) + 1);
     const chunk = (t, b) => { const o = Buffer.alloc(b.length + 12); o.writeUInt32BE(b.length, 0); o.write(t, 4, 'ascii'); b.copy(o, 8); o.writeUInt32BE(crc(o.subarray(4, b.length + 8)), b.length + 8); return o; };

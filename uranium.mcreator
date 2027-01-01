@@ -1,6 +1,19 @@
 {
   "mod_elements": [
     {
+      "name": "UraniumMemories",
+      "type": "code",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "uranium_memories",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/uranium/UraniumMemories.java"
+        ]
+      },
+      "path": "~/colosses"
+    },
+    {
       "name": "UraniumCasting",
       "type": "code",
       "compiles": true,
@@ -33177,7 +33190,7 @@
       "item.uranium.plutonium_colossus_core.description_0": "Colossus speed and jump +45%.",
       "item.uranium.plutonium_colossus_core.description_1": "Right-click a colossus with it. The old core comes back to you.",
       "item.uranium.blank_brain": "Blank Neural Core",
-      "item.uranium.blank_brain.description_0": "Put it in a brain scanner, then stay next to it.",
+      "item.uranium.blank_brain.description_0": "Put it in a brain scanner, then sit down in the chair.",
       "item.uranium.industrial_brain": "Industrial Brain",
       "item.uranium.industrial_brain.description_0": "A copy of your brain. Right-click a copilot body with it.",
       "item.uranium.copilot_body": "Copilot Body",
@@ -33189,8 +33202,8 @@
       "block.uranium.colossus_bay.description_1": "Empty hand: opens the menu to swap parts. A colossus that walks in is docked again.",
       "block.uranium.brain_scanner": "Brain Scanner",
       "item.uranium.brain_scanner": "Brain Scanner",
-      "block.uranium.brain_scanner.description_0": "Put in a blank neural core and stay within 3 blocks for 10 seconds.",
-      "block.uranium.brain_scanner.description_1": "Your brain stays yours: this is only a copy.",
+      "block.uranium.brain_scanner.description_0": "Put in a blank neural core, then right-click again to sit down.",
+      "block.uranium.brain_scanner.description_1": "You will see your memories while it copies them. Your brain stays yours.",
       "item.uranium.aurochs_torso": "Aurochs Torso",
       "item.uranium.aurochs_torso.description_0": "Right-click an assembly bay with it: every colossus starts with its torso.",
       "item.uranium.aurochs_head": "Aurochs Head",
@@ -33261,30 +33274,31 @@
       "block.uranium.weapon_foundry.description_0": "Right-click it with ingots, then with an empty hand to choose the mould: left side, right side.",
       "block.uranium.weapon_foundry.description_1": "Pour, then quench at the right heat. A perfect quench makes a masterwork.",
       "block.uranium.weapon_foundry.description_2": "It needs a clear area 5 blocks wide and 4 high behind it.",
-      "key.uranium.quench": "Casting: pour, quench"
+      "key.uranium.quench": "Casting: pour, quench",
+      "block.uranium.brain_scanner.description_2": "Sneak and right-click to take the core out."
     }
   },
   "metadata": {
     "files": [
       "src/main/java/net/mcreator/uranium/init/UraniumModFluids.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModFluidTypes.java",
+      "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModMenus.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModScreens.java",
-      "src/main/java/net/mcreator/uranium/network/MenuStateUpdateMessage.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlocks.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModBlockEntities.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModItems.java",
-      "src/main/java/net/mcreator/uranium/init/UraniumModEntityRenderers.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModEntities.java",
+      "src/main/java/net/mcreator/uranium/init/UraniumModEntityRenderers.java",
       "src/main/resources/META-INF/neoforge.mods.toml",
-      "src/main/resources/pack.mcmeta",
+      "src/main/resources/META-INF/accesstransformer.cfg",
+      "src/main/resources/assets/uranium/sounds.json",
+      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java",
       "src/main/java/net/mcreator/uranium/network/UraniumModVariables.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModTabs.java",
       "src/main/java/net/mcreator/uranium/UraniumMod.java",
       "src/main/java/net/mcreator/uranium/init/UraniumModSounds.java",
-      "src/main/resources/META-INF/accesstransformer.cfg",
-      "src/main/resources/assets/uranium/sounds.json",
-      "src/main/java/net/mcreator/uranium/init/UraniumModModels.java"
+      "src/main/resources/pack.mcmeta"
     ]
   },
   "foldersRoot": {
